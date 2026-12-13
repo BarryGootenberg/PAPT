@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPT Boss Fight</title>
+<meta name="claude:search" content="A playable boss fight mini game prototype for a 7th grade tutor app. Pick a boss, the Shadow Empress or the Glitch Titan, and a class, read the intro comic page, then answer three sample questions to drain the boss's health and unlock the victory comic page. Dark comic book look in purple and gold or navy, cyan and red. Also called a quiz battle or homework boss battle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{ /* layout: one phone-width column. Comic pages are cutscenes; the battle is a question card under the boss. */
+  color-scheme:dark;
+  --bg:#120a24; --panel:#1d1238; --ink:#f6f1ff; --muted:#b9a9dc; --line:#3f2c70;
+  --accent:#f5c542; --accent-ink:#231500; --boss:#b06bff; --good:#5fe3a1; --bad:#ff7d8c;
+  --display:"Bangers","Impact","Haettenschweiler","Arial Narrow Bold",sans-serif;
+  --body:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+:root[data-boss="titan"]{--bg:#070d24; --panel:#0f1a3d; --ink:#eef4ff; --muted:#9fb3e6; --line:#263b85; --accent:#37d7ff; --accent-ink:#031726; --boss:#ff3b4e;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(900px 420px at 50% -80px,color-mix(in srgb,var(--boss) 26%,transparent),transparent),var(--bg);background-color:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);min-height:100%}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:600px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<style>
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tagline{margin:0;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font:400 clamp(44px,13vw,64px)/.95 var(--display);letter-spacing:.03em;color:var(--accent);text-shadow:3px 3px 0 #000}
+.xp-total{margin:0;padding:6px 12px;border:2px solid var(--line);border-radius:999px;background:var(--panel);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<header class="top">
+  <div>
+    <p class="tagline"><a href="./" style="color:inherit">Back to the tutor</a> · Practice arena with sample questions</p>
+    <h1>Boss Fight</h1>
+  </div>
+  <p class="xp-total" id="xpTotal">Level 1 · 0 XP</p>
+</header>
+
+<style>
+section{display:flex;flex-direction:column;gap:16px}
+h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:balance}
+.bosses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.boss-card{display:flex;flex-direction:column;gap:6px;padding:0 0 12px;text-align:left;background:var(--panel);border:3px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.boss-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 15%}
+.boss-card span{padding:0 12px}
+.boss-name{font:400 22px/1.1 var(--display);letter-spacing:.04em;padding-top:6px!important}
+.boss-tag{font-size:13px;line-height:1.35;color:var(--muted)}
+.boss-card[aria-checked="true"]{border-color:var(--accent);box-shadow:5px 5px 0 var(--accent);transform:translate(-2px,-2px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 16px;background:var(--panel);border:2px solid var(--line);border-radius:999px;font-weight:500}
+.chip[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cta{padding:14px 22px;background:var(--accent);color:var(--accent-ink);border:3px solid #000;border-radius:10px;box-shadow:4px 4px 0 #000;font:400 24px/1 var(--display);letter-spacing:.06em}
+.cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.ghost{padding:12px 16px;background:transparent;border:2px solid var(--line);border-radius:10px;font-weight:500}
+.note{margin:0;font-size:14px;color:var(--muted);max-width:60ch}
+</style>
+<section id="s-start">
+  <h2 id="h-boss">Pick your boss</h2>
+  <div class="bosses" role="radiogroup" aria-labelledby="h-boss">
+    <button class="boss-card" type="button" role="radio" aria-checked="true" data-boss="empress">
+      <img src="art/empress.jpg" alt="" width="680" height="540">
+      <span class="boss-name">Shadow Empress</span>
+      <span class="boss-tag">Ice and shadow in the Library Arena</span>
+    </button>
+    <button class="boss-card" type="button" role="radio" aria-checked="false" data-boss="titan">
+      <img src="art/titan.jpg" alt="" width="680" height="522">
+      <span class="boss-name">Glitch Titan</span>
+      <span class="boss-tag">System error: unstoppable</span>
+    </button>
+  </div>
+  <h2 id="h-class">Pick your class</h2>
+  <div class="chips" role="radiogroup" aria-labelledby="h-class">
+    <button class="chip" type="button" role="radio" aria-checked="true" data-subject="math">Math</button>
+    <button class="chip" type="button" role="radio" aria-checked="false" data-subject="science">Science</button>
+    <button class="chip" type="button" role="radio" aria-checked="false" data-subject="ela">Language Arts</button>
+    <button class="chip" type="button" role="radio" aria-checked="false" data-subject="civics">Civics</button>
+  </div>
+  <button class="cta" type="button" id="enter">Enter the arena</button>
+  <p class="note">These are sample questions. In the app, the tutor builds each fight from that day's mistakes.</p>
+</section>
+
+<style>
+.page{width:100%;height:auto;border:3px solid #000;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.bar{position:sticky;bottom:0;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 0 14px;background:linear-gradient(transparent,var(--bg) 35%)}
+.bar .cta{flex:1}
+</style>
+<section id="s-intro" hidden>
+  <h2 id="introTitle" tabindex="-1">The boss appears</h2>
+  <img id="introImg" class="page" alt="" width="784" height="1168">
+  <div class="bar">
+    <button class="ghost" type="button" id="backStart">Back</button>
+    <button class="cta" type="button" id="fight">Fight!</button>
+  </div>
+</section>
+
+<style>
+.stage{position:relative;border:3px solid #000;border-radius:10px;overflow:hidden;background:#000}
+.stage img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 20%}
+.stage.hit img{animation:hit .45s}
+.stage.hit::after{content:"";position:absolute;inset:0;background:#fff;animation:flash .45s forwards;pointer-events:none}
+@keyframes hit{20%{transform:translate(-8px,3px) rotate(-1deg)}40%{transform:translate(8px,-3px) rotate(1deg)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,0)}}
+@keyframes flash{from{opacity:.75}to{opacity:0}}
+.taunt{position:absolute;bottom:50px;left:10px;max-width:62%;margin:0;padding:8px 12px;background:#fff;color:#111;border:3px solid #000;border-radius:2px 16px 16px 16px;font:400 19px/1.15 var(--display);letter-spacing:.03em}
+.hud{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.boss-title{white-space:nowrap;font:400 24px/1 var(--display);letter-spacing:.05em;color:#fff;text-shadow:2px 2px 0 #000}
+.hp{display:flex;gap:5px}
+.hp i{width:34px;height:14px;border:2px solid #fff;border-radius:3px;background:var(--boss);transition:background .3s}
+.hp i.gone{background:transparent;border-color:rgba(255,255,255,.4)}
+.hero{display:flex;align-items:center;gap:14px;padding:10px 12px;background:var(--panel);border:2px solid var(--line);border-radius:10px}
+.avatar{width:52px;height:52px;border-radius:50%;border:3px solid var(--accent);object-fit:cover;flex:none}
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat.right{margin-left:auto;align-items:flex-end}
+.label{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.shields{display:flex;gap:9px;padding:3px 4px}
+.shields i{width:15px;height:15px;transform:rotate(45deg);background:var(--accent);border:2px solid var(--accent);border-radius:2px}
+.shields i.gone{background:transparent;border-color:var(--line)}
+.fight-xp{font-weight:700;font-size:20px;line-height:1;font-variant-numeric:tabular-nums}
+.qcard{display:flex;flex-direction:column;gap:14px;padding:18px 16px;background:var(--panel);border:3px solid var(--line);border-radius:10px}
+.round{margin:0;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prompt{margin:0;font:500 19px/1.4 var(--body);letter-spacing:0;text-wrap:pretty}
+.eq{margin:0;font:700 clamp(24px,7vw,30px)/1.2 var(--body);font-variant-numeric:tabular-nums;color:var(--accent)}
+.opts{display:grid;gap:10px}
+.opt{padding:12px 14px;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:8px;line-height:1.35}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.wrong{opacity:.45;text-decoration:line-through}
+.opt.right{border-color:var(--good);color:var(--good);font-weight:700}
+.numform{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.numform label{font-weight:700;font-size:20px}
+.numform input{flex:1;min-width:110px;padding:12px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:8px;font:700 20px/1 var(--body)}
+.numform .cta{font-size:20px;padding:12px 18px}
+.feedback{margin:0;padding:10px 12px;border-left:5px solid var(--line);background:var(--bg);border-radius:0 8px 8px 0}
+.feedback:empty{display:none}
+.feedback.good{border-color:var(--good)}
+.feedback.bad{border-color:var(--bad)}
+.feedback b{display:block}
+</style>
+<section id="s-battle" hidden>
+  <div class="stage" id="stage">
+    <img id="bossImg" alt="" width="680" height="540">
+    <p class="taunt" id="taunt"></p>
+    <div class="hud">
+      <span class="boss-title" id="bossTitle" tabindex="-1"></span>
+      <div class="hp" id="hp" role="img" aria-label="Boss health 3 of 3"></div>
+    </div>
+  </div>
+  <div class="hero">
+    <img class="avatar" id="heroImg" alt="" width="240" height="240">
+    <div class="stat">
+      <span class="label">Shields</span>
+      <div class="shields" id="shields" role="img" aria-label="3 of 3 shields left"></div>
+    </div>
+    <div class="stat right">
+      <span class="label">Fight XP</span>
+      <span class="fight-xp" id="fightXp">0</span>
+    </div>
+  </div>
+  <div class="qcard">
+    <p class="round" id="round"></p>
+    <h2 class="prompt" id="prompt"></h2>
+    <p class="eq" id="eq" hidden></p>
+    <div id="answerArea"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <button class="cta" type="button" id="next" hidden>Next round</button>
+  </div>
+</section>
+
+<style>
+.banner{align-self:flex-start;padding:8px 18px;background:var(--accent);color:var(--accent-ink);border:3px solid #000;box-shadow:5px 5px 0 #000;transform:rotate(-2deg);font-size:clamp(34px,10vw,48px);letter-spacing:.05em}
+.endline{margin:0;max-width:60ch}
+.score{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:14px 16px;background:var(--panel);border:2px solid var(--line);border-radius:10px;font-variant-numeric:tabular-nums}
+.score dt{color:var(--muted)}
+.score dd{margin:0;text-align:right;font-weight:700}
+.score .total{padding-top:8px;border-top:2px solid var(--line);color:var(--ink);font-weight:700}
+</style>
+<section id="s-end" hidden>
+  <h2 class="banner" id="endTitle" tabindex="-1">Boss defeated!</h2>
+  <p class="endline" id="endLine"></p>
+  <dl class="score" id="score"></dl>
+  <img id="endImg" class="page" alt="" width="784" height="1168">
+  <div class="bar">
+    <button class="ghost" type="button" id="change">Change boss</button>
+    <button class="cta" type="button" id="again">Fight again</button>
+  </div>
+</section>
+
+</main>
+<script>
+const M = '−';
+const BOSSES = {
+  empress: {
+    name: 'Shadow Empress', face: 'art/empress.jpg', hero: 'art/hero-empress.jpg',
+    intro: 'art/empress-intro.jpg', win: 'art/empress-win.jpg',
+    introAlt: 'Comic page. A girl in a purple jacket walks into the Library Arena with her books. The Shadow Empress rises and says ice and shadow obey her. The girl says she has studied, she has practiced, and she is ready.',
+    winAlt: 'Comic page. The hero blasts the Shadow Empress with light from an open book. Boss defeated. She cheers while books float around her.',
+    open: 'You dare challenge the Shadow Empress?',
+    hit: ['Impossible. That was correct.', 'My shadows are thinning!', 'No! Not the light of knowledge!'],
+    miss: ['My shadows hold. For now.', 'The ice grows thicker.', 'Darkness wins this round.'],
+    escaped: 'The Shadow Empress slipped back into the stacks.'
+  },
+  titan: {
+    name: 'Glitch Titan', face: 'art/titan.jpg', hero: 'art/hero-titan.jpg',
+    intro: 'art/titan-intro.jpg', win: 'art/titan-win.jpg',
+    introAlt: 'Comic page. A boy in a blue hoodie faces the Glitch Titan, a huge red and black machine, in a neon arena. The Titan fires and says calculate or be deleted. The boy dodges and says knowledge is his superpower.',
+    winAlt: 'Comic page. The hero slices through the Glitch Titan with a glowing blade. The Titan breaks into pixels. You defeated the boss.',
+    open: 'CALCULATE OR BE DELETED.',
+    hit: ['ERROR. ANSWER TOO CORRECT.', 'WARNING. CORE AT 33 PERCENT.', 'SYSTEM FAILURE. DELETING SELF.'],
+    miss: ['SHIELD HIT. RECALCULATE.', 'MISCALCULATION LOGGED.', 'TITAN WINS THIS ROUND.'],
+    escaped: 'The Glitch Titan rebooted and left the arena.'
+  }
+};
+
+// Sample fights: three rounds each, harder each round. type 'num' = typed answer, 'pick' = choose one.
+const FIGHTS = {
+  math: { label: 'Math', rounds: [
+    { skill: 'Two-step equations', q: 'Solve for x.', eq: '3x + 5 = 20', type: 'num', field: 'x =', a: 5,
+      hints: ['Undo in reverse order. What was done to x last?', 'Take 5 from both sides first. Then split what is left into 3 equal parts.'] },
+    { skill: 'Equations with negatives', q: 'Solve for x.', eq: M + '2(x ' + M + ' 4) = 14', type: 'num', field: 'x =', a: -3,
+      hints: ['Two ways in: divide both sides by ' + M + '2 first, or multiply ' + M + '2 into both terms. Pick one and watch the signs.', '14 divided by ' + M + '2 is negative. So x ' + M + ' 4 equals a negative number.'] },
+    { skill: 'Writing an equation from a story', q: 'A game pass costs $12, plus $1.50 for each skin. You spent $27 in all. How many skins did you buy?', type: 'num', field: 'Skins:', a: 10,
+      hints: ['Map it: total = pass + price × skins. Which part comes off first?', 'Take away the $12 pass. How many $1.50 skins fit in what is left?'] }
+  ]},
+  science: { label: 'Science', rounds: [
+    { skill: 'Plant and animal cells', q: 'Which part is found in plant cells but not in animal cells?', type: 'pick', a: 2,
+      options: ['Cell membrane', 'Mitochondria', 'Chloroplast', 'Nucleus'],
+      hints: ['Both kinds of cells have a membrane, a nucleus and mitochondria. Think about where photosynthesis happens.'] },
+    { skill: 'Variables in an experiment', q: 'A scientist tests whether the amount of fertilizer changes how tall plants grow. What is the dependent (outcome) variable?', type: 'pick', a: 0,
+      options: ['Plant height', 'Amount of fertilizer', 'Type of plant', 'Amount of water'],
+      hints: ['The dependent variable is what you measure at the end. The independent variable is what you change on purpose.'] },
+    { skill: 'Punnett squares', q: 'Two pea plants are both Tt. T (tall) is dominant and t (short) is recessive. What is the chance their offspring is short?', type: 'pick', a: 1,
+      options: ['0%', '25%', '50%', '75%'],
+      hints: ['Draw the 2 by 2 square. Each parent passes on T or t. A short plant needs two small letters.'] }
+  ]},
+  ela: { label: 'Language Arts', rounds: [
+    { skill: 'Theme vs. topic', q: 'Which one is a theme, not just a topic?', type: 'pick', a: 1,
+      options: ['Friendship', 'True friends tell you hard truths', 'A boy and his dog', 'The first day of school'],
+      hints: ['A topic is a word or a phrase. A theme is a full message about life.'] },
+    { skill: 'Spotting weak arguments', q: '"Everyone at school has this phone, so it must be the best one." What is the weak spot in this argument?', type: 'pick', a: 2,
+      options: ['It attacks a person instead of the idea', 'It gives too many facts', 'It assumes popular means best', 'It asks a rhetorical question'],
+      hints: ['Ask yourself: does "lots of people do it" prove it is true?'] },
+    { skill: 'Counterclaims', q: 'You are arguing that school should start later. Which sentence is a counterclaim?', type: 'pick', a: 3,
+      options: ['Teens need 8 to 10 hours of sleep a night.', 'Starting later is the best idea ever.', 'In conclusion, school should start later.', 'Some people say a later start would push sports and jobs too late into the evening.'],
+      hints: ['A counterclaim is what the other side would say.'] }
+  ]},
+  civics: { label: 'Civics', rounds: [
+    { skill: 'The three branches', q: 'Which branch of the U.S. government makes the laws?', type: 'pick', a: 0,
+      options: ['Legislative', 'Executive', 'Judicial', 'State governments'],
+      hints: ['Think of the word "legislate." Congress belongs to this branch.'] },
+    { skill: 'Enlightenment thinkers', q: 'Which Enlightenment thinker is known for the idea of separation of powers?', type: 'pick', a: 3,
+      options: ['John Locke', 'Thomas Paine', 'King John', 'Montesquieu'],
+      hints: ['Locke is natural rights and the social contract. This thinker wrote about splitting power into branches.'] },
+    { skill: 'Checks and balances', q: 'The President vetoes a bill. Congress overrides the veto with a two-thirds vote. Which principle does this show?', type: 'pick', a: 2,
+      options: ['Federalism', 'Rule of law', 'Checks and balances', 'Due process'],
+      hints: ['One branch is limiting the power of another branch.'] }
+  ]}
+};
+
+const XP = { first: 15, clear: 10, boss: 25 };
+
+function parseNum(raw) {
+  let s = String(raw).replace(/[−–—]/g, '-').replace(/[$,\s]/g, '').replace(/^[a-z]+=/i, '').replace(/[a-z]+$/i, '');
+  if (s === '') return null;
+  const f = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if (f) { const d = Number(f[2]); return d === 0 ? null : Number(f[1]) / d; }
+  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  return Number(s);
+}
+
+const $ = id => document.getElementById(id);
+const screens = ['start', 'intro', 'battle', 'end'];
+let bossKey = 'empress', subject = 'math', st = null;
+
+const KEY = 'papt-bossfight-v1';
+function loadXp() { try { return Number(JSON.parse(localStorage.getItem(KEY) || '{}').xp) || 0; } catch (e) { return 0; } }
+function saveXp(n) { try { localStorage.setItem(KEY, JSON.stringify({ xp: n })); } catch (e) {} }
+let totalXp = loadXp();
+function paintTotal() { $('xpTotal').textContent = 'Level ' + (Math.floor(totalXp / 100) + 1) + ' · ' + totalXp + ' XP'; }
+
+function show(name, focusId) {
+  screens.forEach(s => { $('s-' + s).hidden = s !== name; });
+  window.scrollTo(0, 0);
+  if (focusId) $(focusId).focus({ preventScroll: true });
+}
+
+function pickRadio(group, el) {
+  group.querySelectorAll('[role="radio"]').forEach(b => b.setAttribute('aria-checked', String(b === el)));
+}
+document.querySelectorAll('.boss-card').forEach(b => b.addEventListener('click', () => {
+  pickRadio(b.parentElement, b);
+  bossKey = b.dataset.boss;
+  document.documentElement.dataset.boss = bossKey;
+}));
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  pickRadio(b.parentElement, b);
+  subject = b.dataset.subject;
+}));
+
+$('enter').addEventListener('click', () => {
+  const boss = BOSSES[bossKey];
+  $('introTitle').textContent = boss.name + ' appears';
+  $('introImg').src = boss.intro;
+  $('introImg').alt = boss.introAlt;
+  show('intro', 'introTitle');
+});
+$('backStart').addEventListener('click', () => show('start'));
+$('change').addEventListener('click', () => show('start'));
+$('fight').addEventListener('click', startFight);
+$('again').addEventListener('click', startFight);
+
+function pips(el, total, left, noun) {
+  el.textContent = '';
+  for (let i = 0; i < total; i++) {
+    const p = document.createElement('i');
+    if (i >= left) p.className = 'gone';
+    el.appendChild(p);
+  }
+  el.setAttribute('aria-label', noun === 'hp' ? 'Boss health ' + left + ' of ' + total : left + ' of ' + total + ' shields left');
+}
+
+function startFight() {
+  const boss = BOSSES[bossKey];
+  st = { round: 0, hp: 3, shields: 3, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
+  $('bossImg').src = boss.face;
+  $('bossImg').alt = boss.name;
+  $('heroImg').src = boss.hero;
+  $('bossTitle').textContent = boss.name;
+  $('taunt').textContent = boss.open;
+  $('fightXp').textContent = '0';
+  pips($('hp'), 3, 3, 'hp');
+  pips($('shields'), 3, 3, 'shields');
+  renderRound();
+  show('battle', 'bossTitle');
+}
+
+function setFeedback(kind, head, body) {
+  const f = $('feedback');
+  f.className = 'feedback' + (kind ? ' ' + kind : '');
+  f.textContent = '';
+  if (!head) return;
+  const b = document.createElement('b');
+  b.textContent = head;
+  f.appendChild(b);
+  if (body) f.appendChild(document.createTextNode(body));
+}
+
+function renderRound() {
+  const r = FIGHTS[subject].rounds[st.round];
+  st.tries = 0;
+  $('round').textContent = 'Round ' + (st.round + 1) + ' of 3 · ' + r.skill;
+  $('prompt').textContent = r.q;
+  $('eq').hidden = !r.eq;
+  $('eq').textContent = r.eq || '';
+  $('next').hidden = true;
+  setFeedback('', '', '');
+  const area = $('answerArea');
+  area.textContent = '';
+  if (r.type === 'pick') {
+    const box = document.createElement('div');
+    box.className = 'opts';
+    r.options.forEach((text, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.textContent = text;
+      b.addEventListener('click', () => {
+        if (i === r.a) { b.classList.add('right'); correct(); }
+        else { b.classList.add('wrong'); b.disabled = true; wrong(); }
+      });
+      box.appendChild(b);
+    });
+    area.appendChild(box);
+  } else {
+    const form = document.createElement('form');
+    form.className = 'numform';
+    form.noValidate = true;
+    const label = document.createElement('label');
+    label.htmlFor = 'ans';
+    label.textContent = r.field;
+    const input = document.createElement('input');
+    input.id = 'ans';
+    input.name = 'ans';
+    input.type = 'text';
+    input.autocomplete = 'off';
+    input.setAttribute('autocapitalize', 'off');
+    input.setAttribute('autocorrect', 'off');
+    input.setAttribute('enterkeyhint', 'go');
+    const go = document.createElement('button');
+    go.type = 'submit';
+    go.className = 'cta';
+    go.textContent = 'Attack';
+    form.append(label, input, go);
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (st.done || !$('next').hidden) return;
+      const v = parseNum(input.value);
+      if (v === null) { setFeedback('', 'Type a number.', 'For example 7, -2.5 or 3/4.'); return; }
+      if (Math.abs(v - r.a) < 1e-9) correct(); else { wrong(); input.select(); }
+    });
+    area.appendChild(form);
+  }
+}
+
+function lockAnswers() {
+  $('answerArea').querySelectorAll('button, input').forEach(el => { el.disabled = true; });
+}
+
+function correct() {
+  const boss = BOSSES[bossKey];
+  const first = st.tries === 0;
+  const gain = first ? XP.first : XP.clear;
+  if (first) st.firsts++; else st.clears++;
+  st.xp += gain;
+  st.hp--;
+  lockAnswers();
+  $('fightXp').textContent = String(st.xp);
+  pips($('hp'), 3, st.hp, 'hp');
+  $('taunt').textContent = boss.hit[st.round];
+  const stage = $('stage');
+  stage.classList.remove('hit');
+  void stage.offsetWidth;
+  stage.classList.add('hit');
+  setFeedback('good', first ? 'First-Try Clear! +' + gain + ' XP' : 'Cleared. +' + gain + ' XP', first ? 'No fixes needed. That is the goal.' : 'You found it after the hint.');
+  const next = $('next');
+  if (st.hp === 0) { st.done = true; st.won = true; next.textContent = 'Finish the fight'; }
+  else next.textContent = 'Next round';
+  next.hidden = false;
+  next.focus({ preventScroll: true });
+}
+
+function wrong() {
+  const boss = BOSSES[bossKey];
+  const r = FIGHTS[subject].rounds[st.round];
+  if (!st.missed.includes(r.skill)) st.missed.push(r.skill);
+  st.shields--;
+  pips($('shields'), 3, st.shields, 'shields');
+  $('taunt').textContent = boss.miss[Math.min(2 - st.shields, boss.miss.length - 1)];
+  if (st.shields === 0) {
+    st.done = true;
+    lockAnswers();
+    setFeedback('bad', 'Out of shields.', 'The boss gets away this time. Every miss is a respawn, not a game over.');
+    const next = $('next');
+    next.textContent = 'Continue';
+    next.hidden = false;
+    next.focus({ preventScroll: true });
+    return;
+  }
+  const hint = r.hints[Math.min(st.tries, r.hints.length - 1)];
+  st.tries++;
+  setFeedback('bad', 'Shield down. Try again.', 'Hint: ' + hint);
+}
+
+$('next').addEventListener('click', () => {
+  if (st.done) { endFight(); return; }
+  st.round++;
+  renderRound();
+});
+
+function row(dl, label, value, cls) {
+  const dt = document.createElement('dt');
+  const dd = document.createElement('dd');
+  dt.textContent = label;
+  dd.textContent = value;
+  if (cls) { dt.className = cls; dd.className = cls; }
+  dl.append(dt, dd);
+}
+
+function endFight() {
+  const boss = BOSSES[bossKey];
+  const bonus = st.won ? XP.boss : 0;
+  const total = st.xp + bonus;
+  totalXp += total;
+  saveXp(totalXp);
+  paintTotal();
+  const dl = $('score');
+  dl.textContent = '';
+  row(dl, 'First-Try Clears: ' + st.firsts + ' × ' + XP.first, '+' + st.firsts * XP.first);
+  row(dl, 'Clears after a hint: ' + st.clears + ' × ' + XP.clear, '+' + st.clears * XP.clear);
+  if (st.won) row(dl, 'Boss defeated', '+' + XP.boss);
+  row(dl, 'Fight total', '+' + total + ' XP', 'total');
+  const img = $('endImg');
+  if (st.won) {
+    $('endTitle').textContent = 'Boss defeated!';
+    $('endLine').textContent = boss.name + ' is down. ' + st.firsts + ' of 3 rounds cleared on the first try.' + (st.missed.length ? ' Back in your next checkup: ' + st.missed.join(', ') + '.' : '');
+    img.src = boss.win;
+    img.alt = boss.winAlt;
+    img.hidden = false;
+    $('again').textContent = 'Fight again';
+  } else {
+    $('endTitle').textContent = 'The boss got away';
+    $('endLine').textContent = boss.escaped + ' Rematch list: ' + st.missed.join(', ') + '.';
+    img.hidden = true;
+    img.removeAttribute('src');
+    $('again').textContent = 'Rematch';
+  }
+  show('end', 'endTitle');
+}
+
+paintTotal();
+</script>
+</body>
+</html>

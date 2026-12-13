@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PAPT Tutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#120a24; --panel:#1d1238; --ink:#f6f1ff; --muted:#b9a9dc; --line:#3f2c70;
+  --accent:#f5c542; --accent-ink:#231500; --boss:#b06bff; --good:#5fe3a1; --bad:#ff7d8c;
+  --display:"Bangers","Impact","Arial Narrow Bold",sans-serif;
+  --body:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(900px 420px at 50% -80px,color-mix(in srgb,var(--boss) 24%,transparent),transparent),var(--bg);background-color:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 28px;display:flex;flex-direction:column;gap:16px;min-height:100%}
+h1{margin:0;font:400 clamp(34px,9vw,46px)/1 var(--display);letter-spacing:.03em;color:var(--accent);text-shadow:3px 3px 0 #000}
+h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
+p{margin:0}
+.muted{color:var(--muted);font-size:14px}
+.card{display:flex;flex-direction:column;gap:14px;padding:18px 16px;background:var(--panel);border:3px solid var(--line);border-radius:10px}
+label{display:flex;flex-direction:column;gap:5px;font-weight:500;font-size:14px}
+input,select,textarea{padding:11px 12px;background:var(--bg);border:2px solid var(--line);border-radius:8px;font-size:16px;width:100%}
+textarea{resize:vertical;min-height:46px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.cta{padding:12px 20px;background:var(--accent);color:var(--accent-ink);border:3px solid #000;border-radius:10px;box-shadow:4px 4px 0 #000;font:400 22px/1 var(--display);letter-spacing:.06em}
+.cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.cta:disabled{opacity:.5;cursor:default}
+.ghost{padding:10px 14px;background:transparent;border:2px solid var(--line);border-radius:10px;font-weight:500}
+a.ghost{color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.error{padding:10px 12px;border-left:5px solid var(--bad);background:var(--bg);border-radius:0 8px 8px 0}
+.error:empty{display:none}
+.check{flex-direction:row;align-items:center;gap:10px;font-weight:400}
+.check input{width:20px;height:20px;flex:none}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.who{display:flex;flex-direction:column;gap:2px}
+.ai-tag{font-size:13px;color:var(--muted)}
+.pill{padding:6px 12px;border:2px solid var(--line);border-radius:999px;background:var(--panel);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.log{display:flex;flex-direction:column;gap:12px;flex:1;min-height:220px}
+.msg{max-width:88%;padding:11px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.tutor{align-self:flex-start;background:var(--panel);border:2px solid var(--line);border-top-left-radius:3px}
+.msg.kid{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-top-right-radius:3px}
+.msg.note{align-self:center;max-width:100%;background:transparent;border:2px dashed var(--line);color:var(--muted);font-size:14px;text-align:center}
+.msg.alert{align-self:stretch;max-width:100%;background:#3a0f18;border:3px solid var(--bad);font-weight:700;text-align:center}
+.msg img{display:block;max-width:220px;max-height:220px;border-radius:8px;margin-top:8px;border:2px solid #000}
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.starts{grid-template-columns:1fr}}
+.start{display:flex;flex-direction:column;gap:4px;padding:14px;text-align:left;background:var(--panel);border:3px solid var(--line);border-radius:10px}
+.start b{font:400 21px/1.1 var(--display);letter-spacing:.04em;color:var(--accent)}
+.start span{font-size:14px;color:var(--muted)}
+.composer{position:sticky;bottom:0;display:flex;flex-direction:column;gap:8px;padding:12px 0 4px;background:linear-gradient(transparent,var(--bg) 22%)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumb{position:relative}
+.thumb img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:2px solid var(--line)}
+.thumb button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:2px solid #000;background:var(--bad);color:#000;font-weight:700;line-height:1;padding:0}
+.send-row{display:flex;gap:8px;align-items:flex-end}
+.send-row textarea{flex:1}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+dialog{background:var(--panel);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:18px;max-width:360px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- 1. Connect: the parent links this device to the relay -->
+<section id="s-connect" class="card" hidden>
+  <h1>PAPT Tutor</h1>
+  <p>A parent sets this up once on each device.</p>
+  <form id="connectForm" class="card" style="padding:0;border:0">
+    <label>Relay address
+      <input id="relay" type="url" inputmode="url" placeholder="https://papt-relay.your-name.workers.dev" autocomplete="off" required>
+    </label>
+    <label>Family code
+      <input id="code" type="password" autocomplete="off" required>
+    </label>
+    <p class="error" id="connectError" role="alert"></p>
+    <button class="cta" type="submit" id="connectBtn">Connect</button>
+  </form>
+  <p class="muted">The relay address and family code come from the parent's setup. Without them the tutor stays locked.</p>
+</section>
+
+<!-- 2. Parent setup -->
+<section id="s-setup" hidden>
+  <div class="card">
+    <h2 id="setupTitle" tabindex="-1">Parent setup</h2>
+    <p class="muted">This tells the tutor who it is teaching. Use a nickname only. No full name, school name, address or birthday.</p>
+    <form id="setupForm" class="card" style="padding:0;border:0">
+      <div class="grid2">
+        <label>His nickname <input id="p-nickname" maxlength="30" required></label>
+        <label>Tutor's name (he can change it) <input id="p-tutorName" maxlength="30" value="Genie" required></label>
+        <label>Math class
+          <select id="p-math"><option>Grade 7 Math</option><option>Grade 7 Math Advanced</option><option>Grade 7 Accelerated</option><option>Algebra 1 Honors (GEM)</option><option>Not sure</option></select>
+        </label>
+        <label>Science class
+          <select id="p-science"><option>Life Science</option><option>Life Science Advanced</option><option>Other or not sure</option></select>
+        </label>
+        <label>Language arts class
+          <select id="p-ela"><option>Language Arts 2</option><option>Language Arts 2 Advanced</option><option>Other or not sure</option></select>
+        </label>
+        <label>Social studies class
+          <select id="p-civics"><option>Civics</option><option>Civics Advanced</option><option>Other or not sure</option></select>
+        </label>
+      </div>
+      <label>Electives <input id="p-electives" maxlength="120" placeholder="PE, Spanish"></label>
+      <label>Favorite games, shows, sports, hobbies <textarea id="p-interests" maxlength="500" rows="2"></textarea></label>
+      <div class="grid2">
+        <label>He likes to work
+          <select id="p-works"><option>Both in his head and on paper</option><option>Mostly in his head</option><option>Mostly on paper</option></select>
+        </label>
+        <label>What bores him <input id="p-bores" maxlength="200"></label>
+      </div>
+      <label>What frustrates him or makes him shut down <input id="p-frustrates" maxlength="200"></label>
+      <label>Coach notes for the tutor <textarea id="p-notes" maxlength="600" rows="3" placeholder="Lead with a win. Push harder on fractions."></textarea></label>
+      <label class="check"><input type="checkbox" id="p-testArmor"> His teacher takes points off on tests for using a different method</label>
+      <div class="grid2" id="pinFields">
+        <label>Parent PIN (4 to 8 digits) <input id="pin1" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
+        <label>PIN again <input id="pin2" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
+      </div>
+      <p class="muted" id="pinHelp">The PIN opens this parent screen later. It is saved on this device only.</p>
+      <p class="error" id="setupError" role="alert"></p>
+      <div class="row">
+        <button class="cta" type="submit" id="setupBtn">Save and unlock the tutor</button>
+        <button class="ghost" type="button" id="setupCancel" hidden>Back to the tutor</button>
+      </div>
+    </form>
+  </div>
+  <div class="card" id="parentExtras" hidden>
+    <h2>This device</h2>
+    <p class="muted" id="statusLine"></p>
+    <div class="row"><button class="ghost" type="button" id="disconnect">Disconnect this device</button></div>
+  </div>
+</section>
+
+<!-- 3. The tutor -->
+<section id="s-home" hidden style="display:flex;flex-direction:column;gap:14px;flex:1">
+  <header class="top">
+    <div class="who">
+      <h1 id="tutorName" tabindex="-1">Genie</h1>
+      <span class="ai-tag">An AI tutor, not a person. Your parent gets a summary of each session.</span>
+    </div>
+    <div class="row">
+      <span class="pill" id="xp">Level 1 · 0 XP</span>
+      <button class="ghost" type="button" id="parentBtn">Parent</button>
+    </div>
+  </header>
+
+  <div class="starts" id="starts">
+    <button class="start" type="button" data-start="Check my work! I finished my homework and I'm sending a photo."><b>Check my work</b><span>Send a photo of homework you already did</span></button>
+    <button class="start" type="button" data-start="I'm stuck on my homework."><b>I'm stuck</b><span>Get a hint, not the answer</span></button>
+    <button class="start" type="button" data-start="I didn't get something from class. Can you teach it to me?"><b>Learn it</b><span>Something from class didn't click</span></button>
+  </div>
+
+  <div class="log" id="log" aria-live="polite"></div>
+
+  <div class="composer">
+    <div class="thumbs" id="thumbs"></div>
+    <p class="error" id="chatError" role="alert"></p>
+    <div class="send-row">
+      <textarea id="text" rows="1" maxlength="4000" placeholder="Type here..." aria-label="Message to your tutor"></textarea>
+      <button class="cta" type="button" id="send">Send</button>
+    </div>
+    <div class="tools">
+      <div class="row">
+        <button class="ghost" type="button" id="photoBtn">Add a photo</button>
+        <button class="ghost" type="button" id="snapBtn" hidden>Snap my screen</button>
+        <input type="file" id="photoInput" accept="image/*" multiple hidden>
+      </div>
+      <div class="row">
+        <a class="ghost" href="bossfight.html" style="text-decoration:none">Boss Fight arena</a>
+        <button class="ghost" type="button" id="doneBtn">Done for today</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="pinDialog">
+  <form method="dialog" id="pinForm" style="display:flex;flex-direction:column;gap:12px">
+    <h2>Parent PIN</h2>
+    <label>PIN <input id="pinEntry" type="password" inputmode="numeric" autocomplete="off"></label>
+    <p class="error" id="pinError" role="alert"></p>
+    <div class="row"><button class="cta" type="submit" value="ok">Open</button><button class="ghost" type="button" id="pinCancel">Cancel</button></div>
+  </form>
+</dialog>
+
+</main>
+<script>
+'use strict';
+const KEY = 'papt-app-v1';
+const $ = id => document.getElementById(id);
+const FIELDS = ['nickname', 'tutorName', 'math', 'science', 'ela', 'civics', 'electives', 'interests', 'works', 'bores', 'frustrates', 'notes'];
+
+let store = load();            // { relay, code, pinHash, state }
+let server = { data: false, limits: false, model: '' };
+let state = null;              // tutor's memory of him: { profile, xp, sessions, mistakes, strategies }
+let chat = [];                 // [{ role:'user'|'assistant', text, images:[{media_type,data,url}] }]
+let pending = [];              // photos waiting to be sent
+let startedAt = 0;
+let busy = false;
+
+function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private mode: works until the tab closes */ } }
+
+function show(name, focusId) {
+  for (const s of ['connect', 'setup', 'home']) $('s-' + s).hidden = s !== name;
+  window.scrollTo(0, 0);
+  if (focusId) $(focusId).focus({ preventScroll: true });
+}
+
+async function api(path, opts = {}) {
+  let res;
+  try {
+    res = await fetch(store.relay + path, {
+      method: opts.method || 'GET',
+      headers: Object.assign({ 'x-family-code': store.code }, opts.body ? { 'content-type': 'application/json' } : {}),
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+  } catch (e) {
+    throw new Error('Could not reach the relay. Check the internet connection and the relay address.');
+  }
+  let data = null;
+  try { data = await res.json(); } catch (e) { /* not JSON */ }
+  if (!res.ok) {
+    const err = new Error((data && data.error) || ('The relay answered with error ' + res.status + '.'));
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('papt:' + text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ---------------------------------------------------------------- connect
+$('connectForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('connectError').textContent = '';
+  let relay = $('relay').value.trim().replace(/\/+$/, '');
+  if (!/^https:\/\//.test(relay)) { $('connectError').textContent = 'The relay address has to start with https://'; return; }
+  store.relay = relay;
+  store.code = $('code').value;
+  $('connectBtn').disabled = true;
+  try {
+    await start();
+    save();
+  } catch (err) {
+    $('connectError').textContent = err.message;
+    store.code = '';
+  } finally {
+    $('connectBtn').disabled = false;
+  }
+});
+
+async function start() {
+  server = await api('/ping');
+  if (server.data) {
+    const got = await api('/state');
+    state = got.state;
+  } else {
+    state = store.state || null;
+  }
+  if (!store.pinHash || !state || !state.profile || !state.profile.nickname) openSetup(true);
+  else openHome();
+}
+
+// ---------------------------------------------------------------- parent setup
+function openSetup(first) {
+  const p = (state && state.profile) || {};
+  for (const f of FIELDS) if (p[f]) $('p-' + f).value = p[f];
+  $('p-testArmor').checked = Boolean(p.testArmor);
+  $('pin1').value = ''; $('pin2').value = '';
+  const needPin = !store.pinHash;
+  $('pin1').required = needPin; $('pin2').required = needPin;
+  $('pinHelp').textContent = needPin ? 'The PIN opens this parent screen later. It is saved on this device only.' : 'Leave the PIN boxes empty to keep the current PIN.';
+  $('setupBtn').textContent = first ? 'Save and unlock the tutor' : 'Save';
+  $('setupCancel').hidden = first;
+  $('parentExtras').hidden = first;
+  $('statusLine').textContent = 'Saving results to your private data repo: ' + (server.data ? 'on' : 'off (results stay on this device)') +
+    '. Daily message limit and wrong-code lockout: ' + (server.limits ? 'on' : 'off') + '. Model: ' + (server.model || 'unknown') + '.';
+  $('setupError').textContent = '';
+  show('setup', 'setupTitle');
+}
+
+$('setupForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('setupError').textContent = '';
+  const a = $('pin1').value, b = $('pin2').value;
+  if (a || b || !store.pinHash) {
+    if (!/^[0-9]{4,8}$/.test(a)) { $('setupError').textContent = 'The PIN has to be 4 to 8 digits.'; return; }
+    if (a !== b) { $('setupError').textContent = 'The two PINs do not match.'; return; }
+  }
+  const profile = {};
+  for (const f of FIELDS) profile[f] = $('p-' + f).value.trim();
+  profile.testArmor = $('p-testArmor').checked;
+  $('setupBtn').disabled = true;
+  try {
+    if (server.data) {
+      state = (await api('/state', { method: 'PUT', body: { profile } })).state;
+    } else {
+      state = Object.assign({ xp: 0, sessions: 0, mistakes: [], strategies: [] }, state || {}, { profile });
+      store.state = state;
+    }
+    if (a) store.pinHash = await sha256(a);
+    save();
+    openHome();
+  } catch (err) {
+    $('setupError').textContent = err.message;
+  } finally {
+    $('setupBtn').disabled = false;
+  }
+});
+
+$('setupCancel').addEventListener('click', openHome);
+$('disconnect').addEventListener('click', () => {
+  store = {};
+  try { localStorage.removeItem(KEY); } catch (e) { /* nothing saved */ }
+  chat = []; pending = []; state = null;
+  $('code').value = '';
+  show('connect');
+});
+
+$('parentBtn').addEventListener('click', () => {
+  $('pinEntry').value = ''; $('pinError').textContent = '';
+  $('pinDialog').showModal();
+});
+$('pinCancel').addEventListener('click', () => $('pinDialog').close());
+$('pinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if ((await sha256($('pinEntry').value)) === store.pinHash) { $('pinDialog').close(); openSetup(false); }
+  else $('pinError').textContent = 'That is not the PIN.';
+});
+
+// ---------------------------------------------------------------- the tutor
+function paintXp() {
+  const xp = (state && state.xp) || 0;
+  $('xp').textContent = 'Level ' + (Math.floor(xp / 100) + 1) + ' · ' + xp + ' XP';
+}
+
+function openHome() {
+  $('tutorName').textContent = (state.profile.tutorName || 'Genie');
+  paintXp();
+  $('snapBtn').hidden = !(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) || /Android|iPhone|iPad/i.test(navigator.userAgent);
+  renderLog();
+  show('home');
+}
+
+function bubble(kind, text, images) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + kind;
+  div.textContent = text || '';
+  for (const im of images || []) {
+    const img = document.createElement('img');
+    img.src = im.url; img.alt = 'Photo you sent';
+    div.appendChild(img);
+  }
+  $('log').appendChild(div);
+  div.scrollIntoView({ block: 'end' });
+  return div;
+}
+
+function renderLog() {
+  $('log').textContent = '';
+  $('starts').hidden = chat.length > 0;
+  for (const m of chat) bubble(m.kind || (m.role === 'user' ? 'kid' : 'tutor'), m.text, m.images);
+}
+
+function payloadMessages() {
+  // Photos are only re-sent for the two most recent photo messages, to keep each request small.
+  const withPhotos = chat.map((m, i) => (m.role === 'user' && m.images && m.images.length ? i : -1)).filter(i => i >= 0).slice(-2);
+  return chat.filter(m => m.role === 'user' || m.role === 'assistant').map((m, i0) => {
+    const i = chat.indexOf(m);
+    const parts = [];
+    if (m.text) parts.push({ type: 'text', text: m.text });
+    if (m.images && m.images.length) {
+      if (withPhotos.includes(i)) for (const im of m.images) parts.push({ type: 'image', media_type: im.media_type, data: im.data });
+      else parts.push({ type: 'text', text: '[homework photo sent earlier]' });
+    }
+    return { role: m.role, content: parts };
+  });
+}
+
+async function send(textOverride) {
+  if (busy) return;
+  const text = (textOverride !== undefined ? textOverride : $('text').value).trim();
+  if (!text && !pending.length) return;
+  $('chatError').textContent = '';
+  if (!startedAt) startedAt = Date.now();
+  chat.push({ role: 'user', text: text || 'Here is my work.', images: pending });
+  pending = []; paintThumbs();
+  $('text').value = '';
+  renderLog();
+  busy = true; $('send').disabled = true;
+  const typing = bubble('tutor', '...');
+  try {
+    const body = { messages: payloadMessages() };
+    if (!server.data) body.state = state;
+    const out = await api('/chat', { method: 'POST', body });
+    chat.push({ role: 'assistant', text: out.reply });
+    if (out.flagged) chat.push({ role: 'note', kind: 'alert', text: 'Please go talk to your parent right now. They want to help.' });
+  } catch (err) {
+    chat.pop();                                   // give the message back so nothing is lost
+    $('text').value = text;
+    $('chatError').textContent = err.message;
+    if (err.status === 401) { store.code = ''; save(); show('connect'); $('connectError').textContent = 'The family code was not accepted. Ask your parent.'; }
+  } finally {
+    typing.remove();
+    busy = false; $('send').disabled = false;
+    renderLog();
+  }
+}
+
+$('send').addEventListener('click', () => send());
+$('text').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+});
+document.querySelectorAll('.start').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.start.startsWith('Check my work') && !pending.length) { $('text').value = b.dataset.start; $('photoInput').click(); return; }
+  send(b.dataset.start);
+}));
+
+// ---------------------------------------------------------------- photos and screen snaps
+function paintThumbs() {
+  const box = $('thumbs');
+  box.textContent = '';
+  pending.forEach((im, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'thumb';
+    const img = document.createElement('img');
+    img.src = im.url; img.alt = 'Photo ready to send';
+    const x = document.createElement('button');
+    x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove this photo');
+    x.addEventListener('click', () => { pending.splice(i, 1); paintThumbs(); });
+    wrap.append(img, x);
+    box.appendChild(wrap);
+  });
+}
+
+function shrink(source, w, h) {
+  // Redrawing the picture also drops its hidden data, such as where it was taken.
+  const scale = Math.min(1, 1600 / Math.max(w, h));
+  const c = document.createElement('canvas');
+  c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+  c.getContext('2d').drawImage(source, 0, 0, c.width, c.height);
+  const url = c.toDataURL('image/jpeg', 0.85);
+  return { media_type: 'image/jpeg', data: url.split(',')[1], url };
+}
+
+function addPhoto(item) {
+  if (pending.length >= 3) { $('chatError').textContent = 'Send at most 3 photos at a time.'; return; }
+  pending.push(item); paintThumbs();
+}
+
+$('photoBtn').addEventListener('click', () => $('photoInput').click());
+$('photoInput').addEventListener('change', async () => {
+  $('chatError').textContent = '';
+  for (const file of Array.from($('photoInput').files).slice(0, 3)) {
+    try {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      await new Promise((ok, bad) => { img.onload = ok; img.onerror = bad; img.src = url; });
+      addPhoto(shrink(img, img.naturalWidth, img.naturalHeight));
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      $('chatError').textContent = 'That photo could not be opened. Try a JPG or PNG.';
+    }
+  }
+  $('photoInput').value = '';
+});
+
+$('snapBtn').addEventListener('click', async () => {
+  $('chatError').textContent = '';
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+    const video = document.createElement('video');
+    video.srcObject = stream; video.muted = true;
+    await video.play();
+    await new Promise(ok => setTimeout(ok, 250));
+    addPhoto(shrink(video, video.videoWidth, video.videoHeight));
+  } catch (e) {
+    if (e && e.name !== 'NotAllowedError') $('chatError').textContent = 'The screen snap did not work. Use "Add a photo" instead.';
+  } finally {
+    if (stream) stream.getTracks().forEach(t => t.stop());
+  }
+});
+
+// ---------------------------------------------------------------- done for today
+$('doneBtn').addEventListener('click', async () => {
+  if (busy) return;
+  if (!chat.some(m => m.role === 'user')) { $('chatError').textContent = 'Nothing to save yet.'; return; }
+  $('chatError').textContent = '';
+  busy = true; $('doneBtn').disabled = true; $('send').disabled = true;
+  const note = bubble('note', 'Saving your session...');
+  try {
+    const body = { messages: payloadMessages(), minutes: Math.max(1, Math.round((Date.now() - startedAt) / 60000)) };
+    if (!server.data) body.state = state;
+    const out = await api('/wrapup', { method: 'POST', body });
+    const r = out.record;
+    if (out.saved) {
+      state = (await api('/state')).state || state;
+    } else {
+      state.xp = (state.xp || 0) + r.xp;
+      state.sessions = (state.sessions || 0) + 1;
+      state.mistakes = (state.mistakes || []).concat(r.mistakes).slice(-60);
+      state.strategies = (state.strategies || []).concat(r.strategies).slice(-40);
+      store.state = state; save();
+    }
+    chat = [{ role: 'note', kind: 'note', text: 'Session saved. +' + r.xp + ' XP. ' + r.summary + ' See you next time!' }];
+    startedAt = 0;
+    paintXp();
+  } catch (err) {
+    $('chatError').textContent = err.message;
+  } finally {
+    note.remove();
+    busy = false; $('doneBtn').disabled = false; $('send').disabled = false;
+    renderLog();
+    $('starts').hidden = false;
+  }
+});
+
+window.addEventListener('beforeunload', e => {
+  if (chat.some(m => m.role === 'user')) { e.preventDefault(); e.returnValue = ''; }
+});
+
+// ---------------------------------------------------------------- boot
+(async function boot() {
+  if (store.relay && store.code) {
+    try { await start(); return; }
+    catch (err) { $('connectError').textContent = err.message; }
+  }
+  if (store.relay) $('relay').value = store.relay;
+  show('connect');
+})();
+</script>
+</body>
+</html>
