@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPT Prayers</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#120a24">
+<link rel="icon" href="art/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Serif+Hebrew:wght@400;600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#120a24; --panel:#1d1238; --panel2:#251747; --ink:#f6f1ff; --muted:#b9a9dc; --line:#3f2c70;
+  --accent:#f5c542; --accent-ink:#231500; --boss:#b06bff; --good:#5fe3a1; --cyan:#2ee6d6; --pink:#ff3d8b;
+  --display:"Bangers","Impact","Haettenschweiler","Arial Narrow Bold",sans-serif;
+  --body:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(900px 420px at 50% -80px,color-mix(in srgb,var(--boss) 26%,transparent),transparent),var(--bg);background-color:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tagline{margin:0;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tagline a{color:inherit}
+h1{margin:0;font:400 clamp(44px,11vw,64px)/.95 var(--display);letter-spacing:.03em;color:var(--accent);text-shadow:3px 3px 0 #000}
+h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
+.note{margin:0;font-size:14px;color:var(--muted)}
+.ghost{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;background:transparent;border:2px solid var(--line);border-radius:10px;font-weight:500;color:var(--ink);text-decoration:none}
+.ghost:hover{border-color:var(--accent)}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:var(--accent);color:var(--accent-ink);border:3px solid #000;border-radius:10px;box-shadow:4px 4px 0 #000;font:400 21px/1 var(--display);letter-spacing:.06em;text-decoration:none}
+.cta.alt{background:var(--cyan);color:#00221f}
+.cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tab{padding:12px 6px;border:2px solid var(--line);border-radius:12px;background:var(--panel);font:400 20px/1 var(--display);letter-spacing:.05em;color:var(--ink)}
+.tab small{display:block;margin-top:4px;font:500 11px/1.2 var(--body);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:#000;box-shadow:3px 3px 0 #000}
+.tab[aria-selected="true"] small{color:var(--accent-ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{padding:6px 14px;border:2px solid var(--line);border-radius:999px;background:transparent;font-size:14px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--cyan);color:#00221f;border-color:#000}
+.group{display:flex;flex-direction:column;gap:10px}
+.group h2{color:var(--accent);text-shadow:2px 2px 0 #000}
+details.p{background:var(--panel);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+details.p[open]{border-color:var(--cyan)}
+details.p summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:700;font-size:17px}
+details.p summary::-webkit-details-marker{display:none}
+details.p summary::after{content:"+";font:400 26px/1 var(--display);color:var(--cyan)}
+details.p[open] summary::after{content:"–"}
+summary .he-t{font:600 18px/1.2 "Noto Serif Hebrew",serif;color:var(--muted);direction:rtl}
+.pb{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.when{margin:0;font-size:14px;color:var(--cyan)}
+.text{margin:0;font-size:18px;line-height:1.65;white-space:pre-line}
+.ln{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:var(--panel2);border-radius:12px}
+.ln .lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+.heb{margin:0;direction:rtl;text-align:right;font:400 clamp(22px,5.4vw,28px)/1.9 "Noto Serif Hebrew","SBL Hebrew","Ezra SIL","Times New Roman",serif;color:var(--ink)}
+.tr{margin:0;font-style:italic;color:#e6dbff;font-size:16px}
+.en{margin:0;color:var(--muted);font-size:15px}
+.note{margin:0;font-size:14px;color:var(--muted)}
+.tip{padding:10px 12px;border-left:4px solid var(--accent);background:#0e0820;border-radius:8px;font-size:14px;margin:0}
+.listen{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:8px 16px;border:2px solid var(--cyan);border-radius:999px;background:transparent;color:var(--cyan);font:700 15px/1.2 var(--body)}
+.listen.on,.listen:hover{background:var(--cyan);color:#120a24}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.steps a{color:var(--cyan)}
+.myst{padding:12px 14px;border:2px solid var(--line);border-radius:12px}
+.myst.today{border-color:var(--accent)}
+.myst h3{margin:0 0 6px;font-size:16px}
+.myst ol{margin:0;padding-left:20px}
+.hidden-tr .tr,.hidden-en .en{display:none}
+@media (max-width:520px){.tab{font-size:17px;padding:10px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="tagline"><a href="./">PAPT</a> · <a href="barmitzvah.html">Bar Mitzvah</a> · <a href="encyclopedia.html">Encyclopedia</a></p>
+      <h1 id="h1">Prayers</h1>
+    </div>
+  </header>
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-v="en">English<small>Christian</small></button>
+    <button class="tab" role="tab" data-v="es">Español<small>Cristiano</small></button>
+    <button class="tab" role="tab" data-v="a">Ashkenazi<small>Jewish</small></button>
+    <button class="tab" role="tab" data-v="s">Sephardic<small>Jewish</small></button>
+  </div>
+  <div class="chips" id="opts"></div>
+  <main id="list" class="group" aria-live="polite"></main>
+</div>
+<script src="prayers-data.js"></script>
+<script src="voice.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const D = window.PAPT_PRAYERS, V = window.PAPT_VOICE;
+const KEY = 'papt-prayers-v1';
+let st = { view: 'en', church: 'catholic', tr: true, en: true };
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}') || {}); } catch (e) { /* private mode */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* private mode */ } };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pick = (x, t) => x && typeof x === 'object' ? (x[t] != null ? x[t] : '') : (x || '');
+const BY = Object.fromEntries(D.christian.map(p => [p.id, p]));
+const T = {
+  en: { catholic: 'Catholic', christian: 'Christian', listen: '🔊 Listen', stop: '⏹ Stop', groups: { daily: 'Everyday prayers', morning: 'Morning', meals: 'Meals', night: 'Bedtime', rosary: 'The Rosary' }, today: 'Today', how: 'How to pray the Rosary', myst: 'The mysteries' },
+  es: { catholic: 'Católico', christian: 'Cristiano', listen: '🔊 Escuchar', stop: '⏹ Parar', groups: { daily: 'Oraciones de cada día', morning: 'Mañana', meals: 'Comidas', night: 'Antes de dormir', rosary: 'El Rosario' }, today: 'Hoy', how: 'Cómo rezar el Rosario', myst: 'Los misterios' },
+};
+const JCATS = { shabbat: 'Shabbat', food: 'Food blessings', holidays: 'Holidays' };
+
+function listenBtn(text, lang, labels) {
+  if (!V) return null;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'listen'; b.textContent = labels.listen;
+  const idle = () => { b.classList.remove('on'); b.textContent = labels.listen; };
+  b.addEventListener('click', () => {
+    if (b.classList.contains('on')) { V.stop(); idle(); return; }
+    V.stop(); document.querySelectorAll('.listen.on').forEach(x => { x.classList.remove('on'); x.textContent = labels.listen; });
+    b.classList.add('on'); b.textContent = labels.stop;
+    V.speak(lang === 'he' ? text.replace(/יְהֹוָה|יְיָ/g, 'אֲדֹנָי').replace(/\(בשבת:[^)]*\)/g, '') : text, { prefer: lang, onend: idle });
+  });
+  return b;
+}
+
+function christian() {
+  const L = st.view, t = T[L];
+  $('h1').textContent = L === 'es' ? 'Oraciones' : 'Prayers';
+  $('opts').innerHTML = ['catholic', 'christian'].map(c => `<button class="chip" type="button" data-c="${c}" aria-pressed="${st.church === c}">${t[c]}</button>`).join('');
+  const show = D.christian.filter(p => p.tradition === 'both' || p.tradition === st.church);
+  const list = $('list'); list.innerHTML = '';
+  for (const g of ['daily', 'morning', 'meals', 'night', 'rosary']) {
+    if (g === 'rosary' && st.church !== 'catholic') continue;
+    const items = show.filter(p => p.group === g);
+    if (!items.length) continue;
+    const sec = document.createElement('section'); sec.className = 'group';
+    sec.innerHTML = `<h2>${esc(t.groups[g])}</h2>`;
+    if (g === 'rosary') sec.append(rosary(L));
+    for (const p of items) sec.append(card(p, L, t));
+    list.append(sec);
+  }
+}
+function card(p, L, t) {
+  const d = document.createElement('details'); d.className = 'p'; d.id = 'p-' + p.id;
+  d.innerHTML = `<summary>${esc(p.title[L])}</summary><div class="pb"><p class="text" lang="${L}">${esc(p.text[L])}</p>${p.note[L] ? `<p class="note">${esc(p.note[L])}</p>` : ''}</div>`;
+  const b = listenBtn(p.text[L], L, t); if (b) d.querySelector('.pb').append(b);
+  return d;
+}
+function rosary(L) {
+  const t = T[L], R = D.rosary, day = new Date().getDay();
+  const box = document.createElement('div'); box.className = 'group';
+  const steps = R.steps[L].map(([s, id]) => `<li>${esc(s)} <a href="#p-${id}" data-open="${id}">${esc(BY[id].title[L])}</a></li>`).join('');
+  const myst = R.mysteries.map(m => `<div class="myst${m.days.includes(day) ? ' today' : ''}"><h3>${esc(m[L])}${m.days.includes(day) ? ' · ' + esc(t.today) : ''}</h3><ol>${m.list[L].map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('');
+  box.innerHTML = `<details class="p" open><summary>${esc(t.how)}</summary><div class="pb"><ol class="steps">${steps}</ol></div></details><details class="p"><summary>${esc(t.myst)}</summary><div class="pb">${myst}</div></details>`;
+  return box;
+}
+
+function jewish() {
+  const tr = st.view; // 'a' | 's'
+  $('h1').textContent = 'Prayers';
+  $('opts').innerHTML = `<button class="chip" type="button" data-t="tr" aria-pressed="${st.tr}">Transliteration</button><button class="chip" type="button" data-t="en" aria-pressed="${st.en}">English</button><a class="chip" href="barmitzvah.html" style="text-decoration:none;color:inherit">Bar Mitzvah parasha →</a>`;
+  const list = $('list'); list.innerHTML = '';
+  list.className = 'group' + (st.tr ? '' : ' hidden-tr') + (st.en ? '' : ' hidden-en');
+  for (const cat of Object.keys(JCATS)) {
+    const sec = document.createElement('section'); sec.className = 'group';
+    sec.innerHTML = `<h2>${esc(JCATS[cat])}</h2>`;
+    for (const p of D.jewish.filter(x => x.cat === cat)) {
+      const d = document.createElement('details'); d.className = 'p'; d.id = 'j-' + p.id;
+      const lines = p.lines.map(l => `<div class="ln">${l.label ? `<span class="lab">${esc(l.label)}</span>` : ''}<p class="heb" lang="he">${esc(pick(l.he, tr))}</p><p class="tr">${esc(pick(l.tr, tr))}</p><p class="en">${esc(pick(l.en, tr))}</p></div>`).join('');
+      const note = pick(p.note, tr);
+      d.innerHTML = `<summary><span>${esc(p.title.en)}</span><span class="he-t" lang="he">${esc(p.title.he)}</span></summary><div class="pb">${p.when ? `<p class="when">${esc(p.when)}</p>` : ''}${lines}${note ? `<p class="tip">${esc(note)}</p>` : ''}</div>`;
+      const pb = d.querySelector('.pb');
+      if (tr === 's') { const b = listenBtn(p.lines.map(l => pick(l.he, tr)).join(' '), 'he', T.en); if (b) pb.append(b); }
+      else pb.insertAdjacentHTML('beforeend', '<p class="note">🔇 The app voice speaks modern Israeli Hebrew, so Ashkenazi read-aloud will use real recordings (coming soon).</p>');
+      sec.append(d);
+    }
+    list.append(sec);
+  }
+}
+
+function render() {
+  if (V) V.stop();
+  for (const b of $('tabs').querySelectorAll('.tab')) b.setAttribute('aria-selected', String(b.dataset.v === st.view));
+  document.documentElement.lang = st.view === 'es' ? 'es' : 'en';
+  (st.view === 'en' || st.view === 'es') ? christian() : jewish();
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; st.view = b.dataset.v; save(); render(); });
+$('opts').addEventListener('click', e => {
+  const c = e.target.closest('[data-c]'), t = e.target.closest('[data-t]');
+  if (c) { st.church = c.dataset.c; save(); render(); }
+  if (t) { st[t.dataset.t] = !st[t.dataset.t]; save(); render(); }
+});
+$('list').addEventListener('click', e => {
+  const a = e.target.closest('[data-open]'); if (!a) return;
+  e.preventDefault(); const d = $('p-' + a.dataset.open); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+});
+if (!['en', 'es', 'a', 's'].includes(st.view)) st.view = 'en';
+render();
+</script>
+</body>
+</html>
