@@ -612,14 +612,40 @@ async function ghPut(env, path, text, sha, message) {
   const body = { message, content: toBase64(text) };
   if (sha) body.sha = sha;
   const r = await fetch('https://api.github.com/repos/' + env.DATA_REPO + '/contents/' + path, { method: 'PUT', headers: ghHeaders(env), body: JSON.stringify(body) });
+  if (r.status === 409 || r.status === 422) {          // someone saved this file a moment ago: the caller re-reads and tries again
+    const e = new Fail(503, 'The tutor was busy saving. Try again in a moment.');
+    e.conflict = true;
+    throw e;
+  }
   if (!r.ok) throw new Fail(502, 'Could not save to the data repo (GitHub said ' + r.status + '). Check that the token has Contents: Read and write.');
+}
+
+// Read a file, change it, save it. If another save landed in between (the arena and the tutor at the same moment),
+// read the fresh copy and apply the change again, so no update is ever lost. change() returns the new text, or null for no change.
+async function updateFile(env, path, change, message) {
+  for (let attempt = 0; ; attempt++) {
+    const cur = await ghGet(env, path);
+    const next = change(cur.text);
+    if (next == null) return cur.text;
+    try { await ghPut(env, path, next, cur.sha, message); return next; }
+    catch (e) { if (!e.conflict || attempt >= 3) throw e; }
+  }
+}
+function freshState() { return { profile: {}, xp: 0, sessions: 0, mistakes: [], strategies: [] }; }
+// Same for state.json: mutate(st) changes the state in place; return false to skip saving.
+async function updateState(env, mutate, message) {
+  let st = null;
+  await updateFile(env, 'state.json', text => {
+    try { st = text ? JSON.parse(text) : null; } catch (e) { st = null; }
+    st = st && typeof st === 'object' ? st : freshState();
+    return mutate(st) === false ? null : JSON.stringify(st, null, 1);
+  }, message);
+  return st;
 }
 
 async function ghAppend(env, path, header, rows, message) {
   if (!rows.length) return;
-  const cur = await ghGet(env, path);
-  const base = cur.text && cur.text.trim() ? cur.text.replace(/\s+$/, '') : header;
-  await ghPut(env, path, base + '\n' + rows.join('\n') + '\n', cur.sha, message);
+  await updateFile(env, path, text => (text && text.trim() ? text.replace(/\s+$/, '') : header) + '\n' + rows.join('\n') + '\n', message);
 }
 
 // ---------------------------------------------------------------- arena sounds kept in the private data repo
@@ -869,16 +895,16 @@ async function routeWrapup(request, env) {
     const row = [record.date, record.time, record.minutes, record.class, record.mode, record.topic, record.questions, record.first_try, record.after_hint, record.missed, record.xp, record.summary, record.flagged].map(csvCell).join(',');
     await ghAppend(env, 'sessions.csv', SESSION_HEADER, [row], 'session ' + date);
     await ghAppend(env, 'mistakes.csv', MISTAKE_HEADER, record.mistakes.map(m => [m.date, m.class, m.skill, m.kind, m.fixed ? 'yes' : 'no'].map(csvCell).join(',')), 'mistakes ' + date);
-    const cur = await loadState(env);
-    const st = cur.state || { profile: {} };
-    st.xp = (st.xp || 0) + record.xp;
-    st.sessions = (st.sessions || 0) + 1;
-    st.mistakes = ((st.mistakes || []).concat(record.mistakes)).slice(-60);
-    st.strategies = ((st.strategies || []).concat(record.strategies)).slice(-40);
-    const ownedBefore = new Set(Object.keys(st.skills || {}).filter(k => st.skills[k].status === 'owned'));
-    const levelBefore = Math.floor(((st.xp || 0) - record.xp + (st.arenaXp || 0)) / 100) + 1;
-    record.skillsSaved = applySkills(st, record.skills, record.mistakes, record.clicked, date);
-    await ghPut(env, 'state.json', JSON.stringify(st, null, 1), cur.sha, 'state ' + date);
+    let ownedBefore = new Set(), levelBefore = 1;
+    const st = await updateState(env, st => {
+      st.xp = (st.xp || 0) + record.xp;
+      st.sessions = (st.sessions || 0) + 1;
+      st.mistakes = ((st.mistakes || []).concat(record.mistakes)).slice(-60);
+      st.strategies = ((st.strategies || []).concat(record.strategies)).slice(-40);
+      ownedBefore = new Set(Object.keys(st.skills || {}).filter(k => st.skills[k].status === 'owned'));
+      levelBefore = Math.floor(((st.xp || 0) - record.xp + (st.arenaXp || 0)) / 100) + 1;
+      record.skillsSaved = applySkills(st, record.skills, record.mistakes, record.clicked, date);
+    }, 'state ' + date);
     const nowOwned = Object.keys(st.skills || {}).filter(k => st.skills[k].status === 'owned' && !ownedBefore.has(k)).map(k => st.skills[k].name);
     if (nowOwned.length) await notifyParent(env, 'milestone', 'Mastered: ' + nowOwned.slice(0, 3).join(', '), 'He has now shown he owns this over several spaced reviews. Ask him to teach it to you.');
     const levelNow = Math.floor(((st.xp || 0) + (st.arenaXp || 0)) / 100) + 1;
@@ -895,12 +921,11 @@ async function routeWrapup(request, env) {
 // Saves or removes one class's grade plan. Without a data repo the app keeps it on the device.
 async function saveFocus(env, className, plan) {
   if (!dataOn(env)) return { data: false, class_name: className, plan };
-  const cur = await loadState(env);
-  const st = cur.state || { profile: {}, xp: 0, sessions: 0, mistakes: [], strategies: [] };
-  st.focus = st.focus && typeof st.focus === 'object' ? st.focus : {};
-  st.focus.classes = st.focus.classes && typeof st.focus.classes === 'object' ? st.focus.classes : {};
-  if (plan) st.focus.classes[className] = plan; else delete st.focus.classes[className];
-  await ghPut(env, 'state.json', JSON.stringify(st, null, 1), cur.sha, 'grade plan ' + className);
+  const st = await updateState(env, st => {
+    st.focus = st.focus && typeof st.focus === 'object' ? st.focus : {};
+    st.focus.classes = st.focus.classes && typeof st.focus.classes === 'object' ? st.focus.classes : {};
+    if (plan) st.focus.classes[className] = plan; else delete st.focus.classes[className];
+  }, 'grade plan ' + className);
   return { data: true, class_name: className, plan, state: st };
 }
 
@@ -999,11 +1024,11 @@ async function routeXp(request, env) {
   const body = await readJson(request);
   const add = Math.max(0, Math.min(5000, parseInt(body && body.add, 10) || 0));
   if (!dataOn(env)) return { data: false, add };
-  const cur = await loadState(env);
-  const st = cur.state || { profile: {}, xp: 0, sessions: 0, mistakes: [], strategies: [] };
-  st.arenaXp = (st.arenaXp || 0) + add;
-  if (add) st.arenaLog = (Array.isArray(st.arenaLog) ? st.arenaLog : []).concat([{ date: new Date().toISOString().slice(0, 10), add }]).slice(-120);
-  if (add) await ghPut(env, 'state.json', JSON.stringify(st, null, 1), cur.sha, 'arena xp +' + add);
+  const st = await updateState(env, st => {
+    if (!add) return false;
+    st.arenaXp = (st.arenaXp || 0) + add;
+    st.arenaLog = (Array.isArray(st.arenaLog) ? st.arenaLog : []).concat([{ date: new Date().toISOString().slice(0, 10), add }]).slice(-120);
+  }, 'arena xp +' + add);
   return { data: true, add, state: st };
 }
 
@@ -1013,13 +1038,10 @@ async function routeState(request, env) {
   const body = await readJson(request);
   const p = body && body.profile;
   if (!p || typeof p !== 'object') throw new Fail(400, 'No profile was sent.');
-  const cur = await loadState(env);
-  const st = cur.state || { xp: 0, sessions: 0, mistakes: [], strategies: [] };
   const clean = {};
   for (const k of ['tutorName', 'nickname', 'math', 'science', 'ela', 'civics', 'electives', 'interests', 'works', 'bores', 'frustrates', 'notes']) clean[k] = String(p[k] || '').slice(0, 600);
   clean.testArmor = Boolean(p.testArmor);
-  st.profile = clean;
-  await ghPut(env, 'state.json', JSON.stringify(st, null, 1), cur.sha, 'profile update');
+  const st = await updateState(env, st => { st.profile = clean; }, 'profile update');
   return { data: true, state: st };
 }
 
@@ -1034,11 +1056,13 @@ async function notifyParent(env, kind, title, body, onceKey) {
       if (await env.KV.get('inbox-once:' + onceKey)) return false;
       await env.KV.put('inbox-once:' + onceKey, '1', { expirationTtl: 21600 });
     }
-    const cur = await ghGet(env, 'inbox.json');
-    let box = { items: [], readUpTo: '' };
-    try { if (cur.text) box = Object.assign(box, JSON.parse(cur.text)); } catch (e) { /* start fresh */ }
-    box.items = (Array.isArray(box.items) ? box.items : []).concat([{ at: new Date().toISOString(), kind: INBOX_KINDS[kind] ? kind : 'problem', title: str(title, 120), body: str(body, 600) }]).slice(-150);
-    await ghPut(env, 'inbox.json', JSON.stringify(box, null, 1), cur.sha, 'inbox: ' + kind);
+    const item = { at: new Date().toISOString(), kind: INBOX_KINDS[kind] ? kind : 'problem', title: str(title, 120), body: str(body, 600) };
+    await updateFile(env, 'inbox.json', text => {
+      let box = { items: [], readUpTo: '' };
+      try { if (text) box = Object.assign(box, JSON.parse(text)); } catch (e) { /* start fresh */ }
+      box.items = (Array.isArray(box.items) ? box.items : []).concat([item]).slice(-150);
+      return JSON.stringify(box, null, 1);
+    }, 'inbox: ' + kind);
     return true;
   } catch (e) { return false; }
 }
@@ -1173,12 +1197,14 @@ async function routeParent(request, env, path) {
     return { items, unread: items.filter(i => i.at > (box.readUpTo || '')).length, readUpTo: box.readUpTo || '' };
   }
   if (path === '/parent/inbox/read' && request.method === 'POST') {
-    const cur = await ghGet(env, 'inbox.json');
-    let box = { items: [], readUpTo: '' };
-    try { if (cur.text) box = Object.assign(box, JSON.parse(cur.text)); } catch (e) { /* empty */ }
-    box.readUpTo = new Date().toISOString();
-    await ghPut(env, 'inbox.json', JSON.stringify(box, null, 1), cur.sha, 'inbox read');
-    return { ok: true, readUpTo: box.readUpTo };
+    const readUpTo = new Date().toISOString();
+    await updateFile(env, 'inbox.json', text => {
+      let box = { items: [], readUpTo: '' };
+      try { if (text) box = Object.assign(box, JSON.parse(text)); } catch (e) { /* empty */ }
+      box.readUpTo = readUpTo;
+      return JSON.stringify(box, null, 1);
+    }, 'inbox read');
+    return { ok: true, readUpTo };
   }
   if (path === '/parent/sessions' && request.method === 'GET') {
     const rows = parseCsv((await ghGet(env, 'sessions.csv')).text).sort((x, y) => (y[0] + y[1]).localeCompare(x[0] + x[1])).slice(0, 30);
