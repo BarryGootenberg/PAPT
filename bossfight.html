@@ -38,7 +38,7 @@ h1{margin:0;font:400 clamp(44px,13vw,64px)/.95 var(--display);letter-spacing:.03
 </style>
 <header class="top">
   <div>
-    <p class="tagline"><a href="./" style="color:inherit">Back to the tutor</a> · Practice arena with sample questions</p>
+    <p class="tagline"><a href="./" style="color:inherit">Back to the tutor</a> · Practice arena. New questions every fight</p>
     <h1>Boss Fight</h1>
   </div>
   <p class="xp-total" id="xpTotal">Level 1 · 0 XP</p>
@@ -218,50 +218,201 @@ const BOSSES = {
   }
 };
 
-// Sample fights: three rounds each, harder each round. type 'num' = typed answer, 'pick' = choose one.
-const FIGHTS = {
-  math: { label: 'Math', rounds: [
-    { skill: 'Two-step equations', q: 'Solve for x.', eq: '3x + 5 = 20', type: 'num', field: 'x =', a: 5,
-      hints: ['Undo in reverse order. What was done to x last?', 'Take 5 from both sides first. Then split what is left into 3 equal parts.'] },
-    { skill: 'Equations with negatives', q: 'Solve for x.', eq: M + '2(x ' + M + ' 4) = 14', type: 'num', field: 'x =', a: -3,
-      hints: ['Two ways in: divide both sides by ' + M + '2 first, or multiply ' + M + '2 into both terms. Pick one and watch the signs.', '14 divided by ' + M + '2 is negative. So x ' + M + ' 4 equals a negative number.'] },
-    { skill: 'Writing an equation from a story', q: 'A game pass costs $12, plus $1.50 for each skin. You spent $27 in all. How many skins did you buy?', type: 'num', field: 'Skins:', a: 10,
-      hints: ['Map it: total = pass + price × skins. Which part comes off first?', 'Take away the $12 pass. How many $1.50 skins fit in what is left?'] }
-  ]},
-  science: { label: 'Science', rounds: [
-    { skill: 'Plant and animal cells', q: 'Which part is found in plant cells but not in animal cells?', type: 'pick', a: 2,
-      options: ['Cell membrane', 'Mitochondria', 'Chloroplast', 'Nucleus'],
-      hints: ['Both kinds of cells have a membrane, a nucleus and mitochondria. Think about where photosynthesis happens.'] },
-    { skill: 'Variables in an experiment', q: 'A scientist tests whether the amount of fertilizer changes how tall plants grow. What is the dependent (outcome) variable?', type: 'pick', a: 0,
-      options: ['Plant height', 'Amount of fertilizer', 'Type of plant', 'Amount of water'],
-      hints: ['The dependent variable is what you measure at the end. The independent variable is what you change on purpose.'] },
-    { skill: 'Punnett squares', q: 'Two pea plants are both Tt. T (tall) is dominant and t (short) is recessive. What is the chance their offspring is short?', type: 'pick', a: 1,
-      options: ['0%', '25%', '50%', '75%'],
-      hints: ['Draw the 2 by 2 square. Each parent passes on T or t. A short plant needs two small letters.'] }
-  ]},
-  ela: { label: 'Language Arts', rounds: [
-    { skill: 'Theme vs. topic', q: 'Which one is a theme, not just a topic?', type: 'pick', a: 1,
-      options: ['Friendship', 'True friends tell you hard truths', 'A boy and his dog', 'The first day of school'],
-      hints: ['A topic is a word or a phrase. A theme is a full message about life.'] },
-    { skill: 'Spotting weak arguments', q: '"Everyone at school has this phone, so it must be the best one." What is the weak spot in this argument?', type: 'pick', a: 2,
-      options: ['It attacks a person instead of the idea', 'It gives too many facts', 'It assumes popular means best', 'It asks a rhetorical question'],
-      hints: ['Ask yourself: does "lots of people do it" prove it is true?'] },
-    { skill: 'Counterclaims', q: 'You are arguing that school should start later. Which sentence is a counterclaim?', type: 'pick', a: 3,
-      options: ['Teens need 8 to 10 hours of sleep a night.', 'Starting later is the best idea ever.', 'In conclusion, school should start later.', 'Some people say a later start would push sports and jobs too late into the evening.'],
-      hints: ['A counterclaim is what the other side would say.'] }
-  ]},
-  civics: { label: 'Civics', rounds: [
-    { skill: 'The three branches', q: 'Which branch of the U.S. government makes the laws?', type: 'pick', a: 0,
-      options: ['Legislative', 'Executive', 'Judicial', 'State governments'],
-      hints: ['Think of the word "legislate." Congress belongs to this branch.'] },
-    { skill: 'Enlightenment thinkers', q: 'Which Enlightenment thinker is known for the idea of separation of powers?', type: 'pick', a: 3,
-      options: ['John Locke', 'Thomas Paine', 'King John', 'Montesquieu'],
-      hints: ['Locke is natural rights and the social contract. This thinker wrote about splitting power into branches.'] },
-    { skill: 'Checks and balances', q: 'The President vetoes a bill. Congress overrides the veto with a two-thirds vote. Which principle does this show?', type: 'pick', a: 2,
-      options: ['Federalism', 'Rule of law', 'Checks and balances', 'Due process'],
-      hints: ['One branch is limiting the power of another branch.'] }
-  ]}
+// Every fight builds three new rounds: easy, medium, hard.
+// Math rounds are made with fresh numbers each time. The other classes draw from a pool,
+// skip questions used in the last few fights, and shuffle the answer order.
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = list => list[Math.floor(Math.random() * list.length)];
+const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+const neg = n => (n < 0 ? M + Math.abs(n) : String(n));
+
+const MATH = [
+  [ // round 1
+    () => { const a = rnd(2, 9), x = rnd(2, 12), b = rnd(1, 20), plus = Math.random() < 0.5;
+      return { tid: 'two-step', skill: 'Two-step equations', q: 'Solve for x.', eq: a + 'x ' + (plus ? '+' : M) + ' ' + b + ' = ' + (plus ? a * x + b : a * x - b), field: 'x =', a: x,
+        hints: ['Undo in reverse order. What was done to x last?', 'First undo the ' + (plus ? 'adding' : 'subtracting') + ' on both sides. Then split what is left into ' + a + ' equal parts.'] }; },
+    () => { const p = pick([10, 20, 25, 30, 40, 50, 60, 75]), n = 20 * rnd(1, 10);
+      return { tid: 'percent-of', skill: 'Percent of a number', q: 'What is ' + p + '% of ' + n + '?', field: 'Answer:', a: p * n / 100,
+        hints: ['Percent means "out of 100". Turn ' + p + '% into a decimal or a fraction first.', 'Find 10% or 25% of ' + n + ' first, then build up to ' + p + '%.'] }; },
+    () => { const a = rnd(3, 15), b = rnd(2, 15), form = rnd(0, 2);
+      const eq = form === 0 ? M + a + ' + ' + b : form === 1 ? Math.min(a, b) + ' ' + M + ' ' + (Math.max(a, b) + 1) : M + a + ' ' + M + ' ' + b;
+      const ans = form === 0 ? -a + b : form === 1 ? Math.min(a, b) - (Math.max(a, b) + 1) : -a - b;
+      return { tid: 'integers', skill: 'Adding and subtracting integers', q: 'Work it out.', eq, field: '=', a: ans,
+        hints: ['Picture a number line. Where do you start, and which way do you move?', 'Subtracting moves left. Adding moves right. Count how far, then check the sign.'] }; },
+    () => { const u = rnd(2, 12), k = rnd(3, 9), thing = pick(['energy drinks', 'card packs', 'tacos', 'game tokens', 'smoothies']);
+      return { tid: 'unit-rate', skill: 'Unit rates', q: k + ' ' + thing + ' cost $' + (u * k) + '. How much does 1 cost?', field: '$', a: u,
+        hints: ['A unit rate is the price for exactly one.', 'Share the total price equally across all ' + k + '.'] }; },
+  ],
+  [ // round 2
+    () => { const a = rnd(2, 6), b = rnd(1, 9); let x = rnd(-6, 9); if (x === b) x -= 1;
+      return { tid: 'neg-dist', skill: 'Equations with negatives', q: 'Solve for x.', eq: M + a + '(x ' + M + ' ' + b + ') = ' + neg(-a * (x - b)), field: 'x =', a: x,
+        hints: ['Two ways in: divide both sides by ' + M + a + ' first, or multiply ' + M + a + ' into both terms. Pick one and watch the signs.', 'After you divide both sides by ' + M + a + ', you know what x ' + M + ' ' + b + ' equals. Then undo the ' + M + ' ' + b + '.'] }; },
+    () => { const b = rnd(2, 9), k = rnd(2, 6); let a = rnd(1, 9); if (a === b) a += 1;
+      return { tid: 'proportion', skill: 'Proportions', q: 'Solve for x.', eq: a + '/' + b + ' = x/' + (b * k), field: 'x =', a: a * k,
+        hints: ['How do you get from ' + b + ' to ' + (b * k) + '? Do the same thing to the top.', 'The two fractions are equal, so both parts were multiplied by the same number.'] }; },
+    () => { const old = pick([20, 40, 50, 80, 120, 200]), pct = pick([10, 20, 25, 50]), up = Math.random() < 0.5, now = up ? old + old * pct / 100 : old - old * pct / 100;
+      return { tid: 'percent-change', skill: 'Percent change', q: 'A price went from $' + old + ' ' + (up ? 'up' : 'down') + ' to $' + now + '. By what percent did it go ' + (up ? 'up' : 'down') + '?', field: '%', a: pct,
+        hints: ['Percent change = the change divided by the ORIGINAL amount.', 'Find how many dollars it changed. Then ask: that is what fraction of $' + old + '?'] }; },
+    () => { const a = rnd(2, 6), q = rnd(2, 9), b = rnd(1, 12);
+      return { tid: 'div-two-step', skill: 'Two-step equations with division', q: 'Solve for x.', eq: 'x/' + a + ' + ' + b + ' = ' + (q + b), field: 'x =', a: a * q,
+        hints: ['Undo in reverse order. The + ' + b + ' was done last, so it comes off first.', 'Once you know what x/' + a + ' equals, undo the dividing by multiplying.'] }; },
+  ],
+  [ // round 3
+    () => { const fee = pick([8, 10, 12, 15, 20]), price = pick([1.5, 2, 2.5, 3, 4]), n = 2 * rnd(2, 6), item = pick(['skin', 'emote', 'power-up', 'sticker pack']);
+      return { tid: 'fee-plus', skill: 'Writing an equation from a story', q: 'A game pass costs ' + money(fee) + ', plus ' + money(price) + ' for each ' + item + '. You spent ' + money(fee + price * n) + ' in all. How many ' + item + 's did you buy?', field: 'How many:', a: n,
+        hints: ['Map it: total = pass + price × how many. Which part comes off first?', 'Take away the ' + money(fee) + ' pass. How many ' + money(price) + ' ' + item + 's fit in what is left?'] }; },
+    () => { const have = 5 * rnd(2, 12), earn = pick([8, 10, 12, 15, 20]), w = rnd(4, 12), goal = pick(['console', 'bike', 'headset', 'skateboard']);
+      return { tid: 'savings', skill: 'Writing an equation from a story', q: 'You have $' + have + ' saved and earn $' + earn + ' a week. A ' + goal + ' costs $' + (have + earn * w) + '. How many weeks until you can buy it?', field: 'Weeks:', a: w,
+        hints: ['Map it: saved + weekly pay × weeks = price. What do you still need after your savings?', 'Find the gap between the price and what you already have. Then count how many weeks of pay fill it.'] }; },
+    () => { const price = 20 * rnd(1, 8), pct = pick([10, 20, 25, 30, 40]), item = pick(['hoodie', 'pair of sneakers', 'game', 'backpack']);
+      return { tid: 'discount', skill: 'Percent discounts', q: 'A $' + price + ' ' + item + ' is ' + pct + '% off. What is the sale price?', field: '$', a: price - price * pct / 100,
+        hints: ['Two steps: find the discount in dollars, then take it off the price.', 'Shortcut: if it is ' + pct + '% off, you pay ' + (100 - pct) + '% of the price.'] }; },
+    () => { const w = rnd(3, 12), k = rnd(2, 8);
+      return { tid: 'perimeter', skill: 'Equations from geometry', q: 'A rectangle is ' + k + ' cm longer than it is wide. Its perimeter is ' + (2 * (2 * w + k)) + ' cm. How wide is it?', field: 'Width (cm):', a: w,
+        hints: ['Call the width w. Then the length is w + ' + k + '. A rectangle has two of each.', 'Write the perimeter as w + w + (w + ' + k + ') + (w + ' + k + '), set it equal to the perimeter, and solve.'] }; },
+    () => { const budget = 5 * rnd(6, 12), fee = pick([8, 10, 12, 15]), each = pick([3, 4, 6, 7]);
+      return { tid: 'most', skill: 'Inequalities from a story', q: 'You have $' + budget + '. Pizza for the group costs $' + fee + ' and each drink costs $' + each + '. What is the greatest number of drinks you can buy?', field: 'Drinks:', a: Math.floor((budget - fee) / each),
+        hints: ['Pay for the pizza first. How much is left for drinks?', 'You cannot buy part of a drink. If it does not divide evenly, round DOWN.'] }; },
+  ],
+];
+
+// Each entry: [skill, question, right answer, wrong, wrong, wrong, hint]
+const POOL = {
+  science: [
+    [
+      ['Plant and animal cells', 'Which part is found in plant cells but not in animal cells?', 'Chloroplast', 'Cell membrane', 'Mitochondria', 'Nucleus', 'Both kinds of cells have a membrane, a nucleus and mitochondria. Think about where photosynthesis happens.'],
+      ['Cell parts', 'Which cell part releases energy from food?', 'Mitochondria', 'Nucleus', 'Cell wall', 'Vacuole', 'It is nicknamed the powerhouse of the cell.'],
+      ['Cell parts', 'Which cell part holds the DNA and controls the cell?', 'Nucleus', 'Ribosome', 'Cytoplasm', 'Cell membrane', 'Think of it as the control center.'],
+      ['Levels of organization', 'Which list goes from smallest to largest?', 'Cell, tissue, organ, organ system', 'Tissue, cell, organ, organ system', 'Organ, tissue, cell, organ system', 'Cell, organ, tissue, organ system', 'Cells team up first. What do groups of similar cells form?'],
+      ['Food chains', 'Which of these is a producer?', 'Grass', 'Rabbit', 'Mushroom', 'Hawk', 'A producer makes its own food from sunlight.'],
+      ['Cell theory', 'What is the basic unit of all living things?', 'The cell', 'The atom', 'The organ', 'The tissue', 'Cell theory says all living things are made of these.'],
+      ['Photosynthesis', 'What do plants take in to make food by photosynthesis?', 'Sunlight, water and carbon dioxide', 'Sunlight, oxygen and sugar', 'Water, oxygen and soil', 'Sugar, carbon dioxide and oxygen', 'Plants take in the gas we breathe out.'],
+      ['Body systems', 'Which body system moves blood around the body?', 'Circulatory system', 'Digestive system', 'Nervous system', 'Skeletal system', 'Think of the word "circle". The heart is part of it.'],
+    ],
+    [
+      ['Variables in an experiment', 'A scientist tests whether the amount of fertilizer changes how tall plants grow. What is the dependent (outcome) variable?', 'Plant height', 'Amount of fertilizer', 'Type of plant', 'Amount of water', 'The dependent variable is what you measure at the end. The independent variable is what you change on purpose.'],
+      ['Variables in an experiment', 'A student tests whether music volume changes heart rate. What is the independent variable?', 'Music volume', 'Heart rate', 'The song chosen', 'The time of day', 'The independent variable is the one thing the student changes on purpose.'],
+      ['Photosynthesis', 'What does photosynthesis produce?', 'Glucose and oxygen', 'Carbon dioxide and water', 'Glucose and carbon dioxide', 'Oxygen and water', 'One product is the sugar the plant uses for food. The other is the gas we breathe in.'],
+      ['Cellular respiration', 'What do cells release during cellular respiration?', 'Energy, carbon dioxide and water', 'Glucose and oxygen', 'Sunlight and oxygen', 'Only oxygen', 'Respiration is roughly photosynthesis run backward, and its whole point is usable energy.'],
+      ['Cell division', 'What is the result of mitosis?', 'Two identical cells', 'Four different sex cells', 'One larger cell', 'Two cells with half the DNA', 'Mitosis is how your body grows and repairs itself with exact copies.'],
+      ['Ecosystems', 'What job do decomposers do in an ecosystem?', 'Break down dead things and return nutrients to the soil', 'Make food from sunlight', 'Hunt other animals', 'Carry pollen between flowers', 'Think about what fungi and bacteria do to a fallen log.'],
+      ['Homeostasis', 'Which is an example of homeostasis?', 'Sweating to cool down on a hot day', 'Growing taller over a year', 'Learning to ride a bike', 'Hair color passed from a parent', 'Homeostasis means keeping conditions inside the body steady.'],
+      ['Fair tests', 'Why do scientists change only one variable at a time?', 'So they know what caused the result', 'So the experiment is faster', 'So they need fewer tools', 'So the result matches their guess', 'If two things change at once, which one caused the difference?'],
+      ['Nature of science', 'What is a scientific theory?', 'A well-tested explanation backed by lots of evidence', 'A guess that has not been tested', 'A rule that can never change', 'One scientist\'s opinion', 'In science the word means far more than a hunch.'],
+    ],
+    [
+      ['Punnett squares', 'Two pea plants are both Tt. T (tall) is dominant and t (short) is recessive. What is the chance their offspring is short?', '25%', '0%', '50%', '75%', 'Draw the 2 by 2 square. A short plant needs two small letters.'],
+      ['Punnett squares', 'A Tt pea plant is crossed with a tt plant. T (tall) is dominant. What is the chance their offspring is short?', '50%', '25%', '75%', '100%', 'Draw the 2 by 2 square. One parent can only pass on t.'],
+      ['Punnett squares', 'Two rabbits are both Bb. B (black fur) is dominant and b (white) is recessive. What is the chance a baby shows black fur?', '75%', '25%', '50%', '100%', 'Black fur shows up when there is at least one capital B. Count those boxes.'],
+      ['Energy pyramids', 'Only about 10% of energy passes to the next level of a food chain. If the grass holds 1,000 units, about how much reaches the rabbits that eat it?', '100 units', '10 units', '900 units', '1,000 units', 'Find 10% of 1,000.'],
+      ['Natural selection', 'On dark tree bark, birds spot and eat more green beetles than brown ones. What happens over many generations?', 'More of the beetles are brown', 'More of the beetles are green', 'Beetles choose to turn brown', 'Birds stop eating beetles', 'Which beetles live long enough to have babies, and what do they pass on?'],
+      ['Genotype and phenotype', 'Which of these is a phenotype?', 'Brown eyes', 'Bb', 'bb', 'Two recessive alleles', 'A phenotype is the trait you can see. A genotype is the letters.'],
+      ['Populations', 'A deer herd grows until there is not enough food, then stops growing. In this case food is a...', 'Limiting factor', 'Producer', 'Mutation', 'Dominant trait', 'It limits how big the population can get.'],
+      ['Meiosis', 'How is meiosis different from mitosis?', 'It makes sex cells with half the chromosomes', 'It makes two identical body cells', 'It only happens in plants', 'It does not copy DNA at all', 'Egg and sperm each bring half, so the baby ends up with a full set.'],
+      ['Relationships in ecosystems', 'A bee gets nectar from a flower and carries its pollen to other flowers. What kind of relationship is this?', 'Mutualism', 'Parasitism', 'Competition', 'Predation', 'Check who benefits. Here both sides win.'],
+    ],
+  ],
+  ela: [
+    [
+      ['Theme vs. topic', 'Which one is a theme, not just a topic?', 'True friends tell you hard truths', 'Friendship', 'A boy and his dog', 'The first day of school', 'A topic is a word or a phrase. A theme is a full message about life.'],
+      ['Point of view', '"I grabbed my board and ran for the waves." What point of view is this?', 'First person', 'Second person', 'Third person limited', 'Third person omniscient', 'Look at the pronoun the narrator uses for themselves.'],
+      ['Figurative language', '"The gym was as loud as a jet engine." What is this an example of?', 'Simile', 'Metaphor', 'Personification', 'Alliteration', 'It compares two things using "like" or "as".'],
+      ['Context clues', '"The reluctant goalie dragged his feet onto the field." What does reluctant mean?', 'Unwilling', 'Excited', 'Speedy', 'Confident', 'Dragging your feet is a clue about how he feels.'],
+      ['Figurative language', '"Her backpack was a boulder on her shoulders." What is this an example of?', 'Metaphor', 'Simile', 'Hyperbole only', 'Onomatopoeia', 'It says one thing IS another, with no "like" or "as".'],
+      ['Word parts', 'What does the prefix "re-" mean in "rebuild"?', 'Again', 'Not', 'Before', 'Under', 'Think of redo, replay and rewrite.'],
+      ['Text evidence', 'Which is the best evidence to support a claim about a story?', 'A direct quote from the story', 'What your friend thinks', 'How long the story is', 'A guess about the author', 'Evidence comes from inside the text.'],
+      ['Central idea', 'What is the central idea of an article?', 'What the article is mostly about', 'The first sentence', 'The most exciting detail', 'The author\'s name', 'Ask: what one point do most of the details support?'],
+    ],
+    [
+      ['Spotting weak arguments', '"Everyone at school has this phone, so it must be the best one." What is the weak spot in this argument?', 'It assumes popular means best', 'It attacks a person instead of the idea', 'It gives too many facts', 'It asks a rhetorical question', 'Does "lots of people do it" prove it is true?'],
+      ['Making inferences', '"Maya\'s hands shook as she stepped up to the microphone." What can you infer?', 'She is nervous', 'She is bored', 'She is angry at the crowd', 'She forgot her shoes', 'Shaking hands before a performance usually points to one feeling.'],
+      ['Fact vs. opinion', 'Which sentence is a fact?', 'Florida became a state in 1845.', 'Florida has the best beaches.', 'Summer is too hot.', 'Everyone should visit the Everglades.', 'A fact can be checked and proven. An opinion is what someone thinks.'],
+      ['Figurative language', '"The wind whispered through the palm trees." What is this an example of?', 'Personification', 'Simile', 'Hyperbole', 'Idiom', 'Can wind really whisper? Something not human is acting human.'],
+      ['Author\'s purpose', 'An article lists the steps for packing a hurricane supply kit. What is the author\'s main purpose?', 'To inform', 'To entertain', 'To persuade you to move', 'To tell a personal story', 'The article teaches you how to do something.'],
+      ['Connotation', 'Which word for "thin" has the most negative feeling?', 'Scrawny', 'Slim', 'Slender', 'Lean', 'Which one would you NOT want to be called?'],
+      ['Commas', 'Which sentence is punctuated correctly?', 'My brother, who loves soccer, plays every day.', 'My brother who loves, soccer plays every day.', 'My brother, who loves soccer plays, every day.', 'My, brother who loves soccer plays every day.', 'Extra information in the middle of a sentence gets a comma on BOTH sides.'],
+      ['Transitions', 'Which transition word shows contrast?', 'However', 'Also', 'For example', 'Therefore', 'You need a word that means "but".'],
+      ['Word roots', 'The root "bio" in biology and biography means...', 'Life', 'Book', 'Two', 'Earth', 'Biology is the study of living things.'],
+    ],
+    [
+      ['Counterclaims', 'You are arguing that school should start later. Which sentence is a counterclaim?', 'Some people say a later start would push sports and jobs too late into the evening.', 'Teens need 8 to 10 hours of sleep a night.', 'Starting later is the best idea ever.', 'In conclusion, school should start later.', 'A counterclaim is what the other side would say.'],
+      ['Spotting weak arguments', '"Don\'t listen to Jake\'s idea about recycling. He failed his math test." What is wrong with this argument?', 'It attacks the person instead of the idea', 'It assumes popular means best', 'It uses too many statistics', 'It repeats the claim twice', 'Does a math grade tell you anything about the recycling idea?'],
+      ['Strong evidence', 'Claim: school gardens help students eat more vegetables. Which is the strongest evidence?', 'A study of 500 students found those with gardens ate more vegetables', 'My friend likes carrots', 'Gardens look nice', 'Vegetables are green', 'Strong evidence is specific, measured and from many people.'],
+      ['Irony', 'A fire station burns down. What kind of irony is this?', 'Situational irony', 'Verbal irony', 'Dramatic irony', 'It is not irony', 'What happened is the opposite of what you would expect.'],
+      ['Active and passive voice', 'Which sentence is in active voice?', 'The goalie blocked the shot.', 'The shot was blocked by the goalie.', 'The game was won by our team.', 'The trophy was given to the captain.', 'In active voice the doer of the action comes first.'],
+      ['Tone', '"Great. Another pop quiz. Just what I needed." What is the tone?', 'Sarcastic', 'Joyful', 'Curious', 'Grateful', 'Does the speaker mean the words exactly as written?'],
+      ['Thesis statements', 'Which is the best thesis for an argument essay?', 'Schools should start later because teens learn better with more sleep.', 'This essay is about school start times.', 'What time should school start?', 'Many schools start at 8 a.m.', 'A thesis takes a side AND gives a reason.'],
+      ['Rebuttals', 'In an argument essay, what does a rebuttal do?', 'Explains why the counterclaim is weaker than your claim', 'Restates your thesis word for word', 'Introduces the topic', 'Lists your sources', 'It answers back to the other side.'],
+      ['Reliable sources', 'Which source is most reliable for a science report on hurricanes?', 'The National Weather Service website', 'An anonymous blog post', 'A meme your friend shared', 'A comment under a video', 'Look for experts whose job is to study the topic.'],
+    ],
+  ],
+  civics: [
+    [
+      ['The three branches', 'Which branch of the U.S. government makes the laws?', 'Legislative', 'Executive', 'Judicial', 'State governments', 'Think of the word "legislate". Congress belongs to this branch.'],
+      ['The three branches', 'Which branch interprets the laws?', 'Judicial', 'Legislative', 'Executive', 'The Cabinet', 'Judges and courts belong to this branch.'],
+      ['The three branches', 'Who leads the executive branch of the U.S. government?', 'The President', 'The Chief Justice', 'The Speaker of the House', 'The Senate', 'This branch carries out, or enforces, the laws.'],
+      ['The Constitution', 'What are the first three words of the U.S. Constitution?', 'We the People', 'In God We Trust', 'Four score and', 'When in the', 'They show where the government gets its power.'],
+      ['The Bill of Rights', 'What is the Bill of Rights?', 'The first 10 amendments to the Constitution', 'The Declaration of Independence', 'A list of the President\'s powers', 'The first 10 laws passed by Congress', 'It was added to the Constitution to protect individual rights.'],
+      ['Congress', 'How many U.S. senators does each state have?', '2', '1', '4', 'It depends on population', 'It is the same for every state, big or small.'],
+      ['The courts', 'What is the highest court in the United States?', 'The Supreme Court', 'The Florida Supreme Court', 'The Court of Appeals', 'District Court', 'It has nine justices.'],
+      ['Citizenship', 'Which of these is an obligation, something citizens are required by law to do?', 'Paying taxes', 'Voting', 'Volunteering', 'Attending city meetings', 'Obligations are required. Responsibilities are things good citizens should do.'],
+    ],
+    [
+      ['Enlightenment thinkers', 'Which Enlightenment thinker is known for the idea of separation of powers?', 'Montesquieu', 'John Locke', 'Thomas Paine', 'King John', 'Locke is natural rights and the social contract. This thinker wrote about splitting power into branches.'],
+      ['Enlightenment thinkers', 'John Locke said people are born with natural rights. Which rights did he name?', 'Life, liberty and property', 'Speech, press and religion', 'Voting, jury trial and petition', 'Food, shelter and work', 'Jefferson borrowed the idea and changed the last one to "the pursuit of happiness".'],
+      ['The First Amendment', 'Which freedom is protected by the First Amendment?', 'Freedom of speech', 'The right to bear arms', 'The right to a jury trial', 'Protection from unreasonable searches', 'The First Amendment covers religion, speech, press, assembly and petition.'],
+      ['Federalism', 'What is federalism?', 'Power is shared between the national and state governments', 'Power is split into three branches', 'The people vote directly on every law', 'One leader holds all the power', 'Think of why Florida and the U.S. government can both make laws.'],
+      ['Founding documents', 'What did the Magna Carta do?', 'It limited the power of the king', 'It freed the American colonies', 'It created the U.S. Congress', 'It ended slavery', 'It is an early example of the rule of law: even the ruler must follow it.'],
+      ['Founding documents', 'Who was the main author of the Declaration of Independence?', 'Thomas Jefferson', 'George Washington', 'James Madison', 'Benjamin Franklin', 'He later became the third President.'],
+      ['Articles of Confederation', 'What was a major weakness of the Articles of Confederation?', 'Congress could not collect taxes', 'The President had too much power', 'There were too many federal courts', 'States had no power at all', 'The national government was too weak to pay its bills.'],
+      ['Principles of government', 'What does popular sovereignty mean?', 'The government\'s power comes from the people', 'The most popular law always wins', 'The President is chosen by Congress', 'States can ignore federal laws', '"Popular" here means "of the people".'],
+      ['Congress', 'What decides how many members a state gets in the House of Representatives?', 'The state\'s population', 'The state\'s size in square miles', 'How old the state is', 'Every state gets the same number', 'This is why Florida has more representatives than Wyoming.'],
+    ],
+    [
+      ['Checks and balances', 'The President vetoes a bill. Congress overrides the veto with a two-thirds vote. Which principle does this show?', 'Checks and balances', 'Federalism', 'Rule of law', 'Due process', 'One branch is limiting the power of another branch.'],
+      ['Landmark cases', 'What did Marbury v. Madison establish?', 'Judicial review', 'The right to a lawyer', 'Free speech in schools', 'The end of school segregation', 'It gave the courts the power to strike down laws that break the Constitution.'],
+      ['Landmark cases', 'What did the Supreme Court decide in Brown v. Board of Education?', 'Segregated public schools are unconstitutional', 'Students can wear armbands to protest', 'Police must read suspects their rights', 'The President must hand over evidence', 'It overturned the idea of "separate but equal".'],
+      ['Landmark cases', 'What did Tinker v. Des Moines decide?', 'Students keep their free speech rights at school', 'Schools can search any locker', 'School newspapers can always be censored', 'Schools must be integrated', 'The students wore black armbands to protest a war.'],
+      ['Amending the Constitution', 'How is an amendment added to the Constitution?', 'Two-thirds of Congress proposes it and three-fourths of the states ratify it', 'The President signs it', 'The Supreme Court votes on it', 'A majority of voters approve it in a national election', 'It takes two steps, and both need much more than half.'],
+      ['The Constitution', 'A state law conflicts with the U.S. Constitution. What does the Supremacy Clause say?', 'The Constitution wins', 'The state law wins', 'The newer law wins', 'The governor decides', 'The Constitution is called "the supreme law of the land".'],
+      ['Landmark cases', 'What did Gideon v. Wainwright guarantee?', 'A lawyer for people accused of crimes who cannot afford one', 'The right to remain silent', 'Free speech for students', 'Equal pay for equal work', 'Clarence Gideon had to defend himself in a Florida court, and he lost.'],
+      ['Landmark cases', 'After Miranda v. Arizona, what must police do when they arrest someone?', 'Tell the person their rights before questioning', 'Let the person go after one hour', 'Call the governor', 'Give the person a jury right away', '"You have the right to remain silent..."'],
+      ['Amendments', 'Which amendment guarantees equal protection of the laws?', '14th Amendment', '13th Amendment', '15th Amendment', '19th Amendment', 'The 13th ended slavery. The 15th and 19th are about voting. This one made former slaves citizens too.'],
+    ],
+  ],
 };
+
+const SEEN_KEY = 'papt-bossfight-seen-v1';
+function loadSeen() { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function shuffled(list) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function buildRounds(subj) {
+  const seen = loadSeen();
+  const mine = Array.isArray(seen[subj]) ? seen[subj] : [];
+  const used = [];
+  let rounds;
+  if (subj === 'math') {
+    rounds = MATH.map((makers, level) => {
+      const fresh = makers.filter(m => !mine.includes(level + ':' + m().tid));
+      const r = pick(fresh.length ? fresh : makers)();
+      used.push(level + ':' + r.tid);
+      return Object.assign({ type: 'num' }, r);
+    });
+  } else {
+    rounds = POOL[subj].map((items, level) => {
+      const fresh = items.filter(it => !mine.includes(level + ':' + it[1]));
+      const [skill, q, right, w1, w2, w3, hint] = pick(fresh.length ? fresh : items);
+      used.push(level + ':' + q);
+      const options = shuffled([right, w1, w2, w3]);
+      return { skill, q, type: 'pick', options, a: options.indexOf(right), hints: [hint] };
+    });
+  }
+  // Remember the last few fights so the same question does not come straight back.
+  const keep = subj === 'math' ? 3 : 15;
+  seen[subj] = mine.concat(used).slice(-keep);
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) { /* still random without it */ }
+  return rounds;
+}
 
 const XP = { first: 15, clear: 10, boss: 25 };
 
@@ -327,7 +478,7 @@ function pips(el, total, left, noun) {
 
 function startFight() {
   const boss = BOSSES[bossKey];
-  st = { round: 0, hp: 3, shields: 3, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
+  st = { rounds: buildRounds(subject), round: 0, hp: 3, shields: 3, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
   $('bossImg').src = boss.face;
   $('bossImg').alt = boss.name;
   $('heroImg').src = boss.hero;
@@ -352,7 +503,7 @@ function setFeedback(kind, head, body) {
 }
 
 function renderRound() {
-  const r = FIGHTS[subject].rounds[st.round];
+  const r = st.rounds[st.round];
   st.tries = 0;
   $('round').textContent = 'Round ' + (st.round + 1) + ' of 3 · ' + r.skill;
   $('prompt').textContent = r.q;
@@ -437,7 +588,7 @@ function correct() {
 
 function wrong() {
   const boss = BOSSES[bossKey];
-  const r = FIGHTS[subject].rounds[st.round];
+  const r = st.rounds[st.round];
   if (!st.missed.includes(r.skill)) st.missed.push(r.skill);
   st.shields--;
   pips($('shields'), 3, st.shields, 'shields');
