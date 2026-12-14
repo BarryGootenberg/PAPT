@@ -718,9 +718,12 @@ async function callClaude(env, payload) {
   if (r.ok) return r.json();
   let detail = '';
   try { detail = ((await r.json()).error || {}).message || ''; } catch (e) { /* not JSON */ }
-  if (r.status === 401) throw new Fail(502, 'PARENT: the Anthropic API key in the relay is missing or wrong.');
+  if (r.status === 401) throw new Fail(502, 'PARENT: the Anthropic API key in the relay is missing or wrong. Create a new key at console.anthropic.com and replace ANTHROPIC_API_KEY in Cloudflare (papt-relay > Settings).');
   if (r.status === 404) throw new Fail(502, 'PARENT: the MODEL setting in the relay names a model that was not found.');
-  if (r.status === 400 && /credit|billing/i.test(detail)) throw new Fail(502, 'PARENT: the Anthropic account is out of credits or hit its spend limit.');
+  if (r.status === 400 && /credit|billing|spend|limit/i.test(detail)) {
+    await notifyParent(env, 'credit', 'The tutor is out of credit', 'The Anthropic account ran out of credit or hit its monthly spend cap, so the tutor cannot answer. Raise the cap or add credit at console.anthropic.com (Billing).', 'credit');
+    throw new Fail(502, 'PARENT: the Anthropic account is out of credits or hit its spend limit.');
+  }
   if (r.status === 429 || r.status === 529 || r.status >= 500) throw new Fail(503, 'The tutor is busy right now. Wait a minute and try again.');
   throw new Fail(502, 'The tutor could not answer that (error ' + r.status + '). Try again, or try without the picture.');
 }
@@ -750,7 +753,10 @@ async function countMessage(env) {
   const key = 'count:' + new Date().toISOString().slice(0, 10);
   const n = parseInt((await env.KV.get(key)) || '0', 10);
   const limit = parseInt(env.DAILY_LIMIT || '300', 10);
-  if (n >= limit) throw new Fail(429, 'That is all the tutor messages for today. It resets tomorrow.');
+  if (n >= limit) {
+    await notifyParent(env, 'credit', 'Daily message limit reached', 'He used all ' + limit + ' tutor messages for today. It resets tomorrow. You can change DAILY_LIMIT in the relay settings.', 'daily-' + key);
+    throw new Fail(429, 'That is all the tutor messages for today. It resets tomorrow.');
+  }
   await env.KV.put(key, String(n + 1), { expirationTtl: 172800 });
 }
 
@@ -815,6 +821,7 @@ async function routeChat(request, env) {
     const now = new Date().toISOString();
     const row = [now.slice(0, 10), now.slice(11, 16), '', '', 'SAFETY FLAG', '', '', '', '', '', '', 'The tutor stopped the lesson and told him to talk to a parent, teacher or counselor.', 'Talk to him today'].map(csvCell).join(',');
     try { await ghAppend(env, 'sessions.csv', SESSION_HEADER, [row], 'safety flag'); } catch (e) { /* the reply still goes back */ }
+    await notifyParent(env, 'safety', 'Safety flag: please talk to him today', 'The tutor stopped a lesson because something he wrote sounded like he might be hurt, unsafe, bullied, very sad, or approached by someone. It told him to talk to a parent, teacher or counselor. The chat itself is not stored, so ask him gently how he is doing.');
   }
   return { reply: reply || 'Hmm, I lost my train of thought. Say that again?', flagged, sources, checked: checks };
 }
@@ -853,8 +860,18 @@ async function routeWrapup(request, env) {
     st.sessions = (st.sessions || 0) + 1;
     st.mistakes = ((st.mistakes || []).concat(record.mistakes)).slice(-60);
     st.strategies = ((st.strategies || []).concat(record.strategies)).slice(-40);
+    const ownedBefore = new Set(Object.keys(st.skills || {}).filter(k => st.skills[k].status === 'owned'));
+    const levelBefore = Math.floor(((st.xp || 0) - record.xp + (st.arenaXp || 0)) / 100) + 1;
     record.skillsSaved = applySkills(st, record.skills, record.mistakes, record.clicked, date);
     await ghPut(env, 'state.json', JSON.stringify(st, null, 1), cur.sha, 'state ' + date);
+    const nowOwned = Object.keys(st.skills || {}).filter(k => st.skills[k].status === 'owned' && !ownedBefore.has(k)).map(k => st.skills[k].name);
+    if (nowOwned.length) await notifyParent(env, 'milestone', 'Mastered: ' + nowOwned.slice(0, 3).join(', '), 'He has now shown he owns this over several spaced reviews. Ask him to teach it to you.');
+    const levelNow = Math.floor(((st.xp || 0) + (st.arenaXp || 0)) / 100) + 1;
+    if (levelNow > levelBefore) await notifyParent(env, 'milestone', 'Level up: level ' + levelNow, 'He reached level ' + levelNow + ' (' + ((st.xp || 0) + (st.arenaXp || 0)) + ' XP from the tutor and the Boss Fight arena).');
+    try {
+      const streak = dayStreak(parseCsv((await ghGet(env, 'sessions.csv')).text).filter(r => r[4] !== 'SAFETY FLAG'), date);
+      if (streak === 3 || streak === 5 || streak === 7 || (streak > 7 && streak % 7 === 0)) await notifyParent(env, 'milestone', streak + '-day streak', 'He has used the tutor ' + streak + ' days in a row.');
+    } catch (e) { /* streaks are a bonus */ }
     saved = true;
   }
   return { record, saved };
@@ -991,6 +1008,32 @@ async function routeState(request, env) {
   return { data: true, state: st };
 }
 
+// ---------------------------------------------------------------- parent inbox
+// Messages for the parent only: safety flags, relay problems, reports, milestones. Kept in inbox.json in the
+// private data repo, never in state.json (which the student's device can read). Read through /parent/inbox.
+const INBOX_KINDS = { safety: 'Safety', problem: 'Problem', report: 'Weekly report', milestone: 'Milestone', credit: 'Account' };
+async function notifyParent(env, kind, title, body, onceKey) {
+  if (!dataOn(env)) return false;
+  try {
+    if (onceKey && env.KV) {                     // the same problem is reported at most once every 6 hours
+      if (await env.KV.get('inbox-once:' + onceKey)) return false;
+      await env.KV.put('inbox-once:' + onceKey, '1', { expirationTtl: 21600 });
+    }
+    const cur = await ghGet(env, 'inbox.json');
+    let box = { items: [], readUpTo: '' };
+    try { if (cur.text) box = Object.assign(box, JSON.parse(cur.text)); } catch (e) { /* start fresh */ }
+    box.items = (Array.isArray(box.items) ? box.items : []).concat([{ at: new Date().toISOString(), kind: INBOX_KINDS[kind] ? kind : 'problem', title: str(title, 120), body: str(body, 600) }]).slice(-150);
+    await ghPut(env, 'inbox.json', JSON.stringify(box, null, 1), cur.sha, 'inbox: ' + kind);
+    return true;
+  } catch (e) { return false; }
+}
+function dayStreak(rows, today) {
+  const days = new Set(rows.map(r => r[0]));
+  let n = 0;
+  for (let d = dayNum(today); days.has(dayStr(d)); d--) n++;
+  return n;
+}
+
 // ---------------------------------------------------------------- weekly parent report (Phase 4)
 // Built only from saved progress data (sessions, skills, slips, XP), never from chat transcripts, which are not stored.
 // Saved to digests/YYYY-Www.md in the private data repo. The parent view needs PARENT_SECRET, checked here on the relay.
@@ -1089,6 +1132,7 @@ async function saveReport(env, endDay) {
   const path = 'digests/' + r.week + '.md';
   const cur = await ghGet(env, path);
   await ghPut(env, path, r.text, cur.sha, 'weekly report ' + r.week);
+  await notifyParent(env, 'report', 'Weekly report ready: ' + r.week, 'Open it under Weekly report on the Parent screen.');
   return r;
 }
 async function checkParent(request, env, ip) {
@@ -1106,6 +1150,20 @@ async function routeParent(request, env, path) {
     const want = new URL(request.url).searchParams.get('week');
     const week = weeks.includes(want) ? want : weeks[0];
     return { weeks, week: week || null, text: week ? (await ghGet(env, 'digests/' + week + '.md')).text : null };
+  }
+  if (path === '/parent/inbox' && request.method === 'GET') {
+    let box = { items: [], readUpTo: '' };
+    try { const t = (await ghGet(env, 'inbox.json')).text; if (t) box = Object.assign(box, JSON.parse(t)); } catch (e) { /* empty */ }
+    const items = (box.items || []).slice().reverse();
+    return { items, unread: items.filter(i => i.at > (box.readUpTo || '')).length, readUpTo: box.readUpTo || '' };
+  }
+  if (path === '/parent/inbox/read' && request.method === 'POST') {
+    const cur = await ghGet(env, 'inbox.json');
+    let box = { items: [], readUpTo: '' };
+    try { if (cur.text) box = Object.assign(box, JSON.parse(cur.text)); } catch (e) { /* empty */ }
+    box.readUpTo = new Date().toISOString();
+    await ghPut(env, 'inbox.json', JSON.stringify(box, null, 1), cur.sha, 'inbox read');
+    return { ok: true, readUpTo: box.readUpTo };
   }
   if (path === '/parent/sessions' && request.method === 'GET') {
     const rows = parseCsv((await ghGet(env, 'sessions.csv')).text).sort((x, y) => (y[0] + y[1]).localeCompare(x[0] + x[1])).slice(0, 30);
@@ -1152,7 +1210,11 @@ export default {
       else throw new Fail(404, 'Not found.');
       return json(out, 200, cors);
     } catch (e) {
-      if (e instanceof Fail) return json({ error: e.message }, e.status, cors);
+      if (e instanceof Fail) {
+        if (e.status >= 500 && !/out of credits/.test(e.message)) await notifyParent(env, 'problem', 'The tutor hit a problem', e.message.replace(/^PARENT: /, ''), 'fail-' + e.message.slice(0, 40));
+        return json({ error: e.message }, e.status, cors);
+      }
+      await notifyParent(env, 'problem', 'The relay hit an unexpected error', String(e && e.message || e).slice(0, 300), 'err-' + String(e && e.message || e).slice(0, 40));
       return json({ error: 'The relay hit a problem. Try again in a minute.' }, 500, cors);
     }
   },
