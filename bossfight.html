@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PAPT Boss Fight</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#120a24">
+<link rel="icon" href="art/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="art/icon-180.png">
 <meta name="claude:search" content="A playable boss fight mini game prototype for a 7th grade tutor app. Pick a boss, the Shadow Empress or the Glitch Titan, and a class, read the intro comic page, then answer three sample questions to drain the boss's health and unlock the victory comic page. Dark comic book look in purple and gold or navy, cyan and red. Also called a quiz battle or homework boss battle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -77,6 +81,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <div class="col-b">
     <h2 id="h-class">Pick your class</h2>
     <div class="chips" role="radiogroup" aria-labelledby="h-class">
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="focus" id="focusChip" hidden>My weak spots</button>
       <button class="chip" type="button" role="radio" aria-checked="true" data-subject="math">Math</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="science">Science</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="ela">Language Arts</button>
@@ -844,7 +849,9 @@ function levelFor(i, n, diff) {
 }
 
 const CLASS_NAME = s => { const c = document.querySelector('.chip[data-subject="' + s + '"]'); return c ? c.textContent : s; };
-const uniqueCount = s => (s === 'math' || s === 'mix' ? Infinity : POOL[s].flat().length);
+const uniqueCount = s => (s === 'math' || s === 'mix' ? Infinity : s === 'focus' ? 25 : POOL[s].flat().length);
+const FOCUS_MAX = 25;
+const effLen = () => (subject === 'focus' ? Math.min(fightLen, FOCUS_MAX) : fightLen);
 
 // One fresh question for a class at a level. It avoids anything already in this fight and anything seen recently.
 function drawOne(s, level, seen, inFight) {
@@ -977,12 +984,13 @@ function pickRadio(group, el) {
 }
 function enterLabel() {
   const b = BOSSES[bossKey];
-  $('enter').textContent = 'Fight ' + b.name + ' · ' + TIERS[b.tier].label + ' · ' + fightLen + ' questions';
+  $('enter').textContent = 'Fight ' + b.name + ' · ' + TIERS[b.tier].label + ' · ' + effLen() + ' questions';
 }
 function lenNote() {
   const have = uniqueCount(subject), note = $('lenNote');
-  note.hidden = fightLen <= have;
-  if (fightLen > have) note.textContent = CLASS_NAME(subject) + ' has ' + have + ' questions so far, so a ' + fightLen + '-question fight will repeat some. Math and the mix of all classes never run out.';
+  note.hidden = fightLen <= have && subject !== 'focus';
+  if (subject === 'focus') note.textContent = 'Weak-spot fights are written fresh for you each time, from what you need most. They are up to ' + FOCUS_MAX + ' questions long.';
+  else if (fightLen > have) note.textContent = CLASS_NAME(subject) + ' has ' + have + ' questions so far, so a ' + fightLen + '-question fight will repeat some. Math and the mix of all classes never run out.';
 }
 function chooseBoss(id) {
   bossKey = id;
@@ -1032,7 +1040,8 @@ function paintVs(el, won) {
 document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
   pickRadio(b.parentElement, b);
   if (b.dataset.subject) subject = b.dataset.subject;
-  if (b.dataset.len) { fightLen = Number(b.dataset.len); enterLabel(); }
+  if (b.dataset.len) fightLen = Number(b.dataset.len);
+  enterLabel();
   lenNote();
 }));
 
@@ -1043,16 +1052,16 @@ $('enter').addEventListener('click', () => {
   $('introTitle').textContent = boss.name + ' appears';
   if (boss.intro) { $('introImg').src = boss.intro; $('introImg').alt = boss.introAlt; $('introImg').hidden = false; $('introVs').hidden = true; }
   else { $('introImg').hidden = true; $('introImg').removeAttribute('src'); paintVs($('introVs'), false); }
-  $('fight').textContent = 'Fight! · ' + fightLen + ' questions';
+  $('fight').textContent = 'Fight! · ' + effLen() + ' questions';
   $('introTaunt').textContent = boss.open;
-  const sh = shieldsFor(fightLen);
-  $('introInfo').textContent = TIERS[boss.tier].label + ' opponent. ' + fightLen + ' questions. You have ' + sh + ' shields: every wrong answer costs one. Lose them all and the boss gets away.';
+  const sh = shieldsFor(effLen());
+  $('introInfo').textContent = TIERS[boss.tier].label + ' opponent. ' + effLen() + ' questions. You have ' + sh + ' shields: every wrong answer costs one. Lose them all and the boss gets away.';
   show('intro', 'introTitle');
 });
 $('backStart').addEventListener('click', () => { paintResume(); show('start'); });
 $('change').addEventListener('click', () => { paintResume(); show('start'); });
-$('fight').addEventListener('click', startFight);
-$('again').addEventListener('click', startFight);
+$('fight').addEventListener('click', begin);
+$('again').addEventListener('click', begin);
 
 const shieldsFor = n => Math.max(3, Math.ceil(n * 0.3));
 
@@ -1096,11 +1105,54 @@ function paintResume() {
   if (v) btn.textContent = 'Continue your fight with ' + BOSSES[v.bossKey].name + ': question ' + (v.st.round + 1) + ' of ' + v.st.total;
 }
 
-function startFight() {
+// Weak-spot fights: the tutor writes fresh questions from the parent's grade plan and the mistake log.
+const appLink = (() => { try { return JSON.parse(localStorage.getItem('papt-app-v1') || '{}') || {}; } catch (e) { return {}; } })();
+const focusInfo = (() => { try { return JSON.parse(localStorage.getItem('papt-focus-v1') || 'null'); } catch (e) { return null; } })();
+const canFocus = Boolean(appLink.relay && appLink.code && focusInfo && Array.isArray(focusInfo.topics) && focusInfo.topics.length);
+const ASKED_KEY = 'papt-bossfight-asked-v1';
+const diffOf = () => (BOSSES[bossKey].tier === 'boss' ? 'hard' : BOSSES[bossKey].tier);
+
+async function focusRounds(n, diff) {
+  let asked = [];
+  try { asked = JSON.parse(localStorage.getItem(ASKED_KEY) || '[]'); } catch (e) { /* start fresh */ }
+  const body = { n: Math.min(n, FOCUS_MAX), difficulty: diff, avoid: asked.slice(-40) };
+  if (appLink.state) body.state = appLink.state;
+  const res = await fetch(appLink.relay + '/quiz', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': appLink.code }, body: JSON.stringify(body) });
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data || !Array.isArray(data.questions) || data.questions.length < 3) throw new Error((data && data.error) || 'The questions could not be loaded.');
+  try { localStorage.setItem(ASKED_KEY, JSON.stringify(asked.concat(data.questions.map(q => String(q.q).slice(0, 100))).slice(-60))); } catch (e) { /* fine without it */ }
+  return data.questions.map((q, i) => {
+    const options = shuffled([q.right, ...q.wrong]);
+    return { skill: q.skill, cls: q.cls || undefined, q: q.q, type: 'pick', level: levelFor(i, data.questions.length, diff), options, a: options.indexOf(q.right), hints: [q.hint] };
+  });
+}
+
+let starting = false;
+async function begin() {
+  if (starting) return;
+  if (subject !== 'focus') { startFight(); return; }
+  const label = $('fight').textContent;
+  starting = true;
+  $('fight').disabled = true; $('again').disabled = true;
+  $('fight').textContent = 'Writing your questions...';
+  try {
+    startFight(await focusRounds(fightLen, diffOf()));
+  } catch (e) {
+    subject = 'mix';
+    startFight();
+    setFeedback('', 'The tutor could not write new questions right now.', 'Here is a mix of all classes instead. ' + (e && e.message ? e.message : ''));
+  } finally {
+    starting = false;
+    $('fight').disabled = false; $('again').disabled = false;
+    $('fight').textContent = label;
+  }
+}
+
+function startFight(custom) {
   const boss = BOSSES[bossKey];
-  const n = fightLen, shields = shieldsFor(n);
+  const n = Array.isArray(custom) ? custom.length : fightLen, shields = shieldsFor(n);
   const tier = TIERS[boss.tier];
-  st = { rounds: buildRounds(subject, n, boss.tier === 'boss' ? 'hard' : boss.tier), xpFirst: tier.first, xpClear: tier.clear, total: n, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
+  st = { rounds: Array.isArray(custom) ? custom : buildRounds(subject, n, diffOf()), xpFirst: tier.first, xpClear: tier.clear, total: n, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
   saveFight();
   paintBattle(false);
 }
@@ -1322,6 +1374,10 @@ paintSounds();
 chooseHero(heroKey);
 chooseBoss(bossKey);
 paintResume();
+if (canFocus) {
+  $('focusChip').hidden = false;
+  if (new URLSearchParams(location.search).get('subject') === 'focus') $('focusChip').click();
+}
 { // a link like bossfight.html?boss=titan opens with that boss already picked
   const want = new URLSearchParams(location.search).get('boss');
   const card = want && document.querySelector('.boss-card[data-boss="' + (BOSSES[want] ? want : '') + '"]');

@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>PAPT Tutor</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#120a24">
+<link rel="icon" href="art/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="art/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PAPT">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -60,6 +67,14 @@ a.ghost{color:var(--ink)}
 .start{display:flex;flex-direction:column;gap:4px;padding:14px;text-align:left;background:var(--panel);border:3px solid var(--line);border-radius:10px}
 .start b{font:400 21px/1.1 var(--display);letter-spacing:.04em;color:var(--accent)}
 .start span{font-size:14px;color:var(--muted)}
+a.start{text-decoration:none;color:inherit}
+.quests{display:flex;flex-direction:column;gap:10px}
+.quests h2{margin:0;font:400 22px/1 var(--display);letter-spacing:.04em;color:var(--boss)}
+.quests .start b{color:var(--good)}
+.plan{display:flex;flex-direction:column;gap:6px;padding:12px;border:2px solid var(--line);border-radius:8px}
+.plan h3{margin:0;font:700 17px/1.2 var(--body)}
+.plan p{margin:0}
+.plan ul{margin:0;padding-left:1.2em}
 .composer{position:sticky;bottom:0;display:flex;flex-direction:column;gap:8px;padding:12px 0 4px;background:linear-gradient(transparent,var(--bg) 22%)}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}
 .thumb{position:relative}
@@ -109,8 +124,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .start{padding:calc(var(--u)*1.1);border-width:4px;border-radius:14px;gap:.25em}
   .start b{font-size:clamp(22px,calc(var(--u)*1.9),58px)}
   .start span{font-size:clamp(14px,calc(var(--u)*.85),26px)}
+  .quests{gap:calc(var(--u)*.8)}
+  .quests h2{font-size:clamp(22px,calc(var(--u)*1.7),52px)}
   .start:hover{border-color:var(--accent);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--accent)}
   .side-foot{margin-top:auto}
+  body[data-quests] .side .start span{display:none}
+  body[data-quests] .side{gap:calc(var(--u)*.9)}
+  body[data-quests] .start{padding:calc(var(--u)*.6) calc(var(--u)*.9)}
+  body[data-quests] .start b{font-size:clamp(20px,calc(var(--u)*1.55),48px)}
   .ghost{font-size:clamp(15px,calc(var(--u)*.9),28px);padding:.6em .9em}
   .chat{gap:calc(var(--u)*.8)}
   .log{overflow-y:auto;min-height:0;padding-right:6px;gap:calc(var(--u)*.8)}
@@ -141,7 +162,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 <!-- 1. Connect: the parent links this device to the relay -->
 <section id="s-connect" class="card" hidden>
   <h1>PAPT Tutor</h1>
-  <p>A parent types the family code once on each device. That is the whole login.</p>
+  <p>A parent types the family code once on each device. It is saved on this device, so after that the tutor opens by itself.</p>
   <form id="connectForm" class="card" style="padding:0;border:0">
     <label>Family code
       <input id="code" type="password" autocomplete="off" required>
@@ -171,7 +192,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
           <select id="p-math"><option>Grade 7 Math</option><option>Grade 7 Math Advanced</option><option>Grade 7 Accelerated</option><option>Algebra 1 Honors (GEM)</option><option>Not sure</option></select>
         </label>
         <label>Science class
-          <select id="p-science"><option>Life Science</option><option>Life Science Advanced</option><option>Other or not sure</option></select>
+          <select id="p-science"><option>Comprehensive Science 2</option><option>Comprehensive Science 2 Advanced</option><option>Life Science</option><option>Life Science Advanced</option><option>Other or not sure</option></select>
         </label>
         <label>Language arts class
           <select id="p-ela"><option>Language Arts 2</option><option>Language Arts 2 Advanced</option><option>Other or not sure</option></select>
@@ -203,6 +224,25 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       </div>
     </form>
   </div>
+  <div class="card" id="gradesCard" hidden>
+    <h2>School grades</h2>
+    <p class="muted">Add screenshots or photos of the gradebook for one class. The tutor reads them once and builds a plan: weak spots, work not turned in, what is coming up, and work habits. The pictures are not saved. The plan is saved with your private results. The student sees quests, never grades.</p>
+    <div class="row">
+      <label>Class
+        <select id="g-class"><option>Science</option><option>Math</option><option>Language Arts</option><option>Social Studies</option><option>Elective</option></select>
+      </label>
+      <button class="ghost" type="button" id="g-pick">Add gradebook pictures</button>
+      <button class="cta" type="button" id="g-read" disabled>Read the grades</button>
+    </div>
+    <input type="file" id="g-files" accept="image/*" multiple hidden>
+    <p class="muted" id="g-picked" hidden></p>
+    <p class="error" id="g-error" role="alert"></p>
+    <div id="g-plans" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div class="row">
+      <button class="ghost" type="button" id="g-import">Import a plan file</button>
+      <input type="file" id="g-importFile" accept=".json,application/json" hidden>
+    </div>
+  </div>
   <div class="card" id="soundCard" hidden>
     <h2>Arena sounds</h2>
     <p class="muted">The student cannot change these. Files named sound-good, sound-bad and sound-win in your private PAPT-data repo are used on every connected device. A file you choose here is used on this device only and is not uploaded.</p>
@@ -215,7 +255,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   <div class="card" id="parentExtras" hidden>
     <h2>This device</h2>
     <p class="muted" id="statusLine"></p>
-    <div class="row"><button class="ghost" type="button" id="disconnect">Disconnect this device</button></div>
+    <p class="muted">The family code and relay address are saved on this device. To open the tutor with one tap, add it as a shortcut: use the button below, or in the browser menu choose "Install PAPT Tutor" (computer), "Add to Home screen" (Android), or Share, then "Add to Home Screen" (iPhone and iPad).</p>
+    <div class="row">
+      <button class="cta" type="button" id="installBtn" hidden>Add PAPT to this device</button>
+      <button class="ghost" type="button" id="disconnect">Disconnect this device</button>
+    </div>
   </div>
 </section>
 
@@ -236,6 +280,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <button class="start" type="button" data-start="Check my work! I finished my homework and I'm sending a photo."><b>Check my work</b><span>Send a photo of homework you already did</span></button>
       <button class="start" type="button" data-start="I'm stuck on my homework."><b>I'm stuck</b><span>Get a hint, not the answer</span></button>
       <button class="start" type="button" data-start="I didn't get something from class. Can you teach it to me?"><b>Learn it</b><span>Something from class didn't click</span></button>
+    </div>
+    <div class="quests" id="quests" hidden>
+      <h2>Today's quests</h2>
+      <div id="questList" class="quests"></div>
+      <a class="start" href="bossfight.html?subject=focus"><b>Weak-spot boss fight</b><span>Fresh questions made for you</span></a>
     </div>
     <div class="side-foot">
       <button class="ghost" type="button" id="doneBtn">Done for today</button>
@@ -265,7 +314,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <h2>Boss Fight arena</h2>
     <a class="boss" href="bossfight.html?boss=empress"><img src="art/empress.webp" alt="" width="680" height="540" loading="lazy"><b>Shadow Empress</b></a>
     <a class="boss" href="bossfight.html?boss=titan"><img src="art/titan.webp" alt="" width="680" height="522" loading="lazy"><b>Glitch Titan</b></a>
-    <p class="muted">New questions every fight. Pick 3, 5 or 10.</p>
+    <p class="muted">New questions every fight, from a 5-question warm-up to the 100-question ultimate battle.</p>
   </aside>
 </section>
 
@@ -348,6 +397,7 @@ $('connectForm').addEventListener('submit', async e => {
   try {
     await start();
     save();
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // ask the browser to keep this login
   } catch (err) {
     $('connectError').textContent = err.message;
     store.code = '';
@@ -381,7 +431,9 @@ function openSetup(first) {
   $('setupCancel').hidden = first;
   $('parentExtras').hidden = first;
   $('soundCard').hidden = first;
+  $('gradesCard').hidden = first;
   paintSnd();
+  paintPlans();
   $('statusLine').textContent = 'Saving results to your private data repo: ' + (server.data ? 'on' : 'off (results stay on this device)') +
     '. Daily message limit and wrong-code lockout: ' + (server.limits ? 'on' : 'off') + '. Model: ' + (server.model || 'unknown') + '.';
   $('setupError').textContent = '';
@@ -446,9 +498,126 @@ $('sndFile').addEventListener('change', () => {
   };
   reader.readAsDataURL(file);
 });
+// ---------------------------------------------------------------- school grades (parent only)
+const FOCUS_KEY = 'papt-focus-v1';
+let gradePics = [];
+const plansNow = () => (state && state.focus && state.focus.classes) || {};
+
+function questTopics() {
+  // What the student sees: topic names only. Coming-up items first, then the weakest spots.
+  const out = [];
+  for (const [cls, p] of Object.entries(plansNow())) {
+    for (const u of (p.upcoming || []).slice(0, 2)) out.push({ cls, topic: u.replace(/^(quiz|test|gizmo|ixl|stemscopes?)\s*[:\-]\s*/i, ''), rank: 4 });
+    for (const w of p.weak || []) out.push({ cls, topic: w.topic, rank: w.level });
+  }
+  const seen = new Set();
+  return out.sort((a, b) => b.rank - a.rank).filter(q => { const k = q.topic.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+
+function applyFocus(out) {
+  // The relay saved the plan in the data repo, or handed it back to keep on this device.
+  if (out.state) state = out.state;
+  else {
+    state = state || { profile: {} };
+    state.focus = state.focus || {}; state.focus.classes = state.focus.classes || {};
+    if (out.plan) state.focus.classes[out.class_name] = out.plan; else delete state.focus.classes[out.class_name];
+    store.state = state; save();
+  }
+  paintPlans();
+}
+
+function paintPlans() {
+  const box = $('g-plans');
+  box.textContent = '';
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  for (const [cls, p] of Object.entries(plansNow())) {
+    const card = el('div', '', 'plan');
+    card.append(el('h3', cls + ' plan, gradebook read ' + p.read));
+    if (p.summary) card.append(el('p', p.summary));
+    if (p.weak && p.weak.length) {
+      card.append(el('p', 'Weak spots the tutor will work on:', 'muted'));
+      const ul = el('ul');
+      for (const w of p.weak.slice().sort((a, b) => b.level - a.level)) ul.append(el('li', w.topic + ': ' + w.why));
+      card.append(ul);
+    }
+    if (p.habits && p.habits.length) { card.append(el('p', 'Work habits:', 'muted')); const ul = el('ul'); for (const h of p.habits) ul.append(el('li', h)); card.append(ul); }
+    if (p.upcoming && p.upcoming.length) card.append(el('p', 'Coming up: ' + p.upcoming.join('; ')));
+    if (p.missing && p.missing.length) card.append(el('p', 'Not turned in (' + p.missing.length + '): ' + p.missing.map(m => m.title).join('; ')));
+    if (p.strong && p.strong.length) card.append(el('p', 'Solid: ' + p.strong.join('; '), 'muted'));
+    const rm = el('button', 'Remove this plan', 'ghost');
+    rm.type = 'button';
+    rm.addEventListener('click', async () => {
+      $('g-error').textContent = '';
+      try { applyFocus(await api('/focus', { method: 'PUT', body: { class_name: cls, plan: null } })); }
+      catch (err) { $('g-error').textContent = err.message; }
+    });
+    const row = el('div', '', 'row'); row.append(rm); card.append(row);
+    box.append(card);
+  }
+}
+
+$('g-pick').addEventListener('click', () => { $('g-files').value = ''; $('g-files').click(); });
+$('g-files').addEventListener('change', async () => {
+  $('g-error').textContent = '';
+  for (const file of Array.from($('g-files').files)) {
+    if (gradePics.length >= 6) { $('g-error').textContent = 'Use at most 6 pictures at a time. Do one class at a time.'; break; }
+    try {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      await new Promise((ok, bad) => { img.onload = ok; img.onerror = bad; img.src = url; });
+      const pic = shrink(img, img.naturalWidth, img.naturalHeight, 2000);
+      gradePics.push({ media_type: pic.media_type, data: pic.data });
+      URL.revokeObjectURL(url);
+    } catch (e) { $('g-error').textContent = 'One picture could not be opened. Use JPG or PNG.'; }
+  }
+  $('g-picked').hidden = !gradePics.length;
+  $('g-picked').textContent = gradePics.length + (gradePics.length === 1 ? ' picture' : ' pictures') + ' ready. Check the class, then press "Read the grades".';
+  $('g-read').disabled = !gradePics.length;
+});
+$('g-read').addEventListener('click', async () => {
+  if (!gradePics.length) return;
+  $('g-error').textContent = '';
+  $('g-read').disabled = true; $('g-read').textContent = 'Reading...';
+  try {
+    const body = { class_name: $('g-class').value, images: gradePics };
+    applyFocus(await api('/grades', { method: 'POST', body }));
+    gradePics = [];
+    $('g-picked').hidden = true;
+  } catch (err) {
+    $('g-error').textContent = err.message;
+  } finally {
+    $('g-read').textContent = 'Read the grades';
+    $('g-read').disabled = !gradePics.length;
+  }
+});
+$('g-import').addEventListener('click', () => { $('g-importFile').value = ''; $('g-importFile').click(); });
+$('g-importFile').addEventListener('change', async () => {
+  const file = $('g-importFile').files[0];
+  if (!file) return;
+  $('g-error').textContent = '';
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || !data.class_name || !data.plan) throw new Error('That file is not a PAPT plan file.');
+    applyFocus(await api('/focus', { method: 'PUT', body: { class_name: data.class_name, plan: data.plan } }));
+  } catch (err) {
+    $('g-error').textContent = err instanceof SyntaxError ? 'That file is not a PAPT plan file.' : err.message;
+  }
+});
+
+// ---------------------------------------------------------------- one-tap shortcut
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('installBtn').hidden = false; });
+window.addEventListener('appinstalled', () => { installEvt = null; $('installBtn').hidden = true; });
+$('installBtn').addEventListener('click', async () => {
+  if (!installEvt) return;
+  installEvt.prompt();
+  try { await installEvt.userChoice; } catch (e) { /* closed */ }
+  installEvt = null; $('installBtn').hidden = true;
+});
+
 $('disconnect').addEventListener('click', () => {
   store = {};
-  try { localStorage.removeItem(KEY); } catch (e) { /* nothing saved */ }
+  try { localStorage.removeItem(KEY); localStorage.removeItem(FOCUS_KEY); } catch (e) { /* nothing saved */ }
   chat = []; pending = []; state = null;
   $('code').value = '';
   $('relay').value = DEFAULT_RELAY;
@@ -478,9 +647,33 @@ function paintXp() {
   $('xpBarWrap').setAttribute('aria-label', (xp % 100) + ' of 100 XP to the next level');
 }
 
+function paintQuests() {
+  const quests = questTopics();
+  const list = $('questList');
+  list.textContent = '';
+  for (const q of quests.slice(0, 3)) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'start';
+    const t = document.createElement('b'); t.textContent = q.topic;
+    const d = document.createElement('span'); d.textContent = q.cls + ' quest: learn it, then prove it';
+    b.append(t, d);
+    b.addEventListener('click', () => send('I want to do a quest on ' + q.topic + ' (' + q.cls + '). Teach me the idea first, then test me.'));
+    list.append(b);
+  }
+  $('quests').dataset.has = quests.length ? '1' : '';
+  if (quests.length) document.body.dataset.quests = '1'; else delete document.body.dataset.quests;
+  $('quests').hidden = !quests.length || chat.length > 0;
+  // The arena only needs topic names to know a weak-spot fight is possible. No grades are kept on the device.
+  try {
+    if (quests.length) localStorage.setItem(FOCUS_KEY, JSON.stringify({ topics: quests.slice(0, 12).map(q => q.topic) }));
+    else localStorage.removeItem(FOCUS_KEY);
+  } catch (e) { /* the arena just will not offer the weak-spot fight */ }
+}
+
 function openHome() {
   $('tutorName').textContent = (state.profile.tutorName || 'Genie');
   paintXp();
+  paintQuests();
   $('snapBtn').hidden = !(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) || /Android|iPhone|iPad/i.test(navigator.userAgent);
   renderLog();
   show('home');
@@ -503,6 +696,7 @@ function bubble(kind, text, images) {
 function renderLog() {
   $('log').textContent = '';
   $('starts').hidden = chat.length > 0;
+  $('quests').hidden = chat.length > 0 || !$('quests').dataset.has;
   for (const m of chat) bubble(m.kind || (m.role === 'user' ? 'kid' : 'tutor'), m.text, m.images);
 }
 
@@ -538,6 +732,7 @@ async function send(textOverride) {
     if (!server.data) body.state = state;
     const out = await api('/chat', { method: 'POST', body });
     chat.push({ role: 'assistant', text: out.reply });
+    if (out.sources && out.sources.length) chat.push({ role: 'note', kind: 'note', text: 'Checked: ' + out.sources.map(x => x.name + ', "' + x.title + '"').join(' · ') });
     if (out.flagged) chat.push({ role: 'note', kind: 'alert', text: 'Please go talk to your parent right now. They want to help.' });
   } catch (err) {
     chat.pop();                                   // give the message back so nothing is lost
@@ -577,9 +772,9 @@ function paintThumbs() {
   });
 }
 
-function shrink(source, w, h) {
+function shrink(source, w, h, max = 1600) {
   // Redrawing the picture also drops its hidden data, such as where it was taken.
-  const scale = Math.min(1, 1600 / Math.max(w, h));
+  const scale = Math.min(1, max / Math.max(w, h));
   const c = document.createElement('canvas');
   c.width = Math.round(w * scale); c.height = Math.round(h * scale);
   c.getContext('2d').drawImage(source, 0, 0, c.width, c.height);
@@ -657,6 +852,7 @@ $('doneBtn').addEventListener('click', async () => {
     busy = false; $('doneBtn').disabled = false; $('send').disabled = false;
     renderLog();
     $('starts').hidden = false;
+    paintQuests(); $('quests').hidden = !$('quests').dataset.has;
   }
 });
 
