@@ -442,6 +442,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 }
 </style>
 <script src="bank.js"></script>
+<script src="voice.js"></script>
 <script>
 const M = '−';
 const BOSSES = {};
@@ -1404,52 +1405,14 @@ document.addEventListener('visibilitychange', () => {
 // ---------------------------------------------------------------- spoken hints
 // "Play hint" reads the question and the hint out loud with the device's own voice (free, works offline).
 // Pressing it tells the parent the written hint did not click, so it is logged.
-const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-function spoken(t) {
-  return String(t || '')
-    .replace(/([\w)])\s*−\s*/g, '$1 minus ')
-    .replace(/([\w)])\s+-\s+/g, '$1 minus ')
-    .replace(/(^|[\s(=])[−-](?=\d|[a-z](?![a-z]))/g, '$1negative ')
-    .replace(/([\w)])\s*[×*]\s*/g, '$1 times ')
-    .replace(/÷/g, ' divided by ')
-    .replace(/\s*\+\s*/g, ' plus ')
-    .replace(/(\d)\s*\(/g, '$1 times the quantity (')
-    .replace(/(\d|\)|(?<![a-z])[a-z])\s*\/\s*(?=\d|\(|[a-z](?![a-z]))/g, '$1 over ')
-    .replace(/\$(\d[\d,]*(?:\.\d+)?)/g, '$1 dollars')
-    .replace(/%/g, ' percent').replace(/²/g, ' squared').replace(/³/g, ' cubed')
-    .replace(/\s*=\s*/g, ' equals ').replace(/\s*≤\s*/g, ' is at most ').replace(/\s*≥\s*/g, ' is at least ')
-    .replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
-}
-function bestVoice(lang) {
-  const all = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(lang));
-  const nice = /natural|neural|online|google|samantha|aria|jenny|guy|ava|allison/i;
-  return all.find(v => nice.test(v.name) && /us/i.test(v.lang)) || all.find(v => nice.test(v.name)) || all.find(v => /us/i.test(v.lang)) || all[0] || null;
-}
+const VOICE = window.PAPT_VOICE || { ok: false, speak() {}, stop() {} };
+const canSpeak = VOICE.ok;
 function hintScript(r, hint, last) {
   const ask = [r.q, r.eq].filter(Boolean).join(' ');
-  return 'Okay, let\'s go through it out loud. The question is: ' + ask + '. Here is the hint. ' + hint +
+  return 'Okay, let\'s go through it out loud. The question is: ' + ask + (/[.?!]$/.test(ask) ? ' ' : '. ') + 'Here is the hint. ' + hint +
     (last && r.type === 'pick' ? ' It is one of the two answers still on the screen.' : '') + ' Take your time. You\'ve got this.';
 }
-function speak(text, done) {
-  speechSynthesis.cancel();
-  const parts = String(text).split(/([\u0590-\u05FF][\u0590-\u05FF\s'"׳״\-]*)/).filter(x => x && x.trim());
-  const en = bestVoice('en'), he = bestVoice('he');
-  let left = 0;
-  for (const part of parts) {
-    const heb = /[\u0590-\u05FF]/.test(part);
-    if (heb && !he) continue;               // no Hebrew voice on this device: the English voice would garble it
-    const u = new SpeechSynthesisUtterance(heb ? part : spoken(part));
-    u.lang = heb ? 'he-IL' : 'en-US';
-    const v = heb ? he : en;
-    if (v) u.voice = v;
-    u.rate = 0.95; u.pitch = 1.05;
-    left++;
-    u.onend = u.onerror = () => { if (--left === 0 && done) done(); };
-    speechSynthesis.speak(u);
-  }
-  if (!left && done) done();
-}
-function stopSpeaking() { if (canSpeak) speechSynthesis.cancel(); document.querySelectorAll('.voice-btn.on').forEach(b => { b.classList.remove('on'); b.textContent = '🔊 Play hint'; }); }
+function stopSpeaking() { VOICE.stop(); document.querySelectorAll('.voice-btn.on').forEach(b => { b.classList.remove('on'); b.textContent = '🔊 Play hint'; }); }
 function addVoiceButton(r, hint, last) {
   if (!canSpeak || !hint) return;
   const b = document.createElement('button');
@@ -1460,11 +1423,12 @@ function addVoiceButton(r, hint, last) {
     r.voice = true;
     saveFight();
     b.classList.add('on'); b.textContent = '⏹ Stop';
-    speak(hintScript(r, hint, last), () => { b.classList.remove('on'); b.textContent = '🔊 Play hint'; });
+    const prefer = (r.sub || subject) === 'spanish' || /spanish/i.test(r.cls || '') ? 'es' : undefined;
+    VOICE.speak(hintScript(r, hint, last), { prefer, onend: () => { b.classList.remove('on'); b.textContent = '🔊 Play hint'; } });
   });
   $('feedback').appendChild(b);
 }
-if (canSpeak) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); }
+if (canSpeak) VOICE.ready();
 
 const TID_GEN = {};
 MATH.forEach((lv, i) => lv.forEach(g => { TID_GEN[g().tid] = { g, level: i }; }));

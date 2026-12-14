@@ -76,6 +76,8 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
 .related h3{margin:0 0 8px;font:400 22px/1 var(--display);letter-spacing:.05em}
 .related .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.listen{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:8px 16px;border:2px solid var(--c,var(--accent));border-radius:999px;background:transparent;color:var(--c,var(--accent));font:700 15px/1.2 var(--body)}
+.listen:hover,.listen.on{background:var(--c,var(--accent));color:#120a24}
 .pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media (max-width:520px){
   .entry-head .ic{width:56px;height:56px;font-size:30px}
@@ -111,6 +113,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 </div>
 
 <script src="encyclopedia.js"></script>
+<script src="voice.js"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -267,11 +270,25 @@ function paintEntry(e) {
     pager.append(pa, na);
   }
 
-  art.append(back, head, hook, body, facts, actions, askNote, rel, pager);
+  const V = window.PAPT_VOICE;
+  let listen = null;
+  if (V && V.ok) {
+    listen = document.createElement('button'); listen.type = 'button'; listen.className = 'listen'; listen.textContent = '🔊 Listen';
+    const idle = () => { listen.classList.remove('on'); listen.textContent = '🔊 Listen'; };
+    listen.addEventListener('click', () => {
+      if (listen.classList.contains('on')) { V.stop(); idle(); return; }
+      listen.classList.add('on'); listen.textContent = '⏹ Stop';
+      V.speak([e.title + '.', e.hook].concat(e.body, ['Did you know?'], e.facts).join(' '), { prefer: e.cls === 'spanish' ? 'es' : undefined, onend: idle });
+    });
+  }
+  art.append(back, head, hook);
+  if (listen) art.append(listen);
+  art.append(body, facts, actions, askNote, rel, pager);
   art.setAttribute('aria-labelledby', 'entryTitle');
 }
 
 function route() {
+  if (window.PAPT_VOICE) window.PAPT_VOICE.stop();
   const id = decodeURIComponent(location.hash.slice(1));
   const e = BY_ID[id];
   if (e) {

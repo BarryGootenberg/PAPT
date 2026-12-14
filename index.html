@@ -167,6 +167,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .badge{display:inline-block;margin-left:.4em;padding:.1em .55em;border-radius:999px;background:var(--bad,#ff7d8c);color:#111;font:700 .55em/1.4 var(--body);vertical-align:middle}
 .inbox{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow-y:auto;margin-top:8px}
 .tabs{display:flex;gap:6px}
+.vc-row{display:grid;grid-template-columns:9em minmax(0,1fr) auto auto;gap:8px;align-items:center;margin:8px 0}
+.vc-row select{min-width:0;width:100%}
+.vq{font:700 12px/1.3 var(--body);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.vq.natural{background:rgba(95,227,161,.18);color:#5fe3a1}.vq.good{background:rgba(245,197,66,.18);color:#f5c542}.vq.basic,.vq.missing{background:rgba(255,125,140,.18);color:#ff7d8c}
+@media(max-width:560px){.vc-row{grid-template-columns:1fr auto auto}.vc-row > span:first-child{grid-column:1 / -1}}
 .tab{padding:6px 14px;border:2px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:600 14px/1.2 var(--body);cursor:pointer}
 .tab.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 details.msg-item{display:block}
@@ -310,6 +315,13 @@ details.msg-item[open] > summary::after{content:"▾"}
     <input type="file" id="sndFile" accept="audio/*" hidden>
     <p class="error" id="sndError" role="alert"></p>
   </div>
+  <div class="card" id="voiceCard" hidden>
+    <h2>Voice check</h2>
+    <p class="muted">"Play hint" in the Boss Fight and "Listen" in the Encyclopedia read out loud with this device's own voices. They are free and nothing is sent anywhere. Pick the most natural voice for each language and press Test. This is saved on this device only, so check each device he uses.</p>
+    <div id="vc-rows"></div>
+    <div class="row"><span style="min-width:9em">Reading speed:</span> <select id="vc-rate" aria-label="Reading speed"><option value="0.8">Slower</option><option value="0.95">Normal</option><option value="1.1">Faster</option></select></div>
+    <p class="muted" id="vc-tip"></p>
+  </div>
   <div class="card" id="parentExtras" hidden>
     <h2>This device</h2>
     <p class="muted" id="statusLine"></p>
@@ -401,6 +413,7 @@ details.msg-item[open] > summary::after{content:"▾"}
 </dialog>
 
 </main>
+<script src="voice.js"></script>
 <script>
 'use strict';
 const KEY = 'papt-app-v1';
@@ -504,6 +517,8 @@ function openSetup(first) {
   $('setupCancel').hidden = first;
   $('parentExtras').hidden = first;
   $('soundCard').hidden = first;
+  $('voiceCard').hidden = first;
+  if (!first) paintVoices();
   $('gradesCard').hidden = first;
   $('reportCard').hidden = first;
   paintSnd();
@@ -1030,6 +1045,54 @@ function showReport(r) {
   $('r-body').hidden = false;
   $('r-body').innerHTML = r.text ? mdToHtml(r.text) : '<p>No weekly report yet. The first one is made on Sunday evening, or press "Make this week\'s report now".</p>';
 }
+// ---------------------------------------------------------------- Voice check (free device voices, per language)
+const VC = [
+  { lang: 'en', name: 'English', sample: 'Okay, let\'s go through it out loud. 3x − 3 = 6. Take your time. You\'ve got this.' },
+  { lang: 'es', name: 'Spanish', sample: '¡Muy bien! Yo soy de Florida y mi libro es rojo.' },
+  { lang: 'he', name: 'Hebrew', sample: 'כל הכבוד! בוא נפתור את זה ביחד, צעד אחרי צעד.' },
+];
+const QLABEL = { natural: 'Natural', good: 'OK', basic: 'Robotic', missing: 'Missing' };
+function voiceTip(weak) {
+  const ua = navigator.userAgent, which = weak.join(' and ');
+  if (!weak.length && /Android/i.test(ua)) return 'Android does not tell apps which of its voices are high quality, so press Test for each language. If one sounds robotic (free fix): open Settings and search "Text-to-speech". Set the preferred engine to "Speech Services by Google", tap its gear, choose "Install voice data", and download the voice for that language. Then close and reopen PAPT.';
+  if (!weak.length) return 'All three languages have a good voice on this device.';
+  if (/Android/i.test(ua)) return 'To get natural ' + which + ' voices on this Android device (free): open Settings and search "Text-to-speech". Set the preferred engine to "Speech Services by Google", tap its gear, choose "Install voice data", and download English (United States), Spanish (United States) and Hebrew. Then close and reopen PAPT. On Samsung, the same setting is under General management → Text-to-speech.';
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return 'To get natural ' + which + ' voices on this iPhone or iPad (free): Settings → Accessibility → Spoken Content → Voices. For each language, download a voice marked Enhanced or Premium. Then close and reopen PAPT.';
+  if (/Macintosh/i.test(ua)) return 'To get natural ' + which + ' voices on this Mac (free): System Settings → Accessibility → Spoken Content → System voice → Manage Voices, and download an Enhanced or Premium voice for each language. Or open PAPT in Microsoft Edge, which has natural voices built in.';
+  if (/Edg\//.test(ua)) return 'Edge normally has natural ' + which + ' voices built in, marked "Online (Natural)". They need the internet. If they are missing: make sure this device is online, update Edge (Settings → About Microsoft Edge), then reopen PAPT.';
+  return 'For free natural ' + which + ' voices, open PAPT in Microsoft Edge. Its "Online (Natural)" voices are among the best free voices and include English, Spanish and Hebrew.';
+}
+async function paintVoices() {
+  const V = window.PAPT_VOICE;
+  if (!V || !V.ok) { $('vc-rows').innerHTML = '<p class="muted">This browser cannot read out loud. Try Microsoft Edge, Chrome or Safari.</p>'; $('vc-tip').textContent = ''; return; }
+  await V.ready();
+  const box = $('vc-rows'), weak = [], chosen = V.settings();
+  box.textContent = '';
+  for (const L of VC) {
+    const all = V.list(L.lang), cur = V.pick(L.lang);
+    const row = document.createElement('div'); row.className = 'vc-row';
+    const name = document.createElement('span'); name.textContent = L.name;
+    const sel = document.createElement('select'); sel.setAttribute('aria-label', L.name + ' voice');
+    const auto = document.createElement('option'); auto.value = ''; auto.textContent = all.length ? 'Automatic: ' + all[0].name : 'No ' + L.name + ' voice on this device';
+    sel.appendChild(auto);
+    for (const v of all) { const o = document.createElement('option'); o.value = v.name; o.textContent = v.name + ' (' + QLABEL[v.quality] + ')'; o.selected = chosen[L.lang] === v.name; sel.appendChild(o); }
+    sel.disabled = !all.length;
+    const q = cur ? cur.quality : 'missing';
+    const badge = document.createElement('span'); badge.className = 'vq ' + q; badge.textContent = QLABEL[q];
+    const test = document.createElement('button'); test.type = 'button'; test.className = 'ghost sm'; test.textContent = 'Test'; test.disabled = !all.length;
+    sel.addEventListener('change', () => { V.setChoice(L.lang, sel.value); paintVoices(); });
+    test.addEventListener('click', () => { test.textContent = 'Playing...'; V.speak(L.sample, { onend: () => { test.textContent = 'Test'; } }); });
+    row.append(name, sel, badge, test);
+    box.appendChild(row);
+    if (q === 'basic' || q === 'missing') weak.push(L.name);
+  }
+  const r = V.rate(), rs = $('vc-rate');
+  rs.value = [...rs.options].reduce((best, o) => (Math.abs(o.value - r) < Math.abs(best - r) ? Number(o.value) : best), 0.95);
+  $('vc-tip').textContent = voiceTip(weak);
+}
+$('vc-rate').addEventListener('change', () => { if (window.PAPT_VOICE) { window.PAPT_VOICE.setRate(Number($('vc-rate').value)); window.PAPT_VOICE.speak('This is the new reading speed.'); } });
+if (window.PAPT_VOICE && window.PAPT_VOICE.ok) { try { speechSynthesis.addEventListener('voiceschanged', () => { if (!$('voiceCard').hidden) paintVoices(); }); } catch (e) { /* older browser */ } }
+
 // Parent messages: the Inbox holds unopened ones. Opening one moves it to the Archive (by month). Nothing is deleted.
 const MSG_TAG = { safety: 'Safety', problem: 'Problem', report: 'Report', milestone: 'Win', credit: 'Account', progress: 'Progress' };
 let msgView = 'inbox', archiveItems = [], inboxLeft = 0;
