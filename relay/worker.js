@@ -16,6 +16,7 @@
 // in the top folder of the private data repo. Every connected device then uses them. They are never public.
 
 import * as P from './progress.js';   // Boss Fight progression rules, shared with the app
+import * as PR from './practice.js';  // Per-question results and the "is the teaching working" check, for the parent
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
 const MAX_BODY_BYTES = 9_000_000;
@@ -897,20 +898,22 @@ async function routeWrapup(request, env) {
     const row = [record.date, record.time, record.minutes, record.class, record.mode, record.topic, record.questions, record.first_try, record.after_hint, record.missed, record.xp, record.summary, record.flagged].map(csvCell).join(',');
     await ghAppend(env, 'sessions.csv', SESSION_HEADER, [row], 'session ' + date);
     await ghAppend(env, 'mistakes.csv', MISTAKE_HEADER, record.mistakes.map(m => [m.date, m.class, m.skill, m.kind, m.fixed ? 'yes' : 'no'].map(csvCell).join(',')), 'mistakes ' + date);
-    let ownedBefore = new Set(), levelBefore = 1;
+    let ownedBefore = new Set();
     const st = await updateState(env, st => {
       st.xp = (st.xp || 0) + record.xp;
       st.sessions = (st.sessions || 0) + 1;
       st.mistakes = ((st.mistakes || []).concat(record.mistakes)).slice(-60);
       st.strategies = ((st.strategies || []).concat(record.strategies)).slice(-40);
       ownedBefore = new Set(Object.keys(st.skills || {}).filter(k => st.skills[k].status === 'owned'));
-      levelBefore = Math.floor(((st.xp || 0) - record.xp + (st.arenaXp || 0)) / 100) + 1;
       record.skillsSaved = applySkills(st, record.skills, record.mistakes, record.clicked, date);
     }, 'state ' + date);
     const nowOwned = Object.keys(st.skills || {}).filter(k => st.skills[k].status === 'owned' && !ownedBefore.has(k)).map(k => st.skills[k].name);
     if (nowOwned.length) await notifyParent(env, 'milestone', 'Mastered: ' + nowOwned.slice(0, 3).join(', '), 'He has now shown he owns this over several spaced reviews. Ask him to teach it to you.');
-    const levelNow = Math.floor(((st.xp || 0) + (st.arenaXp || 0)) / 100) + 1;
-    if (levelNow > levelBefore) await notifyParent(env, 'milestone', 'Level up: level ' + levelNow, 'He reached level ' + levelNow + ' (' + ((st.xp || 0) + (st.arenaXp || 0)) + ' XP from the tutor and the Boss Fight arena).');
+    try {
+      const today = floridaDay();
+      const practice = await updatePractice(env, p => PR.addSession(p, today, Date.now(), record, skillKey), 'practice: session ' + today);
+      await refreshProgress(env, practice, st, today);
+    } catch (e) { console.error('practice session', e && e.message); }
     try {
       const streak = dayStreak(parseCsv((await ghGet(env, 'sessions.csv')).text).filter(r => r[4] !== 'SAFETY FLAG'), date);
       if (streak === 3 || streak === 5 || streak === 7 || (streak > 7 && streak % 7 === 0)) await notifyParent(env, 'milestone', streak + '-day streak', 'He has used the tutor ' + streak + ' days in a row.');
@@ -1055,6 +1058,8 @@ async function routeArena(request, env) {
   const raw = (Array.isArray(body.fights) ? body.fights : []).slice(0, 30);
   const fights = raw.map(f => P.cleanFight(f, today)).filter(Boolean);
   const reviewOf = {};                       // Review fight results per fight id: [{ code, rating }]
+  const logOf = {};                          // Per-question results per fight id (for the parent's Progress card)
+  for (const f of raw) if (f && Array.isArray(f.log)) logOf[String(f.id)] = PR.cleanLog(f.log);
   for (const f of raw) if (f && Array.isArray(f.review)) reviewOf[String(f.id)] = f.review.slice(0, 12).filter(r => r && RATINGS[r.rating]).map(r => ({ code: String(r.code || '').slice(0, 80), rating: r.rating }));
   const wantCard = body.card && typeof body.card === 'object' ? body.card : null;
   if (!dataOn(env)) return { data: false, add, results: [] };
@@ -1089,7 +1094,22 @@ async function routeArena(request, env) {
   if (badges.length) await notifyParent(env, 'milestone', 'Boss Fight badge' + (badges.length > 1 ? 's' : '') + ': ' + badges.map(b => b.name).join(', '), badges.map(b => b.name + ': ' + b.how).join(' '));
   const raid = fresh.find(r => r.raid && r.raid.justBeaten);
   if (raid) await notifyParent(env, 'milestone', 'Weekly Raid Boss defeated: ' + P.FINAL_NAMES[raid.raid.boss], 'He took down this week\'s Raid Boss by answering questions across his fights (+' + P.RAID_XP + ' XP).');
-  if (levelAfter > levelBefore) await notifyParent(env, 'milestone', 'Level up: level ' + levelAfter, 'He reached level ' + levelAfter + ' (' + ((st.xp || 0) + (st.arenaXp || 0)) + ' XP from the tutor and the Boss Fight arena).');
+  const logged = fresh.filter(r => logOf[r.id] && logOf[r.id].length);
+  if (logged.length) {
+    try {
+      const now = Date.now();
+      const practice = await updatePractice(env, p => {
+        let changed = false;
+        logged.forEach((r, i) => {
+          const f = fights.find(x => x.id === r.id);
+          const got = PR.addFight(p, r.id, f.date, now - (logged.length - 1 - i) * 60000, logOf[r.id]);
+          if (!got.dup) { p = got.practice; changed = true; }
+        });
+        return changed ? p : null;
+      }, 'practice: ' + logged.length + ' fight' + (logged.length > 1 ? 's' : ''));
+      await refreshProgress(env, practice || await loadPractice(env), st, today);
+    } catch (e) { console.error('practice save', e && e.message); }
+  }
   return { data: true, state: st, results };
 }
 
@@ -1109,7 +1129,107 @@ async function routeState(request, env) {
 // ---------------------------------------------------------------- parent inbox
 // Messages for the parent only: safety flags, relay problems, reports, milestones. Kept in inbox.json in the
 // private data repo, never in state.json (which the student's device can read). Read through /parent/inbox.
-const INBOX_KINDS = { safety: 'Safety', problem: 'Problem', report: 'Weekly report', milestone: 'Milestone', credit: 'Account' };
+const INBOX_KINDS = { safety: 'Safety', problem: 'Problem', report: 'Weekly report', milestone: 'Milestone', credit: 'Account', progress: 'Progress' };
+// Nothing in the parent inbox is ever deleted. Opened messages move to archive/YYYY-MM.json (by the month they were
+// sent), listed in archive/index.json. If the inbox itself ever grows past INBOX_MAX unopened messages, the oldest
+// move to the archive too (marked as not opened). An updated Progress card replaces its unopened older version only.
+const INBOX_MAX = 400;
+const newMsgId = at => 'm-' + at.replace(/\D/g, '').slice(0, 17) + '-' + Math.random().toString(36).slice(2, 7);
+const msgId = i => i.id || ('m-' + String(i.at || '').replace(/\D/g, '').slice(0, 17) + '-' + slugOf(i.title).slice(0, 24));   // older messages had no id
+function readBox(text) {
+  let box = { items: [], readUpTo: '' };
+  try { if (text) box = Object.assign(box, JSON.parse(text)); } catch (e) { /* start fresh */ }
+  box.items = (Array.isArray(box.items) ? box.items : []).map(i => Object.assign(i, { id: msgId(i) }));
+  return box;
+}
+async function addToInbox(env, item, replaceKey, message) {
+  let overflow = [];
+  await updateFile(env, 'inbox.json', text => {
+    const box = readBox(text);
+    box.items = box.items.filter(i => !(replaceKey && i.key === replaceKey)).concat([item]);
+    overflow = box.items.length > INBOX_MAX ? box.items.slice(0, box.items.length - INBOX_MAX) : [];
+    box.items = box.items.slice(overflow.length);
+    return JSON.stringify(box, null, 1);
+  }, message);
+  if (overflow.length) await archiveItems(env, overflow, null).catch(e => console.error('archive overflow', e && e.message));
+}
+// Writes the messages into their month files first, then the caller removes them from the inbox, so a failure
+// in between can only leave a copy in both places, never lose one.
+async function archiveItems(env, items, openedAt) {
+  const byMonth = {};
+  for (const i of items) (byMonth[String(i.at || '').slice(0, 7) || 'undated'] = byMonth[String(i.at || '').slice(0, 7) || 'undated'] || []).push(Object.assign({}, i, { id: msgId(i), opened: openedAt || null }));
+  const counts = {};
+  for (const [month, list] of Object.entries(byMonth)) {
+    await updateFile(env, 'archive/' + month + '.json', text => {
+      let file = { month, items: [] };
+      try { if (text) file = Object.assign(file, JSON.parse(text)); } catch (e) { /* start fresh */ }
+      const have = new Set(file.items.map(i => i.id));
+      const add = list.filter(i => !have.has(i.id));
+      if (!add.length) { counts[month] = file.items.length; return null; }
+      file.items = file.items.concat(add).sort((a, b) => (a.at < b.at ? -1 : 1));
+      counts[month] = file.items.length;
+      return JSON.stringify(file, null, 1);
+    }, 'archive ' + month + ': ' + list.length);
+  }
+  await updateFile(env, 'archive/index.json', text => {
+    let idx = { months: {} };
+    try { if (text) idx = Object.assign(idx, JSON.parse(text)); } catch (e) { /* start fresh */ }
+    Object.assign(idx.months, counts);
+    return JSON.stringify(idx, null, 1);
+  }, 'archive index');
+}
+// Moves messages (all, or the given ids) from the inbox to the archive as opened.
+async function openMessages(env, ids) {
+  const box = readBox((await ghGet(env, 'inbox.json')).text);
+  const pick = ids ? box.items.filter(i => ids.includes(i.id)) : box.items;
+  if (!pick.length) return 0;
+  const openedAt = new Date().toISOString();
+  await archiveItems(env, pick, openedAt);
+  const gone = new Set(pick.map(i => i.id));
+  await updateFile(env, 'inbox.json', text => {
+    const b = readBox(text);
+    const keep = b.items.filter(i => !gone.has(i.id));
+    if (keep.length === b.items.length) return null;
+    b.items = keep; b.readUpTo = openedAt;
+    return JSON.stringify(b, null, 1);
+  }, 'inbox: ' + pick.length + ' opened');
+  return pick.length;
+}
+
+// One card per key (the daily Progress card): a newer version replaces the old one and shows as unread again.
+async function upsertParent(env, kind, key, title, body) {
+  if (!dataOn(env)) return false;
+  try {
+    const at = new Date().toISOString();
+    const item = { id: newMsgId(at), at, kind, key: str(key, 60), title: str(title, 140), body: String(body || '').slice(0, 3000) };
+    await addToInbox(env, item, item.key, 'inbox: ' + kind);
+    return true;
+  } catch (e) { return false; }
+}
+// practice.json: per-question results and teaching moments, private to the parent (see practice.js).
+async function updatePractice(env, change, message) {
+  let p = null;
+  await updateFile(env, 'practice.json', text => {
+    let cur = null;
+    try { cur = text ? JSON.parse(text) : null; } catch (e) { cur = null; }
+    p = change(PR.normalPractice(cur));
+    return p ? JSON.stringify(p) : null;
+  }, message);
+  return p;
+}
+async function loadPractice(env) {
+  try { const t = (await ghGet(env, 'practice.json')).text; return PR.normalPractice(t ? JSON.parse(t) : null); } catch (e) { return PR.blankPractice(); }
+}
+// Refreshes today's Progress card in the parent inbox. Never throws: the student's save must not fail because of it.
+async function refreshProgress(env, practice, st, today) {
+  try {
+    const sk = (st && st.skills) || {};
+    const owned = Object.values(sk).filter(x => x && x.status === 'owned').length;
+    const due = Object.values(sk).filter(x => x && x.due && x.due <= today).length;
+    const card = PR.progressCard(practice, today, { owned, due });
+    if (card) await upsertParent(env, 'progress', 'progress:' + today, card.title, card.body);
+  } catch (e) { console.error('progress card', e && e.message); }
+}
 async function notifyParent(env, kind, title, body, onceKey) {
   if (!dataOn(env)) return false;
   try {
@@ -1117,13 +1237,9 @@ async function notifyParent(env, kind, title, body, onceKey) {
       if (await env.KV.get('inbox-once:' + onceKey)) return false;
       await env.KV.put('inbox-once:' + onceKey, '1', { expirationTtl: 21600 });
     }
-    const item = { at: new Date().toISOString(), kind: INBOX_KINDS[kind] ? kind : 'problem', title: str(title, 120), body: str(body, 600) };
-    await updateFile(env, 'inbox.json', text => {
-      let box = { items: [], readUpTo: '' };
-      try { if (text) box = Object.assign(box, JSON.parse(text)); } catch (e) { /* start fresh */ }
-      box.items = (Array.isArray(box.items) ? box.items : []).concat([item]).slice(-150);
-      return JSON.stringify(box, null, 1);
-    }, 'inbox: ' + kind);
+    const at = new Date().toISOString();
+    const item = { id: newMsgId(at), at, kind: INBOX_KINDS[kind] ? kind : 'problem', title: str(title, 120), body: str(body, 600) };
+    await addToInbox(env, item, null, 'inbox: ' + kind);
     return true;
   } catch (e) { return false; }
 }
@@ -1236,6 +1352,12 @@ async function buildReport(env, endDay) {
     if (f.arena.badges.length) L.push('- New badges: ' + f.arena.badges.join(', '));
     if (f.arena.tiers.length) L.push('- Final bosses beaten (highest form): ' + f.arena.tiers.join(', '));
   }
+  const checks = PR.teachingChecks(await loadPractice(env), 8);
+  if (checks.length) {
+    L.push('', '## Is the teaching working?');
+    L.push('_For each skill he was taught (a hint in the arena or a tutor session), his first-try rate and time to solve before and after._');
+    checks.forEach(c => L.push(PR.checkLine(c)));
+  }
   if (f.clicked.length) L.push('', '## What clicked for him', ...f.clicked.map(x => '- ' + x));
   L.push('', '## Dinner-table questions', ...prompts.map(x => '- ' + x));
   if (f.summaries.length) L.push('', '## Session notes', ...f.summaries.map(x => '- ' + x));
@@ -1267,20 +1389,30 @@ async function routeParent(request, env, path) {
     return { weeks, week: week || null, text: week ? (await ghGet(env, 'digests/' + week + '.md')).text : null };
   }
   if (path === '/parent/inbox' && request.method === 'GET') {
-    let box = { items: [], readUpTo: '' };
-    try { const t = (await ghGet(env, 'inbox.json')).text; if (t) box = Object.assign(box, JSON.parse(t)); } catch (e) { /* empty */ }
-    const items = (box.items || []).slice().reverse();
-    return { items, unread: items.filter(i => i.at > (box.readUpTo || '')).length, readUpTo: box.readUpTo || '' };
+    let box = { items: [] };
+    try { box = readBox((await ghGet(env, 'inbox.json')).text); } catch (e) { /* empty */ }
+    let months = [];
+    try { const t = (await ghGet(env, 'archive/index.json')).text; months = Object.keys((t && JSON.parse(t).months) || {}).sort().reverse(); } catch (e) { /* none yet */ }
+    const items = box.items.slice().reverse();
+    return { items, unread: items.length, archiveMonths: months };
   }
-  if (path === '/parent/inbox/read' && request.method === 'POST') {
-    const readUpTo = new Date().toISOString();
-    await updateFile(env, 'inbox.json', text => {
-      let box = { items: [], readUpTo: '' };
-      try { if (text) box = Object.assign(box, JSON.parse(text)); } catch (e) { /* empty */ }
-      box.readUpTo = readUpTo;
-      return JSON.stringify(box, null, 1);
-    }, 'inbox read');
-    return { ok: true, readUpTo };
+  if (path === '/parent/inbox/open' && request.method === 'POST') {
+    const body = (await readJson(request)) || {};
+    const ids = (Array.isArray(body.ids) ? body.ids : [body.id]).map(x => String(x || '').slice(0, 80)).filter(Boolean).slice(0, 50);
+    if (!ids.length) throw new Fail(400, 'No message was given.');
+    return { ok: true, archived: await openMessages(env, ids) };
+  }
+  if (path === '/parent/archive' && request.method === 'GET') {
+    let months = [];
+    try { const t = (await ghGet(env, 'archive/index.json')).text; months = Object.keys((t && JSON.parse(t).months) || {}).sort().reverse(); } catch (e) { /* none yet */ }
+    const want = new URL(request.url).searchParams.get('month');
+    const month = months.includes(want) ? want : months[0] || null;
+    let items = [];
+    if (month) { try { const t = (await ghGet(env, 'archive/' + month + '.json')).text; items = ((t && JSON.parse(t).items) || []).slice().reverse(); } catch (e) { items = []; } }
+    return { months, month, items };
+  }
+  if (path === '/parent/inbox/read' && request.method === 'POST') {   // "Archive all"
+    return { ok: true, archived: await openMessages(env, null), readUpTo: new Date().toISOString() };
   }
   if (path === '/parent/sessions' && request.method === 'GET') {
     const rows = parseCsv((await ghGet(env, 'sessions.csv')).text).sort((x, y) => (y[0] + y[1]).localeCompare(x[0] + x[1])).slice(0, 30);
