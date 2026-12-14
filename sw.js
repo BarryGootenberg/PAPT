@@ -1,6 +1,6 @@
 // PAPT offline copy: keeps the app's own pages, artwork and fonts on the device so they open at once.
 // It never touches the relay, so chats, photos and the family code are not stored here.
-const CACHE = 'papt-static-v11';
+const CACHE = 'papt-static-v12';
 // Only files that exist: one missing file here stops the whole offline copy from installing.
 // Fighter and boss pictures are saved the first time they are shown.
 const CORE = [
@@ -10,7 +10,8 @@ const CORE = [
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's own short-term cache, so a new install always saves the newest files.
+  event.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
@@ -26,7 +27,8 @@ self.addEventListener('fetch', event => {
   // Show the saved copy at once, and fetch a fresh one in the background for next time.
   event.respondWith(caches.open(CACHE).then(async cache => {
     const saved = await cache.match(req, { ignoreSearch: own && req.mode === 'navigate' });
-    const fresh = fetch(req).then(res => {
+    // no-cache: always ask GitHub whether the file changed, so an update shows on the next open.
+    const fresh = (own ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req)).then(res => {
       if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
       return res;
     }).catch(() => saved || Response.error());
