@@ -920,7 +920,7 @@ async function routeGrades(request, env) {
   await countMessage(env);
   const content = images.map(im => ({ type: 'image', source: { type: 'base64', media_type: im.media_type, data: im.data } }));
   content.push({ type: 'text', text: 'These pictures show the gradebook for one class: ' + className + '. Today is ' + new Date().toISOString().slice(0, 10) + '. Work out the study plan and save it with the save_grade_plan tool.' });
-  const data = await callClaude(env, { max_tokens: 2500, system: GRADES_RULES, messages: [{ role: 'user', content }], tools: [GRADES_TOOL], tool_choice: { type: 'tool', name: 'save_grade_plan' } });
+  const data = await callClaude(env, { max_tokens: 4000, system: GRADES_RULES, messages: [{ role: 'user', content }], tools: [GRADES_TOOL], tool_choice: { type: 'tool', name: 'save_grade_plan' } });
   const use = (data.content || []).find(b => b.type === 'tool_use');
   if (!use || !use.input) throw new Fail(502, 'The gradebook could not be read. Try clearer pictures.');
   const plan = cleanPlan(use.input);
@@ -980,7 +980,7 @@ async function routeQuiz(request, env) {
     }
   } catch (e) { use = null; }
   if (!use) {
-    const data = await callClaude(env, { max_tokens: 500 + n * 220, messages: [{ role: 'user', content: [{ type: 'text', text: ask }] }], tools: [QUIZ_TOOL], tool_choice: { type: 'tool', name: 'save_quiz' } });
+    const data = await callClaude(env, { max_tokens: 2000 + n * 260, messages: [{ role: 'user', content: [{ type: 'text', text: ask }] }], tools: [QUIZ_TOOL], tool_choice: { type: 'tool', name: 'save_quiz' } });
     use = (data.content || []).find(b => b.type === 'tool_use');
   }
   const questions = [];
