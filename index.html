@@ -546,6 +546,9 @@ window.addEventListener('beforeunload', e => {
   if (store.relay) $('relay').value = store.relay;
   show('connect');
 })();
+
+// Keeps a copy of the app and its artwork on this device so it opens at once. Chats and the relay are never stored.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>

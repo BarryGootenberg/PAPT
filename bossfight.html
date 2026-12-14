@@ -66,12 +66,12 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <h2 id="h-boss">Pick your boss</h2>
   <div class="bosses" role="radiogroup" aria-labelledby="h-boss">
     <button class="boss-card" type="button" role="radio" aria-checked="true" data-boss="empress">
-      <img src="art/empress.jpg" alt="" width="680" height="540">
+      <img src="art/empress.webp" alt="" width="680" height="540">
       <span class="boss-name">Shadow Empress</span>
       <span class="boss-tag">Ice and shadow in the Library Arena</span>
     </button>
     <button class="boss-card" type="button" role="radio" aria-checked="false" data-boss="titan">
-      <img src="art/titan.jpg" alt="" width="680" height="522">
+      <img src="art/titan.webp" alt="" width="680" height="522">
       <span class="boss-name">Glitch Titan</span>
       <span class="boss-tag">System error: unstoppable</span>
     </button>
@@ -197,8 +197,8 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 const M = '−';
 const BOSSES = {
   empress: {
-    name: 'Shadow Empress', face: 'art/empress.jpg', hero: 'art/hero-empress.jpg',
-    intro: 'art/empress-intro.jpg', win: 'art/empress-win.jpg',
+    name: 'Shadow Empress', face: 'art/empress.webp', hero: 'art/hero-empress.webp',
+    intro: 'art/empress-intro.webp', win: 'art/empress-win.webp',
     introAlt: 'Comic page. A girl in a purple jacket walks into the Library Arena with her books. The Shadow Empress rises and says ice and shadow obey her. The girl says she has studied, she has practiced, and she is ready.',
     winAlt: 'Comic page. The hero blasts the Shadow Empress with light from an open book. Boss defeated. She cheers while books float around her.',
     open: 'You dare challenge the Shadow Empress?',
@@ -207,8 +207,8 @@ const BOSSES = {
     escaped: 'The Shadow Empress slipped back into the stacks.'
   },
   titan: {
-    name: 'Glitch Titan', face: 'art/titan.jpg', hero: 'art/hero-titan.jpg',
-    intro: 'art/titan-intro.jpg', win: 'art/titan-win.jpg',
+    name: 'Glitch Titan', face: 'art/titan.webp', hero: 'art/hero-titan.webp',
+    intro: 'art/titan-intro.webp', win: 'art/titan-win.webp',
     introAlt: 'Comic page. A boy in a blue hoodie faces the Glitch Titan, a huge red and black machine, in a neon arena. The Titan fires and says calculate or be deleted. The boy dodges and says knowledge is his superpower.',
     winAlt: 'Comic page. The hero slices through the Glitch Titan with a glowing blade. The Titan breaks into pixels. You defeated the boss.',
     open: 'CALCULATE OR BE DELETED.',
@@ -504,6 +504,11 @@ function endFight() {
 }
 
 paintTotal();
+
+// Load every picture in the background right away, so the comic pages are ready before they are shown.
+const warm = () => { for (const b of Object.values(BOSSES)) for (const k of ['face', 'hero', 'intro', 'win']) { const im = new Image(); im.decoding = 'async'; im.src = b[k]; } };
+if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 1500 }); else setTimeout(warm, 300);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
