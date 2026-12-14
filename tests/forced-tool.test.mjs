@@ -1,6 +1,6 @@
 // Saving a session must still work when the model refuses a forced tool call (tool_choice "tool").
 import worker from '../relay/worker.js';
-const files = { 'state.json': JSON.stringify({ profile: { nickname: 'Yoni' }, xp: 0, arenaXp: 0, sessions: 0, mistakes: [], strategies: [] }) };
+const files = { 'state.json': JSON.stringify({ profile: { nickname: 'Student' }, xp: 0, arenaXp: 0, sessions: 0, mistakes: [], strategies: [] }) };
 const b64 = t => Buffer.from(t, 'utf8').toString('base64');
 const sent = [];
 globalThis.fetch = async (url, init = {}) => {

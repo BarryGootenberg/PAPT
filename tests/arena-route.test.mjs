@@ -1,7 +1,7 @@
 // The /arena route: one save per fight with XP, badges, raid and card; offline batches; parent milestones; the report section.
 import worker from '../relay/worker.js';
 import * as P from '../relay/progress.js';
-const files = { 'state.json': JSON.stringify({ profile: { nickname: 'Yoni' }, xp: 40, arenaXp: 0, sessions: 1, mistakes: [], strategies: [] }) };
+const files = { 'state.json': JSON.stringify({ profile: { nickname: 'Student' }, xp: 40, arenaXp: 0, sessions: 1, mistakes: [], strategies: [] }) };
 const b64 = t => Buffer.from(t, 'utf8').toString('base64');
 let puts = 0;
 globalThis.fetch = async (url, init = {}) => {

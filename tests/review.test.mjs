@@ -2,7 +2,7 @@
 import worker from '../relay/worker.js';
 const today = new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
 const yesterday = new Date(Date.parse(today) - 864e5).toISOString().slice(0, 10);
-const files = { 'state.json': JSON.stringify({ profile: { nickname: 'Yoni' }, xp: 0, arenaXp: 0, sessions: 3, mistakes: [], strategies: [],
+const files = { 'state.json': JSON.stringify({ profile: { nickname: 'Student' }, xp: 0, arenaXp: 0, sessions: 3, mistakes: [], strategies: [],
   skills: {
     'MA.7.AR.2.2': { name: 'Write and solve two-step equations', s: 3, d: 5, reps: 1, lapses: 0, last: '2026-12-01', due: yesterday, rating: 3, status: 'learning' },
     'X.science.cell-parts': { name: 'Cell parts', cls: 'Science', s: 2, d: 6, reps: 1, lapses: 0, last: '2026-12-01', due: yesterday, rating: 2, status: 'learning' },

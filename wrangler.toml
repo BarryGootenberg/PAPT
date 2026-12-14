@@ -12,6 +12,11 @@ keep_vars = true
 binding = "KV"
 id = "703dbcbe0fd542f3a4c9a7aded962468"
 
+# Natural voice: every spoken clip is saved here once, so a repeated line never goes back to Google.
+[[r2_buckets]]
+binding = "TTS"
+bucket_name = "papt-tts"
+
 # Weekly parent report: Monday 00:00 UTC = Sunday 7 PM in Florida (8 PM in summer).
 [triggers]
 crons = ["0 0 * * MON"]

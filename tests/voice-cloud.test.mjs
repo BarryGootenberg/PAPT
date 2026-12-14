@@ -1,0 +1,38 @@
+// The app side of the natural voice: plays relay clips in order, and drops to the device voice when the relay says no.
+const log = [];
+let relayStatus = 200;
+globalThis.localStorage = { m: { 'papt-app-v1': JSON.stringify({ relay: 'https://relay/', code: 'fam' }) }, getItem(k) { return this.m[k] ?? null; }, setItem(k, v) { this.m[k] = v; } };
+globalThis.fetch = async (url, init) => {
+  const b = JSON.parse(init.body);
+  log.push('fetch ' + b.lang + ':' + b.text);
+  if (relayStatus !== 200) return new Response('{"fallback":"limit"}', { status: relayStatus, headers: { 'content-type': 'application/json' } });
+  return new Response('mp3', { status: 200, headers: { 'content-type': 'audio/mpeg' } });
+};
+let n = 0;
+URL.createObjectURL = () => 'blob:' + (++n);
+globalThis.Audio = class { play() { if (this.src.startsWith('blob:')) { log.push('play ' + this.src + ' @' + this.playbackRate); setTimeout(() => this.onended && this.onended(), 1); } return Promise.resolve(); } pause() { log.push('pause'); } };
+globalThis.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+globalThis.speechSynthesis = { getVoices: () => [{ name: 'Device Hebrew', lang: 'he-IL' }, { name: 'Device English', lang: 'en-US' }, { name: 'Device Spanish', lang: 'es-US' }], speak(u) { log.push('device ' + u.text); setTimeout(() => u.onend && u.onend(), 1); }, cancel() {}, addEventListener() {} };
+await import('../voice.js');
+const V = globalThis.PAPT_VOICE;
+const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
+const say = (t, o = {}) => new Promise(res => V.speak(t, Object.assign({ onend: res }, o)));
+
+await say('The root כ-ת-ב is about writing. What is x² + 3?');
+ok(log.filter(l => l.startsWith('fetch')).join('|') === 'fetch en:The root|fetch he:כ-ת-ב|fetch en:is about writing. What is x squared plus 3?', 'each language piece goes to the relay, with math read in words: ' + log.filter(l => l.startsWith('fetch')).join(' | '));
+ok(log.filter(l => l.startsWith('play')).length === 3 && !log.some(l => l.startsWith('device')), 'all three clips play in order with no device voice');
+ok(log.some(l => / @0.95$/.test(l)), 'the parent\'s reading speed is applied to the natural voice');
+
+log.length = 0;
+await say('The root כ-ת-ב is about writing. What is x² + 3?');
+ok(!log.some(l => l.startsWith('fetch')) && log.filter(l => l.startsWith('play')).length === 3, 'a line heard before replays without asking the relay again');
+
+log.length = 0; relayStatus = 503;
+await say('¿Dónde está la biblioteca? Use estar for location.');
+ok(log.some(l => l === 'device ¿Dónde está la biblioteca?') && log.some(l => l === 'device Use estar for location.'), 'when the relay says the month is used up, the device voice reads it');
+log.length = 0;
+await say('Nice work on that one.');
+ok(!log.some(l => l.startsWith('fetch')) && log.includes('device Nice work on that one.'), 'after a refusal the app rests the relay for a while instead of asking every line');
+
+localStorage.setItem('papt-voice-v1', JSON.stringify({ cloud: false }));
+ok(V.cloudOn() === true && V.setCloud === undefined, 'the natural voice is always on, with no switch to turn it off');

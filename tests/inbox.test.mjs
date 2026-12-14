@@ -1,7 +1,7 @@
 // Parent inbox: safety flags, milestones, account problems, and that the student's device can never read it.
 import worker from '../relay/worker.js';
 const today = new Date().toISOString().slice(0, 10);
-const files = { 'state.json': JSON.stringify({ profile: { nickname: 'Yoni' }, xp: 95, arenaXp: 0, sessions: 1, mistakes: [], strategies: [],
+const files = { 'state.json': JSON.stringify({ profile: { nickname: 'Student' }, xp: 95, arenaXp: 0, sessions: 1, mistakes: [], strategies: [],
   skills: { 'MA.7.AR.2.2': { name: 'Write and solve two-step equations', cls: 'Math', s: 20, d: 4, reps: 3, lapses: 0, last: new Date(Date.now() - 20 * 864e5).toISOString().slice(0, 10), due: today, rating: 3, status: 'learning' } } }) };
 const kv = new Map();
 const KV = { get: async k => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } };

@@ -3,7 +3,7 @@ import worker from '../relay/worker.js';
 const b64 = t => Buffer.from(t, 'utf8').toString('base64');
 const old = (n, title) => ({ at: '2026-11-0' + n + 'T10:00:00.000Z', kind: 'milestone', title, body: 'older message, saved before messages had ids' });
 const files = {
-  'state.json': JSON.stringify({ profile: { nickname: 'Yoni' }, xp: 0, arenaXp: 0, sessions: 0, mistakes: [], strategies: [] }),
+  'state.json': JSON.stringify({ profile: { nickname: 'Student' }, xp: 0, arenaXp: 0, sessions: 0, mistakes: [], strategies: [] }),
   'inbox.json': JSON.stringify({ items: [old(1, 'Old one'), old(2, 'Old two')], readUpTo: '' }),
 };
 globalThis.fetch = async (url, init = {}) => {

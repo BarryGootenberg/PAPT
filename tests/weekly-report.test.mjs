@@ -2,7 +2,7 @@ import worker from '../relay/worker.js';
 const today = new Date().toISOString().slice(0, 10);
 const dn = d => Math.floor(Date.parse(d + 'T00:00:00Z') / 86400000), ds = n => new Date(n * 86400000).toISOString().slice(0, 10);
 const files = {
-  'state.json': JSON.stringify({ profile: { nickname: 'Yoni' }, xp: 70, arenaXp: 120, arenaLog: [{ date: today, add: 25 }, { date: ds(dn(today) - 30), add: 95 }],
+  'state.json': JSON.stringify({ profile: { nickname: 'Student' }, xp: 70, arenaXp: 120, arenaLog: [{ date: today, add: 25 }, { date: ds(dn(today) - 30), add: 95 }],
     skills: { 'MA.7.AR.2.2': { name: 'Write and solve two-step equations', cls: 'Math', s: 25, d: 4, last: today, due: ds(dn(today) + 25), rating: 3, status: 'owned', ownedOn: today },
               'MA.7.AR.3.1': { name: 'Multi-step percent problems', cls: 'Math', s: 1, d: 7, last: ds(dn(today) - 2), due: today, rating: 2, status: 'learning', ownedOn: null } },
     slipLog: [{ date: today, habit: 'execution', kind: 'drops the negative', skill: 'x' }], clicked: ['football yards for negatives'] }),

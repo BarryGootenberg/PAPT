@@ -24,4 +24,13 @@ API keys, the family code, GitHub tokens, the student's profile, homework photos
 | `ALLOWED_ORIGIN` | Text | `https://barrygootenberg.github.io` |
 | `DATA_REPO` | Text | `BarryGootenberg/PAPT-data` |
 | `MODEL` | Text, optional | Default `claude-sonnet-5-5` |
+| `STUDENT_AREA` | Secret, optional | The school district, e.g. the county. Kept out of this public repo |
 | `DAILY_LIMIT` | Text, optional | Messages per day, default 300 (needs a KV binding named `KV`) |
+| `GOOGLE_TTS_KEY` | Secret, optional | Google Cloud API key, restricted to **Cloud Text-to-Speech API** only. Turns on the natural voice |
+| `TTS_VOICE` | Text, optional | Chirp 3: HD voice for all languages, default `Achird`. `TTS_VOICE_EN`, `TTS_VOICE_ES`, `TTS_VOICE_HE` override one language |
+| `TTS_MONTHLY_CHARS` | Text, optional | Characters sent to Google per month before switching to device voices. Default 900000 (Google's free tier is 1,000,000) |
+
+## Natural voice
+
+`relay/tts.js` reads text with Google's Chirp 3: HD voices in English, Spanish and Hebrew. Every clip is saved in the R2 bucket `papt-tts` (binding `TTS`) and replayed from there for free. A monthly character count in KV stops calls to Google at `TTS_MONTHLY_CHARS`, so the free tier is never passed; Google has no monthly cap of its own. Until the 1st, and whenever the relay can't make a clip, the app uses the device voices. The parent gets one inbox note when the month's allowance runs out.
+

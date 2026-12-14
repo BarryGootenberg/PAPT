@@ -43,7 +43,7 @@ ok(/Boss Fight: 1 questions/.test(card.body) && /Tutor: 1 session, 6 questions/.
 ok(PR.progressCard(PR.blankPractice(), today) === null, 'no card on a day with no practice');
 
 // 7) Through the relay: a fight with a question log updates practice.json and one Progress card per day.
-const files = { 'state.json': JSON.stringify({ profile: { nickname: 'Yoni' }, xp: 95, arenaXp: 0, sessions: 1, mistakes: [], strategies: [] }) };
+const files = { 'state.json': JSON.stringify({ profile: { nickname: 'Student' }, xp: 95, arenaXp: 0, sessions: 1, mistakes: [], strategies: [] }) };
 const b64 = s => Buffer.from(s, 'utf8').toString('base64');
 globalThis.fetch = async (url, init = {}) => {
   const m = String(url).match(/repos\/fam\/data\/contents\/(.*)$/);

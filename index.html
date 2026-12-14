@@ -306,18 +306,9 @@ details.msg-item[open] > summary::after{content:"▾"}
     <div id="r-body" class="report" hidden></div>
     <details id="r-sessionsBox" hidden><summary>Recent session notes</summary><div id="r-sessions"></div></details>
   </div>
-  <div class="card" id="soundCard" hidden>
-    <h2>Arena sounds</h2>
-    <p class="muted">The student cannot change these. Files named sound-good, sound-bad and sound-win in your private PAPT-data repo are used on every connected device. A file you choose here is used on this device only and is not uploaded.</p>
-    <div class="row"><span style="min-width:9em">Right answer:</span> <b id="snd-good-name">Built-in</b> <button class="ghost" type="button" data-snd="good" data-act="pick">Choose a file</button> <button class="ghost" type="button" data-snd="good" data-act="test">Test</button> <button class="ghost" type="button" data-snd="good" data-act="reset">Use built-in</button></div>
-    <div class="row"><span style="min-width:9em">Wrong answer:</span> <b id="snd-bad-name">Built-in</b> <button class="ghost" type="button" data-snd="bad" data-act="pick">Choose a file</button> <button class="ghost" type="button" data-snd="bad" data-act="test">Test</button> <button class="ghost" type="button" data-snd="bad" data-act="reset">Use built-in</button></div>
-    <div class="row"><span style="min-width:9em">Boss defeated:</span> <b id="snd-win-name">Built-in</b> <button class="ghost" type="button" data-snd="win" data-act="pick">Choose a file</button> <button class="ghost" type="button" data-snd="win" data-act="test">Test</button> <button class="ghost" type="button" data-snd="win" data-act="reset">Use built-in</button></div>
-    <input type="file" id="sndFile" accept="audio/*" hidden>
-    <p class="error" id="sndError" role="alert"></p>
-  </div>
   <div class="card" id="voiceCard" hidden>
     <h2>Voice check</h2>
-    <p class="muted">"Play hint" in the Boss Fight and "Listen" in the Encyclopedia read out loud with this device's own voices. They are free and nothing is sent anywhere. Pick the most natural voice for each language and press Test. This is saved on this device only, so check each device he uses.</p>
+    <p class="muted">"Play hint" in the Boss Fight and "Listen" in the Encyclopedia read out loud with a natural, human-sounding voice from the relay (free: it stops itself before Google's free monthly allowance and never charges). If the device is offline or the month's allowance is used up, this device's own voice reads instead. Below, pick the most natural backup voice for each language. This is saved on this device only.</p>
     <div id="vc-rows"></div>
     <div class="row"><span style="min-width:9em">Reading speed:</span> <select id="vc-rate" aria-label="Reading speed"><option value="0.8">Slower</option><option value="0.95">Normal</option><option value="1.1">Faster</option></select></div>
     <p class="muted" id="vc-tip"></p>
@@ -516,12 +507,10 @@ function openSetup(first) {
   $('setupBtn').textContent = first ? 'Save and unlock the tutor' : 'Save';
   $('setupCancel').hidden = first;
   $('parentExtras').hidden = first;
-  $('soundCard').hidden = first;
   $('voiceCard').hidden = first;
   if (!first) paintVoices();
   $('gradesCard').hidden = first;
   $('reportCard').hidden = first;
-  paintSnd();
   paintPlans();
   $('statusLine').textContent = 'Saving results to your private data repo: ' + (server.data ? 'on' : 'off (results stay on this device)') +
     '. Daily message limit and wrong-code lockout: ' + (server.limits ? 'on' : 'off') + '. Model: ' + (server.model || 'unknown') + '.';
@@ -560,33 +549,8 @@ $('setupForm').addEventListener('submit', async e => {
 
 $('setupCancel').addEventListener('click', openHome);
 
-// ---------------------------------------------------------------- arena sounds (parent only, kept on this device)
-const SND_KEY = 'papt-bossfight-sounds-v1';
-let sndSlot = 'good', sndClip = null;
-function loadSnd() { try { return Object.assign({ on: true, good: null, bad: null, win: null }, JSON.parse(localStorage.getItem(SND_KEY) || '{}')); } catch (e) { return { on: true, good: null, bad: null, win: null }; } }
-function paintSnd() { const s = loadSnd(); for (const k of ['good', 'bad', 'win']) $('snd-' + k + '-name').textContent = s[k] ? s[k].name : 'Built-in'; }
-document.querySelectorAll('[data-snd]').forEach(btn => btn.addEventListener('click', () => {
-  const k = btn.dataset.snd, s = loadSnd();
-  $('sndError').textContent = '';
-  if (sndClip) { sndClip.pause(); sndClip = null; }
-  if (btn.dataset.act === 'pick') { sndSlot = k; $('sndFile').value = ''; $('sndFile').click(); }
-  else if (btn.dataset.act === 'reset') { s[k] = null; s.v = ''; localStorage.setItem(SND_KEY, JSON.stringify(s)); paintSnd(); }
-  else if (s[k]) { sndClip = new Audio(s[k].data); sndClip.play().catch(() => {}); }
-  else $('sndError').textContent = 'No file chosen for this one yet. The arena plays its built-in sound.';
-}));
-$('sndFile').addEventListener('change', () => {
-  const file = $('sndFile').files[0];
-  if (!file) return;
-  if (file.size > 1500000) { $('sndError').textContent = 'That file is too big. Pick a sound under 1.5 MB.'; return; }
-  const reader = new FileReader();
-  reader.onload = () => {
-    const s = loadSnd();
-    s[sndSlot] = { name: file.name.slice(0, 40), data: reader.result, local: true };
-    try { localStorage.setItem(SND_KEY, JSON.stringify(s)); } catch (e) { $('sndError').textContent = 'This device ran out of room for that sound. Try a smaller file.'; }
-    paintSnd();
-  };
-  reader.readAsDataURL(file);
-});
+// Arena sounds are built into the Boss Fight (sfx/). Remove any custom sound files an older version saved on this device.
+try { const old = JSON.parse(localStorage.getItem('papt-bossfight-sounds-v1') || 'null'); if (old && (old.good || old.bad || old.win)) localStorage.setItem('papt-bossfight-sounds-v1', JSON.stringify({ on: old.on !== false })); } catch (e) {}
 // ---------------------------------------------------------------- school grades (parent only)
 const FOCUS_KEY = 'papt-focus-v1';
 let gradePics = [];

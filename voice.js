@@ -1,8 +1,9 @@
-// PAPT voice: reads text out loud with the best free voice on this device, in the right language.
-// English, Spanish and Hebrew each get their own voice; a mixed sentence (an English question about a Spanish or
-// Hebrew phrase) is split so each part is read by a voice of its language. Uses the browser's own speech engine:
-// free, nothing is sent to our relay. "Natural"/"Online" voices (Edge), Premium/Enhanced voices (Apple) and Google
-// voices (Android, Chrome) are preferred. A parent can pick a voice per language in the Voice check on the Parent screen.
+// PAPT voice: reads text out loud in the right language, English, Spanish and Hebrew each with their own voice.
+// A mixed sentence (an English question about a Spanish or Hebrew phrase) is split so each part is read in its language.
+// First choice: the natural voice from our relay (Google Chirp 3: HD, saved clips replay for free, capped below
+// Google's free tier). If that is off, offline, used up for the month, or fails, it falls back to the device's own
+// voices: "Natural"/"Online" voices (Edge), Premium/Enhanced (Apple) and Google voices (Android, Chrome) are preferred.
+// The natural voice is always on; a parent can pick the backup device voice per language in the Voice check.
 (function (root) {
   'use strict';
   const ok = typeof root.speechSynthesis !== 'undefined' && typeof root.SpeechSynthesisUtterance !== 'undefined';
@@ -130,25 +131,87 @@
     return readyP;
   }
 
+  // ---------------------------------------------------------------- the natural voice (relay)
+  const HAS_AUDIO = typeof root.Audio !== 'undefined' && typeof root.fetch !== 'undefined' && typeof root.URL !== 'undefined' && typeof root.URL.createObjectURL === 'function';
+  // A tiny silent clip played during the tap, so phones allow the real clip that arrives a moment later.
+  const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+  function relay() { try { const a = JSON.parse(root.localStorage.getItem('papt-app-v1') || '{}') || {}; return a.relay && a.code ? { url: String(a.relay).replace(/\/+$/, ''), code: a.code } : null; } catch (e) { return null; } }
+  function cloudOn() { return true; }           // always on: there is no switch to turn the natural voice off
+  let cloudRestUntil = 0;                       // after a failure, skip the relay for a while instead of waiting on it every line
+  function cloudReady() { return HAS_AUDIO && cloudOn() && Date.now() >= cloudRestUntil && Boolean(relay()); }
+  const clips = new Map();                      // text -> Promise<blob URL>, so a replayed line starts at once
+  function clip(lang, text) {
+    const k = lang + '|' + text;
+    if (clips.has(k)) return clips.get(k);
+    const r = relay();
+    const p = root.fetch(r.url + '/tts', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': r.code }, body: JSON.stringify({ lang, text }) })
+      .then(res => {
+        if (!res.ok || !/audio/.test(res.headers.get('content-type') || '')) {
+          cloudRestUntil = Date.now() + (res.status === 400 ? 0 : 10 * 60 * 1000);
+          throw new Error('no clip ' + res.status);
+        }
+        return res.blob();
+      })
+      .then(b => root.URL.createObjectURL(b));
+    p.catch(() => clips.delete(k));
+    clips.set(k, p);
+    if (clips.size > 200) clips.delete(clips.keys().next().value);
+    return p;
+  }
+  let player = null;
+  function getPlayer() { if (!player) { player = new root.Audio(); player.preload = 'auto'; } return player; }
+
   // ---------------------------------------------------------------- speaking
   let session = 0;
-  function stop() { session++; if (ok) { try { root.speechSynthesis.cancel(); } catch (e) { /* nothing playing */ } } }
+  function stop() {
+    session++;
+    if (player) { try { player.pause(); player.onended = player.onerror = null; } catch (e) { /* not playing */ } }
+    if (ok) { try { root.speechSynthesis.cancel(); } catch (e) { /* nothing playing */ } }
+  }
   // speak(text, { onend, math, prefer }) reads each language piece with its own voice. math: read math symbols in words.
+  // Natural voice first; any piece it can't get is read by the device voice, and so is the rest of that reading.
   // A language this device has no voice for is skipped (an English voice reading Hebrew letters is gibberish).
   // Returns the list of pieces with the voice used for each (handy for the Voice check and for tests).
   function speak(text, opts = {}) {
     stop();
     const mine = ++session, plan = [];
-    if (!ok) { if (opts.onend) opts.onend(); return plan; }
-    const pieces = split(text, opts.prefer);
+    const pieces = split(text, opts.prefer).map(p => ({ lang: p.lang, text: p.lang === 'en' && opts.math !== false ? spoken(p.text) : p.text }));
+    const done = () => { if (mine === session && opts.onend) opts.onend(); };
+    if (cloudReady() && pieces.length) {
+      for (const p of pieces) plan.push({ lang: p.lang, text: p.text, voice: 'natural' });
+      const a = getPlayer();
+      try { a.src = SILENT; const pr = a.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* unlock not needed here */ }
+      playCloud(pieces, 0, mine, done);
+      return plan;
+    }
+    return device(pieces, mine, done, plan);
+  }
+  function playCloud(pieces, i, mine, done) {
+    if (mine !== session) return;
+    if (i >= pieces.length) return done();
+    const now = clip(pieces[i].lang, pieces[i].text);
+    if (i + 1 < pieces.length) clip(pieces[i + 1].lang, pieces[i + 1].text).catch(() => {});   // fetch the next line while this one plays
+    now.then(url => {
+      if (mine !== session) return;
+      const a = getPlayer();
+      a.onended = () => playCloud(pieces, i + 1, mine, done);
+      a.onerror = () => device(pieces.slice(i), mine, done, []);
+      a.src = url;
+      a.playbackRate = rate();
+      const pr = a.play();
+      if (pr && pr.catch) pr.catch(() => { if (mine === session) { a.onended = a.onerror = null; device(pieces.slice(i), mine, done, []); } });
+    }).catch(() => device(pieces.slice(i), mine, done, []));
+  }
+  function device(pieces, mine, done, plan) {
+    if (mine !== session) return plan;
+    if (!ok) { done(); return plan; }
     let left = 0;
-    const finish = () => { if (mine === session && --left <= 0 && opts.onend) opts.onend(); };
+    const finish = () => { if (--left <= 0) done(); };
     for (const p of pieces) {
       const v = pick(p.lang);
-      const say = p.lang === 'en' && opts.math !== false ? spoken(p.text) : p.text;
-      plan.push({ lang: p.lang, text: say, voice: v ? v.name : null });
+      plan.push({ lang: p.lang, text: p.text, voice: v ? v.name : null });
       if (!v && p.lang !== 'en') continue;
-      const u = new root.SpeechSynthesisUtterance(say);
+      const u = new root.SpeechSynthesisUtterance(p.text);
       u.lang = v ? v.lang : LANGS[p.lang];
       if (v) u.voice = v.voice;
       u.rate = rate(); u.pitch = 1;
@@ -156,10 +219,10 @@
       left++;
       root.speechSynthesis.speak(u);
     }
-    if (!left && opts.onend) opts.onend();
+    if (!left) done();
     return plan;
   }
 
   if (ok) { try { root.speechSynthesis.getVoices(); } catch (e) { /* fine */ } }
-  root.PAPT_VOICE = { ok, LANGS, split, langOf, spoken, list, pick, quality, setChoice, rate, setRate, settings, ready, speak, stop };
+  root.PAPT_VOICE = { ok: ok || HAS_AUDIO, deviceOk: ok, LANGS, cloudOn, cloudReady, split, langOf, spoken, list, pick, quality, setChoice, rate, setRate, settings, ready, speak, stop };
 })(typeof window !== 'undefined' ? window : globalThis);

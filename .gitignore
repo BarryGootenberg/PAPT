@@ -1,3 +1,20 @@
 # Original source art stays on this computer. The app uses the smaller .webp copies in art/.
 /*.jpeg
 art/*.jpg
+# Backup of the retired Empress and Titan art, kept on this computer only.
+old-art-backup/
+
+# Raw sound packs downloaded for building sfx/. Only the finished sfx/ files belong in the app.
+/*.zip
+/*.7z
+/*.ogg
+
+# Retired art that was removed from GitHub on purpose; the copies stay on this computer only.
+art/bg-arena.webp
+art/bg-empress.webp
+art/bg-titan.webp
+art/c-brick.webp
+art/c-dax.webp
+art/titan-intro.webp
+art/titan-win.webp
+art/titan.webp

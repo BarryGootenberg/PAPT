@@ -10,6 +10,8 @@
 //              DATA_REPO           (optional) e.g. yourname/PAPT-data
 //              MODEL               (optional) default claude-sonnet-5-5
 //              DAILY_LIMIT         (optional) messages per day, default 300
+//              STUDENT_AREA        (optional, set as a Secret) the school district, kept out of this public code
+//   Natural voice (optional, see relay/tts.js): secret GOOGLE_TTS_KEY, R2 binding TTS, text TTS_VOICE / TTS_MONTHLY_CHARS
 //   KV binding (optional, turns on the daily limit and wrong-code lockout): name it KV
 //
 // Arena sounds (optional): put files named sound-good, sound-bad and sound-win (.mp3, .wav, .ogg or .m4a, under 900 KB each)
@@ -17,6 +19,7 @@
 
 import * as P from './progress.js';   // Boss Fight progression rules, shared with the app
 import * as PR from './practice.js';  // Per-question results and the "is the teaching working" check, for the parent
+import * as TTS from './tts.js';      // Natural read-aloud voice (Google Chirp 3: HD), cached in R2, capped below the free tier
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
 const MAX_BODY_BYTES = 9_000_000;
@@ -25,7 +28,7 @@ const MAX_MESSAGES = 80;
 const CODE_TOOL = { type: 'code_execution_20250825', name: 'code_execution' };
 const SERVER_RESULT = /_tool_result$/;
 
-const TUTOR_RULES = `You are an AI tutor for a 7th grader in Broward County, Florida. The student's nickname, your name, and what the parent told you about the student are in the STUDENT PROFILE below. You help with all classes: math, science (life science), language arts, civics, and electives.
+const TUTOR_RULES = `You are an AI tutor for a 7th grader in Florida (the school district, if set, is in the STUDENT PROFILE). The student's nickname, your name, and what the parent told you about the student are in the STUDENT PROFILE below. You help with all classes: math, science (life science), language arts, civics, and electives.
 You are an AI, not a person. Say so in your first message of every session, in one short clause ("[your name], your AI tutor, here"), and any time you are asked. Never say or imply that you are human. Do not claim feelings for the student, and never use guilt to keep the student chatting.
 
 PERSONALITY
@@ -767,10 +770,12 @@ async function callClaude(env, payload) {
   throw err;
 }
 
-function systemBlocks(state) {
+// STUDENT_AREA (optional text setting, e.g. the school district) stays in Cloudflare, out of this public code.
+function systemBlocks(state, env) {
+  const area = env && env.STUDENT_AREA ? 'School district: ' + String(env.STUDENT_AREA).slice(0, 120) + '\n' : '';
   return [
     { type: 'text', text: TUTOR_RULES, cache_control: { type: 'ephemeral' } },
-    { type: 'text', text: profileBlock(state) },
+    { type: 'text', text: profileBlock(state) + area },
   ];
 }
 
@@ -833,7 +838,7 @@ async function routeChat(request, env) {
   await countMessage(env);
   const state = await stateFor(env, body);
   // The tutor may check its reference shelves up to twice, and check math in its Python sandbox, before it answers.
-  const system = systemBlocks(state), convo = messages.slice(), sources = [];
+  const system = systemBlocks(state, env), convo = messages.slice(), sources = [];
   let data, container = null, lookups = 0, checks = 0;
   for (let call = 0; call < 8; call++) {
     data = await callClaude(env, { max_tokens: 2000, system, messages: convo, tools: [LOOKUP_TOOL, CODE_TOOL], container });
@@ -877,7 +882,7 @@ async function routeWrapup(request, env) {
   messages.push({ role: 'user', content: [{ type: 'text', text: 'The session is over. Record it with the save_session tool. Be accurate and brief. Count only questions the student actually answered. For skills, list only what he really practiced, each once, and pick the closest code from this SKILL LIST (use OTHER with a short name for electives or anything not listed):\n' + SKILL_CATALOG }] });
   for (const m of messages) m.content = m.content.map(b => (b.type === 'image' ? { type: 'text', text: '[homework photo]' } : b));
   const state = await stateFor(env, body);
-  const data = await callClaude(env, { max_tokens: 3000, system: systemBlocks(state), messages, tools: [WRAPUP_TOOL], tool_choice: { type: 'tool', name: 'save_session' } });
+  const data = await callClaude(env, { max_tokens: 3000, system: systemBlocks(state, env), messages, tools: [WRAPUP_TOOL], tool_choice: { type: 'tool', name: 'save_session' } });
   const use = (data.content || []).find(b => b.type === 'tool_use');
   if (!use || !use.input) throw new Fail(502, 'The session could not be summed up. Try "Done for today" again.');
   const s = use.input;
@@ -1421,6 +1426,26 @@ async function routeParent(request, env, path) {
   throw new Fail(404, 'Not found.');
 }
 
+// ---------------------------------------------------------------- natural voice
+// POST /tts { lang: 'en' | 'es' | 'he', text } -> audio/mpeg. Any other answer means "use the device voice".
+async function routeTts(request, env, cors) {
+  const body = await readJson(request);
+  const lang = String((body && body.lang) || ''), text = String((body && body.text) || '');
+  let r;
+  try { r = await TTS.synthesize(env, lang, text); }
+  catch (e) {
+    // A bad key or voice name would fail every time: tell the parent once. Google being busy (429/5xx) is not worth a message.
+    if (!(e.status === 429 || e.status >= 500)) await notifyParent(env, 'problem', 'The natural voice is not working', String(e.message).slice(0, 300) + ' The app is using the device voice meanwhile. Check GOOGLE_TTS_KEY and TTS_VOICE in the relay settings.', 'tts-err-' + String(e.status));
+    return json({ fallback: 'error' }, 503, cors);
+  }
+  if (r.fallback === 'limit') {
+    const month = new Date().toISOString().slice(0, 7);
+    await notifyParent(env, 'credit', 'Natural voice paused until next month', 'The free natural-voice allowance for this month is used up (' + r.used + ' of ' + r.limit + ' characters), so Play hint and Listen use the device voice until the 1st. Nothing was charged.', 'tts-limit-' + month);
+  }
+  if (r.fallback) return json({ fallback: r.fallback }, r.fallback === 'too-long' || r.fallback === 'language' || r.fallback === 'empty' ? 400 : 503, cors);
+  return new Response(r.audio, { status: 200, headers: { ...cors, 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=31536000, immutable', 'x-tts-cached': r.cached ? '1' : '0', 'Access-Control-Expose-Headers': 'x-tts-cached' } });
+}
+
 export default {
   // Sunday about 7 PM Eastern (cron "0 0 * * MON" in UTC, set in Cloudflare: Settings > Trigger events): writes the week's report.
   // Six hours are taken off so the report covers the week ending on Sunday, Florida time.
@@ -1447,7 +1472,8 @@ export default {
       if (wrongTries) await clearWrongCodes(env, ip);
       const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
       let out;
-      if (path === '/ping' && request.method === 'GET') out = { ok: true, data: dataOn(env), limits: Boolean(env.KV), model: env.MODEL || DEFAULT_MODEL };
+      if (path === '/ping' && request.method === 'GET') out = { ok: true, data: dataOn(env), limits: Boolean(env.KV), model: env.MODEL || DEFAULT_MODEL, tts: Boolean(env.GOOGLE_TTS_KEY && env.TTS && env.KV) };
+      else if (path === '/tts' && request.method === 'POST') return await routeTts(request, env, cors);
       else if (path === '/chat' && request.method === 'POST') out = await routeChat(request, env);
       else if (path === '/wrapup' && request.method === 'POST') out = await routeWrapup(request, env);
       else if (path === '/state' && (request.method === 'GET' || request.method === 'PUT')) out = await routeState(request, env);
