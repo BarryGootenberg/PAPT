@@ -1022,11 +1022,49 @@ const HERO_KEY = 'papt-bossfight-hero-v1';
 let heroKey = (() => { try { const h = localStorage.getItem(HERO_KEY); return BOSSES[h] && BOSSES[h].roster ? h : 'volt'; } catch (e) { return 'volt'; } })();
 let bossKey = heroKey === 'pip' ? 'kiko' : 'pip', subject = 'math', fightLen = 5, st = null;
 
-const KEY = 'papt-bossfight-v1';
-function loadXp() { try { return Number(JSON.parse(localStorage.getItem(KEY) || '{}').xp) || 0; } catch (e) { return 0; } }
-function saveXp(n) { try { localStorage.setItem(KEY, JSON.stringify({ xp: n })); } catch (e) {} }
-let totalXp = loadXp();
-function paintTotal() { $('xpTotal').textContent = 'Level ' + (Math.floor(totalXp / 100) + 1) + ' · ' + totalXp + ' XP'; }
+
+// ---------------------------------------------------------------- one XP total for the tutor and the arena
+// Tutor XP (state.xp) and arena XP (state.arenaXp) live with his profile in the private data repo.
+// Arena XP not sent yet waits on this device in PENDING_XP_KEY, so nothing is lost offline.
+const PENDING_XP_KEY = 'papt-xp-pending-v1';
+function pendingXp() { try { return parseInt(localStorage.getItem(PENDING_XP_KEY) || '0', 10) || 0; } catch (e) { return 0; } }
+function setPendingXp(n) { try { if (n > 0) localStorage.setItem(PENDING_XP_KEY, String(n)); else localStorage.removeItem(PENDING_XP_KEY); } catch (e) { /* kept for this visit only */ } }
+(function moveOldArenaXp() {   // arena XP saved before the shared total existed
+  try {
+    if (localStorage.getItem('papt-xp-moved-v1')) return;
+    const old = Number(JSON.parse(localStorage.getItem('papt-bossfight-v1') || '{}').xp) || 0;
+    if (old > 0) setPendingXp(pendingXp() + old);
+    localStorage.setItem('papt-xp-moved-v1', '1');
+  } catch (e) { /* nothing to move */ }
+})();
+function sharedXp(st) { return ((st && st.xp) || 0) + ((st && st.arenaXp) || 0) + pendingXp(); }
+async function sendPendingXp(relay, code) {
+  const add = pendingXp();
+  if (!add || !relay || !code) return null;
+  try {
+    const res = await fetch(relay + '/xp', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': code }, body: JSON.stringify({ add }) });
+    const out = await res.json().catch(() => null);
+    if (!res.ok || !out) return null;
+    setPendingXp(pendingXp() - add);
+    if (out.state) return out.state;
+    return { local: add };   // no data repo: the device keeps the total itself
+  } catch (e) { return null; }
+}
+
+// The arena shows the same total as the tutor's home page.
+function appStore() { try { return JSON.parse(localStorage.getItem('papt-app-v1') || '{}') || {}; } catch (e) { return {}; } }
+function paintTotal() { const xp = sharedXp(appStore().state); $('xpTotal').textContent = 'Level ' + (Math.floor(xp / 100) + 1) + ' · ' + xp + ' XP'; }
+async function syncXp() {
+  const app = appStore();
+  const got = await sendPendingXp(app.relay, app.code);
+  if (got) {
+    const st = app.state || {};
+    if (got.local) st.arenaXp = (st.arenaXp || 0) + got.local; else Object.assign(st, got);
+    app.state = st;
+    try { localStorage.setItem('papt-app-v1', JSON.stringify(app)); } catch (e) { /* shown next time */ }
+  }
+  paintTotal();
+}
 
 function show(name, focusId) {
   screens.forEach(s => { $('s-' + s).hidden = s !== name; });
@@ -1402,9 +1440,9 @@ function endFight() {
   clearSave();
   const bonus = st.won ? XP.boss : 0;
   const total = st.xp + bonus;
-  totalXp += total;
-  saveXp(totalXp);
+  setPendingXp(pendingXp() + total);
   paintTotal();
+  syncXp();
   const dl = $('score');
   dl.textContent = '';
   row(dl, 'First-Try Clears: ' + st.firsts + ' × ' + st.xpFirst, '+' + st.firsts * st.xpFirst);
@@ -1514,6 +1552,7 @@ function enterFinal() {
 }
 
 paintTotal();
+syncXp();
 paintSounds();
 // A connected device picks up the family's own arena sounds from the private data repo, through the relay.
 (async function syncSounds() {

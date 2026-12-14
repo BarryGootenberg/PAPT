@@ -147,10 +147,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   #s-home{grid-template-columns:clamp(280px,calc(var(--u)*24),700px) minmax(0,1fr) clamp(260px,calc(var(--u)*20),600px)}
   .arena{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);overflow-y:auto}
   .arena h2{font-size:clamp(26px,calc(var(--u)*2.2),68px);color:var(--accent);text-shadow:3px 3px 0 #000}
-  .arena .boss{position:relative;display:block;border:4px solid #000;border-radius:12px;overflow:hidden;box-shadow:6px 6px 0 #000;color:#fff;text-decoration:none}
-  .arena .boss img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 15%}
-  .arena .boss b{position:absolute;left:0;right:0;bottom:0;padding:1.4em .6em .45em;background:linear-gradient(transparent,rgba(0,0,0,.9));font:400 clamp(22px,calc(var(--u)*1.7),52px)/1 var(--display);letter-spacing:.04em}
-  .arena .boss:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--accent)}
+  /* All 12 final bosses, three to a row. Each opens a fight in that boss's class. */
+  .boss-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*.6)}
+  .arena .boss img{aspect-ratio:3/4}
+  .arena .boss{position:relative;display:block;border:3px solid #000;border-radius:10px;overflow:hidden;box-shadow:4px 4px 0 #000;color:#fff;text-decoration:none;transition:transform .12s,box-shadow .12s}
+  .arena .boss img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 10%}
+  .arena .boss b{position:absolute;left:0;right:0;bottom:0;padding:1.6em .3em .35em;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%);font:400 clamp(13px,calc(var(--u)*.95),30px)/1.05 var(--display);letter-spacing:.03em;text-align:center}
+  .arena .boss b small{display:block;margin-top:.15em;font:500 clamp(10px,calc(var(--u)*.62),19px)/1.1 var(--body);letter-spacing:0;color:var(--accent)}
+  .arena .boss.grand{border-color:var(--accent);box-shadow:4px 4px 0 #000,0 0 14px 2px color-mix(in srgb,var(--accent) 55%,transparent)}
+  .arena .boss:hover,.arena .boss:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--accent)}
   .arena .muted{font-size:clamp(14px,calc(var(--u)*.85),26px)}
   .arena-link{display:none}
 }
@@ -312,9 +317,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
   <aside class="arena" aria-label="Boss Fight arena">
     <h2>Boss Fight arena</h2>
-    <a class="boss" href="bossfight.html?subject=mix"><img src="art/b-overlord.webp" alt="" width="640" height="953" loading="lazy"><b>The Overlord awaits</b></a>
-    <a class="boss" href="bossfight.html?subject=math"><img src="art/b-math.webp" alt="" width="640" height="953" loading="lazy"><b>Equation Queen</b></a>
-    <p class="muted">Pick from 30 fighters. Every class ends with its own giant final boss on the last question.</p>
+    <p class="muted">Tap a final boss to fight in that class.</p>
+    <div class="boss-grid">
+      <a class="boss" href="bossfight.html?subject=math"><img src="art/b-math.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Equation Queen<small>Math</small></b></a>
+      <a class="boss" href="bossfight.html?subject=science"><img src="art/b-science.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Professor Volt<small>Science</small></b></a>
+      <a class="boss" href="bossfight.html?subject=ela"><img src="art/b-ela.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Ink Sorceress<small>Language Arts</small></b></a>
+      <a class="boss" href="bossfight.html?subject=civics"><img src="art/b-civics.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Judge Titan<small>Civics</small></b></a>
+      <a class="boss" href="bossfight.html?subject=spanish"><img src="art/b-spanish.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>El Campeón<small>Spanish</small></b></a>
+      <a class="boss" href="bossfight.html?subject=hebrew"><img src="art/b-hebrew.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Desert Guardian<small>Hebrew</small></b></a>
+      <a class="boss" href="bossfight.html?subject=pe"><img src="art/b-pe.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Coach Titan<small>PE</small></b></a>
+      <a class="boss" href="bossfight.html?subject=law"><img src="art/b-law.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Scale Warlord<small>Law Studies</small></b></a>
+      <a class="boss" href="bossfight.html?subject=cs"><img src="art/b-cs.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Code Inventor<small>Computer Science</small></b></a>
+      <a class="boss" href="bossfight.html?subject=art"><img src="art/b-art.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Paint Titan<small>Art</small></b></a>
+      <a class="boss" href="bossfight.html?subject=money"><img src="art/b-money.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Tycoon Dragon<small>Money Smarts</small></b></a>
+      <a class="boss grand" href="bossfight.html?subject=mix"><img src="art/b-overlord.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Overlord<small>Grand Boss · all classes</small></b></a>
+    </div>
   </aside>
 </section>
 
@@ -640,8 +657,37 @@ $('pinForm').addEventListener('submit', async e => {
 });
 
 // ---------------------------------------------------------------- the tutor
+
+// ---------------------------------------------------------------- one XP total for the tutor and the arena
+// Tutor XP (state.xp) and arena XP (state.arenaXp) live with his profile in the private data repo.
+// Arena XP not sent yet waits on this device in PENDING_XP_KEY, so nothing is lost offline.
+const PENDING_XP_KEY = 'papt-xp-pending-v1';
+function pendingXp() { try { return parseInt(localStorage.getItem(PENDING_XP_KEY) || '0', 10) || 0; } catch (e) { return 0; } }
+function setPendingXp(n) { try { if (n > 0) localStorage.setItem(PENDING_XP_KEY, String(n)); else localStorage.removeItem(PENDING_XP_KEY); } catch (e) { /* kept for this visit only */ } }
+(function moveOldArenaXp() {   // arena XP saved before the shared total existed
+  try {
+    if (localStorage.getItem('papt-xp-moved-v1')) return;
+    const old = Number(JSON.parse(localStorage.getItem('papt-bossfight-v1') || '{}').xp) || 0;
+    if (old > 0) setPendingXp(pendingXp() + old);
+    localStorage.setItem('papt-xp-moved-v1', '1');
+  } catch (e) { /* nothing to move */ }
+})();
+function sharedXp(st) { return ((st && st.xp) || 0) + ((st && st.arenaXp) || 0) + pendingXp(); }
+async function sendPendingXp(relay, code) {
+  const add = pendingXp();
+  if (!add || !relay || !code) return null;
+  try {
+    const res = await fetch(relay + '/xp', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': code }, body: JSON.stringify({ add }) });
+    const out = await res.json().catch(() => null);
+    if (!res.ok || !out) return null;
+    setPendingXp(pendingXp() - add);
+    if (out.state) return out.state;
+    return { local: add };   // no data repo: the device keeps the total itself
+  } catch (e) { return null; }
+}
+
 function paintXp() {
-  const xp = (state && state.xp) || 0;
+  const xp = sharedXp(state);
   $('xp').textContent = 'Level ' + (Math.floor(xp / 100) + 1) + ' · ' + xp + ' XP';
   $('xpBar').style.width = (xp % 100) + '%';
   $('xpBarWrap').setAttribute('aria-label', (xp % 100) + ' of 100 XP to the next level');
@@ -670,9 +716,17 @@ function paintQuests() {
   } catch (e) { /* the arena just will not offer the weak-spot fight */ }
 }
 
+async function syncXp() {
+  const got = await sendPendingXp(store.relay, store.code);
+  if (!got) return;
+  if (got.local) state.arenaXp = (state.arenaXp || 0) + got.local; else state = got;
+  store.state = state; save();
+  paintXp();
+}
 function openHome() {
   $('tutorName').textContent = (state.profile.tutorName || 'Genie');
   paintXp();
+  syncXp();
   paintQuests();
   $('snapBtn').hidden = !(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) || /Android|iPhone|iPad/i.test(navigator.userAgent);
   renderLog();
