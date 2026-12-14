@@ -159,6 +159,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .arena .muted{font-size:clamp(14px,calc(var(--u)*.85),26px)}
   .arena-link{display:none}
 }
+.report{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:var(--bg);border:2px solid var(--line);border-radius:10px}
+.report h3{margin:0;font:400 1.4em/1.1 var(--display);color:var(--accent)}
+.report h4{margin:8px 0 0;font:400 1.15em/1.1 var(--display);letter-spacing:.03em}
+.report ul{margin:0;padding-left:1.2em}
+.report p{margin:0}
 </style>
 </head>
 <body>
@@ -247,6 +252,19 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <button class="ghost" type="button" id="g-import">Import a plan file</button>
       <input type="file" id="g-importFile" accept=".json,application/json" hidden>
     </div>
+  </div>
+  <div class="card" id="reportCard" hidden>
+    <h2>Weekly report</h2>
+    <p class="muted">Wins, skills mastered, what is still training, and dinner-table questions, made every Sunday evening from his saved progress (never from chat transcripts). Locked with the parent password you set in the relay. It is not saved on this device: you type it each time.</p>
+    <form class="row" id="r-form" autocomplete="off">
+      <label>Parent password <input id="r-secret" type="password" autocomplete="off" maxlength="200"></label>
+      <button class="cta" type="submit" id="r-open">Open report</button>
+      <button class="ghost" type="button" id="r-make" disabled>Make this week's report now</button>
+      <select id="r-weeks" hidden aria-label="Choose a week"></select>
+    </form>
+    <p class="error" id="r-error" role="alert"></p>
+    <div id="r-body" class="report" hidden></div>
+    <details id="r-sessionsBox" hidden><summary>Recent session notes</summary><div id="r-sessions"></div></details>
   </div>
   <div class="card" id="soundCard" hidden>
     <h2>Arena sounds</h2>
@@ -449,6 +467,7 @@ function openSetup(first) {
   $('parentExtras').hidden = first;
   $('soundCard').hidden = first;
   $('gradesCard').hidden = first;
+  $('reportCard').hidden = first;
   paintSnd();
   paintPlans();
   $('statusLine').textContent = 'Saving results to your private data repo: ' + (server.data ? 'on' : 'off (results stay on this device)') +
@@ -915,6 +934,57 @@ window.addEventListener('beforeunload', e => {
 });
 
 // ---------------------------------------------------------------- boot
+// ---------------------------------------------------------------- weekly report (parent password kept in this page only)
+let parentSecret = '';
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function mdToHtml(md) {
+  let html = '', list = false;
+  for (const raw of String(md || '').split('\n')) {
+    const line = esc(raw).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\s)_(.+?)_(?=\s|$)/g, '$1<i>$2</i>');
+    if (/^- /.test(raw)) { if (!list) { html += '<ul>'; list = true; } html += '<li>' + line.slice(2) + '</li>'; continue; }
+    if (list) { html += '</ul>'; list = false; }
+    if (/^## /.test(raw)) html += '<h4>' + line.slice(3) + '</h4>';
+    else if (/^# /.test(raw)) html += '<h3>' + line.slice(2) + '</h3>';
+    else if (raw.trim()) html += '<p>' + line + '</p>';
+  }
+  return html + (list ? '</ul>' : '');
+}
+async function parentApi(path, method) {
+  const res = await fetch(store.relay + path, { method: method || 'GET', headers: { 'x-family-code': store.code, 'x-parent-secret': parentSecret } });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) { const e = new Error((data && data.error) || ('Error ' + res.status)); e.status = res.status; throw e; }
+  return data;
+}
+function showReport(r) {
+  const sel = $('r-weeks');
+  sel.textContent = '';
+  for (const w of r.weeks || []) { const o = document.createElement('option'); o.value = w; o.textContent = 'Week ' + w; o.selected = w === r.week; sel.appendChild(o); }
+  sel.hidden = !(r.weeks && r.weeks.length > 1);
+  $('r-body').hidden = false;
+  $('r-body').innerHTML = r.text ? mdToHtml(r.text) : '<p>No weekly report yet. The first one is made on Sunday evening, or press "Make this week\'s report now".</p>';
+}
+async function loadReport(week) {
+  $('r-error').textContent = '';
+  try {
+    showReport(await parentApi('/parent/report' + (week ? '?week=' + encodeURIComponent(week) : '')));
+    $('r-make').disabled = false;
+    const s = await parentApi('/parent/sessions');
+    $('r-sessionsBox').hidden = !s.sessions.length;
+    $('r-sessions').innerHTML = s.sessions.map(x => '<p><b>' + esc(x.date) + ' · ' + esc(x.class || x.mode) + '</b> ' + esc(x.minutes ? x.minutes + ' min · ' : '') + esc(x.summary || '') + (x.flagged ? ' <b class="error">' + esc(x.flagged) + '</b>' : '') + '</p>').join('');
+  } catch (err) {
+    if (err.status === 401) { parentSecret = ''; $('r-secret').value = ''; }
+    $('r-error').textContent = err.message;
+  }
+}
+$('r-form').addEventListener('submit', e => { e.preventDefault(); parentSecret = $('r-secret').value; $('r-secret').value = ''; if (parentSecret) loadReport(); });
+$('r-weeks').addEventListener('change', e => loadReport(e.target.value));
+$('r-make').addEventListener('click', async () => {
+  $('r-make').disabled = true; $('r-make').textContent = 'Making the report...';
+  try { await parentApi('/parent/report', 'POST'); await loadReport(); }
+  catch (err) { $('r-error').textContent = err.message; }
+  finally { $('r-make').disabled = !parentSecret; $('r-make').textContent = "Make this week's report now"; }
+});
+
 (async function boot() {
   if (store.relay && store.code) {
     try { await start(); return; }
