@@ -160,8 +160,8 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .flash{position:absolute;inset:0;z-index:2;background:#fff;opacity:0;pointer-events:none}
 .flash.go{animation:flash 3s linear}
 @keyframes flash{0%,29%{opacity:0}30%{opacity:.8}34%{opacity:.15}36%{opacity:.5}44%,100%{opacity:0}}
-.final-banner{position:absolute;top:8%;left:50%;z-index:4;margin:0;padding:6px 22px;transform:translateX(-50%) rotate(-3deg);background:#b06bff;color:#fff;border:4px solid #000;box-shadow:6px 6px 0 #000;font:400 clamp(30px,9vw,60px)/1 var(--display);letter-spacing:.06em;white-space:nowrap;animation:banner 3s linear forwards}
-@keyframes banner{0%{opacity:0;transform:translateX(-50%) rotate(-3deg) scale(3)}12%{opacity:1;transform:translateX(-50%) rotate(-3deg) scale(1)}16%{transform:translateX(-50%) rotate(-3deg) scale(1.12)}20%,78%{opacity:1;transform:translateX(-50%) rotate(-3deg) scale(1)}100%{opacity:0;transform:translateX(-50%) rotate(-3deg) scale(.9)}}
+.final-banner{position:absolute;top:44%;left:50%;z-index:4;margin:0;padding:6px 22px;transform:translate(-50%,-50%) rotate(-3deg);background:#b06bff;color:#fff;border:4px solid #000;box-shadow:6px 6px 0 #000;font:400 clamp(30px,9vw,60px)/1 var(--display);letter-spacing:.06em;white-space:nowrap;animation:banner 3s linear forwards}
+@keyframes banner{0%{opacity:0;transform:translate(-50%,-50%) rotate(-3deg) scale(3)}12%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}16%{transform:translate(-50%,-50%) rotate(-3deg) scale(1.12)}20%,78%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-3deg) scale(.9)}}
 .taunt{position:absolute;top:10px;left:10px;z-index:3;max-width:50%;margin:0;padding:8px 12px;background:#fff;color:#111;border:3px solid #000;border-radius:2px 16px 16px 16px;font:400 19px/1.15 var(--display);letter-spacing:.03em}
 .final-tease{margin:0;display:flex;align-items:center;gap:14px;padding:10px 12px;background:var(--panel);border:2px solid #b06bff;border-radius:10px}
 .final-tease img{width:64px;height:96px;object-fit:cover;object-position:50% 12%;border:2px solid #000;border-radius:8px;box-shadow:0 0 16px 3px rgba(176,107,255,.7);flex:none}
@@ -436,7 +436,7 @@ const FIGHTERS = [
   ['aria', 'Aria Brushwood', 'medium', 'Bard-artist. Paint-splash spells and battle songs that power up allies.'],
 ];
 for (const [id, name, tier, tag] of FIGHTERS) {
-  BOSSES[id] = Object.assign({ name, tier, tag, roster: true, face: 'art/c-' + id + '.webp', thumb: 'art/t-' + id + '.webp', escaped: name + ' bowed and left the arena.' }, TALK[tier]);
+  BOSSES[id] = Object.assign({ name, tier, tag, roster: true, face: 'art/c-' + id + '.webp', thumb: 'art/t-' + id + '.webp', escaped: name + ' takes this round. Train up and run it back.' }, TALK[tier]);
 }
 
 // The final bosses. One per class; the Grand Boss takes the mix, weak-spot fights and any class without its own boss.
@@ -689,7 +689,7 @@ const POOL = {
       ['Warm-ups', 'Why do you warm up before exercise?', 'To get your muscles ready and lower the chance of injury', 'To get tired faster', 'To cool your body down', 'To skip stretching later', 'Cold muscles are stiff muscles.'],
       ['Fitness', 'Which activity is best for cardio (heart and lungs)?', 'Running', 'Stretching', 'Arm wrestling', 'Balancing on one foot', 'Pick the one that keeps your heart rate up for a long time.'],
       ['Soccer', 'How many players does a soccer team have on the field?', '11', '9', '5', '7', 'That includes the goalkeeper.'],
-      ['Basketball', 'How many points is a regular shot from inside the arc?', '2', '1', '3', '4', 'It is worth more than a free throw and less than a long shot.'],
+      ['Basketball', 'In basketball, how many points is a regular shot from inside the arc?', '2', '1', '3', '4', 'It is worth more than a free throw and less than a long shot.'],
       ['Hydration', 'What is the best drink during a long practice?', 'Water', 'Soda', 'An energy drink', 'A milkshake', 'Your body is mostly made of it.'],
       ['The body', 'What does your heart do when you exercise harder?', 'It beats faster', 'It beats slower', 'It stops for a moment', 'Nothing changes', 'Your muscles need more oxygen, and blood carries it.'],
       ['Sportsmanship', 'Which is good sportsmanship?', 'Shaking hands after the game, win or lose', 'Arguing with the referee', 'Blaming a teammate', 'Quitting when you are behind', 'How would you want the other team to treat you?'],
@@ -700,7 +700,7 @@ const POOL = {
       ['Heart rate', 'Where is a good place to feel your pulse?', 'On your wrist or neck', 'On your elbow', 'On your knee', 'On your shoulder', 'You need a spot where an artery runs close to the skin.'],
       ['The FITT principle', 'In FITT, F is frequency and I is intensity. What does the first T stand for?', 'Time', 'Team', 'Tempo', 'Training', 'This one is about how long you exercise.'],
       ['Cool-downs', 'Why do you cool down after hard exercise?', 'To bring your heart rate down slowly', 'To build more muscle', 'To burn extra energy', 'To warm up for the next day', 'Stopping suddenly can make you dizzy.'],
-      ['Volleyball', 'How many hits can a team use before the ball must go over the net?', '3', '2', '4', '1', 'Think bump, set, spike.'],
+      ['Volleyball', 'In volleyball, how many hits can a team use before the ball must go over the net?', '3', '2', '4', '1', 'Think bump, set, spike.'],
       ['Aerobic and anaerobic', 'Which is an anaerobic activity?', 'A 50-meter sprint', 'A 2-mile jog', 'A long bike ride', 'Swimming laps for 20 minutes', 'Anaerobic means short and all-out.'],
       ['Muscles', 'Which muscles do push-ups work the most?', 'Chest and arms', 'Calves', 'Hamstrings', 'Neck', 'Notice which muscles burn when you push the floor away.'],
       ['Skills', 'Dribbling a basketball without looking at it mostly improves your...', 'Coordination', 'Flexibility', 'Body composition', 'Muscular strength', 'Hands and eyes have to work together.'],
@@ -1450,7 +1450,8 @@ function endFight() {
   if (st.won) row(dl, 'Final boss defeated', '+' + XP.boss);
   row(dl, 'Fight total', '+' + total + ' XP', 'total');
   const pct = Math.round((st.firsts + st.clears / 2) / st.total * 100);
-  row(dl, 'Grade: full credit on the first try, half after a hint', gradeFor(pct) + ' (' + pct + '%)', 'total');
+  if (st.won) row(dl, 'Grade: full credit on the first try, half after a hint', gradeFor(pct) + ' (' + pct + '%)', 'total');
+  else row(dl, 'Rounds cleared before your shields ran out', (st.firsts + st.clears) + ' of ' + st.total, 'total');   // no letter grade on a fight that ended early
   const img = $('endImg');
   if (st.won) {
     $('endTitle').textContent = BOSSES[heroKey].name + ' wins!';
