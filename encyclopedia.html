@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPT Encyclopedia</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#120a24">
+<link rel="icon" href="art/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#120a24; --panel:#1d1238; --panel2:#251747; --ink:#f6f1ff; --muted:#b9a9dc; --line:#3f2c70;
+  --accent:#f5c542; --accent-ink:#231500; --boss:#b06bff; --good:#5fe3a1; --cyan:#2ee6d6; --pink:#ff3d8b;
+  --display:"Bangers","Impact","Haettenschweiler","Arial Narrow Bold",sans-serif;
+  --body:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(900px 420px at 50% -80px,color-mix(in srgb,var(--boss) 26%,transparent),transparent),var(--bg);background-color:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tagline{margin:0;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tagline a{color:inherit}
+h1{margin:0;font:400 clamp(44px,11vw,64px)/.95 var(--display);letter-spacing:.03em;color:var(--accent);text-shadow:3px 3px 0 #000}
+h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
+.note{margin:0;font-size:14px;color:var(--muted)}
+.ghost{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;background:transparent;border:2px solid var(--line);border-radius:10px;font-weight:500;color:var(--ink);text-decoration:none}
+.ghost:hover{border-color:var(--accent)}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:var(--accent);color:var(--accent-ink);border:3px solid #000;border-radius:10px;box-shadow:4px 4px 0 #000;font:400 21px/1 var(--display);letter-spacing:.06em;text-decoration:none}
+.cta.alt{background:var(--cyan);color:#00221f}
+.cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* search and filters */
+.tools{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--panel);border:2px solid var(--line);border-radius:14px}
+.search{display:flex;gap:10px;flex-wrap:wrap}
+.search input{flex:1 1 240px;min-width:0;padding:12px 14px;background:#0e0820;border:2px solid var(--line);border-radius:10px;font-size:17px}
+.search input:focus{border-color:var(--accent);outline:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 12px;border:2px solid var(--line);border-radius:999px;background:transparent;font-size:14px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:#000}
+.recent{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted)}
+.recent a{padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px}
+.recent a:hover{border-color:var(--accent)}
+
+/* entry grid */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tile{display:flex;flex-direction:column;gap:6px;padding:14px;background:var(--panel);border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;position:relative;overflow:hidden;transition:transform .12s,border-color .12s}
+.tile:hover{transform:translateY(-2px);border-color:var(--c,var(--accent))}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c,var(--accent))}
+.tile .ic{font-size:28px;line-height:1}
+.tile h3{margin:0;font-size:17px;line-height:1.25}
+.tile p{margin:0;font-size:14px;color:var(--muted)}
+.tag{align-self:flex-start;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--accent)) 22%,transparent);color:var(--c,var(--accent));font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tile.read h3::after{content:" ✓";color:var(--good);font-size:14px}
+.empty{padding:28px;text-align:center;color:var(--muted);background:var(--panel);border:2px dashed var(--line);border-radius:14px}
+
+/* reading view */
+.entry{display:flex;flex-direction:column;gap:18px;max-width:760px;width:100%;margin:0 auto}
+.entry-head{display:flex;gap:16px;align-items:center}
+.entry-head .ic{display:grid;place-items:center;flex:none;width:72px;height:72px;font-size:40px;background:var(--panel);border:3px solid #000;border-radius:16px;box-shadow:4px 4px 0 var(--c,var(--accent))}
+.entry h2{font-size:clamp(30px,6vw,42px);color:var(--ink);text-shadow:2px 2px 0 #000}
+.hook{margin:0;font-size:19px;font-weight:500;color:var(--c,var(--accent))}
+.body p{margin:0 0 14px;font-size:17px;max-width:68ch}
+.facts{padding:16px 18px;background:var(--panel2);border:2px solid var(--c,var(--accent));border-radius:14px}
+.facts h3{margin:0 0 8px;font:400 24px/1 var(--display);letter-spacing:.05em;color:var(--c,var(--accent))}
+.facts ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.related h3{margin:0 0 8px;font:400 22px/1 var(--display);letter-spacing:.05em}
+.related .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:520px){
+  .entry-head .ic{width:56px;height:56px;font-size:30px}
+  .body p{font-size:16px}
+  .cta{font-size:19px;padding:10px 14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="tagline"><a href="./">PAPT</a> · <a href="bossfight.html">Boss Fight</a> · <a href="card.html">My card</a></p>
+      <h1>Encyclopedia</h1>
+    </div>
+    <p class="note" id="count"></p>
+  </header>
+
+  <main id="browse">
+    <div class="tools" style="margin-bottom:16px">
+      <div class="search">
+        <input id="q" type="search" placeholder="Search: black holes, Bill of Rights, percents..." aria-label="Search the encyclopedia" autocomplete="off">
+        <button class="ghost" id="random" type="button">🎲 Surprise me</button>
+      </div>
+      <div class="chips" id="classes" role="group" aria-label="Filter by class"></div>
+      <div class="recent" id="recent" hidden></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nothing matches that yet. Try another word, or ask your tutor.</p>
+  </main>
+
+  <article class="entry" id="entry" hidden tabindex="-1"></article>
+</div>
+
+<script src="encyclopedia.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const E = (window.PAPT_ENCYCLOPEDIA || []).slice();
+const BY_ID = Object.fromEntries(E.map(e => [e.id, e]));
+const CLASSES = [
+  { key: 'all', name: 'All' },
+  { key: 'science', name: 'Science', c: '#5fe3a1' },
+  { key: 'math', name: 'Math', c: '#f5c542' },
+  { key: 'ela', name: 'Language Arts', c: '#ff8fd0' },
+  { key: 'civics', name: 'Civics', c: '#7cb8ff' },
+  { key: 'spanish', name: 'Spanish', c: '#ff9e57' },
+  { key: 'hebrew', name: 'Hebrew', c: '#8fd3ff' },
+  { key: 'law', name: 'Law Studies', c: '#d4b5ff' },
+  { key: 'cs', name: 'Computer Science', c: '#2ee6d6' },
+  { key: 'art', name: 'Art', c: '#ff6b6b' },
+  { key: 'money', name: 'Money Smarts', c: '#9be15d' },
+  { key: 'music', name: 'Music', c: '#ffd36e' },
+  { key: 'health', name: 'Health', c: '#ff7d8c' },
+  { key: 'pe', name: 'PE', c: '#57d1ff' },
+  { key: 'world', name: 'Curious stuff', c: '#b06bff' },
+];
+const CLS = Object.fromEntries(CLASSES.map(c => [c.key, c]));
+const FIGHT_NAME = { math: 'Math', science: 'Science', ela: 'Language Arts', civics: 'Civics', spanish: 'Spanish', hebrew: 'Hebrew', law: 'Law Studies', cs: 'Computer Science', art: 'Art', money: 'Money Smarts', music: 'Music', health: 'Health', pe: 'PE', mix: 'Mixed' };
+const RECENT_KEY = 'papt-ency-recent-v1';
+
+// The tutor's name, if this device already has the app set up. Falls back to "your tutor".
+const TUTOR = (() => {
+  try { const n = JSON.parse(localStorage.getItem('papt-app-v1') || '{}').state.profile.tutorName; return n && String(n).trim().slice(0, 30); }
+  catch (e) { return ''; }
+})();
+
+let filter = 'all', query = '';
+
+function recentIds() { try { return (JSON.parse(localStorage.getItem(RECENT_KEY) || '[]') || []).filter(id => BY_ID[id]); } catch (e) { return []; } }
+function addRecent(id) {
+  const list = [id].concat(recentIds().filter(x => x !== id)).slice(0, 8);
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (e) { /* private mode */ }
+}
+
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const HAY = Object.fromEntries(E.map(e => [e.id, norm([e.title, e.hook, CLS[e.cls] ? CLS[e.cls].name : '', e.body.join(' '), e.facts.join(' ')].join(' '))]));
+const TITLE_HAY = Object.fromEntries(E.map(e => [e.id, norm(e.title + ' ' + e.hook)]));
+
+function matches() {
+  const words = norm(query).split(/\s+/).filter(Boolean);
+  let list = E.filter(e => (filter === 'all' || e.cls === filter) && words.every(w => HAY[e.id].includes(w)));
+  if (words.length) { // title hits first
+    const score = e => words.filter(w => TITLE_HAY[e.id].includes(w)).length;
+    list = list.map((e, i) => [e, score(e), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]);
+  }
+  return list;
+}
+
+function tile(e) {
+  const a = document.createElement('a');
+  a.className = 'tile'; a.href = '#' + e.id;
+  const c = CLS[e.cls] || {};
+  a.style.setProperty('--c', c.c || 'var(--accent)');
+  if (recentIds().includes(e.id)) a.classList.add('read');
+  const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = e.icon; ic.setAttribute('aria-hidden', 'true');
+  const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = c.name || e.cls;
+  const h = document.createElement('h3'); h.textContent = e.title;
+  const p = document.createElement('p'); p.textContent = e.hook;
+  a.append(ic, tag, h, p);
+  return a;
+}
+
+function paintChips() {
+  const box = $('classes'); box.textContent = '';
+  for (const c of CLASSES) {
+    const n = c.key === 'all' ? E.length : E.filter(e => e.cls === c.key).length;
+    if (!n) continue;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.dataset.key = c.key;
+    b.textContent = c.name + ' ' + n;
+    b.setAttribute('aria-pressed', String(filter === c.key));
+    b.addEventListener('click', () => { filter = c.key; paintChips(); paintGrid(); });
+    box.append(b);
+  }
+}
+
+function paintRecent() {
+  const ids = recentIds(), box = $('recent');
+  box.textContent = '';
+  box.hidden = !ids.length;
+  if (!ids.length) return;
+  const lab = document.createElement('span'); lab.textContent = 'Recently read:';
+  box.append(lab);
+  for (const id of ids.slice(0, 6)) {
+    const a = document.createElement('a'); a.href = '#' + id; a.textContent = BY_ID[id].icon + ' ' + BY_ID[id].title.split(':')[0];
+    box.append(a);
+  }
+}
+
+function paintGrid() {
+  const list = matches(), grid = $('grid');
+  grid.textContent = '';
+  list.forEach(e => grid.append(tile(e)));
+  $('empty').hidden = list.length > 0;
+  $('count').textContent = list.length === E.length ? E.length + ' entries' : list.length + ' of ' + E.length + ' entries';
+}
+
+function para(text) { const p = document.createElement('p'); p.textContent = text; return p; }
+
+function paintEntry(e) {
+  const art = $('entry'), c = CLS[e.cls] || {};
+  art.style.setProperty('--c', c.c || 'var(--accent)');
+  art.textContent = '';
+
+  const back = document.createElement('a'); back.className = 'ghost'; back.href = '#'; back.textContent = '← All entries'; back.style.alignSelf = 'flex-start';
+
+  const head = document.createElement('div'); head.className = 'entry-head';
+  const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = e.icon; ic.setAttribute('aria-hidden', 'true');
+  const ht = document.createElement('div');
+  const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = c.name || e.cls;
+  const h = document.createElement('h2'); h.id = 'entryTitle'; h.textContent = e.title;
+  ht.append(tag, h); head.append(ic, ht);
+
+  const hook = document.createElement('p'); hook.className = 'hook'; hook.textContent = e.hook;
+  const body = document.createElement('div'); body.className = 'body';
+  e.body.forEach(t => body.append(para(t)));
+
+  const facts = document.createElement('section'); facts.className = 'facts';
+  const fh = document.createElement('h3'); fh.textContent = 'Did you know?';
+  const ul = document.createElement('ul');
+  e.facts.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
+  facts.append(fh, ul);
+
+  const actions = document.createElement('div'); actions.className = 'actions';
+  const ask = document.createElement('a'); ask.className = 'cta';
+  ask.href = './?ask=' + encodeURIComponent(e.ask);
+  ask.textContent = '💬 Ask ' + (TUTOR || 'your tutor') + ' about this';
+  const fight = document.createElement('a'); fight.className = 'cta alt';
+  fight.href = 'bossfight.html?subject=' + encodeURIComponent(e.fight);
+  fight.textContent = '⚔️ Fight ' + (FIGHT_NAME[e.fight] || 'a') + ' bosses';
+  actions.append(ask, fight);
+  const askNote = document.createElement('p'); askNote.className = 'note';
+  askNote.textContent = 'The question goes in the chat box first. Change it if you want, then press Send.';
+
+  const rel = document.createElement('section'); rel.className = 'related';
+  const rh = document.createElement('h3'); rh.textContent = 'Keep exploring';
+  const rg = document.createElement('div'); rg.className = 'grid';
+  e.related.filter(id => BY_ID[id]).forEach(id => rg.append(tile(BY_ID[id])));
+  rel.append(rh, rg);
+
+  // previous / next within the same class
+  const same = E.filter(x => x.cls === e.cls), i = same.indexOf(e);
+  const pager = document.createElement('nav'); pager.className = 'pager'; pager.setAttribute('aria-label', 'More in this class');
+  if (same.length > 1) {
+    const prev = same[(i - 1 + same.length) % same.length], next = same[(i + 1) % same.length];
+    const pa = document.createElement('a'); pa.className = 'ghost'; pa.href = '#' + prev.id; pa.textContent = '← ' + prev.title.split(':')[0];
+    const na = document.createElement('a'); na.className = 'ghost'; na.href = '#' + next.id; na.textContent = next.title.split(':')[0] + ' →';
+    pager.append(pa, na);
+  }
+
+  art.append(back, head, hook, body, facts, actions, askNote, rel, pager);
+  art.setAttribute('aria-labelledby', 'entryTitle');
+}
+
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const e = BY_ID[id];
+  if (e) {
+    addRecent(e.id);
+    paintEntry(e);
+    $('browse').hidden = true; $('entry').hidden = false;
+    document.title = e.title.split(':')[0] + ' · PAPT Encyclopedia';
+    window.scrollTo(0, 0);
+    $('entry').focus({ preventScroll: true });
+  } else {
+    $('entry').hidden = true; $('browse').hidden = false;
+    document.title = 'PAPT Encyclopedia';
+    paintRecent(); paintGrid();
+  }
+}
+
+$('q').addEventListener('input', () => { query = $('q').value; paintGrid(); });
+$('random').addEventListener('click', () => {
+  const pool = matches().length ? matches() : E;
+  const cur = location.hash.slice(1);
+  const pick = pool.filter(e => e.id !== cur);
+  location.hash = (pick[Math.floor(Math.random() * pick.length)] || pool[0]).id;
+});
+window.addEventListener('hashchange', route);
+
+paintChips();
+route();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

@@ -44,7 +44,7 @@ h1{margin:0;font:400 clamp(44px,13vw,64px)/.95 var(--display);letter-spacing:.03
 </style>
 <header class="top">
   <div>
-    <p class="tagline"><a href="./" style="color:inherit">Back to the tutor</a> · Practice arena. New questions every fight</p>
+    <p class="tagline"><a href="./" style="color:inherit">Back to the tutor</a> · <a href="encyclopedia.html" style="color:inherit">Encyclopedia</a> · Practice arena. New questions every fight</p>
     <h1>Boss Fight</h1>
   </div>
   <div class="top-right"><a class="card-link" href="card.html">My card</a><p class="xp-total" id="xpTotal">Level 1 · 0 XP</p></div>
@@ -93,6 +93,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     <h2 id="h-class">Pick your class</h2>
     <div class="chips" role="radiogroup" aria-labelledby="h-class">
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="focus" id="focusChip" hidden>My weak spots</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="review" id="reviewChip" hidden>Review</button>
       <button class="chip" type="button" role="radio" aria-checked="true" data-subject="math">Math</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="science">Science</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="ela">Language Arts</button>
@@ -206,6 +207,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .tile.unlock .ic{background:#f5c542}.tile.unlock.legend .ic{background:#ff3d57}
 .tile.raidhit .ic{background:#ff3d57}.tile.raidkill{border-color:var(--good)}.tile.raidkill .ic{background:var(--good)}
 .tile.badge .ic{background:#b06bff}
+.tile.review .ic{background:var(--good)}
 .tile .raidbar{margin-top:6px}
 .tile a{color:var(--accent)}
 @keyframes tileIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
@@ -235,6 +237,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .opts{display:grid;gap:10px}
 .opt{padding:12px 14px;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:8px;line-height:1.35}
 .opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.out{opacity:.35;text-decoration:line-through}
 .opt:disabled{cursor:default}
 .opt.wrong{opacity:.45;text-decoration:line-through}
 .opt.right{border-color:var(--good);color:var(--good);font-weight:700}
@@ -433,6 +436,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .numform .cta{font-size:clamp(20px,calc(var(--u)*1.6),50px);padding:.5em .9em}
 }
 </style>
+<script src="bank.js"></script>
 <script>
 const M = '−';
 const BOSSES = {};
@@ -517,49 +521,49 @@ const MATH = [
   [ // round 1
     () => { const a = rnd(2, 9), x = rnd(2, 12), b = rnd(1, 20), plus = Math.random() < 0.5;
       return { tid: 'two-step', skill: 'Two-step equations', q: 'Solve for x.', eq: a + 'x ' + (plus ? '+' : M) + ' ' + b + ' = ' + (plus ? a * x + b : a * x - b), field: 'x =', a: x,
-        hints: ['Undo in reverse order. What was done to x last?', 'First undo the ' + (plus ? 'adding' : 'subtracting') + ' on both sides. Then split what is left into ' + a + ' equal parts.'] }; },
+        hints: ['Undo in reverse order. What was done to x last?', 'First undo the ' + (plus ? 'adding' : 'subtracting') + ' on both sides. Then split what is left into ' + a + ' equal parts.', 'First step done for you: ' + (plus ? 'take ' + b + ' off both sides' : 'add ' + b + ' to both sides') + ', so ' + a + 'x = ' + (a * x) + '. Now finish it.'] }; },
     () => { const p = pick([10, 20, 25, 30, 40, 50, 60, 75]), n = 20 * rnd(1, 10);
       return { tid: 'percent-of', skill: 'Percent of a number', q: 'What is ' + p + '% of ' + n + '?', field: 'Answer:', a: p * n / 100,
-        hints: ['Percent means "out of 100". Turn ' + p + '% into a decimal or a fraction first.', 'Find 10% or 25% of ' + n + ' first, then build up to ' + p + '%.'] }; },
+        hints: ['Percent means "out of 100". Turn ' + p + '% into a decimal or a fraction first.', 'Find 10% or 25% of ' + n + ' first, then build up to ' + p + '%.', ([10, 25, 50].includes(p) ? 'First step done for you: ' + p + '% is the same as 1/' + (100 / p) + '. So split ' + n + ' into ' + (100 / p) + ' equal parts.' : p % 10 === 0 ? 'First step done for you: 10% of ' + n + ' is ' + (n / 10) + '. How many of those make ' + p + '%?' : 'First step done for you: 25% of ' + n + ' is ' + (n / 4) + '. How many of those make ' + p + '%?')] }; },
     () => { const a = rnd(3, 15), b = rnd(2, 15), form = rnd(0, 2);
       const eq = form === 0 ? M + a + ' + ' + b : form === 1 ? Math.min(a, b) + ' ' + M + ' ' + (Math.max(a, b) + 1) : M + a + ' ' + M + ' ' + b;
       const ans = form === 0 ? -a + b : form === 1 ? Math.min(a, b) - (Math.max(a, b) + 1) : -a - b;
       return { tid: 'integers', skill: 'Adding and subtracting integers', q: 'Work it out.', eq, field: '=', a: ans,
-        hints: ['Picture a number line. Where do you start, and which way do you move?', 'Subtracting moves left. Adding moves right. Count how far, then check the sign.'] }; },
+        hints: ['Picture a number line. Where do you start, and which way do you move?', 'Subtracting moves left. Adding moves right. Count how far, then check the sign.', 'First step done for you: start at ' + (form === 1 ? Math.min(a, b) : neg(-a)) + ' and move ' + (form === 0 ? b + ' steps right' : (form === 1 ? Math.max(a, b) + 1 : b) + ' steps left') + '. Count it out on a number line.'] }; },
     () => { const u = rnd(2, 12), k = rnd(3, 9), thing = pick(['energy drinks', 'card packs', 'tacos', 'game tokens', 'smoothies']);
       return { tid: 'unit-rate', skill: 'Unit rates', q: k + ' ' + thing + ' cost $' + (u * k) + '. How much does 1 cost?', field: '$', a: u,
-        hints: ['A unit rate is the price for exactly one.', 'Share the total price equally across all ' + k + '.'] }; },
+        hints: ['A unit rate is the price for exactly one.', 'Share the total price equally across all ' + k + '.', 'First step done for you: ask what number times ' + k + ' makes ' + (u * k) + '. Try a guess and check it.'] }; },
   ],
   [ // round 2
     () => { const a = rnd(2, 6), b = rnd(1, 9); let x = rnd(-6, 9); if (x === b) x -= 1;
       return { tid: 'neg-dist', skill: 'Equations with negatives', q: 'Solve for x.', eq: M + a + '(x ' + M + ' ' + b + ') = ' + neg(-a * (x - b)), field: 'x =', a: x,
-        hints: ['Two ways in: divide both sides by ' + M + a + ' first, or multiply ' + M + a + ' into both terms. Pick one and watch the signs.', 'After you divide both sides by ' + M + a + ', you know what x ' + M + ' ' + b + ' equals. Then undo the ' + M + ' ' + b + '.'] }; },
+        hints: ['Two ways in: divide both sides by ' + M + a + ' first, or multiply ' + M + a + ' into both terms. Pick one and watch the signs.', 'After you divide both sides by ' + M + a + ', you know what x ' + M + ' ' + b + ' equals. Then undo the ' + M + ' ' + b + '.', 'First step done for you: divide both sides by ' + M + a + ', so x ' + M + ' ' + b + ' = ' + neg(x - b) + '. Now undo the ' + M + ' ' + b + '.'] }; },
     () => { const b = rnd(2, 9), k = rnd(2, 6); let a = rnd(1, 9); if (a === b) a += 1;
       return { tid: 'proportion', skill: 'Proportions', q: 'Solve for x.', eq: a + '/' + b + ' = x/' + (b * k), field: 'x =', a: a * k,
-        hints: ['How do you get from ' + b + ' to ' + (b * k) + '? Do the same thing to the top.', 'The two fractions are equal, so both parts were multiplied by the same number.'] }; },
+        hints: ['How do you get from ' + b + ' to ' + (b * k) + '? Do the same thing to the top.', 'The two fractions are equal, so both parts were multiplied by the same number.', 'First step done for you: ' + b + ' × ' + k + ' = ' + (b * k) + ', so the top gets multiplied by ' + k + ' too.'] }; },
     () => { const old = pick([20, 40, 50, 80, 120, 200]), pct = pick([10, 20, 25, 50]), up = Math.random() < 0.5, now = up ? old + old * pct / 100 : old - old * pct / 100;
       return { tid: 'percent-change', skill: 'Percent change', q: 'A price went from $' + old + ' ' + (up ? 'up' : 'down') + ' to $' + now + '. By what percent did it go ' + (up ? 'up' : 'down') + '?', field: '%', a: pct,
-        hints: ['Percent change = the change divided by the ORIGINAL amount.', 'Find how many dollars it changed. Then ask: that is what fraction of $' + old + '?'] }; },
+        hints: ['Percent change = the change divided by the ORIGINAL amount.', 'Find how many dollars it changed. Then ask: that is what fraction of $' + old + '?', 'First step done for you: the price changed by $' + Math.abs(now - old) + '. What percent of $' + old + ' is $' + Math.abs(now - old) + '?'] }; },
     () => { const a = rnd(2, 6), q = rnd(2, 9), b = rnd(1, 12);
       return { tid: 'div-two-step', skill: 'Two-step equations with division', q: 'Solve for x.', eq: 'x/' + a + ' + ' + b + ' = ' + (q + b), field: 'x =', a: a * q,
-        hints: ['Undo in reverse order. The + ' + b + ' was done last, so it comes off first.', 'Once you know what x/' + a + ' equals, undo the dividing by multiplying.'] }; },
+        hints: ['Undo in reverse order. The + ' + b + ' was done last, so it comes off first.', 'Once you know what x/' + a + ' equals, undo the dividing by multiplying.', 'First step done for you: take ' + b + ' off both sides, so x/' + a + ' = ' + q + '. Now undo the dividing.'] }; },
   ],
   [ // round 3
     () => { const fee = pick([8, 10, 12, 15, 20]), price = pick([1.5, 2, 2.5, 3, 4]), n = 2 * rnd(2, 6), item = pick(['skin', 'emote', 'power-up', 'sticker pack']);
       return { tid: 'fee-plus', skill: 'Writing an equation from a story', q: 'A game pass costs ' + money(fee) + ', plus ' + money(price) + ' for each ' + item + '. You spent ' + money(fee + price * n) + ' in all. How many ' + item + 's did you buy?', field: 'How many:', a: n,
-        hints: ['Map it: total = pass + price × how many. Which part comes off first?', 'Take away the ' + money(fee) + ' pass. How many ' + money(price) + ' ' + item + 's fit in what is left?'] }; },
+        hints: ['Map it: total = pass + price × how many. Which part comes off first?', 'Take away the ' + money(fee) + ' pass. How many ' + money(price) + ' ' + item + 's fit in what is left?', 'First step done for you: ' + money(fee + price * n) + ' ' + M + ' ' + money(fee) + ' = ' + money(price * n) + ' for ' + item + 's. How many ' + money(price) + ' ones fit?'] }; },
     () => { const have = 5 * rnd(2, 12), earn = pick([8, 10, 12, 15, 20]), w = rnd(4, 12), goal = pick(['console', 'bike', 'headset', 'skateboard']);
       return { tid: 'savings', skill: 'Writing an equation from a story', q: 'You have $' + have + ' saved and earn $' + earn + ' a week. A ' + goal + ' costs $' + (have + earn * w) + '. How many weeks until you can buy it?', field: 'Weeks:', a: w,
-        hints: ['Map it: saved + weekly pay × weeks = price. What do you still need after your savings?', 'Find the gap between the price and what you already have. Then count how many weeks of pay fill it.'] }; },
+        hints: ['Map it: saved + weekly pay × weeks = price. What do you still need after your savings?', 'Find the gap between the price and what you already have. Then count how many weeks of pay fill it.', 'First step done for you: $' + (have + earn * w) + ' ' + M + ' $' + have + ' = $' + (earn * w) + ' still needed. How many weeks of $' + earn + '?'] }; },
     () => { const price = 20 * rnd(1, 8), pct = pick([10, 20, 25, 30, 40]), item = pick(['hoodie', 'pair of sneakers', 'game', 'backpack']);
       return { tid: 'discount', skill: 'Percent discounts', q: 'A $' + price + ' ' + item + ' is ' + pct + '% off. What is the sale price?', field: '$', a: price - price * pct / 100,
-        hints: ['Two steps: find the discount in dollars, then take it off the price.', 'Shortcut: if it is ' + pct + '% off, you pay ' + (100 - pct) + '% of the price.'] }; },
+        hints: ['Two steps: find the discount in dollars, then take it off the price.', 'Shortcut: if it is ' + pct + '% off, you pay ' + (100 - pct) + '% of the price.', 'First step done for you: ' + pct + '% of $' + price + ' is ' + money(price * pct / 100) + '. Take that off the price.'] }; },
     () => { const w = rnd(3, 12), k = rnd(2, 8);
       return { tid: 'perimeter', skill: 'Equations from geometry', q: 'A rectangle is ' + k + ' cm longer than it is wide. Its perimeter is ' + (2 * (2 * w + k)) + ' cm. How wide is it?', field: 'Width (cm):', a: w,
-        hints: ['Call the width w. Then the length is w + ' + k + '. A rectangle has two of each.', 'Write the perimeter as w + w + (w + ' + k + ') + (w + ' + k + '), set it equal to the perimeter, and solve.'] }; },
+        hints: ['Call the width w. Then the length is w + ' + k + '. A rectangle has two of each.', 'Write the perimeter as w + w + (w + ' + k + ') + (w + ' + k + '), set it equal to the perimeter, and solve.', 'First step done for you: that adds up to 4w + ' + (2 * k) + ' = ' + (2 * (2 * w + k)) + '. Take ' + (2 * k) + ' off both sides, then split into 4.'] }; },
     () => { const budget = 5 * rnd(6, 12), fee = pick([8, 10, 12, 15]), each = pick([3, 4, 6, 7]);
       return { tid: 'most', skill: 'Inequalities from a story', q: 'You have $' + budget + '. Pizza for the group costs $' + fee + ' and each drink costs $' + each + '. What is the greatest number of drinks you can buy?', field: 'Drinks:', a: Math.floor((budget - fee) / each),
-        hints: ['Pay for the pizza first. How much is left for drinks?', 'You cannot buy part of a drink. If it does not divide evenly, round DOWN.'] }; },
+        hints: ['Pay for the pizza first. How much is left for drinks?', 'You cannot buy part of a drink. If it does not divide evenly, round DOWN.', 'First step done for you: $' + budget + ' ' + M + ' $' + fee + ' = $' + (budget - fee) + ' for drinks. How many $' + each + ' drinks fit? Round down.'] }; },
   ],
 ];
 
@@ -939,6 +943,10 @@ const POOL = {
   ],
 };
 
+// The extra question bank (bank.js) adds to the built-in one. If it did not load, the built-in questions still work.
+for (const [subj, levels] of Object.entries(window.PAPT_BANK || {})) {
+  if (POOL[subj]) levels.forEach((qs, i) => { if (POOL[subj][i]) POOL[subj][i].push(...qs); });
+}
 const SEEN_KEY = 'papt-bossfight-seen-v2';
 function loadSeen() { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; } catch (e) { return {}; } }
 function shuffled(list) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -951,9 +959,9 @@ function levelFor(i, n, diff) {
 }
 
 const CLASS_NAME = s => { const c = document.querySelector('.chip[data-subject="' + s + '"]'); return c ? c.textContent : s; };
-const uniqueCount = s => (s === 'math' || s === 'mix' ? Infinity : s === 'focus' ? 25 : POOL[s].flat().length);
+const uniqueCount = s => (s === 'math' || s === 'mix' || s === 'review' ? Infinity : s === 'focus' ? 25 : POOL[s].flat().length);
 const FOCUS_MAX = 25;
-const effLen = () => (subject === 'focus' ? Math.min(fightLen, FOCUS_MAX) : fightLen);
+const effLen = () => (subject === 'focus' ? Math.min(fightLen, FOCUS_MAX) : subject === 'review' ? Math.max(2, Math.min(12, 2 * dueSkills().length)) : fightLen);
 
 // One fresh question for a class at a level. It avoids anything already in this fight and anything seen recently.
 function drawOne(s, level, seen, inFight) {
@@ -1152,6 +1160,7 @@ async function syncXp() {
   paintTotal();
   paintRaid();
   paintTiers();
+  paintReviewChip();
 }
 
 function paintRaid() {
@@ -1209,7 +1218,8 @@ function enterLabel() {
 }
 function lenNote() {
   const have = uniqueCount(subject), note = $('lenNote');
-  note.hidden = fightLen <= have && subject !== 'focus';
+  note.hidden = fightLen <= have && subject !== 'focus' && subject !== 'review';
+  if (subject === 'review') { const d = dueSkills(); note.textContent = 'Review fights test the ' + d.length + ' skill' + (d.length === 1 ? '' : 's') + ' the tutor says are due today, 2 questions each, whatever fight length you pick: ' + d.map(x => x.name).join(', ') + '. Your answers update when each skill comes back.'; }
   if (subject === 'focus') note.textContent = 'Weak-spot fights are written fresh for you each time, from what you need most. They are up to ' + FOCUS_MAX + ' questions long.';
   else if (fightLen > have) note.textContent = CLASS_NAME(subject) + ' has ' + have + ' questions so far, so a ' + fightLen + '-question fight will repeat some. Math and the mix of all classes never run out.';
 }
@@ -1277,7 +1287,7 @@ $('enter').addEventListener('click', () => {
   $('introFinalLine').textContent = fb.tag;
   $('fight').textContent = 'Fight! · ' + effLen() + ' questions';
   $('introTaunt').textContent = boss.open;
-  const t = pickedTier(), n = effLen() + (subject === 'focus' ? 0 : t.hits - 1), sh = shieldsFor(n) + t.shields;
+  const t = pickedTier(), n = effLen() + (subject === 'focus' || subject === 'review' ? 0 : t.hits - 1), sh = shieldsFor(n) + t.shields;
   $('introFinalLine').textContent = fb.tag + (t.id === 'rookie' ? '' : ' ' + t.name.toUpperCase() + ' FORM: ' + t.hits + ' hits, hardest questions.');
   $('introInfo').textContent = TIERS[boss.tier].label + ' opponent. ' + n + ' questions. You have ' + sh + ' shields: every wrong answer costs one. Beat ' + boss.name + ', then the final boss steps in for the last ' + (t.hits === 1 ? 'question.' : t.hits + ' questions.');
   show('intro', 'introTitle');
@@ -1351,9 +1361,70 @@ async function focusRounds(n, diff) {
   });
 }
 
+// Review fights: questions on the skills his skill memory says are due today (spaced repetition).
+// Math skills the arena can generate itself cost nothing; the rest are written by the tutor for those exact skills.
+const MATH_FOR = {
+  'MA.7.AR.2.2': ['two-step', 'div-two-step', 'fee-plus', 'savings', 'perimeter'], 'MA.7.AR.2.1': ['most'],
+  'MA.7.NSO.2.2': ['integers'], 'MA.7.AR.3.1': ['percent-of', 'percent-change', 'discount'],
+  'MA.7.AR.3.2': ['proportion', 'unit-rate'], 'MA.7.AR.4.2': ['unit-rate'], 'MA.7.AR.4.5': ['proportion', 'unit-rate'],
+};
+const TID_GEN = {};
+MATH.forEach((lv, i) => lv.forEach(g => { TID_GEN[g().tid] = { g, level: i }; }));
+function dueSkills() {
+  const sk = (appStore().state || {}).skills || {}, day = localDay();
+  return Object.entries(sk).filter(([, v]) => v && v.due && v.due <= day).sort((a, b) => (a[1].due < b[1].due ? -1 : 1)).slice(0, 6)
+    .map(([code, v]) => ({ code, name: v.name || code, cls: v.cls || '' }));
+}
+function paintReviewChip() {
+  const n = (appLink.relay && appLink.code) ? dueSkills().length : 0;
+  $('reviewChip').hidden = !n;
+  $('reviewChip').textContent = 'Review (' + n + ' due)';
+  if (!n && subject === 'review') document.querySelector('.chip[data-subject="mix"]').click();
+}
+async function reviewRounds(diff) {
+  const due = dueSkills(), rounds = [], ask = [];
+  for (const sk of due) {
+    const tids = (MATH_FOR[sk.code] || []).filter(t => TID_GEN[t]);
+    if (!tids.length) { ask.push(sk); continue; }
+    for (let k = 0; k < 2; k++) { const t = TID_GEN[pick(tids)]; const r = t.g(); Object.assign(r, { type: 'num', level: t.level, code: sk.code, skill: sk.name }); rounds.push(r); }
+  }
+  if (ask.length) {
+    try {
+      const body = { n: Math.max(3, ask.length * 2), difficulty: diff, skills: ask.map(x => x.code) };
+      const res = await fetch(appLink.relay + '/quiz', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': appLink.code }, body: JSON.stringify(body) });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data || !Array.isArray(data.questions)) throw new Error((data && data.error) || 'The review questions could not be loaded.');
+      data.questions.forEach((q, i) => {
+        const options = shuffled([q.right, ...q.wrong]);
+        rounds.push({ skill: q.skill, code: q.code, cls: q.cls || undefined, q: q.q, type: 'pick', level: 1, options, a: options.indexOf(q.right), hints: [q.hint] });
+      });
+    } catch (e) { if (rounds.length < 2) throw e; }    // the math part still works without the tutor
+  }
+  if (rounds.length < 2) throw new Error('Nothing to review right now.');
+  for (let i = rounds.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rounds[i], rounds[j]] = [rounds[j], rounds[i]]; }
+  return rounds;
+}
+// The toughest result per skill in this fight: first try = good, after a hint = hard, ran out of shields on it = again.
+const RANK = { again: 1, hard: 2, good: 3 };
+function rateSkill(r, rating) {
+  if (!r || !r.code) return;
+  st.rr = st.rr || {};
+  if (!st.rr[r.code] || RANK[rating] < RANK[st.rr[r.code]]) st.rr[r.code] = rating;
+}
+
 let starting = false;
 async function begin() {
   if (starting) return;
+  if (subject === 'review') {
+    const label = $('fight').textContent;
+    starting = true;
+    $('fight').disabled = true; $('again').disabled = true;
+    $('fight').textContent = 'Building your review...';
+    try { startFight(await reviewRounds(diffOf())); }
+    catch (e) { subject = 'mix'; startFight(); setFeedback('', 'The review could not be built right now.', 'Here is a mix of all classes instead. ' + (e && e.message ? e.message : '')); }
+    finally { starting = false; $('fight').disabled = false; $('again').disabled = false; $('fight').textContent = label; }
+    return;
+  }
   if (subject !== 'focus') { startFight(); return; }
   const label = $('fight').textContent;
   starting = true;
@@ -1496,6 +1567,7 @@ function lockAnswers() {
 
 function correct() {
   const first = st.tries === 0;
+  rateSkill(st.rounds[st.round], first ? 'good' : 'hard');
   const gain = first ? st.xpFirst : st.xpClear;
   if (first) st.firsts++; else st.clears++;
   st.xp += gain;
@@ -1527,6 +1599,7 @@ function wrong() {
   playSound(st.shields === 0 ? 'lose' : 'bad');
   if (st.shields === 0) {
     st.done = true;
+    rateSkill(r, 'again');
     lockAnswers();
     setFeedback('bad', 'Out of shields.', f.name + ' gets away this time. Every miss is a respawn, not a game over.');
     const next = $('next');
@@ -1535,11 +1608,20 @@ function wrong() {
     next.focus({ preventScroll: true });
     return;
   }
-  const hint = r.hints[Math.min(st.tries, r.hints.length - 1)];
+  // Hints get stronger with every miss. On the last shield: typed answers show the first step worked out,
+  // and multiple choice narrows to two options. The answer itself is never shown.
+  const last = st.shields === 1;
+  const hint = r.hints[last ? r.hints.length - 1 : Math.min(st.tries, r.hints.length - 1)];
   st.tries++;
   $('breakNote').hidden = true;
+  if (last && r.type === 'pick') {
+    const left = [...$('answerArea').querySelectorAll('button.opt')].map((btn, i) => ({ btn, i })).filter(o => !o.btn.disabled && o.i !== r.a);
+    left.slice(1).forEach(o => { o.btn.disabled = true; o.btn.classList.add('out'); });
+    r.narrowed = true;
+  }
   saveFight();
-  setFeedback('bad', 'Shield down. Try again.', 'Hint: ' + hint);
+  if (last) setFeedback('bad', 'Last shield! Big hint coming.', r.type === 'pick' ? 'It is one of the two answers left. ' + hint : hint);
+  else setFeedback('bad', 'Shield down. Try again.', 'Hint: ' + hint);
 }
 
 $('next').addEventListener('click', () => {
@@ -1582,6 +1664,7 @@ function tile(cls, icon, head, text) {
 }
 const BADGE_ICON = { 'first-win': '⚔️', flawless: '💎', comeback: '🛡️', marathon: '🏃', ultimate: '👑', 'core-four': '🧠', elite: '🥇', legend: '🐉', overlord: '😈',
   raid: '⚡', polyglot: '🗣️', squad: '👥', 'on-fire': '🔥', unstoppable: '🚀', sharpshooter: '🎯', 'arena-master': '🏆' };
+let reviewNote = null;
 function paintExtras(pred, xpBefore, gained) {
   $('endExtras').textContent = '';
   if (!PG || !pred) return;
@@ -1613,6 +1696,7 @@ function paintExtras(pred, xpBefore, gained) {
     const bd = PG.badgeById(id);
     if (bd) tile('badge', BADGE_ICON[id] || '★', 'New badge: ' + bd.name, bd.how + ' Title unlocked: ' + bd.title + '.');
   }
+  if (reviewNote) tile('review', '🧠', 'Review saved: ' + reviewNote.n + ' skill' + (reviewNote.n === 1 ? '' : 's'), reviewNote.text);
   if (pred.earned.length || lvAfter > lvBefore) {
     const a = document.createElement('a'); a.href = 'card.html'; a.textContent = 'See it on your Player Card';
     a.className = 'card-link'; a.style.justifySelf = 'start';
@@ -1630,11 +1714,18 @@ function endFight() {
   const before = arenaNow();
   const rec = { id: 'f-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), date: localDay(), subject, hero: heroKey, boss: bossKey, tier: ftier.id,
     total: st.total, firsts: st.firsts, clears: st.clears, shieldsLeft: st.shields, won: st.won };
+  if (subject === 'review' && st.rr) rec.review = Object.entries(st.rr).map(([code, rating]) => ({ code, rating }));
   let pred = null;
   if (PG) { try { pred = PG.applyFight(before, PG.cleanFight(rec, rec.date)); } catch (e) { pred = null; } }
   setPendingFights(pendingFights().concat([rec]));
   setPendingXp(pendingXp() + total);
   paintTotal();
+  reviewNote = null;
+  if (rec.review && rec.review.length) {
+    const strong = rec.review.filter(x => x.rating === 'good').length, again = rec.review.filter(x => x.rating === 'again').length;
+    const mid = rec.review.length - strong - again, it = k => (k === 1 ? 'it comes' : 'they come');
+    reviewNote = { n: rec.review.length, text: (strong ? strong + ' strong, so ' + it(strong) + ' back later. ' : '') + (mid ? mid + ' needed a hint, so ' + it(mid) + ' back a bit sooner. ' : '') + (again ? again + ' missed, so ' + it(again) + ' back tomorrow. ' : '') + 'The tutor will know too.' };
+  }
   paintExtras(pred, xpBefore, total);
   syncXp();
   const dl = $('score');
@@ -1769,6 +1860,7 @@ chooseHero(heroKey);
 chooseBoss(bossKey);
 paintResume();
 if (canFocus) $('focusChip').hidden = false;
+paintReviewChip();
 { // a link like bossfight.html?subject=science opens with that class picked
   const want = new URLSearchParams(location.search).get('subject');
   const chip = want && document.querySelector('.chip[data-subject="' + want.replace(/[^a-z]/g, '') + '"]:not([hidden])');

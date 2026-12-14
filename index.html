@@ -346,6 +346,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
         <input type="file" id="photoInput" accept="image/*" multiple hidden>
         <a class="ghost arena-link" href="bossfight.html">Boss Fight arena</a>
         <a class="ghost arena-link" href="card.html" style="margin-left:0">My card</a>
+        <a class="ghost arena-link" href="encyclopedia.html" style="margin-left:0">Encyclopedia</a>
       </div>
     </div>
   </div>
@@ -353,7 +354,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   <aside class="arena" aria-label="Boss Fight arena">
     <h2>Boss Fight arena</h2>
     <p class="muted">Tap a final boss to fight in that class.</p>
-    <div class="arena-row"><a class="card-cta" href="card.html">My Player Card</a><span class="raid-line" id="raidLine" hidden></span></div>
+    <div class="arena-row"><a class="card-cta" href="card.html">My Player Card</a><a class="card-cta" href="encyclopedia.html">Encyclopedia</a><span class="raid-line" id="raidLine" hidden></span></div>
     <div class="boss-grid">
       <a class="boss" href="bossfight.html?subject=math"><img src="art/b-math.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Equation Queen<small>Math</small></b></a>
       <a class="boss" href="bossfight.html?subject=science"><img src="art/b-science.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Professor Volt<small>Science</small></b></a>
@@ -774,6 +775,20 @@ async function syncXp() {
   store.state = state; save();
   paintXp();
 }
+// A link like ./?ask=... (from the Encyclopedia) puts a question in the chat box. It is never sent until he presses Send.
+let askDraft = '';
+try {
+  const q = new URLSearchParams(location.search).get('ask');
+  if (q) { askDraft = q.slice(0, 600); history.replaceState(null, '', location.pathname); }
+} catch (e) { /* old browser: no prefill */ }
+function useAskDraft() {
+  if (!askDraft) return;
+  const box = $('text');
+  if (!box.value.trim()) box.value = askDraft;
+  askDraft = '';
+  box.dispatchEvent(new Event('input'));
+  box.focus({ preventScroll: true });
+}
 function openHome() {
   $('tutorName').textContent = (state.profile.tutorName || 'Genie');
   paintXp();
@@ -782,6 +797,7 @@ function openHome() {
   $('snapBtn').hidden = !(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) || /Android|iPhone|iPad/i.test(navigator.userAgent);
   renderLog();
   show('home');
+  useAskDraft();
 }
 
 function bubble(kind, text, images) {
