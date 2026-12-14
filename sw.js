@@ -1,6 +1,6 @@
 // PAPT offline copy: keeps the app's own pages, artwork and fonts on the device so they open at once.
 // It never touches the relay, so chats, photos and the family code are not stored here.
-const CACHE = 'papt-static-v9';
+const CACHE = 'papt-static-v10';
 const CORE = [
   './', 'bossfight.html', 'manifest.webmanifest', 'art/icon-192.png',
   'art/empress.webp', 'art/titan.webp', 'art/hero-empress.webp', 'art/hero-titan.webp',
