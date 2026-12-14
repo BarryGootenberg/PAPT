@@ -981,8 +981,13 @@ async function routeQuiz(request, env) {
   const n = Math.max(3, Math.min(25, parseInt(body.n, 10) || 5));
   const diff = ['easy', 'medium', 'hard'].includes(body.difficulty) ? body.difficulty : 'medium';
   const state = await stateFor(env, body);
-  const plan = planBlock(state) + quizSkills(state);
-  const ms = ((state && state.mistakes) || []).filter(m => !m.fixed).slice(-15);
+  // Review fights ask for specific skills that are due for review (codes from his skill memory).
+  const known = (state && state.skills) || {};
+  const targets = (Array.isArray(body.skills) ? body.skills : []).slice(0, 8).map(c => String(c || '')).filter(c => SKILLS[c] || known[c])
+    .map(c => ({ code: c, name: SKILLS[c] || known[c].name, cls: (known[c] && known[c].cls) || '' }));
+  const plan = targets.length ? 'REVIEW THESE SKILLS (he learned them before and they are due for review; write the same number of questions for each, and put the exact code in the skill field):\n' +
+    targets.map(t => '- ' + t.code + ': ' + t.name + (t.cls ? ' (' + t.cls + ')' : '')).join('\n') + '\n' : planBlock(state) + quizSkills(state);
+  const ms = targets.length ? [] : ((state && state.mistakes) || []).filter(m => !m.fixed).slice(-15);
   if (!plan && !ms.length) throw new Fail(400, 'There are no weak spots saved yet. A parent can add school grades on the Parent screen.');
   await countMessage(env);
   const avoid = (Array.isArray(body.avoid) ? body.avoid : []).slice(-40).map(x => str(x, 110)).filter(Boolean);
@@ -1015,9 +1020,14 @@ async function routeQuiz(request, env) {
     const right = str(q && q.right, 160), question = str(q && q.question, 400);
     const wrong = [...new Set((Array.isArray(q && q.wrong) ? q.wrong : []).map(w => str(w, 160)).filter(w => w && w.toLowerCase() !== right.toLowerCase()))].slice(0, 3);
     if (!question || !right || wrong.length !== 3) continue;
-    questions.push({ cls: str(q.class_name, 30), skill: str(q.skill, 60) || 'Weak spot', q: question, right, wrong, hint: str(q.hint, 300) || 'Read each choice slowly and rule out the ones you know are wrong.' });
+    const item = { cls: str(q.class_name, 30), skill: str(q.skill, 60) || 'Weak spot', q: question, right, wrong, hint: str(q.hint, 300) || 'Read each choice slowly and rule out the ones you know are wrong.' };
+    if (targets.length) {               // tie every review question to one of the requested skills
+      const t = targets.find(x => item.skill.includes(x.code)) || targets[questions.length % targets.length];
+      item.code = t.code; item.skill = t.name;
+    }
+    questions.push(item);
   }
-  if (questions.length < 3) throw new Fail(502, 'The questions could not be written this time. Try again.');
+  if (questions.length < (targets.length ? 1 : 3)) throw new Fail(502, 'The questions could not be written this time. Try again.');
   return { questions: questions.slice(0, n) };
 }
 
@@ -1042,7 +1052,10 @@ async function routeArena(request, env) {
   const body = (await readJson(request)) || {};
   const add = Math.max(0, Math.min(5000, parseInt(body.add, 10) || 0));
   const today = floridaDay();
-  const fights = (Array.isArray(body.fights) ? body.fights : []).slice(0, 30).map(f => P.cleanFight(f, today)).filter(Boolean);
+  const raw = (Array.isArray(body.fights) ? body.fights : []).slice(0, 30);
+  const fights = raw.map(f => P.cleanFight(f, today)).filter(Boolean);
+  const reviewOf = {};                       // Review fight results per fight id: [{ code, rating }]
+  for (const f of raw) if (f && Array.isArray(f.review)) reviewOf[String(f.id)] = f.review.slice(0, 12).filter(r => r && RATINGS[r.rating]).map(r => ({ code: String(r.code || '').slice(0, 80), rating: r.rating }));
   const wantCard = body.card && typeof body.card === 'object' ? body.card : null;
   if (!dataOn(env)) return { data: false, add, results: [] };
   let results = [], levelBefore = 1, levelAfter = 1;
@@ -1053,7 +1066,13 @@ async function routeArena(request, env) {
       const r = P.applyFight(arena, f);
       arena = r.arena;
       gained += r.bonusXp;
-      results.push({ id: f.id, dup: r.dup, earned: r.earned, bonusXp: r.bonusXp, raid: r.raid, tierUp: r.tierUp });
+      if (!r.dup && reviewOf[f.id] && reviewOf[f.id].length) {
+        const known = st.skills || {};
+        const list = reviewOf[f.id].filter(x => SKILLS[x.code] || known[x.code])
+          .map(x => SKILLS[x.code] ? x : { name: known[x.code].name, class_name: known[x.code].cls, rating: x.rating });
+        r.reviewed = applySkills(st, list, [], [], f.date);
+      }
+      results.push({ id: f.id, dup: r.dup, earned: r.earned, bonusXp: r.bonusXp, raid: r.raid, tierUp: r.tierUp, reviewed: r.reviewed || 0 });
     }
     const xpBefore = (st.xp || 0) + (st.arenaXp || 0);
     levelBefore = P.levelOf(xpBefore); levelAfter = P.levelOf(xpBefore + gained);
