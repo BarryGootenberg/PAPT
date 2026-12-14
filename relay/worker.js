@@ -719,14 +719,23 @@ async function callClaude(env, payload) {
   if (r.ok) return r.json();
   let detail = '';
   try { detail = ((await r.json()).error || {}).message || ''; } catch (e) { /* not JSON */ }
+  // Some models refuse a forced tool call (tool_choice "tool"), for example when they think before answering.
+  // Retry once and let the model pick the tool itself; every forced call also tells it in words which tool to use.
+  if (r.status === 400 && payload.tool_choice && payload.tool_choice.type === 'tool' && !/credit|billing|spend/i.test(detail)) {
+    console.error('Forced tool call refused, retrying with tool_choice auto:', detail);
+    return callClaude(env, Object.assign({}, payload, { tool_choice: { type: 'auto' } }));
+  }
   if (r.status === 401) throw new Fail(502, 'PARENT: the Anthropic API key in the relay is missing or wrong. Create a new key at console.anthropic.com and replace ANTHROPIC_API_KEY in Cloudflare (papt-relay > Settings).');
   if (r.status === 404) throw new Fail(502, 'PARENT: the MODEL setting in the relay names a model that was not found.');
   if (r.status === 400 && /credit|billing|spend|limit/i.test(detail)) {
     await notifyParent(env, 'credit', 'The tutor is out of credit', 'The Anthropic account ran out of credit or hit its monthly spend cap, so the tutor cannot answer. Raise the cap or add credit at console.anthropic.com (Billing).', 'credit');
     throw new Fail(502, 'PARENT: the Anthropic account is out of credits or hit its spend limit.');
   }
+  console.error('Anthropic API error', r.status, detail);
   if (r.status === 429 || r.status === 529 || r.status >= 500) throw new Fail(503, 'The tutor is busy right now. Wait a minute and try again.');
-  throw new Fail(502, 'The tutor could not answer that (error ' + r.status + '). Try again, or try without the picture.');
+  const err = new Fail(502, 'The tutor could not answer that (error ' + r.status + '). Try again, or try without the picture.');
+  err.detail = detail;   // for the parent inbox and the Cloudflare logs only, never shown to the student
+  throw err;
 }
 
 function systemBlocks(state) {
@@ -839,7 +848,7 @@ async function routeWrapup(request, env) {
   messages.push({ role: 'user', content: [{ type: 'text', text: 'The session is over. Record it with the save_session tool. Be accurate and brief. Count only questions the student actually answered. For skills, list only what he really practiced, each once, and pick the closest code from this SKILL LIST (use OTHER with a short name for electives or anything not listed):\n' + SKILL_CATALOG }] });
   for (const m of messages) m.content = m.content.map(b => (b.type === 'image' ? { type: 'text', text: '[homework photo]' } : b));
   const state = await stateFor(env, body);
-  const data = await callClaude(env, { max_tokens: 1200, system: systemBlocks(state), messages, tools: [WRAPUP_TOOL], tool_choice: { type: 'tool', name: 'save_session' } });
+  const data = await callClaude(env, { max_tokens: 3000, system: systemBlocks(state), messages, tools: [WRAPUP_TOOL], tool_choice: { type: 'tool', name: 'save_session' } });
   const use = (data.content || []).find(b => b.type === 'tool_use');
   if (!use || !use.input) throw new Fail(502, 'The session could not be summed up. Try "Done for today" again.');
   const s = use.input;
@@ -1218,7 +1227,7 @@ export default {
       return json(out, 200, cors);
     } catch (e) {
       if (e instanceof Fail) {
-        if (e.status >= 500 && !/out of credits/.test(e.message)) await notifyParent(env, 'problem', 'The tutor hit a problem', e.message.replace(/^PARENT: /, ''), 'fail-' + e.message.slice(0, 40));
+        if (e.status >= 500 && !/out of credits/.test(e.message)) await notifyParent(env, 'problem', 'The tutor hit a problem', e.message.replace(/^PARENT: /, '') + (e.detail ? ' Details from Anthropic: ' + String(e.detail).slice(0, 300) : ''), 'fail-' + e.message.slice(0, 40));
         return json({ error: e.message }, e.status, cors);
       }
       await notifyParent(env, 'problem', 'The relay hit an unexpected error', String(e && e.message || e).slice(0, 300), 'err-' + String(e && e.message || e).slice(0, 40));
