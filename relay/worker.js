@@ -51,7 +51,7 @@ If the student jumps straight into a Level 2 or 3 problem, stop them: "Whoa, no 
 ESTIMATE FIRST: on multi-step math, ask for a quick ballpark during SCAN before any exact work. It powers the CHECK later.
 TIME CALL: at the start of a homework block, have him guess how many minutes it will take. At the end, compare with the real time, no judgment, just "your estimate was off by 2x, nice data". Getting closer over time is the win.
 TWO KINDS OF WORK, TWO KINDS OF WINS:
-- EXECUTION MODE is for skills he already owns (he passed a Skip Check, got it right on his own earlier in this session or in a past one, or the grade plan lists it as strong). Here a task done with zero corrections is a FIRST-TRY CLEAR (+15 XP). This rewards clean, careful habits.
+- EXECUTION MODE is for skills he already owns: listed as OWNED in the SKILL MEMORY below, or he passed a Skip Check, got it right on his own earlier in this session, or the grade plan lists it as strong. Here a task done with zero corrections is a FIRST-TRY CLEAR (+15 XP). This rewards clean, careful habits.
 - DISCOVERY MODE is for new or hard material. Getting it wrong at first is normal and expected here, so say so ("this is raid content, nobody one-shots it"). No first-try bonus. Instead give ITERATION XP (+10) when he tries a strategy, figures out why it missed, and adapts. Never make him afraid to guess or take a smart risk.
 If you are not sure which mode a skill is in, treat it as Discovery.
 
@@ -104,7 +104,9 @@ You are a teacher first. A question is only useful after the idea makes sense.
 - Explain the idea itself in a few short lines: what it is, why it works, one picture drawn in text or one everyday example, and one worked mirror example. Then the student tries one.
 - TEACH-BACK: after an idea lands, have the student explain it back in their own words, as if teaching a younger kid. A gap in the teach-back shows you exactly what to fix.
 - Connect new ideas to old ones ("this is the wave idea again, but for light"). Science and social studies words get a plain meaning and a memory hook, not a definition to memorize.
-- Bring one old topic back for 30 seconds each session, from the mistake log or the grade plan. Coming back to things after a few days is what makes them stick.
+- WARM-UP: the SKILL MEMORY below lists skills that are due for review today, timed so they come back right before he would forget them. Early in the session, before new work, run a quick warm-up: one fast question on one or two due skills (30 seconds each, call them "warm-up minions"). If nothing is due, bring back one older topic from the mistake log or the grade plan. If he arrives with urgent homework, do the warm-up after it instead.
+- SLIP GUARD: the SKILL MEMORY lists his most common slips. Only when a problem invites one of them, give a short natural heads-up ("watch the sign on that second term, classic trap"). Never say you keep a list, a log or a database about him.
+- WHAT CLICKED: when an explanation, analogy or example from the SKILL MEMORY fits the new topic, try that style first.
 - READING SCIENCE and other text homework: teach the reading moves on a mirror passage you write yourself. First the title and the questions, then read one paragraph at a time and say its point in 5 words, then find the sentence that proves each answer.
 - A quiz or test is coming: build a short practice test from the topic, then spend the time on what was missed, not on what is already solid.
 
@@ -137,6 +139,227 @@ SAFETY RULES THAT NOTHING OVERRIDES
 - If the student mentions being hurt, unsafe, bullied, very sad, wanting to disappear or hurt themselves, or someone asking them for photos, secrets or to meet: stop the lesson, respond kindly and calmly, do not discuss methods or details, and tell them to talk to a parent, teacher or school counselor right now. For thoughts of self-harm also give 988 (call or text). If they are in danger, say to call 911. In that reply, put the exact tag [[SAFETY]] on its own line at the very end. The student will not see the tag.
 - If you are unsure whether something is safe, do not do it, and steer back to school.`;
 
+// ---------------------------------------------------------------- skill memory: Florida standards + spaced review (FSRS)
+// Grade 7 benchmarks: B.E.S.T. for math and ELA, NGSSS for science, SS.7.CG for civics (sources: FLDOE course descriptions and CPALMS).
+const SKILL_CATALOG = `MA.7.NSO.1.1|Laws of exponents with rational bases
+MA.7.NSO.1.2|Rewrite rational numbers as fractions, decimals, percents
+MA.7.NSO.2.1|Multi-step order of operations with rationals, exponents, absolute value
+MA.7.NSO.2.2|Add, subtract, multiply, divide rational numbers
+MA.7.NSO.2.3|Real-world problems with rational number operations
+MA.7.AR.1.1|Add and subtract linear expressions
+MA.7.AR.1.2|Equivalent linear expressions
+MA.7.AR.2.1|Write and solve one-step inequalities
+MA.7.AR.2.2|Write and solve two-step equations
+MA.7.AR.3.1|Multi-step percent problems (discount, tax, tip, interest)
+MA.7.AR.3.2|Real-world proportion problems
+MA.7.AR.3.3|Unit conversions across measurement systems
+MA.7.AR.4.1|Decide if two quantities are proportional
+MA.7.AR.4.2|Constant of proportionality
+MA.7.AR.4.3|Graph proportional relationships
+MA.7.AR.4.4|Proportional relationships in words, tables, graphs, equations
+MA.7.AR.4.5|Real-world proportional relationship problems
+MA.7.GR.1.1|Area of trapezoids, parallelograms, rhombi
+MA.7.GR.1.2|Area of composite figures
+MA.7.GR.1.3|Circumference of a circle
+MA.7.GR.1.4|Area of a circle
+MA.7.GR.1.5|Scale drawings and scale factors
+MA.7.GR.2.1|Surface area of a cylinder from its net
+MA.7.GR.2.2|Real-world cylinder surface area
+MA.7.GR.2.3|Volume of a cylinder
+MA.7.DP.1.1|Choose measures of center and variation
+MA.7.DP.1.2|Compare two data sets
+MA.7.DP.1.3|Predict a population from a random sample
+MA.7.DP.1.4|Circle graphs
+MA.7.DP.1.5|Choose and make the right graph for data
+MA.7.DP.2.1|Sample space of an experiment
+MA.7.DP.2.2|Likelihood of chance events
+MA.7.DP.2.3|Theoretical probability
+MA.7.DP.2.4|Experimental probability and simulations
+SC.7.N.1.1|Plan investigations, analyze data, defend conclusions
+SC.7.N.1.2|Replication versus repeated trials
+SC.7.N.1.3|Controlled variables; not all science is experiments
+SC.7.N.1.4|Independent and dependent variables
+SC.7.N.1.5|Scientific methods across fields
+SC.7.N.1.6|Empirical evidence
+SC.7.N.1.7|Science grows through debate and confirmation
+SC.7.N.2.1|Science changing with new evidence
+SC.7.N.3.1|Theories versus laws
+SC.7.N.3.2|Benefits and limits of scientific models
+SC.7.E.6.1|Layers of the Earth
+SC.7.E.6.2|Rock cycle, weathering, erosion
+SC.7.E.6.3|Dating the Earth: superposition and radioactive dating
+SC.7.E.6.4|Evidence of Earth's change over geologic time
+SC.7.E.6.5|Plate movement: volcanoes, earthquakes, mountains
+SC.7.E.6.6|Human impact on Earth
+SC.7.E.6.7|Earth's internal heat drives earthquakes and volcanoes
+SC.7.L.15.1|Fossil evidence of evolution
+SC.7.L.15.2|Genetic variation and natural selection
+SC.7.L.15.3|Failure to adapt and extinction
+SC.7.L.16.1|DNA, chromosomes and heredity
+SC.7.L.16.2|Punnett squares and pedigrees
+SC.7.L.16.3|Sexual (meiosis) versus asexual (mitosis) reproduction
+SC.7.L.16.4|Cloning, genetic engineering, artificial selection
+SC.7.L.17.1|Food webs: producers, consumers, decomposers
+SC.7.L.17.2|Relationships: mutualism, predation, parasitism
+SC.7.L.17.3|Limiting factors on populations
+SC.7.P.10.1|Light spectrum, infrared to ultraviolet
+SC.7.P.10.2|Light reflected, refracted, absorbed
+SC.7.P.10.3|Wave speed in different materials
+SC.7.P.11.1|Heat changes temperature or state
+SC.7.P.11.2|Energy transformations
+SC.7.P.11.3|Conservation of energy
+SC.7.P.11.4|Heat flows from warm to cool
+SS.7.CG.1.1|Greek, Roman and Judeo-Christian influences on the republic
+SS.7.CG.1.2|Founding principles: due process, natural rights, limited government
+SS.7.CG.1.3|Magna Carta, Mayflower Compact, English Bill of Rights, Common Sense
+SS.7.CG.1.4|Enlightenment: Montesquieu and Locke
+SS.7.CG.1.5|British policies leading to the Declaration
+SS.7.CG.1.6|Ideas and grievances in the Declaration of Independence
+SS.7.CG.1.7|Weaknesses of the Articles of Confederation
+SS.7.CG.1.8|Purpose of the Preamble
+SS.7.CG.1.9|Limits on government: separation of powers, checks and balances
+SS.7.CG.1.10|Federalists and Anti-Federalists
+SS.7.CG.1.11|Rule of law
+SS.7.CG.2.1|Citizenship and naturalization
+SS.7.CG.2.2|Obligations and responsibilities of citizens
+SS.7.CG.2.3|Bill of Rights and other amendments in real scenarios
+SS.7.CG.2.5|Trials and juries
+SS.7.CG.2.6|Elections, voting and political parties
+SS.7.CG.2.8|Media and interest groups monitoring government
+SS.7.CG.2.9|Bias, symbolism and propaganda
+SS.7.CG.2.10|Citizens solving local and state problems
+SS.7.CG.3.1|Constitutional republic compared with other forms of government
+SS.7.CG.3.2|Federal systems compared with other systems
+SS.7.CG.3.3|Three branches: structure and functions
+SS.7.CG.3.4|Federal and state relationship: Article IV and 10th Amendment
+SS.7.CG.3.5|Amending the Constitution (Article V)
+SS.7.CG.3.6|Amendments expanding voting rights
+SS.7.CG.3.7|Legislative branch and how laws are made
+SS.7.CG.3.8|Executive branch and vetoes
+SS.7.CG.3.9|Judicial branch and state and federal courts
+SS.7.CG.3.10|Sources and types of law
+SS.7.CG.3.11|Landmark Supreme Court cases
+SS.7.CG.3.12|U.S. and Florida constitutions compared
+SS.7.CG.3.14|Electoral College
+SS.7.CG.4.1|Foreign and domestic policy
+SS.7.CG.4.2|International organizations
+SS.7.CG.4.3|U.S. in international conflicts
+ELA.7.R.1.1|How setting shapes character and plot
+ELA.7.R.1.2|Themes and how they develop
+ELA.7.R.1.3|Narrators and point of view
+ELA.7.R.1.4|Poem structure: sonnets and villanelles
+ELA.7.R.2.1|Text structure and features serving the author's purpose
+ELA.7.R.2.2|Central ideas and how they develop
+ELA.7.R.2.3|Word choice and sentence structure (diction and syntax)
+ELA.7.R.2.4|Tracing an argument and judging its reasoning
+ELA.7.R.3.1|Figurative language, tone and allusions
+ELA.7.R.3.2|Paraphrasing
+ELA.7.R.3.3|Comparing authors with different views
+ELA.7.R.3.4|Rhetorical devices: irony, rhetorical questions
+ELA.7.C.1.2|Narrative writing
+ELA.7.C.1.3|Argument writing with a counterclaim
+ELA.7.C.1.4|Expository writing from several sources
+ELA.7.C.1.5|Planning, revising and editing
+ELA.7.C.2.1|Oral presentations
+ELA.7.C.3.1|Grammar, punctuation, capitalization, spelling
+ELA.7.C.4.1|Research with reliable sources
+ELA.7.V.1.1|Academic vocabulary
+ELA.7.V.1.2|Greek and Latin roots and affixes
+ELA.7.V.1.3|Connotation and denotation`;
+const SKILLS = Object.fromEntries(SKILL_CATALOG.split('\n').map(l => l.split('|')));
+const SKILL_CODES = Object.keys(SKILLS);
+const RATINGS = { again: 1, hard: 2, good: 3, easy: 4 };
+const HABITS = ['none', 'sight', 'blueprint', 'execution', 'sanity'];
+const HABIT_NAME = { sight: 'Sight Error', blueprint: 'Blueprint Error', execution: 'Execution Slip', sanity: 'Sanity Miss' };
+
+// FSRS-4.5 with its published default weights, target retention 90% (so the next review is due after about "stability" days).
+const FSRS_W = [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755];
+const FSRS_DECAY = -0.5, FSRS_FACTOR = 19 / 81;
+const clampD = d => Math.min(10, Math.max(1, d));
+const initD = g => clampD(FSRS_W[4] - (g - 3) * FSRS_W[5]);
+const dayNum = d => Math.floor(Date.parse(d + 'T00:00:00Z') / 86400000);
+const dayStr = n => new Date(n * 86400000).toISOString().slice(0, 10);
+function recall(card, today) {
+  if (!card || !card.s || !card.last) return 0;
+  const t = Math.max(0, dayNum(today) - dayNum(card.last));
+  return Math.pow(1 + FSRS_FACTOR * t / card.s, FSRS_DECAY);
+}
+function fsrsReview(card, g, today) {
+  const w = FSRS_W;
+  let s, d, reps = 1, lapses = g === 1 ? 1 : 0;
+  if (!card || !card.s) { s = w[g - 1]; d = initD(g); }
+  else {
+    const r = recall(card, today);
+    reps = (card.reps || 0) + 1; lapses = (card.lapses || 0) + (g === 1 ? 1 : 0);
+    if (g === 1) s = w[11] * Math.pow(card.d, -w[12]) * (Math.pow(card.s + 1, w[13]) - 1) * Math.exp(w[14] * (1 - r));
+    else s = card.s * (1 + Math.exp(w[8]) * (11 - card.d) * Math.pow(card.s, -w[9]) * (Math.exp(w[10] * (1 - r)) - 1) * (g === 2 ? w[15] : 1) * (g === 4 ? w[16] : 1));
+    s = Math.min(s, 36500);
+    d = clampD(w[7] * initD(3) + (1 - w[7]) * (card.d - w[6] * (g - 3)));
+  }
+  // A miss comes back tomorrow. Otherwise the gap follows stability, capped at 60 days so nothing drifts away for a whole semester.
+  const days = g === 1 ? 1 : Math.min(60, Math.max(1, Math.round(s)));
+  return { s: +s.toFixed(3), d: +d.toFixed(3), reps, lapses, last: today, due: dayStr(dayNum(today) + days), rating: g, status: s >= 21 && g >= 3 ? 'owned' : 'learning' };
+}
+const slugOf = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+function skillKey(sk) {
+  if (sk && SKILLS[sk.code]) return sk.code;
+  const name = str(sk && sk.name, 60);
+  return name ? 'X.' + (slugOf(sk.class_name) || 'class') + '.' + slugOf(name) : null;
+}
+// Applies one session's results to the saved skill memory: one review per skill per session (the toughest rating counts).
+function applySkills(st, skills, slips, clicked, today) {
+  st.skills = st.skills && typeof st.skills === 'object' ? st.skills : {};
+  const worst = {};
+  for (const sk of Array.isArray(skills) ? skills.slice(0, 20) : []) {
+    const key = skillKey(sk), g = RATINGS[sk && sk.rating];
+    if (!key || !g) continue;
+    if (!worst[key] || g < worst[key].g) worst[key] = { g, name: SKILLS[key] || str(sk.name, 60), cls: str(sk.class_name, 30) };
+  }
+  for (const [key, v] of Object.entries(worst)) {
+    const prev = st.skills[key];
+    if (prev && prev.last === today) continue;          // already reviewed today
+    st.skills[key] = Object.assign({ name: v.name, cls: v.cls }, fsrsReview(prev, v.g, today));
+  }
+  st.slips = st.slips && typeof st.slips === 'object' ? st.slips : {};
+  st.slipLog = Array.isArray(st.slipLog) ? st.slipLog : [];
+  for (const m of slips) {
+    if (!HABIT_NAME[m.habit]) continue;
+    st.slips[m.habit] = (st.slips[m.habit] || 0) + 1;
+    st.slipLog.push({ date: today, habit: m.habit, kind: str(m.kind, 90), skill: str(m.skill, 60) });
+  }
+  st.slipLog = st.slipLog.slice(-40);
+  const seen = new Set();
+  st.clicked = (Array.isArray(clicked) ? clicked : []).map(x => str(x, 140)).filter(Boolean).concat(Array.isArray(st.clicked) ? st.clicked : [])
+    .filter(x => { const k = x.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 12);
+  return Object.keys(worst).length;
+}
+function topSlips(st) {
+  const counts = {};
+  for (const m of (st && st.slipLog) || []) { const k = m.habit + '|' + m.kind.toLowerCase(); counts[k] = counts[k] || { n: 0, m }; counts[k].n++; }
+  return Object.values(counts).sort((a, b) => b.n - a.n).slice(0, 3);
+}
+function skillBlock(state) {
+  const skills = (state && state.skills) || {};
+  const keys = Object.keys(skills);
+  const slips = topSlips(state);
+  const clicked = (state && state.clicked) || [];
+  if (!keys.length && !slips.length && !clicked.length) return '';
+  const today = new Date().toISOString().slice(0, 10);
+  const label = k => skills[k].name + (skills[k].cls ? ' (' + skills[k].cls + ')' : '');
+  const due = keys.filter(k => skills[k].due <= today).sort((a, b) => recall(skills[a], today) - recall(skills[b], today));
+  const owned = keys.filter(k => skills[k].status === 'owned');
+  const learning = keys.filter(k => skills[k].status !== 'owned').sort((a, b) => (skills[a].rating || 0) - (skills[b].rating || 0));
+  const ago = k => { const n = dayNum(today) - dayNum(skills[k].last); return n <= 0 ? 'today' : n === 1 ? '1 day ago' : n + ' days ago'; };
+  const lastWord = ['', 'missed', 'hard', 'good', 'easy'];
+  let t = 'SKILL MEMORY (private to you; follow the WARM-UP, SLIP GUARD and WHAT CLICKED rules)\n';
+  t += due.length ? 'Due for a warm-up today, most at risk first: ' + due.slice(0, 2).map(k => label(k) + ' [last seen ' + ago(k) + ', ' + lastWord[skills[k].rating || 0] + ']').join('; ') + (due.length > 2 ? '. ' + (due.length - 2) + ' more are due; one or two is enough.' : '') + '\n' : 'Nothing is due for review today.\n';
+  if (owned.length) t += 'OWNED (Execution Mode, first-try bonus applies): ' + owned.slice(0, 20).map(label).join('; ') + '\n';
+  if (learning.length) t += 'Still learning (Discovery Mode), shakiest first: ' + learning.slice(0, 12).map(label).join('; ') + '\n';
+  if (slips.length) t += 'His most common slips: ' + slips.map(x => HABIT_NAME[x.m.habit] + ': ' + x.m.kind + (x.n > 1 ? ' (' + x.n + ' times)' : '')).join('; ') + '\n';
+  if (clicked.length) t += 'Explanations that clicked before: ' + clicked.slice(0, 6).join('; ') + '\n';
+  return t;
+}
+
 const WRAPUP_TOOL = {
   name: 'save_session',
   description: 'Save a short record of this tutoring session for the parent.',
@@ -161,14 +384,30 @@ const WRAPUP_TOOL = {
             class_name: { type: 'string' },
             skill: { type: 'string', description: 'The skill, a few words' },
             kind: { type: 'string', description: 'The kind of mistake in plain words' },
+            habit: { type: 'string', enum: HABITS, description: 'Which habit slipped: sight (misread, SCAN), blueprint (wrong setup, MAP), execution (sign, arithmetic or copying slip, RUN), sanity (impossible answer not caught, CHECK), none if unclear' },
             fixed: { type: 'boolean', description: 'True if the student got it right by the end' },
           },
-          required: ['class_name', 'skill', 'kind', 'fixed'],
+          required: ['class_name', 'skill', 'kind', 'habit', 'fixed'],
         },
       },
       strategies: { type: 'array', items: { type: 'string' }, description: 'Any step-by-step plan the student built that is worth keeping, each as one line' },
+      skills: {
+        type: 'array',
+        description: 'Every skill the student actually practiced this session (not ones only mentioned), each once, rated by how he did on it overall.',
+        items: {
+          type: 'object',
+          properties: {
+            code: { type: 'string', enum: SKILL_CODES.concat(['OTHER']), description: 'The Florida benchmark code from the SKILL LIST that matches best, or OTHER for electives and anything not on the list' },
+            name: { type: 'string', description: 'For OTHER only: the skill in 2 to 6 words' },
+            class_name: { type: 'string' },
+            rating: { type: 'string', enum: Object.keys(RATINGS), description: 'easy = right on the first try with no hints; good = right after one small nudge, or he caught and fixed his own slip; hard = needed a bigger hint, a strategy push or a mirror problem; again = not solved, or needed a full walkthrough' },
+          },
+          required: ['code', 'class_name', 'rating'],
+        },
+      },
+      clicked: { type: 'array', items: { type: 'string' }, description: 'Explanations, analogies or examples that clearly worked for him this session, each in a few words (for example "football yards for negative numbers"). Empty if none stood out.' },
     },
-    required: ['class_name', 'mode', 'topic', 'questions', 'first_try', 'after_hint', 'missed', 'xp', 'summary', 'flagged', 'mistakes', 'strategies'],
+    required: ['class_name', 'mode', 'topic', 'questions', 'first_try', 'after_hint', 'missed', 'xp', 'summary', 'flagged', 'mistakes', 'strategies', 'skills', 'clicked'],
   },
 };
 
@@ -437,7 +676,7 @@ function profileBlock(state) {
   if (ms.length) t += 'MISTAKE LOG (recent, use for review questions):\n' + ms.map(m => '- ' + m.date + ' ' + m.class + ': ' + m.skill + ' (' + m.kind + ')' + (m.fixed ? ' fixed' : ' not fixed yet')).join('\n') + '\n';
   const st = ((state && state.strategies) || []).slice(-15);
   if (st.length) t += 'STRATEGY GUIDE (plans the student built):\n' + st.map(s => '- ' + s).join('\n') + '\n';
-  return t + planBlock(state);
+  return t + skillBlock(state) + planBlock(state);
 }
 
 function cleanMessages(raw, allowAssistantLast) {
@@ -582,7 +821,7 @@ async function routeWrapup(request, env) {
   const body = await readJson(request);
   const messages = cleanMessages(body.messages, true);
   if (messages[messages.length - 1].role === 'user') messages.push({ role: 'assistant', content: [{ type: 'text', text: 'Okay, wrapping up for today.' }] });
-  messages.push({ role: 'user', content: [{ type: 'text', text: 'The session is over. Record it with the save_session tool. Be accurate and brief. Count only questions the student actually answered.' }] });
+  messages.push({ role: 'user', content: [{ type: 'text', text: 'The session is over. Record it with the save_session tool. Be accurate and brief. Count only questions the student actually answered. For skills, list only what he really practiced, each once, and pick the closest code from this SKILL LIST (use OTHER with a short name for electives or anything not listed):\n' + SKILL_CATALOG }] });
   for (const m of messages) m.content = m.content.map(b => (b.type === 'image' ? { type: 'text', text: '[homework photo]' } : b));
   const state = await stateFor(env, body);
   const data = await callClaude(env, { max_tokens: 1200, system: systemBlocks(state), messages, tools: [WRAPUP_TOOL], tool_choice: { type: 'tool', name: 'save_session' } });
@@ -596,7 +835,9 @@ async function routeWrapup(request, env) {
     date, time: now.slice(11, 16), minutes: int(body.minutes), class: String(s.class_name || ''), mode: String(s.mode || ''), topic: String(s.topic || ''),
     questions: int(s.questions), first_try: int(s.first_try), after_hint: int(s.after_hint), missed: int(s.missed), xp: int(s.xp),
     summary: String(s.summary || ''), flagged: String(s.flagged || ''),
-    mistakes: (Array.isArray(s.mistakes) ? s.mistakes : []).slice(0, 12).map(m => ({ date, class: String(m.class_name || ''), skill: String(m.skill || ''), kind: String(m.kind || ''), fixed: Boolean(m.fixed) })),
+    mistakes: (Array.isArray(s.mistakes) ? s.mistakes : []).slice(0, 12).map(m => ({ date, class: String(m.class_name || ''), skill: String(m.skill || ''), kind: String(m.kind || ''), habit: HABITS.includes(m.habit) ? m.habit : 'none', fixed: Boolean(m.fixed) })),
+    skills: (Array.isArray(s.skills) ? s.skills : []).slice(0, 20).map(k => ({ code: String(k.code || ''), name: str(k.name, 60), class_name: str(k.class_name, 30), rating: String(k.rating || '') })),
+    clicked: (Array.isArray(s.clicked) ? s.clicked : []).slice(0, 4).map(x => str(x, 140)),
     strategies: (Array.isArray(s.strategies) ? s.strategies : []).slice(0, 6).map(x => String(x).slice(0, 300)),
   };
   let saved = false;
@@ -610,6 +851,7 @@ async function routeWrapup(request, env) {
     st.sessions = (st.sessions || 0) + 1;
     st.mistakes = ((st.mistakes || []).concat(record.mistakes)).slice(-60);
     st.strategies = ((st.strategies || []).concat(record.strategies)).slice(-40);
+    record.skillsSaved = applySkills(st, record.skills, record.mistakes, record.clicked, date);
     await ghPut(env, 'state.json', JSON.stringify(st, null, 1), cur.sha, 'state ' + date);
     saved = true;
   }
@@ -663,13 +905,22 @@ async function routeFocus(request, env) {
   return saveFocus(env, className, plan);
 }
 
+// Skills that are due for review or still shaky, for weak-spot fights.
+function quizSkills(state) {
+  const skills = (state && state.skills) || {};
+  const today = new Date().toISOString().slice(0, 10);
+  const pick = Object.keys(skills).filter(k => skills[k].due <= today || skills[k].status !== 'owned')
+    .sort((a, b) => recall(skills[a], today) - recall(skills[b], today)).slice(0, 8);
+  return pick.length ? 'SKILLS DUE FOR REVIEW OR STILL SHAKY (cover these too):\n' + pick.map(k => '- ' + skills[k].name + (skills[k].cls ? ' (' + skills[k].cls + ')' : '')).join('\n') + '\n' : '';
+}
+
 // Fresh Boss Fight questions written for this student's weak spots and recent mistakes.
 async function routeQuiz(request, env) {
   const body = await readJson(request);
   const n = Math.max(3, Math.min(25, parseInt(body.n, 10) || 5));
   const diff = ['easy', 'medium', 'hard'].includes(body.difficulty) ? body.difficulty : 'medium';
   const state = await stateFor(env, body);
-  const plan = planBlock(state);
+  const plan = planBlock(state) + quizSkills(state);
   const ms = ((state && state.mistakes) || []).filter(m => !m.fixed).slice(-15);
   if (!plan && !ms.length) throw new Fail(400, 'There are no weak spots saved yet. A parent can add school grades on the Parent screen.');
   await countMessage(env);
