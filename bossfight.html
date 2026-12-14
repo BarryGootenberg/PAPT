@@ -135,7 +135,11 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 
 <style>
 /* The arena: your fighter on the left, the opponent on the right. Attacks play as a 3-second flip-book (frames are built in the script). */
-.stage{position:relative;border:3px solid #000;border-radius:10px;overflow:hidden;background:#000 url(art/bg-arena.webp) center/cover;aspect-ratio:10/9}
+.stage{position:relative;border:3px solid #000;border-radius:10px;overflow:hidden;aspect-ratio:10/9;
+  background:radial-gradient(60% 55% at 50% 38%,rgba(176,107,255,.45),transparent 70%),
+             linear-gradient(transparent 62%,rgba(245,197,66,.10) 62.4%,transparent 63%),
+             repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 64px) 0 62%/100% 38% no-repeat,
+             linear-gradient(#1a0c33 0%,#0d0620 62%,#06030f 100%)}
 .stage::before{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
 .floor{position:absolute;inset:0 0 50px 0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 5%}
 .fighter{position:relative;margin:0;height:66%;aspect-ratio:2/3;transform-origin:50% 100%}
@@ -286,7 +290,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 /* Whole-screen look. Phone: one column. From 1000px: the art takes one side and the action the other. */
 html{background:var(--bg)}
 body{min-height:100dvh;background:none}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(art/bg-arena.webp) center/cover no-repeat,var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(70% 60% at 50% 0%,rgba(176,107,255,.28),transparent 70%),radial-gradient(50% 50% at 90% 100%,rgba(245,197,66,.10),transparent 70%),var(--bg)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(circle,rgba(255,255,255,.07) 1.5px,transparent 1.6px) 0 0/22px 22px,
              radial-gradient(120% 90% at 50% 40%,transparent 35%,rgba(0,0,0,.72) 100%)}
