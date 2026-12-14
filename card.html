@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPT Player Card</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#120a24">
+<link rel="icon" href="art/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#120a24; --panel:#1d1238; --ink:#f6f1ff; --muted:#b9a9dc; --line:#3f2c70;
+  --accent:#f5c542; --accent-ink:#231500; --boss:#b06bff; --good:#5fe3a1; --bad:#ff7d8c;
+  --display:"Bangers","Impact","Haettenschweiler","Arial Narrow Bold",sans-serif;
+  --body:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(900px 420px at 50% -80px,color-mix(in srgb,var(--boss) 26%,transparent),transparent),var(--bg);background-color:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);min-height:100%}
+img{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1160px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:22px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tagline{margin:0;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tagline a{color:inherit}
+h1{margin:0;font:400 clamp(44px,12vw,64px)/.95 var(--display);letter-spacing:.03em;color:var(--accent);text-shadow:3px 3px 0 #000}
+h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
+.pill{margin:0;padding:6px 12px;border:2px solid var(--line);border-radius:999px;background:var(--panel);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{margin:0;font-size:14px;color:var(--muted);max-width:60ch}
+.layout{display:grid;gap:24px}
+@media (min-width:900px){.layout{grid-template-columns:400px minmax(0,1fr);align-items:start}.card-col{position:sticky;top:16px}}
+.card-col{display:flex;flex-direction:column;gap:14px;align-items:center}
+.panel{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--panel);border:2px solid var(--line);border-radius:12px}
+.cta{padding:12px 20px;background:var(--accent);color:var(--accent-ink);border:3px solid #000;border-radius:10px;box-shadow:4px 4px 0 #000;font:400 22px/1 var(--display);letter-spacing:.06em}
+.cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.ghost{padding:10px 14px;background:transparent;border:2px solid var(--line);border-radius:10px;font-weight:500}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ---------------- the trading card ---------------- */
+@property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
+.pcard{--frame:linear-gradient(135deg,#ff3d8b,#f5c542 45%,#2ee6d6);position:relative;width:min(100%,380px);aspect-ratio:5/7;padding:12px;border-radius:20px;background:var(--frame);border:3px solid #000;box-shadow:8px 8px 0 #000;container-type:inline-size}
+.pcard .inner{position:relative;height:100%;display:flex;flex-direction:column;gap:2.2cqw;padding:3cqw;border-radius:11px;border:3px solid #000;overflow:hidden;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(176,107,255,.35),transparent 60%),radial-gradient(circle at 20% 80%,rgba(255,255,255,.05) 0 1px,transparent 2px) 0 0/9px 9px,#0e0820}
+.pc-head{display:flex;justify-content:space-between;align-items:center;gap:2cqw}
+.pc-title{padding:.6cqw 2.6cqw;background:#000;border:2px solid var(--accent);border-radius:999px;font:400 4.4cqw/1.2 var(--display);letter-spacing:.06em;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-lv{display:grid;place-items:center;width:13cqw;height:13cqw;flex:none;border-radius:50%;background:var(--accent);color:var(--accent-ink);border:3px solid #000;font:400 4.2cqw/1 var(--display);text-align:center}
+.pc-lv b{display:block;font-size:6.2cqw}
+.pc-art{position:relative;flex:1;min-height:0;border:3px solid #000;border-radius:10px;overflow:hidden;background:#111}
+.pc-art img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.pc-art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.75))}
+.pc-name{position:absolute;left:3cqw;right:3cqw;bottom:2cqw;z-index:1;margin:0;font:400 8.4cqw/1 var(--display);letter-spacing:.04em;color:#fff;text-shadow:3px 3px 0 #000;-webkit-text-stroke:1px #000}
+.pc-motto{margin:0;min-height:4.6cqw;font:italic 500 3.7cqw/1.25 var(--body);color:var(--ink);text-align:center}
+.pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
+.pc-stats div{padding:1.2cqw .8cqw;background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.18);border-radius:8px;text-align:center}
+.pc-stats b{display:block;font:400 6cqw/1 var(--display);color:var(--accent)}
+.pc-stats span{display:block;font:700 2.5cqw/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pc-badges{display:flex;gap:1.2cqw;justify-content:center;min-height:7cqw;font-size:5.4cqw;line-height:1}
+.pc-foot{display:flex;justify-content:space-between;font:700 2.4cqw/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* frames */
+.pcard.f-chrome{--frame:linear-gradient(135deg,#f4f6fb,#8b93a7 25%,#ffffff 45%,#6c7385 70%,#dfe3ec)}
+.pcard.f-neon{--frame:linear-gradient(135deg,#00f0ff,#ff00e5);box-shadow:8px 8px 0 #000,0 0 26px 4px rgba(0,240,255,.55),0 0 60px 10px rgba(255,0,229,.35)}
+.pcard.f-holo{--frame:conic-gradient(from var(--spin),#ff6ec7,#ffe66e,#6effa1,#6ec8ff,#b76eff,#ff6ec7);animation:spin 6s linear infinite}
+.pcard.f-gold{--frame:linear-gradient(135deg,#7a5a12,#f5d77a 30%,#fff3c4 45%,#c9971c 60%,#7a5a12)}
+.pcard.f-cyber{--frame:repeating-linear-gradient(45deg,#f5e600 0 14px,#111 14px 28px);box-shadow:8px 8px 0 #000,0 0 30px 6px rgba(0,240,255,.5)}
+.pcard.f-cyber .inner{background:repeating-linear-gradient(0deg,rgba(0,240,255,.06) 0 2px,transparent 2px 5px),radial-gradient(120% 60% at 50% 0%,rgba(0,240,255,.3),transparent 60%),#05060d}
+.pcard.f-holo .inner::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);mix-blend-mode:screen}
+@keyframes spin{to{--spin:360deg}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------------- editor ---------------- */
+.heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:7px}
+.hero{padding:0;border:3px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.hero img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 10%}
+.hero[aria-checked="true"]{border-color:var(--accent);box-shadow:3px 3px 0 var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;background:var(--bg);border:2px solid var(--line);border-radius:999px;font-weight:500}
+.chip[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip:disabled{opacity:.5;cursor:not-allowed}
+.motto{width:100%;padding:12px;background:var(--bg);border:2px solid var(--line);border-radius:8px}
+.status{min-height:1.4em;font-size:14px;color:var(--good)}
+.status.bad{color:var(--bad)}
+/* badge wall and boss forms */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bdg{display:flex;flex-direction:column;gap:4px;padding:12px;background:var(--bg);border:2px solid var(--line);border-radius:10px}
+.bdg .ic{font-size:30px;line-height:1}
+.bdg b{font:400 20px/1.05 var(--display);letter-spacing:.04em}
+.bdg span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.bdg.got{border-color:#b06bff;box-shadow:3px 3px 0 #b06bff}
+.bdg:not(.got) .ic{filter:grayscale(1);opacity:.45}
+.bdg:not(.got) b{color:var(--muted)}
+.forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.form{display:flex;gap:10px;align-items:center;padding:8px;background:var(--bg);border:2px solid var(--line);border-radius:10px;color:inherit;text-decoration:none}
+.form img{width:46px;height:68px;object-fit:cover;object-position:50% 12%;border:2px solid #000;border-radius:6px;flex:none}
+.form b{display:block;font:400 18px/1.05 var(--display);letter-spacing:.03em}
+.pips{display:flex;gap:4px;margin-top:5px}
+.pips i{width:16px;height:9px;border:2px solid var(--line);border-radius:2px}
+.pips i.on{border-color:#000}
+.pips i.on.t1{background:var(--boss)}.pips i.on.t2{background:var(--accent)}.pips i.on.t3{background:#ff3d57}
+.form small{display:block;font-size:11.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <p class="tagline"><a href="./">Back to the tutor</a> · <a href="bossfight.html">Boss Fight arena</a></p>
+      <h1>Player Card</h1>
+    </div>
+    <p class="pill" id="xpTotal">Level 1 · 0 XP</p>
+  </header>
+
+  <div class="layout">
+    <div class="card-col">
+      <article class="pcard" id="card" aria-label="Your player card">
+        <div class="inner">
+          <div class="pc-head"><span class="pc-title" id="pcTitle">Rookie</span><span class="pc-lv">LV<b id="pcLv">1</b></span></div>
+          <div class="pc-art"><img id="pcImg" alt="" width="480" height="714"><p class="pc-name" id="pcName">Player</p></div>
+          <p class="pc-motto" id="pcMotto"></p>
+          <div class="pc-stats">
+            <div><b id="sWins">0</b><span>Wins</span></div>
+            <div><b id="sFirst">–</b><span>First try</span></div>
+            <div><b id="sBosses">0/12</b><span>Bosses</span></div>
+            <div><b id="sBadges">0/16</b><span>Badges</span></div>
+            <div><b id="sSkills">0</b><span>Skills owned</span></div>
+            <div><b id="sStreak">0</b><span>Day streak</span></div>
+          </div>
+          <div class="pc-badges" id="pcBadges" aria-label="Badges"></div>
+          <div class="pc-foot"><span>PAPT · Boss Fight</span><span id="pcFrame">Street</span></div>
+        </div>
+      </article>
+      <div class="row">
+        <button class="cta" type="button" id="save">Save my card</button>
+        <button class="ghost" type="button" id="download">Download image</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+      <section class="panel">
+        <h2>Design your card</h2>
+        <p class="note">Pick your fighter, a title you earned, a frame and a motto. New titles come from badges; new frames from levels.</p>
+        <h3 class="note" style="color:var(--ink);font-weight:700">Fighter</h3>
+        <div class="heroes" id="heroes" role="radiogroup" aria-label="Fighter"></div>
+        <h3 class="note" style="color:var(--ink);font-weight:700">Title</h3>
+        <div class="chips" id="titles" role="radiogroup" aria-label="Title"></div>
+        <h3 class="note" style="color:var(--ink);font-weight:700">Frame</h3>
+        <div class="chips" id="frames" role="radiogroup" aria-label="Frame"></div>
+        <label class="note" for="motto" style="color:var(--ink);font-weight:700">Motto (40 letters max)</label>
+        <input class="motto" id="motto" maxlength="40" placeholder="Never stop leveling up" autocomplete="off">
+      </section>
+      <section class="panel">
+        <h2>Badges <span class="note" id="badgeCount"></span></h2>
+        <div class="badges" id="badges"></div>
+      </section>
+      <section class="panel">
+        <h2>Final boss forms</h2>
+        <p class="note">Purple: Rookie beaten. Gold: Elite beaten. Red: Legend beaten. Tap a boss to fight it.</p>
+        <div class="forms" id="forms"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const FIGHTER_NAMES = { volt: 'Volt Raijin', kai: 'Kai Steelwind', rio: 'Captain Rio Marlowe', shade: 'Shade Kurogane', blaze: 'Blaze Cogsworth', vesper: 'Lord Vesper Nyx', pip: 'Pip Wilder', ace: 'Ace Valerian',
+  rook: 'Rook Tidewell', sylas: 'Sylas Verdant', theo: 'Theo Quark', valen: 'Count Valen Rosethorn', dash: 'Dash Kimura', seraph: 'Seraph Aldric', jasper: 'Jasper Grin', scarlet: 'Scarlet Ironheart',
+  nix: 'Nix Sprocket', amethyst: 'Amethyst Veyra', rena: 'Rena Thunderclap', sunny: 'Sunny Marigold', noctis: 'Lady Noctis Kuroha', rivet: 'Rivet Bluebell', zahra: 'Zahra Moonveil',
+  juniper: 'Juniper Fairwind', kiko: 'Kiko Starling', crimson: 'Admiral Crimson Vale', nova: 'Nova Twinkle', ivy: 'Dr. Ivy Gearlock', celestine: 'Dame Celestine Fleur', aria: 'Aria Brushwood' };
+const BADGE_ICON = { 'first-win': '⚔️', flawless: '💎', comeback: '🛡️', marathon: '🏃', ultimate: '👑', 'core-four': '🧠', elite: '🥇', legend: '🐉', overlord: '😈',
+  raid: '⚡', polyglot: '🗣️', squad: '👥', 'on-fire': '🔥', unstoppable: '🚀', sharpshooter: '🎯', 'arena-master': '🏆' };
+const PENDING_XP_KEY = 'papt-xp-pending-v1', ARENA_PENDING_KEY = 'papt-arena-pending-v1', CARD_PENDING_KEY = 'papt-card-pending-v1';
+const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+const write = (k, v) => { try { if (v == null || (Array.isArray(v) && !v.length) || v === 0) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* kept for this visit */ } };
+const localDay = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+let PG = null, draft = null, touched = false;   // touched: he has started editing, so a refresh must not undo it
+
+function app() { return read('papt-app-v1', {}) || {}; }
+function arenaNow() {
+  let a = ((app().state || {}).arena) || PG.blankArena();
+  for (const f of read(ARENA_PENDING_KEY, [])) { const c = PG.cleanFight(f, f.date); if (c) a = PG.applyFight(a, c).arena; }
+  return a;
+}
+function totalXp() { const s = app().state || {}; return (s.xp || 0) + (s.arenaXp || 0) + (parseInt(localStorage.getItem(PENDING_XP_KEY) || '0', 10) || 0); }
+
+function paint() {
+  const a = arenaNow(), xp = totalXp(), lv = PG.levelOf(xp), st = app().state || {};
+  const titles = PG.titlesFor(a, lv), frames = PG.framesFor(lv);
+  if (!draft) {
+    const saved = read(CARD_PENDING_KEY, null) || a.card || {};
+    draft = PG.cleanCard(Object.assign({ hero: read('papt-bossfight-hero-v1', null) || localStorage.getItem('papt-bossfight-hero-v1') || 'volt' }, saved), a, lv);
+    $('motto').value = draft.motto;
+  }
+  draft = PG.cleanCard(draft, a, lv);
+  $('xpTotal').textContent = 'Level ' + lv + ' · ' + xp + ' XP';
+  // the card
+  const card = $('card');
+  card.className = 'pcard f-' + draft.frame;
+  $('pcTitle').textContent = draft.title;
+  $('pcLv').textContent = lv;
+  $('pcImg').src = 'art/c-' + draft.hero + '.webp';
+  $('pcImg').alt = FIGHTER_NAMES[draft.hero];
+  $('pcName').textContent = ((st.profile && st.profile.nickname) || FIGHTER_NAMES[draft.hero]).slice(0, 26);
+  $('pcMotto').textContent = draft.motto ? '"' + draft.motto + '"' : '';
+  $('sWins').textContent = a.wins || 0;
+  $('sFirst').textContent = a.questions ? Math.round((a.firsts || 0) / a.questions * 100) + '%' : '–';
+  $('sBosses').textContent = PG.FINAL_IDS.filter(f => PG.bestTier(a, f) >= 1).length + '/12';
+  const got = PG.BADGES.filter(b => a.badges[b.id]);
+  $('sBadges').textContent = got.length + '/' + PG.BADGES.length;
+  $('sSkills').textContent = Object.values(st.skills || {}).filter(s => s && s.status === 'owned').length;
+  $('sStreak').textContent = PG.streak(a.days, localDay());
+  $('pcBadges').textContent = got.slice(-8).map(b => BADGE_ICON[b.id] || '★').join(' ');
+  $('pcFrame').textContent = PG.FRAMES.find(f => f.id === draft.frame).name + ' frame';
+  card.setAttribute('aria-label', 'Your player card: ' + draft.title + ', level ' + lv + ', ' + (a.wins || 0) + ' wins, ' + got.length + ' badges');
+  // editor
+  document.querySelectorAll('.hero').forEach(b => b.setAttribute('aria-checked', String(b.dataset.id === draft.hero)));
+  const tBox = $('titles'); tBox.textContent = '';
+  for (const t of titles.slice().reverse()) tBox.appendChild(chip(t, t === draft.title, () => { touched = true; draft.title = t; paint(); }));
+  const lockedTitles = PG.BADGES.length + PG.LEVEL_TITLES.length - titles.length;
+  if (lockedTitles > 0) { const n = document.createElement('span'); n.className = 'note'; n.style.alignSelf = 'center'; n.textContent = '+' + lockedTitles + ' locked'; tBox.appendChild(n); }
+  const fBox = $('frames'); fBox.textContent = '';
+  for (const f of PG.FRAMES) {
+    const open = frames.includes(f.id);
+    const c = chip((open ? '' : '🔒 ') + f.name + (open ? '' : ' · Lv ' + f.level), f.id === draft.frame, () => { if (open) { touched = true; draft.frame = f.id; paint(); } });
+    c.disabled = !open; fBox.appendChild(c);
+  }
+  // badge wall
+  const wall = $('badges'); wall.textContent = '';
+  for (const b of PG.BADGES) {
+    const d = document.createElement('div'); d.className = 'bdg' + (a.badges[b.id] ? ' got' : '');
+    const ic = document.createElement('span'); ic.className = 'ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = BADGE_ICON[b.id] || '★';
+    const name = document.createElement('b'); name.textContent = b.name;
+    const how = document.createElement('span'); how.textContent = a.badges[b.id] ? 'Earned ' + a.badges[b.id] + ' · title: ' + b.title : b.how;
+    d.append(ic, name, how); wall.appendChild(d);
+  }
+  $('badgeCount').textContent = got.length + ' of ' + PG.BADGES.length;
+  // boss forms
+  const forms = $('forms'); forms.textContent = '';
+  for (const f of PG.FINAL_IDS) {
+    const best = PG.bestTier(a, f), el = document.createElement('a');
+    el.className = 'form'; el.href = 'bossfight.html?subject=' + (f === 'overlord' ? 'mix' : f);
+    const img = document.createElement('img'); img.src = 'art/b-' + f + '.webp'; img.alt = ''; img.loading = 'lazy'; img.width = 640; img.height = 953;
+    const body = document.createElement('div');
+    const nm = document.createElement('b'); nm.textContent = PG.FINAL_NAMES[f];
+    const cls = document.createElement('small'); cls.textContent = PG.CLASS_NAMES[f] + ' · ' + (best ? PG.TIERS[best - 1].name + ' beaten' : 'not beaten yet');
+    const pips = document.createElement('div'); pips.className = 'pips';
+    for (let i = 1; i <= 3; i++) { const p = document.createElement('i'); if (i <= best) p.className = 'on t' + i; pips.appendChild(p); }
+    body.append(nm, cls, pips); el.append(img, body); forms.appendChild(el);
+  }
+}
+function chip(text, on, onClick) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(on)); b.textContent = text;
+  b.addEventListener('click', onClick); return b;
+}
+
+// Saves the card together with any fights and XP still waiting on this device, so titles he just earned are accepted.
+async function save() {
+  const a = app(), status = $('status');
+  draft.motto = $('motto').value;
+  const card = PG.cleanCard(draft, arenaNow(), PG.levelOf(totalXp()));
+  write(CARD_PENDING_KEY, card);
+  status.className = 'status';
+  if (!a.relay || !a.code) { status.textContent = 'Saved on this device.'; return; }
+  status.textContent = 'Saving...';
+  const add = parseInt(localStorage.getItem(PENDING_XP_KEY) || '0', 10) || 0, fights = read(ARENA_PENDING_KEY, []);
+  try {
+    const res = await fetch(a.relay + '/arena', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': a.code }, body: JSON.stringify({ add, fights, card }) });
+    const out = await res.json().catch(() => null);
+    if (!res.ok || !out) throw new Error((out && out.error) || 'not saved');
+    write(PENDING_XP_KEY, (parseInt(localStorage.getItem(PENDING_XP_KEY) || '0', 10) || 0) - add);
+    const sent = new Set(fights.map(f => f.id));
+    write(ARENA_PENDING_KEY, read(ARENA_PENDING_KEY, []).filter(f => !sent.has(f.id)));
+    write(CARD_PENDING_KEY, null);
+    if (out.state) { const cur = app(); cur.state = out.state; localStorage.setItem('papt-app-v1', JSON.stringify(cur)); }
+    status.textContent = 'Card saved.';
+  } catch (e) {
+    status.className = 'status bad';
+    status.textContent = 'Saved on this device. It will be sent the next time you are online.';
+  }
+  touched = false; draft = null; paint();
+}
+
+// Draws the card into a picture he can keep or show off.
+async function download() {
+  const W = 750, H = 1050, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  try { await document.fonts.ready; } catch (e) { /* default fonts */ }
+  const disp = '"Bangers", Impact, sans-serif', body = '"Rubik", system-ui, sans-serif';
+  const FR = { street: ['#ff3d8b', '#f5c542', '#2ee6d6'], chrome: ['#f4f6fb', '#8b93a7', '#ffffff', '#6c7385'], neon: ['#00f0ff', '#ff00e5'], holo: ['#ff6ec7', '#ffe66e', '#6effa1', '#6ec8ff', '#b76eff'], gold: ['#7a5a12', '#f5d77a', '#fff3c4', '#c9971c'], cyber: ['#f5e600', '#111111', '#f5e600', '#00f0ff'] }[draft.frame];
+  const grad = g.createLinearGradient(0, 0, W, H); FR.forEach((col, i) => grad.addColorStop(i / (FR.length - 1), col));
+  const round = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  g.fillStyle = '#000'; round(0, 0, W, H, 40); g.fill();
+  g.fillStyle = grad; round(6, 6, W - 12, H - 12, 36); g.fill();
+  g.fillStyle = '#000'; round(28, 28, W - 56, H - 56, 24); g.fill();
+  g.fillStyle = '#0e0820'; round(34, 34, W - 68, H - 68, 20); g.fill();
+  const img = new Image(); img.src = $('pcImg').src;
+  try { await img.decode(); } catch (e) { /* drawn without the picture */ }
+  const ax = 56, ay = 130, aw = W - 112, ah = 520;
+  g.save(); round(ax, ay, aw, ah, 16); g.clip();
+  if (img.naturalWidth) { const s = Math.max(aw / img.naturalWidth, ah / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s; g.drawImage(img, ax + (aw - iw) / 2, ay - (ih - ah) * 0.1, iw, ih); }
+  const shade = g.createLinearGradient(0, ay + ah * 0.55, 0, ay + ah); shade.addColorStop(0, 'rgba(0,0,0,0)'); shade.addColorStop(1, 'rgba(0,0,0,.8)'); g.fillStyle = shade; g.fillRect(ax, ay, aw, ah);
+  g.restore();
+  g.lineWidth = 6; g.strokeStyle = '#000'; round(ax, ay, aw, ah, 16); g.stroke();
+  g.fillStyle = '#000'; round(56, 56, 470, 56, 28); g.fill(); g.strokeStyle = '#f5c542'; g.lineWidth = 4; round(56, 56, 470, 56, 28); g.stroke();
+  g.fillStyle = '#f5c542'; g.font = '36px ' + disp; g.textBaseline = 'middle'; g.fillText(draft.title.toUpperCase().slice(0, 22), 78, 86);
+  g.fillStyle = '#f5c542'; g.beginPath(); g.arc(W - 100, 84, 46, 0, Math.PI * 2); g.fill(); g.lineWidth = 5; g.strokeStyle = '#000'; g.stroke();
+  g.fillStyle = '#231500'; g.textAlign = 'center'; g.font = '22px ' + disp; g.fillText('LV', W - 100, 62); g.font = '44px ' + disp; g.fillText($('pcLv').textContent, W - 100, 96);
+  g.textAlign = 'left'; g.font = '64px ' + disp; g.lineWidth = 8; g.strokeStyle = '#000'; g.strokeText($('pcName').textContent, ax + 22, ay + ah - 44); g.fillStyle = '#fff'; g.fillText($('pcName').textContent, ax + 22, ay + ah - 44);
+  g.textAlign = 'center'; g.fillStyle = '#f6f1ff'; g.font = 'italic 500 28px ' + body; g.fillText($('pcMotto').textContent, W / 2, 690);
+  const stats = [['sWins', 'WINS'], ['sFirst', 'FIRST TRY'], ['sBosses', 'BOSSES'], ['sBadges', 'BADGES'], ['sSkills', 'SKILLS OWNED'], ['sStreak', 'DAY STREAK']];
+  stats.forEach(([id, label], i) => {
+    const x = 56 + (i % 3) * 216, y = 730 + Math.floor(i / 3) * 112;
+    g.fillStyle = 'rgba(0,0,0,.55)'; round(x, y, 202, 100, 12); g.fill(); g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 3; round(x, y, 202, 100, 12); g.stroke();
+    g.fillStyle = '#f5c542'; g.font = '46px ' + disp; g.fillText($(id).textContent, x + 101, y + 42);
+    g.fillStyle = '#b9a9dc'; g.font = '700 17px ' + body; g.fillText(label, x + 101, y + 80);
+  });
+  g.font = '40px sans-serif'; g.fillText($('pcBadges').textContent, W / 2, 978);
+  g.fillStyle = '#b9a9dc'; g.font = '700 16px ' + body; g.textAlign = 'left'; g.fillText('PAPT · BOSS FIGHT', 56, 1010); g.textAlign = 'right'; g.fillText($('pcFrame').textContent.toUpperCase(), W - 56, 1010);
+  const a = document.createElement('a');
+  a.download = 'player-card.png';
+  a.href = c.toDataURL('image/png');
+  a.click();
+  $('status').className = 'status'; $('status').textContent = 'Card image downloaded.';
+}
+
+for (const id of Object.keys(FIGHTER_NAMES)) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'hero'; b.dataset.id = id; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', FIGHTER_NAMES[id]);
+  const img = document.createElement('img'); img.src = 'art/t-' + id + '.webp'; img.alt = ''; img.loading = 'lazy'; img.width = 220; img.height = 328;
+  b.appendChild(img);
+  b.addEventListener('click', () => { touched = true; draft.hero = id; paint(); });
+  $('heroes').appendChild(b);
+}
+$('motto').addEventListener('input', () => { touched = true; draft.motto = $('motto').value; $('pcMotto').textContent = draft.motto.trim() ? '"' + draft.motto.trim() + '"' : ''; });
+$('save').addEventListener('click', save);
+$('download').addEventListener('click', download);
+
+import('./relay/progress.js').then(async m => {
+  PG = m;
+  paint();
+  const a = app();                       // fresh numbers from the relay (no cost: no tutor call)
+  if (a.relay && a.code) {
+    try {
+      const r = await fetch(a.relay + '/state', { headers: { 'x-family-code': a.code } });
+      const out = r.ok ? await r.json() : null;
+      if (out && out.state) { const cur = app(); cur.state = out.state; localStorage.setItem('papt-app-v1', JSON.stringify(cur)); if (!touched) draft = null; paint(); }
+    } catch (e) { /* offline: the card shows what this device knows */ }
+  }
+}).catch(() => { $('status').className = 'status bad'; $('status').textContent = 'The card needs to load once while online.'; });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

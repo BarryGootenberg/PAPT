@@ -156,6 +156,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .arena .boss b small{display:block;margin-top:.15em;font:500 clamp(10px,calc(var(--u)*.62),19px)/1.1 var(--body);letter-spacing:0;color:var(--accent)}
   .arena .boss.grand{border-color:var(--accent);box-shadow:4px 4px 0 #000,0 0 14px 2px color-mix(in srgb,var(--accent) 55%,transparent)}
   .arena .boss:hover,.arena .boss:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--accent)}
+  .arena-row{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);align-items:center}
+  .card-cta{padding:.35em .9em;border:3px solid var(--accent);border-radius:999px;color:var(--accent);font:400 clamp(18px,calc(var(--u)*1.25),36px)/1.1 var(--display);letter-spacing:.05em;text-decoration:none;box-shadow:3px 3px 0 #000}
+  .card-cta:hover{background:var(--accent);color:var(--accent-ink)}
+  .raid-line{font-size:clamp(13px,calc(var(--u)*.8),24px);font-weight:700;color:#ff8a9a}
   .arena .muted{font-size:clamp(14px,calc(var(--u)*.85),26px)}
   .arena-link{display:none}
 }
@@ -341,6 +345,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
         <button class="ghost" type="button" id="snapBtn" hidden>Snap my screen</button>
         <input type="file" id="photoInput" accept="image/*" multiple hidden>
         <a class="ghost arena-link" href="bossfight.html">Boss Fight arena</a>
+        <a class="ghost arena-link" href="card.html" style="margin-left:0">My card</a>
       </div>
     </div>
   </div>
@@ -348,6 +353,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   <aside class="arena" aria-label="Boss Fight arena">
     <h2>Boss Fight arena</h2>
     <p class="muted">Tap a final boss to fight in that class.</p>
+    <div class="arena-row"><a class="card-cta" href="card.html">My Player Card</a><span class="raid-line" id="raidLine" hidden></span></div>
     <div class="boss-grid">
       <a class="boss" href="bossfight.html?subject=math"><img src="art/b-math.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Equation Queen<small>Math</small></b></a>
       <a class="boss" href="bossfight.html?subject=science"><img src="art/b-science.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Professor Volt<small>Science</small></b></a>
@@ -717,7 +723,21 @@ async function sendPendingXp(relay, code) {
   } catch (e) { return null; }
 }
 
+// The weekly Raid Boss line in the arena panel (rules shared with the arena and the relay: relay/progress.js).
+let PG = null;
+function paintRaidLine() {
+  if (!PG) return;
+  let a = (state && state.arena) || PG.blankArena();
+  try { for (const f of JSON.parse(localStorage.getItem('papt-arena-pending-v1') || '[]')) { const c = PG.cleanFight(f, f.date); if (c) a = PG.applyFight(a, c).arena; } } catch (e) { /* saved record only */ }
+  const d = new Date(), day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const r = PG.currentRaid(a, day);
+  $('raidLine').hidden = false;
+  $('raidLine').textContent = r.beaten ? 'Raid Boss ' + PG.FINAL_NAMES[r.boss] + ' defeated this week' : 'Raid Boss: ' + PG.FINAL_NAMES[r.boss] + ' · ' + (r.hp - r.dmg) + '/' + r.hp + ' HP';
+}
+import('./relay/progress.js').then(m => { PG = m; paintRaidLine(); }).catch(() => { /* the line just stays hidden */ });
+
 function paintXp() {
+  paintRaidLine();
   const xp = sharedXp(state);
   $('xp').textContent = 'Level ' + (Math.floor(xp / 100) + 1) + ' · ' + xp + ' XP';
   $('xpBar').style.width = (xp % 100) + '%';

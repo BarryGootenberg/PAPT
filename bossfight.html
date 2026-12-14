@@ -37,6 +37,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tagline{margin:0;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 h1{margin:0;font:400 clamp(44px,13vw,64px)/.95 var(--display);letter-spacing:.03em;color:var(--accent);text-shadow:3px 3px 0 #000}
+.top-right{display:flex;align-items:center;gap:8px}
+.card-link{padding:6px 12px;border:2px solid var(--accent);border-radius:999px;color:var(--accent);font:400 18px/1.1 var(--display);letter-spacing:.05em;text-decoration:none;white-space:nowrap}
+.card-link:hover{background:var(--accent);color:var(--accent-ink)}
 .xp-total{margin:0;padding:6px 12px;border:2px solid var(--line);border-radius:999px;background:var(--panel);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 <header class="top">
@@ -44,7 +47,7 @@ h1{margin:0;font:400 clamp(44px,13vw,64px)/.95 var(--display);letter-spacing:.03
     <p class="tagline"><a href="./" style="color:inherit">Back to the tutor</a> · Practice arena. New questions every fight</p>
     <h1>Boss Fight</h1>
   </div>
-  <p class="xp-total" id="xpTotal">Level 1 · 0 XP</p>
+  <div class="top-right"><a class="card-link" href="card.html">My card</a><p class="xp-total" id="xpTotal">Level 1 · 0 XP</p></div>
 </header>
 
 <style>
@@ -78,6 +81,15 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     <div class="bosses" id="bosses" role="radiogroup" aria-labelledby="h-boss"></div>
   </div>
   <div class="col-b">
+    <div class="raid" id="raidBox" hidden>
+      <img id="raidImg" alt="" width="96" height="143">
+      <div class="raid-body">
+        <span class="label">Weekly Raid Boss</span>
+        <b id="raidName"></b>
+        <div class="raidbar" role="img" id="raidBar"><i id="raidFill"></i><span id="raidHp"></span></div>
+        <span class="note" id="raidNote"></span>
+      </div>
+    </div>
     <h2 id="h-class">Pick your class</h2>
     <div class="chips" role="radiogroup" aria-labelledby="h-class">
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="focus" id="focusChip" hidden>My weak spots</button>
@@ -97,6 +109,9 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="health">Health and Safety</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="money">Money Smarts</button>
     </div>
+    <h2 id="h-tier" hidden>Final boss form</h2>
+    <div class="chips" id="tiers" role="radiogroup" aria-labelledby="h-tier" hidden></div>
+    <p class="note" id="tierNote" hidden></p>
     <h2 id="h-len">Pick your fight</h2>
     <div class="chips" role="radiogroup" aria-labelledby="h-len">
       <button class="chip" type="button" role="radio" aria-checked="true" data-len="5">Warm-up · 5 questions</button>
@@ -163,6 +178,37 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .final-banner{position:absolute;top:44%;left:50%;z-index:4;margin:0;padding:6px 22px;transform:translate(-50%,-50%) rotate(-3deg);background:#b06bff;color:#fff;border:4px solid #000;box-shadow:6px 6px 0 #000;font:400 clamp(30px,9vw,60px)/1 var(--display);letter-spacing:.06em;white-space:nowrap;animation:banner 3s linear forwards}
 @keyframes banner{0%{opacity:0;transform:translate(-50%,-50%) rotate(-3deg) scale(3)}12%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}16%{transform:translate(-50%,-50%) rotate(-3deg) scale(1.12)}20%,78%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-3deg) scale(.9)}}
 .taunt{position:absolute;top:10px;left:10px;z-index:3;max-width:50%;margin:0;padding:8px 12px;background:#fff;color:#111;border:3px solid #000;border-radius:2px 16px 16px 16px;font:400 19px/1.15 var(--display);letter-spacing:.03em}
+.fighter.final[data-tier="elite"] img{border-color:#ffe08a;box-shadow:0 0 0 3px #000,0 0 30px 8px rgba(245,197,66,.9),0 0 80px 22px rgba(255,170,40,.4)}
+.fighter.final[data-tier="elite"]::before{background:radial-gradient(closest-side,rgba(255,214,90,.8),rgba(255,150,40,.3) 55%,transparent 75%)}
+.fighter.final[data-tier="legend"] img{border-color:#ff9aa6;box-shadow:0 0 0 3px #000,0 0 34px 10px rgba(255,60,80,.9),0 0 90px 26px rgba(255,120,40,.45)}
+.fighter.final[data-tier="legend"]::before{background:radial-gradient(closest-side,rgba(255,70,90,.85),rgba(255,140,40,.35) 55%,transparent 75%);animation-duration:.9s}
+.final-banner.elite{background:#f5c542;color:#231500}
+.final-banner.legend{background:#ff3d57}
+.raid{display:flex;gap:12px;align-items:center;padding:10px 12px;background:linear-gradient(120deg,rgba(255,61,87,.18),var(--panel) 60%);border:2px solid #ff3d57;border-radius:10px;box-shadow:4px 4px 0 #000}
+.raid img{width:56px;height:84px;object-fit:cover;object-position:50% 12%;border:2px solid #000;border-radius:8px;flex:none;box-shadow:0 0 14px 2px rgba(255,61,87,.7)}
+.raid-body{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.raid-body b{font:400 clamp(20px,5vw,26px)/1 var(--display);letter-spacing:.04em}
+.raidbar{position:relative;height:20px;border:2px solid #fff;border-radius:5px;overflow:hidden;background:rgba(0,0,0,.55)}
+.raidbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ff3d57,#ff9a3d);transition:width .6s}
+.raidbar span{position:relative;display:block;text-align:center;font:700 12px/16px var(--body);color:#fff;text-shadow:1px 1px 0 #000;font-variant-numeric:tabular-nums}
+.raid.down{border-color:var(--good);background:linear-gradient(120deg,rgba(95,227,161,.16),var(--panel) 60%)}
+.raid.down img{filter:grayscale(1) brightness(.6);box-shadow:none}
+.chip.locked{opacity:.55;cursor:not-allowed}
+.chip.tier-elite[aria-checked="true"]{background:#f5c542;border-color:#f5c542}
+.chip.tier-legend[aria-checked="true"]{background:#ff3d57;border-color:#ff3d57;color:#fff}
+.extras{display:grid;gap:10px}
+.extras:empty{display:none}
+.tile{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--panel);border:3px solid #000;border-radius:10px;box-shadow:4px 4px 0 #000;animation:tileIn .45s cubic-bezier(.2,1.6,.4,1) both}
+.tile .ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:12px;border:3px solid #000;background:var(--accent);font-size:28px;transform:rotate(-4deg)}
+.tile b{display:block;font:400 clamp(22px,5.5vw,28px)/1.05 var(--display);letter-spacing:.04em}
+.tile span{font-size:14px;color:var(--muted)}
+.tile.lvl{border-color:var(--accent)}.tile.lvl .ic{background:var(--accent)}
+.tile.unlock .ic{background:#f5c542}.tile.unlock.legend .ic{background:#ff3d57}
+.tile.raidhit .ic{background:#ff3d57}.tile.raidkill{border-color:var(--good)}.tile.raidkill .ic{background:var(--good)}
+.tile.badge .ic{background:#b06bff}
+.tile .raidbar{margin-top:6px}
+.tile a{color:var(--accent)}
+@keyframes tileIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
 .final-tease{margin:0;display:flex;align-items:center;gap:14px;padding:10px 12px;background:var(--panel);border:2px solid #b06bff;border-radius:10px}
 .final-tease img{width:64px;height:96px;object-fit:cover;object-position:50% 12%;border:2px solid #000;border-radius:8px;box-shadow:0 0 16px 3px rgba(176,107,255,.7);flex:none}
 .final-tease figcaption{display:flex;flex-direction:column;gap:2px}
@@ -251,6 +297,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <h2 class="banner" id="endTitle" tabindex="-1">Boss defeated!</h2>
   <p class="endline" id="endLine"></p>
   <dl class="score" id="score"></dl>
+  <div class="extras" id="endExtras"></div>
   <img id="endImg" class="page" alt="" width="784" height="1168">
   <div class="vs won" id="endVs" hidden></div>
   <div class="bar">
@@ -946,7 +993,7 @@ function drawOne(s, level, seen, inFight) {
   return r;
 }
 
-function buildRounds(subj, n = fightLen, diff = 'medium') {
+function buildRounds(subj, n = fightLen, diff = 'medium', hardFrom = Infinity) {
   const seen = loadSeen();
   const inFight = new Set();
   const classes = subj === 'mix' ? ['math', ...Object.keys(POOL)] : [subj];
@@ -955,7 +1002,7 @@ function buildRounds(subj, n = fightLen, diff = 'medium') {
   for (let i = 0; i < n; i++) {
     if (!bag.length) bag = shuffled(classes);
     const s = bag.pop();
-    const r = drawOne(s, levelFor(i, n, diff), seen, inFight);
+    const r = drawOne(s, i >= hardFrom ? 2 : levelFor(i, n, diff), seen, inFight);   // Elite and Legend final bosses ask the hardest level
     if (subj === 'mix') r.cls = CLASS_NAME(s);
     rounds.push(r);
   }
@@ -1054,16 +1101,95 @@ async function sendPendingXp(relay, code) {
 // The arena shows the same total as the tutor's home page.
 function appStore() { try { return JSON.parse(localStorage.getItem('papt-app-v1') || '{}') || {}; } catch (e) { return {}; } }
 function paintTotal() { const xp = sharedXp(appStore().state); $('xpTotal').textContent = 'Level ' + (Math.floor(xp / 100) + 1) + ' · ' + xp + ' XP'; }
+// ---------------------------------------------------------------- progression: boss forms, weekly raid, badges (relay/progress.js)
+// Finished fights wait on this device in ARENA_PENDING_KEY until the relay has them, so nothing is lost offline.
+// What the student sees is the saved record with those waiting fights added on top, using the same rules as the relay.
+let PG = null;
+const ARENA_PENDING_KEY = 'papt-arena-pending-v1', CARD_PENDING_KEY = 'papt-card-pending-v1';
+function pendingFights() { try { const v = JSON.parse(localStorage.getItem(ARENA_PENDING_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function setPendingFights(list) { try { if (list.length) localStorage.setItem(ARENA_PENDING_KEY, JSON.stringify(list.slice(-200))); else localStorage.removeItem(ARENA_PENDING_KEY); } catch (e) { /* kept for this visit only */ } }
+function pendingCard() { try { return JSON.parse(localStorage.getItem(CARD_PENDING_KEY) || 'null'); } catch (e) { return null; } }
+const localDay = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function arenaNow() {
+  if (!PG) return null;
+  let a = (appStore().state || {}).arena || PG.blankArena();
+  for (const f of pendingFights()) { const c = PG.cleanFight(f, f.date); if (c) a = PG.applyFight(a, c).arena; }
+  return a;
+}
+const ROOKIE = { id: 'rookie', name: 'Rookie', hits: 1, bonus: 25, shields: 0 };
+let tierKey = null;   // the final boss form picked for the next fight
+const tierById = id => (PG && PG.TIERS.find(t => t.id === id)) || ROOKIE;
+const pickedTier = () => (PG ? tierById(tierKey || 'rookie') : ROOKIE);
+
+let syncing = false;
 async function syncXp() {
   const app = appStore();
-  const got = await sendPendingXp(app.relay, app.code);
-  if (got) {
-    const st = app.state || {};
-    if (got.local) st.arenaXp = (st.arenaXp || 0) + got.local; else Object.assign(st, got);
-    app.state = st;
-    try { localStorage.setItem('papt-app-v1', JSON.stringify(app)); } catch (e) { /* shown next time */ }
+  const add = pendingXp(), fights = pendingFights(), card = pendingCard();
+  if (!syncing && (add || fights.length || card) && app.relay && app.code) {
+    syncing = true;
+    try {
+      const body = { add, fights };
+      if (card) body.card = card;
+      const res = await fetch(app.relay + '/arena', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': app.code }, body: JSON.stringify(body) });
+      if (res.status === 404) {                 // an older relay without /arena: send the XP the old way, keep the fights for later
+        const got = await sendPendingXp(app.relay, app.code);
+        if (got) { const st = app.state || {}; if (got.local) st.arenaXp = (st.arenaXp || 0) + got.local; else Object.assign(st, got); app.state = st; }
+      } else if (res.ok) {
+        const out = await res.json().catch(() => null);
+        if (out) {
+          setPendingXp(pendingXp() - add);
+          const sent = new Set(fights.map(f => f.id));
+          setPendingFights(pendingFights().filter(f => !sent.has(f.id)));
+          if (card && JSON.stringify(pendingCard()) === JSON.stringify(card)) try { localStorage.removeItem(CARD_PENDING_KEY); } catch (e) { /* sent again next time */ }
+          if (out.state) app.state = out.state;
+          else if (out.data === false) { const st = app.state || {}; st.arenaXp = (st.arenaXp || 0) + add; app.state = st; setPendingFights(fights.concat(pendingFights())); }   // no data repo: this device keeps the record
+        }
+      }
+      try { localStorage.setItem('papt-app-v1', JSON.stringify(app)); } catch (e) { /* shown next time */ }
+    } catch (e) { /* offline: everything stays waiting on this device */ }
+    syncing = false;
   }
   paintTotal();
+  paintRaid();
+  paintTiers();
+}
+
+function paintRaid() {
+  if (!PG) return;
+  const r = PG.currentRaid(arenaNow(), localDay()), b = FINALS[r.boss] || FINALS.overlord, left = Math.max(0, r.hp - r.dmg);
+  $('raidBox').hidden = false;
+  $('raidBox').classList.toggle('down', r.beaten);
+  $('raidImg').src = b.face;
+  $('raidName').textContent = b.name;
+  $('raidFill').style.width = (left / r.hp * 100) + '%';
+  $('raidHp').textContent = r.beaten ? 'DEFEATED' : left + ' / ' + r.hp + ' HP';
+  $('raidBar').setAttribute('aria-label', r.beaten ? 'Raid boss defeated' : 'Raid boss health ' + left + ' of ' + r.hp);
+  $('raidNote').textContent = r.beaten ? 'Defeated this week. A new Raid Boss arrives Monday.'
+    : 'Every right answer in any fight this week hits it (first try hits for 2). ' + (r.boss === 'overlord' ? 'Mix and weak-spot fights' : PG.CLASS_NAMES[r.boss] + ' fights') + ' hit double. Ends Sunday.';
+}
+
+function paintTiers() {
+  if (!PG) return;
+  const a = arenaNow(), f = PG.finalFor(subject), best = PG.bestTier(a, f), box = $('tiers');
+  if (!tierKey || !PG.tierOpen(a, f, tierKey)) tierKey = PG.TIERS[Math.min(best, PG.TIERS.length - 1)].id;   // default: the strongest form he has unlocked
+  $('h-tier').hidden = box.hidden = $('tierNote').hidden = false;
+  box.textContent = '';
+  PG.TIERS.forEach((t, i) => {
+    const open = i <= best, b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip tier-' + t.id + (open ? '' : ' locked'); b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', String(t.id === tierKey));
+    b.textContent = (open ? '' : '🔒 ') + t.name + (i < best ? ' ✓' : '');
+    if (!open) { b.setAttribute('aria-disabled', 'true'); b.title = 'Locked'; }
+    b.addEventListener('click', () => { if (!open) return; tierKey = t.id; paintTiers(); enterLabel(); });
+    box.appendChild(b);
+  });
+  const t = tierById(tierKey), boss = FINALS[f] || FINALS.overlord;
+  let note = t.name + ' ' + boss.name + ': ' + (t.hits === 1 ? 'takes 1 hit' : 'takes ' + t.hits + ' hits with the hardest questions') + ', +' + t.bonus + ' XP. ';
+  if (best === 0) note += 'Beat the Rookie form to unlock Elite.';
+  else if (best === 1) note += 'Beat the Elite form to unlock Legend.';
+  else if (best === 2) note += 'Beat the Legend form to master this class.';
+  else note += 'Every form beaten. Rematch any form for XP and raid damage.';
+  $('tierNote').textContent = note;
 }
 
 function show(name, focusId) {
@@ -1078,8 +1204,8 @@ function pickRadio(group, el) {
 function enterLabel() {
   const b = BOSSES[bossKey];
   $('enter').textContent = 'Fight ' + b.name + ' · ' + TIERS[b.tier].label + ' · ' + effLen() + ' questions';
-  const fb = finalBoss();
-  $('enterFinal').textContent = 'Final boss on the last question: ' + fb.name + (fb.subject ? '' : ' (Grand Boss)') + '.';
+  const fb = finalBoss(), t = pickedTier();
+  $('enterFinal').textContent = (t.hits === 1 ? 'Final boss on the last question: ' : 'Final boss on the last ' + t.hits + ' questions: ') + fb.name + (t.id === 'rookie' ? '' : ' (' + t.name + ' form)') + (fb.subject ? '' : ' (Grand Boss)') + '.';
 }
 function lenNote() {
   const have = uniqueCount(subject), note = $('lenNote');
@@ -1133,7 +1259,7 @@ function paintVs(el, won) {
 }
 document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
   pickRadio(b.parentElement, b);
-  if (b.dataset.subject) subject = b.dataset.subject;
+  if (b.dataset.subject) { subject = b.dataset.subject; tierKey = null; paintTiers(); }
   if (b.dataset.len) fightLen = Number(b.dataset.len);
   enterLabel();
   lenNote();
@@ -1151,8 +1277,9 @@ $('enter').addEventListener('click', () => {
   $('introFinalLine').textContent = fb.tag;
   $('fight').textContent = 'Fight! · ' + effLen() + ' questions';
   $('introTaunt').textContent = boss.open;
-  const sh = shieldsFor(effLen());
-  $('introInfo').textContent = TIERS[boss.tier].label + ' opponent. ' + effLen() + ' questions. You have ' + sh + ' shields: every wrong answer costs one. Beat ' + boss.name + ', then the final boss steps in for the last question.';
+  const t = pickedTier(), n = effLen() + (subject === 'focus' ? 0 : t.hits - 1), sh = shieldsFor(n) + t.shields;
+  $('introFinalLine').textContent = fb.tag + (t.id === 'rookie' ? '' : ' ' + t.name.toUpperCase() + ' FORM: ' + t.hits + ' hits, hardest questions.');
+  $('introInfo').textContent = TIERS[boss.tier].label + ' opponent. ' + n + ' questions. You have ' + sh + ' shields: every wrong answer costs one. Beat ' + boss.name + ', then the final boss steps in for the last ' + (t.hits === 1 ? 'question.' : t.hits + ' questions.');
   show('intro', 'introTitle');
 });
 $('backStart').addEventListener('click', () => { paintResume(); show('start'); });
@@ -1247,16 +1374,19 @@ async function begin() {
 
 function startFight(custom) {
   const boss = BOSSES[bossKey];
-  const n = Array.isArray(custom) ? custom.length : fightLen, shields = shieldsFor(n);
+  const ft = pickedTier();
+  const hits = Array.isArray(custom) ? Math.max(1, Math.min(ft.hits, custom.length - 1)) : ft.hits;   // the final boss takes this many right answers
+  const n = Array.isArray(custom) ? custom.length : fightLen + hits - 1, shields = shieldsFor(n) + ft.shields;
   const tier = TIERS[boss.tier];
-  st = { rounds: Array.isArray(custom) ? custom : buildRounds(subject, n, diffOf()), xpFirst: tier.first, xpClear: tier.clear, total: n, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
+  st = { rounds: Array.isArray(custom) ? custom : buildRounds(subject, n, diffOf(), ft.id === 'rookie' ? Infinity : n - hits), xpFirst: tier.first, xpClear: tier.clear, total: n, finalHits: hits, tier: ft.id, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
   saveFight();
   const pre = new Image(); pre.src = finalBoss().face;
   paintBattle(false);
 }
 
 // The last question of every fight belongs to the final boss of that class.
-const isFinal = () => st.round >= st.total - 1;
+const fh = () => (st && st.finalHits) || 1;          // fights saved before boss forms existed have 1
+const isFinal = () => st.round >= st.total - fh();
 function foe() { return isFinal() ? finalBoss() : BOSSES[bossKey]; }
 function paintFoe() {
   const f = foe(), fig = $('foeFig');
@@ -1264,13 +1394,14 @@ function paintFoe() {
   $('bossImg').alt = f.name;
   $('foeName').textContent = f.name;
   fig.classList.toggle('final', isFinal());
+  fig.dataset.tier = isFinal() ? (st.tier || 'rookie') : '';
   fig.style.animation = '';
-  $('bossTitle').textContent = isFinal() ? 'Final boss · ' + f.name : f.name;
+  $('bossTitle').textContent = isFinal() ? ((st.tier && st.tier !== 'rookie') ? st.tier[0].toUpperCase() + st.tier.slice(1) + ' boss · ' : 'Final boss · ') + f.name : f.name;
   paintHp();
 }
 function paintHp() {
-  if (isFinal()) pips($('hp'), 1, st.hp, 'hp');
-  else pips($('hp'), st.total - 1, Math.max(0, st.hp - 1), 'hp');
+  if (isFinal()) pips($('hp'), fh(), st.hp, 'hp');
+  else pips($('hp'), st.total - fh(), Math.max(0, st.hp - fh()), 'hp');
 }
 function paintBattle(resumed) {
   const hero = BOSSES[heroKey];
@@ -1373,7 +1504,7 @@ function correct() {
   $('fightXp').textContent = String(st.xp);
   paintHp();
   $('breakNote').hidden = true;
-  const f = foe(), down = isFinal() ? st.hp === 0 : st.hp === 1;
+  const f = foe(), down = isFinal() ? st.hp === 0 : st.hp === fh();
   $('taunt').textContent = down ? f.hit[2] : f.hit[st.round % 2];
   playSound(st.hp === 0 ? 'win' : 'good');
   clash(true, down, first);
@@ -1421,6 +1552,7 @@ $('resume').addEventListener('click', () => {
   const v = loadSave();
   if (!v) { paintResume(); return; }
   ({ subject, fightLen, st } = v);
+  tierKey = st.tier || 'rookie';
   chooseHero(v.heroKey); chooseBoss(v.bossKey);
   paintBattle(true);
   if (st.tries > 0) setFeedback('bad', 'Welcome back.', 'You already used a hint on this one. ' + st.rounds[st.round].hints[Math.min(st.tries - 1, st.rounds[st.round].hints.length - 1)]);
@@ -1435,19 +1567,81 @@ function row(dl, label, value, cls) {
   dl.append(dt, dd);
 }
 
+// The victory screen extras: level up, a new boss form, raid damage and new badges.
+function tile(cls, icon, head, text) {
+  const t = document.createElement('div'); t.className = 'tile ' + cls;
+  const ic = document.createElement('span'); ic.className = 'ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = icon;
+  const body = document.createElement('div');
+  const b = document.createElement('b'); b.textContent = head;
+  body.appendChild(b);
+  if (text) { const sp = document.createElement('span'); sp.textContent = text; body.appendChild(sp); }
+  t.append(ic, body);
+  $('endExtras').appendChild(t);
+  t.style.animationDelay = ($('endExtras').children.length - 1) * 0.12 + 's';
+  return body;
+}
+const BADGE_ICON = { 'first-win': '⚔️', flawless: '💎', comeback: '🛡️', marathon: '🏃', ultimate: '👑', 'core-four': '🧠', elite: '🥇', legend: '🐉', overlord: '😈',
+  raid: '⚡', polyglot: '🗣️', squad: '👥', 'on-fire': '🔥', unstoppable: '🚀', sharpshooter: '🎯', 'arena-master': '🏆' };
+function paintExtras(pred, xpBefore, gained) {
+  $('endExtras').textContent = '';
+  if (!PG || !pred) return;
+  const lvBefore = PG.levelOf(xpBefore), lvAfter = PG.levelOf(xpBefore + gained + pred.bonusXp);
+  if (lvAfter > lvBefore) {
+    const frame = PG.FRAMES.find(fr => fr.level > lvBefore && fr.level <= lvAfter);
+    const title = PG.LEVEL_TITLES.find(t => t.level > lvBefore && t.level <= lvAfter);
+    tile('lvl', '⬆️', 'LEVEL UP! Level ' + lvAfter, [frame ? 'New card frame: ' + frame.name + '.' : '', title ? 'New title: ' + title.title + '.' : ''].join(' ').trim() || 'Keep climbing.');
+  }
+  if (pred.tierUp) {
+    const boss = FINALS[pred.tierUp.final] || FINALS.overlord;
+    if (pred.tierUp.next) {
+      const nx = tierById(pred.tierUp.next);
+      tile('unlock' + (nx.id === 'legend' ? ' legend' : ''), nx.id === 'legend' ? '🐉' : '🔓', nx.name.toUpperCase() + ' ' + boss.name + ' unlocked!', 'Next time pick the ' + nx.name + ' form: ' + nx.hits + ' hits, hardest questions, +' + nx.bonus + ' XP.');
+    } else tile('unlock legend', '🐉', 'LEGEND ' + boss.name + ' defeated!', 'You beat the strongest form there is.');
+  }
+  const r = pred.raid, rb = FINALS[r.boss] || FINALS.overlord;
+  if (r.justBeaten) tile('raidkill', '⚡', 'RAID BOSS DOWN! +' + PG.RAID_XP + ' XP', rb.name + ' falls. A new Raid Boss arrives Monday.');
+  else if (r.dealt > 0) {
+    const left = Math.max(0, r.hp - r.dmg);
+    const body = tile('raidhit', '💥', 'Raid hit: −' + r.dealt + ' HP on ' + rb.name, left + ' HP left. Ends Sunday.');
+    const bar = document.createElement('div'); bar.className = 'raidbar';
+    const fill = document.createElement('i'); fill.style.width = ((left + r.dealt) / r.hp * 100) + '%';
+    const txt = document.createElement('span'); txt.textContent = left + ' / ' + r.hp + ' HP';
+    bar.append(fill, txt); body.appendChild(bar);
+    requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = (left / r.hp * 100) + '%'; }));
+  }
+  for (const id of pred.earned) {
+    const bd = PG.badgeById(id);
+    if (bd) tile('badge', BADGE_ICON[id] || '★', 'New badge: ' + bd.name, bd.how + ' Title unlocked: ' + bd.title + '.');
+  }
+  if (pred.earned.length || lvAfter > lvBefore) {
+    const a = document.createElement('a'); a.href = 'card.html'; a.textContent = 'See it on your Player Card';
+    a.className = 'card-link'; a.style.justifySelf = 'start';
+    $('endExtras').appendChild(a);
+  }
+}
+
 function endFight() {
   const boss = BOSSES[bossKey];
   clearSave();
-  const bonus = st.won ? XP.boss : 0;
+  const ftier = tierById(st.tier || 'rookie');
+  const bonus = st.won ? ftier.bonus : 0;
   const total = st.xp + bonus;
+  const xpBefore = sharedXp(appStore().state);
+  const before = arenaNow();
+  const rec = { id: 'f-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), date: localDay(), subject, hero: heroKey, boss: bossKey, tier: ftier.id,
+    total: st.total, firsts: st.firsts, clears: st.clears, shieldsLeft: st.shields, won: st.won };
+  let pred = null;
+  if (PG) { try { pred = PG.applyFight(before, PG.cleanFight(rec, rec.date)); } catch (e) { pred = null; } }
+  setPendingFights(pendingFights().concat([rec]));
   setPendingXp(pendingXp() + total);
   paintTotal();
+  paintExtras(pred, xpBefore, total);
   syncXp();
   const dl = $('score');
   dl.textContent = '';
   row(dl, 'First-Try Clears: ' + st.firsts + ' × ' + st.xpFirst, '+' + st.firsts * st.xpFirst);
   row(dl, 'Clears after a hint: ' + st.clears + ' × ' + st.xpClear, '+' + st.clears * st.xpClear);
-  if (st.won) row(dl, 'Final boss defeated', '+' + XP.boss);
+  if (st.won) row(dl, 'Final boss defeated' + (ftier.id === 'rookie' ? '' : ' (' + ftier.name + ' form)'), '+' + bonus);
   row(dl, 'Fight total', '+' + total + ' XP', 'total');
   const pct = Math.round((st.firsts + st.clears / 2) / st.total * 100);
   if (st.won) row(dl, 'Grade: full credit on the first try, half after a hint', gradeFor(pct) + ' (' + pct + '%)', 'total');
@@ -1544,7 +1738,9 @@ function enterFinal() {
   paintFoe();
   const fig = $('foeFig');
   play(fig, 'bossIn');
-  const banner = $('finalBanner');
+  const banner = $('finalBanner'), ftier = st.tier || 'rookie';
+  banner.className = 'final-banner ' + ftier;
+  banner.textContent = ftier === 'rookie' ? 'FINAL BOSS!' : ftier.toUpperCase() + ' BOSS!';
   banner.hidden = false;
   banner.style.animation = 'none'; void banner.offsetWidth; banner.style.animation = '';
   clearTimeout(bannerTimer);
@@ -1583,6 +1779,9 @@ if (canFocus) $('focusChip').hidden = false;
   const card = want && document.querySelector('.boss-card[data-boss="' + (BOSSES[want] ? want : '') + '"]');
   if (card) card.click();
 }
+
+// Boss forms, the weekly raid and badges use the same rules file as the relay.
+import('./relay/progress.js').then(m => { PG = m; paintTiers(); enterLabel(); paintRaid(); }).catch(() => { /* old browser or offline before first load: plain Rookie fights */ });
 
 // Load the final bosses in the background, so the last question never waits for its picture.
 const warm = () => { for (const b of Object.values(FINALS)) { const im = new Image(); im.decoding = 'async'; im.src = b.face; } };
