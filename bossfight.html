@@ -81,6 +81,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="science">Science</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="ela">Language Arts</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="civics">Civics</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="mix">Mix of all classes</button>
       <span class="chip-label">Electives</span>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="spanish">Spanish</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="hebrew">Hebrew</button>
@@ -94,12 +95,17 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     </div>
     <h2 id="h-len">Pick your fight</h2>
     <div class="chips" role="radiogroup" aria-labelledby="h-len">
-      <button class="chip" type="button" role="radio" aria-checked="true" data-len="3">Quick fight · 3 questions</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-len="5">Big fight · 5 questions</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-len="10">Boss rush · 10 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="true" data-len="5">Warm-up · 5 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-len="10">Team fight · 10 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-len="25">Brawl · 25 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-len="50">Gang fight · 50 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-len="75">Tournament · 75 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-len="100">Ultimate battle · 100 questions</button>
     </div>
+    <p class="note" id="lenNote" hidden></p>
     <button class="cta" type="button" id="enter">Enter the arena</button>
-    <p class="note">New questions every fight. You get a grade at the end.</p>
+    <button class="ghost" type="button" id="resume" hidden></button>
+    <p class="note">New questions every fight. You get a grade at the end. A long fight is saved as you go, so you can close the page and continue later.</p>
     <label class="srow sound"><input type="checkbox" id="soundOn" checked> Play sounds</label>
   </div>
 </section>
@@ -185,6 +191,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     </div>
   </div>
   <div class="qcard">
+    <p class="feedback" id="breakNote" hidden>Nice work so far. This is a good moment for a 2-minute break: stand up, stretch, drink some water.</p>
     <p class="round" id="round"></p>
     <h2 class="prompt" id="prompt"></h2>
     <p class="eq" id="eq" hidden></p>
@@ -237,6 +244,10 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .vs figcaption{font:400 clamp(18px,4.5vw,26px)/1 var(--display);letter-spacing:.04em;text-align:center}
 .vs .mid{font:400 clamp(34px,10vw,64px)/1 var(--display);color:var(--accent);text-shadow:3px 3px 0 #000}
 .vs.won .lose img{filter:grayscale(1) brightness(.55)}
+.hp.bar{position:relative;display:block;width:min(62%,340px);height:24px;border:2px solid #fff;border-radius:5px;overflow:hidden;background:rgba(0,0,0,.55)}
+.hp.bar b{position:absolute;inset:0 auto 0 0;background:var(--boss);transition:width .3s}
+.hp.bar span{position:relative;display:block;text-align:center;font:700 13px/20px var(--body);color:#fff;text-shadow:1px 1px 0 #000}
+.shields.count{padding:0;font:700 18px/1 var(--body);font-variant-numeric:tabular-nums}
 .stage.roster{background:#000 url(art/bg-arena.webp) center/cover}
 .stage.roster img{object-fit:contain;padding:8px 8px 44px}
 /* Whole-screen look. Phone: one column. From 1000px: the art takes one side and the action the other. */
@@ -315,6 +326,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .hp{gap:calc(var(--u)*.35)}
   .hp i{width:calc(var(--u)*3);height:calc(var(--u)*1.2);border-width:3px}
   .hp.many i{width:calc(var(--u)*1.7)}
+  .hp.bar{width:min(62%,calc(var(--u)*26));height:calc(var(--u)*1.9);border-width:3px}
+  .hp.bar span{font-size:clamp(13px,calc(var(--u)*1),30px);line-height:calc(var(--u)*1.9 - 6px)}
+  .shields.count{font-size:clamp(18px,calc(var(--u)*1.5),44px)}
   .hero{padding:calc(var(--u)*.8) calc(var(--u)*1.1);gap:calc(var(--u)*1)}
   .avatar{width:calc(var(--u)*4.2);height:calc(var(--u)*4.2)}
   .label{font-size:clamp(12px,calc(var(--u)*.72),22px)}
@@ -829,47 +843,60 @@ function levelFor(i, n, diff) {
   return i < Math.ceil(n * 0.8) ? 1 : 2;
 }
 
+const CLASS_NAME = s => { const c = document.querySelector('.chip[data-subject="' + s + '"]'); return c ? c.textContent : s; };
+const uniqueCount = s => (s === 'math' || s === 'mix' ? Infinity : POOL[s].flat().length);
+
+// One fresh question for a class at a level. It avoids anything already in this fight and anything seen recently.
+function drawOne(s, level, seen, inFight) {
+  let mine = Array.isArray(seen[s]) ? seen[s] : [];
+  let r;
+  if (s === 'math') {
+    const makers = MATH[level];
+    let fresh = makers.filter(m => !mine.includes(level + ':' + m().tid));
+    if (!fresh.length) { mine = mine.filter(k => !k.startsWith(level + ':')); fresh = makers; }
+    let guard = 0;
+    do { r = pick(fresh)(); } while (inFight.has(r.q + (r.eq || '')) && ++guard < 40);
+    inFight.add(r.q + (r.eq || ''));
+    mine.push(level + ':' + r.tid);
+    const mineAt = mine.filter(k => k.startsWith(level + ':')).slice(-(makers.length - 1));     // only avoid the same kind back to back
+    mine = mine.filter(k => !k.startsWith(level + ':')).concat(mineAt);
+    r = Object.assign({ type: 'num', level }, r);
+  } else {
+    const unusedAt = lv => POOL[s][lv].filter(it => !inFight.has(it[1]));
+    let fresh = unusedAt(level).filter(it => !mine.includes(level + ':' + it[1]));
+    if (!fresh.length) { mine = mine.filter(k => !k.startsWith(level + ':')); fresh = unusedAt(level); }   // this level's set is used up: start it over
+    if (!fresh.length) {                                                                                   // a long fight emptied this level: borrow the nearest one
+      for (const lv of level === 0 ? [1, 2] : level === 2 ? [1, 0] : [2, 0]) {
+        if (unusedAt(lv).length) { level = lv; fresh = unusedAt(lv); break; }
+      }
+    }
+    if (!fresh.length) {                                                                                   // the fight is longer than the whole class: go around again
+      for (const it of POOL[s].flat()) inFight.delete(it[1]);
+      fresh = POOL[s][level];
+    }
+    const [skill, q, right, w1, w2, w3, hint] = pick(fresh);
+    inFight.add(q);
+    mine.push(level + ':' + q);
+    const options = shuffled([right, w1, w2, w3]);
+    r = { skill, q, type: 'pick', level, options, a: options.indexOf(right), hints: [hint] };
+  }
+  seen[s] = mine;
+  return r;
+}
+
 function buildRounds(subj, n = fightLen, diff = 'medium') {
   const seen = loadSeen();
-  let mine = Array.isArray(seen[subj]) ? seen[subj] : [];
   const inFight = new Set();
+  const classes = subj === 'mix' ? ['math', ...Object.keys(POOL)] : [subj];
   const rounds = [];
+  let bag = [];
   for (let i = 0; i < n; i++) {
-    let level = levelFor(i, n, diff);
-    if (subj === 'math') {
-      const makers = MATH[level];
-      let fresh = makers.filter(m => !mine.includes(level + ':' + m().tid));
-      if (!fresh.length) { mine = mine.filter(k => !k.startsWith(level + ':')); fresh = makers; }
-      let r, guard = 0;
-      do { r = pick(fresh)(); } while (inFight.has(r.q + (r.eq || '')) && ++guard < 30);
-      inFight.add(r.q + (r.eq || ''));
-      mine.push(level + ':' + r.tid);
-      rounds.push(Object.assign({ type: 'num', level }, r));
-    } else {
-      const unusedAt = lv => POOL[subj][lv].filter(it => !inFight.has(it[1]));
-      let fresh = unusedAt(level).filter(it => !mine.includes(level + ':' + it[1]));
-      if (!fresh.length) {                                   // every question at this level has been used: start the set over
-        mine = mine.filter(k => !k.startsWith(level + ':'));
-        fresh = unusedAt(level);
-      }
-      if (!fresh.length) {                                   // a long fight used up this level: borrow from the nearest level
-        for (const lv of level === 0 ? [1, 2] : level === 2 ? [1, 0] : [2, 0]) {
-          if (unusedAt(lv).length) { level = lv; fresh = unusedAt(lv); break; }
-        }
-      }
-      if (!fresh.length) fresh = POOL[subj][level];
-      const [skill, q, right, w1, w2, w3, hint] = pick(fresh);
-      inFight.add(q);
-      mine.push(level + ':' + q);
-      const options = shuffled([right, w1, w2, w3]);
-      rounds.push({ skill, q, type: 'pick', level, options, a: options.indexOf(right), hints: [hint] });
-    }
+    if (!bag.length) bag = shuffled(classes);
+    const s = bag.pop();
+    const r = drawOne(s, levelFor(i, n, diff), seen, inFight);
+    if (subj === 'mix') r.cls = CLASS_NAME(s);
+    rounds.push(r);
   }
-  if (subj === 'math') {                                     // math only needs to avoid the same kind of question back to back
-    const keepPerLevel = lv => mine.filter(k => k.startsWith(lv + ':')).slice(-(MATH[lv].length - 1));
-    mine = [0, 1, 2].flatMap(keepPerLevel);
-  }
-  seen[subj] = mine;
   try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) { /* still random without it */ }
   return rounds;
 }
@@ -931,7 +958,7 @@ const $ = id => document.getElementById(id);
 const screens = ['start', 'intro', 'battle', 'end'];
 const HERO_KEY = 'papt-bossfight-hero-v1';
 let heroKey = (() => { try { const h = localStorage.getItem(HERO_KEY); return BOSSES[h] && BOSSES[h].roster ? h : 'kenzo'; } catch (e) { return 'kenzo'; } })();
-let bossKey = heroKey === 'hana' ? 'lily' : 'hana', subject = 'math', fightLen = 3, st = null;
+let bossKey = heroKey === 'hana' ? 'lily' : 'hana', subject = 'math', fightLen = 5, st = null;
 
 const KEY = 'papt-bossfight-v1';
 function loadXp() { try { return Number(JSON.parse(localStorage.getItem(KEY) || '{}').xp) || 0; } catch (e) { return 0; } }
@@ -951,6 +978,11 @@ function pickRadio(group, el) {
 function enterLabel() {
   const b = BOSSES[bossKey];
   $('enter').textContent = 'Fight ' + b.name + ' · ' + TIERS[b.tier].label + ' · ' + fightLen + ' questions';
+}
+function lenNote() {
+  const have = uniqueCount(subject), note = $('lenNote');
+  note.hidden = fightLen <= have;
+  if (fightLen > have) note.textContent = CLASS_NAME(subject) + ' has ' + have + ' questions so far, so a ' + fightLen + '-question fight will repeat some. Math and the mix of all classes never run out.';
 }
 function chooseBoss(id) {
   bossKey = id;
@@ -1001,6 +1033,7 @@ document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () =
   pickRadio(b.parentElement, b);
   if (b.dataset.subject) subject = b.dataset.subject;
   if (b.dataset.len) { fightLen = Number(b.dataset.len); enterLabel(); }
+  lenNote();
 }));
 
 $('soundOn').addEventListener('change', e => { sounds.on = e.target.checked; saveSounds(); if (!sounds.on) stopSound(); });
@@ -1012,41 +1045,78 @@ $('enter').addEventListener('click', () => {
   else { $('introImg').hidden = true; $('introImg').removeAttribute('src'); paintVs($('introVs'), false); }
   $('fight').textContent = 'Fight! · ' + fightLen + ' questions';
   $('introTaunt').textContent = boss.open;
-  const sh = fightLen <= 5 ? 3 : Math.ceil(fightLen / 2);
+  const sh = shieldsFor(fightLen);
   $('introInfo').textContent = TIERS[boss.tier].label + ' opponent. ' + fightLen + ' questions. You have ' + sh + ' shields: every wrong answer costs one. Lose them all and the boss gets away.';
   show('intro', 'introTitle');
 });
-$('backStart').addEventListener('click', () => show('start'));
-$('change').addEventListener('click', () => show('start'));
+$('backStart').addEventListener('click', () => { paintResume(); show('start'); });
+$('change').addEventListener('click', () => { paintResume(); show('start'); });
 $('fight').addEventListener('click', startFight);
 $('again').addEventListener('click', startFight);
 
+const shieldsFor = n => Math.max(3, Math.ceil(n * 0.3));
+
+// Small fights show one marker per point. Big fights show a bar or a number.
 function pips(el, total, left, noun) {
   el.textContent = '';
+  el.setAttribute('aria-label', noun === 'hp' ? 'Boss health ' + left + ' of ' + total : left + ' of ' + total + ' shields left');
+  if (noun === 'hp') {
+    el.classList.toggle('bar', total > 10);
+    el.classList.toggle('many', total > 5 && total <= 10);
+    if (total > 10) {
+      const fill = document.createElement('b'); fill.style.width = (left / total * 100) + '%';
+      const txt = document.createElement('span'); txt.textContent = left + ' / ' + total;
+      el.append(fill, txt);
+      return;
+    }
+  } else {
+    el.classList.toggle('count', total > 8);
+    if (total > 8) { el.textContent = '◆ ' + left + ' of ' + total; return; }
+  }
   for (let i = 0; i < total; i++) {
     const p = document.createElement('i');
     if (i >= left) p.className = 'gone';
     el.appendChild(p);
   }
-  el.setAttribute('aria-label', noun === 'hp' ? 'Boss health ' + left + ' of ' + total : left + ' of ' + total + ' shields left');
+}
+
+// A fight in progress is kept on this device so a long one can be continued later.
+const SAVE_KEY = 'papt-bossfight-save-v1';
+function saveFight() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ bossKey, heroKey, subject, fightLen, st })); } catch (e) { /* too big or blocked: the fight still runs */ } }
+function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* nothing saved */ } paintResume(); }
+function loadSave() {
+  try {
+    const v = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+    return v && v.st && Array.isArray(v.st.rounds) && BOSSES[v.bossKey] && BOSSES[v.heroKey] && !v.st.done ? v : null;
+  } catch (e) { return null; }
+}
+function paintResume() {
+  const v = loadSave(), btn = $('resume');
+  btn.hidden = !v;
+  if (v) btn.textContent = 'Continue your fight with ' + BOSSES[v.bossKey].name + ': question ' + (v.st.round + 1) + ' of ' + v.st.total;
 }
 
 function startFight() {
   const boss = BOSSES[bossKey];
-  const n = fightLen, shields = n <= 5 ? 3 : Math.ceil(n / 2);
+  const n = fightLen, shields = shieldsFor(n);
   const tier = TIERS[boss.tier];
   st = { rounds: buildRounds(subject, n, boss.tier === 'boss' ? 'hard' : boss.tier), xpFirst: tier.first, xpClear: tier.clear, total: n, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
+  saveFight();
+  paintBattle(false);
+}
+
+function paintBattle(resumed) {
+  const boss = BOSSES[bossKey];
   $('bossImg').src = boss.face;
   $('bossImg').alt = boss.name;
   $('heroImg').src = BOSSES[heroKey].face;
   $('stage').classList.toggle('roster', Boolean(boss.roster));
   $('bossTitle').textContent = boss.name;
   $('taunt').textContent = boss.open;
-  $('fightXp').textContent = '0';
-  $('hp').classList.toggle('many', st.total > 5);
-  pips($('hp'), st.total, st.total, 'hp');
-  pips($('shields'), st.maxShields, st.maxShields, 'shields');
-  renderRound();
+  $('fightXp').textContent = String(st.xp);
+  pips($('hp'), st.total, st.hp, 'hp');
+  pips($('shields'), st.maxShields, st.shields, 'shields');
+  renderRound(resumed);
   show('battle', 'bossTitle');
 }
 
@@ -1061,11 +1131,12 @@ function setFeedback(kind, head, body) {
   if (body) f.appendChild(document.createTextNode(body));
 }
 
-function renderRound() {
+function renderRound(keepTries) {
   const r = st.rounds[st.round];
-  st.tries = 0;
+  if (!keepTries) st.tries = 0;
+  $('breakNote').hidden = !(st.round > 0 && st.round % 25 === 0 && st.tries === 0);
   stopSound();
-  $('round').textContent = 'Round ' + (st.round + 1) + ' of ' + st.total + ' · ' + r.skill;
+  $('round').textContent = 'Round ' + (st.round + 1) + ' of ' + st.total + ' · ' + (r.cls ? r.cls + ' · ' : '') + r.skill;
   $('prompt').textContent = r.q;
   $('eq').hidden = !r.eq;
   $('eq').textContent = r.eq || '';
@@ -1133,6 +1204,7 @@ function correct() {
   lockAnswers();
   $('fightXp').textContent = String(st.xp);
   pips($('hp'), st.total, st.hp, 'hp');
+  $('breakNote').hidden = true;
   $('taunt').textContent = st.hp === 0 ? boss.hit[2] : boss.hit[st.round % 2];
   playSound(st.hp === 0 ? 'win' : 'good');
   const stage = $('stage');
@@ -1167,13 +1239,24 @@ function wrong() {
   }
   const hint = r.hints[Math.min(st.tries, r.hints.length - 1)];
   st.tries++;
+  $('breakNote').hidden = true;
+  saveFight();
   setFeedback('bad', 'Shield down. Try again.', 'Hint: ' + hint);
 }
 
 $('next').addEventListener('click', () => {
   if (st.done) { endFight(); return; }
   st.round++;
+  saveFight();
   renderRound();
+});
+$('resume').addEventListener('click', () => {
+  const v = loadSave();
+  if (!v) { paintResume(); return; }
+  ({ subject, fightLen, st } = v);
+  chooseHero(v.heroKey); chooseBoss(v.bossKey);
+  paintBattle(true);
+  if (st.tries > 0) setFeedback('bad', 'Welcome back.', 'You already used a hint on this one. ' + st.rounds[st.round].hints[Math.min(st.tries - 1, st.rounds[st.round].hints.length - 1)]);
 });
 
 function row(dl, label, value, cls) {
@@ -1187,6 +1270,7 @@ function row(dl, label, value, cls) {
 
 function endFight() {
   const boss = BOSSES[bossKey];
+  clearSave();
   const bonus = st.won ? XP.boss : 0;
   const total = st.xp + bonus;
   totalXp += total;
@@ -1223,6 +1307,7 @@ paintTotal();
 paintSounds();
 chooseHero(heroKey);
 chooseBoss(bossKey);
+paintResume();
 { // a link like bossfight.html?boss=titan opens with that boss already picked
   const want = new URLSearchParams(location.search).get('boss');
   const card = want && document.querySelector('.boss-card[data-boss="' + (BOSSES[want] ? want : '') + '"]');
