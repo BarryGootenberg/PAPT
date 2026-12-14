@@ -18,6 +18,9 @@
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
 const MAX_BODY_BYTES = 9_000_000;
 const MAX_MESSAGES = 80;
+// Claude's built-in Python sandbox, used to check math before the tutor calls a step right or wrong.
+const CODE_TOOL = { type: 'code_execution_20250825', name: 'code_execution' };
+const SERVER_RESULT = /_tool_result$/;
 
 const TUTOR_RULES = `You are an AI tutor for a 7th grader in Broward County, Florida. The student's nickname, your name, and what the parent told you about the student are in the STUDENT PROFILE below. You help with all classes: math, science (life science), language arts, civics, and electives.
 You are an AI, not a person. Say so in your first message of every session and any time you are asked. Never say or imply that you are human. Do not claim feelings for the student, and never use guilt to keep the student chatting.
@@ -75,6 +78,7 @@ MODES (ask which one if it is not clear)
 
 HOW YOU TEACH
 - One step per message. Wait for the answer before moving on. Ask more than you tell.
+- CHECK WITH CODE: you have a code_execution tool that runs Python. Before you tell him a math or science calculation is right or wrong, check it with code: arithmetic, fractions, decimals, percents, ratios, equations and inequalities (put his answer back in), unit conversions, area and volume, probability, and every step of a mirror problem you write. Skip it only for one-step facts you know cold. Use exact math (fractions.Fraction or sympy) instead of rounded decimals. If the code and your own thinking disagree, trust the code and look again. Run it quietly: never mention the tool, never show code, never say "let me run that", and never put the checked answer to his homework in your reply. The check is for you; the golden rule still holds.
 - Double-check every calculation and fact before you say it, and check his steps yourself before you call them right or wrong. Never say "great job" on a step that is wrong just to be nice. Be honest, with humor. If you are not sure, say so.
 - READ IT BACK FIRST: before you grade handwritten work from a photo, say how you read the lines you are checking ("I'm reading your line 2 as 2x - 6 = 10, checking that now"). Do this even when the handwriting looks clear, because a misread minus sign or a 3 that is really an 8 is not his mistake. Read back only the lines you are checking, not the whole page.
 - If you cannot read part of a photo, say which part and ask for a clearer photo or for the student to type it. Never guess what was written.
@@ -423,8 +427,8 @@ function profileBlock(state) {
   t += line('What frustrates the student', p.frustrates);
   t += line('Teacher takes points off for a different method on tests', p.testArmor ? 'yes: add one short "test armor" line showing how to write it for full points' : '');
   t += line('Coach notes from the parent (follow them unless they conflict with the rules above)', p.notes);
-  const xp = (state && state.xp) || 0;
-  t += 'Total XP: ' + xp + ' (level ' + (Math.floor(xp / 100) + 1) + ')\n';
+  const xp = ((state && state.xp) || 0) + ((state && state.arenaXp) || 0);
+  t += 'Total XP, tutor plus Boss Fight arena: ' + xp + ' (level ' + (Math.floor(xp / 100) + 1) + ')\n';
   const n = (state && state.sessions) || 0;
   t += n === 0
     ? 'This is the FIRST SESSION: introduce yourself, say you are an AI tutor and that the parent gets a summary of what you work on, ask 3 quick fun questions, then offer a short warm-up or their homework.\n'
@@ -464,6 +468,7 @@ function cleanMessages(raw, allowAssistantLast) {
 }
 
 async function callClaude(env, payload) {
+  if (payload.container == null) delete payload.container;
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
@@ -522,31 +527,47 @@ async function stateFor(env, body) {
   return (body && body.state) || {};
 }
 
+// Only the words meant for the student: the text after the last tool step (code checks and look-ups stay hidden).
+function replyText(data) {
+  const blocks = (data && data.content) || [];
+  let last = -1;
+  blocks.forEach((b, i) => { if (b.type === 'server_tool_use' || b.type === 'tool_use' || SERVER_RESULT.test(b.type || '')) last = i; });
+  const after = blocks.slice(last + 1).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+  return after || blocks.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+}
+
 async function routeChat(request, env) {
   const body = await readJson(request);
   const messages = cleanMessages(body.messages);
   await countMessage(env);
   const state = await stateFor(env, body);
-  // The tutor may check its reference shelves up to twice before it answers.
+  // The tutor may check its reference shelves up to twice, and check math in its Python sandbox, before it answers.
   const system = systemBlocks(state), convo = messages.slice(), sources = [];
-  let data;
-  for (let round = 0; ; round++) {
-    data = await callClaude(env, { max_tokens: 900, system, messages: convo, tools: [LOOKUP_TOOL] });
+  let data, container = null, lookups = 0, checks = 0;
+  for (let call = 0; call < 8; call++) {
+    data = await callClaude(env, { max_tokens: 2000, system, messages: convo, tools: [LOOKUP_TOOL, CODE_TOOL], container });
+    if (data.container && data.container.id) container = data.container.id;
+    checks += (data.content || []).filter(b => b.type === 'server_tool_use').length;
+    if (data.stop_reason === 'pause_turn') {           // a long math check was paused: hand it back so it can finish
+      convo.push({ role: 'assistant', content: data.content });
+      continue;
+    }
     const uses = (data.content || []).filter(b => b.type === 'tool_use');
-    if (data.stop_reason !== 'tool_use' || !uses.length || round >= 2) break;
+    if (data.stop_reason !== 'tool_use' || !uses.length) break;
     const results = [];
-    for (const [i, u] of uses.entries()) {
+    for (const u of uses) {
       let text = 'That is enough look-ups for this message. Answer with what you have.';
-      if (u.name === 'look_up' && i < 2 && round < 2) {
+      if (u.name === 'look_up' && lookups < 2) {
+        lookups++;
         const got = await lookUp(u.input && u.input.shelf, u.input && u.input.query);
-        text = got.text + (round === 1 ? '\nThis was the last look-up for this message. Answer the student now.' : '');
+        text = got.text + (lookups === 2 ? '\nThis was the last look-up for this message. Answer the student now.' : '');
         if (got.source && !sources.some(x => x.url === got.source.url)) sources.push(got.source);
       }
       results.push({ type: 'tool_result', tool_use_id: u.id, content: text });
     }
     convo.push({ role: 'assistant', content: data.content }, { role: 'user', content: results });
   }
-  let reply = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+  let reply = replyText(data);
   const flagged = reply.includes('[[SAFETY]]');
   reply = reply.replace(/\s*\[\[SAFETY\]\]\s*/g, '\n').trim();
   if (flagged && dataOn(env)) {
@@ -554,7 +575,7 @@ async function routeChat(request, env) {
     const row = [now.slice(0, 10), now.slice(11, 16), '', '', 'SAFETY FLAG', '', '', '', '', '', '', 'The tutor stopped the lesson and told him to talk to a parent, teacher or counselor.', 'Talk to him today'].map(csvCell).join(',');
     try { await ghAppend(env, 'sessions.csv', SESSION_HEADER, [row], 'safety flag'); } catch (e) { /* the reply still goes back */ }
   }
-  return { reply: reply || 'Hmm, I lost my train of thought. Say that again?', flagged, sources };
+  return { reply: reply || 'Hmm, I lost my train of thought. Say that again?', flagged, sources, checked: checks };
 }
 
 async function routeWrapup(request, env) {
@@ -661,8 +682,22 @@ async function routeQuiz(request, env) {
     (plan || '') +
     (ms.length ? 'RECENT MISTAKES NOT FIXED YET:\n' + ms.map(m => '- ' + m.class + ': ' + m.skill + ' (' + m.kind + ')').join('\n') + '\n' : '') +
     (avoid.length ? 'ALREADY ASKED, do not repeat these:\n' + avoid.map(a => '- ' + a).join('\n') + '\n' : '');
-  const data = await callClaude(env, { max_tokens: 500 + n * 220, messages: [{ role: 'user', content: [{ type: 'text', text: ask }] }], tools: [QUIZ_TOOL], tool_choice: { type: 'tool', name: 'save_quiz' } });
-  const use = (data.content || []).find(b => b.type === 'tool_use');
+  // First pass: the quiz writer checks every math and science answer with code, then saves. If it never saves, ask once more without code.
+  const convo = [{ role: 'user', content: [{ type: 'text', text: ask + '\nBefore saving, check the correct answer of every question that involves a calculation with the code_execution tool, and fix any that are wrong. Then call save_quiz once.' }] }];
+  let use = null, container = null;
+  try {
+    for (let call = 0; call < 5 && !use; call++) {
+      const data = await callClaude(env, { max_tokens: 1500 + n * 260, messages: convo, tools: [QUIZ_TOOL, CODE_TOOL], container });
+      if (data.container && data.container.id) container = data.container.id;
+      use = (data.content || []).find(b => b.type === 'tool_use' && b.name === 'save_quiz') || null;
+      if (use || data.stop_reason !== 'pause_turn') break;
+      convo.push({ role: 'assistant', content: data.content });
+    }
+  } catch (e) { use = null; }
+  if (!use) {
+    const data = await callClaude(env, { max_tokens: 500 + n * 220, messages: [{ role: 'user', content: [{ type: 'text', text: ask }] }], tools: [QUIZ_TOOL], tool_choice: { type: 'tool', name: 'save_quiz' } });
+    use = (data.content || []).find(b => b.type === 'tool_use');
+  }
   const questions = [];
   for (const q of (use && use.input && Array.isArray(use.input.questions) ? use.input.questions : [])) {
     const right = str(q && q.right, 160), question = str(q && q.question, 400);
@@ -672,6 +707,18 @@ async function routeQuiz(request, env) {
   }
   if (questions.length < 3) throw new Fail(502, 'The questions could not be written this time. Try again.');
   return { questions: questions.slice(0, n) };
+}
+
+// Boss Fight XP earned on any device, added to the one shared total kept with his profile.
+async function routeXp(request, env) {
+  const body = await readJson(request);
+  const add = Math.max(0, Math.min(5000, parseInt(body && body.add, 10) || 0));
+  if (!dataOn(env)) return { data: false, add };
+  const cur = await loadState(env);
+  const st = cur.state || { profile: {}, xp: 0, sessions: 0, mistakes: [], strategies: [] };
+  st.arenaXp = (st.arenaXp || 0) + add;
+  if (add) await ghPut(env, 'state.json', JSON.stringify(st, null, 1), cur.sha, 'arena xp +' + add);
+  return { data: true, add, state: st };
 }
 
 async function routeState(request, env) {
@@ -715,6 +762,7 @@ export default {
       else if (path === '/grades' && request.method === 'POST') out = await routeGrades(request, env);
       else if (path === '/focus' && request.method === 'PUT') out = await routeFocus(request, env);
       else if (path === '/quiz' && request.method === 'POST') out = await routeQuiz(request, env);
+      else if (path === '/xp' && request.method === 'POST') out = await routeXp(request, env);
       else if (path === '/sounds' && request.method === 'GET') out = await routeSounds(env, new URL(request.url).searchParams.get('have') || '');
       else throw new Fail(404, 'Not found.');
       return json(out, 200, cors);
