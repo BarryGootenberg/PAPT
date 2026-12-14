@@ -68,35 +68,40 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .ghost.sm{padding:6px 10px;font-size:14px}
 </style>
 <section id="s-start">
-  <h2 id="h-boss">Pick your boss</h2>
-  <div class="bosses" role="radiogroup" aria-labelledby="h-boss">
-    <button class="boss-card" type="button" role="radio" aria-checked="true" data-boss="empress">
-      <img src="art/empress.webp" alt="" width="680" height="540">
-      <span class="boss-name">Shadow Empress</span>
-      <span class="boss-tag">Ice and shadow in the Library Arena</span>
-    </button>
-    <button class="boss-card" type="button" role="radio" aria-checked="false" data-boss="titan">
-      <img src="art/titan.webp" alt="" width="680" height="522">
-      <span class="boss-name">Glitch Titan</span>
-      <span class="boss-tag">System error: unstoppable</span>
-    </button>
+  <div class="col-a">
+    <h2 id="h-hero">Choose your fighter</h2>
+    <div class="heroes" id="heroes" role="radiogroup" aria-labelledby="h-hero"></div>
+    <h2 id="h-boss">Choose your opponent</h2>
+    <p class="note">Each opponent has a level. Easy opponents ask easier questions, hard ones ask harder questions and give more XP.</p>
+    <div class="bosses" id="bosses" role="radiogroup" aria-labelledby="h-boss"></div>
   </div>
-  <h2 id="h-class">Pick your class</h2>
-  <div class="chips" role="radiogroup" aria-labelledby="h-class">
-    <button class="chip" type="button" role="radio" aria-checked="true" data-subject="math">Math</button>
-    <button class="chip" type="button" role="radio" aria-checked="false" data-subject="science">Science</button>
-    <button class="chip" type="button" role="radio" aria-checked="false" data-subject="ela">Language Arts</button>
-    <button class="chip" type="button" role="radio" aria-checked="false" data-subject="civics">Civics</button>
-  </div>
-  <h2 id="h-len">Pick your fight</h2>
-  <div class="chips" role="radiogroup" aria-labelledby="h-len">
-    <button class="chip" type="button" role="radio" aria-checked="true" data-len="3">Quick fight · 3 questions</button>
-    <button class="chip" type="button" role="radio" aria-checked="false" data-len="5">Big fight · 5 questions</button>
-    <button class="chip" type="button" role="radio" aria-checked="false" data-len="10">Boss rush · 10 questions</button>
-  </div>
-  <button class="cta" type="button" id="enter">Enter the arena · 3 questions</button>
-  <p class="note">New questions every fight, and they get harder as you go. You get a grade at the end.</p>
-  <details class="sound">
+  <div class="col-b">
+    <h2 id="h-class">Pick your class</h2>
+    <div class="chips" role="radiogroup" aria-labelledby="h-class">
+      <button class="chip" type="button" role="radio" aria-checked="true" data-subject="math">Math</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="science">Science</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="ela">Language Arts</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="civics">Civics</button>
+      <span class="chip-label">Electives</span>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="spanish">Spanish</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="hebrew">Hebrew</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="pe">PE</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="music">Music</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="law">Law Studies</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="cs">Computer Science</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="art">Art</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="health">Health and Safety</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="money">Money Smarts</button>
+    </div>
+    <h2 id="h-len">Pick your fight</h2>
+    <div class="chips" role="radiogroup" aria-labelledby="h-len">
+      <button class="chip" type="button" role="radio" aria-checked="true" data-len="3">Quick fight · 3 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-len="5">Big fight · 5 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-len="10">Boss rush · 10 questions</button>
+    </div>
+    <button class="cta" type="button" id="enter">Enter the arena</button>
+    <p class="note">New questions every fight. You get a grade at the end.</p>
+    <details class="sound">
     <summary>Sounds</summary>
     <label class="srow"><input type="checkbox" id="soundOn" checked> Play sounds</label>
     <div class="srow"><span>Right answer:</span> <b id="goodName">Built-in</b>
@@ -114,6 +119,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     <input type="file" id="soundFile" accept="audio/*" hidden>
     <p class="note" id="soundNote">A sound file you pick stays on this device only. It is not uploaded anywhere.</p>
   </details>
+  </div>
 </section>
 
 <style>
@@ -124,6 +130,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 <section id="s-intro" hidden>
   <h2 id="introTitle" tabindex="-1">The boss appears</h2>
   <img id="introImg" class="page" alt="" width="784" height="1168">
+  <div class="vs" id="introVs" hidden></div>
   <p class="taunt-big" id="introTaunt"></p>
   <p class="intro-info" id="introInfo"></p>
   <div class="bar">
@@ -218,6 +225,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <p class="endline" id="endLine"></p>
   <dl class="score" id="score"></dl>
   <img id="endImg" class="page" alt="" width="784" height="1168">
+  <div class="vs won" id="endVs" hidden></div>
   <div class="bar">
     <button class="ghost" type="button" id="change">Change boss</button>
     <button class="cta" type="button" id="again">Fight again</button>
@@ -226,10 +234,34 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 
 </main>
 <style>
+.col-a,.col-b{display:flex;flex-direction:column;gap:16px;min-width:0}
+.heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.hero-card{display:flex;flex-direction:column;padding:0;background:var(--panel);border:3px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.hero-card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 18%}
+.hero-card span{padding:4px 2px 6px;text-align:center;font:400 15px/1.1 var(--display);letter-spacing:.04em}
+.hero-card[aria-checked="true"]{border-color:var(--accent);box-shadow:4px 4px 0 var(--accent);transform:translate(-2px,-2px)}
+.bosses{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.boss-card{position:relative}
+.boss-card img{aspect-ratio:1;object-position:50% 18%}
+.boss-name{font-size:19px}
+.boss-tag{font-size:12px}
+.tier{position:absolute;top:6px;left:6px;padding:1px 9px!important;border:2px solid #000;border-radius:999px;font:700 12px/1.5 var(--body);color:#111;background:#5fe3a1}
+.tier-medium{background:#f5c542}.tier-hard{background:#ff7d8c}.tier-boss{background:#b06bff;color:#fff}
+@media (max-width:599px){.boss-tag{display:none}.boss-name{padding-bottom:2px}}
+.chip-label{flex-basis:100%;margin-top:4px;font-size:13px;font-weight:500;color:var(--muted)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.vs figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.vs img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 18%;border:3px solid #000;border-radius:10px;box-shadow:5px 5px 0 #000}
+.vs figcaption{font:400 clamp(18px,4.5vw,26px)/1 var(--display);letter-spacing:.04em;text-align:center}
+.vs .mid{font:400 clamp(34px,10vw,64px)/1 var(--display);color:var(--accent);text-shadow:3px 3px 0 #000}
+.vs.won .lose img{filter:grayscale(1) brightness(.55)}
+.stage.roster{background:#000 url(art/bg-arena.webp) center/cover}
+.stage.roster img{object-fit:contain;padding:8px 8px 44px}
 /* Whole-screen look. Phone: one column. From 1000px: the art takes one side and the action the other. */
 html{background:var(--bg)}
 body{min-height:100dvh;background:none}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(art/bg-empress.webp) center/cover no-repeat,var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(art/bg-arena.webp) center/cover no-repeat,var(--bg)}
+:root[data-boss="empress"] body::before{background-image:url(art/bg-empress.webp)}
 :root[data-boss="titan"] body::before{background-image:url(art/bg-titan.webp)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(circle,rgba(255,255,255,.07) 1.5px,transparent 1.6px) 0 0/22px 22px,
@@ -257,21 +289,29 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .note,.intro-info{font-size:clamp(14px,calc(var(--u)*.9),27px);max-width:62ch}
   .sound{font-size:clamp(15px,calc(var(--u)*.9),27px)}
 
-  #s-start{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr);column-gap:calc(var(--u)*3.2);row-gap:calc(var(--u)*1);align-items:start}
+  #s-start{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);column-gap:calc(var(--u)*3);align-items:start}
   #s-start[hidden]{display:none}
-  #s-start > *{grid-column:2}
-  #s-start > #h-boss{grid-column:1;grid-row:1}
-  #s-start > .bosses{grid-column:1;grid-row:2 / span 9;gap:calc(var(--u)*1.5)}
-  .boss-card{border-width:4px;border-radius:14px;gap:.3em;padding-bottom:.8em}
-  .boss-card img{aspect-ratio:auto;height:min(calc(100dvh - var(--u)*23),42vw)}
-  .boss-card span{padding:0 calc(var(--u)*.9)}
-  .boss-name{font-size:clamp(26px,calc(var(--u)*2.4),74px)}
-  .boss-tag{font-size:clamp(14px,calc(var(--u)*1),30px)}
-  .boss-card[aria-checked="true"]{box-shadow:10px 10px 0 var(--accent);transform:translate(-4px,-4px)}
+  .col-a,.col-b{gap:calc(var(--u)*1)}
+  .heroes{grid-template-columns:repeat(auto-fill,minmax(calc(var(--u)*5.6),1fr));gap:calc(var(--u)*.6)}
+  .hero-card{border-width:4px;border-radius:12px}
+  .hero-card span{font-size:clamp(15px,calc(var(--u)*1.05),32px);padding:.25em .1em .35em}
+  .bosses{grid-template-columns:repeat(auto-fill,minmax(calc(var(--u)*8.4),1fr));gap:calc(var(--u)*.8)}
+  .boss-card{border-width:4px;border-radius:14px;gap:.15em;padding-bottom:.5em}
+  .boss-card span{padding:0 calc(var(--u)*.6)}
+  .boss-name{font-size:clamp(19px,calc(var(--u)*1.45),44px)}
+  .boss-tag{font-size:clamp(12px,calc(var(--u)*.7),21px)}
+  .tier{font-size:clamp(12px,calc(var(--u)*.7),21px);top:calc(var(--u)*.4);left:calc(var(--u)*.4)}
+  .chip-label{font-size:clamp(13px,calc(var(--u)*.8),24px)}
+  .boss-card[aria-checked="true"]{box-shadow:7px 7px 0 var(--accent);transform:translate(-3px,-3px)}
 
   #s-intro,#s-end{display:grid;grid-template-columns:auto minmax(340px,calc(var(--u)*46));justify-content:center;column-gap:calc(var(--u)*3.2);row-gap:calc(var(--u)*1.2);align-content:center;align-items:start;min-height:calc(100dvh - var(--u)*13)}
   #s-intro[hidden],#s-end[hidden]{display:none}
   #s-intro > *,#s-end > *{grid-column:2}
+  #s-intro > .vs,#s-end > .vs{grid-column:1;grid-row:1 / span 6;width:min(48vw,calc(var(--u)*44));gap:calc(var(--u)*1.2)}
+  .vs img{border-width:4px;box-shadow:8px 8px 0 #000}
+  .vs figcaption{font-size:clamp(24px,calc(var(--u)*2.2),68px)}
+  .vs .mid{font-size:clamp(48px,calc(var(--u)*5),150px)}
+  .stage.roster img{padding:calc(var(--u)*1.5) calc(var(--u)*1.5) calc(var(--u)*6.5)}
   #s-intro > .page,#s-end > .page{grid-column:1;grid-row:1 / span 6;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - var(--u)*12);border-width:4px}
   #s-intro > h2,#s-end > .banner{font-size:clamp(40px,calc(var(--u)*4),124px)}
   #s-end > .banner,.taunt-big{justify-self:start}
@@ -336,7 +376,33 @@ const BOSSES = {
   }
 };
 
-// Every fight builds three new rounds: easy, medium, hard.
+// The fighters. The student picks one to be, and fights any of the others. Each opponent has a level.
+const TIERS = {
+  easy: { label: 'Easy', first: 10, clear: 5 },
+  medium: { label: 'Medium', first: 15, clear: 10 },
+  hard: { label: 'Hard', first: 20, clear: 15 },
+  boss: { label: 'Boss', first: 20, clear: 15 },
+};
+const TALK = {
+  easy: { open: 'Ready for a friendly match?', hit: ['Nice one!', 'Whoa, you are good.', 'You got me. Good game!'], miss: ['Blocked! Try again.', 'So close.', 'One more miss and I win.'] },
+  medium: { open: 'Show me what you know.', hit: ['Solid hit.', 'You are making me work.', 'I am out. Well fought!'], miss: ['Not this time.', 'I saw that coming.', 'My guard is still up.'] },
+  hard: { open: 'You will need your very best.', hit: ['That actually hurt.', 'Nobody lands that on me.', 'Beaten. I did not expect that.'], miss: ['Too slow.', 'Is that all?', 'You are running out of shields.'] },
+};
+const FIGHTERS = [
+  ['hana', 'Hana', 'easy', 'Quick fists, quicker smile'], ['lily', 'Lily', 'easy', 'Never skips practice'], ['koa', 'Koa', 'easy', 'The shield that grins'],
+  ['ember', 'Ember', 'easy', 'Fights beside her fire pup'], ['tala', 'Tala', 'easy', 'Calm, steady, ready'], ['pip', 'Pip', 'easy', 'Small and fearless'],
+  ['kenzo', 'Kenzo', 'medium', 'The young samurai'], ['maya', 'Maya', 'medium', 'Rider of the tide'], ['ivy', 'Ivy', 'medium', 'Never misses a shot'],
+  ['suri', 'Suri', 'medium', 'Twin daggers, one goal'], ['dax', 'Dax', 'medium', 'The patient blade'], ['jett', 'Jett', 'medium', 'Cool under pressure'],
+  ['yuki', 'Yuki', 'hard', 'Ice on her sword'], ['shade', 'Shade', 'hard', 'The storm ninja'], ['brick', 'Brick', 'hard', 'Iron gauntlets'],
+  ['kitsu', 'Kitsu', 'hard', 'The fox-fire mask'], ['volt', 'Volt', 'hard', 'Lightning in his hands'],
+];
+for (const [id, name, tier, tag] of FIGHTERS) {
+  BOSSES[id] = Object.assign({ name, tier, tag, roster: true, face: 'art/c-' + id + '.webp', escaped: name + ' bowed and left the arena.' }, TALK[tier]);
+}
+Object.assign(BOSSES.empress, { tier: 'boss', tag: 'Ice and shadow in the Library Arena' });
+Object.assign(BOSSES.titan, { tier: 'boss', tag: 'System error: unstoppable' });
+
+// Every fight builds new rounds for the opponent's level.
 // Math rounds are made with fresh numbers each time. The other classes draw from a pool,
 // skip questions used in the last few fights, and shuffle the answer order.
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -498,19 +564,296 @@ const POOL = {
       ['Amendments', 'Which amendment guarantees equal protection of the laws?', '14th Amendment', '13th Amendment', '15th Amendment', '19th Amendment', 'The 13th ended slavery. The 15th and 19th are about voting. This one made former slaves citizens too.'],
     ],
   ],
+  spanish: [
+    [
+      ['Greetings', 'What does "Buenos días" mean?', 'Good morning', 'Good night', 'Goodbye', 'Thank you', 'You say it when the day starts.'],
+      ['Numbers', 'What number is "siete"?', '7', '6', '17', '70', 'It comes after seis.'],
+      ['Colors', 'What color is "rojo"?', 'Red', 'Blue', 'Green', 'Yellow', 'Think of a stop sign or a rose.'],
+      ['Family', 'What does "hermana" mean?', 'Sister', 'Mother', 'Aunt', 'Grandmother', '"Hermano" is brother. The -a ending makes it a girl.'],
+      ['Days', 'Which day is "lunes"?', 'Monday', 'Sunday', 'Tuesday', 'Friday', '"Luna" means moon, and this is the moon\'s day.'],
+      ['Polite words', 'How do you say "thank you" in Spanish?', 'Gracias', 'Por favor', 'De nada', 'Lo siento', '"De nada" is what you answer back.'],
+      ['School words', 'What is "el libro"?', 'The book', 'The pencil', 'The desk', 'The backpack', 'A library is full of them, and the two words look alike.'],
+      ['Animals', 'What is "el perro"?', 'The dog', 'The cat', 'The bird', 'The horse', 'It barks.'],
+    ],
+    [
+      ['Ser and estar', 'Pick the right word: "Yo ___ de Florida."', 'soy', 'estoy', 'es', 'eres', 'Where you are from is permanent, so use ser. Then match it to "yo".'],
+      ['-ar verbs', 'Pick the right form: "Nosotros ___ español." (hablar)', 'hablamos', 'hablo', 'hablan', 'hablas', 'The "nosotros" ending for -ar verbs is -amos.'],
+      ['Gender agreement', 'Which phrase is correct?', 'la casa blanca', 'el casa blanca', 'la casa blanco', 'el casa blanco', '"Casa" is feminine, so the article and the color both need the feminine form.'],
+      ['Questions', 'What does "¿Cómo te llamas?" mean?', 'What is your name?', 'How are you?', 'Where do you live?', 'How old are you?', '"Llamar" means to call. Literally: what do you call yourself?'],
+      ['Telling time', 'What time is "Son las tres y media"?', '3:30', '3:15', '2:30', '3:45', '"Media" means half.'],
+      ['Likes', 'What does "Me gusta el fútbol" mean?', 'I like soccer', 'I play soccer', 'I watch football', 'He likes soccer', '"Me gusta" literally means "it pleases me".'],
+      ['Plurals', 'What is the plural of "el lápiz"?', 'los lápices', 'los lápizes', 'las lápices', 'el lápizs', 'Words ending in z change the z to c before adding -es. The word is masculine.'],
+      ['Tener', 'How do you say "I am 13 years old"?', 'Tengo trece años', 'Soy trece años', 'Estoy trece años', 'Tengo tres años', 'Spanish uses "to have" for age: you HAVE years.'],
+    ],
+    [
+      ['Ser and estar', 'Pick the right word: "Mi mamá ___ cansada hoy."', 'está', 'es', 'son', 'estoy', 'Tired is how she feels right now, not who she is.'],
+      ['Stem-changing verbs', 'Pick the right form: "Yo ___ jugar." (querer)', 'quiero', 'quero', 'quiere', 'queremos', 'In querer the e changes to ie, except for nosotros.'],
+      ['Past tense', 'Which sentence is in the past tense?', 'Ayer comí pizza.', 'Hoy como pizza.', 'Mañana voy a comer pizza.', 'Siempre como pizza.', 'Look for the word that means yesterday.'],
+      ['Ir + a', 'What does "Voy a estudiar" mean?', 'I am going to study', 'I studied', 'I am studying now', 'I have to study', '"Ir a" plus a verb talks about the near future.'],
+      ['Possessives', 'How do you say "our school"?', 'nuestra escuela', 'nuestro escuela', 'su escuela', 'mi escuela', '"Escuela" is feminine, and "our" has to match it.'],
+      ['Comparisons', 'What does "Ana es más alta que Luis" mean?', 'Ana is taller than Luis', 'Ana is as tall as Luis', 'Luis is taller than Ana', 'Ana is the tallest', '"Más ... que" means "more ... than".'],
+      ['Reflexive verbs', 'Pick the right form: "Yo ___ a las siete." (levantarse)', 'me levanto', 'se levanta', 'me levanta', 'te levantas', 'The pronoun and the verb ending both have to match "yo".'],
+      ['Direct objects', 'Replace the noun. "Tengo el libro." becomes "___ tengo."', 'Lo', 'La', 'Le', 'Los', '"El libro" is masculine and singular.'],
+    ],
+  ],
+  hebrew: [
+    [
+      ['Greetings', 'What does "שלום" (shalom) mean?', 'Hello, goodbye and peace', 'Thank you', 'Please', 'Good night', 'You can say it when you arrive and when you leave.'],
+      ['Polite words', 'What does "תודה" (toda) mean?', 'Thank you', 'Please', 'Sorry', 'Welcome', 'You say it when someone gives you something.'],
+      ['The alphabet', 'What is the first letter of the Hebrew alphabet?', 'א (alef)', 'ב (bet)', 'ת (tav)', 'ש (shin)', 'The alphabet is named after its first two letters.'],
+      ['Reading', 'Which way is Hebrew written and read?', 'Right to left', 'Left to right', 'Top to bottom', 'Bottom to top', 'It is the opposite of English.'],
+      ['Family', 'What does "אמא" (ima) mean?', 'Mom', 'Dad', 'Sister', 'Grandma', '"Aba" is dad.'],
+      ['Animals', 'What is a "כלב" (kelev)?', 'A dog', 'A cat', 'A horse', 'A fish', 'It barks.'],
+      ['Numbers', 'What number is "שלוש" (shalosh)?', '3', '2', '4', '6', 'It comes after shtayim.'],
+      ['Greetings', 'What does "בוקר טוב" (boker tov) mean?', 'Good morning', 'Good night', 'Good luck', 'Goodbye', '"Tov" means good. "Boker" is the start of the day.'],
+    ],
+    [
+      ['The alphabet', 'How many letters are in the Hebrew alphabet?', '22', '26', '24', '18', 'It is four fewer than English.'],
+      ['Questions', 'What does "מה שלומך?" (ma shlomcha?) mean?', 'How are you?', 'What is your name?', 'Where are you from?', 'How old are you?', 'It has the word "shalom" hiding inside it.'],
+      ['Gender', '"ילד" (yeled) is a boy. What is a girl?', 'ילדה (yalda)', 'ילדים (yeladim)', 'ילדות (yeladot)', 'אישה (isha)', 'Many feminine words add an "-a" sound at the end.'],
+      ['Plurals', 'What is the plural of "ספר" (sefer, book)?', 'ספרים (sfarim)', 'ספרות (sfarot)', 'ספרה (sifra)', 'ספרי (sifri)', 'Most masculine nouns take the ending -im.'],
+      ['Opposites', '"גדול" (gadol) means big. What does "קטן" (katan) mean?', 'Small', 'Tall', 'Fast', 'Heavy', 'It is the opposite of big.'],
+      ['Days', 'What day is "יום ראשון" (yom rishon)?', 'Sunday', 'Monday', 'Saturday', 'Friday', '"Rishon" means first. Which day starts the week in Israel?'],
+      ['Pronouns', 'What does "אני" (ani) mean?', 'I', 'You', 'He', 'We', 'You use it to talk about yourself.'],
+      ['Everyday words', 'What is "מים" (mayim)?', 'Water', 'Bread', 'Milk', 'Juice', 'You drink it, and it comes from the tap.'],
+    ],
+    [
+      ['Final letters', 'How many Hebrew letters change shape at the end of a word?', '5', '2', '3', '7', 'They are the final forms of kaf, mem, nun, pe and tsadi.'],
+      ['Verbs', 'How does a boy say "I love"?', 'אני אוהב (ani ohev)', 'אני אוהבת (ani ohevet)', 'אתה אוהב (ata ohev)', 'הוא אוהב (hu ohev)', 'Start with the word for "I". The feminine form adds an "-et" sound.'],
+      ['Pronouns', 'Which word means "you" when talking to a girl?', 'את (at)', 'אתה (ata)', 'היא (hi)', 'אנחנו (anachnu)', 'The masculine form has one more syllable.'],
+      ['Adjectives', 'How do you say "a good book"?', 'ספר טוב (sefer tov)', 'טוב ספר (tov sefer)', 'ספר טובה (sefer tova)', 'ספרים טוב (sfarim tov)', 'In Hebrew the describing word comes after the noun, and it matches the noun.'],
+      ['The word "the"', 'How do you say "the house"?', 'הבית (habayit)', 'בית ה (bayit ha)', 'את בית (et bayit)', 'של בית (shel bayit)', '"The" is a single letter stuck to the front of the word.'],
+      ['Possession', 'What does "הספר שלי" (hasefer sheli) mean?', 'My book', 'Your book', 'The book is good', 'A book for me', '"Shel" shows belonging, and the ending "-i" points back to me.'],
+      ['Vowels', 'What are the dots and dashes under Hebrew letters called?', 'Nikud', 'Sofit', 'Shoresh', 'Alef-bet', 'They show the vowel sounds, and most books for adults leave them out.'],
+      ['Word roots', 'Most Hebrew words are built from a root. How many letters does a root usually have?', '3', '1', '5', '7', 'Think of K-T-V for writing: katav, michtav, ktiva.'],
+    ],
+  ],
+  pe: [
+    [
+      ['Warm-ups', 'Why do you warm up before exercise?', 'To get your muscles ready and lower the chance of injury', 'To get tired faster', 'To cool your body down', 'To skip stretching later', 'Cold muscles are stiff muscles.'],
+      ['Fitness', 'Which activity is best for cardio (heart and lungs)?', 'Running', 'Stretching', 'Arm wrestling', 'Balancing on one foot', 'Pick the one that keeps your heart rate up for a long time.'],
+      ['Soccer', 'How many players does a soccer team have on the field?', '11', '9', '5', '7', 'That includes the goalkeeper.'],
+      ['Basketball', 'How many points is a regular shot from inside the arc?', '2', '1', '3', '4', 'It is worth more than a free throw and less than a long shot.'],
+      ['Hydration', 'What is the best drink during a long practice?', 'Water', 'Soda', 'An energy drink', 'A milkshake', 'Your body is mostly made of it.'],
+      ['The body', 'What does your heart do when you exercise harder?', 'It beats faster', 'It beats slower', 'It stops for a moment', 'Nothing changes', 'Your muscles need more oxygen, and blood carries it.'],
+      ['Sportsmanship', 'Which is good sportsmanship?', 'Shaking hands after the game, win or lose', 'Arguing with the referee', 'Blaming a teammate', 'Quitting when you are behind', 'How would you want the other team to treat you?'],
+      ['Flexibility', 'Which activity builds flexibility?', 'Stretching', 'Sprinting', 'Push-ups', 'Jumping rope', 'Flexibility is how far your joints and muscles can move.'],
+    ],
+    [
+      ['Components of fitness', 'Holding a plank for 60 seconds tests which part of fitness?', 'Muscular endurance', 'Flexibility', 'Speed', 'Reaction time', 'It is about how LONG a muscle can keep working.'],
+      ['Heart rate', 'Where is a good place to feel your pulse?', 'On your wrist or neck', 'On your elbow', 'On your knee', 'On your shoulder', 'You need a spot where an artery runs close to the skin.'],
+      ['The FITT principle', 'In FITT, F is frequency and I is intensity. What does the first T stand for?', 'Time', 'Team', 'Tempo', 'Training', 'This one is about how long you exercise.'],
+      ['Cool-downs', 'Why do you cool down after hard exercise?', 'To bring your heart rate down slowly', 'To build more muscle', 'To burn extra energy', 'To warm up for the next day', 'Stopping suddenly can make you dizzy.'],
+      ['Volleyball', 'How many hits can a team use before the ball must go over the net?', '3', '2', '4', '1', 'Think bump, set, spike.'],
+      ['Aerobic and anaerobic', 'Which is an anaerobic activity?', 'A 50-meter sprint', 'A 2-mile jog', 'A long bike ride', 'Swimming laps for 20 minutes', 'Anaerobic means short and all-out.'],
+      ['Muscles', 'Which muscles do push-ups work the most?', 'Chest and arms', 'Calves', 'Hamstrings', 'Neck', 'Notice which muscles burn when you push the floor away.'],
+      ['Skills', 'Dribbling a basketball without looking at it mostly improves your...', 'Coordination', 'Flexibility', 'Body composition', 'Muscular strength', 'Hands and eyes have to work together.'],
+    ],
+    [
+      ['Target heart rate', 'A quick estimate of maximum heart rate is 220 minus your age. What is it for a 13-year-old?', '207', '233', '193', '220', 'Subtract 13 from 220.'],
+      ['Training principles', 'What does the overload principle say?', 'To improve, you must do a bit more than your body is used to', 'Rest is more important than exercise', 'Always train until it hurts', 'Do the same workout forever', 'Muscles adapt when the challenge grows a little at a time.'],
+      ['Training principles', 'A swimmer trains by swimming, not by cycling. Which principle is this?', 'Specificity', 'Overload', 'Reversibility', 'Variety', 'You get better at exactly what you practice.'],
+      ['Components of fitness', 'The sit-and-reach test measures...', 'Flexibility', 'Cardio endurance', 'Muscular strength', 'Agility', 'It checks how far your hamstrings and lower back let you bend.'],
+      ['Skill-related fitness', 'Changing direction quickly while staying in control is called...', 'Agility', 'Power', 'Balance', 'Endurance', 'Think of a running back dodging tacklers.'],
+      ['Injuries', 'For a sprained ankle, what does the R in R.I.C.E. stand for?', 'Rest', 'Run', 'Rotate', 'Rub', 'The other three are ice, compression and elevation.'],
+      ['Energy', 'Which nutrient is the body\'s main quick source of energy for exercise?', 'Carbohydrates', 'Vitamins', 'Water', 'Fiber', 'Bread, rice, fruit and pasta are full of them.'],
+      ['Strategy', 'In basketball, what is a zone defense?', 'Each defender guards an area of the court', 'Each defender guards one player', 'Everyone guards the ball', 'Nobody guards the paint', 'The name tells you what each player is responsible for.'],
+    ],
+  ],
+  music: [
+    [
+      ['The staff', 'How many lines does a music staff have?', '5', '4', '6', '7', 'Count the fingers on one hand.'],
+      ['Note values', 'How many beats does a whole note get in 4/4 time?', '4', '1', '2', '8', 'It fills a whole measure.'],
+      ['Dynamics', 'What does "forte" mean?', 'Loud', 'Soft', 'Fast', 'Slow', 'A fort is strong. So is this sound.'],
+      ['Tempo', 'What does tempo mean?', 'The speed of the music', 'How loud the music is', 'How high the notes are', 'The words of a song', 'A metronome keeps it steady.'],
+      ['Instruments', 'Which instrument is in the brass family?', 'Trumpet', 'Flute', 'Violin', 'Snare drum', 'You buzz your lips into a metal mouthpiece.'],
+      ['Instruments', 'Which family does the violin belong to?', 'Strings', 'Woodwinds', 'Brass', 'Percussion', 'Look at what vibrates to make the sound.'],
+      ['Rhythm', 'How many beats does a quarter note get in 4/4 time?', '1', '2', '4', 'Half a beat', 'Four of them fill one measure.'],
+      ['Pitch', 'A note that sounds higher has a higher...', 'Pitch', 'Tempo', 'Volume', 'Rhythm', 'It is how high or low a sound is.'],
+    ],
+    [
+      ['Treble clef', 'What are the notes in the spaces of the treble clef, bottom to top?', 'F A C E', 'E G B D', 'A C E G', 'G B D F', 'They spell a word.'],
+      ['Treble clef', 'What are the notes on the lines of the treble clef, bottom to top?', 'E G B D F', 'F A C E G', 'G B D F A', 'A C E G B', 'Every Good Boy Does Fine.'],
+      ['Dynamics', 'What does "crescendo" mean?', 'Gradually get louder', 'Gradually get softer', 'Suddenly stop', 'Play faster', 'The symbol looks like a mouth opening wider.'],
+      ['Tempo words', 'Which tempo word means fast?', 'Allegro', 'Adagio', 'Largo', 'Lento', 'It is the lively one. The other three all mean slow.'],
+      ['Time signatures', 'In 3/4 time, how many beats are in each measure?', '3', '4', '2', '6', 'Look at the top number. A waltz uses it.'],
+      ['Accidentals', 'What does a sharp (♯) do to a note?', 'Raises it a half step', 'Lowers it a half step', 'Makes it louder', 'Doubles its length', 'A flat does the opposite.'],
+      ['Rests', 'What does a rest tell you to do?', 'Stay silent for that many beats', 'Play louder', 'Repeat the measure', 'Slow down', 'Music needs silence too.'],
+      ['Note values', 'How many eighth notes equal one quarter note?', '2', '4', '8', '1', 'An eighth note is half a beat.'],
+    ],
+    [
+      ['Scales', 'How many sharps or flats are in the C major scale?', 'None', '1 sharp', '2 sharps', '1 flat', 'On a piano it uses only the white keys.'],
+      ['Scales', 'What is the pattern of whole and half steps in a major scale?', 'W W H W W W H', 'W H W W H W W', 'W W W H W W H', 'H W W H W W W', 'The half steps come after the 3rd and 7th notes.'],
+      ['Chords', 'Which notes make a C major chord?', 'C E G', 'C D E', 'C F A', 'C E A', 'Start on C and skip every other white key.'],
+      ['Intervals', 'What is the distance from C up to the next C called?', 'An octave', 'A fifth', 'A third', 'A unison', '"Oct" means eight.'],
+      ['Key signatures', 'A key signature with one sharp (F♯) is which major key?', 'G major', 'D major', 'F major', 'C major', 'The key is one half step above the last sharp.'],
+      ['Note values', 'How many beats does a dotted half note get in 4/4 time?', '3', '2', '4', '2 and a half', 'A dot adds half of the note\'s value.'],
+      ['Clefs', 'Which clef do low instruments like the tuba and bass guitar usually read?', 'Bass clef', 'Treble clef', 'Alto clef', 'No clef', 'Its name matches the low sounds it shows.'],
+      ['Tempo words', 'What does "ritardando" tell you to do?', 'Gradually slow down', 'Gradually speed up', 'Play very loudly', 'Repeat from the start', 'It usually shows up near the end of a piece, like a car rolling to a stop.'],
+    ],
+  ],
+  law: [
+    [
+      ['Courtroom roles', 'Who is in charge of the courtroom and makes sure the rules are followed?', 'The judge', 'The jury', 'The bailiff', 'The witness', 'This person wears a robe and sits at the bench.'],
+      ['Courtroom roles', 'What does a jury do?', 'Decides the facts and reaches a verdict', 'Writes the laws', 'Arrests suspects', 'Defends the accused', 'It is a group of ordinary citizens.'],
+      ['Kinds of law', 'What is a law?', 'A rule made by the government that everyone must follow', 'A suggestion from a teacher', 'A family rule', 'A promise between friends', 'Breaking one can lead to a penalty.'],
+      ['Courtroom roles', 'In a criminal trial, who is the defendant?', 'The person accused of the crime', 'The person who was hurt', 'The lawyer for the government', 'The person who saw it happen', 'This person is the one defending against the charge.'],
+      ['Evidence', 'What is a witness?', 'A person who tells the court what they saw or know', 'A person who decides the punishment', 'A lawyer for the state', 'The court reporter', 'They swear to tell the truth.'],
+      ['Rights', 'If you are arrested, you have the right to...', 'A lawyer', 'Leave whenever you want', 'Choose your judge', 'Skip the trial', 'You are entitled to help from someone trained in the law.'],
+      ['Verdicts', 'What is a verdict?', 'The decision at the end of a trial', 'The first speech in a trial', 'A type of evidence', 'A law passed by Congress', 'The jury announces it: guilty or not guilty.'],
+      ['Kinds of law', 'Who makes federal laws in the United States?', 'Congress', 'The Supreme Court', 'The police', 'The President alone', 'It is the legislative branch.'],
+    ],
+    [
+      ['Civil and criminal', 'Your neighbor sues you for breaking a fence. What kind of case is this?', 'Civil', 'Criminal', 'Federal', 'Military', 'It is a dispute between people, not a crime against the public.'],
+      ['Courtroom roles', 'In a criminal case, who has to prove the charge?', 'The prosecutor', 'The defendant', 'The judge', 'The jury', 'The accused is innocent until proven guilty.'],
+      ['Courtroom roles', 'In a civil case, the person who files the lawsuit is the...', 'Plaintiff', 'Prosecutor', 'Defendant', 'Bailiff', 'This person is the one with the complaint.'],
+      ['Crimes', 'Which is the more serious kind of crime?', 'Felony', 'Misdemeanor', 'Infraction', 'Citation', 'It can mean more than a year in prison.'],
+      ['Burden of proof', 'How sure must a jury be to convict someone of a crime?', 'Beyond a reasonable doubt', 'More likely than not', 'Fairly sure', 'Any suspicion is enough', 'It is the highest standard in the law.'],
+      ['Rights', 'Which amendment protects you from unreasonable searches?', 'Fourth', 'First', 'Second', 'Tenth', 'Police usually need a warrant because of this amendment.'],
+      ['Appeals', 'What is an appeal?', 'Asking a higher court to review a decision', 'A second trial with the same jury', 'A type of evidence', 'A plea of guilty', 'It happens after a trial, when one side thinks the court made a legal mistake.'],
+      ['Juvenile justice', 'Which court usually handles cases of people under 18?', 'Juvenile court', 'Traffic court', 'Supreme Court', 'Tax court', 'It is named for young people, and it focuses on getting them back on track.'],
+    ],
+    [
+      ['Precedent', 'What is precedent?', 'An earlier court decision that guides later cases', 'A law passed by a state', 'The first witness in a trial', 'A lawyer\'s opening speech', 'Courts try to decide similar cases the same way.'],
+      ['Burden of proof', 'What standard of proof is used in most civil cases?', 'Preponderance of the evidence', 'Beyond a reasonable doubt', 'Probable cause', 'Reasonable suspicion', 'One side only has to tip the scale past 50%.'],
+      ['Due process', 'What does due process mean?', 'The government must follow fair steps before taking your life, liberty or property', 'Trials must be fast', 'Police can skip a warrant', 'Judges are elected', 'It appears in both the 5th and 14th Amendments.'],
+      ['Rights', '"Pleading the Fifth" means...', 'Refusing to answer so you do not incriminate yourself', 'Asking for a lawyer', 'Asking for a jury', 'Appealing the verdict', 'You cannot be forced to be a witness against yourself.'],
+      ['Contracts', 'Which of these is needed for a valid contract?', 'An offer and an acceptance', 'A handshake in front of a judge', 'A notary in every case', 'Payment in cash', 'Both sides have to agree to the same deal.'],
+      ['Torts', 'You slip on a wet store floor with no warning sign and sue the store. This is a claim of...', 'Negligence', 'Burglary', 'Perjury', 'Libel', 'The store failed to take reasonable care.'],
+      ['Trials', 'What is the purpose of cross-examination?', 'To test the other side\'s witness', 'To pick the jury', 'To read the verdict', 'To announce the sentence', 'A lawyer questions a witness they did not call.'],
+      ['Evidence', 'Testimony about what someone else said outside of court is usually called...', 'Hearsay', 'Perjury', 'An alibi', 'A motive', '"I heard him say..." is the classic example.'],
+    ],
+  ],
+  cs: [
+    [
+      ['Algorithms', 'What is an algorithm?', 'A step-by-step set of instructions', 'A kind of computer virus', 'A fast processor', 'A password', 'A recipe is a good everyday example.'],
+      ['Debugging', 'What is a bug in a program?', 'A mistake that makes it behave wrong', 'A feature users love', 'A type of keyboard', 'A saved file', 'Fixing them is called debugging.'],
+      ['Hardware and software', 'Which of these is hardware?', 'A keyboard', 'A web browser', 'A game app', 'An operating system', 'Hardware is anything you can physically touch.'],
+      ['Loops', 'What does a loop do?', 'Repeats a set of steps', 'Stops the program', 'Stores a number', 'Draws the screen', 'You use one so you do not have to write the same line 100 times.'],
+      ['Safety', 'Which is the strongest password?', 'T7!rain-Koala-92', 'password', '123456', 'your first name', 'Long, with mixed letters, numbers and symbols, and not a common word.'],
+      ['Input and output', 'Which device is an output device?', 'A monitor', 'A mouse', 'A microphone', 'A keyboard', 'Output is what the computer sends to you.'],
+      ['The internet', 'What does a web browser do?', 'Shows web pages', 'Stores all your files', 'Protects against every virus', 'Makes the computer faster', 'Chrome, Edge and Safari are examples.'],
+      ['Variables', 'In coding, what is a variable?', 'A named place to store a value', 'A type of loop', 'A bug', 'A website', 'Think of a labeled box that can hold a number or a word.'],
+    ],
+    [
+      ['Variables', 'x = 3, then x = x + 2. What is x now?', '5', '3', '2', '32', 'Work out the right side first, then store it back in x.'],
+      ['Conditionals', 'What does an if statement do?', 'Runs code only when a condition is true', 'Repeats code forever', 'Deletes a variable', 'Prints every line', '"If it is raining, take an umbrella."'],
+      ['Binary', 'What is the binary number 101 in decimal?', '5', '3', '101', '6', 'The places are worth 4, 2 and 1.'],
+      ['Loops', 'A loop runs "repeat 4 times: add 2 to score". Score starts at 0. What is the score at the end?', '8', '4', '6', '2', 'Add 2, four times.'],
+      ['Booleans', 'A Boolean value can only be...', 'True or false', 'Any number', 'Any word', 'A list', 'It is named after George Boole, and it has just two options.'],
+      ['Safety', 'An email says "Your account is locked! Click here and enter your password." This is probably...', 'Phishing', 'A software update', 'Encryption', 'A firewall', 'Someone is fishing for your login.'],
+      ['Web', 'What is HTML used for?', 'Building the structure of web pages', 'Editing photos', 'Sending text messages', 'Cooling the processor', 'Every web page you visit is made of it.'],
+      ['Hardware', 'What does the CPU do?', 'Carries out the instructions of programs', 'Stores files when the power is off', 'Shows the picture', 'Connects to Wi-Fi', 'It is called the brain of the computer.'],
+    ],
+    [
+      ['Binary', 'What is the decimal number 10 in binary?', '1010', '1001', '1100', '0110', 'You need one 8 and one 2.'],
+      ['Logic', 'When is "A AND B" true?', 'Only when both A and B are true', 'When either one is true', 'When both are false', 'Always', 'Compare it with OR, which needs just one.'],
+      ['Tracing code', 'total = 0. For each number in [2, 4, 6]: total = total + number. What is total?', '12', '6', '246', '8', 'Add the three numbers one at a time.'],
+      ['Functions', 'Why do programmers write functions?', 'To reuse a block of code by name', 'To make programs longer', 'To slow programs down', 'To hide bugs', 'Write it once, call it many times.'],
+      ['Conditionals', 'x = 7. "If x > 10 print A, else if x > 5 print B, else print C." What prints?', 'B', 'A', 'C', 'A and B', 'Check the conditions from the top and stop at the first one that is true.'],
+      ['Data', 'How many bits are in one byte?', '8', '4', '10', '16', 'A byte can hold 256 different values.'],
+      ['Networks', 'What is an IP address?', 'A number that identifies a device on a network', 'A password for Wi-Fi', 'A type of website', 'A computer brand', 'It works like a mailing address for data.'],
+      ['Searching', 'You search a sorted list by checking the middle and throwing away half each time. This is called...', 'Binary search', 'Linear search', 'Bubble sort', 'A loop', 'The name comes from cutting the list in two.'],
+    ],
+  ],
+  art: [
+    [
+      ['Color', 'Which are the three primary colors in paint?', 'Red, yellow and blue', 'Red, green and purple', 'Orange, green and purple', 'Black, white and gray', 'You cannot mix them from other colors.'],
+      ['Color', 'What do you get when you mix blue and yellow?', 'Green', 'Purple', 'Orange', 'Brown', 'Think of grass.'],
+      ['Elements of art', 'A mark made by a moving point is a...', 'Line', 'Shape', 'Texture', 'Value', 'It is the first thing you draw.'],
+      ['Color', 'Which is a warm color?', 'Orange', 'Blue', 'Green', 'Purple', 'Think of fire and the sun.'],
+      ['Tools', 'What do you use to make a pencil drawing lighter or fix it?', 'An eraser', 'A ruler', 'A brush', 'Glue', 'It rubs the graphite away.'],
+      ['Kinds of art', 'A sculpture is art that is...', 'Three-dimensional', 'Always painted', 'Only drawn in pencil', 'Made on a computer', 'You can walk around it.'],
+    ],
+    [
+      ['Color', 'Which colors are complementary (opposite on the color wheel)?', 'Red and green', 'Red and orange', 'Blue and green', 'Yellow and orange', 'Look straight across the wheel.'],
+      ['Elements of art', 'How light or dark a color is, is called its...', 'Value', 'Hue', 'Texture', 'Form', 'Shading uses it to make things look 3-D.'],
+      ['Color', 'What do you get when you mix red and blue?', 'Purple', 'Green', 'Orange', 'Pink', 'It is a secondary color.'],
+      ['Elements of art', 'How a surface feels or looks like it feels is called...', 'Texture', 'Space', 'Line', 'Balance', 'Rough, smooth, bumpy, fuzzy.'],
+      ['Composition', 'The empty area around the subject of an artwork is called...', 'Negative space', 'Positive space', 'The horizon', 'The foreground', 'The subject itself is the positive part.'],
+      ['Kinds of art', 'A painting of a bowl of fruit on a table is called a...', 'Still life', 'Portrait', 'Landscape', 'Mural', 'Nothing in the picture moves.'],
+    ],
+    [
+      ['Perspective', 'In one-point perspective, where do the parallel lines meet?', 'At the vanishing point', 'At the top of the page', 'At the left edge of the page', 'They never meet', 'It sits on the horizon line, where things disappear from view.'],
+      ['Color', 'Colors next to each other on the color wheel are called...', 'Analogous', 'Complementary', 'Primary', 'Neutral', 'Blue, blue-green and green are an example.'],
+      ['Color', 'Adding white to a color makes a...', 'Tint', 'Shade', 'Tone', 'Hue', 'Pink is one of red.'],
+      ['Principles of design', 'When both sides of an artwork mirror each other, the balance is...', 'Symmetrical', 'Asymmetrical', 'Radial', 'Random', 'A butterfly\'s wings are an example.'],
+      ['Art history', 'Which artist painted the ceiling of the Sistine Chapel?', 'Michelangelo', 'Leonardo da Vinci', 'Picasso', 'Van Gogh', 'He was also the sculptor of David.'],
+      ['Technique', 'Drawing an object shorter than it really is so it looks like it points toward the viewer is called...', 'Foreshortening', 'Cross-hatching', 'Stippling', 'Blending', 'Think of an arm pointing straight at you.'],
+    ],
+  ],
+  health: [
+    [
+      ['Sleep', 'About how many hours of sleep do most teens need each night?', '8 to 10', '4 to 5', '6', '12 to 14', 'It is more than most adults need.'],
+      ['Germs', 'What is the best way to stop germs from spreading?', 'Washing your hands with soap', 'Holding your breath', 'Wearing gloves all day', 'Staying inside forever', 'Do it for about 20 seconds.'],
+      ['Emergencies', 'What number do you call in an emergency in the United States?', '911', '411', '311', '611', 'It reaches police, fire and ambulance.'],
+      ['Safety', 'What should you always wear in a car?', 'A seat belt', 'Sunglasses', 'A helmet', 'Headphones', 'It holds you in place in a crash.'],
+      ['Sun safety', 'What protects your skin from the Florida sun?', 'Sunscreen', 'Lotion with glitter', 'Cold water', 'A tan', 'Check the SPF number on the bottle.'],
+      ['Safety', 'What should you wear when riding a bike or skateboard?', 'A helmet', 'Flip-flops', 'A scarf', 'Nothing special', 'It protects your brain.'],
+    ],
+    [
+      ['Body systems', 'Which system fights off germs and illness?', 'The immune system', 'The skeletal system', 'The digestive system', 'The muscular system', 'Vaccines train it.'],
+      ['Stress', 'Which is a healthy way to handle stress?', 'Talking to someone you trust', 'Keeping it all inside', 'Staying up all night', 'Skipping meals', 'Stress gets lighter when it is shared.'],
+      ['First aid', 'What should you do first for a small cut?', 'Wash it with clean water', 'Cover it with dirt', 'Ignore it', 'Blow on it', 'Getting it clean keeps germs out.'],
+      ['Online safety', 'A stranger online asks for your address. What should you do?', 'Do not share it and tell a trusted adult', 'Send it if they seem nice', 'Send a fake one and keep chatting', 'Ask for theirs first', 'Personal information stays private.'],
+      ['Hygiene', 'How often should you brush your teeth?', 'Twice a day', 'Once a week', 'Only before the dentist', 'After every sip of water', 'Morning and night.'],
+      ['Hurricanes', 'Which belongs in a hurricane supply kit?', 'Water and a flashlight', 'A television', 'Ice cream', 'A trampoline', 'Think about what you need when the power is out.'],
+    ],
+    [
+      ['First aid', 'Someone is choking and cannot breathe or talk. Which first aid move helps?', 'Abdominal thrusts (the Heimlich maneuver)', 'Giving them water', 'Laying them flat', 'Patting their head', 'Quick upward pushes just above the belly button.'],
+      ['Emergencies', 'What does CPR do?', 'Keeps blood and oxygen moving when the heart has stopped', 'Sets a broken bone', 'Stops an allergic reaction', 'Cools a burn', 'Chest compressions do the heart\'s job until help arrives.'],
+      ['Looking out for friends', 'A friend tells you they want to hurt themselves. What is the right thing to do?', 'Tell a trusted adult right away', 'Keep it secret', 'Tell them to get over it', 'Post about it online', 'This is too big to carry alone, even if they ask you not to tell.'],
+      ['Body systems', 'Which system carries messages between your brain and your body?', 'The nervous system', 'The circulatory system', 'The respiratory system', 'The endocrine system', 'It is made of the brain, spinal cord and nerves.'],
+      ['Heat safety', 'It is 95°F and a teammate is dizzy, hot and has stopped sweating. What should happen?', 'Get them to shade, cool them down and call for help', 'Tell them to keep running', 'Give them a jacket', 'Wait until practice ends', 'This could be heat stroke, which is an emergency.'],
+      ['Vaping', 'Why is vaping risky for teens?', 'Nicotine is addictive and harms the growing brain and lungs', 'It is only water vapor', 'It is safe if flavored', 'It helps you focus in class', 'The flavor hides a very addictive chemical.'],
+    ],
+  ],
+  money: [
+    [
+      ['Needs and wants', 'Which of these is a need?', 'Food', 'A new game', 'Designer sneakers', 'A second phone', 'You cannot live without it.'],
+      ['Saving', 'What does it mean to save money?', 'Keep it to use later', 'Spend it right away', 'Lend it to everyone', 'Hide it and forget it', 'It is the opposite of spending.'],
+      ['Earning', 'Money you get for doing a job is called...', 'Income', 'A loan', 'A tax', 'Interest', 'It is the money that flows toward you.'],
+      ['Budgets', 'What is a budget?', 'A plan for how to use your money', 'A kind of bank', 'A type of coin', 'A bill you owe', 'It lists what comes in and what goes out.'],
+      ['Banks', 'What is a safe place to keep savings?', 'A bank account', 'Under a rock', 'In your backpack', 'With a stranger', 'It is protected, and it can even pay you a little.'],
+      ['Prices', 'A game costs $20 and you have $14. How much more do you need?', '$6', '$4', '$34', '$8', 'Subtract what you have from the price.'],
+    ],
+    [
+      ['Interest', 'A bank pays you extra money for keeping savings there. That extra is called...', 'Interest', 'A fee', 'A tax', 'A refund', 'You earn it on savings, and you pay it on a loan.'],
+      ['Budgets', 'You earn $40 and spend $25. How much is left to save?', '$15', '$65', '$25', '$10', 'Money in minus money out.'],
+      ['Credit', 'What is a loan?', 'Money you borrow and must pay back', 'Free money', 'Money you find', 'A gift card', 'It usually costs extra over time.'],
+      ['Smart shopping', 'Brand A: 10 pencils for $2. Brand B: 20 pencils for $3. Which is the better price per pencil?', 'Brand B', 'Brand A', 'They are the same', 'You cannot tell', 'Find the cost of one pencil for each.'],
+      ['Taxes', 'What are taxes used for?', 'Paying for things like roads, schools and police', 'Paying store owners', 'Buying stocks', 'Nothing', 'Everyone chips in for services the whole community uses.'],
+      ['Earning', 'If you earn $12 an hour and work 5 hours, how much do you earn?', '$60', '$17', '$50', '$72', 'Multiply the rate by the hours.'],
+    ],
+    [
+      ['Interest', 'You put $200 in savings at 5% simple interest per year. How much interest do you earn in one year?', '$10', '$5', '$20', '$205', 'Find 5% of 200.'],
+      ['Credit', 'What happens if you only pay the minimum on a credit card?', 'You pay extra in interest over time', 'The debt disappears', 'Your limit doubles for free', 'Nothing changes', 'The unpaid part keeps growing.'],
+      ['Investing', 'Investing can grow money faster than a savings account. What is the catch?', 'You can lose money', 'There is no catch', 'The bank guarantees it', 'You must be 30', 'More reward usually comes with more risk.'],
+      ['Compound interest', 'What is compound interest?', 'Earning interest on your interest', 'Interest paid only once', 'A fee for saving', 'Interest that never changes', 'Your money grows, then the bigger amount grows again.'],
+      ['Opportunity cost', 'You spend $30 on a game instead of concert tickets. The tickets are your...', 'Opportunity cost', 'Profit', 'Income', 'Interest', 'It is the thing you gave up.'],
+      ['Budgets', 'You save $15 a week. How many weeks until you have $180?', '12', '10', '15', '18', 'Divide the goal by what you save each week.'],
+    ],
+  ],
 };
 
 const SEEN_KEY = 'papt-bossfight-seen-v2';
 function loadSeen() { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; } catch (e) { return {}; } }
 function shuffled(list) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-function buildRounds(subj, n = fightLen) {
+// Which of the three question levels round i uses, for an easy, medium or hard opponent.
+function levelFor(i, n, diff) {
+  if (diff === 'easy') return i < Math.ceil(n * 0.8) ? 0 : 1;
+  if (diff === 'hard') return i < Math.floor(n * 0.2) ? 1 : 2;
+  return i < Math.ceil(n * 0.8) ? 1 : 2;
+}
+
+function buildRounds(subj, n = fightLen, diff = 'medium') {
   const seen = loadSeen();
   let mine = Array.isArray(seen[subj]) ? seen[subj] : [];
   const inFight = new Set();
   const rounds = [];
   for (let i = 0; i < n; i++) {
-    const level = Math.min(2, Math.floor(i * 3 / n));      // easy, then medium, then hard
+    let level = levelFor(i, n, diff);
     if (subj === 'math') {
       const makers = MATH[level];
       let fresh = makers.filter(m => !mine.includes(level + ':' + m().tid));
@@ -519,20 +862,25 @@ function buildRounds(subj, n = fightLen) {
       do { r = pick(fresh)(); } while (inFight.has(r.q + (r.eq || '')) && ++guard < 30);
       inFight.add(r.q + (r.eq || ''));
       mine.push(level + ':' + r.tid);
-      rounds.push(Object.assign({ type: 'num' }, r));
+      rounds.push(Object.assign({ type: 'num', level }, r));
     } else {
-      const items = POOL[subj][level];
-      let fresh = items.filter(it => !mine.includes(level + ':' + it[1]));
+      const unusedAt = lv => POOL[subj][lv].filter(it => !inFight.has(it[1]));
+      let fresh = unusedAt(level).filter(it => !mine.includes(level + ':' + it[1]));
       if (!fresh.length) {                                   // every question at this level has been used: start the set over
         mine = mine.filter(k => !k.startsWith(level + ':'));
-        fresh = items.filter(it => !inFight.has(it[1]));
-        if (!fresh.length) fresh = items;
+        fresh = unusedAt(level);
       }
+      if (!fresh.length) {                                   // a long fight used up this level: borrow from the nearest level
+        for (const lv of level === 0 ? [1, 2] : level === 2 ? [1, 0] : [2, 0]) {
+          if (unusedAt(lv).length) { level = lv; fresh = unusedAt(lv); break; }
+        }
+      }
+      if (!fresh.length) fresh = POOL[subj][level];
       const [skill, q, right, w1, w2, w3, hint] = pick(fresh);
       inFight.add(q);
       mine.push(level + ':' + q);
       const options = shuffled([right, w1, w2, w3]);
-      rounds.push({ skill, q, type: 'pick', options, a: options.indexOf(right), hints: [hint] });
+      rounds.push({ skill, q, type: 'pick', level, options, a: options.indexOf(right), hints: [hint] });
     }
   }
   if (subj === 'math') {                                     // math only needs to avoid the same kind of question back to back
@@ -592,7 +940,7 @@ function paintSounds() {
   }
 }
 
-const XP = { first: 15, clear: 10, boss: 25 };
+const XP = { boss: 25 };
 
 function parseNum(raw) {
   let s = String(raw).replace(/[−–—]/g, '-').replace(/[$,\s]/g, '').replace(/^[a-z]+=/i, '').replace(/[a-z]+$/i, '');
@@ -605,7 +953,9 @@ function parseNum(raw) {
 
 const $ = id => document.getElementById(id);
 const screens = ['start', 'intro', 'battle', 'end'];
-let bossKey = 'empress', subject = 'math', fightLen = 3, st = null;
+const HERO_KEY = 'papt-bossfight-hero-v1';
+let heroKey = (() => { try { const h = localStorage.getItem(HERO_KEY); return BOSSES[h] && BOSSES[h].roster ? h : 'kenzo'; } catch (e) { return 'kenzo'; } })();
+let bossKey = heroKey === 'hana' ? 'lily' : 'hana', subject = 'math', fightLen = 3, st = null;
 
 const KEY = 'papt-bossfight-v1';
 function loadXp() { try { return Number(JSON.parse(localStorage.getItem(KEY) || '{}').xp) || 0; } catch (e) { return 0; } }
@@ -622,18 +972,59 @@ function show(name, focusId) {
 function pickRadio(group, el) {
   group.querySelectorAll('[role="radio"]').forEach(b => b.setAttribute('aria-checked', String(b === el)));
 }
-document.querySelectorAll('.boss-card').forEach(b => b.addEventListener('click', () => {
-  pickRadio(b.parentElement, b);
-  bossKey = b.dataset.boss;
-  document.documentElement.dataset.boss = bossKey;
-}));
+function enterLabel() {
+  const b = BOSSES[bossKey];
+  $('enter').textContent = 'Fight ' + b.name + ' · ' + TIERS[b.tier].label + ' · ' + fightLen + ' questions';
+}
+function chooseBoss(id) {
+  bossKey = id;
+  document.querySelectorAll('.boss-card').forEach(c => c.setAttribute('aria-checked', String(c.dataset.boss === id)));
+  if (BOSSES[id].roster) delete document.documentElement.dataset.boss; else document.documentElement.dataset.boss = id;
+  enterLabel();
+}
+function chooseHero(id) {
+  heroKey = id;
+  try { localStorage.setItem(HERO_KEY, id); } catch (e) { /* the pick still holds until the page closes */ }
+  document.querySelectorAll('.hero-card').forEach(c => c.setAttribute('aria-checked', String(c.dataset.hero === id)));
+  document.querySelectorAll('.boss-card').forEach(c => { c.hidden = c.dataset.boss === id; });   // you cannot fight yourself
+  if (bossKey === id) chooseBoss(document.querySelector('.boss-card:not([hidden])').dataset.boss);
+}
+function makeCard(cls, key, id, parts) {
+  const f = BOSSES[id], b = document.createElement('button');
+  b.className = cls; b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.dataset[key] = id;
+  const img = document.createElement('img'); img.src = f.face; img.alt = ''; img.loading = 'lazy'; img.width = 300; img.height = 300;
+  b.appendChild(img);
+  for (const [c, text] of parts) { const sp = document.createElement('span'); sp.className = c; sp.textContent = text; b.appendChild(sp); }
+  return b;
+}
+for (const [id] of FIGHTERS) {
+  const c = makeCard('hero-card', 'hero', id, [['', BOSSES[id].name]]);
+  c.addEventListener('click', () => chooseHero(id));
+  $('heroes').appendChild(c);
+}
+for (const id of [...FIGHTERS.map(f => f[0]), 'empress', 'titan']) {
+  const f = BOSSES[id];
+  const c = makeCard('boss-card', 'boss', id, [['tier tier-' + f.tier, TIERS[f.tier].label], ['boss-name', f.name], ['boss-tag', f.tag]]);
+  c.setAttribute('aria-label', f.name + ', ' + TIERS[f.tier].label + ' opponent. ' + f.tag);
+  c.addEventListener('click', () => chooseBoss(id));
+  $('bosses').appendChild(c);
+}
+function paintVs(el, won) {
+  const side = (id, cls, note) => {
+    const fig = document.createElement('figure'); fig.className = cls;
+    const img = document.createElement('img'); img.src = BOSSES[id].face; img.alt = ''; img.width = 300; img.height = 300;
+    const cap = document.createElement('figcaption'); cap.textContent = BOSSES[id].name + (note ? ' ' + note : '');
+    fig.append(img, cap); return fig;
+  };
+  const mid = document.createElement('span'); mid.className = 'mid'; mid.textContent = won ? 'beats' : 'VS';
+  el.textContent = '';
+  el.append(side(heroKey, 'win', ''), mid, side(bossKey, 'lose', ''));
+  el.hidden = false;
+}
 document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
   pickRadio(b.parentElement, b);
   if (b.dataset.subject) subject = b.dataset.subject;
-  if (b.dataset.len) {
-    fightLen = Number(b.dataset.len);
-    $('enter').textContent = 'Enter the arena · ' + fightLen + ' questions';
-  }
+  if (b.dataset.len) { fightLen = Number(b.dataset.len); enterLabel(); }
 }));
 
 let soundSlot = 'good';
@@ -662,12 +1053,12 @@ $('soundFile').addEventListener('change', () => {
 $('enter').addEventListener('click', () => {
   const boss = BOSSES[bossKey];
   $('introTitle').textContent = boss.name + ' appears';
-  $('introImg').src = boss.intro;
-  $('introImg').alt = boss.introAlt;
+  if (boss.intro) { $('introImg').src = boss.intro; $('introImg').alt = boss.introAlt; $('introImg').hidden = false; $('introVs').hidden = true; }
+  else { $('introImg').hidden = true; $('introImg').removeAttribute('src'); paintVs($('introVs'), false); }
   $('fight').textContent = 'Fight! · ' + fightLen + ' questions';
   $('introTaunt').textContent = boss.open;
   const sh = fightLen <= 5 ? 3 : Math.ceil(fightLen / 2);
-  $('introInfo').textContent = fightLen + ' questions, getting harder as you go. You have ' + sh + ' shields: every wrong answer costs one. Lose them all and the boss gets away.';
+  $('introInfo').textContent = TIERS[boss.tier].label + ' opponent. ' + fightLen + ' questions. You have ' + sh + ' shields: every wrong answer costs one. Lose them all and the boss gets away.';
   show('intro', 'introTitle');
 });
 $('backStart').addEventListener('click', () => show('start'));
@@ -688,10 +1079,12 @@ function pips(el, total, left, noun) {
 function startFight() {
   const boss = BOSSES[bossKey];
   const n = fightLen, shields = n <= 5 ? 3 : Math.ceil(n / 2);
-  st = { rounds: buildRounds(subject, n), total: n, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
+  const tier = TIERS[boss.tier];
+  st = { rounds: buildRounds(subject, n, boss.tier === 'boss' ? 'hard' : boss.tier), xpFirst: tier.first, xpClear: tier.clear, total: n, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
   $('bossImg').src = boss.face;
   $('bossImg').alt = boss.name;
-  $('heroImg').src = boss.hero;
+  $('heroImg').src = BOSSES[heroKey].face;
+  $('stage').classList.toggle('roster', Boolean(boss.roster));
   $('bossTitle').textContent = boss.name;
   $('taunt').textContent = boss.open;
   $('fightXp').textContent = '0';
@@ -778,7 +1171,7 @@ function lockAnswers() {
 function correct() {
   const boss = BOSSES[bossKey];
   const first = st.tries === 0;
-  const gain = first ? XP.first : XP.clear;
+  const gain = first ? st.xpFirst : st.xpClear;
   if (first) st.firsts++; else st.clears++;
   st.xp += gain;
   st.hp--;
@@ -846,25 +1239,25 @@ function endFight() {
   paintTotal();
   const dl = $('score');
   dl.textContent = '';
-  row(dl, 'First-Try Clears: ' + st.firsts + ' × ' + XP.first, '+' + st.firsts * XP.first);
-  row(dl, 'Clears after a hint: ' + st.clears + ' × ' + XP.clear, '+' + st.clears * XP.clear);
-  if (st.won) row(dl, 'Boss defeated', '+' + XP.boss);
+  row(dl, 'First-Try Clears: ' + st.firsts + ' × ' + st.xpFirst, '+' + st.firsts * st.xpFirst);
+  row(dl, 'Clears after a hint: ' + st.clears + ' × ' + st.xpClear, '+' + st.clears * st.xpClear);
+  if (st.won) row(dl, boss.roster ? 'Win bonus' : 'Boss defeated', '+' + XP.boss);
   row(dl, 'Fight total', '+' + total + ' XP', 'total');
   const pct = Math.round((st.firsts + st.clears / 2) / st.total * 100);
   row(dl, 'Grade: full credit on the first try, half after a hint', gradeFor(pct) + ' (' + pct + '%)', 'total');
   const img = $('endImg');
   if (st.won) {
-    $('endTitle').textContent = 'Boss defeated!';
+    $('endTitle').textContent = boss.roster ? BOSSES[heroKey].name + ' wins!' : 'Boss defeated!';
     $('endLine').textContent = boss.name + ' is down. ' + st.firsts + ' of ' + st.total + ' rounds cleared on the first try.' + (st.missed.length ? ' Back in your next checkup: ' + st.missed.join(', ') + '.' : '');
-    img.src = boss.win;
-    img.alt = boss.winAlt;
-    img.hidden = false;
+    if (boss.win) { img.src = boss.win; img.alt = boss.winAlt; img.hidden = false; $('endVs').hidden = true; }
+    else { img.hidden = true; img.removeAttribute('src'); paintVs($('endVs'), true); }
     $('again').textContent = 'Fight again';
   } else {
     $('endTitle').textContent = 'The boss got away';
     $('endLine').textContent = boss.escaped + ' Rematch list: ' + st.missed.join(', ') + '.';
     img.hidden = true;
     img.removeAttribute('src');
+    $('endVs').hidden = true;
     $('again').textContent = 'Rematch';
   }
   $('s-end').classList.toggle('noimg', !st.won);
@@ -873,6 +1266,8 @@ function endFight() {
 
 paintTotal();
 paintSounds();
+chooseHero(heroKey);
+chooseBoss(bossKey);
 { // a link like bossfight.html?boss=titan opens with that boss already picked
   const want = new URLSearchParams(location.search).get('boss');
   const card = want && document.querySelector('.boss-card[data-boss="' + (BOSSES[want] ? want : '') + '"]');
@@ -880,7 +1275,7 @@ paintSounds();
 }
 
 // Load every picture in the background right away, so the comic pages are ready before they are shown.
-const warm = () => { for (const b of Object.values(BOSSES)) for (const k of ['face', 'hero', 'intro', 'win']) { const im = new Image(); im.decoding = 'async'; im.src = b[k]; } };
+const warm = () => { for (const b of Object.values(BOSSES)) for (const k of ['intro', 'win']) if (b[k]) { const im = new Image(); im.decoding = 'async'; im.src = b[k]; } };
 if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 1500 }); else setTimeout(warm, 300);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
