@@ -141,18 +141,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 <!-- 1. Connect: the parent links this device to the relay -->
 <section id="s-connect" class="card" hidden>
   <h1>PAPT Tutor</h1>
-  <p>A parent sets this up once on each device.</p>
+  <p>A parent types the family code once on each device. That is the whole login.</p>
   <form id="connectForm" class="card" style="padding:0;border:0">
-    <label>Relay address
-      <input id="relay" type="url" inputmode="url" placeholder="https://papt-relay.your-name.workers.dev" autocomplete="off" required>
-    </label>
     <label>Family code
       <input id="code" type="password" autocomplete="off" required>
     </label>
+    <details id="relayBox">
+      <summary class="muted">Relay address (already filled in)</summary>
+      <label style="margin-top:8px">Relay address
+        <input id="relay" type="url" inputmode="url" placeholder="https://papt-relay.your-name.workers.dev" autocomplete="off" required>
+      </label>
+    </details>
     <p class="error" id="connectError" role="alert"></p>
     <button class="cta" type="submit" id="connectBtn">Connect</button>
   </form>
-  <p class="muted">The relay address and family code come from the parent's setup. Without them the tutor stays locked.</p>
+  <p class="muted">The family code comes from the parent's setup. Without it the tutor stays locked.</p>
 </section>
 
 <!-- 2. Parent setup -->
@@ -189,7 +192,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <label>Coach notes for the tutor <textarea id="p-notes" maxlength="600" rows="3" placeholder="Lead with a win. Push harder on fractions."></textarea></label>
       <label class="check"><input type="checkbox" id="p-testArmor"> His teacher takes points off on tests for using a different method</label>
       <div class="grid2" id="pinFields">
-        <label>Parent PIN (4 to 8 digits) <input id="pin1" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
+        <label>Parent PIN (optional, 4 to 8 digits) <input id="pin1" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
         <label>PIN again <input id="pin2" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
       </div>
       <p class="muted" id="pinHelp">The PIN opens this parent screen later. It is saved on this device only.</p>
@@ -199,6 +202,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
         <button class="ghost" type="button" id="setupCancel" hidden>Back to the tutor</button>
       </div>
     </form>
+  </div>
+  <div class="card" id="soundCard" hidden>
+    <h2>Arena sounds</h2>
+    <p class="muted">Pick the sounds the Boss Fight arena plays on this device. The files stay on this device and are not uploaded. The student cannot change them.</p>
+    <div class="row"><span style="min-width:9em">Right answer:</span> <b id="snd-good-name">Built-in</b> <button class="ghost" type="button" data-snd="good" data-act="pick">Choose a file</button> <button class="ghost" type="button" data-snd="good" data-act="test">Test</button> <button class="ghost" type="button" data-snd="good" data-act="reset">Use built-in</button></div>
+    <div class="row"><span style="min-width:9em">Wrong answer:</span> <b id="snd-bad-name">Built-in</b> <button class="ghost" type="button" data-snd="bad" data-act="pick">Choose a file</button> <button class="ghost" type="button" data-snd="bad" data-act="test">Test</button> <button class="ghost" type="button" data-snd="bad" data-act="reset">Use built-in</button></div>
+    <div class="row"><span style="min-width:9em">Boss defeated:</span> <b id="snd-win-name">Built-in</b> <button class="ghost" type="button" data-snd="win" data-act="pick">Choose a file</button> <button class="ghost" type="button" data-snd="win" data-act="test">Test</button> <button class="ghost" type="button" data-snd="win" data-act="reset">Use built-in</button></div>
+    <input type="file" id="sndFile" accept="audio/*" hidden>
+    <p class="error" id="sndError" role="alert"></p>
   </div>
   <div class="card" id="parentExtras" hidden>
     <h2>This device</h2>
@@ -259,8 +271,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
 <dialog id="pinDialog">
   <form method="dialog" id="pinForm" style="display:flex;flex-direction:column;gap:12px">
-    <h2>Parent PIN</h2>
-    <label>PIN <input id="pinEntry" type="password" inputmode="numeric" autocomplete="off"></label>
+    <h2 id="pinTitle">Parent PIN</h2>
+    <label><span id="pinLabel">PIN</span> <input id="pinEntry" type="password" autocomplete="off"></label>
     <p class="error" id="pinError" role="alert"></p>
     <div class="row"><button class="cta" type="submit" value="ok">Open</button><button class="ghost" type="button" id="pinCancel">Cancel</button></div>
   </form>
@@ -270,6 +282,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 <script>
 'use strict';
 const KEY = 'papt-app-v1';
+const ORIGIN_HELP = 'PARENT: the relay is running but does not accept this app. In Cloudflare, open the relay, go to Settings > Variables and Secrets, and set ALLOWED_ORIGIN to ' + location.origin + ' (type Text), then deploy.';
+const DEFAULT_RELAY = 'https://papt-relay.barrygootenberg.workers.dev';   // not a secret: it only answers with the family code
 const $ = id => document.getElementById(id);
 const FIELDS = ['nickname', 'tutorName', 'math', 'science', 'ela', 'civics', 'electives', 'interests', 'works', 'bores', 'frustrates', 'notes'];
 
@@ -300,10 +314,15 @@ async function api(path, opts = {}) {
       body: opts.body ? JSON.stringify(opts.body) : undefined,
     });
   } catch (e) {
-    throw new Error('Could not reach the relay. Check the internet connection and the relay address.');
+    // Work out why: is the relay unreachable, or is it up but refusing this app's address?
+    let up = false;
+    try { await fetch(store.relay + '/ping', { mode: 'no-cors' }); up = true; } catch (e2) { /* not reachable at all */ }
+    if (up) throw new Error(ORIGIN_HELP);
+    throw new Error('Could not reach the relay. Check the internet connection and the relay address. An ad blocker or web filter on this device can also block it.');
   }
   let data = null;
   try { data = await res.json(); } catch (e) { /* not JSON */ }
+  if (res.status === 403 && data && /only answers the PAPT app/.test(data.error || '')) throw new Error(ORIGIN_HELP);
   if (!res.ok) {
     const err = new Error((data && data.error) || ('The relay answered with error ' + res.status + '.'));
     err.status = res.status;
@@ -345,7 +364,8 @@ async function start() {
   } else {
     state = store.state || null;
   }
-  if (!store.pinHash || !state || !state.profile || !state.profile.nickname) openSetup(true);
+  // A device joins with just the family code. The parent setup only opens when no profile exists yet.
+  if (!state || !state.profile || !state.profile.nickname) openSetup(true);
   else openHome();
 }
 
@@ -356,11 +376,12 @@ function openSetup(first) {
   $('p-testArmor').checked = Boolean(p.testArmor);
   $('pin1').value = ''; $('pin2').value = '';
   const needPin = !store.pinHash;
-  $('pin1').required = needPin; $('pin2').required = needPin;
-  $('pinHelp').textContent = needPin ? 'The PIN opens this parent screen later. It is saved on this device only.' : 'Leave the PIN boxes empty to keep the current PIN.';
+  $('pinHelp').textContent = needPin ? 'A PIN is optional. It opens this parent screen on this device. Without one, the Parent button asks for the family code.' : 'Leave the PIN boxes empty to keep the current PIN.';
   $('setupBtn').textContent = first ? 'Save and unlock the tutor' : 'Save';
   $('setupCancel').hidden = first;
   $('parentExtras').hidden = first;
+  $('soundCard').hidden = first;
+  paintSnd();
   $('statusLine').textContent = 'Saving results to your private data repo: ' + (server.data ? 'on' : 'off (results stay on this device)') +
     '. Daily message limit and wrong-code lockout: ' + (server.limits ? 'on' : 'off') + '. Model: ' + (server.model || 'unknown') + '.';
   $('setupError').textContent = '';
@@ -371,7 +392,7 @@ $('setupForm').addEventListener('submit', async e => {
   e.preventDefault();
   $('setupError').textContent = '';
   const a = $('pin1').value, b = $('pin2').value;
-  if (a || b || !store.pinHash) {
+  if (a || b) {
     if (!/^[0-9]{4,8}$/.test(a)) { $('setupError').textContent = 'The PIN has to be 4 to 8 digits.'; return; }
     if (a !== b) { $('setupError').textContent = 'The two PINs do not match.'; return; }
   }
@@ -397,23 +418,56 @@ $('setupForm').addEventListener('submit', async e => {
 });
 
 $('setupCancel').addEventListener('click', openHome);
+
+// ---------------------------------------------------------------- arena sounds (parent only, kept on this device)
+const SND_KEY = 'papt-bossfight-sounds-v1';
+let sndSlot = 'good', sndClip = null;
+function loadSnd() { try { return Object.assign({ on: true, good: null, bad: null, win: null }, JSON.parse(localStorage.getItem(SND_KEY) || '{}')); } catch (e) { return { on: true, good: null, bad: null, win: null }; } }
+function paintSnd() { const s = loadSnd(); for (const k of ['good', 'bad', 'win']) $('snd-' + k + '-name').textContent = s[k] ? s[k].name : 'Built-in'; }
+document.querySelectorAll('[data-snd]').forEach(btn => btn.addEventListener('click', () => {
+  const k = btn.dataset.snd, s = loadSnd();
+  $('sndError').textContent = '';
+  if (sndClip) { sndClip.pause(); sndClip = null; }
+  if (btn.dataset.act === 'pick') { sndSlot = k; $('sndFile').value = ''; $('sndFile').click(); }
+  else if (btn.dataset.act === 'reset') { s[k] = null; localStorage.setItem(SND_KEY, JSON.stringify(s)); paintSnd(); }
+  else if (s[k]) { sndClip = new Audio(s[k].data); sndClip.play().catch(() => {}); }
+  else $('sndError').textContent = 'No file chosen for this one yet. The arena plays its built-in sound.';
+}));
+$('sndFile').addEventListener('change', () => {
+  const file = $('sndFile').files[0];
+  if (!file) return;
+  if (file.size > 1500000) { $('sndError').textContent = 'That file is too big. Pick a sound under 1.5 MB.'; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const s = loadSnd();
+    s[sndSlot] = { name: file.name.slice(0, 40), data: reader.result };
+    try { localStorage.setItem(SND_KEY, JSON.stringify(s)); } catch (e) { $('sndError').textContent = 'This device ran out of room for that sound. Try a smaller file.'; }
+    paintSnd();
+  };
+  reader.readAsDataURL(file);
+});
 $('disconnect').addEventListener('click', () => {
   store = {};
   try { localStorage.removeItem(KEY); } catch (e) { /* nothing saved */ }
   chat = []; pending = []; state = null;
   $('code').value = '';
+  $('relay').value = DEFAULT_RELAY;
   show('connect');
 });
 
 $('parentBtn').addEventListener('click', () => {
   $('pinEntry').value = ''; $('pinError').textContent = '';
+  $('pinTitle').textContent = store.pinHash ? 'Parent PIN' : 'Parents only';
+  $('pinLabel').textContent = store.pinHash ? 'PIN' : 'Family code';
   $('pinDialog').showModal();
 });
 $('pinCancel').addEventListener('click', () => $('pinDialog').close());
 $('pinForm').addEventListener('submit', async e => {
   e.preventDefault();
-  if ((await sha256($('pinEntry').value)) === store.pinHash) { $('pinDialog').close(); openSetup(false); }
-  else $('pinError').textContent = 'That is not the PIN.';
+  const typed = $('pinEntry').value;
+  const ok = store.pinHash ? (await sha256(typed)) === store.pinHash : typed.length > 0 && typed === store.code;
+  if (ok) { $('pinDialog').close(); openSetup(false); }
+  else $('pinError').textContent = store.pinHash ? 'That is not the PIN.' : 'That is not the family code.';
 });
 
 // ---------------------------------------------------------------- the tutor
@@ -616,7 +670,8 @@ window.addEventListener('beforeunload', e => {
     try { await start(); return; }
     catch (err) { $('connectError').textContent = err.message; }
   }
-  if (store.relay) $('relay').value = store.relay;
+  $('relay').value = store.relay || DEFAULT_RELAY;
+  $('relayBox').open = !$('relay').value;
   show('connect');
 })();
 

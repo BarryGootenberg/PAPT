@@ -61,8 +61,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
 .ghost{padding:12px 16px;background:transparent;border:2px solid var(--line);border-radius:10px;font-weight:500}
 .note{margin:0;font-size:14px;color:var(--muted);max-width:60ch}
-.sound{padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--panel)}
-.sound summary{cursor:pointer;font-weight:500}
+.sound{font-weight:500}
 .srow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
 .srow input{width:20px;height:20px}
 .ghost.sm{padding:6px 10px;font-size:14px}
@@ -101,24 +100,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     </div>
     <button class="cta" type="button" id="enter">Enter the arena</button>
     <p class="note">New questions every fight. You get a grade at the end.</p>
-    <details class="sound">
-    <summary>Sounds</summary>
-    <label class="srow"><input type="checkbox" id="soundOn" checked> Play sounds</label>
-    <div class="srow"><span>Right answer:</span> <b id="goodName">Built-in</b>
-      <button class="ghost sm" type="button" id="goodPick">Use my own sound</button>
-      <button class="ghost sm" type="button" id="goodTest">Test</button>
-      <button class="ghost sm" type="button" id="goodReset" hidden>Back to built-in</button></div>
-    <div class="srow"><span>Wrong answer:</span> <b id="badName">Built-in</b>
-      <button class="ghost sm" type="button" id="badPick">Use my own sound</button>
-      <button class="ghost sm" type="button" id="badTest">Test</button>
-      <button class="ghost sm" type="button" id="badReset" hidden>Back to built-in</button></div>
-    <div class="srow"><span>Boss defeated:</span> <b id="winName">Built-in</b>
-      <button class="ghost sm" type="button" id="winPick">Use my own sound</button>
-      <button class="ghost sm" type="button" id="winTest">Test</button>
-      <button class="ghost sm" type="button" id="winReset" hidden>Back to built-in</button></div>
-    <input type="file" id="soundFile" accept="audio/*" hidden>
-    <p class="note" id="soundNote">A sound file you pick stays on this device only. It is not uploaded anywhere.</p>
-  </details>
+    <label class="srow sound"><input type="checkbox" id="soundOn" checked> Play sounds</label>
   </div>
 </section>
 
@@ -932,13 +914,7 @@ function playSound(kind) {
   } catch (e) { /* no sound on this device: the game still works */ }
 }
 function saveSounds() { try { localStorage.setItem(SOUND_KEY, JSON.stringify(sounds)); return true; } catch (e) { return false; } }
-function paintSounds() {
-  document.getElementById('soundOn').checked = sounds.on;
-  for (const k of ['good', 'bad', 'win']) {
-    document.getElementById(k + 'Name').textContent = sounds[k] ? sounds[k].name : 'Built-in';
-    document.getElementById(k + 'Reset').hidden = !sounds[k];
-  }
-}
+function paintSounds() { document.getElementById('soundOn').checked = sounds.on; }
 
 const XP = { boss: 25 };
 
@@ -1027,28 +1003,7 @@ document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () =
   if (b.dataset.len) { fightLen = Number(b.dataset.len); enterLabel(); }
 }));
 
-let soundSlot = 'good';
 $('soundOn').addEventListener('change', e => { sounds.on = e.target.checked; saveSounds(); if (!sounds.on) stopSound(); });
-for (const k of ['good', 'bad', 'win']) {
-  $(k + 'Pick').addEventListener('click', () => { soundSlot = k; $('soundFile').value = ''; $('soundFile').click(); });
-  $(k + 'Test').addEventListener('click', () => playSound(k));
-  $(k + 'Reset').addEventListener('click', () => { sounds[k] = null; saveSounds(); paintSounds(); stopSound(); });
-}
-$('soundFile').addEventListener('change', () => {
-  const file = $('soundFile').files[0];
-  if (!file) return;
-  const note = $('soundNote');
-  if (file.size > 1500000) { note.textContent = 'That file is too big. Pick a sound under 1.5 MB.'; return; }
-  const reader = new FileReader();
-  reader.onload = () => {
-    const before = sounds[soundSlot];
-    sounds[soundSlot] = { name: file.name.slice(0, 40), data: reader.result };
-    if (!saveSounds()) { sounds[soundSlot] = before; note.textContent = 'This device ran out of room for that sound. Try a smaller file.'; }
-    else note.textContent = 'Saved on this device only. It is not uploaded anywhere.';
-    paintSounds();
-  };
-  reader.readAsDataURL(file);
-});
 
 $('enter').addEventListener('click', () => {
   const boss = BOSSES[bossKey];
