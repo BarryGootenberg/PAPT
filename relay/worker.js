@@ -318,7 +318,9 @@ function applySkills(st, skills, slips, clicked, today) {
   for (const [key, v] of Object.entries(worst)) {
     const prev = st.skills[key];
     if (prev && prev.last === today) continue;          // already reviewed today
-    st.skills[key] = Object.assign({ name: v.name, cls: v.cls }, fsrsReview(prev, v.g, today));
+    const next = Object.assign({ name: v.name, cls: v.cls }, fsrsReview(prev, v.g, today));
+    next.ownedOn = next.status === 'owned' ? (prev && prev.status === 'owned' && prev.ownedOn ? prev.ownedOn : today) : null;
+    st.skills[key] = next;
   }
   st.slips = st.slips && typeof st.slips === 'object' ? st.slips : {};
   st.slipLog = Array.isArray(st.slipLog) ? st.slipLog : [];
@@ -555,7 +557,7 @@ function corsHeaders(origin, allowed) {
   const h = { 'Vary': 'Origin' };
   if (allowed.includes(origin)) {
     h['Access-Control-Allow-Origin'] = origin;
-    h['Access-Control-Allow-Headers'] = 'content-type, x-family-code';
+    h['Access-Control-Allow-Headers'] = 'content-type, x-family-code, x-parent-secret';
     h['Access-Control-Allow-Methods'] = 'GET, POST, PUT, OPTIONS';
     h['Access-Control-Max-Age'] = '86400';
   }
@@ -968,6 +970,7 @@ async function routeXp(request, env) {
   const cur = await loadState(env);
   const st = cur.state || { profile: {}, xp: 0, sessions: 0, mistakes: [], strategies: [] };
   st.arenaXp = (st.arenaXp || 0) + add;
+  if (add) st.arenaLog = (Array.isArray(st.arenaLog) ? st.arenaLog : []).concat([{ date: new Date().toISOString().slice(0, 10), add }]).slice(-120);
   if (add) await ghPut(env, 'state.json', JSON.stringify(st, null, 1), cur.sha, 'arena xp +' + add);
   return { data: true, add, state: st };
 }
@@ -988,7 +991,137 @@ async function routeState(request, env) {
   return { data: true, state: st };
 }
 
+// ---------------------------------------------------------------- weekly parent report (Phase 4)
+// Built only from saved progress data (sessions, skills, slips, XP), never from chat transcripts, which are not stored.
+// Saved to digests/YYYY-Www.md in the private data repo. The parent view needs PARENT_SECRET, checked here on the relay.
+function parseCsv(text) {
+  const rows = [];
+  for (const line of String(text || '').split(/\r?\n/).slice(1)) {
+    if (!line.trim()) continue;
+    const out = []; let cur = '', q = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (q) { if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+      else if (c === '"') q = true; else if (c === ',') { out.push(cur); cur = ''; } else cur += c;
+    }
+    out.push(cur); rows.push(out);
+  }
+  return rows;
+}
+function isoWeek(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00Z');
+  const day = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - day + 3);
+  const first = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  const wk = 1 + Math.round(((d - first) / 86400000 - 3 + ((first.getUTCDay() + 6) % 7)) / 7);
+  return d.getUTCFullYear() + '-W' + String(wk).padStart(2, '0');
+}
+async function weekFacts(env, endDay) {
+  const start = dayStr(dayNum(endDay) - 6);
+  const inWeek = d => d >= start && d <= endDay;
+  const st = (await loadState(env)).state || {};
+  const rows = parseCsv((await ghGet(env, 'sessions.csv')).text).filter(r => inWeek(r[0]));
+  const sessions = rows.filter(r => r[4] !== 'SAFETY FLAG');
+  const safety = rows.filter(r => r[4] === 'SAFETY FLAG' || (r[12] || '').trim());
+  const skills = st.skills || {};
+  const reviewed = Object.keys(skills).filter(k => inWeek(skills[k].last || ''));
+  const word = ['', 'missed', 'hard', 'good', 'easy'];
+  return {
+    start, end: endDay, week: isoWeek(endDay),
+    sessions: sessions.length,
+    minutes: sessions.reduce((n, r) => n + (parseInt(r[2], 10) || 0), 0),
+    tutorXp: sessions.reduce((n, r) => n + (parseInt(r[10], 10) || 0), 0),
+    arenaXp: ((st.arenaLog || []).filter(a => inWeek(a.date))).reduce((n, a) => n + (a.add || 0), 0),
+    totalXp: (st.xp || 0) + (st.arenaXp || 0),
+    firstTry: sessions.reduce((n, r) => n + (parseInt(r[7], 10) || 0), 0),
+    questions: sessions.reduce((n, r) => n + (parseInt(r[6], 10) || 0), 0),
+    classes: [...new Set(sessions.map(r => r[3]).filter(Boolean))],
+    summaries: sessions.slice(-6).map(r => r[0] + ' ' + (r[3] || '') + ': ' + (r[11] || '').slice(0, 220)),
+    safety: safety.map(r => r[0] + ': ' + ((r[12] || '').trim() || r[11] || 'safety flag')),
+    mastered: Object.keys(skills).filter(k => inWeek(skills[k].ownedOn || '')).map(k => skills[k].name),
+    practiced: reviewed.map(k => skills[k].name + ' (' + word[skills[k].rating || 0] + ')'),
+    shaky: reviewed.filter(k => (skills[k].rating || 0) <= 2).map(k => skills[k].name),
+    slips: Object.entries(((st.slipLog || []).filter(m => inWeek(m.date))).reduce((a, m) => { a[m.habit] = (a[m.habit] || 0) + 1; return a; }, {})).map(([h, n]) => HABIT_NAME[h] + ' x' + n),
+    clicked: (st.clicked || []).slice(0, 3),
+    nickname: (st.profile && st.profile.nickname) || 'your son',
+  };
+}
+async function dinnerPrompts(env, f) {
+  const fallback = [];
+  if (f.mastered[0]) fallback.push('Ask him to teach you ' + f.mastered[0] + ' like you are the student.');
+  if (f.practiced[0]) fallback.push('Ask what the trickiest part of ' + f.practiced[0].replace(/ \(.*\)$/, '') + ' was, and how he figured it out.');
+  fallback.push('Ask him which final boss he beat this week and what question finished it.');
+  if (!f.sessions && !f.mastered.length) return fallback.slice(-1);
+  try {
+    const facts = 'Mastered: ' + (f.mastered.join('; ') || 'none') + '\nPracticed: ' + (f.practiced.join('; ') || 'none') + '\nSession notes: ' + (f.summaries.join(' | ') || 'none');
+    const data = await callClaude(env, { max_tokens: 400, messages: [{ role: 'user', content: [{ type: 'text', text: 'From this week of a 7th grader\'s tutoring, write exactly 3 short dinner-table questions a parent can ask that show curiosity, not checking up. Each should invite him to explain or show off something he actually did. No grades, no "did you finish". One per line, no numbering.\n' + facts }] }] });
+    const lines = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').split('\n').map(l => l.replace(/^[\s\-*\d.)]+/, '').trim()).filter(l => l.length > 8);
+    return lines.length >= 2 ? lines.slice(0, 3) : fallback;
+  } catch (e) { return fallback; }
+}
+async function buildReport(env, endDay) {
+  const f = await weekFacts(env, endDay);
+  const prompts = await dinnerPrompts(env, f);
+  const pct = f.questions ? Math.round(f.firstTry / f.questions * 100) : null;
+  const L = [];
+  L.push('# PAPT weekly report: ' + f.start + ' to ' + f.end);
+  if (f.safety.length) { L.push('', '## Please read first'); for (const x of f.safety) L.push('- ' + x); }
+  L.push('', '## Momentum');
+  L.push('- ' + f.sessions + ' tutor session' + (f.sessions === 1 ? '' : 's') + ', ' + f.minutes + ' minutes' + (f.classes.length ? ' (' + f.classes.join(', ') + ')' : ''));
+  L.push('- XP this week: ' + (f.tutorXp + f.arenaXp) + ' (tutor ' + f.tutorXp + ', Boss Fight arena ' + f.arenaXp + '). Total: ' + f.totalXp + ', level ' + (Math.floor(f.totalXp / 100) + 1));
+  if (pct !== null) L.push('- Right on the first try: ' + f.firstTry + ' of ' + f.questions + ' practice questions (' + pct + '%)');
+  L.push('', '## Mastered this week');
+  L.push(f.mastered.length ? f.mastered.map(x => '- ' + x).join('\n') : '- Nothing newly mastered yet. Mastery takes a few spaced reviews, so this list grows over the weeks.');
+  if (f.practiced.length) { L.push('', '## Practiced'); for (const x of f.practiced) L.push('- ' + x); }
+  if (f.shaky.length || f.slips.length) {
+    L.push('', '## Still training');
+    if (f.shaky.length) L.push('- Coming back for review soon: ' + f.shaky.join('; '));
+    if (f.slips.length) L.push('- Habits to tighten: ' + f.slips.join(', '));
+  }
+  if (f.clicked.length) L.push('', '## What clicked for him', ...f.clicked.map(x => '- ' + x));
+  L.push('', '## Dinner-table questions', ...prompts.map(x => '- ' + x));
+  if (f.summaries.length) L.push('', '## Session notes', ...f.summaries.map(x => '- ' + x));
+  L.push('', '_Made from saved progress data only. PAPT does not store chat transcripts._');
+  return { week: f.week, text: L.join('\n') + '\n' };
+}
+async function saveReport(env, endDay) {
+  const r = await buildReport(env, endDay);
+  const path = 'digests/' + r.week + '.md';
+  const cur = await ghGet(env, path);
+  await ghPut(env, path, r.text, cur.sha, 'weekly report ' + r.week);
+  return r;
+}
+async function checkParent(request, env, ip) {
+  if (!env.PARENT_SECRET) throw new Fail(403, 'PARENT: the parent view is not set up yet. Add a PARENT_SECRET in the relay settings.');
+  const given = request.headers.get('x-parent-secret') || '';
+  if (!given || !(await sameSecret(given, env.PARENT_SECRET))) { await noteWrongCode(env, ip); throw new Fail(401, 'Wrong parent password.'); }
+}
+async function routeParent(request, env, path) {
+  if (!dataOn(env)) throw new Fail(400, 'The parent view needs the private data repo.');
+  const today = new Date().toISOString().slice(0, 10);
+  if (path === '/parent/report' && request.method === 'POST') return saveReport(env, today);
+  if (path === '/parent/report' && request.method === 'GET') {
+    const r = await fetch('https://api.github.com/repos/' + env.DATA_REPO + '/contents/digests', { headers: ghHeaders(env) });
+    const weeks = r.ok ? (await r.json()).map(x => x.name).filter(n => /^\d{4}-W\d{2}\.md$/.test(n)).map(n => n.slice(0, -3)).sort().reverse() : [];
+    const want = new URL(request.url).searchParams.get('week');
+    const week = weeks.includes(want) ? want : weeks[0];
+    return { weeks, week: week || null, text: week ? (await ghGet(env, 'digests/' + week + '.md')).text : null };
+  }
+  if (path === '/parent/sessions' && request.method === 'GET') {
+    const rows = parseCsv((await ghGet(env, 'sessions.csv')).text).sort((x, y) => (y[0] + y[1]).localeCompare(x[0] + x[1])).slice(0, 30);
+    return { sessions: rows.map(r => ({ date: r[0], minutes: r[2], class: r[3], mode: r[4], topic: r[5], xp: r[10], summary: r[11], flagged: r[12] })) };
+  }
+  throw new Fail(404, 'Not found.');
+}
+
 export default {
+  // Sunday about 7 PM Eastern (cron "0 0 * * MON" in UTC, set in Cloudflare: Settings > Trigger events): writes the week's report.
+  // Six hours are taken off so the report covers the week ending on Sunday, Florida time.
+  async scheduled(event, env, ctx) {
+    if (!dataOn(env) || !env.ANTHROPIC_API_KEY) return;
+    const end = new Date((event && event.scheduledTime ? event.scheduledTime : Date.now()) - 6 * 3600 * 1000).toISOString().slice(0, 10);
+    ctx.waitUntil(saveReport(env, end).catch(() => {}));
+  },
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
     const allowed = String(env.ALLOWED_ORIGIN || '').split(',').map(s => s.trim().replace(/\/+$/, '')).filter(Boolean);
@@ -1014,6 +1147,7 @@ export default {
       else if (path === '/focus' && request.method === 'PUT') out = await routeFocus(request, env);
       else if (path === '/quiz' && request.method === 'POST') out = await routeQuiz(request, env);
       else if (path === '/xp' && request.method === 'POST') out = await routeXp(request, env);
+      else if (path.startsWith('/parent/')) { await checkParent(request, env, ip); out = await routeParent(request, env, path); }
       else if (path === '/sounds' && request.method === 'GET') out = await routeSounds(env, new URL(request.url).searchParams.get('have') || '');
       else throw new Fail(404, 'Not found.');
       return json(out, 200, cors);
