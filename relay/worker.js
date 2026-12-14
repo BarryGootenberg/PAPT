@@ -11,6 +11,9 @@
 //              MODEL               (optional) default claude-sonnet-5-5
 //              DAILY_LIMIT         (optional) messages per day, default 300
 //   KV binding (optional, turns on the daily limit and wrong-code lockout): name it KV
+//
+// Arena sounds (optional): put files named sound-good, sound-bad and sound-win (.mp3, .wav, .ogg or .m4a, under 900 KB each)
+// in the top folder of the private data repo. Every connected device then uses them. They are never public.
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
 const MAX_BODY_BYTES = 9_000_000;
@@ -186,6 +189,29 @@ async function ghAppend(env, path, header, rows, message) {
   const cur = await ghGet(env, path);
   const base = cur.text && cur.text.trim() ? cur.text.replace(/\s+$/, '') : header;
   await ghPut(env, path, base + '\n' + rows.join('\n') + '\n', cur.sha, message);
+}
+
+// ---------------------------------------------------------------- arena sounds kept in the private data repo
+const SOUND_TYPES = { mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', m4a: 'audio/mp4' };
+async function routeSounds(env, have) {
+  if (!dataOn(env)) return { v: '', sounds: {} };
+  const r = await fetch('https://api.github.com/repos/' + env.DATA_REPO + '/contents/', { headers: ghHeaders(env) });
+  if (!r.ok) throw new Fail(502, 'Could not read the data repo (GitHub said ' + r.status + ').');
+  const found = {};
+  for (const f of await r.json()) {
+    const m = /^sound-(good|bad|win)\.(mp3|wav|ogg|m4a)$/i.exec(f.name || '');
+    if (m && f.type === 'file' && f.size <= 900000) found[m[1].toLowerCase()] = { name: f.name, sha: f.sha, type: SOUND_TYPES[m[2].toLowerCase()] };
+  }
+  const v = ['good', 'bad', 'win'].map(k => (found[k] ? found[k].sha.slice(0, 10) : '-')).join('.');
+  if (have === v) return { v, same: true };          // the device already has these
+  const sounds = {};
+  for (const k of Object.keys(found)) {
+    const fr = await fetch('https://api.github.com/repos/' + env.DATA_REPO + '/contents/' + encodeURIComponent(found[k].name), { headers: ghHeaders(env) });
+    if (!fr.ok) continue;
+    const j = await fr.json();
+    if (j.content) sounds[k] = { name: found[k].name, data: 'data:' + found[k].type + ';base64,' + j.content.replace(/\s/g, '') };
+  }
+  return { v, sounds };
 }
 
 async function loadState(env) {
@@ -404,6 +430,7 @@ export default {
       else if (path === '/chat' && request.method === 'POST') out = await routeChat(request, env);
       else if (path === '/wrapup' && request.method === 'POST') out = await routeWrapup(request, env);
       else if (path === '/state' && (request.method === 'GET' || request.method === 'PUT')) out = await routeState(request, env);
+      else if (path === '/sounds' && request.method === 'GET') out = await routeSounds(env, new URL(request.url).searchParams.get('have') || '');
       else throw new Fail(404, 'Not found.');
       return json(out, 200, cors);
     } catch (e) {

@@ -205,7 +205,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   </div>
   <div class="card" id="soundCard" hidden>
     <h2>Arena sounds</h2>
-    <p class="muted">Pick the sounds the Boss Fight arena plays on this device. The files stay on this device and are not uploaded. The student cannot change them.</p>
+    <p class="muted">The student cannot change these. Files named sound-good, sound-bad and sound-win in your private PAPT-data repo are used on every connected device. A file you choose here is used on this device only and is not uploaded.</p>
     <div class="row"><span style="min-width:9em">Right answer:</span> <b id="snd-good-name">Built-in</b> <button class="ghost" type="button" data-snd="good" data-act="pick">Choose a file</button> <button class="ghost" type="button" data-snd="good" data-act="test">Test</button> <button class="ghost" type="button" data-snd="good" data-act="reset">Use built-in</button></div>
     <div class="row"><span style="min-width:9em">Wrong answer:</span> <b id="snd-bad-name">Built-in</b> <button class="ghost" type="button" data-snd="bad" data-act="pick">Choose a file</button> <button class="ghost" type="button" data-snd="bad" data-act="test">Test</button> <button class="ghost" type="button" data-snd="bad" data-act="reset">Use built-in</button></div>
     <div class="row"><span style="min-width:9em">Boss defeated:</span> <b id="snd-win-name">Built-in</b> <button class="ghost" type="button" data-snd="win" data-act="pick">Choose a file</button> <button class="ghost" type="button" data-snd="win" data-act="test">Test</button> <button class="ghost" type="button" data-snd="win" data-act="reset">Use built-in</button></div>
@@ -429,7 +429,7 @@ document.querySelectorAll('[data-snd]').forEach(btn => btn.addEventListener('cli
   $('sndError').textContent = '';
   if (sndClip) { sndClip.pause(); sndClip = null; }
   if (btn.dataset.act === 'pick') { sndSlot = k; $('sndFile').value = ''; $('sndFile').click(); }
-  else if (btn.dataset.act === 'reset') { s[k] = null; localStorage.setItem(SND_KEY, JSON.stringify(s)); paintSnd(); }
+  else if (btn.dataset.act === 'reset') { s[k] = null; s.v = ''; localStorage.setItem(SND_KEY, JSON.stringify(s)); paintSnd(); }
   else if (s[k]) { sndClip = new Audio(s[k].data); sndClip.play().catch(() => {}); }
   else $('sndError').textContent = 'No file chosen for this one yet. The arena plays its built-in sound.';
 }));
@@ -440,7 +440,7 @@ $('sndFile').addEventListener('change', () => {
   const reader = new FileReader();
   reader.onload = () => {
     const s = loadSnd();
-    s[sndSlot] = { name: file.name.slice(0, 40), data: reader.result };
+    s[sndSlot] = { name: file.name.slice(0, 40), data: reader.result, local: true };
     try { localStorage.setItem(SND_KEY, JSON.stringify(s)); } catch (e) { $('sndError').textContent = 'This device ran out of room for that sound. Try a smaller file.'; }
     paintSnd();
   };

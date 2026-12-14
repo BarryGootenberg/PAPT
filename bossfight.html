@@ -1305,6 +1305,20 @@ function endFight() {
 
 paintTotal();
 paintSounds();
+// A connected device picks up the family's own arena sounds from the private data repo, through the relay.
+(async function syncSounds() {
+  try {
+    const app = JSON.parse(localStorage.getItem('papt-app-v1') || '{}');
+    if (!app.relay || !app.code) return;
+    const res = await fetch(app.relay + '/sounds?have=' + encodeURIComponent(sounds.v || ''), { headers: { 'x-family-code': app.code } });
+    if (!res.ok) return;
+    const got = await res.json();
+    if (got.same || !got.sounds) return;
+    for (const k of ['good', 'bad', 'win']) if (!(sounds[k] && sounds[k].local)) sounds[k] = got.sounds[k] || null;   // a file a parent picked on this device stays
+    sounds.v = got.v;
+    saveSounds();
+  } catch (e) { /* offline or not connected: built-in sounds are used */ }
+})();
 chooseHero(heroKey);
 chooseBoss(bossKey);
 paintResume();
