@@ -15,6 +15,8 @@
 // Arena sounds (optional): put files named sound-good, sound-bad and sound-win (.mp3, .wav, .ogg or .m4a, under 900 KB each)
 // in the top folder of the private data repo. Every connected device then uses them. They are never public.
 
+import * as P from './progress.js';   // Boss Fight progression rules, shared with the app
+
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
 const MAX_BODY_BYTES = 9_000_000;
 const MAX_MESSAGES = 80;
@@ -1032,6 +1034,46 @@ async function routeXp(request, env) {
   return { data: true, add, state: st };
 }
 
+// ---------------------------------------------------------------- Boss Fight progression (Part 2)
+// One save per finished fight: the fight's XP, its record (boss tiers, weekly raid, badges) and any Player Card change,
+// all in a single conflict-safe write. Fights the device could not send yet come in a batch later; each id counts once.
+const floridaDay = () => new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
+async function routeArena(request, env) {
+  const body = (await readJson(request)) || {};
+  const add = Math.max(0, Math.min(5000, parseInt(body.add, 10) || 0));
+  const today = floridaDay();
+  const fights = (Array.isArray(body.fights) ? body.fights : []).slice(0, 30).map(f => P.cleanFight(f, today)).filter(Boolean);
+  const wantCard = body.card && typeof body.card === 'object' ? body.card : null;
+  if (!dataOn(env)) return { data: false, add, results: [] };
+  let results = [], levelBefore = 1, levelAfter = 1;
+  const st = await updateState(env, st => {
+    results = [];
+    let arena = st.arena || P.blankArena(), gained = add;
+    for (const f of fights) {
+      const r = P.applyFight(arena, f);
+      arena = r.arena;
+      gained += r.bonusXp;
+      results.push({ id: f.id, dup: r.dup, earned: r.earned, bonusXp: r.bonusXp, raid: r.raid, tierUp: r.tierUp });
+    }
+    const xpBefore = (st.xp || 0) + (st.arenaXp || 0);
+    levelBefore = P.levelOf(xpBefore); levelAfter = P.levelOf(xpBefore + gained);
+    if (wantCard) arena.card = P.cleanCard(wantCard, arena, levelAfter);
+    if (!gained && !fights.length && !wantCard) return false;
+    if (gained) {
+      st.arenaXp = (st.arenaXp || 0) + gained;
+      st.arenaLog = (Array.isArray(st.arenaLog) ? st.arenaLog : []).concat([{ date: today, add: gained }]).slice(-120);
+    }
+    st.arena = arena;
+  }, 'arena' + (fights.length ? ': ' + fights.length + ' fight' + (fights.length > 1 ? 's' : '') : '') + (add ? ' +' + add + ' xp' : '') + (wantCard ? ' card' : ''));
+  const fresh = results.filter(r => !r.dup);
+  const badges = fresh.flatMap(r => r.earned).map(id => P.badgeById(id)).filter(Boolean);
+  if (badges.length) await notifyParent(env, 'milestone', 'Boss Fight badge' + (badges.length > 1 ? 's' : '') + ': ' + badges.map(b => b.name).join(', '), badges.map(b => b.name + ': ' + b.how).join(' '));
+  const raid = fresh.find(r => r.raid && r.raid.justBeaten);
+  if (raid) await notifyParent(env, 'milestone', 'Weekly Raid Boss defeated: ' + P.FINAL_NAMES[raid.raid.boss], 'He took down this week\'s Raid Boss by answering questions across his fights (+' + P.RAID_XP + ' XP).');
+  if (levelAfter > levelBefore) await notifyParent(env, 'milestone', 'Level up: level ' + levelAfter, 'He reached level ' + levelAfter + ' (' + ((st.xp || 0) + (st.arenaXp || 0)) + ' XP from the tutor and the Boss Fight arena).');
+  return { data: true, state: st, results };
+}
+
 async function routeState(request, env) {
   if (!dataOn(env)) return { data: false, state: null };
   if (request.method === 'GET') return { data: true, state: (await loadState(env)).state };
@@ -1126,6 +1168,14 @@ async function weekFacts(env, endDay) {
     slips: Object.entries(((st.slipLog || []).filter(m => inWeek(m.date))).reduce((a, m) => { a[m.habit] = (a[m.habit] || 0) + 1; return a; }, {})).map(([h, n]) => HABIT_NAME[h] + ' x' + n),
     clicked: (st.clicked || []).slice(0, 3),
     nickname: (st.profile && st.profile.nickname) || 'your son',
+    arena: (() => {
+      const a = st.arena || {};
+      const badges = Object.entries(a.badges || {}).filter(([, d]) => inWeek(d)).map(([id]) => P.badgeById(id)).filter(Boolean).map(b => b.name);
+      const raid = a.raid && a.raid.week === isoWeek(endDay) ? a.raid : null;
+      const tiers = P.FINAL_IDS.filter(f => P.bestTier(a, f) >= 1).map(f => P.CLASS_NAMES[f] + ' ' + P.TIERS[P.bestTier(a, f) - 1].name);
+      const days = (a.days || []).filter(inWeek).length;
+      return { badges, raid, tiers, days };
+    })(),
   };
 }
 async function dinnerPrompts(env, f) {
@@ -1159,6 +1209,13 @@ async function buildReport(env, endDay) {
     L.push('', '## Still training');
     if (f.shaky.length) L.push('- Coming back for review soon: ' + f.shaky.join('; '));
     if (f.slips.length) L.push('- Habits to tighten: ' + f.slips.join(', '));
+  }
+  if (f.arena.days || f.arena.badges.length || f.arena.raid) {
+    L.push('', '## Boss Fight arena');
+    L.push('- Fought on ' + f.arena.days + ' day' + (f.arena.days === 1 ? '' : 's') + ' this week');
+    if (f.arena.raid) L.push('- Weekly Raid Boss (' + P.FINAL_NAMES[f.arena.raid.boss] + '): ' + (f.arena.raid.beaten ? 'defeated' : f.arena.raid.dmg + ' of ' + P.RAID_HP + ' damage dealt'));
+    if (f.arena.badges.length) L.push('- New badges: ' + f.arena.badges.join(', '));
+    if (f.arena.tiers.length) L.push('- Final bosses beaten (highest form): ' + f.arena.tiers.join(', '));
   }
   if (f.clicked.length) L.push('', '## What clicked for him', ...f.clicked.map(x => '- ' + x));
   L.push('', '## Dinner-table questions', ...prompts.map(x => '- ' + x));
@@ -1247,6 +1304,7 @@ export default {
       else if (path === '/focus' && request.method === 'PUT') out = await routeFocus(request, env);
       else if (path === '/quiz' && request.method === 'POST') out = await routeQuiz(request, env);
       else if (path === '/xp' && request.method === 'POST') out = await routeXp(request, env);
+      else if (path === '/arena' && request.method === 'POST') out = await routeArena(request, env);
       else if (path.startsWith('/parent/')) { await checkParent(request, env, ip); out = await routeParent(request, env, path); }
       else if (path === '/sounds' && request.method === 'GET') out = await routeSounds(env, new URL(request.url).searchParams.get('have') || '');
       else throw new Fail(404, 'Not found.');
