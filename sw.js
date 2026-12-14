@@ -1,11 +1,11 @@
 // PAPT offline copy: keeps the app's own pages, artwork and fonts on the device so they open at once.
 // It never touches the relay, so chats, photos and the family code are not stored here.
-const CACHE = 'papt-static-v10';
+const CACHE = 'papt-static-v11';
+// Only files that exist: one missing file here stops the whole offline copy from installing.
+// Fighter and boss pictures are saved the first time they are shown.
 const CORE = [
   './', 'bossfight.html', 'manifest.webmanifest', 'art/icon-192.png',
-  'art/empress.webp', 'art/titan.webp', 'art/hero-empress.webp', 'art/hero-titan.webp',
-  'art/bg-empress.webp', 'art/bg-titan.webp', 'art/bg-arena.webp',
-  'art/empress-intro.webp', 'art/empress-win.webp', 'art/titan-intro.webp', 'art/titan-win.webp',
+  'art/bg-arena.webp', 'art/b-overlord.webp', 'art/b-math.webp',
 ];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 

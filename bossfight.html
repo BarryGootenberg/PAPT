@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#120a24">
 <link rel="icon" href="art/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="art/icon-180.png">
-<meta name="claude:search" content="A playable boss fight mini game prototype for a 7th grade tutor app. Pick a boss, the Shadow Empress or the Glitch Titan, and a class, read the intro comic page, then answer three sample questions to drain the boss's health and unlock the victory comic page. Dark comic book look in purple and gold or navy, cyan and red. Also called a quiz battle or homework boss battle.">
+<meta name="claude:search" content="Boss Fight quiz arena for a 7th grade tutor app. Pick your anime fighter from 30, pick an opponent and a class, answer questions to land flip-book attacks, and beat the class's giant final boss on the last question. Also called a quiz battle or homework boss battle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +19,6 @@
   --display:"Bangers","Impact","Haettenschweiler","Arial Narrow Bold",sans-serif;
   --body:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
-:root[data-boss="titan"]{--bg:#070d24; --panel:#0f1a3d; --ink:#eef4ff; --muted:#9fb3e6; --line:#263b85; --accent:#37d7ff; --accent-ink:#031726; --boss:#ff3b4e;}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:radial-gradient(900px 420px at 50% -80px,color-mix(in srgb,var(--boss) 26%,transparent),transparent),var(--bg);background-color:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);min-height:100%}
@@ -109,6 +108,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     </div>
     <p class="note" id="lenNote" hidden></p>
     <button class="cta" type="button" id="enter">Enter the arena</button>
+    <p class="note" id="enterFinal"></p>
     <button class="ghost" type="button" id="resume" hidden></button>
     <p class="note">New questions every fight. You get a grade at the end. A long fight is saved as you go, so you can close the page and continue later.</p>
     <label class="srow sound"><input type="checkbox" id="soundOn" checked> Play sounds</label>
@@ -125,6 +125,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <img id="introImg" class="page" alt="" width="784" height="1168">
   <div class="vs" id="introVs" hidden></div>
   <p class="taunt-big" id="introTaunt"></p>
+  <figure class="final-tease" id="introFinal"><img id="introFinalImg" alt="" width="128" height="192"><figcaption><span class="label">Waiting at the last question</span><b id="introFinalName"></b><span class="note" id="introFinalLine"></span></figcaption></figure>
   <p class="intro-info" id="introInfo"></p>
   <div class="bar">
     <button class="ghost" type="button" id="backStart">Back</button>
@@ -133,14 +134,36 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 </section>
 
 <style>
-.stage{position:relative;border:3px solid #000;border-radius:10px;overflow:hidden;background:#000}
-.stage img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 20%}
-.stage.hit img{animation:hit .45s}
-.stage.hit::after{content:"";position:absolute;inset:0;background:#fff;animation:flash .45s forwards;pointer-events:none}
-@keyframes hit{20%{transform:translate(-8px,3px) rotate(-1deg)}40%{transform:translate(8px,-3px) rotate(1deg)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,0)}}
-@keyframes flash{from{opacity:.75}to{opacity:0}}
-.taunt{position:absolute;bottom:50px;left:10px;max-width:62%;margin:0;padding:8px 12px;background:#fff;color:#111;border:3px solid #000;border-radius:2px 16px 16px 16px;font:400 19px/1.15 var(--display);letter-spacing:.03em}
-.hud{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+/* The arena: your fighter on the left, the opponent on the right. Attacks play as a 3-second flip-book (frames are built in the script). */
+.stage{position:relative;border:3px solid #000;border-radius:10px;overflow:hidden;background:#000 url(art/bg-arena.webp) center/cover;aspect-ratio:10/9}
+.stage::before{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.floor{position:absolute;inset:0 0 50px 0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 5%}
+.fighter{position:relative;margin:0;height:66%;aspect-ratio:2/3;transform-origin:50% 100%}
+.fighter img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;border:3px solid #000;border-radius:10px;box-shadow:5px 5px 0 #000;background:#111}
+.fighter .tagname{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,50%);white-space:nowrap;padding:1px 10px;background:#000;border:2px solid var(--accent);border-radius:999px;font:400 clamp(13px,3.4vw,18px)/1.3 var(--display);letter-spacing:.05em;color:#fff}
+.fighter.me .tagname{border-color:var(--good)}
+/* The final boss: bigger than everyone, with a pulsing aura. */
+.fighter.final{height:100%;z-index:1}
+.fighter.final img{border-color:#e7c3ff;box-shadow:0 0 0 3px #000,0 0 26px 6px rgba(176,107,255,.85),0 0 70px 18px rgba(245,197,66,.35)}
+.fighter.final::before{content:"";position:absolute;inset:-14% -22%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(190,120,255,.75),rgba(245,197,66,.3) 55%,transparent 75%);animation:aura 1.6s ease-in-out infinite alternate;pointer-events:none}
+.fighter.final .tagname{border-color:#e7c3ff;background:#2a0a4a;font-size:clamp(15px,4vw,22px)}
+@keyframes aura{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.06)}}
+.fighter.ko img{filter:grayscale(1) brightness(.5)}
+.fx{position:absolute;top:30%;left:50%;z-index:3;margin:0;transform:translate(-50%,-50%) scale(0);font:400 clamp(40px,12vw,84px)/1 var(--display);letter-spacing:.04em;color:var(--accent);-webkit-text-stroke:3px #000;text-shadow:5px 5px 0 #000;pointer-events:none;opacity:0}
+.fx.bad{color:var(--bad)}
+.fx.go{animation:pow 3s linear forwards}
+@keyframes pow{0%,28%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-12deg)}31%{opacity:1;transform:translate(-50%,-50%) scale(1.45) rotate(-8deg)}36%{transform:translate(-50%,-50%) scale(1) rotate(-6deg)}62%{opacity:1;transform:translate(-50%,-56%) scale(1.04) rotate(-6deg)}74%,100%{opacity:0;transform:translate(-50%,-70%) scale(1.1) rotate(-6deg)}}
+.flash{position:absolute;inset:0;z-index:2;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:flash 3s linear}
+@keyframes flash{0%,29%{opacity:0}30%{opacity:.8}34%{opacity:.15}36%{opacity:.5}44%,100%{opacity:0}}
+.final-banner{position:absolute;top:8%;left:50%;z-index:4;margin:0;padding:6px 22px;transform:translateX(-50%) rotate(-3deg);background:#b06bff;color:#fff;border:4px solid #000;box-shadow:6px 6px 0 #000;font:400 clamp(30px,9vw,60px)/1 var(--display);letter-spacing:.06em;white-space:nowrap;animation:banner 3s linear forwards}
+@keyframes banner{0%{opacity:0;transform:translateX(-50%) rotate(-3deg) scale(3)}12%{opacity:1;transform:translateX(-50%) rotate(-3deg) scale(1)}16%{transform:translateX(-50%) rotate(-3deg) scale(1.12)}20%,78%{opacity:1;transform:translateX(-50%) rotate(-3deg) scale(1)}100%{opacity:0;transform:translateX(-50%) rotate(-3deg) scale(.9)}}
+.taunt{position:absolute;top:10px;left:10px;z-index:3;max-width:50%;margin:0;padding:8px 12px;background:#fff;color:#111;border:3px solid #000;border-radius:2px 16px 16px 16px;font:400 19px/1.15 var(--display);letter-spacing:.03em}
+.final-tease{margin:0;display:flex;align-items:center;gap:14px;padding:10px 12px;background:var(--panel);border:2px solid #b06bff;border-radius:10px}
+.final-tease img{width:64px;height:96px;object-fit:cover;object-position:50% 12%;border:2px solid #000;border-radius:8px;box-shadow:0 0 16px 3px rgba(176,107,255,.7);flex:none}
+.final-tease figcaption{display:flex;flex-direction:column;gap:2px}
+.final-tease b{font:400 clamp(22px,5vw,30px)/1 var(--display);letter-spacing:.04em}
+.hud{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
 .boss-title{white-space:nowrap;font:400 24px/1 var(--display);letter-spacing:.05em;color:#fff;text-shadow:2px 2px 0 #000}
 .hp{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:62%}
 .hp.many i{width:16px}
@@ -177,7 +200,13 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 </style>
 <section id="s-battle" hidden>
   <div class="stage" id="stage">
-    <img id="bossImg" alt="" width="680" height="540">
+    <div class="floor">
+      <figure class="fighter me" id="meFig"><img id="meImg" alt="" width="480" height="714"><span class="tagname" id="meName"></span></figure>
+      <figure class="fighter foe" id="foeFig"><img id="bossImg" alt="" width="480" height="714"><span class="tagname" id="foeName"></span></figure>
+    </div>
+    <div class="flash" id="flash"></div>
+    <p class="fx" id="fx" aria-hidden="true"></p>
+    <p class="final-banner" id="finalBanner" hidden>FINAL BOSS!</p>
     <p class="taunt" id="taunt"></p>
     <div class="hud">
       <span class="boss-title" id="bossTitle" tabindex="-1"></span>
@@ -231,36 +260,33 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .col-a,.col-b{display:flex;flex-direction:column;gap:16px;min-width:0}
 .heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
 .hero-card{display:flex;flex-direction:column;padding:0;background:var(--panel);border:3px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .12s,box-shadow .12s}
-.hero-card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 18%}
+.hero-card img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 10%}
 .hero-card span{padding:4px 2px 6px;text-align:center;font:400 15px/1.1 var(--display);letter-spacing:.04em}
 .hero-card[aria-checked="true"]{border-color:var(--accent);box-shadow:4px 4px 0 var(--accent);transform:translate(-2px,-2px)}
 .bosses{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
 .boss-card{position:relative}
-.boss-card img{aspect-ratio:1;object-position:50% 18%}
+.boss-card img{aspect-ratio:3/4;object-position:50% 10%}
 .boss-name{font-size:19px}
-.boss-tag{font-size:12px}
+.boss-tag{font-size:12px;line-height:1.3}
 .tier{position:absolute;top:6px;left:6px;padding:1px 9px!important;border:2px solid #000;border-radius:999px;font:700 12px/1.5 var(--body);color:#111;background:#5fe3a1}
 .tier-medium{background:#f5c542}.tier-hard{background:#ff7d8c}.tier-boss{background:#b06bff;color:#fff}
 @media (max-width:599px){.boss-tag{display:none}.boss-name{padding-bottom:2px}}
 .chip-label{flex-basis:100%;margin-top:4px;font-size:13px;font-weight:500;color:var(--muted)}
 .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
 .vs figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
-.vs img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 18%;border:3px solid #000;border-radius:10px;box-shadow:5px 5px 0 #000}
+.vs img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 10%;border:3px solid #000;border-radius:10px;box-shadow:5px 5px 0 #000}
 .vs figcaption{font:400 clamp(18px,4.5vw,26px)/1 var(--display);letter-spacing:.04em;text-align:center}
 .vs .mid{font:400 clamp(34px,10vw,64px)/1 var(--display);color:var(--accent);text-shadow:3px 3px 0 #000}
 .vs.won .lose img{filter:grayscale(1) brightness(.55)}
+.vs .boss img{border-color:#e7c3ff;box-shadow:0 0 0 3px #000,0 0 24px 6px rgba(176,107,255,.8)}
 .hp.bar{position:relative;display:block;width:min(62%,340px);height:24px;border:2px solid #fff;border-radius:5px;overflow:hidden;background:rgba(0,0,0,.55)}
 .hp.bar b{position:absolute;inset:0 auto 0 0;background:var(--boss);transition:width .3s}
 .hp.bar span{position:relative;display:block;text-align:center;font:700 13px/20px var(--body);color:#fff;text-shadow:1px 1px 0 #000}
 .shields.count{padding:0;font:700 18px/1 var(--body);font-variant-numeric:tabular-nums}
-.stage.roster{background:#000 url(art/bg-arena.webp) center/cover}
-.stage.roster img{object-fit:contain;padding:8px 8px 44px}
 /* Whole-screen look. Phone: one column. From 1000px: the art takes one side and the action the other. */
 html{background:var(--bg)}
 body{min-height:100dvh;background:none}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(art/bg-arena.webp) center/cover no-repeat,var(--bg)}
-:root[data-boss="empress"] body::before{background-image:url(art/bg-empress.webp)}
-:root[data-boss="titan"] body::before{background-image:url(art/bg-titan.webp)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(circle,rgba(255,255,255,.07) 1.5px,transparent 1.6px) 0 0/22px 22px,
              radial-gradient(120% 90% at 50% 40%,transparent 35%,rgba(0,0,0,.72) 100%)}
@@ -309,7 +335,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .vs img{border-width:4px;box-shadow:8px 8px 0 #000}
   .vs figcaption{font-size:clamp(24px,calc(var(--u)*2.2),68px)}
   .vs .mid{font-size:clamp(48px,calc(var(--u)*5),150px)}
-  .stage.roster img{padding:calc(var(--u)*1.5) calc(var(--u)*1.5) calc(var(--u)*6.5)}
   #s-intro > .page,#s-end > .page{grid-column:1;grid-row:1 / span 6;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - var(--u)*12);border-width:4px}
   #s-intro > h2,#s-end > .banner{font-size:clamp(40px,calc(var(--u)*4),124px)}
   #s-end > .banner,.taunt-big{justify-self:start}
@@ -323,9 +348,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   #s-battle{display:grid;grid-template-columns:min(56%,calc((100dvh - var(--u)*13)*1.24)) minmax(0,1fr);grid-template-rows:auto 1fr;gap:calc(var(--u)*1.2) calc(var(--u)*2.6);align-items:start}
   #s-battle[hidden]{display:none}
   #s-battle > .stage{grid-column:1;grid-row:1 / span 2;border-width:4px;border-radius:14px}
-  #s-battle > .stage img{aspect-ratio:auto;width:100%;height:calc(100dvh - var(--u)*13);object-position:50% 12%}
+  #s-battle > .stage{aspect-ratio:auto;height:calc(100dvh - var(--u)*13)}
+  .floor{bottom:calc(var(--u)*5.2);padding:0 6%}
+  .fighter .tagname{font-size:clamp(16px,calc(var(--u)*1.5),44px)}
+  .fighter.final .tagname{font-size:clamp(18px,calc(var(--u)*1.9),56px)}
+  .fx{font-size:clamp(60px,calc(var(--u)*8),240px)}
+  .final-banner{font-size:clamp(40px,calc(var(--u)*5.5),170px)}
   #s-battle > .hero,#s-battle > .qcard{grid-column:2}
-  .taunt{font-size:clamp(22px,calc(var(--u)*2),60px);bottom:calc(var(--u)*4.4);left:calc(var(--u)*1);padding:.45em .75em}
+  .taunt{font-size:clamp(22px,calc(var(--u)*2),60px);top:calc(var(--u)*1);left:calc(var(--u)*1);padding:.45em .75em}
   .boss-title{font-size:clamp(26px,calc(var(--u)*2.3),70px)}
   .hud{padding:calc(var(--u)*2.4) calc(var(--u)*1) calc(var(--u)*.9)}
   .hp{gap:calc(var(--u)*.35)}
@@ -354,28 +384,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 </style>
 <script>
 const M = '−';
-const BOSSES = {
-  empress: {
-    name: 'Shadow Empress', face: 'art/empress.webp', hero: 'art/hero-empress.webp',
-    intro: 'art/empress-intro.webp', win: 'art/empress-win.webp',
-    introAlt: 'Comic page. A girl in a purple jacket walks into the Library Arena with her books. The Shadow Empress rises and says ice and shadow obey her. The girl says she has studied, she has practiced, and she is ready.',
-    winAlt: 'Comic page. The hero blasts the Shadow Empress with light from an open book. Boss defeated. She cheers while books float around her.',
-    open: 'You dare challenge the Shadow Empress?',
-    hit: ['Impossible. That was correct.', 'My shadows are thinning!', 'No! Not the light of knowledge!'],
-    miss: ['My shadows hold. For now.', 'The ice grows thicker.', 'Darkness wins this round.'],
-    escaped: 'The Shadow Empress slipped back into the stacks.'
-  },
-  titan: {
-    name: 'Glitch Titan', face: 'art/titan.webp', hero: 'art/hero-titan.webp',
-    intro: 'art/titan-intro.webp', win: 'art/titan-win.webp',
-    introAlt: 'Comic page. A boy in a blue hoodie faces the Glitch Titan, a huge red and black machine, in a neon arena. The Titan fires and says calculate or be deleted. The boy dodges and says knowledge is his superpower.',
-    winAlt: 'Comic page. The hero slices through the Glitch Titan with a glowing blade. The Titan breaks into pixels. You defeated the boss.',
-    open: 'CALCULATE OR BE DELETED.',
-    hit: ['ERROR. ANSWER TOO CORRECT.', 'WARNING. CORE AT 33 PERCENT.', 'SYSTEM FAILURE. DELETING SELF.'],
-    miss: ['SHIELD HIT. RECALCULATE.', 'MISCALCULATION LOGGED.', 'TITAN WINS THIS ROUND.'],
-    escaped: 'The Glitch Titan rebooted and left the arena.'
-  }
-};
+const BOSSES = {};
 
 // The fighters. The student picks one to be, and fights any of the others. Each opponent has a level.
 const TIERS = {
@@ -389,19 +398,61 @@ const TALK = {
   medium: { open: 'Show me what you know.', hit: ['Solid hit.', 'You are making me work.', 'I am out. Well fought!'], miss: ['Not this time.', 'I saw that coming.', 'My guard is still up.'] },
   hard: { open: 'You will need your very best.', hit: ['That actually hurt.', 'Nobody lands that on me.', 'Beaten. I did not expect that.'], miss: ['Too slow.', 'Is that all?', 'You are running out of shields.'] },
 };
+// id, name, level, fighting style. Pictures: art/c-<id>.webp (full) and art/t-<id>.webp (small card).
 const FIGHTERS = [
-  ['hana', 'Hana', 'easy', 'Quick fists, quicker smile'], ['lily', 'Lily', 'easy', 'Never skips practice'], ['koa', 'Koa', 'easy', 'The shield that grins'],
-  ['ember', 'Ember', 'easy', 'Fights beside her fire pup'], ['tala', 'Tala', 'easy', 'Calm, steady, ready'], ['pip', 'Pip', 'easy', 'Small and fearless'],
-  ['kenzo', 'Kenzo', 'medium', 'The young samurai'], ['maya', 'Maya', 'medium', 'Rider of the tide'], ['ivy', 'Ivy', 'medium', 'Never misses a shot'],
-  ['suri', 'Suri', 'medium', 'Twin daggers, one goal'], ['dax', 'Dax', 'medium', 'The patient blade'], ['jett', 'Jett', 'medium', 'Cool under pressure'],
-  ['yuki', 'Yuki', 'hard', 'Ice on her sword'], ['shade', 'Shade', 'hard', 'The storm ninja'], ['brick', 'Brick', 'hard', 'Iron gauntlets'],
-  ['kitsu', 'Kitsu', 'hard', 'The fox-fire mask'], ['volt', 'Volt', 'hard', 'Lightning in his hands'],
+  ['volt', 'Volt Raijin', 'hard', 'Lightning brawler. Chain-shock combos with voltage-charged fists.'],
+  ['kai', 'Kai Steelwind', 'medium', 'Dual-dagger duelist. Fast slashing flurries and counter-parries.'],
+  ['rio', 'Captain Rio Marlowe', 'medium', 'Navigator tactician. Reads the battlefield and always finds the weak point.'],
+  ['shade', 'Shade Kurogane', 'hard', 'Dark-storm bruiser. Spiked gauntlets crackle with purple lightning.'],
+  ['blaze', 'Blaze Cogsworth', 'medium', 'Steam-powered fighter. Piston punches and crushing grapples.'],
+  ['vesper', 'Lord Vesper Nyx', 'hard', 'Shadow-mist sorcerer. Curses, illusions and swirling violet smoke.'],
+  ['pip', 'Pip Wilder', 'easy', 'Ruin runner. Agile, full of traps, spots openings no one else sees.'],
+  ['ace', 'Ace Valerian', 'medium', 'Gunslinger. Rapid twin-pistol fire and impossible trick shots.'],
+  ['rook', 'Rook Tidewell', 'easy', 'Pirate street fighter. Relentless fists and a never-quit grin.'],
+  ['sylas', 'Sylas Verdant', 'medium', 'Crystal paladin. An emerald staff that heals and throws up light shields.'],
+  ['theo', 'Theo Quark', 'easy', 'Gadget genius. Plasma-core blasts and deployable force fields.'],
+  ['valen', 'Count Valen Rosethorn', 'hard', 'Thorn duelist. Rose-vine whips and disarming charm.'],
+  ['dash', 'Dash Kimura', 'easy', 'Speedster. Blitz strikes too fast to block.'],
+  ['seraph', 'Seraph Aldric', 'hard', 'Holy knight commander. Radiant sword strikes and an iron defense.'],
+  ['jasper', 'Jasper Grin', 'medium', 'Showman trickster. Skull-cane strikes and sleight-of-hand misdirection.'],
+  ['scarlet', 'Scarlet Ironheart', 'hard', 'Greatsword vanguard. Heavy cleaving blows that break through guards.'],
+  ['nix', 'Nix Sprocket', 'easy', 'Field tinkerer. Gadgets, traps, and fixes anything mid-fight.'],
+  ['amethyst', 'Amethyst Veyra', 'hard', 'Arcane mage. Orb bolts and barrier spells from her staff.'],
+  ['rena', 'Rena Thunderclap', 'medium', 'Thunder brawler. Lightning gauntlet punches that shake the ground.'],
+  ['sunny', 'Sunny Marigold', 'easy', 'Swashbuckling deckhand. Acrobatic kicks and rope-swing ambushes.'],
+  ['noctis', 'Lady Noctis Kuroha', 'hard', 'Shadow noble. A cold strategist who controls the fight from afar.'],
+  ['rivet', 'Rivet Bluebell', 'easy', 'Mech-fist kid. Rocket-powered punches with huge knockback.'],
+  ['zahra', 'Zahra Moonveil', 'medium', 'Desert oracle. Sand storms and foresight that sees attacks coming.'],
+  ['juniper', 'Juniper Fairwind', 'easy', 'Treasure hunter. Map-smart tactics, wind gusts and booby traps.'],
+  ['kiko', 'Kiko Starling', 'easy', 'Island scrapper. Fast kicks and endless energy.'],
+  ['crimson', 'Admiral Crimson Vale', 'hard', 'Fleet commander. Rapier mastery and naval battle tactics.'],
+  ['nova', 'Nova Twinkle', 'easy', 'Pop-star acrobat. Star-burst blasts and dazzling aerial combos.'],
+  ['ivy', 'Dr. Ivy Gearlock', 'medium', 'Battle chemist. Explosive potions and alchemy smoke bombs.'],
+  ['celestine', 'Dame Celestine Fleur', 'hard', 'Shield-wall knight. Unbreakable defense and righteous counterstrikes.'],
+  ['aria', 'Aria Brushwood', 'medium', 'Bard-artist. Paint-splash spells and battle songs that power up allies.'],
 ];
 for (const [id, name, tier, tag] of FIGHTERS) {
-  BOSSES[id] = Object.assign({ name, tier, tag, roster: true, face: 'art/c-' + id + '.webp', escaped: name + ' bowed and left the arena.' }, TALK[tier]);
+  BOSSES[id] = Object.assign({ name, tier, tag, roster: true, face: 'art/c-' + id + '.webp', thumb: 'art/t-' + id + '.webp', escaped: name + ' bowed and left the arena.' }, TALK[tier]);
 }
-Object.assign(BOSSES.empress, { tier: 'boss', tag: 'Ice and shadow in the Library Arena' });
-Object.assign(BOSSES.titan, { tier: 'boss', tag: 'System error: unstoppable' });
+
+// The final bosses. One per class; the Grand Boss takes the mix, weak-spot fights and any class without its own boss.
+const FINAL_HIT = ['You actually hurt me?!', 'Impossible. Again?!', 'NO! Defeated by a 7th grader!'];
+const FINALS = {
+  math: { name: 'Equation Queen', tag: 'Every problem bends to her rule. Solve or kneel.', open: 'Every equation answers to me. Solve this or kneel!', miss: ['The numbers obey ME.', 'Wrong variable, little hero.', 'Your math crumbles before my throne.'] },
+  science: { name: 'Professor Volt', tag: 'Mad scientist. Turns every fact into a lab explosion.', open: 'My hypothesis: you lose. Let us run the experiment!', miss: ['Experiment failed. For you!', 'Data says: you are wrong.', 'Ha! Back to the lab notebook.'] },
+  ela: { name: 'Ink Sorceress', tag: 'Writes your defeat in permanent ink.', open: 'I have already written how this story ends.', miss: ['Plot twist: you missed.', 'Your sentence ends here.', 'Not a word of that was right.'] },
+  civics: { name: 'Judge Titan', tag: 'Rules the court of the Constitution.', open: 'Order in the court! Your final trial begins.', miss: ['Objection sustained!', 'The court finds that wrong.', 'Case closed. Against you.'] },
+  spanish: { name: 'El Campeón', tag: 'Undefeated champion of the Spanish ring.', open: '¡Prepárate! The champion never loses.', miss: ['¡No, no, no!', '¡Casi! But no.', 'The champion still stands.'] },
+  hebrew: { name: 'Desert Guardian', tag: 'Ancient keeper of the desert letters.', open: 'Only the worthy pass the desert gate.', miss: ['The sands swallow that answer.', 'The gate stays shut.', 'The desert does not forgive.'] },
+  pe: { name: 'Coach Titan', tag: 'Drills you until the whistle blows.', open: 'Drop and give me one right answer!', miss: ['Run it again!', 'That was a foul!', 'Twenty laps for that one.'] },
+  law: { name: 'Scale Warlord', tag: 'Weighs every answer on his iron scales.', open: 'My scales weigh every answer. Yours will come up light.', miss: ['The scales tip my way.', 'Guilty of a wrong answer.', 'Justice is mine.'] },
+  cs: { name: 'Code Inventor', tag: 'Hacks the arena with endless code.', open: 'Your code ends at my final bug.', miss: ['Syntax error, hero.', 'Bug detected. In you.', 'Compiling your defeat...'] },
+  art: { name: 'Paint Titan', tag: 'Paints the arena in your defeat.', open: 'This arena is my canvas, and you are just a sketch.', miss: ['Smudged it!', 'Wrong color, wrong answer.', 'Back to the sketchbook.'] },
+  money: { name: 'Tycoon Dragon', tag: 'Hoards gold, and every right answer.', open: 'My vault is full of fighters like you.', miss: ['That cost you!', 'Bankrupt answer.', 'Another coin for my hoard.'] },
+  overlord: { name: 'Overlord', tag: 'The Grand Boss. Masters every subject.', open: 'I rule every subject. Kneel before the Overlord!', miss: ['The Overlord sees all.', 'Pathetic. Again!', 'Every subject bows to me.'] },
+};
+for (const [id, b] of Object.entries(FINALS)) Object.assign(b, { id, subject: id !== 'overlord', face: 'art/b-' + id + '.webp', hit: FINAL_HIT, escaped: b.name + ' laughs and vanishes. Train up and come back.' });
+function finalBoss() { return FINALS[subject] || FINALS.overlord; }
 
 // Every fight builds new rounds for the opponent's level.
 // Math rounds are made with fresh numbers each time. The other classes draw from a pool,
@@ -964,8 +1015,8 @@ function parseNum(raw) {
 const $ = id => document.getElementById(id);
 const screens = ['start', 'intro', 'battle', 'end'];
 const HERO_KEY = 'papt-bossfight-hero-v1';
-let heroKey = (() => { try { const h = localStorage.getItem(HERO_KEY); return BOSSES[h] && BOSSES[h].roster ? h : 'kenzo'; } catch (e) { return 'kenzo'; } })();
-let bossKey = heroKey === 'hana' ? 'lily' : 'hana', subject = 'math', fightLen = 5, st = null;
+let heroKey = (() => { try { const h = localStorage.getItem(HERO_KEY); return BOSSES[h] && BOSSES[h].roster ? h : 'volt'; } catch (e) { return 'volt'; } })();
+let bossKey = heroKey === 'pip' ? 'kiko' : 'pip', subject = 'math', fightLen = 5, st = null;
 
 const KEY = 'papt-bossfight-v1';
 function loadXp() { try { return Number(JSON.parse(localStorage.getItem(KEY) || '{}').xp) || 0; } catch (e) { return 0; } }
@@ -985,6 +1036,8 @@ function pickRadio(group, el) {
 function enterLabel() {
   const b = BOSSES[bossKey];
   $('enter').textContent = 'Fight ' + b.name + ' · ' + TIERS[b.tier].label + ' · ' + effLen() + ' questions';
+  const fb = finalBoss();
+  $('enterFinal').textContent = 'Final boss on the last question: ' + fb.name + (fb.subject ? '' : ' (Grand Boss)') + '.';
 }
 function lenNote() {
   const have = uniqueCount(subject), note = $('lenNote');
@@ -995,7 +1048,6 @@ function lenNote() {
 function chooseBoss(id) {
   bossKey = id;
   document.querySelectorAll('.boss-card').forEach(c => c.setAttribute('aria-checked', String(c.dataset.boss === id)));
-  if (BOSSES[id].roster) delete document.documentElement.dataset.boss; else document.documentElement.dataset.boss = id;
   enterLabel();
 }
 function chooseHero(id) {
@@ -1008,7 +1060,7 @@ function chooseHero(id) {
 function makeCard(cls, key, id, parts) {
   const f = BOSSES[id], b = document.createElement('button');
   b.className = cls; b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.dataset[key] = id;
-  const img = document.createElement('img'); img.src = f.face; img.alt = ''; img.loading = 'lazy'; img.width = 300; img.height = 300;
+  const img = document.createElement('img'); img.src = f.thumb || f.face; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 220; img.height = 328;
   b.appendChild(img);
   for (const [c, text] of parts) { const sp = document.createElement('span'); sp.className = c; sp.textContent = text; b.appendChild(sp); }
   return b;
@@ -1018,7 +1070,7 @@ for (const [id] of FIGHTERS) {
   c.addEventListener('click', () => chooseHero(id));
   $('heroes').appendChild(c);
 }
-for (const id of [...FIGHTERS.map(f => f[0]), 'empress', 'titan']) {
+for (const id of FIGHTERS.map(f => f[0])) {
   const f = BOSSES[id];
   const c = makeCard('boss-card', 'boss', id, [['tier tier-' + f.tier, TIERS[f.tier].label], ['boss-name', f.name], ['boss-tag', f.tag]]);
   c.setAttribute('aria-label', f.name + ', ' + TIERS[f.tier].label + ' opponent. ' + f.tag);
@@ -1026,15 +1078,15 @@ for (const id of [...FIGHTERS.map(f => f[0]), 'empress', 'titan']) {
   $('bosses').appendChild(c);
 }
 function paintVs(el, won) {
-  const side = (id, cls, note) => {
+  const side = (who, cls) => {
     const fig = document.createElement('figure'); fig.className = cls;
-    const img = document.createElement('img'); img.src = BOSSES[id].face; img.alt = ''; img.width = 300; img.height = 300;
-    const cap = document.createElement('figcaption'); cap.textContent = BOSSES[id].name + (note ? ' ' + note : '');
+    const img = document.createElement('img'); img.src = who.face; img.alt = ''; img.width = 480; img.height = 714;
+    const cap = document.createElement('figcaption'); cap.textContent = who.name;
     fig.append(img, cap); return fig;
   };
   const mid = document.createElement('span'); mid.className = 'mid'; mid.textContent = won ? 'beats' : 'VS';
   el.textContent = '';
-  el.append(side(heroKey, 'win', ''), mid, side(bossKey, 'lose', ''));
+  el.append(side(BOSSES[heroKey], 'win'), mid, won ? side(finalBoss(), 'lose boss') : side(BOSSES[bossKey], 'lose'));
   el.hidden = false;
 }
 document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
@@ -1050,12 +1102,15 @@ $('soundOn').addEventListener('change', e => { sounds.on = e.target.checked; sav
 $('enter').addEventListener('click', () => {
   const boss = BOSSES[bossKey];
   $('introTitle').textContent = boss.name + ' appears';
-  if (boss.intro) { $('introImg').src = boss.intro; $('introImg').alt = boss.introAlt; $('introImg').hidden = false; $('introVs').hidden = true; }
-  else { $('introImg').hidden = true; $('introImg').removeAttribute('src'); paintVs($('introVs'), false); }
+  $('introImg').hidden = true; $('introImg').removeAttribute('src'); paintVs($('introVs'), false);
+  const fb = finalBoss();
+  $('introFinalImg').src = fb.face;
+  $('introFinalName').textContent = fb.name;
+  $('introFinalLine').textContent = fb.tag;
   $('fight').textContent = 'Fight! · ' + effLen() + ' questions';
   $('introTaunt').textContent = boss.open;
   const sh = shieldsFor(effLen());
-  $('introInfo').textContent = TIERS[boss.tier].label + ' opponent. ' + effLen() + ' questions. You have ' + sh + ' shields: every wrong answer costs one. Lose them all and the boss gets away.';
+  $('introInfo').textContent = TIERS[boss.tier].label + ' opponent. ' + effLen() + ' questions. You have ' + sh + ' shields: every wrong answer costs one. Beat ' + boss.name + ', then the final boss steps in for the last question.';
   show('intro', 'introTitle');
 });
 $('backStart').addEventListener('click', () => { paintResume(); show('start'); });
@@ -1154,19 +1209,38 @@ function startFight(custom) {
   const tier = TIERS[boss.tier];
   st = { rounds: Array.isArray(custom) ? custom : buildRounds(subject, n, diffOf()), xpFirst: tier.first, xpClear: tier.clear, total: n, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
   saveFight();
+  const pre = new Image(); pre.src = finalBoss().face;
   paintBattle(false);
 }
 
+// The last question of every fight belongs to the final boss of that class.
+const isFinal = () => st.round >= st.total - 1;
+function foe() { return isFinal() ? finalBoss() : BOSSES[bossKey]; }
+function paintFoe() {
+  const f = foe(), fig = $('foeFig');
+  $('bossImg').src = f.face;
+  $('bossImg').alt = f.name;
+  $('foeName').textContent = f.name;
+  fig.classList.toggle('final', isFinal());
+  fig.style.animation = '';
+  $('bossTitle').textContent = isFinal() ? 'Final boss · ' + f.name : f.name;
+  paintHp();
+}
+function paintHp() {
+  if (isFinal()) pips($('hp'), 1, st.hp, 'hp');
+  else pips($('hp'), st.total - 1, Math.max(0, st.hp - 1), 'hp');
+}
 function paintBattle(resumed) {
-  const boss = BOSSES[bossKey];
-  $('bossImg').src = boss.face;
-  $('bossImg').alt = boss.name;
-  $('heroImg').src = BOSSES[heroKey].face;
-  $('stage').classList.toggle('roster', Boolean(boss.roster));
-  $('bossTitle').textContent = boss.name;
-  $('taunt').textContent = boss.open;
+  const hero = BOSSES[heroKey];
+  $('meImg').src = hero.face;
+  $('meImg').alt = hero.name;
+  $('meName').textContent = hero.name;
+  $('meFig').style.animation = '';
+  $('heroImg').src = hero.thumb;
+  $('finalBanner').hidden = true;
+  paintFoe();
+  $('taunt').textContent = foe().open;
   $('fightXp').textContent = String(st.xp);
-  pips($('hp'), st.total, st.hp, 'hp');
   pips($('shields'), st.maxShields, st.shields, 'shields');
   renderRound(resumed);
   show('battle', 'bossTitle');
@@ -1186,6 +1260,7 @@ function setFeedback(kind, head, body) {
 function renderRound(keepTries) {
   const r = st.rounds[st.round];
   if (!keepTries) st.tries = 0;
+  if (isFinal() && !$('foeFig').classList.contains('final')) enterFinal();
   $('breakNote').hidden = !(st.round > 0 && st.round % 25 === 0 && st.tries === 0);
   stopSound();
   $('round').textContent = 'Round ' + (st.round + 1) + ' of ' + st.total + ' · ' + (r.cls ? r.cls + ' · ' : '') + r.skill;
@@ -1247,7 +1322,6 @@ function lockAnswers() {
 }
 
 function correct() {
-  const boss = BOSSES[bossKey];
   const first = st.tries === 0;
   const gain = first ? st.xpFirst : st.xpClear;
   if (first) st.firsts++; else st.clears++;
@@ -1255,14 +1329,12 @@ function correct() {
   st.hp--;
   lockAnswers();
   $('fightXp').textContent = String(st.xp);
-  pips($('hp'), st.total, st.hp, 'hp');
+  paintHp();
   $('breakNote').hidden = true;
-  $('taunt').textContent = st.hp === 0 ? boss.hit[2] : boss.hit[st.round % 2];
+  const f = foe(), down = isFinal() ? st.hp === 0 : st.hp === 1;
+  $('taunt').textContent = down ? f.hit[2] : f.hit[st.round % 2];
   playSound(st.hp === 0 ? 'win' : 'good');
-  const stage = $('stage');
-  stage.classList.remove('hit');
-  void stage.offsetWidth;
-  stage.classList.add('hit');
+  clash(true, down, first);
   setFeedback('good', first ? 'First-Try Clear! +' + gain + ' XP' : 'Cleared. +' + gain + ' XP', first ? 'No fixes needed. That is the goal.' : 'You found it after the hint.');
   const next = $('next');
   if (st.hp === 0) { st.done = true; st.won = true; next.textContent = 'Finish the fight'; }
@@ -1272,17 +1344,18 @@ function correct() {
 }
 
 function wrong() {
-  const boss = BOSSES[bossKey];
+  const f = foe();
   const r = st.rounds[st.round];
   if (!st.missed.includes(r.skill)) st.missed.push(r.skill);
   st.shields--;
   pips($('shields'), st.maxShields, st.shields, 'shields');
-  $('taunt').textContent = boss.miss[Math.min(st.maxShields - st.shields - 1, boss.miss.length - 1)];
+  $('taunt').textContent = f.miss[Math.min(st.maxShields - st.shields - 1, f.miss.length - 1)];
+  clash(false, st.shields === 0, false);
   playSound(st.shields === 0 ? 'lose' : 'bad');
   if (st.shields === 0) {
     st.done = true;
     lockAnswers();
-    setFeedback('bad', 'Out of shields.', 'The boss gets away this time. Every miss is a respawn, not a game over.');
+    setFeedback('bad', 'Out of shields.', f.name + ' gets away this time. Every miss is a respawn, not a game over.');
     const next = $('next');
     next.textContent = 'Continue';
     next.hidden = false;
@@ -1332,20 +1405,19 @@ function endFight() {
   dl.textContent = '';
   row(dl, 'First-Try Clears: ' + st.firsts + ' × ' + st.xpFirst, '+' + st.firsts * st.xpFirst);
   row(dl, 'Clears after a hint: ' + st.clears + ' × ' + st.xpClear, '+' + st.clears * st.xpClear);
-  if (st.won) row(dl, boss.roster ? 'Win bonus' : 'Boss defeated', '+' + XP.boss);
+  if (st.won) row(dl, 'Final boss defeated', '+' + XP.boss);
   row(dl, 'Fight total', '+' + total + ' XP', 'total');
   const pct = Math.round((st.firsts + st.clears / 2) / st.total * 100);
   row(dl, 'Grade: full credit on the first try, half after a hint', gradeFor(pct) + ' (' + pct + '%)', 'total');
   const img = $('endImg');
   if (st.won) {
-    $('endTitle').textContent = boss.roster ? BOSSES[heroKey].name + ' wins!' : 'Boss defeated!';
-    $('endLine').textContent = boss.name + ' is down. ' + st.firsts + ' of ' + st.total + ' rounds cleared on the first try.' + (st.missed.length ? ' Back in your next checkup: ' + st.missed.join(', ') + '.' : '');
-    if (boss.win) { img.src = boss.win; img.alt = boss.winAlt; img.hidden = false; $('endVs').hidden = true; }
-    else { img.hidden = true; img.removeAttribute('src'); paintVs($('endVs'), true); }
+    $('endTitle').textContent = BOSSES[heroKey].name + ' wins!';
+    $('endLine').textContent = boss.name + ' and the final boss, ' + finalBoss().name + ', are down. ' + st.firsts + ' of ' + st.total + ' rounds cleared on the first try.' + (st.missed.length ? ' Back in your next checkup: ' + st.missed.join(', ') + '.' : '');
+    img.hidden = true; img.removeAttribute('src'); paintVs($('endVs'), true);
     $('again').textContent = 'Fight again';
   } else {
-    $('endTitle').textContent = 'The boss got away';
-    $('endLine').textContent = boss.escaped + ' Rematch list: ' + st.missed.join(', ') + '.';
+    $('endTitle').textContent = isFinal() ? 'The final boss got away' : 'The boss got away';
+    $('endLine').textContent = foe().escaped + ' Rematch list: ' + st.missed.join(', ') + '.';
     img.hidden = true;
     img.removeAttribute('src');
     $('endVs').hidden = true;
@@ -1353,6 +1425,88 @@ function endFight() {
   }
   $('s-end').classList.toggle('noimg', !st.won);
   show('end', 'endTitle');
+}
+
+// ---------------------------------------------------------------- flip-book fight animation
+// Every attack is a 3-second flip-book: 12 drawings a second, each held until the next one snaps in,
+// like flipping the pages of a book. The drawings (frames) are built here from a few key poses.
+const FPS = 12, SECS = 3, FRAMES = FPS * SECS;
+const ease = t => t * t * (3 - 2 * t);
+function poseAt(keys, t) {
+  let i = 0;
+  while (i < keys.length - 2 && t > keys[i + 1][0]) i++;
+  const [t0, a] = keys[i], [t1, b] = keys[i + 1];
+  const k = t1 === t0 ? 1 : ease(Math.min(1, Math.max(0, (t - t0) / (t1 - t0))));
+  const out = {};
+  for (const p of ['x', 'y', 'r', 's', 'b', 'g']) {
+    const d = p === 's' || p === 'b' ? 1 : 0;
+    const va = a[p] ?? d, vb = b[p] ?? d;
+    out[p] = va + (vb - va) * k;
+  }
+  return out;
+}
+function flipbook(name, keys, shakes, dir) {
+  let css = '@keyframes ' + name + '{';
+  for (let i = 0; i <= FRAMES; i++) {
+    const t = i / FRAMES, p = poseAt(keys, t);
+    for (const [s0, s1, amp] of shakes || []) {
+      if (t >= s0 && t <= s1) { p.x += (i % 2 ? 1 : -1) * amp; p.r += (i % 3 - 1) * amp * 0.5; }
+    }
+    css += (t * 100).toFixed(3) + '%{transform:translate(' + (p.x * dir).toFixed(2) + '%,' + p.y.toFixed(2) + '%) rotate(' + (p.r * dir).toFixed(2) + 'deg) scale(' + p.s.toFixed(3) + ');filter:brightness(' + p.b.toFixed(2) + ') grayscale(' + p.g.toFixed(2) + ')}';
+  }
+  return css + '}';
+}
+// Key poses. x is a share of the fighter's own width, toward the other fighter.
+const ATTACK = [[0, {}], [0.1, { x: -10, r: -7, s: 1.03 }], [0.18, { x: -12, r: -8, s: 1.04 }], [0.3, { x: 62, y: -3, r: 6, s: 1.12 }], [0.42, { x: 55, r: 3, s: 1.1 }], [0.66, { x: 4 }], [0.8, { y: -2 }], [1, {}]];
+const STRUCK = [[0, {}], [0.29, {}], [0.33, { x: -22, r: -9, s: 0.97, b: 2.6 }], [0.4, { x: -16, r: -7, b: 1.3 }], [0.7, { x: -2 }], [1, {}]];
+const KNOCKOUT = [[0, {}], [0.29, {}], [0.33, { x: -26, r: -10, b: 2.6 }], [0.45, { x: -30, r: -14, b: 1.2 }], [0.7, { x: -34, y: 6, r: -20, s: 0.95, b: 0.6, g: 1 }], [1, { x: -34, y: 6, r: -20, s: 0.95, b: 0.55, g: 1 }]];
+const ENTRANCE = [[0, { y: -140, s: 0.7 }], [0.18, { y: -140, s: 0.7 }], [0.34, { y: 4, s: 1.1, b: 1.8 }], [0.4, { y: 0, s: 0.96 }], [0.46, { s: 1.04 }], [0.55, { s: 1 }], [1, {}]];
+const SHAKE_HIT = [[0.3, 0.46, 3]], SHAKE_LAND = [[0.34, 0.5, 2.5]];
+{
+  const st = document.createElement('style');
+  st.textContent = [
+    flipbook('meAttack', ATTACK, SHAKE_HIT, 1), flipbook('foeAttack', ATTACK, SHAKE_HIT, -1),
+    flipbook('meStruck', STRUCK, SHAKE_HIT, 1), flipbook('foeStruck', STRUCK, SHAKE_HIT, -1),
+    flipbook('meKO', KNOCKOUT, SHAKE_HIT, 1), flipbook('foeKO', KNOCKOUT, SHAKE_HIT, -1),
+    flipbook('bossIn', ENTRANCE, SHAKE_LAND, 1),
+  ].join('\n');
+  document.head.appendChild(st);
+}
+function play(el, name) {
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = name + ' ' + SECS + 's steps(1,end) forwards';
+}
+function burst(el, cls) {
+  el.classList.remove('go');
+  void el.offsetWidth;
+  if (cls !== undefined) el.className = 'fx ' + cls;
+  el.classList.add('go');
+}
+const POW = ['POW!', 'BAM!', 'WHAM!', 'KAPOW!', 'SMASH!'], OUCH = ['BLOCKED!', 'OUCH!', 'WHIFF!', 'DENIED!'];
+// good: the student answered right, so their fighter attacks. down: this hit knocks the target out.
+function clash(good, down, crit) {
+  const me = $('meFig'), them = $('foeFig');
+  if (good) { play(me, 'meAttack'); play(them, down ? 'foeKO' : 'foeStruck'); }
+  else { play(them, 'foeAttack'); play(me, down ? 'meKO' : 'meStruck'); }
+  const fx = $('fx');
+  fx.textContent = down ? 'K.O.!' : good ? (crit ? 'CRIT!' : pick(POW)) : pick(OUCH);
+  burst(fx, good ? '' : 'bad');
+  fx.style.left = good ? '66%' : '34%';
+  burst($('flash'));
+}
+let bannerTimer = 0;
+function enterFinal() {
+  $('meFig').style.animation = '';
+  paintFoe();
+  const fig = $('foeFig');
+  play(fig, 'bossIn');
+  const banner = $('finalBanner');
+  banner.hidden = false;
+  banner.style.animation = 'none'; void banner.offsetWidth; banner.style.animation = '';
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(() => { banner.hidden = true; }, SECS * 1000);
+  $('taunt').textContent = finalBoss().open;
 }
 
 paintTotal();
@@ -1374,19 +1528,21 @@ paintSounds();
 chooseHero(heroKey);
 chooseBoss(bossKey);
 paintResume();
-if (canFocus) {
-  $('focusChip').hidden = false;
-  if (new URLSearchParams(location.search).get('subject') === 'focus') $('focusChip').click();
+if (canFocus) $('focusChip').hidden = false;
+{ // a link like bossfight.html?subject=science opens with that class picked
+  const want = new URLSearchParams(location.search).get('subject');
+  const chip = want && document.querySelector('.chip[data-subject="' + want.replace(/[^a-z]/g, '') + '"]:not([hidden])');
+  if (chip) chip.click();
 }
-{ // a link like bossfight.html?boss=titan opens with that boss already picked
+{ // a link like bossfight.html?boss=volt opens with that opponent already picked
   const want = new URLSearchParams(location.search).get('boss');
   const card = want && document.querySelector('.boss-card[data-boss="' + (BOSSES[want] ? want : '') + '"]');
   if (card) card.click();
 }
 
-// Load every picture in the background right away, so the comic pages are ready before they are shown.
-const warm = () => { for (const b of Object.values(BOSSES)) for (const k of ['intro', 'win']) if (b[k]) { const im = new Image(); im.decoding = 'async'; im.src = b[k]; } };
-if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 1500 }); else setTimeout(warm, 300);
+// Load the final bosses in the background, so the last question never waits for its picture.
+const warm = () => { for (const b of Object.values(FINALS)) { const im = new Image(); im.decoding = 'async'; im.src = b.face; } };
+if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 2500 }); else setTimeout(warm, 800);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
