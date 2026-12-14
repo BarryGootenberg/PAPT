@@ -1,0 +1,20 @@
+# Deploy settings for the PAPT relay (Cloudflare Worker "papt-relay").
+# GitHub Actions runs the tests, then deploys with this file. Secrets (API keys, passwords) stay in Cloudflare and are never here.
+name = "papt-relay"
+main = "relay/worker.js"
+compatibility_date = "2026-12-13"
+account_id = "e11c4a99b6ac99a5fd107d41fc573334"
+workers_dev = true
+# Keep the plain-text settings that live in the Cloudflare dashboard (ALLOWED_ORIGIN, DATA_REPO, ...).
+keep_vars = true
+
+[[kv_namespaces]]
+binding = "KV"
+id = "703dbcbe0fd542f3a4c9a7aded962468"
+
+# Weekly parent report: Monday 00:00 UTC = Sunday 7 PM in Florida (8 PM in summer).
+[triggers]
+crons = ["0 0 * * MON"]
+
+[observability]
+enabled = true

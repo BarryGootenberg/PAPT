@@ -160,6 +160,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .arena-link{display:none}
 }
 .report{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:var(--bg);border:2px solid var(--line);border-radius:10px}
+.badge{display:inline-block;margin-left:.4em;padding:.1em .55em;border-radius:999px;background:var(--bad,#ff7d8c);color:#111;font:700 .55em/1.4 var(--body);vertical-align:middle}
+.inbox{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;margin-top:8px}
+.msg-item{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:10px 12px;background:var(--bg);border:2px solid var(--line);border-left-width:6px;border-radius:10px}
+.msg-item p{grid-column:1 / -1;margin:2px 0 0;color:var(--muted)}
+.msg-item .tag{font:700 12px/1.4 var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.msg-item .when{font-size:12px;color:var(--muted);white-space:nowrap}
+.msg-item.unread{border-color:var(--accent)}
+.msg-item.k-safety{border-left-color:#ff5d73}.msg-item.k-problem,.msg-item.k-credit{border-left-color:#f5a442}.msg-item.k-milestone{border-left-color:#5fe3a1}.msg-item.k-report{border-left-color:#8ab4ff}
 .report h3{margin:0;font:400 1.4em/1.1 var(--display);color:var(--accent)}
 .report h4{margin:8px 0 0;font:400 1.15em/1.1 var(--display);letter-spacing:.03em}
 .report ul{margin:0;padding-left:1.2em}
@@ -254,15 +262,19 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     </div>
   </div>
   <div class="card" id="reportCard" hidden>
-    <h2>Weekly report</h2>
-    <p class="muted">Wins, skills mastered, what is still training, and dinner-table questions, made every Sunday evening from his saved progress (never from chat transcripts). Locked with the parent password you set in the relay. It is not saved on this device: you type it each time.</p>
+    <h2>Parent inbox and weekly report <span class="badge" id="r-badge" hidden></span></h2>
+    <p class="muted">Your inbox collects safety flags, problems with the tutor, skills he masters, level-ups and streaks. The weekly report (wins, what is still training, dinner-table questions) is made every Sunday evening from his saved progress, never from chat transcripts. Both are locked with the parent password you set in the relay. It is not saved on this device: you type it each time.</p>
     <form class="row" id="r-form" autocomplete="off">
       <label>Parent password <input id="r-secret" type="password" autocomplete="off" maxlength="200"></label>
-      <button class="cta" type="submit" id="r-open">Open report</button>
+      <button class="cta" type="submit" id="r-open">Open inbox and report</button>
       <button class="ghost" type="button" id="r-make" disabled>Make this week's report now</button>
       <select id="r-weeks" hidden aria-label="Choose a week"></select>
     </form>
     <p class="error" id="r-error" role="alert"></p>
+    <div id="r-inboxBox" hidden>
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">Inbox</h3><button class="ghost sm" type="button" id="r-markRead">Mark all read</button></div>
+      <div id="r-inbox" class="inbox"></div>
+    </div>
     <div id="r-body" class="report" hidden></div>
     <details id="r-sessionsBox" hidden><summary>Recent session notes</summary><div id="r-sessions"></div></details>
   </div>
@@ -963,9 +975,21 @@ function showReport(r) {
   $('r-body').hidden = false;
   $('r-body').innerHTML = r.text ? mdToHtml(r.text) : '<p>No weekly report yet. The first one is made on Sunday evening, or press "Make this week\'s report now".</p>';
 }
+async function loadInbox() {
+  const box = await parentApi('/parent/inbox');
+  $('r-inboxBox').hidden = false;
+  $('r-badge').hidden = !box.unread;
+  $('r-badge').textContent = box.unread + ' new';
+  const tag = { safety: 'Safety', problem: 'Problem', report: 'Report', milestone: 'Win', credit: 'Account' };
+  $('r-inbox').innerHTML = box.items.length ? box.items.slice(0, 40).map(i => '<div class="msg-item k-' + esc(i.kind) + (i.at > box.readUpTo ? ' unread' : '') + '"><span class="tag">' + esc(tag[i.kind] || i.kind) + '</span><b>' + esc(i.title) + '</b><span class="when">' + esc(new Date(i.at).toLocaleString()) + '</span><p>' + esc(i.body) + '</p></div>').join('') : '<p class="muted">No messages yet. Wins, reports and anything that needs your attention will show up here.</p>';
+}
+$('r-markRead').addEventListener('click', async () => {
+  try { await parentApi('/parent/inbox/read', 'POST'); await loadInbox(); } catch (err) { $('r-error').textContent = err.message; }
+});
 async function loadReport(week) {
   $('r-error').textContent = '';
   try {
+    if (!week) await loadInbox();
     showReport(await parentApi('/parent/report' + (week ? '?week=' + encodeURIComponent(week) : '')));
     $('r-make').disabled = false;
     const s = await parentApi('/parent/sessions');
