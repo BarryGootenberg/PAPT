@@ -61,6 +61,11 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
 .ghost{padding:12px 16px;background:transparent;border:2px solid var(--line);border-radius:10px;font-weight:500}
 .note{margin:0;font-size:14px;color:var(--muted);max-width:60ch}
+.sound{padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--panel)}
+.sound summary{cursor:pointer;font-weight:500}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.srow input{width:20px;height:20px}
+.ghost.sm{padding:6px 10px;font-size:14px}
 </style>
 <section id="s-start">
   <h2 id="h-boss">Pick your boss</h2>
@@ -83,8 +88,32 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     <button class="chip" type="button" role="radio" aria-checked="false" data-subject="ela">Language Arts</button>
     <button class="chip" type="button" role="radio" aria-checked="false" data-subject="civics">Civics</button>
   </div>
-  <button class="cta" type="button" id="enter">Enter the arena</button>
-  <p class="note">These are sample questions. In the app, the tutor builds each fight from that day's mistakes.</p>
+  <h2 id="h-len">Pick your fight</h2>
+  <div class="chips" role="radiogroup" aria-labelledby="h-len">
+    <button class="chip" type="button" role="radio" aria-checked="true" data-len="3">Quick fight · 3 questions</button>
+    <button class="chip" type="button" role="radio" aria-checked="false" data-len="5">Big fight · 5 questions</button>
+    <button class="chip" type="button" role="radio" aria-checked="false" data-len="10">Boss rush · 10 questions</button>
+  </div>
+  <button class="cta" type="button" id="enter">Enter the arena · 3 questions</button>
+  <p class="note">New questions every fight, and they get harder as you go. You get a grade at the end.</p>
+  <details class="sound">
+    <summary>Sounds</summary>
+    <label class="srow"><input type="checkbox" id="soundOn" checked> Play sounds</label>
+    <div class="srow"><span>Right answer:</span> <b id="goodName">Built-in</b>
+      <button class="ghost sm" type="button" id="goodPick">Use my own sound</button>
+      <button class="ghost sm" type="button" id="goodTest">Test</button>
+      <button class="ghost sm" type="button" id="goodReset" hidden>Back to built-in</button></div>
+    <div class="srow"><span>Wrong answer:</span> <b id="badName">Built-in</b>
+      <button class="ghost sm" type="button" id="badPick">Use my own sound</button>
+      <button class="ghost sm" type="button" id="badTest">Test</button>
+      <button class="ghost sm" type="button" id="badReset" hidden>Back to built-in</button></div>
+    <div class="srow"><span>Boss defeated:</span> <b id="winName">Built-in</b>
+      <button class="ghost sm" type="button" id="winPick">Use my own sound</button>
+      <button class="ghost sm" type="button" id="winTest">Test</button>
+      <button class="ghost sm" type="button" id="winReset" hidden>Back to built-in</button></div>
+    <input type="file" id="soundFile" accept="audio/*" hidden>
+    <p class="note" id="soundNote">A sound file you pick stays on this device only. It is not uploaded anywhere.</p>
+  </details>
 </section>
 
 <style>
@@ -95,6 +124,8 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 <section id="s-intro" hidden>
   <h2 id="introTitle" tabindex="-1">The boss appears</h2>
   <img id="introImg" class="page" alt="" width="784" height="1168">
+  <p class="taunt-big" id="introTaunt"></p>
+  <p class="intro-info" id="introInfo"></p>
   <div class="bar">
     <button class="ghost" type="button" id="backStart">Back</button>
     <button class="cta" type="button" id="fight">Fight!</button>
@@ -111,7 +142,8 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .taunt{position:absolute;bottom:50px;left:10px;max-width:62%;margin:0;padding:8px 12px;background:#fff;color:#111;border:3px solid #000;border-radius:2px 16px 16px 16px;font:400 19px/1.15 var(--display);letter-spacing:.03em}
 .hud{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
 .boss-title{white-space:nowrap;font:400 24px/1 var(--display);letter-spacing:.05em;color:#fff;text-shadow:2px 2px 0 #000}
-.hp{display:flex;gap:5px}
+.hp{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:62%}
+.hp.many i{width:16px}
 .hp i{width:34px;height:14px;border:2px solid #fff;border-radius:3px;background:var(--boss);transition:background .3s}
 .hp i.gone{background:transparent;border-color:rgba(255,255,255,.4)}
 .hero{display:flex;align-items:center;gap:14px;padding:10px 12px;background:var(--panel);border:2px solid var(--line);border-radius:10px}
@@ -193,6 +225,92 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 </section>
 
 </main>
+<style>
+/* Whole-screen look. Phone: one column. From 1000px: the art takes one side and the action the other. */
+html{background:var(--bg)}
+body{min-height:100dvh;background:none}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(art/bg-empress.webp) center/cover no-repeat,var(--bg)}
+:root[data-boss="titan"] body::before{background-image:url(art/bg-titan.webp)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.07) 1.5px,transparent 1.6px) 0 0/22px 22px,
+             radial-gradient(120% 90% at 50% 40%,transparent 35%,rgba(0,0,0,.72) 100%)}
+.wrap{max-width:min(2100px,100%);padding:clamp(16px,2.4vw,44px);min-height:100dvh}
+#s-start,#s-intro,#s-battle,#s-end{width:100%;max-width:640px;margin:0 auto}
+.top{width:100%;max-width:640px;margin:0 auto}
+.taunt-big{align-self:flex-start;margin:0;padding:12px 18px;background:#fff;color:#111;border:3px solid #000;border-radius:3px 22px 22px 22px;font:400 clamp(22px,2.2vw,34px)/1.1 var(--display);letter-spacing:.03em;box-shadow:5px 5px 0 #000}
+.intro-info{margin:0;font-weight:500;color:var(--muted)}
+@media (min-width:1000px){
+  /* --u grows with the screen but is held back by its height, so a 21:9 monitor scales up without overflowing */
+  :root{--u:min(1vw,1.85vh)}
+  .wrap{max-width:none;padding:calc(var(--u)*1.6) calc(var(--u)*2.6);gap:calc(var(--u)*1.2)}
+  .top,#s-start,#s-intro,#s-battle,#s-end{max-width:none}
+  body{font-size:clamp(16px,calc(var(--u)*.95),30px)}
+  h1{font-size:clamp(60px,calc(var(--u)*5.4),170px)}
+  h2{font-size:clamp(28px,calc(var(--u)*2.1),66px)}
+  .tagline{font-size:clamp(13px,calc(var(--u)*.72),22px)}
+  .xp-total{font-size:clamp(15px,calc(var(--u)*1.05),32px);padding:.5em 1em}
+  .chip{font-size:clamp(16px,calc(var(--u)*1.12),34px);padding:.6em 1.15em;border-width:3px}
+  .chips{gap:calc(var(--u)*.6)}
+  .cta{font-size:clamp(26px,calc(var(--u)*2),62px);padding:.55em .9em;border-width:4px;box-shadow:6px 6px 0 #000}
+  .ghost{font-size:clamp(16px,calc(var(--u)*1.05),32px)}
+  .ghost.sm{font-size:clamp(14px,calc(var(--u)*.8),24px)}
+  .note,.intro-info{font-size:clamp(14px,calc(var(--u)*.9),27px);max-width:62ch}
+  .sound{font-size:clamp(15px,calc(var(--u)*.9),27px)}
+
+  #s-start{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr);column-gap:calc(var(--u)*3.2);row-gap:calc(var(--u)*1);align-items:start}
+  #s-start[hidden]{display:none}
+  #s-start > *{grid-column:2}
+  #s-start > #h-boss{grid-column:1;grid-row:1}
+  #s-start > .bosses{grid-column:1;grid-row:2 / span 9;gap:calc(var(--u)*1.5)}
+  .boss-card{border-width:4px;border-radius:14px;gap:.3em;padding-bottom:.8em}
+  .boss-card img{aspect-ratio:auto;height:min(calc(100dvh - var(--u)*23),42vw)}
+  .boss-card span{padding:0 calc(var(--u)*.9)}
+  .boss-name{font-size:clamp(26px,calc(var(--u)*2.4),74px)}
+  .boss-tag{font-size:clamp(14px,calc(var(--u)*1),30px)}
+  .boss-card[aria-checked="true"]{box-shadow:10px 10px 0 var(--accent);transform:translate(-4px,-4px)}
+
+  #s-intro,#s-end{display:grid;grid-template-columns:auto minmax(340px,calc(var(--u)*46));justify-content:center;column-gap:calc(var(--u)*3.2);row-gap:calc(var(--u)*1.2);align-content:center;align-items:start;min-height:calc(100dvh - var(--u)*13)}
+  #s-intro[hidden],#s-end[hidden]{display:none}
+  #s-intro > *,#s-end > *{grid-column:2}
+  #s-intro > .page,#s-end > .page{grid-column:1;grid-row:1 / span 6;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - var(--u)*12);border-width:4px}
+  #s-intro > h2,#s-end > .banner{font-size:clamp(40px,calc(var(--u)*4),124px)}
+  #s-end > .banner,.taunt-big{justify-self:start}
+  .taunt-big{font-size:clamp(24px,calc(var(--u)*2.3),70px)}
+  #s-end.noimg{grid-template-columns:minmax(0,calc(var(--u)*46))}
+  #s-end.noimg > *{grid-column:1}
+  .bar{position:static;background:none;padding:0;gap:calc(var(--u)*.8)}
+  .endline{font-size:clamp(17px,calc(var(--u)*1.15),34px)}
+  .score{font-size:clamp(16px,calc(var(--u)*1.05),32px);padding:1em 1.2em}
+
+  #s-battle{display:grid;grid-template-columns:min(56%,calc((100dvh - var(--u)*13)*1.24)) minmax(0,1fr);grid-template-rows:auto 1fr;gap:calc(var(--u)*1.2) calc(var(--u)*2.6);align-items:start}
+  #s-battle[hidden]{display:none}
+  #s-battle > .stage{grid-column:1;grid-row:1 / span 2;border-width:4px;border-radius:14px}
+  #s-battle > .stage img{aspect-ratio:auto;width:100%;height:calc(100dvh - var(--u)*13);object-position:50% 12%}
+  #s-battle > .hero,#s-battle > .qcard{grid-column:2}
+  .taunt{font-size:clamp(22px,calc(var(--u)*2),60px);bottom:calc(var(--u)*4.4);left:calc(var(--u)*1);padding:.45em .75em}
+  .boss-title{font-size:clamp(26px,calc(var(--u)*2.3),70px)}
+  .hud{padding:calc(var(--u)*2.4) calc(var(--u)*1) calc(var(--u)*.9)}
+  .hp{gap:calc(var(--u)*.35)}
+  .hp i{width:calc(var(--u)*3);height:calc(var(--u)*1.2);border-width:3px}
+  .hp.many i{width:calc(var(--u)*1.7)}
+  .hero{padding:calc(var(--u)*.8) calc(var(--u)*1.1);gap:calc(var(--u)*1)}
+  .avatar{width:calc(var(--u)*4.2);height:calc(var(--u)*4.2)}
+  .label{font-size:clamp(12px,calc(var(--u)*.72),22px)}
+  .shields{gap:calc(var(--u)*.7)}
+  .shields i{width:calc(var(--u)*1.25);height:calc(var(--u)*1.25)}
+  .fight-xp{font-size:clamp(22px,calc(var(--u)*1.8),54px)}
+  .qcard{padding:calc(var(--u)*1.7);gap:calc(var(--u)*1.1);border-width:4px;border-radius:14px}
+  .round{font-size:clamp(13px,calc(var(--u)*.8),24px)}
+  .prompt{font-size:clamp(22px,calc(var(--u)*1.75),54px)}
+  .eq{font-size:clamp(30px,calc(var(--u)*3),92px)}
+  .opt{font-size:clamp(17px,calc(var(--u)*1.25),38px);padding:.7em .85em;border-width:3px}
+  .feedback{font-size:clamp(15px,calc(var(--u)*1),30px)}
+  .numform{gap:calc(var(--u)*.8)}
+  .numform label,.numform input{font-size:clamp(20px,calc(var(--u)*1.7),52px)}
+  .numform input{padding:.5em .6em;border-width:3px}
+  .numform .cta{font-size:clamp(20px,calc(var(--u)*1.6),50px);padding:.5em .9em}
+}
+</style>
 <script>
 const M = '−';
 const BOSSES = {
@@ -382,36 +500,96 @@ const POOL = {
   ],
 };
 
-const SEEN_KEY = 'papt-bossfight-seen-v1';
+const SEEN_KEY = 'papt-bossfight-seen-v2';
 function loadSeen() { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; } catch (e) { return {}; } }
 function shuffled(list) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-function buildRounds(subj) {
+function buildRounds(subj, n = fightLen) {
   const seen = loadSeen();
-  const mine = Array.isArray(seen[subj]) ? seen[subj] : [];
-  const used = [];
-  let rounds;
-  if (subj === 'math') {
-    rounds = MATH.map((makers, level) => {
-      const fresh = makers.filter(m => !mine.includes(level + ':' + m().tid));
-      const r = pick(fresh.length ? fresh : makers)();
-      used.push(level + ':' + r.tid);
-      return Object.assign({ type: 'num' }, r);
-    });
-  } else {
-    rounds = POOL[subj].map((items, level) => {
-      const fresh = items.filter(it => !mine.includes(level + ':' + it[1]));
-      const [skill, q, right, w1, w2, w3, hint] = pick(fresh.length ? fresh : items);
-      used.push(level + ':' + q);
+  let mine = Array.isArray(seen[subj]) ? seen[subj] : [];
+  const inFight = new Set();
+  const rounds = [];
+  for (let i = 0; i < n; i++) {
+    const level = Math.min(2, Math.floor(i * 3 / n));      // easy, then medium, then hard
+    if (subj === 'math') {
+      const makers = MATH[level];
+      let fresh = makers.filter(m => !mine.includes(level + ':' + m().tid));
+      if (!fresh.length) { mine = mine.filter(k => !k.startsWith(level + ':')); fresh = makers; }
+      let r, guard = 0;
+      do { r = pick(fresh)(); } while (inFight.has(r.q + (r.eq || '')) && ++guard < 30);
+      inFight.add(r.q + (r.eq || ''));
+      mine.push(level + ':' + r.tid);
+      rounds.push(Object.assign({ type: 'num' }, r));
+    } else {
+      const items = POOL[subj][level];
+      let fresh = items.filter(it => !mine.includes(level + ':' + it[1]));
+      if (!fresh.length) {                                   // every question at this level has been used: start the set over
+        mine = mine.filter(k => !k.startsWith(level + ':'));
+        fresh = items.filter(it => !inFight.has(it[1]));
+        if (!fresh.length) fresh = items;
+      }
+      const [skill, q, right, w1, w2, w3, hint] = pick(fresh);
+      inFight.add(q);
+      mine.push(level + ':' + q);
       const options = shuffled([right, w1, w2, w3]);
-      return { skill, q, type: 'pick', options, a: options.indexOf(right), hints: [hint] };
-    });
+      rounds.push({ skill, q, type: 'pick', options, a: options.indexOf(right), hints: [hint] });
+    }
   }
-  // Remember the last few fights so the same question does not come straight back.
-  const keep = subj === 'math' ? 3 : 15;
-  seen[subj] = mine.concat(used).slice(-keep);
+  if (subj === 'math') {                                     // math only needs to avoid the same kind of question back to back
+    const keepPerLevel = lv => mine.filter(k => k.startsWith(lv + ':')).slice(-(MATH[lv].length - 1));
+    mine = [0, 1, 2].flatMap(keepPerLevel);
+  }
+  seen[subj] = mine;
   try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) { /* still random without it */ }
   return rounds;
+}
+
+// School grading scale. Full credit for a first-try answer, half credit after a hint.
+function gradeFor(pct) {
+  const scale = [[90, 'A'], [87, 'B+'], [80, 'B'], [77, 'C+'], [70, 'C'], [67, 'D+'], [60, 'D']];
+  for (const [min, letter] of scale) if (pct >= min) return letter;
+  return 'F';
+}
+
+// ---- sounds: built-in ones are made by the browser. A parent can swap in their own files, which stay on this device.
+const SOUND_KEY = 'papt-bossfight-sounds-v1';
+let sounds = (() => { try { return Object.assign({ on: true, good: null, bad: null, win: null }, JSON.parse(localStorage.getItem(SOUND_KEY) || '{}')); } catch (e) { return { on: true, good: null, bad: null, win: null }; } })();
+let audioCtx = null, clip = null;
+const TUNES = {
+  good: { wave: 'triangle', notes: [[784, 0, .09], [988, .09, .09], [1319, .18, .22]] },
+  bad: { wave: 'sawtooth', notes: [[220, 0, .14], [165, .14, .26]] },
+  win: { wave: 'triangle', notes: [[523, 0, .12], [659, .12, .12], [784, .24, .12], [1047, .36, .16], [784, .54, .1], [1047, .66, .45]] },
+  lose: { wave: 'sawtooth', notes: [[330, 0, .22], [262, .22, .22], [196, .44, .5]] },
+};
+function stopSound() { if (clip) { clip.pause(); clip = null; } }
+function playSound(kind) {
+  stopSound();
+  if (!sounds.on) return;
+  const own = kind === 'win' ? (sounds.win || sounds.good) : kind === 'good' ? sounds.good : sounds.bad;
+  try {
+    if (own && own.data) { clip = new Audio(own.data); clip.volume = 0.8; clip.play().catch(() => {}); return; }
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const tune = TUNES[kind], t0 = audioCtx.currentTime + 0.01;
+    for (const [freq, at, len] of tune.notes) {
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = tune.wave; osc.frequency.value = freq;
+      const peak = tune.wave === 'sawtooth' ? 0.07 : 0.16;
+      gain.gain.setValueAtTime(0, t0 + at);
+      gain.gain.linearRampToValueAtTime(peak, t0 + at + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + at + len);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t0 + at); osc.stop(t0 + at + len + 0.02);
+    }
+  } catch (e) { /* no sound on this device: the game still works */ }
+}
+function saveSounds() { try { localStorage.setItem(SOUND_KEY, JSON.stringify(sounds)); return true; } catch (e) { return false; } }
+function paintSounds() {
+  document.getElementById('soundOn').checked = sounds.on;
+  for (const k of ['good', 'bad', 'win']) {
+    document.getElementById(k + 'Name').textContent = sounds[k] ? sounds[k].name : 'Built-in';
+    document.getElementById(k + 'Reset').hidden = !sounds[k];
+  }
 }
 
 const XP = { first: 15, clear: 10, boss: 25 };
@@ -427,7 +605,7 @@ function parseNum(raw) {
 
 const $ = id => document.getElementById(id);
 const screens = ['start', 'intro', 'battle', 'end'];
-let bossKey = 'empress', subject = 'math', st = null;
+let bossKey = 'empress', subject = 'math', fightLen = 3, st = null;
 
 const KEY = 'papt-bossfight-v1';
 function loadXp() { try { return Number(JSON.parse(localStorage.getItem(KEY) || '{}').xp) || 0; } catch (e) { return 0; } }
@@ -451,14 +629,45 @@ document.querySelectorAll('.boss-card').forEach(b => b.addEventListener('click',
 }));
 document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
   pickRadio(b.parentElement, b);
-  subject = b.dataset.subject;
+  if (b.dataset.subject) subject = b.dataset.subject;
+  if (b.dataset.len) {
+    fightLen = Number(b.dataset.len);
+    $('enter').textContent = 'Enter the arena · ' + fightLen + ' questions';
+  }
 }));
+
+let soundSlot = 'good';
+$('soundOn').addEventListener('change', e => { sounds.on = e.target.checked; saveSounds(); if (!sounds.on) stopSound(); });
+for (const k of ['good', 'bad', 'win']) {
+  $(k + 'Pick').addEventListener('click', () => { soundSlot = k; $('soundFile').value = ''; $('soundFile').click(); });
+  $(k + 'Test').addEventListener('click', () => playSound(k));
+  $(k + 'Reset').addEventListener('click', () => { sounds[k] = null; saveSounds(); paintSounds(); stopSound(); });
+}
+$('soundFile').addEventListener('change', () => {
+  const file = $('soundFile').files[0];
+  if (!file) return;
+  const note = $('soundNote');
+  if (file.size > 1500000) { note.textContent = 'That file is too big. Pick a sound under 1.5 MB.'; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const before = sounds[soundSlot];
+    sounds[soundSlot] = { name: file.name.slice(0, 40), data: reader.result };
+    if (!saveSounds()) { sounds[soundSlot] = before; note.textContent = 'This device ran out of room for that sound. Try a smaller file.'; }
+    else note.textContent = 'Saved on this device only. It is not uploaded anywhere.';
+    paintSounds();
+  };
+  reader.readAsDataURL(file);
+});
 
 $('enter').addEventListener('click', () => {
   const boss = BOSSES[bossKey];
   $('introTitle').textContent = boss.name + ' appears';
   $('introImg').src = boss.intro;
   $('introImg').alt = boss.introAlt;
+  $('fight').textContent = 'Fight! · ' + fightLen + ' questions';
+  $('introTaunt').textContent = boss.open;
+  const sh = fightLen <= 5 ? 3 : Math.ceil(fightLen / 2);
+  $('introInfo').textContent = fightLen + ' questions, getting harder as you go. You have ' + sh + ' shields: every wrong answer costs one. Lose them all and the boss gets away.';
   show('intro', 'introTitle');
 });
 $('backStart').addEventListener('click', () => show('start'));
@@ -478,15 +687,17 @@ function pips(el, total, left, noun) {
 
 function startFight() {
   const boss = BOSSES[bossKey];
-  st = { rounds: buildRounds(subject), round: 0, hp: 3, shields: 3, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
+  const n = fightLen, shields = n <= 5 ? 3 : Math.ceil(n / 2);
+  st = { rounds: buildRounds(subject, n), total: n, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
   $('bossImg').src = boss.face;
   $('bossImg').alt = boss.name;
   $('heroImg').src = boss.hero;
   $('bossTitle').textContent = boss.name;
   $('taunt').textContent = boss.open;
   $('fightXp').textContent = '0';
-  pips($('hp'), 3, 3, 'hp');
-  pips($('shields'), 3, 3, 'shields');
+  $('hp').classList.toggle('many', st.total > 5);
+  pips($('hp'), st.total, st.total, 'hp');
+  pips($('shields'), st.maxShields, st.maxShields, 'shields');
   renderRound();
   show('battle', 'bossTitle');
 }
@@ -505,7 +716,8 @@ function setFeedback(kind, head, body) {
 function renderRound() {
   const r = st.rounds[st.round];
   st.tries = 0;
-  $('round').textContent = 'Round ' + (st.round + 1) + ' of 3 · ' + r.skill;
+  stopSound();
+  $('round').textContent = 'Round ' + (st.round + 1) + ' of ' + st.total + ' · ' + r.skill;
   $('prompt').textContent = r.q;
   $('eq').hidden = !r.eq;
   $('eq').textContent = r.eq || '';
@@ -572,8 +784,9 @@ function correct() {
   st.hp--;
   lockAnswers();
   $('fightXp').textContent = String(st.xp);
-  pips($('hp'), 3, st.hp, 'hp');
-  $('taunt').textContent = boss.hit[st.round];
+  pips($('hp'), st.total, st.hp, 'hp');
+  $('taunt').textContent = st.hp === 0 ? boss.hit[2] : boss.hit[st.round % 2];
+  playSound(st.hp === 0 ? 'win' : 'good');
   const stage = $('stage');
   stage.classList.remove('hit');
   void stage.offsetWidth;
@@ -591,8 +804,9 @@ function wrong() {
   const r = st.rounds[st.round];
   if (!st.missed.includes(r.skill)) st.missed.push(r.skill);
   st.shields--;
-  pips($('shields'), 3, st.shields, 'shields');
-  $('taunt').textContent = boss.miss[Math.min(2 - st.shields, boss.miss.length - 1)];
+  pips($('shields'), st.maxShields, st.shields, 'shields');
+  $('taunt').textContent = boss.miss[Math.min(st.maxShields - st.shields - 1, boss.miss.length - 1)];
+  playSound(st.shields === 0 ? 'lose' : 'bad');
   if (st.shields === 0) {
     st.done = true;
     lockAnswers();
@@ -636,10 +850,12 @@ function endFight() {
   row(dl, 'Clears after a hint: ' + st.clears + ' × ' + XP.clear, '+' + st.clears * XP.clear);
   if (st.won) row(dl, 'Boss defeated', '+' + XP.boss);
   row(dl, 'Fight total', '+' + total + ' XP', 'total');
+  const pct = Math.round((st.firsts + st.clears / 2) / st.total * 100);
+  row(dl, 'Grade: full credit on the first try, half after a hint', gradeFor(pct) + ' (' + pct + '%)', 'total');
   const img = $('endImg');
   if (st.won) {
     $('endTitle').textContent = 'Boss defeated!';
-    $('endLine').textContent = boss.name + ' is down. ' + st.firsts + ' of 3 rounds cleared on the first try.' + (st.missed.length ? ' Back in your next checkup: ' + st.missed.join(', ') + '.' : '');
+    $('endLine').textContent = boss.name + ' is down. ' + st.firsts + ' of ' + st.total + ' rounds cleared on the first try.' + (st.missed.length ? ' Back in your next checkup: ' + st.missed.join(', ') + '.' : '');
     img.src = boss.win;
     img.alt = boss.winAlt;
     img.hidden = false;
@@ -651,10 +867,17 @@ function endFight() {
     img.removeAttribute('src');
     $('again').textContent = 'Rematch';
   }
+  $('s-end').classList.toggle('noimg', !st.won);
   show('end', 'endTitle');
 }
 
 paintTotal();
+paintSounds();
+{ // a link like bossfight.html?boss=titan opens with that boss already picked
+  const want = new URLSearchParams(location.search).get('boss');
+  const card = want && document.querySelector('.boss-card[data-boss="' + (BOSSES[want] ? want : '') + '"]');
+  if (card) card.click();
+}
 
 // Load every picture in the background right away, so the comic pages are ready before they are shown.
 const warm = () => { for (const b of Object.values(BOSSES)) for (const k of ['face', 'hero', 'intro', 'win']) { const im = new Image(); im.decoding = 'async'; im.src = b[k]; } };
