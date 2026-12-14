@@ -28,7 +28,7 @@ ok(!/SAFETY/.test(r.reply), 'the student never sees the tag');
 script = [{ stop_reason: 'tool_use', content: [{ type: 'tool_use', id: 'w', name: 'save_session', input: { class_name: 'Math', mode: 'Learn it', topic: 'eq', questions: 3, first_try: 3, after_hint: 0, missed: 0, xp: 30, summary: 'Great.', flagged: '', mistakes: [], strategies: [], skills: [{ code: 'MA.7.AR.2.2', class_name: 'Math', rating: 'easy' }], clicked: [] } }] }];
 await worker.fetch(req('/wrapup', 'POST', { messages: [{ role: 'user', content: 'hi' }, { role: 'assistant', content: 'hey' }], minutes: 10 }), env);
 ok(inbox().some(i => i.kind === 'milestone' && /Mastered: Write and solve two-step equations/.test(i.title)), 'mastered skill announced');
-ok(inbox().some(i => i.kind === 'milestone' && /Level up: level 2/.test(i.title)), 'level-up announced');
+ok(!inbox().some(i => /Level up/.test(i.title)) && inbox().some(i => i.kind === 'progress' && /right/.test(i.title)), 'no level-up message: the session updates the Progress card instead');
 
 // 3) Out of credit: one inbox message, not one per try.
 const before = inbox().length;

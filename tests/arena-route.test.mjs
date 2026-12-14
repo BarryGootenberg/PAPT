@@ -29,7 +29,7 @@ ok(r.data && puts === 1, 'a finished fight is saved in one write');
 ok(state().arenaXp === 75 && state().arena.wins === 1 && P.bestTier(state().arena, 'math') === 1, 'XP and the Math boss win are saved');
 ok(r.results[0].earned.includes('first-win') && r.results[0].tierUp.next === 'elite', 'the app hears about new badges and the unlocked tier');
 ok(inbox().some(i => i.kind === 'milestone' && /Boss Fight badges?: .*First Blood/.test(i.title)), 'the parent inbox announces new badges');
-ok(inbox().some(i => /Level up: level 2/.test(i.title)), 'arena XP level-ups reach the parent inbox too');
+ok(!inbox().some(i => /Level up/.test(i.title)), 'level-ups no longer clutter the parent inbox');
 
 // The same fight sent again (offline retry) changes nothing.
 const before = state();
