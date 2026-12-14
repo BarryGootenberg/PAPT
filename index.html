@@ -165,7 +165,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 }
 .report{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:var(--bg);border:2px solid var(--line);border-radius:10px}
 .badge{display:inline-block;margin-left:.4em;padding:.1em .55em;border-radius:999px;background:var(--bad,#ff7d8c);color:#111;font:700 .55em/1.4 var(--body);vertical-align:middle}
-.inbox{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;margin-top:8px}
+.inbox{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow-y:auto;margin-top:8px}
+.tabs{display:flex;gap:6px}
+.tab{padding:6px 14px;border:2px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:600 14px/1.2 var(--body);cursor:pointer}
+.tab.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+details.msg-item{display:block}
+details.msg-item > summary{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;cursor:pointer;list-style:none}
+details.msg-item > summary::-webkit-details-marker{display:none}
+details.msg-item > summary::after{content:"▸";grid-column:3;grid-row:2;justify-self:end;color:var(--muted)}
+details.msg-item[open] > summary::after{content:"▾"}
+.msg-body{margin-top:8px;color:var(--ink);font-size:14px}
+.msg-body p{margin:4px 0;color:var(--ink)}
+.msg-body ul{margin:4px 0;padding-left:20px}
+.msg-body li{margin:3px 0}
+.msg-state{grid-column:1 / -1;font-size:12px;color:var(--good)}
+.msg-item.k-progress{border-left-color:#f5c542}
 .msg-item{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:10px 12px;background:var(--bg);border:2px solid var(--line);border-left-width:6px;border-radius:10px}
 .msg-item p{grid-column:1 / -1;margin:2px 0 0;color:var(--muted)}
 .msg-item .tag{font:700 12px/1.4 var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -267,7 +281,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   </div>
   <div class="card" id="reportCard" hidden>
     <h2>Parent inbox and weekly report <span class="badge" id="r-badge" hidden></span></h2>
-    <p class="muted">Your inbox collects safety flags, problems with the tutor, skills he masters, level-ups and streaks. The weekly report (wins, what is still training, dinner-table questions) is made every Sunday evening from his saved progress, never from chat transcripts. Both are locked with the parent password you set in the relay. It is not saved on this device: you type it each time.</p>
+    <p class="muted">Your inbox collects a daily Progress card (right and wrong answers, how he is improving, and whether the teaching is working), safety flags, problems with the tutor, skills he masters and streaks. Opened messages move to the Archive, and nothing is ever deleted. The weekly report (wins, what is still training, dinner-table questions) is made every Sunday evening from his saved progress, never from chat transcripts. Both are locked with the parent password you set in the relay. It is not saved on this device: you type it each time.</p>
     <form class="row" id="r-form" autocomplete="off">
       <label>Parent password <input id="r-secret" type="password" autocomplete="off" maxlength="200"></label>
       <button class="cta" type="submit" id="r-open">Open inbox and report</button>
@@ -276,7 +290,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     </form>
     <p class="error" id="r-error" role="alert"></p>
     <div id="r-inboxBox" hidden>
-      <div class="row" style="justify-content:space-between"><h3 style="margin:0">Inbox</h3><button class="ghost sm" type="button" id="r-markRead">Mark all read</button></div>
+      <div class="row" style="justify-content:space-between">
+        <div class="tabs" role="tablist" aria-label="Parent messages"><button class="tab on" type="button" id="r-tabIn" role="tab" aria-selected="true">Inbox <span id="r-inCount"></span></button><button class="tab" type="button" id="r-tabAr" role="tab" aria-selected="false">Archive</button></div>
+        <button class="ghost sm" type="button" id="r-markRead">Archive all</button>
+      </div>
+      <div class="row" id="r-arTools" hidden><select id="r-arMonth" aria-label="Archive month"></select><input id="r-arFind" type="search" placeholder="Search this month" aria-label="Search the archive"></div>
+      <p class="muted" id="r-inNote" style="margin:6px 0 0;font-size:13px">Tap a message to read it. Once opened, it moves to the Archive. Nothing is ever deleted.</p>
       <div id="r-inbox" class="inbox"></div>
     </div>
     <div id="r-body" class="report" hidden></div>
@@ -997,8 +1016,8 @@ function mdToHtml(md) {
   }
   return html + (list ? '</ul>' : '');
 }
-async function parentApi(path, method) {
-  const res = await fetch(store.relay + path, { method: method || 'GET', headers: { 'x-family-code': store.code, 'x-parent-secret': parentSecret } });
+async function parentApi(path, method, body) {
+  const res = await fetch(store.relay + path, { method: method || 'GET', headers: Object.assign({ 'x-family-code': store.code, 'x-parent-secret': parentSecret }, body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
   const data = await res.json().catch(() => null);
   if (!res.ok) { const e = new Error((data && data.error) || ('Error ' + res.status)); e.status = res.status; throw e; }
   return data;
@@ -1011,14 +1030,64 @@ function showReport(r) {
   $('r-body').hidden = false;
   $('r-body').innerHTML = r.text ? mdToHtml(r.text) : '<p>No weekly report yet. The first one is made on Sunday evening, or press "Make this week\'s report now".</p>';
 }
+// Parent messages: the Inbox holds unopened ones. Opening one moves it to the Archive (by month). Nothing is deleted.
+const MSG_TAG = { safety: 'Safety', problem: 'Problem', report: 'Report', milestone: 'Win', credit: 'Account', progress: 'Progress' };
+let msgView = 'inbox', archiveItems = [], inboxLeft = 0;
+function msgHtml(i, mode) {
+  const body = i.kind === 'progress' || i.kind === 'report' ? mdToHtml(i.body) : '<p>' + esc(i.body) + '</p>';
+  const state = mode === 'archive' ? (i.opened ? 'Opened ' + esc(new Date(i.opened).toLocaleString()) : 'Moved here unopened to keep the inbox short') : '';
+  return '<details class="msg-item k-' + esc(i.kind) + (mode === 'inbox' ? ' unread' : '') + '" data-id="' + esc(i.id) + '"><summary><span class="tag">' + esc(MSG_TAG[i.kind] || i.kind) + '</span><b>' + esc(i.title) + '</b><span class="when">' + esc(new Date(i.at).toLocaleString()) + '</span>' + (state ? '<span class="msg-state">' + state + '</span>' : '') + '</summary><div class="msg-body">' + body + '</div></details>';
+}
+function paintCount() {
+  $('r-badge').hidden = !inboxLeft;
+  $('r-badge').textContent = inboxLeft + ' new';
+  $('r-inCount').textContent = inboxLeft ? '(' + inboxLeft + ')' : '';
+  $('r-markRead').hidden = msgView !== 'inbox' || !inboxLeft;
+}
+function setMsgView(v) {
+  msgView = v;
+  $('r-tabIn').classList.toggle('on', v === 'inbox'); $('r-tabIn').setAttribute('aria-selected', String(v === 'inbox'));
+  $('r-tabAr').classList.toggle('on', v === 'archive'); $('r-tabAr').setAttribute('aria-selected', String(v === 'archive'));
+  $('r-arTools').hidden = v !== 'archive';
+  $('r-inNote').hidden = v !== 'inbox';
+  paintCount();
+}
 async function loadInbox() {
   const box = await parentApi('/parent/inbox');
   $('r-inboxBox').hidden = false;
-  $('r-badge').hidden = !box.unread;
-  $('r-badge').textContent = box.unread + ' new';
-  const tag = { safety: 'Safety', problem: 'Problem', report: 'Report', milestone: 'Win', credit: 'Account' };
-  $('r-inbox').innerHTML = box.items.length ? box.items.slice(0, 40).map(i => '<div class="msg-item k-' + esc(i.kind) + (i.at > box.readUpTo ? ' unread' : '') + '"><span class="tag">' + esc(tag[i.kind] || i.kind) + '</span><b>' + esc(i.title) + '</b><span class="when">' + esc(new Date(i.at).toLocaleString()) + '</span><p>' + esc(i.body) + '</p></div>').join('') : '<p class="muted">No messages yet. Wins, reports and anything that needs your attention will show up here.</p>';
+  inboxLeft = box.items.length;
+  setMsgView('inbox');
+  $('r-inbox').innerHTML = box.items.length ? box.items.map(i => msgHtml(i, 'inbox')).join('') : '<p class="muted">Nothing new. Opened messages are in the Archive.</p>';
+  $('r-inbox').querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
+    if (!d.open || d.dataset.opened) return;
+    d.dataset.opened = '1';
+    parentApi('/parent/inbox/open', 'POST', { id: d.dataset.id }).then(() => {
+      d.classList.remove('unread');
+      const tag = document.createElement('span'); tag.className = 'msg-state'; tag.textContent = 'Saved to the Archive';
+      d.querySelector('summary').appendChild(tag);
+      inboxLeft = Math.max(0, inboxLeft - 1); paintCount();
+    }).catch(err => { delete d.dataset.opened; $('r-error').textContent = err.message; });
+  }));
 }
+function paintArchive() {
+  const q = $('r-arFind').value.trim().toLowerCase();
+  const list = q ? archiveItems.filter(i => (i.title + ' ' + i.body).toLowerCase().includes(q)) : archiveItems;
+  $('r-inbox').innerHTML = list.length ? list.map(i => msgHtml(i, 'archive')).join('') : '<p class="muted">' + (archiveItems.length ? 'Nothing matches that search in this month.' : 'The archive is empty. Messages you open in the Inbox are kept here.') + '</p>';
+}
+async function loadArchive(month) {
+  const a = await parentApi('/parent/archive' + (month ? '?month=' + encodeURIComponent(month) : ''));
+  setMsgView('archive');
+  const sel = $('r-arMonth');
+  sel.textContent = '';
+  for (const m of a.months) { const o = document.createElement('option'); o.value = m; o.textContent = new Date(m + '-15T12:00:00Z').toLocaleString(undefined, { month: 'long', year: 'numeric' }); o.selected = m === a.month; sel.appendChild(o); }
+  sel.hidden = !a.months.length;
+  archiveItems = a.items || [];
+  paintArchive();
+}
+$('r-tabIn').addEventListener('click', () => loadInbox().catch(err => { $('r-error').textContent = err.message; }));
+$('r-tabAr').addEventListener('click', () => loadArchive().catch(err => { $('r-error').textContent = err.message; }));
+$('r-arMonth').addEventListener('change', () => loadArchive($('r-arMonth').value).catch(err => { $('r-error').textContent = err.message; }));
+$('r-arFind').addEventListener('input', paintArchive);
 $('r-markRead').addEventListener('click', async () => {
   try { await parentApi('/parent/inbox/read', 'POST'); await loadInbox(); } catch (err) { $('r-error').textContent = err.message; }
 });

@@ -252,6 +252,8 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .feedback.good{border-color:var(--good)}
 .feedback.bad{border-color:var(--bad)}
 .feedback b{display:block}
+.voice-btn{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:10px 0 2px;padding:8px 14px;border:2px solid var(--accent);border-radius:999px;background:rgba(0,0,0,.35);color:var(--accent);font:700 .95em/1.2 var(--body);cursor:pointer}
+.voice-btn:hover,.voice-btn.on{background:var(--accent);color:var(--accent-ink)}
 </style>
 <section id="s-battle" hidden>
   <div class="stage" id="stage">
@@ -1015,6 +1017,7 @@ function buildRounds(subj, n = fightLen, diff = 'medium', hardFrom = Infinity) {
     const s = bag.pop();
     const r = drawOne(s, i >= hardFrom ? 2 : levelFor(i, n, diff), seen, inFight);   // Elite and Legend final bosses ask the hardest level
     if (subj === 'mix') r.cls = CLASS_NAME(s);
+    r.sub = s;
     rounds.push(r);
   }
   try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) { /* still random without it */ }
@@ -1371,6 +1374,98 @@ const MATH_FOR = {
   'MA.7.NSO.2.2': ['integers'], 'MA.7.AR.3.1': ['percent-of', 'percent-change', 'discount'],
   'MA.7.AR.3.2': ['proportion', 'unit-rate'], 'MA.7.AR.4.2': ['unit-rate'], 'MA.7.AR.4.5': ['proportion', 'unit-rate'],
 };
+// Every question is logged under a skill key the relay understands: a Florida code where we know it, otherwise
+// X.<class>.<skill>, the same shape the tutor uses for skills outside the list.
+const CODE_OF_TID = {};
+Object.entries(MATH_FOR).forEach(([code, tids]) => tids.forEach(t => { if (!CODE_OF_TID[t]) CODE_OF_TID[t] = code; }));
+const slugOf = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+function roundClass(r) {
+  if (r.cls) return r.cls;
+  const s = r.sub || subject;
+  return s === 'mix' || s === 'focus' || s === 'review' ? 'Mixed' : CLASS_NAME(s);
+}
+function roundKey(r) {
+  if (r.code) return r.code;
+  if (r.tid && CODE_OF_TID[r.tid]) return CODE_OF_TID[r.tid];
+  return 'X.' + (slugOf(roundClass(r)) || 'class') + '.' + (slugOf(r.skill) || 'skill');
+}
+// One line per question for the parent's Progress card: result, seconds to solve, wrong answers, spoken hint used.
+function logRound(r, result, wrongs) {
+  st.log = st.log || [];
+  st.log.push({ k: roundKey(r), n: r.skill || '', c: roundClass(r), r: result, s: Math.max(1, Math.round((Date.now() - (st.t0 || Date.now())) / 1000)), w: wrongs, v: r.voice ? 1 : 0 });
+}
+// The clock for a question stops while the app is in the background.
+document.addEventListener('visibilitychange', () => {
+  if (!st || st.done) return;
+  if (document.hidden) st.hiddenAt = Date.now();
+  else if (st.hiddenAt) { st.t0 = (st.t0 || Date.now()) + (Date.now() - st.hiddenAt); st.hiddenAt = 0; }
+});
+
+// ---------------------------------------------------------------- spoken hints
+// "Play hint" reads the question and the hint out loud with the device's own voice (free, works offline).
+// Pressing it tells the parent the written hint did not click, so it is logged.
+const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+function spoken(t) {
+  return String(t || '')
+    .replace(/([\w)])\s*−\s*/g, '$1 minus ')
+    .replace(/([\w)])\s+-\s+/g, '$1 minus ')
+    .replace(/(^|[\s(=])[−-](?=\d|[a-z](?![a-z]))/g, '$1negative ')
+    .replace(/([\w)])\s*[×*]\s*/g, '$1 times ')
+    .replace(/÷/g, ' divided by ')
+    .replace(/\s*\+\s*/g, ' plus ')
+    .replace(/(\d)\s*\(/g, '$1 times the quantity (')
+    .replace(/(\d|\)|(?<![a-z])[a-z])\s*\/\s*(?=\d|\(|[a-z](?![a-z]))/g, '$1 over ')
+    .replace(/\$(\d[\d,]*(?:\.\d+)?)/g, '$1 dollars')
+    .replace(/%/g, ' percent').replace(/²/g, ' squared').replace(/³/g, ' cubed')
+    .replace(/\s*=\s*/g, ' equals ').replace(/\s*≤\s*/g, ' is at most ').replace(/\s*≥\s*/g, ' is at least ')
+    .replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function bestVoice(lang) {
+  const all = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(lang));
+  const nice = /natural|neural|online|google|samantha|aria|jenny|guy|ava|allison/i;
+  return all.find(v => nice.test(v.name) && /us/i.test(v.lang)) || all.find(v => nice.test(v.name)) || all.find(v => /us/i.test(v.lang)) || all[0] || null;
+}
+function hintScript(r, hint, last) {
+  const ask = [r.q, r.eq].filter(Boolean).join(' ');
+  return 'Okay, let\'s go through it out loud. The question is: ' + ask + '. Here is the hint. ' + hint +
+    (last && r.type === 'pick' ? ' It is one of the two answers still on the screen.' : '') + ' Take your time. You\'ve got this.';
+}
+function speak(text, done) {
+  speechSynthesis.cancel();
+  const parts = String(text).split(/([\u0590-\u05FF][\u0590-\u05FF\s'"׳״\-]*)/).filter(x => x && x.trim());
+  const en = bestVoice('en'), he = bestVoice('he');
+  let left = 0;
+  for (const part of parts) {
+    const heb = /[\u0590-\u05FF]/.test(part);
+    if (heb && !he) continue;               // no Hebrew voice on this device: the English voice would garble it
+    const u = new SpeechSynthesisUtterance(heb ? part : spoken(part));
+    u.lang = heb ? 'he-IL' : 'en-US';
+    const v = heb ? he : en;
+    if (v) u.voice = v;
+    u.rate = 0.95; u.pitch = 1.05;
+    left++;
+    u.onend = u.onerror = () => { if (--left === 0 && done) done(); };
+    speechSynthesis.speak(u);
+  }
+  if (!left && done) done();
+}
+function stopSpeaking() { if (canSpeak) speechSynthesis.cancel(); document.querySelectorAll('.voice-btn.on').forEach(b => { b.classList.remove('on'); b.textContent = '🔊 Play hint'; }); }
+function addVoiceButton(r, hint, last) {
+  if (!canSpeak || !hint) return;
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'voice-btn'; b.textContent = '🔊 Play hint';
+  b.setAttribute('aria-label', 'Play the hint out loud');
+  b.addEventListener('click', () => {
+    if (b.classList.contains('on')) { stopSpeaking(); return; }
+    r.voice = true;
+    saveFight();
+    b.classList.add('on'); b.textContent = '⏹ Stop';
+    speak(hintScript(r, hint, last), () => { b.classList.remove('on'); b.textContent = '🔊 Play hint'; });
+  });
+  $('feedback').appendChild(b);
+}
+if (canSpeak) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); }
+
 const TID_GEN = {};
 MATH.forEach((lv, i) => lv.forEach(g => { TID_GEN[g().tid] = { g, level: i }; }));
 function dueSkills() {
@@ -1506,7 +1601,8 @@ function setFeedback(kind, head, body) {
 
 function renderRound(keepTries) {
   const r = st.rounds[st.round];
-  if (!keepTries) st.tries = 0;
+  if (!keepTries) { st.tries = 0; st.t0 = Date.now(); st.hiddenAt = 0; }
+  stopSpeaking();
   if (isFinal() && !$('foeFig').classList.contains('final')) enterFinal();
   $('breakNote').hidden = !(st.round > 0 && st.round % 25 === 0 && st.tries === 0);
   stopSound();
@@ -1573,6 +1669,8 @@ function correct() {
   rateSkill(st.rounds[st.round], first ? 'good' : 'hard');
   const gain = first ? st.xpFirst : st.xpClear;
   if (first) st.firsts++; else st.clears++;
+  logRound(st.rounds[st.round], first ? 'first' : 'hint', st.tries);
+  stopSpeaking();
   st.combo = first ? (st.combo || 0) + 1 : 0;
   st.xp += gain;
   st.hp--;
@@ -1605,6 +1703,8 @@ function wrong() {
   if (st.shields === 0) {
     st.done = true;
     rateSkill(r, 'again');
+    logRound(r, 'miss', st.tries + 1);
+    stopSpeaking();
     lockAnswers();
     setFeedback('bad', 'Out of shields.', f.name + ' gets away this time. Every miss is a respawn, not a game over.');
     const next = $('next');
@@ -1627,6 +1727,7 @@ function wrong() {
   saveFight();
   if (last) setFeedback('bad', 'Last shield! Big hint coming.', r.type === 'pick' ? 'It is one of the two answers left. ' + hint : hint);
   else setFeedback('bad', 'Shield down. Try again.', 'Hint: ' + hint);
+  addVoiceButton(r, hint, last);
 }
 
 $('next').addEventListener('click', () => {
@@ -1642,7 +1743,12 @@ $('resume').addEventListener('click', () => {
   tierKey = st.tier || 'rookie';
   chooseHero(v.heroKey); chooseBoss(v.bossKey);
   paintBattle(true);
-  if (st.tries > 0) setFeedback('bad', 'Welcome back.', 'You already used a hint on this one. ' + st.rounds[st.round].hints[Math.min(st.tries - 1, st.rounds[st.round].hints.length - 1)]);
+  st.t0 = Date.now(); st.hiddenAt = 0;       // time away from the app does not count
+  if (st.tries > 0) {
+    const r = st.rounds[st.round], hint = r.hints[Math.min(st.tries - 1, r.hints.length - 1)];
+    setFeedback('bad', 'Welcome back.', 'You already used a hint on this one. ' + hint);
+    addVoiceButton(r, hint, st.shields === 1);
+  }
 });
 
 function row(dl, label, value, cls) {
@@ -1719,6 +1825,7 @@ function endFight() {
   const before = arenaNow();
   const rec = { id: 'f-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), date: localDay(), subject, hero: heroKey, boss: bossKey, tier: ftier.id,
     total: st.total, firsts: st.firsts, clears: st.clears, shieldsLeft: st.shields, won: st.won };
+  if (st.log && st.log.length) rec.log = st.log.slice(0, 130);
   if (subject === 'review' && st.rr) rec.review = Object.entries(st.rr).map(([code, rating]) => ({ code, rating }));
   let pred = null;
   if (PG) { try { pred = PG.applyFight(before, PG.cleanFight(rec, rec.date)); } catch (e) { pred = null; } }
