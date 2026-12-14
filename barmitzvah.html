@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPT Bar Mitzvah</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#120a24">
+<link rel="icon" href="art/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#120a24; --panel:#1d1238; --panel2:#251747; --ink:#f6f1ff; --muted:#b9a9dc; --line:#3f2c70;
+  --accent:#f5c542; --accent-ink:#231500; --boss:#b06bff; --good:#5fe3a1; --cyan:#2ee6d6; --pink:#ff3d8b;
+  --display:"Bangers","Impact","Haettenschweiler","Arial Narrow Bold",sans-serif;
+  --body:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(900px 420px at 50% -80px,color-mix(in srgb,var(--boss) 26%,transparent),transparent),var(--bg);background-color:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tagline{margin:0;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tagline a{color:inherit}
+h1{margin:0;font:400 clamp(44px,11vw,64px)/.95 var(--display);letter-spacing:.03em;color:var(--accent);text-shadow:3px 3px 0 #000}
+h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
+.note{margin:0;font-size:14px;color:var(--muted)}
+.ghost{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;background:transparent;border:2px solid var(--line);border-radius:10px;font-weight:500;color:var(--ink);text-decoration:none}
+.ghost:hover{border-color:var(--accent)}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:var(--accent);color:var(--accent-ink);border:3px solid #000;border-radius:10px;box-shadow:4px 4px 0 #000;font:400 21px/1 var(--display);letter-spacing:.06em;text-decoration:none}
+.cta.alt{background:var(--cyan);color:#00221f}
+.cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{display:flex;flex-direction:column;gap:14px;padding:18px;background:var(--panel);border:2px solid var(--line);border-radius:14px}
+label{font-weight:500}
+.field{display:flex;flex-direction:column;gap:6px}
+input[type=date]{padding:12px 14px;background:#0e0820;border:2px solid var(--line);border-radius:10px;font-size:18px;max-width:260px}
+input[type=date]:focus{border-color:var(--accent);outline:none}
+.check{display:flex;gap:10px;align-items:flex-start}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 14px;border:2px solid var(--line);border-radius:999px;background:transparent;font-size:14px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:#000}
+.result{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.stat{padding:14px 16px;background:var(--panel2);border:2px solid var(--line);border-radius:14px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c,var(--cyan))}
+.stat h3{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stat .big{font:400 30px/1.1 var(--display);letter-spacing:.03em}
+.stat .he{font-size:22px;direction:rtl;text-align:right;font-family:"SBL Hebrew","Ezra SIL","Times New Roman",serif}
+.stat p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.hero{--c:var(--accent);grid-column:1/-1;border-color:var(--accent)}
+.hero .big{font-size:clamp(38px,9vw,56px);color:var(--accent);text-shadow:3px 3px 0 #000}
+.warn{padding:12px 14px;border:2px dashed var(--pink);border-radius:12px;font-size:14px}
+.err{color:var(--pink);font-weight:500;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="tagline"><a href="./">PAPT</a> · <a href="bossfight.html?subject=hebrew">Hebrew Boss Fight</a> · <a href="encyclopedia.html">Encyclopedia</a></p>
+      <h1>Bar Mitzvah</h1>
+    </div>
+    <p class="note">US calendar</p>
+  </header>
+
+  <form class="card" id="form" novalidate>
+    <div class="field">
+      <label for="dob">Your birthday (the regular date)</label>
+      <input id="dob" type="date" required>
+    </div>
+    <div class="check">
+      <input id="sunset" type="checkbox">
+      <label for="sunset">I was born <b>after sunset</b><br><span class="note">A Hebrew day starts at sunset, so a birth after sunset counts as the next Hebrew day. Not sure? Ask a parent.</span></label>
+    </div>
+    <div class="field">
+      <span style="font-weight:500">Our tradition</span>
+      <div class="chips" id="trad" role="group" aria-label="Tradition">
+        <button class="chip" type="button" data-t="ashkenazi" aria-pressed="true">Ashkenazi</button>
+        <button class="chip" type="button" data-t="sephardic" aria-pressed="false">Sephardic</button>
+      </div>
+    </div>
+    <div class="row"><button class="cta" type="submit">Find my parasha</button></div>
+    <p class="err" id="err" role="alert" hidden></p>
+  </form>
+
+  <section id="out" hidden aria-live="polite">
+    <div class="result" id="res"></div>
+  </section>
+</div>
+<script src="barmitzvah-data.js"></script>
+<script src="barmitzvah.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const KEY = 'papt-barmitzvah-v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+let trad = saved.trad === 'sephardic' ? 'sephardic' : 'ashkenazi';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nice = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+const daysUntil = iso => Math.round((new Date(iso + 'T12:00:00') - new Date(new Date().toDateString() + ' 12:00:00')) / 86400000);
+const hd = h => h.day + ' ' + h.month + ' ' + h.year;
+const hdHe = h => h.day + ' ' + h.monthHe + ' ' + h.year;
+
+function paintTrad() { for (const b of $('trad').querySelectorAll('.chip')) b.setAttribute('aria-pressed', String(b.dataset.t === trad)); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ dob: $('dob').value, sunset: $('sunset').checked, trad })); } catch (e) { /* private mode */ } }
+
+function show() {
+  const iso = $('dob').value, err = $('err');
+  const r = window.PAPT_BM.lookup(window.PAPT_BARMITZVAH, iso, $('sunset').checked);
+  if (r.error) {
+    err.textContent = r.error === 'range' ? 'PAPT covers birthdays from ' + nice(r.first) + ' to ' + nice(r.last) + '.' : 'Pick your birthday first.';
+    err.hidden = false; $('out').hidden = true; return;
+  }
+  err.hidden = true;
+  const R = r.reading, left = daysUntil(r.shabbat);
+  const haft = trad === 'sephardic' && R.seph ? R.seph : R.haftara;
+  const when = left > 0 ? left.toLocaleString() + ' days to go' : left === 0 ? 'This Shabbat!' : 'Mazal tov, this already happened';
+  const cards = [
+    `<div class="stat hero"><h3>Your Torah portion</h3><div class="big">${R.parasha ? 'Parashat ' : ''}${esc(R.en)}</div><div class="he" lang="he">${esc(R.he)}</div><p>${esc(nice(r.shabbat))} · ${esc(when)}</p></div>`,
+    `<div class="stat" style="--c:var(--cyan)"><h3>Hebrew birthday</h3><div class="big">${esc(hd(r.birthHebrew))}</div><div class="he" lang="he">${esc(hdHe(r.birthHebrew))}</div></div>`,
+    `<div class="stat" style="--c:var(--good)"><h3>Bar mitzvah date</h3><div class="big">${esc(hd(r.barMitzvahHebrew))}</div><p>${esc(nice(r.barMitzvahDate))}. It begins at nightfall the evening before.</p></div>`,
+    R.torah ? `<div class="stat" style="--c:var(--boss)"><h3>Torah reading</h3><div class="big" style="font-size:22px">${esc(R.torah)}</div></div>` : '',
+    haft ? `<div class="stat" style="--c:var(--pink)"><h3>Haftarah (${trad === 'sephardic' ? 'Sephardic' : 'Ashkenazi'})</h3><div class="big" style="font-size:22px">${esc(haft)}</div>${R.seph ? '<p>Ashkenazi and Sephardic communities read different haftarot this week.</p>' : ''}</div>` : '',
+  ];
+  let note = '';
+  if (!R.parasha) note = 'That Shabbat is a holiday, so there is a special holiday reading instead of the weekly parasha. ';
+  if (R.also) note += 'Also that day: ' + R.also + '. That can change the haftarah or add an extra reading. ';
+  note += 'Always confirm the portion with your rabbi. Some communities have their own customs.';
+  $('res').innerHTML = cards.join('') + `<p class="warn" style="grid-column:1/-1;margin:0">${esc(note)}</p>`;
+  $('out').hidden = false;
+}
+
+$('trad').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; trad = b.dataset.t; paintTrad(); save(); if (!$('out').hidden) show(); });
+$('form').addEventListener('submit', e => { e.preventDefault(); save(); show(); });
+$('sunset').addEventListener('change', () => { save(); if (!$('out').hidden) show(); });
+const D = window.PAPT_BARMITZVAH;
+$('dob').min = D.first; $('dob').max = D.last;
+if (saved.dob) { $('dob').value = saved.dob; $('sunset').checked = !!saved.sunset; }
+paintTrad();
+if (saved.dob) show();
+</script>
+</body>
+</html>
