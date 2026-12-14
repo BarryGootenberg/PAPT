@@ -171,6 +171,8 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .fighter.ko img{filter:grayscale(1) brightness(.5)}
 .fx{position:absolute;top:30%;left:50%;z-index:3;margin:0;transform:translate(-50%,-50%) scale(0);font:400 clamp(40px,12vw,84px)/1 var(--display);letter-spacing:.04em;color:var(--accent);-webkit-text-stroke:3px #000;text-shadow:5px 5px 0 #000;pointer-events:none;opacity:0}
 .fx.bad{color:var(--bad)}
+.fx.long{font-size:clamp(30px,8.5vw,64px);white-space:nowrap}
+.fx.hot{color:#ff8a1f;text-shadow:5px 5px 0 #000,0 0 18px rgba(255,90,0,.85)}
 .fx.go{animation:pow 3s linear forwards}
 @keyframes pow{0%,28%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-12deg)}31%{opacity:1;transform:translate(-50%,-50%) scale(1.45) rotate(-8deg)}36%{transform:translate(-50%,-50%) scale(1) rotate(-6deg)}62%{opacity:1;transform:translate(-50%,-56%) scale(1.04) rotate(-6deg)}74%,100%{opacity:0;transform:translate(-50%,-70%) scale(1.1) rotate(-6deg)}}
 .flash{position:absolute;inset:0;z-index:2;background:#fff;opacity:0;pointer-events:none}
@@ -407,6 +409,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .fighter .tagname{font-size:clamp(16px,calc(var(--u)*1.5),44px)}
   .fighter.final .tagname{font-size:clamp(18px,calc(var(--u)*1.9),56px)}
   .fx{font-size:clamp(60px,calc(var(--u)*8),240px)}
+  .fx.long{font-size:clamp(44px,calc(var(--u)*5.4),160px)}
   .final-banner{font-size:clamp(40px,calc(var(--u)*5.5),170px)}
   #s-battle > .hero,#s-battle > .qcard{grid-column:2}
   .taunt{font-size:clamp(22px,calc(var(--u)*2),60px);top:calc(var(--u)*1);left:calc(var(--u)*1);padding:.45em .75em}
@@ -1570,6 +1573,7 @@ function correct() {
   rateSkill(st.rounds[st.round], first ? 'good' : 'hard');
   const gain = first ? st.xpFirst : st.xpClear;
   if (first) st.firsts++; else st.clears++;
+  st.combo = first ? (st.combo || 0) + 1 : 0;
   st.xp += gain;
   st.hp--;
   lockAnswers();
@@ -1579,7 +1583,7 @@ function correct() {
   const f = foe(), down = isFinal() ? st.hp === 0 : st.hp === fh();
   $('taunt').textContent = down ? f.hit[2] : f.hit[st.round % 2];
   playSound(st.hp === 0 ? 'win' : 'good');
-  clash(true, down, first);
+  clash(true, down, first ? st.combo : 0);
   setFeedback('good', first ? 'First-Try Clear! +' + gain + ' XP' : 'Cleared. +' + gain + ' XP', first ? 'No fixes needed. That is the goal.' : 'You found it after the hint.');
   const next = $('next');
   if (st.hp === 0) { st.done = true; st.won = true; next.textContent = 'Finish the fight'; }
@@ -1593,6 +1597,7 @@ function wrong() {
   const r = st.rounds[st.round];
   if (!st.missed.includes(r.skill)) st.missed.push(r.skill);
   st.shields--;
+  st.combo = 0;
   pips($('shields'), st.maxShields, st.shields, 'shields');
   $('taunt').textContent = f.miss[Math.min(st.maxShields - st.shields - 1, f.miss.length - 1)];
   clash(false, st.shields === 0, false);
@@ -1812,15 +1817,20 @@ function burst(el, cls) {
   el.classList.add('go');
 }
 const POW = ['POW!', 'BAM!', 'WHAM!', 'KAPOW!', 'SMASH!'], OUCH = ['BLOCKED!', 'OUCH!', 'WHIFF!', 'DENIED!'];
+// First-try hits in a row build a combo, fighting-game style. Any slip or hint resets it.
+const COMBO = ['CRITICAL HIT!', 'COMBO x2!', 'COMBO x3!', 'ON FIRE!', 'UNSTOPPABLE!', 'LEGENDARY!'];
+const comboCall = n => COMBO[Math.min(n, COMBO.length) - 1];
 // good: the student answered right, so their fighter attacks. down: this hit knocks the target out.
-function clash(good, down, crit) {
+// combo: how many first-try hits in a row this one makes (0 = cleared after a hint).
+function clash(good, down, combo) {
   const me = $('meFig'), them = $('foeFig');
   if (good) { play(me, 'meAttack'); play(them, down ? 'foeKO' : 'foeStruck'); }
   else { play(them, 'foeAttack'); play(me, down ? 'meKO' : 'meStruck'); }
   const fx = $('fx');
-  fx.textContent = down ? 'K.O.!' : good ? (crit ? 'CRIT!' : pick(POW)) : pick(OUCH);
-  burst(fx, good ? '' : 'bad');
-  fx.style.left = good ? '66%' : '34%';
+  const call = down ? 'K.O.!' : good ? (combo ? comboCall(combo) : pick(POW)) : pick(OUCH);
+  fx.textContent = call;
+  burst(fx, (good ? '' : 'bad') + (call.length > 9 ? ' long' : '') + (good && combo >= 4 && !down ? ' hot' : ''));
+  fx.style.left = call.length > 9 ? '50%' : good ? '66%' : '34%';
   burst($('flash'));
 }
 let bannerTimer = 0;
