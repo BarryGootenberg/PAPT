@@ -26,3 +26,6 @@ ok(lines > 60 && !bad.length, 'every Jewish line has Hebrew with nikud, translit
 // US / diaspora: two-day holidays are explained.
 ok(/two days/.test(D.jewish.find(p => p.id === 'shehecheyanu').note), 'diaspora two-day holidays explained');
 ok(['kiddush-pesach', 'kiddush-shavuot', 'kiddush-sukkot', 'kiddush-shemini', 'rosh-hashanah', 'havdalah', 'kiddush-friday', 'chanukah', 'seder'].every(id => D.jewish.some(p => p.id === id)), 'Shabbat, holiday and Seder blessings are all there');
+const bh = D.jewish.find(p => p.id === 'birkat-hamazon');
+ok(bh && bh.lines.length >= 20 && /הזן את/.test(bh.lines.map(l => l.he.a).join(' ').replace(/[\u0591-\u05C7]/g, '').replace(/־/g, ' ')) && /רצה והחליצנו/.test(bh.lines.map(l => l.he.s).join(' ').replace(/[\u0591-\u05C7]/g, '')), 'Birkat HaMazon is there in both traditions, with Retzei for Shabbat');
+ok(bh.lines.every(l => !/[א-ת]{3,}/.test(l.tr.a + l.tr.s) && !/\b[b-df-hj-np-tv-z']{4,}\b/i.test(l.tr.a + l.tr.s)), 'Birkat HaMazon transliteration has no leftover Hebrew or garbled words');
