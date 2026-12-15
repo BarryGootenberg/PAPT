@@ -258,6 +258,14 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .feedback.good{border-color:var(--good)}
 .feedback.bad{border-color:var(--bad)}
 .feedback b{display:block}
+/* Sticky note: the hint or worked example after a miss. Same yellow paper in every theme so it always reads as "a note to help you". */
+.sticky{position:relative;align-self:flex-start;max-width:min(100%,46ch);margin:6px 4px 2px;padding:18px 16px 14px;background:#fff1a8;color:#2b2100;border-radius:3px 3px 14px 3px;box-shadow:3px 5px 0 rgba(0,0,0,.45);transform:rotate(-1.2deg);font:500 18px/1.45 var(--body)}
+.sticky::before{content:"";position:absolute;top:-9px;left:50%;width:74px;height:18px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08)}
+.sticky .sticky-tag{display:block;margin-bottom:4px;font:700 13px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#7a5a00}
+.sticky p{margin:0;white-space:pre-wrap}
+.sticky .voice-btn{background:#2b2100;color:#fff1a8;border-color:#2b2100}
+.sticky[hidden]{display:none}
+.enter-tip{flex-basis:100%;margin:0;font-size:14px;color:var(--muted)}
 .voice-btn{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:10px 0 2px;padding:8px 14px;border:2px solid var(--accent);border-radius:999px;background:rgba(0,0,0,.35);color:var(--accent);font:700 .95em/1.2 var(--body);cursor:pointer}
 .voice-btn:hover,.voice-btn.on{background:var(--accent);color:var(--accent-ink)}
 </style>
@@ -294,6 +302,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     <p class="eq" id="eq" hidden></p>
     <div id="answerArea"></div>
     <p class="feedback" id="feedback" aria-live="polite"></p>
+    <aside class="sticky" id="sticky" aria-live="polite" hidden><span class="sticky-tag" id="stickyTag">Hint</span><p id="stickyText"></p></aside>
     <button class="cta" type="button" id="next" hidden>Next round</button>
   </div>
 </section>
@@ -1499,7 +1508,7 @@ function addVoiceButton(r, hint, last) {
     const prefer = (r.sub || subject) === 'spanish' || /spanish/i.test(r.cls || '') ? 'es' : undefined;
     VOICE.speak(hintScript(r, hint, last), { prefer, onend: () => { b.classList.remove('on'); b.textContent = '🔊 Play hint'; } });
   });
-  $('feedback').appendChild(b);
+  ($('sticky').hidden ? $('feedback') : $('sticky')).appendChild(b);
 }
 if (canSpeak) VOICE.ready();
 
@@ -1637,6 +1646,16 @@ function setFeedback(kind, head, body) {
   if (body) f.appendChild(document.createTextNode(body));
 }
 
+// The sticky note under the question: shown after a miss, cleared on every new round.
+function showSticky(tag, text) {
+  const n = $('sticky');
+  if (!text) { n.hidden = true; return; }
+  $('stickyTag').textContent = tag;
+  $('stickyText').textContent = text;
+  n.querySelectorAll('.voice-btn').forEach(b => b.remove());
+  n.hidden = false;
+}
+
 function renderRound(keepTries) {
   const r = st.rounds[st.round];
   if (!keepTries) { st.tries = 0; st.t0 = Date.now(); st.hiddenAt = 0; }
@@ -1650,6 +1669,7 @@ function renderRound(keepTries) {
   $('eq').textContent = r.eq || '';
   $('next').hidden = true;
   setFeedback('', '', '');
+  showSticky('', '');
   const area = $('answerArea');
   area.textContent = '';
   if (r.type === 'pick') {
@@ -1682,11 +1702,11 @@ function renderRound(keepTries) {
     input.setAttribute('autocapitalize', 'off');
     input.setAttribute('autocorrect', 'off');
     input.setAttribute('enterkeyhint', 'go');
-    const go = document.createElement('button');
-    go.type = 'submit';
-    go.className = 'cta';
-    go.textContent = 'Attack';
-    form.append(label, input, go);
+    // No Attack button: Enter (or Go on a tablet keyboard) answers, and Next round moves on.
+    const tip = document.createElement('p');
+    tip.className = 'enter-tip';
+    tip.textContent = 'Press Enter to answer.';
+    form.append(label, input, tip);
     form.addEventListener('submit', e => {
       e.preventDefault();
       if (st.done || !$('next').hidden) return;
@@ -1713,6 +1733,7 @@ function correct() {
   st.xp += gain;
   st.hp--;
   lockAnswers();
+  showSticky('', '');
   $('fightXp').textContent = String(st.xp);
   paintHp();
   $('breakNote').hidden = true;
@@ -1744,6 +1765,7 @@ function wrong() {
     logRound(r, 'miss', st.tries + 1);
     stopSpeaking();
     lockAnswers();
+    showSticky('', '');
     setFeedback('bad', 'Out of shields.', f.name + ' gets away this time. Every miss is a respawn, not a game over.');
     const next = $('next');
     next.textContent = 'Continue';
@@ -1763,8 +1785,10 @@ function wrong() {
     r.narrowed = true;
   }
   saveFight();
-  if (last) setFeedback('bad', 'Last shield! Big hint coming.', r.type === 'pick' ? 'It is one of the two answers left. ' + hint : hint);
-  else setFeedback('bad', 'Shield down. Try again.', 'Hint: ' + hint);
+  // Short header up top, the help itself on a sticky note. Never the word "wrong".
+  if (last) setFeedback('bad', 'Last shield! Here is a bigger help.', r.type === 'pick' ? 'It is one of the two answers left.' : '');
+  else setFeedback('bad', 'Not yet. Shield down.', '');
+  showSticky(/^First step done for you/i.test(hint) ? 'Example' : (last ? 'Big hint' : 'Hint'), hint.replace(/^First step done for you:\s*/i, 'First step, done for you: '));
   addVoiceButton(r, hint, last);
 }
 
@@ -1784,7 +1808,8 @@ $('resume').addEventListener('click', () => {
   st.t0 = Date.now(); st.hiddenAt = 0;       // time away from the app does not count
   if (st.tries > 0) {
     const r = st.rounds[st.round], hint = r.hints[Math.min(st.tries - 1, r.hints.length - 1)];
-    setFeedback('bad', 'Welcome back.', 'You already used a hint on this one. ' + hint);
+    setFeedback('bad', 'Welcome back.', 'You already used a hint on this one.');
+    showSticky('Hint', hint);
     addVoiceButton(r, hint, st.shields === 1);
   }
 });

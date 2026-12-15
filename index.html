@@ -64,6 +64,11 @@ a.ghost{color:var(--ink)}
 .msg.note{align-self:center;max-width:100%;background:transparent;border:2px dashed var(--line);color:var(--muted);font-size:14px;text-align:center}
 .msg.alert{align-self:stretch;max-width:100%;background:#3a0f18;border:3px solid var(--bad);font-weight:700;text-align:center}
 .msg img{display:block;max-width:220px;max-height:220px;border-radius:8px;margin-top:8px;border:2px solid #000}
+/* Sticky notes in tutor messages: worked examples, mirror problems and text pictures. Same yellow paper in every theme. */
+.msg .sticky{display:block;position:relative;max-width:46ch;margin:14px 4px 8px;padding:18px 16px 14px;background:#fff1a8;color:#2b2100;border-radius:3px 3px 14px 3px;box-shadow:3px 5px 0 rgba(0,0,0,.4);transform:rotate(-1deg);font:500 16px/1.5 var(--body);white-space:pre-wrap}
+.msg .sticky:nth-of-type(even){transform:rotate(.8deg)}
+.msg .sticky::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08)}
+.msg .sticky b{display:block;margin-bottom:4px;font:700 12px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#7a5a00}
 .starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:560px){.starts{grid-template-columns:1fr}}
 .start{display:flex;flex-direction:column;gap:4px;padding:14px;text-align:left;background:var(--panel);border:3px solid var(--line);border-radius:10px}
@@ -863,10 +868,32 @@ function openHome() {
   useAskDraft();
 }
 
+// The tutor wraps examples in [note]...[/note] (or [note Example]...[/note]). Each one becomes a sticky note.
+// Built with text nodes only, so nothing the model writes can turn into HTML.
+function fillTutorText(div, text) {
+  const re = /\[note(?:[ :]+([^\]]{1,30}))?\]([\s\S]*?)(?:\[\/note\]|$)/gi;
+  let at = 0, m;
+  while ((m = re.exec(text))) {
+    const before = text.slice(at, m.index).replace(/\s+$/, '');
+    if (before) div.appendChild(document.createTextNode(before));
+    const note = document.createElement('span');
+    note.className = 'sticky';
+    const tag = document.createElement('b');
+    tag.textContent = (m[1] || 'Example').trim();
+    note.append(tag, document.createTextNode(m[2].trim()));
+    div.appendChild(note);
+    at = re.lastIndex;
+    if (m[0] === '') re.lastIndex++;
+  }
+  const rest = text.slice(at).replace(/^\s+/, '');
+  if (rest) div.appendChild(document.createTextNode(rest));
+}
+
 function bubble(kind, text, images) {
   const div = document.createElement('div');
   div.className = 'msg ' + kind;
-  div.textContent = text || '';
+  if (kind === 'tutor') fillTutorText(div, text || '');
+  else div.textContent = text || '';
   for (const im of images || []) {
     const img = document.createElement('img');
     img.src = im.url; img.alt = 'Photo you sent';
