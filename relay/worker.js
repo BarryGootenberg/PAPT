@@ -559,6 +559,8 @@ const QUIZ_TOOL = {
             right: { type: 'string', description: 'The one correct answer' },
             wrong: { type: 'array', items: { type: 'string' }, description: 'Exactly 3 wrong answers that a student could believe' },
             hint: { type: 'string', description: 'A nudge that teaches the idea without giving the answer' },
+            question_he: { type: 'string', description: 'Hebrew class only: the question in everyday modern Hebrew, read aloud to him' },
+            hint_he: { type: 'string', description: 'Hebrew class only: the hint in everyday modern Hebrew, read aloud to him' },
           },
           required: ['class_name', 'skill', 'question', 'right', 'wrong', 'hint'],
         },
@@ -1022,7 +1024,8 @@ async function routeQuiz(request, env) {
     'Aim them at this student\'s weak spots, weakest first, and at what is coming up. Spread them over the topics; do not ask about the same fact twice.\n' +
     'Difficulty: ' + diff + ' (easy = one idea, plain recall or a simple example; medium = apply the idea to a new example; hard = two steps, compare, or explain why).\n' +
     'Rules: each question tests understanding of the idea, not trivia and not the wording of a school assignment. Exactly one answer is clearly correct; check every fact and every calculation twice. ' +
-    'The 3 wrong answers are common mix-ups. All 4 answers are short and about the same length. No "all of the above". The hint teaches the idea without giving the answer. Plain text only. Never mention grades or scores.\n\n' +
+    'The 3 wrong answers are common mix-ups. All 4 answers are short and about the same length. No "all of the above". The hint teaches the idea without giving the answer. Plain text only. Never mention grades or scores.\n' +
+    'Hebrew class questions also get question_he and hint_he, which are read aloud to him: the way an Israeli teacher talks today (modern Israeli Hebrew, never formal or prayer-style), everyday words for a beginner, said to a boy, normal full spelling (בוקר, not בקר), no digits or English. Put the Hebrew word being taught in "quotes" with nikud; no nikud anywhere else. The Hebrew question must not give away the answer.\n\n' +
     (plan || '') +
     (ms.length ? 'RECENT MISTAKES NOT FIXED YET:\n' + ms.map(m => '- ' + m.class + ': ' + m.skill + ' (' + m.kind + ')').join('\n') + '\n' : '') +
     (avoid.length ? 'ALREADY ASKED, do not repeat these:\n' + avoid.map(a => '- ' + a).join('\n') + '\n' : '');
@@ -1048,6 +1051,8 @@ async function routeQuiz(request, env) {
     const wrong = [...new Set((Array.isArray(q && q.wrong) ? q.wrong : []).map(w => str(w, 160)).filter(w => w && w.toLowerCase() !== right.toLowerCase()))].slice(0, 3);
     if (!question || !right || wrong.length !== 3) continue;
     const item = { cls: str(q.class_name, 30), skill: str(q.skill, 60) || 'Weak spot', q: question, right, wrong, hint: str(q.hint, 300) || 'Read each choice slowly and rule out the ones you know are wrong.' };
+    const qHe = str(q.question_he, 400), hintHe = str(q.hint_he, 300);
+    if (qHe && hintHe && /[\u05d0-\u05ea]/.test(qHe + hintHe)) { item.qHe = qHe; item.hintHe = hintHe; }   // Hebrew class: read aloud in Hebrew
     if (targets.length) {               // tie every review question to one of the requested skills
       const t = targets.find(x => item.skill.includes(x.code)) || targets[questions.length % targets.length];
       item.code = t.code; item.skill = t.name;

@@ -263,6 +263,8 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .sticky::before{content:"";position:absolute;top:-9px;left:50%;width:74px;height:18px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08)}
 .sticky .sticky-tag{display:block;margin-bottom:4px;font:700 13px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#7a5a00}
 .sticky p{margin:0;white-space:pre-wrap}
+.sticky .sticky-he{margin-bottom:6px;font-size:20px;text-align:right}
+.sticky .sticky-he:not([hidden]) + p{font-size:15px;color:#5c4a12}
 .sticky .voice-btn{background:#2b2100;color:#fff1a8;border-color:#2b2100}
 .sticky[hidden]{display:none}
 .enter-tip{flex-basis:100%;margin:0;font-size:14px;color:var(--muted)}
@@ -302,7 +304,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     <p class="eq" id="eq" hidden></p>
     <div id="answerArea"></div>
     <p class="feedback" id="feedback" aria-live="polite"></p>
-    <aside class="sticky" id="sticky" aria-live="polite" hidden><span class="sticky-tag" id="stickyTag">Hint</span><p id="stickyText"></p></aside>
+    <aside class="sticky" id="sticky" aria-live="polite" hidden><span class="sticky-tag" id="stickyTag">Hint</span><p id="stickyHe" class="sticky-he" dir="rtl" lang="he" hidden></p><p id="stickyText"></p></aside>
     <button class="cta" type="button" id="next" hidden>Next round</button>
   </div>
 </section>
@@ -458,6 +460,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 </style>
 <script src="bank.js"></script>
 <script src="voice.js"></script>
+<script src="hebrew-speech.js"></script>
 <script>
 const M = '−';
 const BOSSES = {};
@@ -1446,7 +1449,7 @@ async function focusRounds(n, diff) {
   try { localStorage.setItem(ASKED_KEY, JSON.stringify(asked.concat(data.questions.map(q => String(q.q).slice(0, 100))).slice(-60))); } catch (e) { /* fine without it */ }
   return data.questions.map((q, i) => {
     const options = shuffled([q.right, ...q.wrong]);
-    return { skill: q.skill, cls: q.cls || undefined, q: q.q, type: 'pick', level: levelFor(i, data.questions.length, diff), options, a: options.indexOf(q.right), hints: [q.hint] };
+    return { skill: q.skill, cls: q.cls || undefined, q: q.q, qHe: q.qHe || undefined, hintHe: q.hintHe || undefined, type: 'pick', level: levelFor(i, data.questions.length, diff), options, a: options.indexOf(q.right), hints: [q.hint] };
   });
 }
 
@@ -1489,7 +1492,17 @@ document.addEventListener('visibilitychange', () => {
 // Pressing it tells the parent the written hint did not click, so it is logged.
 const VOICE = window.PAPT_VOICE || { ok: false, speak() {}, stop() {} };
 const canSpeak = VOICE.ok;
+// Hebrew-class rounds are read in Hebrew, like an Israeli teacher today (hebrew-speech.js). Built-in questions are
+// looked up by their English text; questions the tutor writes bring question_he / hint_he with them.
+function heFor(r) {
+  if (r.qHe && r.hintHe) return { q: r.qHe, h: r.hintHe };
+  const t = (window.PAPT_HE_SPEAK || {})[r.q];
+  return t ? { q: t[0], h: t[1] } : null;
+}
 function hintScript(r, hint, last) {
+  const he = heFor(r);
+  if (he) return 'טוב, בוא נעשה את זה ביחד. השאלה היא: ' + he.q + ' רמז: ' + he.h +
+    (last && r.type === 'pick' ? ' זאת אחת משתי התשובות שנשארו על המסך.' : '') + ' קח את הזמן. אתה יכול!';
   const ask = [r.q, r.eq].filter(Boolean).join(' ');
   return 'Okay, let\'s go through it out loud. The question is: ' + ask + (/[.?!]$/.test(ask) ? ' ' : '. ') + 'Here is the hint. ' + hint +
     (last && r.type === 'pick' ? ' It is one of the two answers still on the screen.' : '') + ' Take your time. You\'ve got this.';
@@ -1505,7 +1518,7 @@ function addVoiceButton(r, hint, last) {
     r.voice = true;
     saveFight();
     b.classList.add('on'); b.textContent = '⏹ Stop';
-    const prefer = (r.sub || subject) === 'spanish' || /spanish/i.test(r.cls || '') ? 'es' : undefined;
+    const prefer = heFor(r) ? 'he' : (r.sub || subject) === 'spanish' || /spanish/i.test(r.cls || '') ? 'es' : undefined;
     VOICE.speak(hintScript(r, hint, last), { prefer, onend: () => { b.classList.remove('on'); b.textContent = '🔊 Play hint'; } });
   });
   ($('sticky').hidden ? $('feedback') : $('sticky')).appendChild(b);
@@ -1540,7 +1553,7 @@ async function reviewRounds(diff) {
       if (!res.ok || !data || !Array.isArray(data.questions)) throw new Error((data && data.error) || 'The review questions could not be loaded.');
       data.questions.forEach((q, i) => {
         const options = shuffled([q.right, ...q.wrong]);
-        rounds.push({ skill: q.skill, code: q.code, cls: q.cls || undefined, q: q.q, type: 'pick', level: 1, options, a: options.indexOf(q.right), hints: [q.hint] });
+        rounds.push({ skill: q.skill, code: q.code, cls: q.cls || undefined, q: q.q, qHe: q.qHe || undefined, hintHe: q.hintHe || undefined, type: 'pick', level: 1, options, a: options.indexOf(q.right), hints: [q.hint] });
       });
     } catch (e) { if (rounds.length < 2) throw e; }    // the math part still works without the tutor
   }
@@ -1647,11 +1660,13 @@ function setFeedback(kind, head, body) {
 }
 
 // The sticky note under the question: shown after a miss, cleared on every new round.
-function showSticky(tag, text) {
+function showSticky(tag, text, he) {
   const n = $('sticky');
   if (!text) { n.hidden = true; return; }
   $('stickyTag').textContent = tag;
   $('stickyText').textContent = text;
+  $('stickyHe').hidden = !he;                     // Hebrew class: the Hebrew hint on top, the English one under it
+  $('stickyHe').textContent = he || '';
   n.querySelectorAll('.voice-btn').forEach(b => b.remove());
   n.hidden = false;
 }
@@ -1788,7 +1803,8 @@ function wrong() {
   // Short header up top, the help itself on a sticky note. Never the word "wrong".
   if (last) setFeedback('bad', 'Last shield! Here is a bigger help.', r.type === 'pick' ? 'It is one of the two answers left.' : '');
   else setFeedback('bad', 'Not yet. Shield down.', '');
-  showSticky(/^First step done for you/i.test(hint) ? 'Example' : (last ? 'Big hint' : 'Hint'), hint.replace(/^First step done for you:\s*/i, 'First step, done for you: '));
+  const he = heFor(r);
+  showSticky(/^First step done for you/i.test(hint) ? 'Example' : (last ? 'Big hint' : (he ? 'רמז · Hint' : 'Hint')), hint.replace(/^First step done for you:\s*/i, 'First step, done for you: '), he && he.h.replace(/"/g, ''));
   addVoiceButton(r, hint, last);
 }
 
@@ -1809,7 +1825,8 @@ $('resume').addEventListener('click', () => {
   if (st.tries > 0) {
     const r = st.rounds[st.round], hint = r.hints[Math.min(st.tries - 1, r.hints.length - 1)];
     setFeedback('bad', 'Welcome back.', 'You already used a hint on this one.');
-    showSticky('Hint', hint);
+    const he = heFor(r);
+    showSticky(he ? 'רמז · Hint' : 'Hint', hint, he && he.h.replace(/"/g, ''));
     addVoiceButton(r, hint, st.shields === 1);
   }
 });
