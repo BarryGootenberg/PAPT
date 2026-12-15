@@ -266,6 +266,8 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .sticky .sticky-he{margin-bottom:6px;font-size:20px;text-align:right}
 .sticky .sticky-he:not([hidden]) + p{font-size:15px;color:#5c4a12}
 .sticky .voice-btn{background:#2b2100;color:#fff1a8;border-color:#2b2100}
+.flag-btn{margin:8px 0 2px;padding:6px 12px;border:1px dashed currentColor;border-radius:999px;background:transparent;color:inherit;font:600 .85em/1.2 var(--body);opacity:.8;cursor:pointer}
+.sticky .flag-btn{color:#5c4a12;margin-left:6px}
 .sticky[hidden]{display:none}
 .enter-tip{flex-basis:100%;margin:0;font-size:14px;color:var(--muted)}
 .voice-btn{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:10px 0 2px;padding:8px 14px;border:2px solid var(--accent);border-radius:999px;background:rgba(0,0,0,.35);color:var(--accent);font:700 .95em/1.2 var(--body);cursor:pointer}
@@ -1501,8 +1503,8 @@ function heFor(r) {
 }
 function hintScript(r, hint, last) {
   const he = heFor(r);
-  if (he) return 'טוב, בוא נעשה את זה ביחד. השאלה היא: ' + he.q + ' רמז: ' + he.h +
-    (last && r.type === 'pick' ? ' זאת אחת משתי התשובות שנשארו על המסך.' : '') + ' קח את הזמן. אתה יכול!';
+  if (he) return (window.PAPT_HE_SPOKEN || (t => t))('טוב, בוא נעשה את זה ביחד. השאלה היא: ' + he.q + ' רמז: ' + he.h +
+    (last && r.type === 'pick' ? ' זאת אחת משתי התשובות שנשארו על המסך.' : '') + ' קח את הזמן. אתה יכול!');   // plain text + word fixes
   const ask = [r.q, r.eq].filter(Boolean).join(' ');
   return 'Okay, let\'s go through it out loud. The question is: ' + ask + (/[.?!]$/.test(ask) ? ' ' : '. ') + 'Here is the hint. ' + hint +
     (last && r.type === 'pick' ? ' It is one of the two answers still on the screen.' : '') + ' Take your time. You\'ve got this.';
@@ -1521,7 +1523,23 @@ function addVoiceButton(r, hint, last) {
     const prefer = heFor(r) ? 'he' : (r.sub || subject) === 'spanish' || /spanish/i.test(r.cls || '') ? 'es' : undefined;
     VOICE.speak(hintScript(r, hint, last), { prefer, onend: () => { b.classList.remove('on'); b.textContent = '🔊 Play hint'; } });
   });
-  ($('sticky').hidden ? $('feedback') : $('sticky')).appendChild(b);
+  const where = $('sticky').hidden ? $('feedback') : $('sticky');
+  where.appendChild(b);
+  // 🚩 Sounds wrong: one tap tells the parent which hint the voice said badly, so the word can be added to the fix list.
+  if (appLink.relay && appLink.code) {
+    const f = document.createElement('button');
+    f.type = 'button'; f.className = 'flag-btn'; f.textContent = '🚩 Sounds wrong';
+    f.setAttribute('aria-label', 'Tell your parent the voice said something wrong');
+    f.addEventListener('click', async () => {
+      f.disabled = true; f.textContent = 'Sending...';
+      try {
+        const res = await fetch(appLink.relay + '/voice-report', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': appLink.code },
+          body: JSON.stringify({ q: r.q, said: hintScript(r, hint, last), lang: heFor(r) ? 'he' : ((r.sub || subject) === 'spanish' ? 'es' : 'en') }) });
+        f.textContent = res.ok ? 'Thanks! Sent to your parent.' : 'Could not send. Try later.';
+      } catch (e) { f.textContent = 'Could not send. Try later.'; f.disabled = false; }
+    });
+    where.appendChild(f);
+  }
 }
 if (canSpeak) VOICE.ready();
 

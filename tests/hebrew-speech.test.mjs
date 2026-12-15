@@ -19,3 +19,8 @@ ok(lines.every(t => !/[0-9A-Za-z]/.test(t)), 'no digits or English inside, so th
 ok(lines.every(t => V.split(t, 'he').every(p => p.lang === 'he')), 'every line is read by the Hebrew voice');
 ok(!/chabad/i.test(html.slice(html.indexOf('function heFor'), html.indexOf('function stopSpeaking'))), 'the Boss Fight never sends Hebrew-class lines through the Chabad respelling');
 ok(lines.every(t => !/בקר |הפרוש|מהמטה/.test(t)), 'normal everyday spelling (בוקר, הפירוש), not old short spelling');
+const S = globalThis.PAPT_HE_SPOKEN;
+ok(Object.values(H).flat().every(t => !/[\u0591-\u05BD\u05BF-\u05C7"]/.test(S(t))), 'the voice gets plain text: no nikud and no quote marks');
+ok(S('המילה "יֶלֶד" היא בלשון זכר.') === 'המילה ילד היא בלשון זכר.', 'יֶלֶד goes to the voice as plain ילד, so it is read YE-led (boy), not ye-LED');
+ok(S('הָאָח שלי') === 'האח שלי' && S('ילדים') === 'ילדים', 'the fix list only swaps whole words');
+ok(/routeVoiceReport/.test(readFileSync(new URL('../relay/worker.js', import.meta.url), 'utf8')) && /voice-report/.test(html), 'the 🚩 Sounds wrong button reaches the parent inbox');

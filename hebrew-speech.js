@@ -297,3 +297,21 @@
   "הוא נראה כמו הרבים של עשר."
  ]
 };
+
+// ---------------------------------------------------------------- what the voice actually gets
+// The screen shows nikud on the word being taught, but the voice gets plain modern text: Google's Hebrew voice reads
+// everyday unvocalized Hebrew naturally, while nikud can make it stress the wrong syllable (it read יֶלֶד as ye-LED,
+// which is a different word, instead of YE-led, "boy").
+// HE_FIX: words the voice still says wrong. Key: the word without nikud. Value: what to send the voice instead.
+// Add a word here when the 🚩 button (or a parent) reports it; the screen never shows these respellings.
+(function (root) {
+  const NIKUD = /[֑-ֽֿ-ׇ]/g;
+  const HE_FIX = {
+    'ילד': 'ילד',          // boy: plain spelling is read YE-led; keep it plain (no nikud)
+  };
+  root.PAPT_HE_FIX = HE_FIX;
+  root.PAPT_HE_SPOKEN = text => String(text || '')
+    .replace(/"/g, '')
+    .replace(NIKUD, '')
+    .replace(/[א-ת]+/g, w => (Object.prototype.hasOwnProperty.call(HE_FIX, w) ? HE_FIX[w] : w));
+})(typeof window !== 'undefined' ? window : globalThis);

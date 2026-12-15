@@ -1080,6 +1080,16 @@ async function routeXp(request, env) {
 // One save per finished fight: the fight's XP, its record (boss tiers, weekly raid, badges) and any Player Card change,
 // all in a single conflict-safe write. Fights the device could not send yet come in a batch later; each id counts once.
 const floridaDay = () => new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
+// 🚩 in the Boss Fight: the read-aloud said a word wrong. The parent gets one inbox note per question (at most every
+// 6 hours), with what the voice was sent, so the word can go on the fix list in hebrew-speech.js.
+async function routeVoiceReport(request, env) {
+  const body = (await readJson(request)) || {};
+  const q = str(body.q, 300), said = str(body.said, 900), lang = ({ he: 'Hebrew', es: 'Spanish', en: 'English' })[body.lang] || 'English';
+  if (!q) throw new Fail(400, 'Which question?');
+  await notifyParent(env, 'problem', 'The voice said something wrong (' + lang + ')', 'Your son tapped "Sounds wrong" on this Boss Fight question: ' + q + '\nWhat the voice read: ' + said + '\nTell Claude which word sounded off, and it goes on the pronunciation fix list.', 'voice-' + q.slice(0, 60));
+  return { ok: true };
+}
+
 async function routeArena(request, env) {
   const body = (await readJson(request)) || {};
   const add = Math.max(0, Math.min(5000, parseInt(body.add, 10) || 0));
@@ -1506,6 +1516,7 @@ export default {
       else if (path === '/quiz' && request.method === 'POST') out = await routeQuiz(request, env);
       else if (path === '/xp' && request.method === 'POST') out = await routeXp(request, env);
       else if (path === '/arena' && request.method === 'POST') out = await routeArena(request, env);
+      else if (path === '/voice-report' && request.method === 'POST') out = await routeVoiceReport(request, env);
       else if (path.startsWith('/parent/')) { await checkParent(request, env, ip); out = await routeParent(request, env, path); }
       else if (path === '/sounds' && request.method === 'GET') out = await routeSounds(env, new URL(request.url).searchParams.get('have') || '');
       else throw new Fail(404, 'Not found.');
