@@ -22,6 +22,7 @@ import * as PR from './practice.js';  // Per-question results and the "is the te
 import * as TTS from './tts.js';      // Natural read-aloud voice (Google Chirp 3: HD), cached in R2, capped below the free tier
 import * as KB from './knowledge.js';
 import * as K12 from './k12.js';
+import * as A from './atlas.js';      // World Atlas: fixed image list with a safety check, 🚩 hiding, "Did you get it?"
 import * as M from './mastery.js';     // Mistake-to-Mastery: mistake log + Skill Rematch (D1 binding MDB)     // Curated K-12 library (OpenStax, ScienceQA, GSM8K, FineWeb-Edu), standards tree, live Wikipedia summaries // Dictionary + big encyclopedia (D1 binding KB, R2 binding ENC), loaded by scripts/ingest_knowledge.py
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
@@ -1676,6 +1677,14 @@ export default {
       let out;
       if (path === '/ping' && request.method === 'GET') out = { ok: true, data: dataOn(env), limits: Boolean(env.KV), model: env.MODEL || DEFAULT_MODEL, tts: Boolean(env.GOOGLE_TTS_KEY && env.TTS && env.KV), library: Boolean(env.KB && env.ENC), k12: Boolean(env.K12 && env.KR2), grade: K12.studentGrade(env), mastery: M.available(env) };
       else if (path === '/tts' && request.method === 'POST') return await routeTts(request, env, cors);
+      else if (path === '/atlas/image' && request.method === 'GET') {
+        const r = await A.image(env, new URL(request.url).searchParams, { callClaude, notifyParent });
+        if (r.status !== 200) return new Response(null, { status: r.status, headers: cors });
+        return new Response(r.body, { status: 200, headers: { ...cors, 'content-type': r.type, 'cache-control': 'private, max-age=604800' } });
+      }
+      else if (path === '/atlas/hidden' && request.method === 'GET') out = { hidden: await A.hiddenList(env) };
+      else if (path === '/atlas/report' && request.method === 'POST') out = await A.report(env, (await readJson(request)) || {}, { notifyParent });
+      else if (path === '/atlas/check' && request.method === 'POST') out = await A.checkAnswers(env, (await readJson(request)) || {}, { logMistake: M.available(env) ? M.logMistake : null });
       else if (path === '/chat' && request.method === 'POST') out = await routeChat(request, env);
       else if (path === '/wrapup' && request.method === 'POST') out = await routeWrapup(request, env);
       else if (path === '/state' && (request.method === 'GET' || request.method === 'PUT')) out = await routeState(request, env);

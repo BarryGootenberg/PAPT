@@ -1,0 +1,133 @@
+// World Atlas: event checks (coverage, licenses, blocked words), what the app may see, the map projection,
+// the relay's image check + R2 cache, 🚩 hiding, "Did you get it?" grading + Skill Rematch, and the page wiring.
+import { readFileSync, readdirSync } from 'node:fs';
+import { check, forApp, forRelay, project, IMAGE_HOSTS } from '../scripts/atlas-lib.mjs';
+import * as A from '../relay/atlas.js';
+import worker from '../relay/worker.js';
+const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
+const root = new URL('../', import.meta.url);
+const read = f => readFileSync(new URL(f, root), 'utf8');
+const sample = JSON.parse(read('tests/fixtures/atlas/sample.json'));
+const copy = () => JSON.parse(JSON.stringify(sample));
+
+// ---- event checks
+ok(check(sample).length === 0, 'the sample event passes every check: ' + check(sample).join('; '));
+let e = copy(); e.overview.paragraphs[1] = 'The soldiers left a corpse on the road.';
+ok(check(e).some(x => /blocked word/.test(x)), 'a blocked word fails the build');
+e = copy(); e.coverage.mk3 = [];
+ok(check(e).some(x => /mk3/.test(x)), 'a must-know fact with no passage fails the build');
+e = copy(); e.coverage.mk3 = ['ps1'];
+ok(check(e).some(x => /mk3.*really covered/.test(x)), 'a passage that does not mention the fact fails the coverage test');
+e = copy(); e.images[0].thumb_url = 'https://randomsite.com/x.jpg';
+ok(check(e).some(x => /allowed host/.test(x)), 'an image from an unknown site fails');
+e = copy(); e.images[0].license = 'CC-BY-NC';
+ok(check(e).some(x => /license/.test(x)), 'a non-commercial or unknown license fails');
+e = copy(); e.quiz[0].source_ref = 'nowhere';
+ok(check(e).some(x => /cites a passage/.test(x)), 'a quiz question must point to a passage in the drawer');
+ok(!IMAGE_HOSTS.test('evil-wikimedia.org.example.com') && IMAGE_HOSTS.test('upload.wikimedia.org'), 'image host list matches whole domains only');
+
+// ---- what the app gets
+const app = JSON.stringify(forApp(sample, { k: 160, tx: 500, ty: 260 }));
+ok(!app.includes('answer_index') && !app.includes('"explain"') && !app.includes('thumb_url') && !app.includes('upload.wikimedia.org'), 'the app never gets quiz answers or image addresses');
+const rel = forRelay(sample);
+ok(rel.quiz.q1.answer === 1 && rel.images.img1.url.startsWith('https://'), 'the relay keeps the answers and the image list');
+
+// ---- map projection matches d3-geo (checks saved by build-atlas-world.mjs)
+const worldSrc = read('atlas/world.js');
+const world = JSON.parse(worldSrc.slice(worldSrc.indexOf('=') + 1).trim().replace(/;$/, ''));
+ok(world.checks.every(c => { const p = project(world, c.lng, c.lat); return Math.abs(p.x - c.x) < 0.05 && Math.abs(p.y - c.y) < 0.05; }), 'pin positions match the map projection');
+ok(world.land.length > 20000 && world.borders.length > 5000, 'the world map has land and borders');
+
+// ---- the real events in the repo
+const files = readdirSync(new URL('atlas/events/', root)).filter(f => f.endsWith('.json'));
+const real = files.map(f => JSON.parse(read('atlas/events/' + f)));
+for (const ev of real) ok(check(ev).length === 0, 'event ' + ev.id + ' passes every check' + (check(ev).length ? ': ' + check(ev).join('; ') : ''));
+const built = read('atlas-data.js');
+ok(real.every(ev => built.includes('"id":"' + ev.id + '"')), 'atlas-data.js is built from the current events (run node scripts/build-atlas.mjs)');
+ok(!/answer_index|thumb_url|"explain"/.test(built), 'atlas-data.js has no answers or image addresses');
+const relBuilt = read('relay/atlas-data.js');
+ok(real.every(ev => relBuilt.includes('"' + ev.id + '":')), 'relay/atlas-data.js is built from the current events');
+
+// ---- relay: image check + cache (fake KV, R2, image site and Anthropic)
+const kv = new Map(), r2 = new Map(), notes = [];
+const env = {
+  KV: { get: async k => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } },
+  KR2: { get: async k => r2.has(k) ? { body: r2.get(k).buf, httpMetadata: r2.get(k).meta } : null, put: async (k, buf, o) => { r2.set(k, { buf, meta: o.httpMetadata }); } },
+};
+let verdict = { safe: true, reason: 'A map.' }, claudeFails = false, fetches = 0, sentImage = null;
+globalThis.fetch = async (url, init = {}) => {
+  url = String(url); fetches++;
+  ok(init.headers && /PAPT-tutor/.test(init.headers['User-Agent']), 'image download sends a User-Agent (' + url.slice(0, 40) + ')');
+  return new Response(new Uint8Array([255, 216, 255, 1, 2, 3]), { status: 200, headers: { 'content-type': 'image/jpeg' } });
+};
+const deps = {
+  events: { 'sample-event': rel },
+  callClaude: async (env, payload) => {
+    if (claudeFails) throw new Error('busy');
+    sentImage = payload.messages[0].content[0];
+    return { content: [{ type: 'tool_use', name: 'image_verdict', input: verdict }] };
+  },
+  notifyParent: async (env, kind, title, body) => { notes.push({ kind, title, body }); return true; },
+};
+const P = (e, i) => new URLSearchParams({ e, i });
+let r = await A.image(env, P('sample-event', 'img1'), deps);
+ok(r.status === 200 && r.type === 'image/jpeg' && fetches === 1, 'a safe picture is downloaded once and shown');
+ok(sentImage && sentImage.type === 'image' && sentImage.source.type === 'base64', 'the picture itself is sent to the safety check');
+ok([...r2.keys()].some(k => k.startsWith('atlas/images/sample-event/img1')), 'a safe picture is kept in R2');
+r = await A.image(env, P('sample-event', 'img1'), deps);
+ok(r.status === 200 && fetches === 1, 'the second view comes from R2 (no new download, no new check)');
+verdict = { safe: false, reason: 'Shows a battle.' };
+r = await A.image(env, P('sample-event', 'img2'), deps);
+ok(r.status === 410 && notes.some(n => n.kind === 'safety' && /blocked/.test(n.title)), 'an unsafe picture is never shown and the parent is told');
+ok(![...r2.keys()].some(k => k.includes('img2')), 'an unsafe picture is not stored');
+const before = fetches;
+r = await A.image(env, P('sample-event', 'img2'), deps);
+ok(r.status === 410 && fetches === before, 'a blocked picture stays blocked without downloading it again');
+claudeFails = true;
+r = await A.image(env, P('sample-event', 'img3'), deps);
+ok(r.status === 503 && ![...r2.keys()].some(k => k.includes('img3')), 'no safety answer means no picture (fails closed)');
+claudeFails = false; verdict = { safe: true, reason: 'ok' };
+r = await A.image(env, P('sample-event', 'nope'), deps);
+ok(r.status === 404, 'a picture that is not on the fixed list cannot be fetched');
+r = await A.image(env, P('other', 'img1'), deps);
+ok(r.status === 404, 'an unknown event cannot be fetched');
+
+// ---- 🚩 hide
+const n0 = notes.length;
+r = await A.report(env, { e: 'sample-event', i: 'img4' }, deps);
+ok(r.hidden && (await A.hiddenList(env)).includes('sample-event/img4') && notes.length === n0 + 1, '🚩 hides the picture and tells the parent');
+r = await A.image(env, P('sample-event', 'img4'), deps);
+ok(r.status === 410, 'a hidden picture is not served');
+
+// ---- Did you get it?
+const logged = [];
+const qdeps = { events: deps.events, logMistake: async (env, m) => { logged.push(m); return { ok: true }; } };
+r = await A.checkAnswers(env, { e: 'sample-event', answers: { q1: 1, q2: 1, q3: 0 } }, qdeps);
+ok(r.score === 2 && r.total === 3 && r.rematch === 1, 'answers are graded on the relay');
+ok(logged.length === 1 && logged[0].error_tag === 'concept_gap' && logged[0].mode === 'learn_it' && logged[0].skill_code === 'ATLAS.sample-event.mk4' && logged[0].wrong_answer === 'King George', 'a miss goes to Skill Rematch as a concept gap');
+r = await A.checkAnswers(env, { e: 'sample-event', answers: { q1: 1 } }, qdeps);
+ok(r.total === 1 && logged.length === 1, 'only answered questions are graded; right answers log nothing');
+r = await A.checkAnswers(env, { e: 'sample-event', answers: { q2: 1 } }, { events: deps.events, logMistake: null });
+ok(r.rematch === 0 && r.score === 0, 'without Skill Rematch the check still works');
+
+// ---- through the relay
+const wenv = { ANTHROPIC_API_KEY: 'k', FAMILY_CODE: 'fam', ALLOWED_ORIGIN: 'https://x.io', PARENT_SECRET: 'dad', KV: env.KV };
+const req = (path, code, method = 'GET', body) => worker.fetch(new Request('https://relay' + path, { method, headers: Object.assign({ Origin: 'https://x.io', 'content-type': 'application/json' }, code ? { 'x-family-code': code } : {}), body: body ? JSON.stringify(body) : undefined }), wenv);
+let res = await req('/atlas/hidden', '');
+ok(res.status === 401, 'the Atlas routes need the family code');
+res = await req('/atlas/hidden', 'fam');
+ok(res.status === 200 && Array.isArray((await res.json()).hidden), '/atlas/hidden answers');
+res = await req('/atlas/image?e=nope&i=nope', 'fam');
+ok(res.status === 404 && res.headers.get('access-control-allow-origin') === 'https://x.io', '/atlas/image refuses unknown pictures (with CORS)');
+
+// ---- page wiring
+const page = read('atlas.html'), js = read('atlas.js'), sw = read('sw.js'), home = read('index.html'), enc = read('encyclopedia.html'), nav = read('nav.js');
+ok(['atlas/world.js', 'atlas-data.js', 'voice.js', 'atlas.js', 'nav.js', 'theme.js'].every(f => page.includes('src="' + f + '"')), 'atlas.html loads its scripts');
+ok(['atlas.html', 'atlas.js', 'atlas-data.js', 'atlas/world.js'].every(f => sw.includes("'" + f + "'")), 'the Atlas works offline (sw.js)');
+ok(home.includes('href="atlas.html"') && enc.includes('href="atlas.html"'), 'Home and Learn link to the Atlas');
+ok((nav.match(/label: '/g) || []).length === 5, 'the bottom bar still has 5 tabs');
+ok(!/youtube/i.test(page + js), 'no YouTube anywhere in the Atlas');
+ok(!/\bXP\b/.test(page + js), 'no XP in the Atlas');
+ok(!/innerHTML/.test(js), 'the Atlas page never builds HTML from strings');
+ok(/PAPT_onBack/.test(js), 'the big Back button closes the drawer first');
+ok(!/<a\b|'a',|el\('a'/.test(js) && !/href="http/.test(page), 'nothing in the Atlas links out of PAPT');

@@ -1,0 +1,21 @@
+{
+ "id":"sample-event","title":"Sample Treaty","category":"conflict","start_year":1783,"end_year":1783,"date_display":"1783","coords":{"lat":48.85,"lng":2.35},"region":"Europe","era":"early_modern","ss_codes":[],
+ "overview":{"source":"Simple English Wikipedia","title":"Sample","url":"https://simple.wikipedia.org/wiki/Sample","license":"CC BY-SA 4.0","license_url":"https://creativecommons.org/licenses/by-sa/4.0/","retrieved":"2026-12-15",
+  "paragraphs":["The treaty was signed in Paris in 1783.","Britain recognized the independence of the United States.","The new nation stretched west to the Mississippi River."]},
+ "must_know":[{"id":"mk1","fact":"The treaty was signed in Paris in 1783."},{"id":"mk2","fact":"Britain recognized independence."},{"id":"mk3","fact":"The border reached the Mississippi River."},{"id":"mk4","fact":"Benjamin Franklin helped negotiate."},{"id":"mk5","fact":"Congress ratified the treaty."}],
+ "primary_sources":[
+  {"id":"ps1","type":"treaty","title":"Treaty of Paris, Article 1","author":"Congress","date_display":"1783","excerpt":"His Brittanic Majesty acknowledges the said United States to be free sovereign and independent states, and treats with them as such.","source_name":"Avalon","source_url":"https://avalon.law.yale.edu/18th_century/paris.asp","covers":["mk2"]},
+  {"id":"ps2","type":"letter","title":"Franklin letter","author":"Benjamin Franklin","date_display":"1783","excerpt":"Benjamin Franklin wrote that the negotiation of the peace was finished and the articles were signed at Paris.","source_name":"Founders Online","source_url":"https://founders.archives.gov/","covers":["mk4"]},
+  {"id":"ps3","type":"document","title":"Ratification","author":"Congress","date_display":"1784","excerpt":"Congress ratified the definitive treaty of peace in January 1784, and the ratification was carried to Paris.","source_name":"Library of Congress","source_url":"https://www.loc.gov/","covers":["mk5"]}],
+ "books":[],
+ "images":[
+  {"id":"img1","kind":"document","title":"Treaty page","caption":"The first page of the treaty.","year":"1783","thumb_url":"https://upload.wikimedia.org/a/b.jpg","source_url":"https://commons.wikimedia.org/wiki/File:b.jpg","credit":"National Archives","license":"PD","license_url":"https://creativecommons.org/publicdomain/mark/1.0/"},
+  {"id":"img2","kind":"map","title":"Map","caption":"A map of the new nation.","year":"1784","thumb_url":"https://tile.loc.gov/x.jpg","source_url":"https://www.loc.gov/item/x","credit":"Library of Congress","license":"PD","license_url":"https://www.loc.gov/legal/"},
+  {"id":"img3","kind":"artifact","title":"Pen","caption":"A writing pen.","year":"1780s","thumb_url":"https://images.metmuseum.org/x.jpg","source_url":"https://www.metmuseum.org/art/collection/search/1","credit":"The Met","license":"CC0","license_url":"https://creativecommons.org/publicdomain/zero/1.0/","museum_name":"The Metropolitan Museum of Art","museum_city":"New York"},
+  {"id":"img4","kind":"portrait","title":"Franklin","caption":"Portrait of Benjamin Franklin.","year":"1785","thumb_url":"https://ids.si.edu/x.jpg","source_url":"https://npg.si.edu/object/x","credit":"Smithsonian","license":"CC0","license_url":"https://creativecommons.org/publicdomain/zero/1.0/","museum_name":"National Portrait Gallery","museum_city":"Washington, D.C."}],
+ "quiz":[
+  {"id":"q1","q":"Where was the treaty signed?","options":["London","Paris","Boston","Rome"],"answer_index":1,"explain":"It was signed in Paris.","source_ref":"overview","mk":"mk1"},
+  {"id":"q2","q":"Who helped negotiate?","options":["Benjamin Franklin","King George"],"answer_index":0,"explain":"Franklin was in Paris.","source_ref":"ps2","mk":"mk4"},
+  {"id":"q3","q":"What did Britain recognize?","options":["Independence","A new king"],"answer_index":0,"explain":"Article 1 says so.","source_ref":"ps1","mk":"mk2"}],
+ "coverage":{"mk1":["overview:p0"],"mk2":["overview:p1","ps1"],"mk3":["overview:p2"],"mk4":["ps2"],"mk5":["ps3"]}
+}
