@@ -24,3 +24,7 @@ Chabad/
 
 # Theme mockup pictures used only as a design reference. Never publish them.
 Theme Options/
+
+# Big library build output: multi-GB downloads, SQL seeds and R2 bundles. Rebuilt by scripts/ingest_knowledge.py.
+data/
+__pycache__/

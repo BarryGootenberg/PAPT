@@ -1,0 +1,12 @@
+-- Mistake-to-Mastery tables (D1 papt-mastery, binding MDB). The relay also creates these on first use.
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS mistake_events (id TEXT PRIMARY KEY, idem_key TEXT NOT NULL UNIQUE, student_id TEXT NOT NULL, session_id TEXT, mode TEXT NOT NULL, subject TEXT NOT NULL, skill_code TEXT NOT NULL, skill_name TEXT, error_tag TEXT NOT NULL, problem_text TEXT NOT NULL, wrong_answer TEXT NOT NULL, fact_key TEXT, nudged_at INTEGER, created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS me_student_time ON mistake_events(student_id, created_at);
+CREATE TABLE IF NOT EXISTS skill_queue (id TEXT PRIMARY KEY, student_id TEXT NOT NULL, subject TEXT NOT NULL, skill_code TEXT NOT NULL, skill_name TEXT, error_tag TEXT NOT NULL, miss_count INTEGER NOT NULL DEFAULT 1, difficulty_offset INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'queued', last_event_id TEXT NOT NULL, cooldown_until INTEGER, cooldown_count INTEGER NOT NULL DEFAULT 0, mastered_at INTEGER, retention_due_at INTEGER, retention_result TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS sq_live ON skill_queue(student_id, skill_code) WHERE status <> 'mastered';
+CREATE TABLE IF NOT EXISTS mastery_tasks (id TEXT PRIMARY KEY, student_id TEXT NOT NULL, title TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created_at INTEGER NOT NULL, completed_at INTEGER);
+CREATE UNIQUE INDEX IF NOT EXISTS mt_one_pending ON mastery_tasks(student_id) WHERE status = 'pending';
+CREATE TABLE IF NOT EXISTS mastery_task_items (id TEXT PRIMARY KEY, task_id TEXT NOT NULL, queue_id TEXT NOT NULL, source_event_id TEXT, position INTEGER NOT NULL DEFAULT 0, twin_source TEXT, twin_ref TEXT, twin_question TEXT, twin_choices TEXT, twin_kind TEXT, twin_answer TEXT, attempts INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'pending', updated_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS mti_task ON mastery_task_items(task_id);
+CREATE TABLE IF NOT EXISTS bossfight_perks (id TEXT PRIMARY KEY, student_id TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT, amount INTEGER NOT NULL DEFAULT 0, source_task_id TEXT, source_item_id TEXT UNIQUE, created_at INTEGER NOT NULL, used_at INTEGER);
+CREATE TABLE IF NOT EXISTS audit_votes (id TEXT PRIMARY KEY, target_kind TEXT NOT NULL, target_id TEXT NOT NULL, vote INTEGER NOT NULL, created_at INTEGER NOT NULL, UNIQUE(target_kind, target_id));

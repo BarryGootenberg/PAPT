@@ -81,11 +81,39 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .listen{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:8px 16px;border:2px solid var(--c,var(--accent));border-radius:999px;background:transparent;color:var(--c,var(--accent));font:700 15px/1.2 var(--body)}
 .listen:hover,.listen.on{background:var(--c,var(--accent));color:#120a24}
 .pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* the big library (dictionary + encyclopedia from the relay) */
+.library{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.library .lib-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.library .lib-head h2{color:var(--cyan)}
+.dict{display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:var(--panel2);border:2px solid var(--cyan);border-radius:14px}
+.dict .w{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.dict .w b{font:400 26px/1 var(--display);letter-spacing:.04em}
+.dict .ipa{color:var(--muted);font-size:15px}
+.dict ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.dict .pos{color:var(--cyan);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.dict .ex{display:block;color:var(--muted);font-style:italic;font-size:14px}
+.tile.lib::before{background:var(--c,var(--cyan))}
+.lib-loading{color:var(--muted);font-size:14px}
+.body h3{margin:22px 0 8px;font:400 24px/1.1 var(--display);letter-spacing:.04em;color:var(--c,var(--accent))}
+.source{margin:0;font-size:13px;color:var(--muted)}
 @media (max-width:520px){
   .entry-head .ic{width:56px;height:56px;font-size:30px}
   .body p{font-size:16px}
   .cta{font-size:19px;padding:10px 14px}
 }
+.disc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.disc-head h2{margin:0;font-size:22px}
+.disc-head .note{margin:0}
+#discover{margin-bottom:22px}
+.tile.disc p{font-style:italic}
+.wiki-img{display:block;max-width:100%;max-height:300px;border-radius:14px;border:2px solid var(--line);object-fit:cover;align-self:flex-start}
+.body h3{margin:18px 0 6px;font-size:19px;color:var(--c,var(--accent))}
+.soon{display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--panel2);border:2px dashed var(--c,var(--cyan));border-radius:14px}
+.soon b{font-size:22px}
+.dictbox{display:flex;gap:10px;flex-wrap:wrap}
+.dictbox input{flex:1 1 220px;min-width:0;padding:12px 14px;border:2px solid var(--line);border-radius:10px;font-size:17px}
+.source{font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -103,18 +131,37 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
       <div class="search">
         <input id="q" type="search" placeholder="Search: black holes, Bill of Rights, percents..." aria-label="Search the encyclopedia" autocomplete="off">
         <button class="ghost" id="random" type="button">🎲 Surprise me</button>
+        <a class="ghost" id="dictBtn" href="#dictionary">📖 Dictionary</a>
       </div>
       <div class="chips" id="classes" role="group" aria-label="Filter by class"></div>
       <div class="recent" id="recent" hidden></div>
     </div>
+    <section id="discover" aria-labelledby="discTitle">
+      <div class="disc-head">
+        <div><h2 id="discTitle">✨ Today's discoveries</h2><p class="note" id="discNote">New topics every day. Tap one and see where it takes you.</p></div>
+        <button class="ghost" id="discMore" type="button">🔀 More discoveries</button>
+      </div>
+      <div class="grid" id="discGrid"></div>
+    </section>
+    <h2 id="entriesTitle" style="margin:0 0 12px;font-size:22px">📚 PAPT entries</h2>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>Nothing matches that yet. Try another word, or ask your tutor.</p>
+    <section class="library" id="library" hidden aria-live="polite">
+      <div class="dict" id="dict" hidden></div>
+      <div class="lib-head" id="libhead" hidden>
+        <h2>From the big library</h2>
+        <p class="note">Simple English Wikipedia first, then deeper articles for school subjects.</p>
+      </div>
+      <p class="lib-loading" id="libloading" hidden>Searching the big library…</p>
+      <div class="grid" id="libgrid"></div>
+    </section>
   </main>
 
   <article class="entry" id="entry" hidden tabindex="-1"></article>
 </div>
 
 <script src="encyclopedia.js"></script>
+<script src="discover.js"></script>
 <script src="voice.js"></script>
 <script>
 'use strict';
@@ -193,7 +240,7 @@ function paintChips() {
     b.type = 'button'; b.className = 'chip'; b.dataset.key = c.key;
     b.textContent = c.name + ' ' + n;
     b.setAttribute('aria-pressed', String(filter === c.key));
-    b.addEventListener('click', () => { filter = c.key; paintChips(); paintGrid(); });
+    b.addEventListener('click', () => { filter = c.key; paintChips(); paintGrid(); if (typeof scheduleLibrary === 'function') scheduleLibrary(); });
     box.append(b);
   }
 }
@@ -216,7 +263,9 @@ function paintGrid() {
   grid.textContent = '';
   list.forEach(e => grid.append(tile(e)));
   $('empty').hidden = list.length > 0;
-  $('count').textContent = list.length === E.length ? E.length + ' entries' : list.length + ' of ' + E.length + ' entries';
+  $('count').textContent = (list.length === E.length ? E.length + ' entries' : list.length + ' of ' + E.length + ' entries') + ' · ' + DTOPICS.length + ' discoveries';
+  $('entriesTitle').hidden = !list.length;
+  paintDiscover();
 }
 
 function para(text) { const p = document.createElement('p'); p.textContent = text; return p; }
@@ -292,6 +341,9 @@ function paintEntry(e) {
 function route() {
   if (window.PAPT_VOICE) window.PAPT_VOICE.stop();
   const id = decodeURIComponent(location.hash.slice(1));
+  if (/^lib-\d+$/.test(id)) { openLibraryEntry(id.slice(4)); return; }
+  if (id.startsWith('wiki/')) { openDiscovery(id.slice(5)); return; }
+  if (id === 'dictionary') { openDictionary(); return; }
   const e = BY_ID[id];
   if (e) {
     addRecent(e.id);
@@ -307,8 +359,351 @@ function route() {
   }
 }
 
-$('q').addEventListener('input', () => { query = $('q').value; paintGrid(); });
+// ---------------------------------------------------------------- the big library (relay: D1 dictionary + R2 encyclopedia)
+// Uses the relay address and family code this device already saved in the app. No relay, or no data loaded yet:
+// the section just stays hidden and the page works exactly as before.
+const LIB = {
+  // class chip -> library subject
+  subjectFor: { math: 'math', science: 'science', civics: 'civics', cs: 'computer_science', law: 'civics' },
+  names: { math: 'Math', science: 'Science', us_history: 'US History', world_history: 'World History', civics: 'Civics', computer_science: 'Computer Science', general: 'Library' },
+  colors: { math: '#f5c542', science: '#5fe3a1', us_history: '#ff9e57', world_history: '#b06bff', civics: '#7cb8ff', computer_science: '#2ee6d6', general: '#2ee6d6' },
+  icons: { math: '📐', science: '🔬', us_history: '🗽', world_history: '🏛️', civics: '⚖️', computer_science: '💻', general: '📚' },
+  fight: { math: 'math', science: 'science', civics: 'civics', computer_science: 'cs' },
+  off: false, timer: 0, seq: 0, cache: new Map(),
+};
+function relayInfo() {
+  try { const a = JSON.parse(localStorage.getItem('papt-app-v1') || '{}') || {}; return a.relay && a.code ? { url: String(a.relay).replace(/\/+$/, ''), code: a.code } : null; }
+  catch (e) { return null; }
+}
+async function libGet(path) {
+  const r = relayInfo();
+  if (!r || LIB.off) return null;
+  if (LIB.cache.has(path)) return LIB.cache.get(path);
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const res = await fetch(r.url + path, { headers: { 'x-family-code': r.code }, signal: ctl.signal });
+    if (!res.ok) return null;
+    const body = await res.json();
+    if (body && body.available === false) { LIB.off = true; return null; }   // data not loaded yet: stop asking
+    LIB.cache.set(path, body);
+    return body;
+  } catch (e) { return null; } finally { clearTimeout(t); }
+}
+function scheduleLibrary() {
+  clearTimeout(LIB.timer);
+  const q = query.trim();
+  if (q.length < 3 || LIB.off || !relayInfo()) { $('library').hidden = true; return; }
+  $('library').hidden = false; $('libloading').hidden = false;
+  LIB.timer = setTimeout(() => paintLibrary(q), 350);
+}
+async function paintLibrary(q) {
+  const my = ++LIB.seq;
+  const subj = LIB.subjectFor[filter] || '';
+  const oneWord = /^[a-z][a-z'-]{1,40}$/i.test(q);
+  const [found, dict] = await Promise.all([
+    libGet('/library/search?q=' + encodeURIComponent(q) + (subj ? '&subject=' + subj : '') + '&limit=12'),
+    oneWord ? libGet('/dict?word=' + encodeURIComponent(q)) : Promise.resolve(null),
+  ]);
+  if (my !== LIB.seq) return;                      // the kid kept typing; a newer search is on its way
+  $('libloading').hidden = true;
+  const results = (found && found.results) || [], entries = (dict && dict.entries) || [];
+  const d = $('dict'); d.textContent = ''; d.hidden = !entries.length;
+  if (entries.length) {
+    const w = document.createElement('div'); w.className = 'w';
+    const b = document.createElement('b'); b.textContent = entries[0].word;
+    w.append(b);
+    if (entries[0].ipa) { const i = document.createElement('span'); i.className = 'ipa'; i.textContent = entries[0].ipa; w.append(i); }
+    const ol = document.createElement('ol');
+    entries.slice(0, 5).forEach(en => {
+      const li = document.createElement('li');
+      const pos = document.createElement('span'); pos.className = 'pos'; pos.textContent = en.pos;
+      li.append(pos, document.createTextNode(en.definition));
+      if (en.example) { const ex = document.createElement('span'); ex.className = 'ex'; ex.textContent = '“' + en.example + '”'; li.append(ex); }
+      ol.append(li);
+    });
+    d.append(w, ol);
+  }
+  const g = $('libgrid'); g.textContent = '';
+  results.forEach(x => g.append(libTile(x)));
+  $('libhead').hidden = !results.length;
+  $('library').hidden = !results.length && !entries.length;
+  if (results.length || entries.length) $('empty').hidden = true;
+}
+function libTile(x) {
+  const a = document.createElement('a');
+  a.className = 'tile lib'; a.href = '#lib-' + x.id;
+  a.style.setProperty('--c', LIB.colors[x.subject] || 'var(--cyan)');
+  const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = LIB.icons[x.subject] || '📚'; ic.setAttribute('aria-hidden', 'true');
+  const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = (LIB.names[x.subject] || 'Library') + (x.source === 'en' ? ' · deep dive' : '');
+  const h = document.createElement('h3'); h.textContent = x.title;
+  const p = document.createElement('p'); p.textContent = x.summary.length > 150 ? x.summary.slice(0, 147).replace(/\s+\S*$/, '') + '…' : x.summary;
+  a.append(ic, tag, h, p);
+  return a;
+}
+async function openLibraryEntry(id) {
+  const art = $('entry');
+  $('browse').hidden = true; art.hidden = false; art.textContent = '';
+  const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = 'Opening the article…';
+  art.append(wait);
+  const x = await libGet('/library/article?id=' + encodeURIComponent(id));
+  if (decodeURIComponent(location.hash.slice(1)) !== 'lib-' + id) return;
+  art.textContent = '';
+  const back = document.createElement('a'); back.className = 'ghost'; back.href = '#'; back.textContent = '← All entries'; back.style.alignSelf = 'flex-start';
+  if (!x || !x.found) {
+    const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'This article can’t be opened right now. Try again in a minute, or ask your tutor.';
+    art.append(back, p); return;
+  }
+  const color = LIB.colors[x.subject] || 'var(--cyan)';
+  art.style.setProperty('--c', color);
+  const head = document.createElement('div'); head.className = 'entry-head';
+  const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = LIB.icons[x.subject] || '📚'; ic.setAttribute('aria-hidden', 'true');
+  const ht = document.createElement('div');
+  const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = (LIB.names[x.subject] || 'Library') + (x.source === 'en' ? ' · deep dive' : '');
+  const h = document.createElement('h2'); h.id = 'entryTitle'; h.textContent = x.title;
+  ht.append(tag, h); head.append(ic, ht);
+  const hook = document.createElement('p'); hook.className = 'hook'; hook.textContent = x.summary;
+  // Markdown from the ingestion script: "# Title", "## Section", plain paragraphs. Rendered as text only, never as HTML.
+  const body = document.createElement('div'); body.className = 'body';
+  const spoken = [x.title + '.'];
+  let lead = String(x.summary || '');
+  String(x.markdown || '').split(/\n\s*\n/).forEach((blk, i) => {
+    let t = blk.trim();
+    if (lead && t.startsWith(lead)) { spoken.push(lead); t = t.slice(lead.length).trim(); lead = ''; }   // the summary is already shown as the lead
+    else if (lead && !t.startsWith('#')) lead = '';
+    if (!t || (i === 0 && t.startsWith('# '))) return;
+    if (t.startsWith('## ')) { const h3 = document.createElement('h3'); h3.textContent = t.slice(3); body.append(h3); spoken.push(t.slice(3) + '.'); return; }
+    body.append(para(t)); spoken.push(t);
+  });
+  const actions = document.createElement('div'); actions.className = 'actions';
+  const ask = document.createElement('a'); ask.className = 'cta';
+  ask.href = './?ask=' + encodeURIComponent('Teach me about ' + x.title + '. Start with the big idea, then quiz me.');
+  ask.textContent = '💬 Ask ' + (TUTOR || 'your tutor') + ' about this';
+  actions.append(ask);
+  const fightCls = LIB.fight[x.subject];
+  if (fightCls) {
+    const fight = document.createElement('a'); fight.className = 'cta alt';
+    fight.href = 'bossfight.html?subject=' + encodeURIComponent(fightCls);
+    fight.textContent = '⚔️ Fight ' + (FIGHT_NAME[fightCls] || 'a') + ' bosses';
+    actions.append(fight);
+  }
+  const src = document.createElement('p'); src.className = 'source';
+  const link = document.createElement('a'); link.href = x.url; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Wikipedia';
+  src.append('Source: ', link, '. ' + (x.license || 'CC BY-SA 4.0.'));
+  const V = window.PAPT_VOICE;
+  art.append(back, head, hook);
+  if (V && V.ok) {
+    const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'listen'; listen.textContent = '🔊 Listen';
+    const idle = () => { listen.classList.remove('on'); listen.textContent = '🔊 Listen'; };
+    listen.addEventListener('click', () => {
+      if (listen.classList.contains('on')) { V.stop(); idle(); return; }
+      listen.classList.add('on'); listen.textContent = '⏹ Stop';
+      V.speak(spoken.join(' '), { onend: idle });
+    });
+    art.append(listen);
+  }
+  art.append(body, actions, src);
+  art.setAttribute('aria-labelledby', 'entryTitle');
+  document.title = x.title + ' · PAPT Encyclopedia';
+  window.scrollTo(0, 0);
+  art.focus({ preventScroll: true });
+}
+
+// ---------------------------------------------------------------- Discover: hundreds of topics, a fresh set every day (discover.js)
+// Only topics from the hand-picked list are offered. Each one opens a live article (Simple English Wikipedia first),
+// fetched and safety-checked by the relay: GET /wiki/more?topic=
+const DISC = window.PAPT_DISCOVER || [];
+const DTOPICS = DISC.flatMap(c => c.topics.map(t => ({ t, c })));
+const DREAD_KEY = 'papt-discover-read-v1';
+const dRead = () => { try { return JSON.parse(localStorage.getItem(DREAD_KEY) || '[]') || []; } catch (e) { return []; } };
+function dMark(t) { const l = [t].concat(dRead().filter(x => x !== t)).slice(0, 400); try { localStorage.setItem(DREAD_KEY, JSON.stringify(l)); } catch (e) { /* private mode */ } }
+const dLabel = t => String(t).replace(/\s*\([^)]*\)$/, '');
+function seeded(seed) {
+  let h = 2166136261;
+  for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return () => { h += 0x6D2B79F5; let x = h; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+}
+const shuffled = (arr, rnd) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const DAY_SEED = (() => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); })();
+let dRound = 0;
+const TEASERS = ['Tap to find out what makes it amazing.', 'Open it. Bet you learn something new.', 'What do you already know about this?', 'A two-minute adventure.', 'Curious? Dive in.', 'This one has a surprise in it.'];
+// One topic from each category in turn, so a day's set is always a mix. Topics he already opened wait until the rest are read.
+function dailyPicks(n) {
+  const rnd = seeded(DAY_SEED + '#' + dRound), read = new Set(dRead());
+  const lists = shuffled(DISC, rnd).map(c => { const fresh = c.topics.filter(t => !read.has(t)); return { c, list: shuffled(fresh.length ? fresh : c.topics, rnd) }; });
+  const out = [];
+  for (let i = 0; out.length < n && i < 40; i++) for (const l of lists) { if (out.length >= n) break; if (l.list[i]) out.push({ t: l.list[i], c: l.c }); }
+  return out;
+}
+function randomDiscovery() {
+  const read = new Set(dRead()), fresh = DTOPICS.filter(x => !read.has(x.t)), pool = fresh.length ? fresh : DTOPICS;
+  return pool[Math.floor(Math.random() * pool.length)].t;
+}
+function dTile(x) {
+  const a = document.createElement('a');
+  a.className = 'tile disc'; a.href = '#wiki/' + encodeURIComponent(x.t);
+  a.style.setProperty('--c', x.c.c);
+  if (dRead().includes(x.t)) a.classList.add('read');
+  const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = x.c.icon; ic.setAttribute('aria-hidden', 'true');
+  const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = x.c.name;
+  const h = document.createElement('h3'); h.textContent = dLabel(x.t);
+  const p = document.createElement('p'); p.textContent = TEASERS[(x.t.length + x.c.key.length) % TEASERS.length];
+  a.append(ic, tag, h, p);
+  return a;
+}
+function paintDiscover() {
+  const words = norm(query).split(/\s+/).filter(Boolean);
+  const list = words.length ? DTOPICS.filter(x => words.every(w => norm(x.t + ' ' + x.c.name).includes(w))).slice(0, 24) : dailyPicks(12);
+  $('discTitle').textContent = words.length ? '✨ Discoveries' : "✨ Today's discoveries";
+  $('discNote').textContent = words.length ? 'Topics from the discovery list that match your search.' : 'New topics every day. Tap one and see where it takes you.';
+  $('discMore').hidden = words.length > 0;
+  $('discover').hidden = filter !== 'all' || !list.length;
+  const g = $('discGrid'); g.textContent = '';
+  list.forEach(x => g.append(dTile(x)));
+  if (list.length) $('empty').hidden = true;
+}
+$('discMore').addEventListener('click', () => { dRound++; paintDiscover(); $('discover').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+
+// The relay, without the big-library on/off switch (Discover and the dictionary check work on their own).
+async function relayGet(path) {
+  const r = relayInfo();
+  if (!r) return null;
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const res = await fetch(r.url + path, { headers: { 'x-family-code': r.code }, signal: ctl.signal });
+    return res.ok ? await res.json() : null;
+  } catch (e) { return null; } finally { clearTimeout(t); }
+}
+function openShell(color) {
+  const art = $('entry');
+  $('browse').hidden = true; art.hidden = false; art.textContent = '';
+  art.style.setProperty('--c', color || 'var(--cyan)');
+  const back = document.createElement('a'); back.className = 'ghost'; back.href = '#'; back.textContent = '← All entries'; back.style.alignSelf = 'flex-start';
+  art.append(back);
+  window.scrollTo(0, 0);
+  return art;
+}
+function headOf(icon, tagText, title) {
+  const head = document.createElement('div'); head.className = 'entry-head';
+  const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = icon; ic.setAttribute('aria-hidden', 'true');
+  const ht = document.createElement('div');
+  const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = tagText;
+  const h = document.createElement('h2'); h.id = 'entryTitle'; h.textContent = title;
+  ht.append(tag, h); head.append(ic, ht);
+  return head;
+}
+async function openDiscovery(topic) {
+  const x = DTOPICS.find(d => d.t === topic) || { t: topic, c: { icon: '✨', name: 'Discovery', c: 'var(--cyan)', key: 'x' } };
+  const art = openShell(x.c.c);
+  art.append(headOf(x.c.icon, x.c.name, dLabel(x.t)));
+  const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = 'Opening it up…';
+  art.append(wait);
+  document.title = dLabel(x.t) + ' · PAPT Encyclopedia';
+  const another = document.createElement('a'); another.className = 'cta alt'; another.textContent = '🎲 Another discovery';
+  another.href = '#wiki/' + encodeURIComponent(randomDiscovery());
+  if (!relayInfo()) { wait.textContent = 'Open the PAPT app on this device first, then come back. Discoveries load through your tutor\'s connection.'; return; }
+  const d = await relayGet('/wiki/more?topic=' + encodeURIComponent(x.t));
+  if (decodeURIComponent(location.hash.slice(1)) !== 'wiki/' + topic) return;    // he already went somewhere else
+  wait.remove();
+  if (!d || !d.found) {
+    const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'This one won\'t open right now. Try another discovery!';
+    const actions = document.createElement('div'); actions.className = 'actions'; actions.append(another);
+    art.append(p, actions); return;
+  }
+  dMark(x.t);
+  $('entryTitle').textContent = d.title || dLabel(x.t);
+  if (d.image) { const img = document.createElement('img'); img.className = 'wiki-img'; img.src = d.image; img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; img.onerror = () => img.remove(); art.append(img); }
+  const hook = document.createElement('p'); hook.className = 'hook';
+  hook.textContent = d.description ? d.description.charAt(0).toUpperCase() + d.description.slice(1) : 'Let\'s explore.';
+  art.append(hook);
+  const body = document.createElement('div'); body.className = 'body';
+  const spoken = [d.title + '.'];
+  for (const sec of d.sections || []) {
+    if (sec.heading) { const h3 = document.createElement('h3'); h3.textContent = sec.heading; body.append(h3); spoken.push(sec.heading + '.'); }
+    for (const t of sec.paras) { body.append(para(t)); spoken.push(t); }
+  }
+  const V = window.PAPT_VOICE;
+  if (V && V.ok) {
+    const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'listen'; listen.textContent = '🔊 Listen';
+    const idle = () => { listen.classList.remove('on'); listen.textContent = '🔊 Listen'; };
+    listen.addEventListener('click', () => {
+      if (listen.classList.contains('on')) { V.stop(); idle(); return; }
+      listen.classList.add('on'); listen.textContent = '⏹ Stop';
+      V.speak(spoken.join(' '), { onend: idle });
+    });
+    art.append(listen);
+  }
+  const actions = document.createElement('div'); actions.className = 'actions';
+  const ask = document.createElement('a'); ask.className = 'cta';
+  ask.href = './?ask=' + encodeURIComponent('I just read about ' + d.title + '. Tell me the coolest thing about it, then ask me one question.');
+  ask.textContent = '💬 Ask ' + (TUTOR || 'your tutor') + ' about this';
+  actions.append(ask, another);
+  const src = document.createElement('p'); src.className = 'source';
+  const link = document.createElement('a'); link.href = d.url; link.target = '_blank'; link.rel = 'noopener'; link.textContent = d.simple ? 'Simple English Wikipedia' : 'Wikipedia';
+  src.append('Source: ', link, '. Text: CC BY-SA 4.0.');
+  art.append(body, actions, src);
+  art.setAttribute('aria-labelledby', 'entryTitle');
+  art.focus({ preventScroll: true });
+}
+
+// ---------------------------------------------------------------- Dictionary: "Coming soon" until the words are loaded
+function dictCard(entries) {
+  const d = document.createElement('div'); d.className = 'dict';
+  const w = document.createElement('div'); w.className = 'w';
+  const b = document.createElement('b'); b.textContent = entries[0].word; w.append(b);
+  if (entries[0].ipa) { const i = document.createElement('span'); i.className = 'ipa'; i.textContent = entries[0].ipa; w.append(i); }
+  const ol = document.createElement('ol');
+  entries.slice(0, 8).forEach(en => {
+    const li = document.createElement('li');
+    const pos = document.createElement('span'); pos.className = 'pos'; pos.textContent = en.pos;
+    li.append(pos, document.createTextNode(en.definition));
+    if (en.example) { const ex = document.createElement('span'); ex.className = 'ex'; ex.textContent = '“' + en.example + '”'; li.append(ex); }
+    ol.append(li);
+  });
+  d.append(w, ol);
+  return d;
+}
+async function openDictionary() {
+  const art = openShell('var(--cyan)');
+  art.append(headOf('📖', 'Word tools', 'Dictionary'));
+  document.title = 'Dictionary · PAPT Encyclopedia';
+  const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = 'Checking the dictionary…';
+  art.append(wait);
+  const probe = await relayGet('/dict?word=water');
+  if (decodeURIComponent(location.hash.slice(1)) !== 'dictionary') return;
+  wait.remove();
+  if (!probe || !probe.available || !(probe.entries || []).length) {
+    const soon = document.createElement('div'); soon.className = 'soon';
+    const b = document.createElement('b'); b.textContent = '🚧 Coming soon!';
+    const p = document.createElement('p'); p.style.margin = '0';
+    p.textContent = 'A giant US English dictionary, with meanings, examples and how to say each word, is being loaded a little every night. This button turns on by itself when it is ready.';
+    const p2 = document.createElement('p'); p2.className = 'note'; p2.style.margin = '0';
+    p2.textContent = 'Need a word right now? Ask ' + (TUTOR || 'your tutor') + ' in the chat.';
+    soon.append(b, p, p2);
+    art.append(soon);
+    return;
+  }
+  const box = document.createElement('form'); box.className = 'dictbox';
+  const input = document.createElement('input'); input.type = 'search'; input.placeholder = 'Type a word'; input.setAttribute('aria-label', 'Word to look up'); input.autocomplete = 'off';
+  const go = document.createElement('button'); go.className = 'cta'; go.type = 'submit'; go.textContent = 'Look it up';
+  const out = document.createElement('div'); out.setAttribute('aria-live', 'polite');
+  box.append(input, go);
+  box.addEventListener('submit', async e => {
+    e.preventDefault();
+    const w = input.value.trim();
+    if (!w) return;
+    out.textContent = 'Looking…';
+    const r = await relayGet('/dict?word=' + encodeURIComponent(w));
+    out.textContent = '';
+    if (r && (r.entries || []).length) out.append(dictCard(r.entries));
+    else { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'No entry for "' + w + '". Check the spelling, or try the base form (run instead of running).'; out.append(p); }
+  });
+  art.append(box, out);
+  input.focus();
+}
+
+$('q').addEventListener('input', () => { query = $('q').value; paintGrid(); scheduleLibrary(); });
 $('random').addEventListener('click', () => {
+  if (!query.trim() && filter === 'all' && Math.random() < 0.6) { location.hash = 'wiki/' + randomDiscovery(); return; }
   const pool = matches().length ? matches() : E;
   const cur = location.hash.slice(1);
   const pick = pool.filter(e => e.id !== cur);

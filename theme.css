@@ -49,7 +49,7 @@ html[data-theme] .ghost,html[data-theme] .chip,html[data-theme] .rtab,html[data-
   background:color-mix(in srgb,var(--panel2) 85%,transparent);border:1px solid color-mix(in srgb,var(--line) 90%,transparent);border-radius:999px;color:var(--ink);box-shadow:none;font-family:var(--body);font-weight:600;letter-spacing:0;text-shadow:none;transition:border-color .12s,background .12s}
 html[data-theme] .ghost{border-radius:var(--radius-s)}
 html[data-theme] .ghost:hover,html[data-theme] .chip:hover,html[data-theme] .rtab:hover,html[data-theme] .tab:hover,html[data-theme] .card-cta:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel2));color:var(--ink)}
-html[data-theme] .chip[aria-pressed="true"],html[data-theme] .rtab[aria-selected="true"],html[data-theme] .tab.on,html[data-theme] .tab[aria-selected="true"],html[data-theme] .listen.on{
+html[data-theme] .chip[aria-pressed="true"],html[data-theme] .chip[aria-checked="true"],html[data-theme] .rtab[aria-selected="true"],html[data-theme] .tab.on,html[data-theme] .tab[aria-selected="true"],html[data-theme] .listen.on{
   background:color-mix(in srgb,var(--accent) 22%,var(--panel2));border-color:var(--accent);color:var(--ink)}
 
 /* ---------------------------------------------------------------- inputs */

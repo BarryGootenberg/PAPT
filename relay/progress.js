@@ -171,6 +171,21 @@ export function applyFight(arenaIn, fight) {
   return { arena, dup: false, earned, bonusXp, raid: Object.assign({ hp: RAID_HP, ends: weekEnd(raid.week), dealt, justBeaten }, arena.raid), tierUp };
 }
 
+// A Skill Rematch win (relay/mastery.js) lands a bonus hit on this week's Raid Boss. Same raid rules as a fight:
+// the hit never goes past the boss's health, and a hit that finishes it counts as a raid win (with the usual raid bonus).
+export function applyRaidHit(arenaIn, dmg, date) {
+  const arena = normal(arenaIn);
+  const raid = currentRaid(arena, date);
+  let dealt = 0, justBeaten = false, bonusXp = 0;
+  if (!raid.beaten && dmg > 0) {
+    dealt = Math.min(RAID_HP - raid.dmg, Math.max(0, Math.floor(dmg)));
+    raid.dmg += dealt;
+    if (raid.dmg >= RAID_HP) { raid.beaten = true; justBeaten = true; arena.raidsBeaten++; bonusXp += RAID_XP; }
+  }
+  arena.raid = { week: raid.week, boss: raid.boss, dmg: raid.dmg, beaten: raid.beaten };
+  return { arena, dealt, justBeaten, bonusXp, raid: Object.assign({ hp: RAID_HP, ends: weekEnd(raid.week) }, arena.raid) };
+}
+
 // The Player Card. The student designs it; only unlocked choices are kept.
 export function cleanCard(raw, arena, level) {
   const r = raw && typeof raw === 'object' ? raw : {};

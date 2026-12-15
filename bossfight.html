@@ -79,23 +79,17 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .ghost.sm{padding:6px 10px;font-size:14px}
 </style>
 <section id="s-start">
-  <div class="col-a">
-    <h2 id="h-hero">Choose your fighter</h2>
-    <div class="heroes" id="heroes" role="radiogroup" aria-labelledby="h-hero"></div>
-    <h2 id="h-boss">Choose your opponent</h2>
-    <p class="note">Each opponent has a level. Easy opponents ask easier questions, hard ones ask harder questions and give more XP.</p>
-    <div class="bosses" id="bosses" role="radiogroup" aria-labelledby="h-boss"></div>
-  </div>
-  <div class="col-b">
-    <div class="raid" id="raidBox" hidden>
-      <img id="raidImg" alt="" width="96" height="143">
-      <div class="raid-body">
-        <span class="label">Weekly Raid Boss</span>
-        <b id="raidName"></b>
-        <div class="raidbar" role="img" id="raidBar"><i id="raidFill"></i><span id="raidHp"></span></div>
-        <span class="note" id="raidNote"></span>
-      </div>
+  <div class="setup-top">
+    <div class="lock" id="lockBanner" hidden>
+      <img id="lockImg" alt="" width="64" height="95">
+      <div><span class="label">Your class</span><b id="lockName"></b><span class="note">Want a different class? Go <a href="index.html">back to Home</a> and tap it there.</span></div>
     </div>
+    <ol class="stepdots" id="stepDots" aria-label="Fight setup steps"></ol>
+    <button class="ghost" type="button" id="resume" hidden></button>
+    <button class="ghost" type="button" id="quickStart" hidden></button>
+  </div>
+
+  <div class="step" data-step="class" hidden>
     <h2 id="h-class">Pick your class</h2>
     <div class="chips" role="radiogroup" aria-labelledby="h-class">
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="focus" id="focusChip" hidden>My weak spots</button>
@@ -116,10 +110,33 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="health">Health and Safety</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="money">Money Smarts</button>
     </div>
+  </div>
+
+  <div class="step" data-step="hero" hidden>
+    <h2 id="h-hero">Choose your fighter</h2>
+    <div class="heroes" id="heroes" role="radiogroup" aria-labelledby="h-hero"></div>
+  </div>
+
+  <div class="step" data-step="rival" hidden>
+    <h2 id="h-boss">Choose your rival</h2>
+    <p class="note">Pick who you want to take down. You choose how hard the questions are on the next step.</p>
+    <div class="bosses" id="bosses" role="radiogroup" aria-labelledby="h-boss"></div>
+  </div>
+
+  <div class="step" data-step="diff" hidden>
+    <h2 id="h-diff">How hard?</h2>
+    <div class="chips" role="radiogroup" aria-labelledby="h-diff" id="diffs">
+      <button class="chip" type="button" role="radio" aria-checked="false" data-diff="easy">🟢 Easy · warm up</button>
+      <button class="chip" type="button" role="radio" aria-checked="true" data-diff="medium">🟡 Medium · real fight</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-diff="hard">🔴 Hard · hardest questions, most XP</button>
+    </div>
     <h2 id="h-tier" hidden>Final boss form</h2>
     <div class="chips" id="tiers" role="radiogroup" aria-labelledby="h-tier" hidden></div>
     <p class="note" id="tierNote" hidden></p>
-    <h2 id="h-len">Pick your fight</h2>
+  </div>
+
+  <div class="step" data-step="len" hidden>
+    <h2 id="h-len">How many rounds?</h2>
     <div class="chips" role="radiogroup" aria-labelledby="h-len">
       <button class="chip" type="button" role="radio" aria-checked="true" data-len="5">Warm-up · 5 questions</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-len="10">Team fight · 10 questions</button>
@@ -129,11 +146,30 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
       <button class="chip" type="button" role="radio" aria-checked="false" data-len="100">Ultimate battle · 100 questions</button>
     </div>
     <p class="note" id="lenNote" hidden></p>
+  </div>
+
+  <div class="step" data-step="ready" hidden>
+    <h2>Ready check</h2>
+    <dl class="ready" id="readyList"></dl>
     <button class="cta" type="button" id="enter">Enter the arena</button>
     <p class="note" id="enterFinal"></p>
-    <button class="ghost" type="button" id="resume" hidden></button>
+    <div class="vs" id="readyVs" hidden></div>
+    <div class="raid" id="raidBox" hidden>
+      <img id="raidImg" alt="" width="96" height="143">
+      <div class="raid-body">
+        <span class="label">Weekly Raid Boss</span>
+        <b id="raidName"></b>
+        <div class="raidbar" role="img" id="raidBar"><i id="raidFill"></i><span id="raidHp"></span></div>
+        <span class="note" id="raidNote"></span>
+      </div>
+    </div>
     <p class="note">New questions every fight. You get a grade at the end. A long fight is saved as you go, so you can close the page and continue later.</p>
     <label class="srow sound"><input type="checkbox" id="soundOn" checked> Play sounds</label>
+  </div>
+
+  <div class="stepnav">
+    <button class="ghost" type="button" id="stepBack">← Back</button>
+    <button class="cta" type="button" id="stepNext">Next →</button>
   </div>
 </section>
 
@@ -390,7 +426,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .note,.intro-info{font-size:clamp(14px,calc(var(--u)*.9),27px);max-width:62ch}
   .sound{font-size:clamp(15px,calc(var(--u)*.9),27px)}
 
-  #s-start{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);column-gap:calc(var(--u)*3);align-items:start}
+  #s-start{display:flex;flex-direction:column;gap:calc(var(--u)*1)}
   #s-start[hidden]{display:none}
   .col-a,.col-b{gap:calc(var(--u)*1)}
   .heroes{grid-template-columns:repeat(auto-fill,minmax(calc(var(--u)*5.6),1fr));gap:calc(var(--u)*.6)}
@@ -459,6 +495,28 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .numform input{padding:.5em .6em;border-width:3px}
   .numform .cta{font-size:clamp(20px,calc(var(--u)*1.6),50px);padding:.5em .9em}
 }
+
+#s-start{display:flex;flex-direction:column;gap:16px}
+.step{display:flex;flex-direction:column;gap:14px}
+.step[hidden]{display:none}
+.setup-top{display:flex;flex-direction:column;gap:10px}
+.lock{display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--panel);border:2px solid var(--accent);border-radius:12px}
+.lock img{width:52px;height:78px;object-fit:cover;object-position:50% 12%;border-radius:8px;border:2px solid #000;flex:none}
+.lock div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lock .label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lock b{font-size:22px;line-height:1.1}
+.stepdots{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.stepdots li{padding:4px 10px;border-radius:999px;border:2px solid var(--line);font-size:13px;color:var(--muted)}
+.stepdots li.on{border-color:var(--accent);color:var(--ink);background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.stepdots li.done{color:var(--ink)}
+.stepnav{position:sticky;bottom:0;display:flex;gap:10px;justify-content:space-between;padding:12px 0 14px;background:linear-gradient(transparent,var(--bg) 35%)}
+.stepnav .cta{flex:1}
+.stepnav[hidden]{display:none}
+.ready{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;padding:14px 16px;background:var(--panel);border:2px solid var(--line);border-radius:12px}
+.ready dt{color:var(--muted)}
+.ready dd{margin:0;font-weight:700}
+#readyVs{max-width:460px;width:100%;margin:0 auto}
+#readyVs img{max-height:220px;width:100%;object-fit:cover;object-position:50% 10%}
 </style>
 <script src="bank.js"></script>
 <script src="voice.js"></script>
@@ -1160,6 +1218,11 @@ const screens = ['start', 'intro', 'battle', 'end'];
 const HERO_KEY = 'papt-bossfight-hero-v1';
 let heroKey = (() => { try { const h = localStorage.getItem(HERO_KEY); return BOSSES[h] && BOSSES[h].roster ? h : 'volt'; } catch (e) { return 'volt'; } })();
 let bossKey = heroKey === 'pip' ? 'kiko' : 'pip', subject = 'math', fightLen = 5, st = null;
+// Difficulty is its own choice now (Easy / Medium / Hard); the rival is just who you fight. Last picks are remembered.
+const LAST_KEY = 'papt-bossfight-last-v1';
+const lastPicks = (() => { try { return JSON.parse(localStorage.getItem(LAST_KEY) || 'null') || {}; } catch (e) { return {}; } })();
+let diffKey = ['easy', 'medium', 'hard'].includes(lastPicks.diff) ? lastPicks.diff : 'medium';
+function saveLast() { try { localStorage.setItem(LAST_KEY, JSON.stringify({ boss: bossKey, diff: diffKey, len: fightLen, used: true })); } catch (e) { /* remembered until the page closes */ } }
 
 
 // ---------------------------------------------------------------- one XP total for the tutor and the arena
@@ -1294,7 +1357,8 @@ function show(name, focusId) {
 // The big Back button: inside the arena it steps back to the first screen (a fight in progress is saved and can be resumed).
 window.PAPT_onBack = () => {
   const cur = screens.find(n => !$('s-' + n).hidden);
-  if (!cur || cur === 'start') return false;
+  if (!cur) return false;
+  if (cur === 'start') { if (stepAt > 0) { showStep(stepAt - 1); return true; } return false; }
   if (typeof stopSpeaking === 'function') stopSpeaking();
   if (cur === 'battle' && st && !st.done && typeof saveFight === 'function') saveFight();
   paintResume(); show('start');
@@ -1306,7 +1370,7 @@ function pickRadio(group, el) {
 }
 function enterLabel() {
   const b = BOSSES[bossKey];
-  $('enter').textContent = 'Fight ' + b.name + ' · ' + TIERS[b.tier].label + ' · ' + effLen() + ' questions';
+  $('enter').textContent = 'Fight ' + b.name + ' · ' + TIERS[diffKey].label + ' · ' + effLen() + ' questions';
   const fb = finalBoss(), t = pickedTier();
   $('enterFinal').textContent = (t.hits === 1 ? 'Final boss on the last question: ' : 'Final boss on the last ' + t.hits + ' questions: ') + fb.name + (t.id === 'rookie' ? '' : ' (' + t.name + ' form)') + (fb.subject ? '' : ' (Grand Boss)') + '.';
 }
@@ -1319,6 +1383,7 @@ function lenNote() {
 }
 function chooseBoss(id) {
   bossKey = id;
+  if (st === null || (st && st.done)) saveLast();
   document.querySelectorAll('.boss-card').forEach(c => c.setAttribute('aria-checked', String(c.dataset.boss === id)));
   enterLabel();
 }
@@ -1344,8 +1409,8 @@ for (const [id] of FIGHTERS) {
 }
 for (const id of FIGHTERS.map(f => f[0])) {
   const f = BOSSES[id];
-  const c = makeCard('boss-card', 'boss', id, [['tier tier-' + f.tier, TIERS[f.tier].label], ['boss-name', f.name], ['boss-tag', f.tag]]);
-  c.setAttribute('aria-label', f.name + ', ' + TIERS[f.tier].label + ' opponent. ' + f.tag);
+  const c = makeCard('boss-card', 'boss', id, [['boss-name', f.name], ['boss-tag', f.tag]]);
+  c.setAttribute('aria-label', f.name + '. ' + f.tag);
   c.addEventListener('click', () => chooseBoss(id));
   $('bosses').appendChild(c);
 }
@@ -1364,7 +1429,8 @@ function paintVs(el, won) {
 document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
   pickRadio(b.parentElement, b);
   if (b.dataset.subject) { subject = b.dataset.subject; tierKey = null; paintTiers(); }
-  if (b.dataset.len) fightLen = Number(b.dataset.len);
+  if (b.dataset.len) { fightLen = Number(b.dataset.len); saveLast(); }
+  if (b.dataset.diff) { diffKey = b.dataset.diff; saveLast(); }
   enterLabel();
   lenNote();
 }));
@@ -1380,14 +1446,14 @@ $('enter').addEventListener('click', () => {
   $('introFinalName').textContent = fb.name;
   $('introFinalLine').textContent = fb.tag;
   $('fight').textContent = 'Fight! · ' + effLen() + ' questions';
-  $('introTaunt').textContent = boss.open;
+  $('introTaunt').textContent = TALK[diffKey].open;
   const t = pickedTier(), n = effLen() + (subject === 'focus' || subject === 'review' ? 0 : t.hits - 1), sh = shieldsFor(n) + t.shields;
   $('introFinalLine').textContent = fb.tag + (t.id === 'rookie' ? '' : ' ' + t.name.toUpperCase() + ' FORM: ' + t.hits + ' hits, hardest questions.');
-  $('introInfo').textContent = TIERS[boss.tier].label + ' opponent. ' + n + ' questions. You have ' + sh + ' shields: every wrong answer costs one. Beat ' + boss.name + ', then the final boss steps in for the last ' + (t.hits === 1 ? 'question.' : t.hits + ' questions.');
+  $('introInfo').textContent = TIERS[diffKey].label + ' fight. ' + n + ' questions. You have ' + sh + ' shields: every wrong answer costs one. Beat ' + boss.name + ', then the final boss steps in for the last ' + (t.hits === 1 ? 'question.' : t.hits + ' questions.');
   show('intro', 'introTitle');
 });
-$('backStart').addEventListener('click', () => { paintResume(); show('start'); });
-$('change').addEventListener('click', () => { paintResume(); show('start'); });
+$('backStart').addEventListener('click', () => { paintResume(); show('start'); showStep(STEPS().indexOf('ready')); });
+$('change').addEventListener('click', () => { paintResume(); show('start'); showStep(0); });
 $('fight').addEventListener('click', begin);
 $('again').addEventListener('click', begin);
 
@@ -1438,7 +1504,7 @@ const appLink = (() => { try { return JSON.parse(localStorage.getItem('papt-app-
 const focusInfo = (() => { try { return JSON.parse(localStorage.getItem('papt-focus-v1') || 'null'); } catch (e) { return null; } })();
 const canFocus = Boolean(appLink.relay && appLink.code && focusInfo && Array.isArray(focusInfo.topics) && focusInfo.topics.length);
 const ASKED_KEY = 'papt-bossfight-asked-v1';
-const diffOf = () => (BOSSES[bossKey].tier === 'boss' ? 'hard' : BOSSES[bossKey].tier);
+const diffOf = () => (st && st.diff) || diffKey;
 
 async function focusRounds(n, diff) {
   let asked = [];
@@ -1623,8 +1689,9 @@ function startFight(custom) {
   const ft = pickedTier();
   const hits = Array.isArray(custom) ? Math.max(1, Math.min(ft.hits, custom.length - 1)) : ft.hits;   // the final boss takes this many right answers
   const n = Array.isArray(custom) ? custom.length : fightLen + hits - 1, shields = shieldsFor(n) + ft.shields;
-  const tier = TIERS[boss.tier];
-  st = { rounds: Array.isArray(custom) ? custom : buildRounds(subject, n, diffOf(), ft.id === 'rookie' ? Infinity : n - hits), xpFirst: tier.first, xpClear: tier.clear, total: n, finalHits: hits, tier: ft.id, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
+  const tier = TIERS[diffKey];
+  st = null;                                            // a new fight uses the difficulty picked now
+  st = { diff: diffKey, rounds: Array.isArray(custom) ? custom : buildRounds(subject, n, diffOf(), ft.id === 'rookie' ? Infinity : n - hits), xpFirst: tier.first, xpClear: tier.clear, total: n, finalHits: hits, tier: ft.id, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
   saveFight();
   const pre = new Image(); pre.src = finalBoss().face;
   paintBattle(false);
@@ -1634,7 +1701,7 @@ function startFight(custom) {
 // The last question of every fight belongs to the final boss of that class.
 const fh = () => (st && st.finalHits) || 1;          // fights saved before boss forms existed have 1
 const isFinal = () => st.round >= st.total - fh();
-function foe() { return isFinal() ? finalBoss() : BOSSES[bossKey]; }
+function foe() { return isFinal() ? finalBoss() : Object.assign({}, BOSSES[bossKey], TALK[(st && st.diff) || diffKey]); }
 function paintFoe() {
   const f = foe(), fig = $('foeFig');
   $('bossImg').src = f.face;
@@ -1837,6 +1904,7 @@ $('resume').addEventListener('click', () => {
   if (!v) { paintResume(); return; }
   ({ subject, fightLen, st } = v);
   tierKey = st.tier || 'rookie';
+  diffKey = st.diff || (BOSSES[v.bossKey].tier === 'boss' ? 'hard' : BOSSES[v.bossKey].tier);
   chooseHero(v.heroKey); chooseBoss(v.bossKey);
   paintBattle(true);
   st.t0 = Date.now(); st.hiddenAt = 0;       // time away from the app does not count
@@ -2064,16 +2132,65 @@ chooseBoss(bossKey);
 paintResume();
 if (canFocus) $('focusChip').hidden = false;
 paintReviewChip();
-{ // a link like bossfight.html?subject=science opens with that class picked
+{ // a link like bossfight.html?subject=science opens with that class picked and LOCKED: no switching classes here
   const want = new URLSearchParams(location.search).get('subject');
   const chip = want && document.querySelector('.chip[data-subject="' + want.replace(/[^a-z]/g, '') + '"]:not([hidden])');
-  if (chip) chip.click();
+  if (chip) { chip.click(); classLocked = true; }
 }
 { // a link like bossfight.html?boss=volt opens with that opponent already picked
   const want = new URLSearchParams(location.search).get('boss');
   const card = want && document.querySelector('.boss-card[data-boss="' + (BOSSES[want] ? want : '') + '"]');
   if (card) card.click();
 }
+
+// ---------------------------------------------------------------- setup, one choice per screen
+// class (only when it was not picked on the home page) -> fighter -> rival -> difficulty + boss form -> rounds -> ready check
+var classLocked = classLocked || false;
+let stepAt = 0;
+const STEP_NAMES = { class: 'Class', hero: 'Fighter', rival: 'Rival', diff: 'Difficulty', len: 'Rounds', ready: 'Ready' };
+const STEPS = () => ['class', 'hero', 'rival', 'diff', 'len', 'ready'].filter(x => x !== 'class' || !classLocked);
+function paintLock() {
+  $('lockBanner').hidden = !classLocked;
+  if (!classLocked) return;
+  const fb = finalBoss();
+  $('lockName').textContent = CLASS_NAME(subject) + ' · ' + fb.name;
+  $('lockImg').src = fb.face;
+}
+function paintReady() {
+  paintVs($('readyVs'), false);
+  const t = pickedTier(), dl = $('readyList');
+  dl.textContent = '';
+  const rows = [['Class', CLASS_NAME(subject)], ['You', BOSSES[heroKey].name], ['Rival', BOSSES[bossKey].name], ['Difficulty', TIERS[diffKey].label],
+    ['Final boss', finalBoss().name + (t.id === 'rookie' ? '' : ' (' + t.name + ' form)')], ['Rounds', String(effLen())]];
+  for (const [k, v] of rows) { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); }
+  enterLabel();
+}
+function showStep(i) {
+  const list = STEPS();
+  stepAt = Math.max(0, Math.min(list.length - 1, i));
+  const name = list[stepAt];
+  document.querySelectorAll('#s-start .step').forEach(el => { el.hidden = el.dataset.step !== name; });
+  const dots = $('stepDots'); dots.textContent = '';
+  list.forEach((n, k) => { const li = document.createElement('li'); li.textContent = (k + 1) + '. ' + STEP_NAMES[n]; li.className = k === stepAt ? 'on' : k < stepAt ? 'done' : ''; if (k === stepAt) li.setAttribute('aria-current', 'step'); dots.append(li); });
+  $('stepBack').hidden = stepAt === 0;
+  $('stepNext').hidden = name === 'ready';
+  $('stepNext').textContent = list[stepAt + 1] === 'ready' ? 'Ready check →' : 'Next: ' + STEP_NAMES[list[stepAt + 1]] + ' →';
+  $('quickStart').hidden = !(stepAt === 0 && lastPicks.used);
+  if (name === 'diff') paintTiers();
+  if (name === 'len') lenNote();
+  if (name === 'ready') paintReady();
+  paintLock();
+  window.scrollTo(0, 0);
+}
+$('stepNext').addEventListener('click', () => showStep(stepAt + 1));
+$('stepBack').addEventListener('click', () => showStep(stepAt - 1));
+$('quickStart').addEventListener('click', () => showStep(STEPS().indexOf('ready')));
+// Last time's rival, difficulty and rounds start selected, so a regular fight is Next, Next, Go.
+if (BOSSES[lastPicks.boss] && lastPicks.boss !== heroKey) chooseBoss(lastPicks.boss);
+document.querySelectorAll('[data-diff]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.diff === diffKey)));
+{ const lb = lastPicks.len && document.querySelector('.chip[data-len="' + Number(lastPicks.len) + '"]'); if (lb) { pickRadio(lb.parentElement, lb); fightLen = Number(lastPicks.len); } }
+$('quickStart').textContent = '⚡ Same as last time: ' + BOSSES[heroKey].name.split(' ')[0] + ' vs ' + BOSSES[bossKey].name.split(' ').slice(-1)[0] + ' · ' + TIERS[diffKey].label + ' · ' + fightLen + ' rounds';
+showStep(0);
 
 // Boss forms, the weekly raid and badges use the same rules file as the relay.
 import('./relay/progress.js').then(m => { PG = m; paintTiers(); enterLabel(); paintRaid(); }).catch(() => { /* old browser or offline before first load: plain Rookie fights */ });

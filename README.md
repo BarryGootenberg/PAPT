@@ -9,6 +9,11 @@ A private AI tutor app for one 7th grader. The tutor never does homework: it che
 | `index.html` | The app (served by GitHub Pages) |
 | `bossfight.html`, `art/` | Boss Fight practice arena and its artwork |
 | `relay/worker.js` | The relay. Paste it into a Cloudflare Worker. It holds the secrets and talks to Claude |
+| `relay/knowledge.js` | Dictionary + big encyclopedia routes for the relay (D1 `KB`, R2 `ENC`) |
+| `scripts/ingest_knowledge.py` | Builds and uploads the dictionary (and, optionally, a Simple Wikipedia dump) |
+| `scripts/ingest_curated_k12.py` | Builds and uploads the curated K-12 library, practice items and standards tree |
+| `relay/k12.js` | K-12 library search, standards, practice and live Wikipedia summaries for the relay |
+| `discover.js` | The Encyclopedia's Discover list: 480+ hand-picked topics; a fresh set every day, each opened live through `/wiki/more` |
 
 ## What must never be in this repo
 
@@ -29,8 +34,60 @@ API keys, the family code, GitHub tokens, the student's profile, homework photos
 | `GOOGLE_TTS_KEY` | Secret, optional | Google Cloud API key, restricted to **Cloud Text-to-Speech API** only. Turns on the natural voice |
 | `TTS_VOICE` | Text, optional | Chirp 3: HD voice for all languages, default `Achird`. `TTS_VOICE_EN`, `TTS_VOICE_ES`, `TTS_VOICE_HE` override one language |
 | `TTS_MONTHLY_CHARS` | Text, optional | Characters sent to Google per month before switching to device voices. Default 900000 (Google's free tier is 1,000,000) |
+| `STUDENT_GRADE` | Text, optional | Grade for library search and the skill list, 0 (K) to 12. Default 7. The grade picked on the Parent screen (saved in KV) wins over this |
+| `STANDARDS_JURISDICTION` | Text, optional | State whose standards feed the skill list. Default `Florida` |
+| `WIKI_CONTACT` | Text, optional | Contact (URL or email) sent to Wikipedia in the User-Agent. Default: `ALLOWED_ORIGIN` |
+
+## Skill Rematch (Mistake-to-Mastery, Phase 1)
+
+`relay/mastery.js` with D1 `papt-mastery` (binding `MDB`, tables made on first use; see `migrations/0001_mastery.sql`). The tutor logs real misses on his own work with a hidden `log_mistake` tool. Concept and procedure misses go to a skill queue; at 3 queued skills, or 2 at "Done for today", a **Skill Rematch** card appears on the home page. Each question is a fresh twin (library practice item first, otherwise written by the model with math answers computed by the relay). Answers never leave the relay; the relay checks them. A win is an FSRS review plus a bonus hit on the weekly Raid Boss. The parent screen has an audit of the latest twins and tags (👍/👎) and the tunable settings. If a D1 write fails, the event waits in KV and is written on the next request. Spec: the PAPT project doc `papt-mistake-to-mastery-spec.md`.
 
 ## Natural voice
 
 `relay/tts.js` reads text with Google's Chirp 3: HD voices in English, Spanish and Hebrew. Every clip is saved in the R2 bucket `papt-tts` (binding `TTS`) and replayed from there for free. A monthly character count in KV stops calls to Google at `TTS_MONTHLY_CHARS`, so the free tier is never passed; Google has no monthly cap of its own. Until the 1st, and whenever the relay can't make a clip, the app uses the device voices. The parent gets one inbox note when the month's allowance runs out.
 
+## K-12 knowledge stack
+
+The tutor's `look_up` tool now has a **library** shelf (tried first for anything from school) and a live **encyclopedia** shelf.
+
+| Piece | Source | Grade info | License |
+|---|---|---|---|
+| Textbook chunks (~500 tokens) | 16 OpenStax books: Prealgebra, Elementary/Intermediate Algebra, Precalculus, Statistics, Physics, Concepts of Biology, Biology for AP, Chemistry, Astronomy, U.S. History, Life Liberty and the Pursuit of Happiness, World History 1-2, American Government, Intro to Python | per book (6-8 or 9-12) | mostly CC BY-NC-SA 4.0; Physics, Statistics, Life Liberty: CC BY 4.0 |
+| Short lessons + practice questions | ScienceQA (text-only questions) | native `grade1`..`grade12` | CC BY-NC-SA 4.0 |
+| Word problems | GSM8K | banded K-5 / 6-8 by a step-count heuristic | MIT |
+| Web explanations | FineWeb-Edu `sample-10BT`, score >= 4, kid-safety filter, max 1,500 per subject and band | reading level (Flesch-Kincaid) | ODC-By; each page keeps its own copyright (URL stored) |
+| Standards tree | Learning Commons Knowledge Graph: Florida + Multi-State (Common Core, NGSS) | per standard | CC BY 4.0 |
+| Live facts | Wikipedia REST `page/summary` with a contact User-Agent, cached a day | - | CC BY-SA 4.0 |
+
+`hendrycks/competition_math` is **not** used: Hugging Face disabled it after a DMCA takedown. Several sources are NonCommercial: fine for family use, check again before PAPT is sold.
+
+Storage: D1 `papt-k12` (binding `K12`) holds the chunk index (contentless FTS5), practice items and standards; R2 `papt-knowledge` (binding `KR2`) holds chunk text as `{grade_band}/{source}/00001.jsonl` bundles. Search filters by each chunk's grade range around `STUDENT_GRADE` (text setting, default 7). Skill tracking (FSRS) takes its SKILL LIST from the standards tree for that grade and accepts any real benchmark code from another grade, so a 5th-grade gap is tracked under its real code. `STANDARDS_JURISDICTION` (default `Florida`) picks the state.
+
+Optional: `python scripts/ingest_curated_k12.py vectorize` adds meaning-based search (Vectorize + Workers AI). The free plan stores about 13,000 chunks, so it embeds the textbooks first and stops at 12,000; then uncomment the `[[vectorize]]` and `[ai]` blocks in `wrangler.toml`.
+
+The Simple Wikipedia dump (`ingest_knowledge.py encyclopedia`) is now optional; live Wikipedia covers what the library doesn't.
+
+## Big library (dictionary + encyclopedia)
+
+The Encyclopedia page searches a big library through the relay once its data is loaded. Until then it just shows the hand-written entries.
+
+- **Dictionary**: Wiktionary via Kaikki, US English only (US pronunciation, no British-only senses, no vulgar or offensive senses). D1 table `dictionary`.
+- **Encyclopedia**: all of Simple English Wikipedia (about 7th-grade reading level), plus full-Wikipedia articles picked for Math, Science, US/World History, Civics and Computer Science. Titles and summaries are searched with D1 FTS5. Full articles (Markdown + ~500-token chunks) sit in R2 bucket `papt-encyclopedia`, packed into ~8 MB bundles. D1 keeps each article's byte range, so opening one is a single R2 read.
+- Text is CC BY-SA 4.0; the article page credits Wikipedia and links to the source.
+
+**Easiest:** double-click `scripts\library-setup.bat`. It installs what it needs, builds the K-12 stack and the dictionary, uploads to R2, loads the first day of D1 and (if you say Y) adds a nightly Windows task, "PAPT library nightly load", that keeps loading until it's all in (standards, practice, library, dictionary) and then deletes itself. Log: `data\state\nightly.log`.
+
+Or by hand: build and load it from this folder (Python 3.11+, Node, `npx wrangler login` done once):
+
+```
+pip install requests pyarrow huggingface_hub orjson
+python scripts/ingest_knowledge.py dictionary
+python scripts/ingest_knowledge.py encyclopedia --workers 12
+python scripts/ingest_knowledge.py upload-r2
+python scripts/ingest_knowledge.py upload-d1 --what dictionary
+python scripts/ingest_knowledge.py upload-d1 --what encyclopedia
+```
+
+**D1 free plan writes only 100,000 rows a day.** `upload-d1` loads at most ~90,000 a day (counted per UTC day, across runs), then stops and says so. Run it again after 8 PM Florida time (midnight UTC) and it continues where it left off. `--what all` does the dictionary first, then the encyclopedia. Nothing is ever charged. On Workers Paid, add `--daily-row-budget 0` to load it all at once.
+
+Every step can be re-run safely after a crash: downloads resume, finished Wikipedia shards are skipped, and uploaded parts are remembered in `data/state/`.

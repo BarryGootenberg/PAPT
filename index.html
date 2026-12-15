@@ -166,6 +166,22 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .tool:hover{border-color:var(--accent)}
 .tool .ic{font-size:24px}
 .tool b{display:block;font-size:15px}
+button.tool{width:100%;text-align:left;font:inherit;cursor:pointer}
+.rematch{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;border:2px solid var(--accent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--panel)),var(--panel));box-shadow:0 14px 30px -16px var(--accent)}
+.rematch .rm-tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.rematch b{font-size:19px;line-height:1.2}
+.rm-tags{display:flex;gap:6px;flex-wrap:wrap}
+.rm-tags span{padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent2) 22%,transparent);font-size:13px;font-weight:700}
+#rmDialog{max-width:560px}
+.rm-q{font-size:19px;line-height:1.45;white-space:pre-wrap;margin:0}
+.rm-choices{display:flex;flex-direction:column;gap:8px}
+.rm-choices button{text-align:left;padding:12px 14px}
+.rm-choices button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--panel2))}
+.rm-fb{margin:0;font-weight:700;min-height:1.4em}
+.rm-fb.good{color:var(--good)}
+.audit-item{padding:10px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:14px}
+.audit-item .votes button{padding:4px 10px;min-width:0}
+.audit-item .votes button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 25%,var(--panel2))}
 .tool span{font-size:13px;color:var(--muted)}
 @media (min-width:1000px){
   body[data-screen="home"] .wrap{max-width:none;height:100dvh;padding:20px;gap:0}
@@ -313,6 +329,25 @@ details.msg-item[open] > summary::after{content:"▾"}
       <select id="r-weeks" hidden aria-label="Choose a week"></select>
     </form>
     <p class="error" id="r-error" role="alert"></p>
+    <div class="row" id="r-gradeBox" hidden>
+      <label>His grade level
+        <select id="r-grade" aria-label="Grade level">
+          <option value="0">Kindergarten</option><option value="1">1st grade</option><option value="2">2nd grade</option><option value="3">3rd grade</option>
+          <option value="4">4th grade</option><option value="5">5th grade</option><option value="6">6th grade</option><option value="7">7th grade</option>
+          <option value="8">8th grade</option><option value="9">9th grade</option><option value="10">10th grade</option><option value="11">11th grade</option><option value="12">12th grade</option>
+        </select>
+      </label>
+      <button class="ghost" type="button" id="r-gradeSave">Save grade</button>
+      <span class="muted" id="r-gradeMsg">Only the parent password can change this. The tutor, quizzes, skill list and library all follow it.</span>
+    </div>
+    <details id="r-auditBox" hidden>
+      <summary>Skill Rematch check: latest twins and mistake tags</summary>
+      <p class="muted" style="font-size:13px">👍 or 👎 each twin (same skill, same level, new numbers?) and each tag. Only you can see this.</p>
+      <div id="r-audit"></div>
+      <h3 style="margin:14px 0 6px">Rematch settings</h3>
+      <div id="r-msettings" class="grid2"></div>
+      <button class="ghost" type="button" id="r-msave">Save settings</button> <span class="muted" id="r-mmsg"></span>
+    </details>
     <div id="r-inboxBox" hidden>
       <div class="row" style="justify-content:space-between">
         <div class="tabs" role="tablist" aria-label="Parent messages"><button class="tab on" type="button" id="r-tabIn" role="tab" aria-selected="true">Inbox <span id="r-inCount"></span></button><button class="tab" type="button" id="r-tabAr" role="tab" aria-selected="false">Archive</button></div>
@@ -360,6 +395,13 @@ details.msg-item[open] > summary::after{content:"▾"}
         <div class="lvl" role="img" id="xpBarWrap" aria-label="0 of 100 XP to the next level"><i id="xpBar"></i></div>
       </div>
     </header>
+    <div class="rematch" id="rematchCard" hidden>
+      <span class="rm-tag">⚔️ Skill Rematch</span>
+      <b id="rmTitle">Skill Rematch</b>
+      <div class="rm-tags" id="rmTags"></div>
+      <span class="muted" id="rmCount"></span>
+      <button class="cta" type="button" id="rmStart">Start Rematch</button>
+    </div>
     <div class="starts" id="starts">
       <button class="start m-check" type="button" data-start="Check my work! I finished my homework and I'm sending a photo."><span class="ic" aria-hidden="true">✅</span><span class="tx"><b>Check My Work</b><span>Homework review and feedback</span></span><span class="chev" aria-hidden="true">›</span></button>
       <button class="start m-stuck" type="button" data-start="I'm stuck on my homework."><span class="ic" aria-hidden="true">💡</span><span class="tx"><b>I'm Stuck</b><span>Step-by-step hints, never the answer</span></span><span class="chev" aria-hidden="true">›</span></button>
@@ -405,6 +447,7 @@ details.msg-item[open] > summary::after{content:"▾"}
         <a class="ghost arena-link" href="encyclopedia.html">📚 Learn</a>
         <a class="ghost arena-link" href="prayers.html">🙏 Prayers</a>
         <a class="ghost arena-link" href="barmitzvah.html">📜 Bar Mitzvah</a>
+        <button class="ghost arena-link" type="button" data-soon="ai">🤖 Build with AI</button>
       </div>
     </div>
   </div>
@@ -438,7 +481,9 @@ details.msg-item[open] > summary::after{content:"▾"}
     </div>
     </div>
     <div class="pane" data-pane="study" hidden>
-      <a class="tool" href="encyclopedia.html"><span class="ic">📚</span><span><b>Study Encyclopedia</b><span>Short, checked articles for every class</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html"><span class="ic">📚</span><span><b>Study Encyclopedia</b><span>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#dictionary"><span class="ic">📖</span><span><b>Dictionary</b><span>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
+      <button class="tool" type="button" data-soon="ai"><span class="ic">🤖</span><span><b>Learn how to build with AI</b><span>Coming soon</span></span><span aria-hidden="true">›</span></button>
       <a class="tool" href="bossfight.html?subject=review"><span class="ic">🔁</span><span><b>Review fight</b><span>Practice what is due for review today</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="card.html"><span class="ic">🪪</span><span><b>My Player Card</b><span>Level, badges and progress</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="prayers.html"><span class="ic">🙏</span><span><b>Prayers</b><span>English, Spanish and Hebrew (Chabad)</span></span><span aria-hidden="true">›</span></a>
@@ -451,6 +496,33 @@ details.msg-item[open] > summary::after{content:"▾"}
     </div>
   </aside>
 </section>
+
+<dialog id="rmDialog" aria-labelledby="rmDTitle">
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="row" style="justify-content:space-between"><h2 id="rmDTitle" style="margin:0">⚔️ Skill Rematch</h2><span class="muted" id="rmStep"></span></div>
+    <span class="rm-tags" id="rmSubj"></span>
+    <p class="rm-q" id="rmQ">Building your rematch…</p>
+    <div class="rm-choices" id="rmChoices" hidden></div>
+    <input id="rmAns" type="text" autocomplete="off" placeholder="Your answer" aria-label="Your answer" hidden>
+    <p class="rm-fb" id="rmFb" role="status"></p>
+    <div class="row">
+      <button class="cta" type="button" id="rmCheck">Lock it in</button>
+      <button class="cta alt" type="button" id="rmNext" hidden>Next ›</button>
+      <button class="ghost" type="button" id="rmHelp" hidden>💡 Get help from your tutor</button>
+      <button class="ghost" type="button" id="rmSkip" hidden>Skip for now</button>
+      <button class="ghost" type="button" id="rmClose">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="soonDialog" aria-labelledby="soonTitle">
+  <form method="dialog" style="display:flex;flex-direction:column;gap:12px">
+    <h2 id="soonTitle">🤖 Learn how to build with AI</h2>
+    <p style="margin:0"><b>Coming soon!</b> Learn how to make your own games, apps, art and tools with AI, step by step, the way real builders do it.</p>
+    <p class="muted" style="margin:0">Stay tuned. This button lights up when it's ready.</p>
+    <div class="row"><button class="cta" type="submit" value="ok">Can't wait</button></div>
+  </form>
+</dialog>
 
 <dialog id="pinDialog">
   <form method="dialog" id="pinForm" style="display:flex;flex-direction:column;gap:12px">
@@ -477,6 +549,8 @@ let state = null;              // tutor's memory of him: { profile, xp, sessions
 let chat = [];                 // [{ role:'user'|'assistant', text, images:[{media_type,data,url}] }]
 let pending = [];              // photos waiting to be sent
 let startedAt = 0;
+let sessionId = '';            // one id per tutoring session, so the same miss is never logged twice
+let rematchHelp = '';          // the Skill Rematch question he asked for help on (the relay reads it from its own copy)
 let busy = false;
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
@@ -857,11 +931,109 @@ function useAskDraft() {
   box.dispatchEvent(new Event('input'));
   box.focus({ preventScroll: true });
 }
+// ---------------------------------------------------------------- Skill Rematch (relay/mastery.js)
+// Skills he missed come back as fresh twin questions. The relay keeps the answers and checks them; the app never has them.
+let rm = null, rmAt = 0, rmPick = null;
+async function loadRematch() {
+  if (!server.mastery) { $('rematchCard').hidden = true; return; }
+  try {
+    const out = await api('/mastery/active');
+    rm = out.task;
+    $('rematchCard').hidden = !rm;
+    if (!rm) return;
+    $('rmTitle').textContent = rm.title;
+    $('rmTags').textContent = '';
+    for (const sbj of rm.subjects) { const t = document.createElement('span'); t.textContent = sbj; $('rmTags').append(t); }
+    $('rmCount').textContent = rm.left === rm.count ? rm.count + ' questions' : rm.left + ' of ' + rm.count + ' questions left';
+    $('rmStart').textContent = rm.left === rm.count ? 'Start Rematch' : 'Continue Rematch';
+  } catch (e) { $('rematchCard').hidden = true; }
+}
+function rmShow(text, cls) { $('rmFb').textContent = text || ''; $('rmFb').className = 'rm-fb' + (cls ? ' ' + cls : ''); }
+function rmPaint() {
+  const open = rm.items.filter(i => i.status === 'pending');
+  const it = open[0];
+  $('rmNext').hidden = true; $('rmSkip').hidden = true; $('rmHelp').hidden = true;
+  if (!it) {
+    $('rmStep').textContent = '';
+    $('rmQ').textContent = '🏆 Rematch cleared! Every skill you won just hit the Raid Boss.';
+    $('rmChoices').hidden = true; $('rmAns').hidden = true; $('rmCheck').hidden = true;
+    $('rmSubj').textContent = '';
+    return;
+  }
+  rmAt = rm.items.indexOf(it);
+  $('rmStep').textContent = 'Question ' + (rm.count - open.length + 1) + ' of ' + rm.count;
+  $('rmSubj').textContent = ''; const t = document.createElement('span'); t.textContent = it.subject + ' · ' + it.skill; $('rmSubj').append(t);
+  if (!it.ready) { $('rmQ').textContent = 'This one is still being built. Close and try again in a moment.'; $('rmCheck').hidden = true; return; }
+  $('rmQ').textContent = it.question;
+  $('rmCheck').hidden = false; $('rmCheck').disabled = false;
+  rmPick = null;
+  const box = $('rmChoices'); box.textContent = '';
+  box.hidden = it.kind !== 'choice'; $('rmAns').hidden = it.kind === 'choice';
+  if (it.kind === 'choice') it.choices.forEach((c, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost'; b.textContent = c; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => { rmPick = i; box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+    box.append(b);
+  });
+  else { $('rmAns').value = ''; $('rmAns').inputMode = it.kind === 'number' ? 'decimal' : 'text'; setTimeout(() => $('rmAns').focus(), 50); }
+}
+async function openRematch() {
+  const d = $('rmDialog');
+  rmShow('');
+  $('rmQ').textContent = 'Building your rematch… fresh questions, new numbers.';
+  $('rmChoices').hidden = true; $('rmAns').hidden = true; $('rmCheck').hidden = true;
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  try {
+    const out = await api('/mastery/start', { method: 'POST', body: {} });
+    rm = out.task;
+    if (!rm) { $('rmQ').textContent = 'No rematch right now. Nice!'; return; }
+    rmPaint();
+  } catch (e) { $('rmQ').textContent = e.message; }
+}
+$('rmStart').addEventListener('click', openRematch);
+$('rmClose').addEventListener('click', () => { $('rmDialog').close(); loadRematch(); });
+$('rmAns').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('rmCheck').click(); } });
+$('rmCheck').addEventListener('click', async () => {
+  const it = rm && rm.items[rmAt];
+  if (!it) return;
+  const body = { item: it.id };
+  if (it.kind === 'choice') { if (rmPick === null) { rmShow('Pick one first.'); return; } body.choice = rmPick; }
+  else { if (!$('rmAns').value.trim()) { rmShow('Type your answer first.'); return; } body.answer = $('rmAns').value.trim(); }
+  $('rmCheck').disabled = true; rmShow('Checking…');
+  try {
+    const out = await api('/mastery/answer', { method: 'POST', body });
+    if (out.result === 'right') {
+      it.status = 'right';
+      if (rematchHelp === it.id) rematchHelp = '';
+      const hit = out.mastered && out.mastered.raid_hit;
+      rmShow('🎯 Locked in! You won this skill back' + (hit ? ' and hit the Raid Boss for ' + hit + '.' : '.'), 'good');
+      $('rmCheck').hidden = true; $('rmHelp').hidden = true; $('rmSkip').hidden = true; $('rmNext').hidden = false;
+      if (server.data) { api('/state').then(g => { if (g.state) { state = g.state; store.state = state; save(); paintXp(); } }).catch(() => {}); }
+    } else if (out.result === 'not_yet') {
+      rmShow('Not yet. One spot to look at. Try again, or get a hand.');
+      $('rmCheck').disabled = false; $('rmHelp').hidden = false; $('rmSkip').hidden = !out.offerSkip;
+    } else { rmShow('This one already counted.'); it.status = 'right'; $('rmNext').hidden = false; $('rmCheck').hidden = true; }
+  } catch (e) { rmShow(e.message); $('rmCheck').disabled = false; }
+});
+$('rmNext').addEventListener('click', () => { rmShow(''); rmPaint(); if (!rm.items.some(i => i.status === 'pending')) loadRematch(); });
+$('rmSkip').addEventListener('click', async () => {
+  const it = rm && rm.items[rmAt];
+  if (!it) return;
+  try { await api('/mastery/skip', { method: 'POST', body: { item: it.id } }); it.status = 'not_yet'; rmShow('Saved for later. No problem.'); rmPaint(); } catch (e) { rmShow(e.message); }
+});
+$('rmHelp').addEventListener('click', () => {
+  const it = rm && rm.items[rmAt];
+  if (!it) return;
+  rematchHelp = it.id;
+  $('rmDialog').close();
+  send('Can you help me with my Skill Rematch question? "' + it.question + '"');
+});
+
 function openHome() {
   $('tutorName').textContent = (state.profile.tutorName || 'Genie');
   paintXp();
   syncXp();
   paintQuests();
+  loadRematch();
   $('snapBtn').hidden = !(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) || /Android|iPhone|iPad/i.test(navigator.userAgent);
   renderLog();
   show('home');
@@ -932,6 +1104,7 @@ async function send(textOverride) {
   if (!text && !pending.length) return;
   $('chatError').textContent = '';
   if (!startedAt) startedAt = Date.now();
+  if (!sessionId) sessionId = 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
   chat.push({ role: 'user', text: text || 'Here is my work.', images: pending });
   pending = []; paintThumbs();
   $('text').value = '';
@@ -939,7 +1112,8 @@ async function send(textOverride) {
   busy = true; $('send').disabled = true;
   const typing = bubble('tutor', '...');
   try {
-    const body = { messages: payloadMessages() };
+    const body = { messages: payloadMessages(), session: sessionId };
+    if (rematchHelp) body.rematch = rematchHelp;
     if (!server.data) body.state = state;
     const out = await api('/chat', { method: 'POST', body });
     chat.push({ role: 'assistant', text: out.reply });
@@ -977,6 +1151,7 @@ arenaTabs.forEach(tab => tab.addEventListener('click', () => {
   document.querySelectorAll('.arena .pane').forEach(p => { p.hidden = p.dataset.pane !== tab.dataset.tab; });
 }));
 $('themeBtn').addEventListener('click', () => window.PAPT_THEME && PAPT_THEME.open());
+document.querySelectorAll('[data-soon]').forEach(b => b.addEventListener('click', () => { const d = $('soonDialog'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }));
 
 // ---------------------------------------------------------------- photos and screen snaps
 function paintThumbs() {
@@ -1065,8 +1240,9 @@ $('doneBtn').addEventListener('click', async () => {
       state.strategies = (state.strategies || []).concat(r.strategies).slice(-40);
       store.state = state; save();
     }
-    chat = [{ role: 'note', kind: 'note', text: 'Session saved. +' + r.xp + ' XP. ' + r.summary + ' See you next time!' }];
-    startedAt = 0;
+    chat = [{ role: 'note', kind: 'note', text: 'Session saved. +' + r.xp + ' XP. ' + r.summary + ' See you next time!' + (out.rematch ? ' A Skill Rematch is waiting for you next time.' : '') }];
+    startedAt = 0; sessionId = ''; rematchHelp = '';
+    loadRematch();
     paintXp();
   } catch (err) {
     $('chatError').textContent = err.message;
@@ -1236,7 +1412,66 @@ async function loadReport(week) {
     $('r-error').textContent = err.message;
   }
 }
-$('r-form').addEventListener('submit', e => { e.preventDefault(); parentSecret = $('r-secret').value; $('r-secret').value = ''; if (parentSecret) loadReport(); });
+$('r-form').addEventListener('submit', e => { e.preventDefault(); parentSecret = $('r-secret').value; $('r-secret').value = ''; if (parentSecret) { loadReport(); loadGrade(); loadAudit(); } });
+// Grade level: shown and saved only with the parent password (the relay checks it too).
+async function loadAudit() {
+  try {
+    const a = await parentApi('/parent/mastery/audit');
+    const box = $('r-audit'); box.textContent = '';
+    const voteRow = (kind, id, cur) => {
+      const row = document.createElement('span'); row.className = 'votes row';
+      for (const [v, label] of [[1, '👍'], [-1, '👎']]) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost sm'; b.textContent = label; b.setAttribute('aria-pressed', String(cur === v));
+        b.addEventListener('click', async () => { const nv = b.getAttribute('aria-pressed') === 'true' ? 0 : v; await parentApi('/parent/mastery/vote', 'POST', { kind, id, vote: nv }).catch(() => {}); row.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(nv !== 0 && x === b))); });
+        row.append(b);
+      }
+      return row;
+    };
+    const line = (label, text) => { const p = document.createElement('span'); const b = document.createElement('b'); b.textContent = label + ': '; p.append(b, document.createTextNode(text || '—')); return p; };
+    const h1 = document.createElement('h3'); h1.textContent = 'Twins (' + a.twins.length + ')'; box.append(h1);
+    if (!a.twins.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'No rematch questions yet.'; box.append(p); }
+    for (const t of a.twins) {
+      const d = document.createElement('div'); d.className = 'audit-item';
+      d.append(line(t.subject, t.skill + ' · ' + (t.source === 'k12_practice' ? 'from the library' : 'written fresh') + ' · ' + t.status), line('Original', t.original), line('His answer', t.wrong), line('Twin', t.twin + (t.choices ? '  [' + t.choices.join(' / ') + ']' : '')), line('Answer key', t.answer), voteRow('twin', t.id, t.vote));
+      box.append(d);
+    }
+    const h2 = document.createElement('h3'); h2.textContent = 'Mistake tags (latest ' + a.events.length + ')'; box.append(h2);
+    for (const e of a.events) {
+      const d = document.createElement('div'); d.className = 'audit-item';
+      d.append(line(new Date(e.at).toLocaleDateString() + ' · ' + e.mode.replace(/_/g, ' '), e.subject + ' · ' + e.skill), line('Tag', e.tag.replace(/_/g, ' ')), line('Problem', e.problem), line('His answer', e.wrong), voteRow('tag', e.id, e.vote));
+      box.append(d);
+    }
+    const s = await parentApi('/parent/mastery/settings');
+    const sb = $('r-msettings'); sb.textContent = '';
+    for (const [k, v] of Object.entries(s.settings)) {
+      const l = document.createElement('label'); l.textContent = k.replace(/_/g, ' ').toLowerCase() + ' ';
+      const i = document.createElement('input'); i.type = 'number'; i.min = '0'; i.max = '30'; i.value = v; i.dataset.key = k;
+      l.append(i); sb.append(l);
+    }
+    $('r-auditBox').hidden = false;
+  } catch (err) { $('r-auditBox').hidden = true; }
+}
+$('r-msave').addEventListener('click', async () => {
+  const settings = {};
+  $('r-msettings').querySelectorAll('input').forEach(i => { settings[i.dataset.key] = parseInt(i.value, 10); });
+  try { await parentApi('/parent/mastery/settings', 'POST', { settings }); $('r-mmsg').textContent = 'Saved.'; } catch (e) { $('r-mmsg').textContent = e.message; }
+});
+async function loadGrade() {
+  try {
+    const g = await parentApi('/parent/grade');
+    $('r-grade').value = String(g.grade);
+    $('r-gradeSave').disabled = !g.canSave;
+    $('r-gradeBox').hidden = false;
+  } catch (err) { $('r-gradeBox').hidden = true; }
+}
+$('r-gradeSave').addEventListener('click', async () => {
+  $('r-gradeSave').disabled = true;
+  try {
+    const g = await parentApi('/parent/grade', 'POST', { grade: parseInt($('r-grade').value, 10) });
+    $('r-gradeMsg').textContent = 'Saved: ' + g.name + '. The tutor uses it from his next message.';
+  } catch (err) { $('r-gradeMsg').textContent = err.message; }
+  finally { $('r-gradeSave').disabled = false; }
+});
 $('r-weeks').addEventListener('change', e => loadReport(e.target.value));
 $('r-make').addEventListener('click', async () => {
   $('r-make').disabled = true; $('r-make').textContent = 'Making the report...';

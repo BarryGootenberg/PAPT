@@ -17,6 +17,43 @@ id = "703dbcbe0fd542f3a4c9a7aded962468"
 binding = "TTS"
 bucket_name = "papt-tts"
 
+# Big library: US English dictionary + encyclopedia index (D1) and full articles (R2).
+# Loaded by scripts/ingest_knowledge.py; served by relay/knowledge.js (/dict, /library/search, /library/article).
+[[d1_databases]]
+binding = "KB"
+database_name = "papt-knowledge"
+database_id = "d1063a26-ac13-4d70-a787-f85743396e17"
+
+[[r2_buckets]]
+binding = "ENC"
+bucket_name = "papt-encyclopedia"
+
+# Curated K-12 library: OpenStax + ScienceQA + GSM8K + FineWeb-Edu chunks, practice items and the K-12 standards tree.
+# Loaded by scripts/ingest_curated_k12.py; served by relay/k12.js (/k12/*, /wiki/summary, look_up shelf "library").
+[[d1_databases]]
+binding = "K12"
+database_name = "papt-k12"
+database_id = "905934c5-1385-48d7-985c-1c8280c75b62"
+
+[[r2_buckets]]
+binding = "KR2"
+bucket_name = "papt-knowledge"
+
+# Mistake-to-Mastery: mistake log, skill queue and Skill Rematch tasks (relay/mastery.js).
+# Tables are created by the relay on first use (also in migrations/0001_mastery.sql).
+[[d1_databases]]
+binding = "MDB"
+database_name = "papt-mastery"
+database_id = "d5ed49cf-62a0-4fbb-a8db-14fe4d80fe3b"
+
+# Optional meaning-based search. Only after `python scripts/ingest_curated_k12.py vectorize` has built the index.
+# Free plan: 5M stored dimensions (~13,000 chunks); Workers AI embeds each search query (free daily allowance).
+# [[vectorize]]
+# binding = "VEC"
+# index_name = "papt-k12-vec"
+# [ai]
+# binding = "AI"
+
 # Weekly parent report: Monday 00:00 UTC = Sunday 7 PM in Florida (8 PM in summer).
 [triggers]
 crons = ["0 0 * * MON"]
