@@ -92,6 +92,10 @@
   {
    "id": "mk9",
    "fact": "The Treaty of Paris (1783) ended the war. Britain recognized the 13 states as free and independent, and they became the United States of America."
+  },
+  {
+   "id": "mk10",
+   "fact": "After independence, Americans wrote the U.S. Constitution in 1787 to set up a stronger national government. It begins with the words \"We the People.\""
   }
  ],
  "primary_sources": [
@@ -165,6 +169,19 @@
    "source_url": "https://www.archives.gov/milestone-documents/treaty-of-paris",
    "covers": [
     "mk9"
+   ]
+  },
+  {
+   "id": "ps6",
+   "type": "document",
+   "title": "The Constitution of the United States (Preamble)",
+   "author": "The Constitutional Convention",
+   "date_display": "September 17, 1787",
+   "excerpt": "We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America.",
+   "source_name": "National Archives — The Constitution of the United States: A Transcription",
+   "source_url": "https://www.archives.gov/founding-docs/constitution-transcript",
+   "covers": [
+    "mk10"
    ]
   }
  ],
@@ -376,6 +393,20 @@
    "explain": "Article 1 says the king acknowledges the 13 states to be free, sovereign and independent states.",
    "source_ref": "ps5",
    "mk": "mk9"
+  },
+  {
+   "id": "q5",
+   "q": "Which three words begin the U.S. Constitution?",
+   "options": [
+    "When in the Course",
+    "We the People",
+    "Give me liberty",
+    "One nation, indivisible"
+   ],
+   "answer_index": 1,
+   "explain": "The Preamble of the Constitution (1787) begins \"We the People of the United States.\"",
+   "source_ref": "ps6",
+   "mk": "mk10"
   }
  ],
  "coverage": {
@@ -417,6 +448,9 @@
    "overview:p21",
    "overview:p1",
    "ps5"
+  ],
+  "mk10": [
+   "ps6"
   ]
  }
 }
