@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>PAPT Tutor</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#120a24">
+<meta name="theme-color" content="#07111f">
 <link rel="icon" href="art/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="art/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,6 +14,8 @@
 <meta name="apple-mobile-web-app-title" content="PAPT">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="theme.css">
 <style>
 :root{
   color-scheme:dark;
@@ -87,80 +89,92 @@ dialog{background:var(--panel);color:var(--ink);border:3px solid var(--line);bor
 dialog::backdrop{background:rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* The tutor screen. Phone: one column. From 1000px: a side panel and the chat. From 1500px: the boss arena joins on the right. */
-html{background:var(--bg)}
-body{background:none;min-height:100dvh}
-body::before{content:"";position:fixed;inset:0;z-index:-2;
-  background:radial-gradient(60% 70% at 0% 100%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),
-             radial-gradient(70% 80% at 100% 0%,color-mix(in srgb,var(--boss) 38%,transparent),transparent 70%),var(--bg)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,255,255,.08) 1.5px,transparent 1.6px) 0 0/22px 22px}
-#s-home{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
-.side{display:flex;flex-direction:column;gap:14px}
-.top{flex-direction:column;align-items:stretch}
-.level{display:flex;align-items:center;gap:10px}
-.lvl{flex:1;height:12px;border:2px solid #000;border-radius:999px;background:var(--bg);overflow:hidden}
-.lvl i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
-.side-foot{display:flex;gap:8px;flex-wrap:wrap}
-.chat{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
-.msg{max-width:min(88%,74ch)}
-.log:empty::before{content:"Pick a mode, or just type what you need help with.";margin:auto;max-width:22ch;text-align:center;font:400 clamp(24px,5vw,34px)/1.15 var(--display);letter-spacing:.04em;color:var(--muted)}
-.tools{justify-content:flex-start}
-.arena-link{margin-left:auto;text-decoration:none}
+/* The tutor home. Phone: one column. From 1000px: side panel + chat. From 1280px: the arena panel joins on the right. */
+#s-home{display:flex;flex-direction:column;gap:16px;flex:1;min-height:0}
+.side,.chat,.arena{display:flex;flex-direction:column;gap:16px;min-height:0}
+.who-row{display:flex;align-items:center;gap:14px}
+.avatar{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),0 10px 24px -10px var(--accent);background:var(--panel2)}
+.who{display:flex;flex-direction:column;gap:2px;min-width:0}
+.who h1{margin:0;font:800 clamp(24px,2vw,34px)/1.1 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.role{font-size:14px;color:var(--muted)}
+.ai-tag{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.ai-tag::before{content:"🛡";font-size:13px;filter:grayscale(1);opacity:.8}
+.level{display:flex;flex-direction:column;gap:10px;padding:14px 16px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}
+.level .pill{align-self:flex-start;padding:0;border:0;background:none;font-weight:700;font-size:15px}
+.lvl{height:12px;border:0;border-radius:999px;background:color-mix(in srgb,var(--line) 60%,var(--bg2));overflow:hidden}
+.lvl i{display:block;height:100%;width:0;border-radius:inherit;background:repeating-linear-gradient(90deg,transparent 0 22%,color-mix(in srgb,var(--bg) 60%,transparent) 22% 23%),linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px color-mix(in srgb,var(--accent) 60%,transparent);transition:width .5s}
+.starts{display:flex;flex-direction:column;gap:12px}
+.start{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px;text-align:left;color:var(--ink);text-decoration:none;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--mc,var(--accent)) 16%,var(--panel)),var(--panel));border:1px solid color-mix(in srgb,var(--mc,var(--accent)) 45%,var(--line));border-radius:16px;transition:transform .12s,border-color .12s,box-shadow .12s}
+.start:hover{transform:translateY(-2px);border-color:var(--mc,var(--accent));box-shadow:0 14px 30px -16px var(--mc,var(--accent))}
+.start .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--mc,var(--accent)) 24%,transparent);border:1px solid color-mix(in srgb,var(--mc,var(--accent)) 55%,transparent);font-size:22px}
+.start .tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.start b{font:700 18px/1.2 var(--body);letter-spacing:0;color:var(--ink)}
+.start .tx span{font-size:14px;color:var(--muted)}
+.start .chev{color:var(--muted);font-size:22px}
+.start.m-check{--mc:var(--good)} .start.m-stuck{--mc:var(--accent2)} .start.m-learn{--mc:var(--boss)}
+.quests h2{margin:0;font:700 16px/1.2 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.quests .start{grid-template-columns:1fr auto}
+.side .top{flex-direction:column;align-items:stretch;gap:14px}
+.side-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.side-foot .ghost{font-size:14px;padding:9px 14px}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;flex:1;text-align:center;padding:20px 8px}
+.hero h2{margin:0;font:800 clamp(28px,3.2vw,52px)/1.1 var(--display);letter-spacing:-.03em;background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--accent) 70%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--muted);font-size:clamp(15px,1.1vw,19px)}
+.sugg{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.sugg .chip{padding:10px 18px;font-size:15px}
+.chat:has(.log:not(:empty)) .hero{display:none}
+.log{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow-y:auto}
+.log:empty{display:none}
+.msg{max-width:min(88%,74ch);font-size:16px;padding:12px 16px;border-radius:16px}
+.composer{position:sticky;bottom:0;display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.send-row{display:flex;gap:10px;align-items:flex-end}
+.send-row textarea{flex:1;min-height:52px;padding:14px 16px;font-size:16px;resize:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0;background:none;border:0;box-shadow:none}
+.tools .ghost{font-size:14px;padding:8px 14px}
+.arena-link{text-decoration:none}
 .arena{display:none}
+.arena h2{margin:0;font:800 22px/1.2 var(--display)}
+.arena h3{margin:4px 0 0;font:700 16px/1.2 var(--body)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
+.seg button{padding:9px 6px;border:0;border-radius:10px;background:none;color:var(--muted);font:600 13px/1.2 var(--body);cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.pane{display:flex;flex-direction:column;gap:14px}
+.raid-card{display:flex;flex-direction:column;gap:12px;padding:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--panel2)),var(--panel2));border:1px solid var(--line);border-radius:16px}
+.raid-top{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
+.raid-top img{width:64px;height:64px;border-radius:14px;object-fit:cover;object-position:50% 12%;border:1px solid var(--line)}
+.raid-top small{color:var(--muted);font-size:13px}
+.raid-top b{display:block;font-size:17px;margin:2px 0 8px}
+.raid-bar{height:8px;border-radius:999px;background:color-mix(in srgb,var(--line) 60%,var(--bg2));overflow:hidden}
+.raid-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.raid-line{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.pc-link{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.pc-link:hover{color:var(--accent)}
+.boss-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.arena .boss{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 10px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%,var(--panel2)),var(--panel2));border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;text-align:center;transition:transform .12s,border-color .12s}
+.arena .boss img{width:72%;aspect-ratio:1;height:auto;border-radius:12px;object-fit:cover;object-position:50% 10%;border:1px solid var(--line)}
+.arena .boss b{font:700 13px/1.15 var(--body)}
+.arena .boss b small{display:block;margin-top:2px;font:500 12px/1.15 var(--body);color:var(--muted)}
+.arena .boss:hover,.arena .boss:focus-visible{transform:translateY(-2px);border-color:var(--accent)}
+.arena .boss.grand{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 24px -12px var(--accent)}
+.tool{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.tool:hover{border-color:var(--accent)}
+.tool .ic{font-size:24px}
+.tool b{display:block;font-size:15px}
+.tool span{font-size:13px;color:var(--muted)}
 @media (min-width:1000px){
-  :root{--u:min(1vw,1.85vh)}
-  body[data-screen="home"]{font-size:clamp(16px,calc(var(--u)*.95),30px)}
-  body[data-screen="home"] .wrap{max-width:none;height:100dvh;padding:calc(var(--u)*1.4);gap:0}
-  #s-home{display:grid;grid-template-columns:clamp(280px,calc(var(--u)*24),700px) minmax(0,1fr);gap:calc(var(--u)*1.4)}
-  .side,.chat,.arena{padding:calc(var(--u)*1.5);background:color-mix(in srgb,var(--panel) 86%,transparent);border:4px solid var(--line);border-radius:16px;min-height:0}
-  .side{gap:calc(var(--u)*1.3);overflow-y:auto}
-  .side h1{font-size:clamp(44px,calc(var(--u)*4.2),132px);overflow-wrap:anywhere}
-  .ai-tag{font-size:clamp(13px,calc(var(--u)*.78),24px)}
-  .pill{font-size:clamp(14px,calc(var(--u)*.9),28px);padding:.4em .9em}
-  .lvl{height:clamp(12px,calc(var(--u)*.9),28px);border-width:3px}
-  .starts{grid-template-columns:1fr;gap:calc(var(--u)*.8)}
-  #s-home #starts[hidden]{display:grid!important}   /* on a big screen the three modes stay in the side panel during a chat */
-  .start{padding:calc(var(--u)*1.1);border-width:4px;border-radius:14px;gap:.25em}
-  .start b{font-size:clamp(22px,calc(var(--u)*1.9),58px)}
-  .start span{font-size:clamp(14px,calc(var(--u)*.85),26px)}
-  .quests{gap:calc(var(--u)*.8)}
-  .quests h2{font-size:clamp(22px,calc(var(--u)*1.7),52px)}
-  .start:hover{border-color:var(--accent);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--accent)}
-  .side-foot{margin-top:auto}
-  body[data-quests] .side .start span{display:none}
-  body[data-quests] .side{gap:calc(var(--u)*.9)}
-  body[data-quests] .start{padding:calc(var(--u)*.6) calc(var(--u)*.9)}
-  body[data-quests] .start b{font-size:clamp(20px,calc(var(--u)*1.55),48px)}
-  .ghost{font-size:clamp(15px,calc(var(--u)*.9),28px);padding:.6em .9em}
-  .chat{gap:calc(var(--u)*.8)}
-  .log{overflow-y:auto;min-height:0;padding-right:6px;gap:calc(var(--u)*.8)}
-  .log:empty::before{font-size:clamp(30px,calc(var(--u)*3),92px)}
-  .msg{font-size:clamp(16px,calc(var(--u)*1.05),32px);padding:.65em .9em;border-radius:1em}
-  .msg img{max-width:calc(var(--u)*22);max-height:calc(var(--u)*18)}
-  .composer{position:static;background:none;padding:0}
-  .send-row textarea{font-size:clamp(16px,calc(var(--u)*1.05),32px);padding:.6em .75em;border-width:3px}
-  .cta{font-size:clamp(22px,calc(var(--u)*1.7),52px);padding:.5em .9em}
-  .thumb img{width:calc(var(--u)*5);height:calc(var(--u)*5)}
+  body[data-screen="home"] .wrap{max-width:none;height:100dvh;padding:20px;gap:0}
+  #s-home{display:grid;grid-template-columns:clamp(300px,24vw,440px) minmax(0,1fr);gap:20px}
+  .side,.chat,.arena{padding:22px;background:linear-gradient(180deg,var(--hi),transparent 30%),color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+  .side,.arena{overflow-y:auto}
+  #s-home #starts[hidden]{display:flex!important}   /* on a big screen the three modes stay in the side panel during a chat */
+  .composer{position:static;margin:0 auto;width:min(100%,980px)}
+  .log{padding-right:6px}
+  .log .msg{font-size:17px}
 }
-@media (min-width:1500px){
-  #s-home{grid-template-columns:clamp(280px,calc(var(--u)*24),700px) minmax(0,1fr) clamp(260px,calc(var(--u)*20),600px)}
-  .arena{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);overflow-y:auto}
-  .arena h2{font-size:clamp(26px,calc(var(--u)*2.2),68px);color:var(--accent);text-shadow:3px 3px 0 #000}
-  /* All 12 final bosses, three to a row. Each opens a fight in that boss's class. */
-  .boss-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*.6)}
-  .arena .boss img{aspect-ratio:3/4}
-  .arena .boss{position:relative;display:block;border:3px solid #000;border-radius:10px;overflow:hidden;box-shadow:4px 4px 0 #000;color:#fff;text-decoration:none;transition:transform .12s,box-shadow .12s}
-  .arena .boss img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 10%}
-  .arena .boss b{position:absolute;left:0;right:0;bottom:0;padding:1.6em .3em .35em;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%);font:400 clamp(13px,calc(var(--u)*.95),30px)/1.05 var(--display);letter-spacing:.03em;text-align:center}
-  .arena .boss b small{display:block;margin-top:.15em;font:500 clamp(10px,calc(var(--u)*.62),19px)/1.1 var(--body);letter-spacing:0;color:var(--accent)}
-  .arena .boss.grand{border-color:var(--accent);box-shadow:4px 4px 0 #000,0 0 14px 2px color-mix(in srgb,var(--accent) 55%,transparent)}
-  .arena .boss:hover,.arena .boss:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--accent)}
-  .arena-row{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6);align-items:center}
-  .card-cta{padding:.35em .9em;border:3px solid var(--accent);border-radius:999px;color:var(--accent);font:400 clamp(18px,calc(var(--u)*1.25),36px)/1.1 var(--display);letter-spacing:.05em;text-decoration:none;box-shadow:3px 3px 0 #000}
-  .card-cta:hover{background:var(--accent);color:var(--accent-ink)}
-  .raid-line{font-size:clamp(13px,calc(var(--u)*.8),24px);font-weight:700;color:#ff8a9a}
-  .arena .muted{font-size:clamp(14px,calc(var(--u)*.85),26px)}
+@media (min-width:1280px){
+  #s-home{grid-template-columns:clamp(300px,22vw,420px) minmax(0,1fr) clamp(320px,23vw,460px)}
+  .arena{display:flex}
   .arena-link{display:none}
 }
 .report{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:var(--bg);border:2px solid var(--line);border-radius:10px}
@@ -328,68 +342,107 @@ details.msg-item[open] > summary::after{content:"▾"}
 <section id="s-home" hidden>
   <aside class="side">
     <header class="top">
-      <div class="who">
-        <h1 id="tutorName" tabindex="-1">Genie</h1>
-        <span class="ai-tag">An AI tutor, not a person. Your parent gets a summary of each session.</span>
+      <div class="who-row">
+        <img class="avatar" data-tutor-avatar src="art/t-theo.webp" alt="" width="64" height="64">
+        <div class="who">
+          <h1 id="tutorName" tabindex="-1">Genie</h1>
+          <span class="role">AI Tutor · Personal Learning Assistant</span>
+        </div>
       </div>
+      <span class="ai-tag">An AI tutor, not a person. Your parent gets a summary of each session.</span>
       <div class="level">
         <span class="pill" id="xp">Level 1 · 0 XP</span>
         <div class="lvl" role="img" id="xpBarWrap" aria-label="0 of 100 XP to the next level"><i id="xpBar"></i></div>
       </div>
     </header>
     <div class="starts" id="starts">
-      <button class="start" type="button" data-start="Check my work! I finished my homework and I'm sending a photo."><b>Check my work</b><span>Send a photo of homework you already did</span></button>
-      <button class="start" type="button" data-start="I'm stuck on my homework."><b>I'm stuck</b><span>Get a hint, not the answer</span></button>
-      <button class="start" type="button" data-start="I didn't get something from class. Can you teach it to me?"><b>Learn it</b><span>Something from class didn't click</span></button>
+      <button class="start m-check" type="button" data-start="Check my work! I finished my homework and I'm sending a photo."><span class="ic" aria-hidden="true">✅</span><span class="tx"><b>Check My Work</b><span>Homework review and feedback</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="start m-stuck" type="button" data-start="I'm stuck on my homework."><span class="ic" aria-hidden="true">💡</span><span class="tx"><b>I'm Stuck</b><span>Step-by-step hints, never the answer</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="start m-learn" type="button" data-start="I didn't get something from class. Can you teach it to me?"><span class="ic" aria-hidden="true">📖</span><span class="tx"><b>Learn It</b><span>Explore and master new ideas</span></span><span class="chev" aria-hidden="true">›</span></button>
     </div>
     <div class="quests" id="quests" hidden>
       <h2>Today's quests</h2>
       <div id="questList" class="quests"></div>
-      <a class="start" href="bossfight.html?subject=focus"><b>Weak-spot boss fight</b><span>Fresh questions made for you</span></a>
+      <a class="start" href="bossfight.html?subject=focus"><span class="tx"><b>Weak-spot boss fight</b><span>Fresh questions made for you</span></span><span class="chev" aria-hidden="true">›</span></a>
     </div>
     <div class="side-foot">
-      <button class="ghost" type="button" id="doneBtn">Done for today</button>
-      <button class="ghost" type="button" id="parentBtn">Parent</button>
+      <button class="ghost" type="button" id="doneBtn">📝 Done for today</button>
+      <button class="ghost" type="button" id="parentBtn">👪 Parent Center</button>
+      <button class="ghost" type="button" id="themeBtn">🎨 Theme</button>
     </div>
   </aside>
 
   <div class="chat">
+    <div class="hero" id="hero">
+      <h2>How can I help you learn today?</h2>
+      <p>Pick a mode, or type your homework question below.</p>
+      <div class="sugg" id="sugg">
+        <button class="chip" type="button" data-fill="Can you review my math worksheet? I'll send a photo.">Review my math worksheet</button>
+        <button class="chip" type="button" data-fill="Explain photosynthesis to me step by step.">Explain photosynthesis</button>
+        <button class="chip" type="button" data-fill="Help me plan the structure of my essay.">Help with essay structure</button>
+        <button class="chip" type="button" data-fill="Give me a practice quiz on what I learned this week.">Practice quiz</button>
+        <button class="chip" type="button" data-fill="Make me a study plan for my next test.">Study plan for a test</button>
+      </div>
+    </div>
     <div class="log" id="log" aria-live="polite"></div>
     <div class="composer">
       <div class="thumbs" id="thumbs"></div>
       <p class="error" id="chatError" role="alert"></p>
       <div class="send-row">
-        <textarea id="text" rows="1" maxlength="4000" placeholder="Type here..." aria-label="Message to your tutor"></textarea>
-        <button class="cta" type="button" id="send">Send</button>
+        <textarea id="text" rows="1" maxlength="4000" placeholder="Ask anything or upload homework…" aria-label="Message to your tutor"></textarea>
+        <button class="cta" type="button" id="send">➤ Send</button>
       </div>
       <div class="tools">
-        <button class="ghost" type="button" id="photoBtn">Add a photo</button>
-        <button class="ghost" type="button" id="snapBtn" hidden>Snap my screen</button>
+        <button class="ghost" type="button" id="photoBtn">🖼 Add Photo</button>
+        <button class="ghost" type="button" id="snapBtn" hidden>📸 Capture Screen</button>
         <input type="file" id="photoInput" accept="image/*" multiple hidden>
-        <a class="ghost arena-link" href="bossfight.html">Boss Fight arena</a>
-        <a class="ghost arena-link" href="card.html" style="margin-left:0">My card</a>
-        <a class="ghost arena-link" href="encyclopedia.html" style="margin-left:0">Encyclopedia</a>
+        <a class="ghost arena-link" href="bossfight.html">⚔️ Boss Fight</a>
+        <a class="ghost arena-link" href="encyclopedia.html">📚 Learn</a>
+        <a class="ghost arena-link" href="prayers.html">🙏 Prayers</a>
+        <a class="ghost arena-link" href="barmitzvah.html">📜 Bar Mitzvah</a>
       </div>
     </div>
   </div>
 
-  <aside class="arena" aria-label="Boss Fight arena">
-    <h2>Boss Fight arena</h2>
-    <p class="muted">Tap a final boss to fight in that class.</p>
-    <div class="arena-row"><a class="card-cta" href="card.html">My Player Card</a><a class="card-cta" href="encyclopedia.html">Encyclopedia</a><a class="card-cta" href="barmitzvah.html">Bar Mitzvah</a><a class="card-cta" href="prayers.html">Prayers</a><span class="raid-line" id="raidLine" hidden></span></div>
-    <div class="boss-grid">
-      <a class="boss" href="bossfight.html?subject=math"><img src="art/b-math.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Equation Queen<small>Math</small></b></a>
-      <a class="boss" href="bossfight.html?subject=science"><img src="art/b-science.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Professor Volt<small>Science</small></b></a>
-      <a class="boss" href="bossfight.html?subject=ela"><img src="art/b-ela.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Ink Sorceress<small>Language Arts</small></b></a>
-      <a class="boss" href="bossfight.html?subject=civics"><img src="art/b-civics.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Judge Titan<small>Civics</small></b></a>
-      <a class="boss" href="bossfight.html?subject=spanish"><img src="art/b-spanish.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>El Campeón<small>Spanish</small></b></a>
-      <a class="boss" href="bossfight.html?subject=hebrew"><img src="art/b-hebrew.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Desert Guardian<small>Hebrew</small></b></a>
-      <a class="boss" href="bossfight.html?subject=pe"><img src="art/b-pe.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Coach Titan<small>PE</small></b></a>
-      <a class="boss" href="bossfight.html?subject=law"><img src="art/b-law.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Scale Warlord<small>Law Studies</small></b></a>
-      <a class="boss" href="bossfight.html?subject=cs"><img src="art/b-cs.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Code Inventor<small>Computer Science</small></b></a>
-      <a class="boss" href="bossfight.html?subject=art"><img src="art/b-art.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Paint Titan<small>Art</small></b></a>
-      <a class="boss" href="bossfight.html?subject=money"><img src="art/b-money.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Tycoon Dragon<small>Money Smarts</small></b></a>
-      <a class="boss grand" href="bossfight.html?subject=mix"><img src="art/b-overlord.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Overlord<small>Grand Boss · all classes</small></b></a>
+  <aside class="arena" aria-label="Challenge arena and subjects">
+    <h2>Challenge Arena &amp; Subjects</h2>
+    <div class="seg" role="tablist" id="arenaTabs">
+      <button type="button" role="tab" data-tab="arena" aria-selected="true">Challenge Arena</button>
+      <button type="button" role="tab" data-tab="study" aria-selected="false">Study Tools</button>
+      <button type="button" role="tab" data-tab="quests" aria-selected="false">Weekly Quests</button>
+    </div>
+    <div class="pane" data-pane="arena">
+      <div class="raid-card">
+        <div class="raid-top"><img id="raidImg" src="art/b-overlord.webp" alt=""><div><small>Weekly Raid Challenge</small><b id="raidName">This week's Raid Boss</b><div class="raid-bar"><i id="raidBar"></i></div><span class="raid-line" id="raidLine" hidden></span></div></div>
+        <a class="pc-link" href="card.html">🪪 My Player Card <span aria-hidden="true">›</span></a>
+      </div>
+      <h3>Interactive Subject Arena</h3>
+      <div class="boss-grid">
+      <a class="boss" href="bossfight.html?subject=math"><img src="art/b-math.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Math<small>Equation Queen</small></b></a>
+      <a class="boss" href="bossfight.html?subject=science"><img src="art/b-science.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Science<small>Professor Volt</small></b></a>
+      <a class="boss" href="bossfight.html?subject=ela"><img src="art/b-ela.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Language Arts<small>Ink Sorceress</small></b></a>
+      <a class="boss" href="bossfight.html?subject=civics"><img src="art/b-civics.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Civics<small>Judge Titan</small></b></a>
+      <a class="boss" href="bossfight.html?subject=spanish"><img src="art/b-spanish.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Spanish<small>El Campeón</small></b></a>
+      <a class="boss" href="bossfight.html?subject=hebrew"><img src="art/b-hebrew.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Hebrew<small>Desert Guardian</small></b></a>
+      <a class="boss" href="bossfight.html?subject=pe"><img src="art/b-pe.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>PE<small>Coach Titan</small></b></a>
+      <a class="boss" href="bossfight.html?subject=law"><img src="art/b-law.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Law Studies<small>Scale Warlord</small></b></a>
+      <a class="boss" href="bossfight.html?subject=cs"><img src="art/b-cs.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Computer Science<small>Code Inventor</small></b></a>
+      <a class="boss" href="bossfight.html?subject=art"><img src="art/b-art.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Art<small>Paint Titan</small></b></a>
+      <a class="boss" href="bossfight.html?subject=money"><img src="art/b-money.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Money Smarts<small>Tycoon Dragon</small></b></a>
+      <a class="boss grand" href="bossfight.html?subject=mix"><img src="art/b-overlord.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>All classes<small>Overlord</small></b></a>
+    </div>
+    </div>
+    <div class="pane" data-pane="study" hidden>
+      <a class="tool" href="encyclopedia.html"><span class="ic">📚</span><span><b>Study Encyclopedia</b><span>Short, checked articles for every class</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="bossfight.html?subject=review"><span class="ic">🔁</span><span><b>Review fight</b><span>Practice what is due for review today</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="card.html"><span class="ic">🪪</span><span><b>My Player Card</b><span>Level, badges and progress</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="prayers.html"><span class="ic">🙏</span><span><b>Prayers</b><span>English, Spanish and Hebrew (Chabad)</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="barmitzvah.html"><span class="ic">📜</span><span><b>Bar Mitzvah</b><span>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
+    </div>
+    <div class="pane" data-pane="quests" hidden>
+      <p class="muted">Quests come from topics you are still learning. Finish one to earn XP and hit the Raid Boss.</p>
+      <div id="questMirror" class="starts"></div>
+      <a class="start" href="bossfight.html?subject=focus"><span class="tx"><b>Weak-spot boss fight</b><span>Fresh questions made for you</span></span><span class="chev" aria-hidden="true">›</span></a>
     </div>
   </aside>
 </section>
@@ -731,7 +784,11 @@ function paintRaidLine() {
   const d = new Date(), day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const r = PG.currentRaid(a, day);
   $('raidLine').hidden = false;
-  $('raidLine').textContent = r.beaten ? 'Raid Boss ' + PG.FINAL_NAMES[r.boss] + ' defeated this week' : 'Raid Boss: ' + PG.FINAL_NAMES[r.boss] + ' · ' + (r.hp - r.dmg) + '/' + r.hp + ' HP';
+  $('raidLine').textContent = r.beaten ? 'Defeated this week. A new Raid Boss comes Monday.' : (r.hp - r.dmg) + ' / ' + r.hp + ' HP left · every correct answer hits it';
+  $('raidName').textContent = PG.FINAL_NAMES[r.boss] || 'Raid Boss';
+  $('raidBar').style.width = Math.max(0, Math.min(100, Math.round(100 * (r.beaten ? r.hp : r.dmg) / (r.hp || 1)))) + '%';
+  const img = document.querySelector('.boss-grid a[href$="subject=' + r.boss + '"] img');
+  if (img) $('raidImg').src = img.getAttribute('src');
 }
 import('./relay/progress.js').then(m => { PG = m; paintRaidLine(); }).catch(() => { /* the line just stays hidden */ });
 
@@ -750,12 +807,20 @@ function paintQuests() {
   for (const q of quests.slice(0, 3)) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'start';
+    const tx = document.createElement('span'); tx.className = 'tx';
     const t = document.createElement('b'); t.textContent = q.topic;
     const d = document.createElement('span'); d.textContent = q.cls + ' quest: learn it, then prove it';
-    b.append(t, d);
+    tx.append(t, d);
+    const c = document.createElement('span'); c.className = 'chev'; c.setAttribute('aria-hidden', 'true'); c.textContent = '›';
+    b.append(tx, c);
     b.addEventListener('click', () => send('I want to do a quest on ' + q.topic + ' (' + q.cls + '). Teach me the idea first, then test me.'));
     list.append(b);
   }
+  // The same quests in the right panel's Weekly Quests tab.
+  const mirror = $('questMirror');
+  mirror.textContent = '';
+  for (const b of list.children) { const m = b.cloneNode(true); m.addEventListener('click', () => b.click()); mirror.append(m); }
+  if (!quests.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'No quests yet. Send your tutor some homework and quests will show up here.'; mirror.append(p); }
   $('quests').dataset.has = quests.length ? '1' : '';
   if (quests.length) document.body.dataset.quests = '1'; else delete document.body.dataset.quests;
   $('quests').hidden = !quests.length || chat.length > 0;
@@ -869,10 +934,22 @@ $('send').addEventListener('click', () => send());
 $('text').addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
 });
-document.querySelectorAll('.start').forEach(b => b.addEventListener('click', () => {
+document.querySelectorAll('.start[data-start]').forEach(b => b.addEventListener('click', () => {
   if (b.dataset.start.startsWith('Check my work') && !pending.length) { $('text').value = b.dataset.start; $('photoInput').click(); return; }
   send(b.dataset.start);
 }));
+
+// Suggestion chips put a question in the box. Nothing is sent until he presses Send.
+document.querySelectorAll('#sugg [data-fill]').forEach(b => b.addEventListener('click', () => {
+  const t = $('text'); t.value = b.dataset.fill; t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+}));
+// The right panel's three tabs.
+const arenaTabs = [...document.querySelectorAll('#arenaTabs [role=tab]')];
+arenaTabs.forEach(tab => tab.addEventListener('click', () => {
+  arenaTabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+  document.querySelectorAll('.arena .pane').forEach(p => { p.hidden = p.dataset.pane !== tab.dataset.tab; });
+}));
+$('themeBtn').addEventListener('click', () => window.PAPT_THEME && PAPT_THEME.open());
 
 // ---------------------------------------------------------------- photos and screen snaps
 function paintThumbs() {

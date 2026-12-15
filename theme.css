@@ -1,0 +1,83 @@
+/* PAPT design system: 10 themes and one clean, professional look shared by every page.
+   Pages keep their own layout; this file sets the colors (the same CSS variables every page already uses)
+   and restyles the shared building blocks: panels, buttons, chips, inputs, chat bubbles, tiles. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ---------------------------------------------------------------- themes */
+html[data-theme]{--body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--radius:18px;--radius-s:12px;--shadow:0 18px 40px -18px rgba(0,0,0,.65);--hi:rgba(255,255,255,.06)}
+html[data-theme="neon"]{--bg:#07111f;--bg2:#0a1729;--panel:#0d1f36;--panel2:#11284a;--line:#1f4f86;--ink:#eaf4ff;--muted:#8fb0d3;--accent:#2f9bff;--accent2:#31d0ff;--accent-ink:#00142b;--good:#2fe0b0;--bad:#ff6b7f;--boss:#3b6dff;--cyan:#31d0ff;--pink:#ff6b9d}
+html[data-theme="emerald"]{--bg:#0b1210;--bg2:#0e1714;--panel:#121c19;--panel2:#17241f;--line:#2a5a40;--ink:#eef6f0;--muted:#9db5a6;--accent:#2fd07a;--accent2:#f2c94c;--accent-ink:#04210f;--good:#2fd07a;--bad:#ff6b6b;--boss:#f2c94c;--cyan:#5fe3c1;--pink:#ff8a7a}
+html[data-theme="rose"]{--bg:#1a1016;--bg2:#1f131a;--panel:#24161e;--panel2:#2e1c26;--line:#5a3646;--ink:#fbeff1;--muted:#c7a7b1;--accent:#f2a38a;--accent2:#f6c98f;--accent-ink:#2a120a;--good:#6fd3a0;--bad:#ff7d8c;--boss:#c98bd6;--cyan:#8fd3e0;--pink:#f28aa5}
+html[data-theme="ember"]{--bg:#121014;--bg2:#161315;--panel:#1b1719;--panel2:#241d1f;--line:#5a2e22;--ink:#fff1e8;--muted:#c4a99c;--accent:#ff6a2b;--accent2:#ffc24a;--accent-ink:#2a0d00;--good:#ffc24a;--bad:#ff4d4d;--boss:#d2453c;--cyan:#ffb36b;--pink:#ff5f6d}
+html[data-theme="galaxy"]{--bg:#120f24;--bg2:#16122c;--panel:#1a1633;--panel2:#221d40;--line:#4b3f86;--ink:#f1edff;--muted:#b2a8d8;--accent:#a98bff;--accent2:#e3a3ff;--accent-ink:#160b33;--good:#6fe0c0;--bad:#ff8fa3;--boss:#a98bff;--cyan:#8fd8ff;--pink:#e3a3ff}
+html[data-theme="forge"]{--bg:#0f141b;--bg2:#121820;--panel:#161d26;--panel2:#1c2530;--line:#364252;--ink:#eef2f6;--muted:#9aa8b8;--accent:#ff7a1a;--accent2:#ffb36b;--accent-ink:#241000;--good:#3fd19a;--bad:#ff6b6b;--boss:#ff7a1a;--cyan:#7fc8ff;--pink:#ff8a6b}
+html[data-theme="reef"]{--bg:#0d1b1e;--bg2:#102125;--panel:#12262a;--panel2:#173036;--line:#2c5961;--ink:#e9f7f6;--muted:#9cc2c2;--accent:#ff8a6b;--accent2:#4fd1c5;--accent-ink:#2a0e06;--good:#4fd1c5;--bad:#ff6b6b;--boss:#4fd1c5;--cyan:#4fd1c5;--pink:#ff8a6b}
+html[data-theme="royal"]{--bg:#0b1030;--bg2:#0e1438;--panel:#111842;--panel2:#172053;--line:#3b4790;--ink:#f3f1ff;--muted:#aab0d9;--accent:#f2c14e;--accent2:#ffe08a;--accent-ink:#231700;--good:#3fd19a;--bad:#ff6b7f;--boss:#4c7dff;--cyan:#7fb2ff;--pink:#ff8fb1}
+html[data-theme="candy"]{--bg:#1a0f24;--bg2:#1f122c;--panel:#231531;--panel2:#2c1a3d;--line:#6a2f6e;--ink:#fff0fb;--muted:#d0a9cf;--accent:#ff5fb2;--accent2:#ffc857;--accent-ink:#2a0018;--good:#6fe0c0;--bad:#ff6b7f;--boss:#b57bff;--cyan:#7fd8ff;--pink:#ff5fb2}
+html[data-theme="blush"]{--bg:#fbeff0;--bg2:#fff5f5;--panel:#fffafa;--panel2:#fdf0f1;--line:#efcfd3;--ink:#5a2a33;--muted:#8a6870;--accent:#e8857c;--accent2:#f2b08f;--accent-ink:#ffffff;--good:#2f9e7a;--bad:#d9485f;--boss:#9b6bd1;--cyan:#3a9fb0;--pink:#e0708a;--shadow:0 16px 36px -20px rgba(120,50,60,.35);--hi:rgba(255,255,255,.7)}
+
+/* ---------------------------------------------------------------- page background: soft light + a faint grid */
+html[data-theme],html[data-theme] body{background-color:var(--bg)}
+html[data-theme] body{color:var(--ink);font-family:var(--body);background:
+  radial-gradient(1100px 600px at 85% -10%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 65%),
+  radial-gradient(900px 600px at -10% 110%,color-mix(in srgb,var(--accent2) 12%,transparent),transparent 65%),var(--bg)}
+html[data-theme] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(color-mix(in srgb,var(--line) 22%,transparent) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,color-mix(in srgb,var(--line) 22%,transparent) 1px,transparent 1px) 0 0/48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%)}
+html[data-theme] body::after{content:none}
+
+/* ---------------------------------------------------------------- type */
+html[data-theme] h1,html[data-theme] h2,html[data-theme] h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;text-shadow:none}
+html[data-theme] h1{color:var(--ink)}
+html[data-theme] .tagline{font-family:var(--body);letter-spacing:.06em}
+html[data-theme] .muted,html[data-theme] .note{color:var(--muted)}
+
+/* ---------------------------------------------------------------- surfaces */
+html[data-theme] .card,html[data-theme] .tile,html[data-theme] .stat,html[data-theme] .reader,html[data-theme] details.p,html[data-theme] .myst,html[data-theme] dialog,html[data-theme] .report,html[data-theme] .msg-item{
+  background:linear-gradient(180deg,var(--hi),transparent 40%),var(--panel);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:var(--radius);box-shadow:var(--shadow)}
+html[data-theme] .stat,html[data-theme] .tile{border-radius:var(--radius-s)}
+html[data-theme] .tile::before,html[data-theme] .stat::before{height:3px;background:linear-gradient(90deg,var(--c,var(--accent)),var(--accent2))}
+html[data-theme] .hero{border-color:var(--accent)!important}
+
+/* ---------------------------------------------------------------- buttons */
+html[data-theme] .cta{display:inline-flex;align-items:center;justify-content:center;gap:.45em;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2)));color:var(--accent-ink);border:0;border-radius:var(--radius-s);box-shadow:0 8px 22px -8px color-mix(in srgb,var(--accent) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.25);font:700 16px/1.1 var(--body);letter-spacing:.01em;padding:.8em 1.3em;text-shadow:none;transition:transform .12s,box-shadow .12s,filter .12s}
+html[data-theme] .cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+html[data-theme] .cta:active{transform:translateY(1px);box-shadow:0 4px 12px -6px color-mix(in srgb,var(--accent) 70%,transparent)}
+html[data-theme] .cta.alt{background:linear-gradient(135deg,var(--accent2),color-mix(in srgb,var(--accent2) 60%,var(--accent)))}
+html[data-theme] .ghost,html[data-theme] .chip,html[data-theme] .rtab,html[data-theme] .tab,html[data-theme] .listen,html[data-theme] .card-cta{
+  background:color-mix(in srgb,var(--panel2) 85%,transparent);border:1px solid color-mix(in srgb,var(--line) 90%,transparent);border-radius:999px;color:var(--ink);box-shadow:none;font-family:var(--body);font-weight:600;letter-spacing:0;text-shadow:none;transition:border-color .12s,background .12s}
+html[data-theme] .ghost{border-radius:var(--radius-s)}
+html[data-theme] .ghost:hover,html[data-theme] .chip:hover,html[data-theme] .rtab:hover,html[data-theme] .tab:hover,html[data-theme] .card-cta:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel2));color:var(--ink)}
+html[data-theme] .chip[aria-pressed="true"],html[data-theme] .rtab[aria-selected="true"],html[data-theme] .tab.on,html[data-theme] .tab[aria-selected="true"],html[data-theme] .listen.on{
+  background:color-mix(in srgb,var(--accent) 22%,var(--panel2));border-color:var(--accent);color:var(--ink)}
+
+/* ---------------------------------------------------------------- inputs */
+html[data-theme] input:not([type=checkbox]):not([type=radio]),html[data-theme] textarea,html[data-theme] select{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-s)}
+html[data-theme] input:focus,html[data-theme] textarea:focus,html[data-theme] select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+html[data-theme] :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html[data-theme] .rtext{background:var(--bg2)}
+
+/* ---------------------------------------------------------------- chat */
+html[data-theme] .msg.tutor{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+html[data-theme] .msg.kid{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 60%,var(--accent2)));color:var(--accent-ink)}
+html[data-theme] .msg.note{border:1px dashed var(--line)}
+html[data-theme] .msg img{border:1px solid var(--line)}
+
+/* ---------------------------------------------------------------- theme picker */
+.theme-sheet{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.theme-panel{width:min(760px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:22px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);font-family:var(--body)}
+.theme-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.theme-head h2{margin:0;font:800 24px/1.1 var(--body)}
+.theme-x{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:18px;cursor:pointer}
+.theme-sub{margin:6px 0 16px;color:var(--muted)}
+.theme-panel h3{margin:20px 0 10px;font:700 16px/1.2 var(--body)}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.theme-opt{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--ink);font:600 14px/1.2 var(--body);cursor:pointer;text-align:left}
+.theme-opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.theme-sw{display:block;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.12)}
+.av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.av-opt{padding:0;border:2px solid transparent;border-radius:50%;background:none;cursor:pointer;aspect-ratio:1;overflow:hidden}
+.av-opt img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.av-opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+@media (prefers-reduced-motion:reduce){html[data-theme] *{transition:none!important}}
