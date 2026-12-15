@@ -225,14 +225,43 @@
   }
 
   // ---------------------------------------------------------------- prayers and Torah, read in modern Israeli Hebrew
-  // Blessings and the parasha are read the way an Israeli reads them today. The voice gets the full nikud (it needs the
-  // vowels for old words like קִדְּשָׁנוּ), without the trope marks, with God's name said "Adonai", and with the word that
-  // a maqaf joins read as two words. The screen keeps the text exactly as printed.
-  // In the Torah, יֱהֹוִה (after אֲדֹנָי) is read "Elohim".
-  const NAME_SAY = '\u05D0\u05B2\u05D3\u05B9\u05E0\u05B8\u05D9';             // אֲדֹנָי
-  const ELOHIM_SAY = '\u05D0\u05B1\u05DC\u05B9\u05D4\u05B4\u05D9\u05DD';     // אֱלֹהִים
+  // Blessings and the parasha are read the way an Israeli reads them today: the voice gets plain Hebrew with NO nikud and
+  // no trope (nikud made Google's voice stress words oddly and sound stiff), God's name said "Adonai", and words joined by a
+  // maqaf read as two words. The screen keeps the text exactly as printed, nikud and all.
+  // In the Torah, יֱהֹוִה (after אֲדֹנָי) is read "Elohim". God's name is spelled the way it is said (אדונאי), because plain
+  // אדני could be read "adoni".
+  const NAME_SAY = '\u05D0\u05D3\u05D5\u05E0\u05D0\u05D9';             // אדונאי
+  const ELOHIM_SAY = '\u05D0\u05DC\u05D5\u05D4\u05D9\u05DD';           // אלוהים
   const P = '[\u05B0-\u05BC\u05C1\u05C2\u05C7]*';
   const NAME = new RegExp('(^|[\\s(\u05BE])([\u05D5\u05D1\u05DC\u05DB\u05DE\u05D4]' + P + ')?(\u05D9' + P + '\u05D4' + P + '\u05D5' + P + '\u05D4' + P + '|\u05D9' + P + '\u05D9' + P + ')(?=[\\s,.:;)\u05BE\u05C3]|$)', 'g');
+  // Nikud text -> everyday full spelling (ktiv male), so plain letters still read right: kubutz and cholam get a vav
+  // (כֻּלּוֹ -> כולו, קֹדֶשׁ -> קודש), chirik before a vowel gets a yud (קִדְּשָׁנוּ -> קידשנו), a consonant vav in the middle
+  // of a word is doubled (צִוָּנוּ -> ציוונו). Works on one word at a time, before the points are dropped.
+  const KEEP_SHORT = new Set(['משה', 'זאת', 'לא', 'ראש', 'כל']);
+  // Common prayer words whose everyday spelling the rules can't guess (plain letters, as the rules leave them -> as written today).
+  const LITURGY_FIX = { 'והיגיענו': 'והגיענו', 'וקימנו': 'וקיימנו', 'שהחינו': 'שהחיינו', 'קדשו': 'קודשו', 'קדשך': 'קודשך',
+    'אלהם': 'אליהם', 'חכמה': 'חוכמה', 'צהרים': 'צוהריים', 'ירושלים': 'ירושלים', 'עלינו': 'עלינו' };
+  function fullSpelling(w) {
+    const L = []; const re = /([\u05D0-\u05EA])([\u05B0-\u05C7]*)/g; let m;
+    while ((m = re.exec(w))) L.push([m[1], m[2]]);
+    if (L.length < 2 || KEEP_SHORT.has(L.map(x => x[0]).join(''))) return w;
+    const FULLV = /[\u05B1-\u05BB\u05C7]/;
+    const vowelVav = i => L[i] && L[i][0] === '\u05D5' && i > 0 && !/[\u05B0-\u05BB]/.test(L[i - 1][1].replace('\u05BC', '')) && (L[i][1] === '\u05BC' || L[i][1] === '\u05B9');
+    let out = '';
+    L.forEach(([ch, p], i) => {
+      const next = L[i + 1];
+      if (ch === '\u05D5' && i > 0 && i < L.length - 1 && !vowelVav(i) && /[\u05B0-\u05BB]/.test(p.replace('\u05BC', '')) && !(L[i - 1][0] === '\u05D5')) {
+        out += '\u05D5\u05D5'; return;                                            // consonant vav: וו (the cholam on it needs no extra vav)
+      }
+      out += ch;
+      if (!next) return;
+      if (p.includes('\u05BB')) out += '\u05D5';                               // kubutz -> ו
+      else if (p.includes('\u05B9') && ch !== '\u05D5' && next[0] !== '\u05D0' && !vowelVav(i + 1)) out += '\u05D5';   // cholam -> ו (not before a silent alef)
+      else if (p.includes('\u05B4') && next[0] !== '\u05D9' && !(i === 0 && ch === '\u05DE' && next[1].includes('\u05BC')) &&   // (מִכָּל: the prefix min takes no yud)
+        (FULLV.test(next[1]) || (next[1].includes('\u05B0') && next[1].includes('\u05BC')) || vowelVav(i + 1))) out += '\u05D9';   // chirik -> י
+    });
+    return out;
+  }
   function liturgy(text) {
     let t = String(text || '').normalize('NFD')
       .replace(/\((?:בשבת|ביום טוב|בעשרה|בראש השנה|בסוכות)[^)]*\)/g, ' ')   // "on Shabbat" inserts are not read out
@@ -240,11 +269,14 @@
       .replace(/\u05C3/g, '.').replace(/\u05BE/g, ' ').replace(/\{[פס]\}/g, ' ');
     t = t.replace(NAME, (m, lead, pre, name) => {
       const say = /\u05B1|\u05D5\u05B4/.test(name) ? ELOHIM_SAY : NAME_SAY;   // יֱהֹוִה is read Elohim
-      if (!pre) return lead + say;
-      const letter = pre[0], keep = pre.includes('\u05BC') ? '\u05BC' : '';
-      return lead + letter + keep + '\u05B7' + say.normalize('NFD').slice(0, 1) + say.normalize('NFD').slice(2);   // לַאדֹנָי: the prefix takes the a
+      return lead + (pre ? pre[0] : '') + say;                          // לאדונאי, באדונאי
     });
-    return t.replace(/\s+/g, ' ').trim().normalize('NFC');
+    t = t.replace(/[\u05D0-\u05EA][\u05B0-\u05C7\u05D0-\u05EA]*/g, fullSpelling);
+    t = t.replace(/[\u05B0-\u05BC\u05BF\u05C1\u05C2\u05C7]/g, '');          // drop the nikud for the voice only
+    t = t.replace(/[\u05D0-\u05EA]+/g, w => LITURGY_FIX[w] || w);
+    const fix = root.PAPT_HE_FIX || {};                                  // words the voice says wrong, fixed in hebrew-speech.js
+    t = t.replace(/[\u05D0-\u05EA]+/g, w => (Object.prototype.hasOwnProperty.call(fix, w) ? fix[w] : w));
+    return t.replace(/\s+/g, ' ').replace(/\s+([.,:;])/g, '$1').trim().normalize('NFC');
   }
 
   // ---------------------------------------------------------------- the Hebrew natural voice: a young guy or a young woman

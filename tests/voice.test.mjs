@@ -23,18 +23,20 @@ ok(V.spoken('x/5 + 3 = 7') === 'x over 5 plus 3 equals 7' && V.spoken('What is 2
 ok(V.spoken('A = πr²') === 'A equals pi r squared' && V.spoken('the 50/30/20 rule') === 'the 50 30 20 rule' && V.spoken('at least 80 °F') === 'at least 80 degrees Fahrenheit', 'Encyclopedia symbols: pi, squared, 50/30/20, °F');
 ok(V.spoken('two-step equations') === 'two-step equations', 'hyphenated words are not read as minus');
 
-// Prayers and the parasha are read in modern Israeli Hebrew: full nikud, no trope, God's name said "Adonai".
+// Prayers and the parasha are read as plain modern Hebrew: no nikud and no trope for the voice, God's name said "Adonai".
 {
   const V = globalThis.PAPT_VOICE;
   const ok2 = (x, m) => { console.log((x ? 'PASS ' : 'FAIL ') + m); if (!x) process.exitCode = 1; };
   const c = V.liturgy('בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, לְהַדְלִיק נֵר שֶׁל שַׁבַּת קֹדֶשׁ (בשבת: וְשַׁבָּת). אָמֵן');
-  ok2(c.includes('בָּרוּךְ אַתָּה') && c.includes('שַׁבַּת קֹדֶשׁ') && !/בּוֹרוּךְ|שַׁבַּס/.test(c), 'blessings keep their normal spelling (Baruch atah, Shabbat), no Chabad respelling');
-  ok2(c.includes('אֲדֹנָי אֱלֹהֵינוּ') && !/יְיָ/.test(c), 'God\'s name is read "Adonai"');
+  ok2(c === 'ברוך אתה אדונאי אלוהינו מלך העולם, להדליק נר של שבת קודש. אמן', 'a blessing goes to the voice as plain everyday Hebrew (full spelling, no nikud): ' + c);
+  const s2 = V.liturgy('אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ, כֻּלּוֹ, מִכָּל, שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ, לֹא');
+  ok2(s2 === 'אשר קידשנו במצוותיו וציוונו, כולו, מכל, שהחיינו וקיימנו והגיענו, לא', 'short prayer spelling becomes the way Israelis write it: ' + s2);
+  ok2(!/[\u0591-\u05C7]/.test(c), 'no vowel or trope marks reach the voice');
   ok2(!c.includes('בשבת') && !c.includes('('), 'the "on Shabbat" inserts are not read out');
-  ok2(V.liturgy('הוֹדוּ לַיְיָ כִּי טוֹב') === 'הוֹדוּ לַאדֹנָי כִּי טוֹב' && V.liturgy('יִבְטַח בַּיְיָ') === 'יִבְטַח בַּאדֹנָי', 'with a prefix letter: la-Adonai, ba-Adonai');
+  ok2(V.liturgy('הוֹדוּ לַיְיָ כִּי טוֹב') === 'הודו לאדונאי כי טוב' && V.liturgy('יִבְטַח בַּיְיָ') === 'יבטח באדונאי', 'with a prefix letter: la-Adonai, ba-Adonai');
   const t = V.liturgy('וַיְדַבֵּ֥ר יְהוָ֖ה אֶל־מֹשֶׁ֥ה לֵּאמֹֽר׃');
-  ok2(t === 'וַיְדַבֵּר אֲדֹנָי אֶל מֹשֶׁה לֵּאמֹר.', 'Torah verses: trope and meteg dropped, maqaf read as a space, sof pasuq is a full stop: ' + t);
-  ok2(V.liturgy('אֲדֹנָ֣י יֱהֹוִ֔ה').endsWith('אֱלֹהִים'), 'יֱהֹוִה after Adonai is read "Elohim"');
-  ok2(V.liturgy('יִשְׂרָאֵל') === 'יִשְׂרָאֵל' && V.liturgy('יַיִן').includes('יַיִן'), 'other words with yuds are left alone');
+  ok2(t === 'וידבר אדונאי אל משה לאמור.', 'Torah verses: plain letters, maqaf read as a space, sof pasuq is a full stop: ' + t);
+  ok2(V.liturgy('אֲדֹנָ֣י יֱהֹוִ֔ה').endsWith('אלוהים'), 'יֱהֹוִה after Adonai is read "Elohim"');
+  ok2(V.liturgy('יִשְׂרָאֵל') === 'ישראל' && V.liturgy('יַיִן') === 'יין', 'other words with yuds are left alone');
   ok2(V.heVoice() === 'm', 'the Hebrew voice starts as the young guy');
 }
