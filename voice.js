@@ -223,6 +223,33 @@
     return plan;
   }
 
+  // ---------------------------------------------------------------- Chabad pronunciation
+  // Google's Hebrew voice only speaks modern Israeli Hebrew. To make it sound Chabad (Lubavitch / Eastern Ashkenazi),
+  // the text sent to the voice is respelled; the screen keeps the normal spelling. Rules:
+  // God's name is read "Adoynoy"; tav without a dagesh is "s" (Shabbos); kamatz is "o" (Boruch); tzere is "ei" (Eloheinu, meilech).
+  // The changed text is also a different cache key, so Chabad clips are saved apart from Israeli ones.
+  function chabad(text) {
+    let t = String(text || '').normalize('NFD').replace(/[֑-ֽ֯]/g, '');
+    // God's name, with or without a prefix letter (לַ, בַּ, וַ ...)
+    t = t.replace(/([ובלמכה][ְ-ּ]*)?(?:י[ְ-ּ]*ה[ְ-ּ]*ו[ְ-ּ]*ה[ְ-ּ]*|י[ְ-ּ]*י[ְ-ּ]*)(?=[\s,.:;־)]|$)/g,
+      (m, pre) => (pre || '') + 'אֲדוֹיְנוֹי'.normalize('NFD'));
+    const out = [];
+    const re = /([א-ת])([ְ-ׇ]*)/g;
+    let last = 0, m;
+    while ((m = re.exec(t))) {
+      out.push(t.slice(last, m.index));
+      let [, ch, marks] = m;
+      if (ch === 'ת' && !marks.includes('ּ')) ch = 'ס';                        // soft tav -> samech
+      let tail = '';
+      if (/[\u05B8\u05C7]/.test(marks)) { marks = marks.replace(/[\u05B8\u05C7]/g, ''); tail = '\u05D5\u05B9'; }   // kamatz -> written vav-holam (o)
+      else if (marks.includes('\u05B5') && t[re.lastIndex] !== '\u05D9') tail = '\u05D9';   // tzere -> tzere + yod (ei)
+      out.push(ch + marks + tail);
+      last = re.lastIndex;
+    }
+    out.push(t.slice(last));
+    return out.join('').normalize('NFC');
+  }
+
   if (ok) { try { root.speechSynthesis.getVoices(); } catch (e) { /* fine */ } }
-  root.PAPT_VOICE = { ok: ok || HAS_AUDIO, deviceOk: ok, LANGS, cloudOn, cloudReady, split, langOf, spoken, list, pick, quality, setChoice, rate, setRate, settings, ready, speak, stop };
+  root.PAPT_VOICE = { chabad, ok: ok || HAS_AUDIO, deviceOk: ok, LANGS, cloudOn, cloudReady, split, langOf, spoken, list, pick, quality, setChoice, rate, setRate, settings, ready, speak, stop };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-nav="top">
 <main class="wrap">
 
 <style>
@@ -44,7 +44,7 @@ h1{margin:0;font:400 clamp(44px,13vw,64px)/.95 var(--display);letter-spacing:.03
 </style>
 <header class="top">
   <div>
-    <p class="tagline"><a href="./" style="color:inherit">Back to the tutor</a> · <a href="encyclopedia.html" style="color:inherit">Encyclopedia</a> · Practice arena. New questions every fight</p>
+    <p class="tagline">Practice arena. New questions every fight</p>
     <h1>Boss Fight</h1>
   </div>
   <div class="top-right"><a class="card-link" href="card.html">My card</a><p class="xp-total" id="xpTotal">Level 1 · 0 XP</p></div>
@@ -1053,21 +1053,73 @@ function sfxPick(group) {
   lastSfx[group] = name;
   return name;
 }
-function sfx(name, vol) {
-  try { clip = new Audio('sfx/' + name + '.mp3'); clip.volume = vol || 0.9; clip.play().catch(() => {}); } catch (e) { /* no sound on this device */ }
+// Sounds play through one Web Audio mixer. It keeps working after the read-aloud voice (an <audio> player) has
+// played, and several sounds can overlap. Every sound is loaded once and kept, so it starts at once.
+// If Web Audio is missing, it falls back to a plain <audio> element.
+const AC = window.AudioContext || window.webkitAudioContext;
+const sfxBuf = {}, sfxLoading = {};
+let liveSrc = [];
+function ctx() {
+  if (!AC) return null;
+  if (!audioCtx) { try { audioCtx = new AC(); } catch (e) { return null; } }
+  if (audioCtx.state !== 'running') { try { audioCtx.resume(); } catch (e) { /* resumes on the next tap */ } }
+  return audioCtx;
 }
-function stopSound() { clearTimeout(soundTimer); if (clip) { clip.pause(); clip = null; } }
+function loadSfx(name) {
+  const c = ctx();
+  if (!c) return Promise.resolve(null);
+  if (sfxBuf[name]) return Promise.resolve(sfxBuf[name]);
+  if (!sfxLoading[name]) {
+    sfxLoading[name] = fetch('sfx/' + name + '.mp3').then(r => r.arrayBuffer())
+      .then(b => new Promise((ok, no) => c.decodeAudioData(b, ok, no)))
+      .then(buf => (sfxBuf[name] = buf))
+      .catch(() => { delete sfxLoading[name]; return null; });
+  }
+  return sfxLoading[name];
+}
+// Load every fight sound in the background, so the first punch is not late.
+function preloadSfx() { const all = new Set(['round_start_fight', 'boss_entrance', 'player_special_critical_finisher', 'boss_defeated_flawless', 'boss_defeated_victory', 'boss_wins_defeat'].concat(...Object.values(SFX))); all.forEach(n => loadSfx(n)); }
+// Any tap or key wakes the mixer up again (browsers can pause it, for example after other audio played).
+['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { const c = ctx(); if (c && !Object.keys(sfxBuf).length) preloadSfx(); }, { passive: true, capture: true }));
+function sfx(name, vol) {
+  const c = ctx();
+  if (!c) { try { clip = new Audio('sfx/' + name + '.mp3'); clip.volume = vol || 0.9; clip.play().catch(() => {}); } catch (e) { /* no sound on this device */ } return; }
+  loadSfx(name).then(buf => {
+    if (!buf) { try { const a = new Audio('sfx/' + name + '.mp3'); a.volume = vol || 0.9; a.play().catch(() => {}); } catch (e) { /* no sound */ } return; }
+    const go = () => {
+      const src = c.createBufferSource(), g = c.createGain();
+      g.gain.value = vol || 0.9;
+      src.buffer = buf; src.connect(g); g.connect(c.destination);
+      src.onended = () => { liveSrc = liveSrc.filter(x => x !== src); };
+      liveSrc.push(src);
+      src.start();
+    };
+    if (c.state !== 'running') c.resume().then(go, go); else go();
+  });
+}
+// stopSound only cuts short sounds; a win or a defeat always plays to the end.
+function stopSound() {
+  clearTimeout(soundTimer);
+  if (clip) { try { clip.pause(); } catch (e) { /* gone */ } clip = null; }
+  liveSrc.forEach(s => { try { s.stop(); } catch (e) { /* already ended */ } });
+  liveSrc = [];
+}
+let endingSound = false;
 // kind: good | bad | win | lose | start | final. opts: { combo, final, flawless }
 function playSound(kind, opts) {
   opts = opts || {};
-  stopSound();
+  if (!endingSound) stopSound();
   if (!sounds.on) return;
   if (kind === 'start') sfx('round_start_fight', 0.8);
   else if (kind === 'final') sfx('boss_entrance');
   else if (kind === 'good') sfx(opts.combo >= 3 && opts.combo % 3 === 0 ? sfxPick('combo') : sfxPick(opts.final ? 'special' : 'hit'));
   else if (kind === 'bad') sfx(sfxPick(opts.final ? 'bossOuch' : 'ouch'));
-  else if (kind === 'win') { sfx('player_special_critical_finisher'); soundTimer = setTimeout(() => sfx(opts.flawless ? 'boss_defeated_flawless' : 'boss_defeated_victory'), 1600); }
-  else if (kind === 'lose') sfx('boss_wins_defeat');
+  else if (kind === 'win') {
+    endingSound = true;
+    sfx('player_special_critical_finisher');
+    soundTimer = setTimeout(() => { sfx(opts.flawless ? 'boss_defeated_flawless' : 'boss_defeated_victory'); setTimeout(() => { endingSound = false; }, 4000); }, 1600);
+  }
+  else if (kind === 'lose') { endingSound = true; sfx('boss_wins_defeat'); setTimeout(() => { endingSound = false; }, 4000); }
 }
 function saveSounds() { try { localStorage.setItem(SOUND_KEY, JSON.stringify({ on: sounds.on })); return true; } catch (e) { return false; } }
 function paintSounds() { document.getElementById('soundOn').checked = sounds.on; }
@@ -1218,6 +1270,16 @@ function show(name, focusId) {
   window.scrollTo(0, 0);
   if (focusId) $(focusId).focus({ preventScroll: true });
 }
+
+// The big Back button: inside the arena it steps back to the first screen (a fight in progress is saved and can be resumed).
+window.PAPT_onBack = () => {
+  const cur = screens.find(n => !$('s-' + n).hidden);
+  if (!cur || cur === 'start') return false;
+  if (typeof stopSpeaking === 'function') stopSpeaking();
+  if (cur === 'battle' && st && !st.done && typeof saveFight === 'function') saveFight();
+  paintResume(); show('start');
+  return true;
+};
 
 function pickRadio(group, el) {
   group.querySelectorAll('[role="radio"]').forEach(b => b.setAttribute('aria-checked', String(b === el)));
@@ -1573,7 +1635,7 @@ function renderRound(keepTries) {
   const r = st.rounds[st.round];
   if (!keepTries) { st.tries = 0; st.t0 = Date.now(); st.hiddenAt = 0; }
   stopSpeaking();
-  stopSound();
+  if (!endingSound) stopSound();
   if (isFinal() && !$('foeFig').classList.contains('final')) enterFinal();
   $('breakNote').hidden = !(st.round > 0 && st.round % 25 === 0 && st.tries === 0);
   $('round').textContent = 'Round ' + (st.round + 1) + ' of ' + st.total + ' · ' + (r.cls ? r.cls + ' · ' : '') + r.skill;
@@ -1955,5 +2017,6 @@ const warm = () => { for (const b of Object.values(FINALS)) { const im = new Ima
 if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 2500 }); else setTimeout(warm, 800);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
+<script src="nav.js"></script>
 </body>
 </html>

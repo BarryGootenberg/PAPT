@@ -59,16 +59,24 @@ input[type=date]:focus{border-color:var(--accent);outline:none}
 .hero .big{font-size:clamp(38px,9vw,56px);color:var(--accent);text-shadow:3px 3px 0 #000}
 .warn{padding:12px 14px;border:2px dashed var(--pink);border-radius:12px;font-size:14px}
 .err{color:var(--pink);font-weight:500;margin:0}
+.reader{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--panel);border:2px solid var(--line);border-radius:14px}
+.reader h2{color:var(--accent);text-shadow:2px 2px 0 #000}
+.rtabs{display:flex;gap:8px;flex-wrap:wrap}
+.rtab{padding:8px 14px;border:2px solid var(--line);border-radius:999px;background:transparent;font-size:15px;font-weight:600;color:var(--ink)}
+.rtab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:#000}
+.ropts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rtext{direction:rtl;text-align:right;font:400 var(--fs,30px)/2.1 "SBL Hebrew","Ezra SIL","Noto Serif Hebrew","Times New Roman",serif;color:var(--ink);padding:14px;background:#0e0820;border-radius:12px;min-height:120px}
+.rtext .vn{font:600 13px/1 var(--body);color:var(--cyan);margin-inline:6px;vertical-align:super;direction:ltr;unicode-bidi:isolate}
+.rref{margin:0;font-size:15px;color:var(--muted)}
+.src{margin:0;font-size:12px;color:var(--muted)}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div>
-      <p class="tagline"><a href="./">PAPT</a> · <a href="bossfight.html?subject=hebrew">Hebrew Boss Fight</a> · <a href="encyclopedia.html">Encyclopedia</a></p>
-      <h1>Bar Mitzvah</h1>
-    </div>
-    <p class="note">US calendar</p>
+    <div><h1>Bar Mitzvah</h1></div>
+    <p class="note">US calendar · Chabad</p>
   </header>
 
   <form class="card" id="form" novalidate>
@@ -80,19 +88,27 @@ input[type=date]:focus{border-color:var(--accent);outline:none}
       <input id="sunset" type="checkbox">
       <label for="sunset">I was born <b>after sunset</b><br><span class="note">A Hebrew day starts at sunset, so a birth after sunset counts as the next Hebrew day. Not sure? Ask a parent.</span></label>
     </div>
-    <div class="field">
-      <span style="font-weight:500">Our tradition</span>
-      <div class="chips" id="trad" role="group" aria-label="Tradition">
-        <button class="chip" type="button" data-t="ashkenazi" aria-pressed="true">Ashkenazi</button>
-        <button class="chip" type="button" data-t="sephardic" aria-pressed="false">Sephardic</button>
-      </div>
-    </div>
     <div class="row"><button class="cta" type="submit">Find my parasha</button></div>
     <p class="err" id="err" role="alert" hidden></p>
   </form>
 
   <section id="out" hidden aria-live="polite">
     <div class="result" id="res"></div>
+  </section>
+
+  <section class="reader" id="reader" hidden>
+    <h2>Read your portion</h2>
+    <p class="note" id="rhint">Most bar mitzvah boys read the Maftir and the Haftarah. Some read the whole parasha. Ask your rabbi which part is yours.</p>
+    <div class="rtabs" id="rtabs" role="tablist" aria-label="Part of the reading"></div>
+    <div class="ropts">
+      <button class="chip" type="button" id="optTrope" aria-pressed="true">Trope marks</button>
+      <button class="chip" type="button" id="optVowels" aria-pressed="true">Vowels (nikud)</button>
+      <button class="chip" type="button" id="smaller" aria-label="Smaller text">A−</button>
+      <button class="chip" type="button" id="bigger" aria-label="Bigger text">A+</button>
+    </div>
+    <p class="rref" id="rref"></p>
+    <div class="rtext" id="rtext" lang="he"></div>
+    <p class="src">Hebrew text: Miqra according to the Masorah (CC BY-SA), loaded from Sefaria. It needs the internet the first time; after that each part is saved on this device.</p>
   </section>
 </div>
 <script src="barmitzvah-data.js"></script>
@@ -103,50 +119,109 @@ const $ = id => document.getElementById(id);
 const KEY = 'papt-barmitzvah-v1';
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-let trad = saved.trad === 'sephardic' ? 'sephardic' : 'ashkenazi';
+const view = { trope: saved.trope !== false, vowels: saved.vowels !== false, fs: saved.fs || 30, part: saved.part || '' };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nice = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 const daysUntil = iso => Math.round((new Date(iso + 'T12:00:00') - new Date(new Date().toDateString() + ' 12:00:00')) / 86400000);
 const hd = h => h.day + ' ' + h.month + ' ' + h.year;
 const hdHe = h => h.day + ' ' + h.monthHe + ' ' + h.year;
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ dob: $('dob').value, sunset: $('sunset').checked, trope: view.trope, vowels: view.vowels, fs: view.fs, part: view.part })); } catch (e) { /* private mode */ } }
 
-function paintTrad() { for (const b of $('trad').querySelectorAll('.chip')) b.setAttribute('aria-pressed', String(b.dataset.t === trad)); }
-function save() { try { localStorage.setItem(KEY, JSON.stringify({ dob: $('dob').value, sunset: $('sunset').checked, trad })); } catch (e) { /* private mode */ } }
-
+let parts = [];
 function show() {
   const iso = $('dob').value, err = $('err');
   const r = window.PAPT_BM.lookup(window.PAPT_BARMITZVAH, iso, $('sunset').checked);
   if (r.error) {
     err.textContent = r.error === 'range' ? 'PAPT covers birthdays from ' + nice(r.first) + ' to ' + nice(r.last) + '.' : 'Pick your birthday first.';
-    err.hidden = false; $('out').hidden = true; return;
+    err.hidden = false; $('out').hidden = true; $('reader').hidden = true; return;
   }
   err.hidden = true;
   const R = r.reading, left = daysUntil(r.shabbat);
-  const haft = trad === 'sephardic' && R.seph ? R.seph : R.haftara;
   const when = left > 0 ? left.toLocaleString() + ' days to go' : left === 0 ? 'This Shabbat!' : 'Mazal tov, this already happened';
   const cards = [
     `<div class="stat hero"><h3>Your Torah portion</h3><div class="big">${R.parasha ? 'Parashat ' : ''}${esc(R.en)}</div><div class="he" lang="he">${esc(R.he)}</div><p>${esc(nice(r.shabbat))} · ${esc(when)}</p></div>`,
     `<div class="stat" style="--c:var(--cyan)"><h3>Hebrew birthday</h3><div class="big">${esc(hd(r.birthHebrew))}</div><div class="he" lang="he">${esc(hdHe(r.birthHebrew))}</div></div>`,
     `<div class="stat" style="--c:var(--good)"><h3>Bar mitzvah date</h3><div class="big">${esc(hd(r.barMitzvahHebrew))}</div><p>${esc(nice(r.barMitzvahDate))}. It begins at nightfall the evening before.</p></div>`,
     R.torah ? `<div class="stat" style="--c:var(--boss)"><h3>Torah reading</h3><div class="big" style="font-size:22px">${esc(R.torah)}</div></div>` : '',
-    haft ? `<div class="stat" style="--c:var(--pink)"><h3>Haftarah (${trad === 'sephardic' ? 'Sephardic' : 'Ashkenazi'})</h3><div class="big" style="font-size:22px">${esc(haft)}</div>${R.seph ? '<p>Ashkenazi and Sephardic communities read different haftarot this week.</p>' : ''}</div>` : '',
+    R.haftara ? `<div class="stat" style="--c:var(--pink)"><h3>Haftarah</h3><div class="big" style="font-size:22px">${esc(R.haftara)}</div></div>` : '',
   ];
   let note = '';
   if (!R.parasha) note = 'That Shabbat is a holiday, so there is a special holiday reading instead of the weekly parasha. ';
   if (R.also) note += 'Also that day: ' + R.also + '. That can change the haftarah or add an extra reading. ';
-  note += 'Always confirm the portion with your rabbi. Some communities have their own customs.';
+  note += 'Always confirm the portion with your rabbi. Chabad sometimes has its own custom for the haftarah.';
   $('res').innerHTML = cards.join('') + `<p class="warn" style="grid-column:1/-1;margin:0">${esc(note)}</p>`;
   $('out').hidden = false;
+  // The reading itself: Maftir and Haftarah first, then each aliyah.
+  const al = R.aliyot || [];
+  parts = [];
+  const maftir = al.find(a => a[0] === 'Maftir');
+  if (maftir) parts.push({ id: 'maftir', label: 'Maftir', refs: [maftir[1]] });
+  if (R.haftRefs && R.haftRefs.length) parts.push({ id: 'haftarah', label: 'Haftarah', refs: R.haftRefs });
+  al.filter(a => a[0] !== 'Maftir').forEach(a => parts.push({ id: a[0].toLowerCase().replace(/\s+/g, '-'), label: a[0], refs: [a[1]] }));
+  $('reader').hidden = !parts.length;
+  if (!parts.find(p => p.id === view.part)) view.part = parts.length ? parts[0].id : '';
+  paintTabs(); loadPart();
 }
 
-$('trad').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; trad = b.dataset.t; paintTrad(); save(); if (!$('out').hidden) show(); });
+function paintTabs() {
+  $('rtabs').innerHTML = parts.map(p => `<button class="rtab" type="button" role="tab" data-p="${p.id}" aria-selected="${p.id === view.part}">${esc(p.label)}</button>`).join('');
+  $('optTrope').setAttribute('aria-pressed', String(view.trope));
+  $('optVowels').setAttribute('aria-pressed', String(view.vowels));
+  $('rtext').style.setProperty('--fs', view.fs + 'px');
+}
+
+// ---- loading the text from Sefaria, saved on this device after the first time
+const BOOK_REF = /^(.+?) (\d+):(\d+)-(\d+):(\d+)$/;
+function cleanVerse(t) {
+  return String(t).replace(/<[^>]+>/g, '').replace(/&nbsp;|&thinsp;/g, ' ').replace(/\{[פס]\}/g, '').replace(/\s+/g, ' ').trim();
+}
+async function fetchRef(ref) {
+  const key = 'papt-tanakh-' + ref;
+  try { const c = localStorage.getItem(key); if (c) return JSON.parse(c); } catch (e) { /* no storage */ }
+  const url = 'https://www.sefaria.org/api/v3/texts/' + encodeURIComponent(ref) + '?version=' + encodeURIComponent('hebrew|Miqra according to the Masorah');
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('status ' + res.status);
+  const j = await res.json();
+  const v = (j.versions || [])[0];
+  if (!v) throw new Error('no text');
+  const m = ref.match(BOOK_REF);
+  let ch = m ? +m[2] : 1, vs = m ? +m[3] : 1;
+  const out = [];
+  const chunks = Array.isArray(v.text[0]) ? v.text : [v.text];
+  chunks.forEach((arr, k) => { if (k > 0) { ch++; vs = 1; } (Array.isArray(arr) ? arr : [arr]).forEach(t => { out.push([ch + ':' + vs, cleanVerse(t)]); vs++; }); });
+  try { localStorage.setItem(key, JSON.stringify(out)); } catch (e) { /* storage full: fine */ }
+  return out;
+}
+const TROPE = /[\u0591-\u05AF\u05BD]/g, VOWELS = /[\u05B0-\u05BC\u05C1\u05C2\u05C7]/g;
+function shape(t) { if (!view.trope) t = t.replace(TROPE, ''); if (!view.vowels) t = t.replace(VOWELS, '').replace(TROPE, ''); return t; }
+let loadSeq = 0;
+async function loadPart() {
+  const p = parts.find(x => x.id === view.part); if (!p) return;
+  const mine = ++loadSeq, box = $('rtext');
+  $('rref').textContent = p.label + ': ' + p.refs.join('; ');
+  box.innerHTML = '<span class="vn">Loading…</span>';
+  try {
+    const all = [];
+    for (const ref of p.refs) { const vs = await fetchRef(ref); all.push({ ref, vs }); }
+    if (mine !== loadSeq) return;
+    box.innerHTML = all.map(({ vs }) => vs.map(([n, t]) => `<span class="vn">${esc(n)}</span>${esc(shape(t))} `).join('')).join('<br><br>');
+  } catch (e) {
+    if (mine !== loadSeq) return;
+    box.innerHTML = '<span class="vn" style="direction:ltr">Could not load the text. Check the internet connection and tap the part again.</span>';
+  }
+}
+
+$('rtabs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; view.part = b.dataset.p; save(); paintTabs(); loadPart(); });
+$('optTrope').addEventListener('click', () => { view.trope = !view.trope; save(); paintTabs(); loadPart(); });
+$('optVowels').addEventListener('click', () => { view.vowels = !view.vowels; if (!view.vowels) view.trope = false; save(); paintTabs(); loadPart(); });
+$('smaller').addEventListener('click', () => { view.fs = Math.max(20, view.fs - 4); save(); paintTabs(); });
+$('bigger').addEventListener('click', () => { view.fs = Math.min(56, view.fs + 4); save(); paintTabs(); });
 $('form').addEventListener('submit', e => { e.preventDefault(); save(); show(); });
 $('sunset').addEventListener('change', () => { save(); if (!$('out').hidden) show(); });
 const D = window.PAPT_BARMITZVAH;
 $('dob').min = D.first; $('dob').max = D.last;
-if (saved.dob) { $('dob').value = saved.dob; $('sunset').checked = !!saved.sunset; }
-paintTrad();
-if (saved.dob) show();
+if (saved.dob) { $('dob').value = saved.dob; $('sunset').checked = !!saved.sunset; show(); }
 </script>
+<script src="nav.js"></script>
 </body>
 </html>

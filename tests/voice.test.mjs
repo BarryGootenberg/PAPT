@@ -22,3 +22,14 @@ ok(V.spoken('−4(x − 2) = 12') === 'negative 4 times the quantity x minus 2 e
 ok(V.spoken('x/5 + 3 = 7') === 'x over 5 plus 3 equals 7' && V.spoken('What is 25% of $140?') === 'What is 25 percent of 140 dollars?', 'math: fractions, plus, percent and dollars');
 ok(V.spoken('A = πr²') === 'A equals pi r squared' && V.spoken('the 50/30/20 rule') === 'the 50 30 20 rule' && V.spoken('at least 80 °F') === 'at least 80 degrees Fahrenheit', 'Encyclopedia symbols: pi, squared, 50/30/20, °F');
 ok(V.spoken('two-step equations') === 'two-step equations', 'hyphenated words are not read as minus');
+
+// Chabad read-aloud: the voice gets a respelled text (the screen keeps the normal spelling).
+{
+  const V = globalThis.PAPT_VOICE;
+  const c = V.chabad('בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, לְהַדְלִיק נֵר שֶׁל שַׁבַּת קֹדֶשׁ. אָמֵן');
+  const ok2 = (x, m) => { console.log((x ? 'PASS ' : 'FAIL ') + m); if (!x) process.exitCode = 1; };
+  ok2(c.includes('בּוֹרוּךְ'), 'Chabad: kamatz is read "o" (Boruch)');
+  ok2(c.includes('אֲדוֹיְנוֹי') && !/יְיָ/.test(c), 'Chabad: God\'s name is read "Adoynoy"');
+  ok2(c.includes('שַׁבַּס'), 'Chabad: soft tav is read "s" (Shabbos)');
+  ok2(c.includes('נֵיר') && c.includes('אוֹמֵין'), 'Chabad: tzere is read "ei" (neir, omein)');
+}

@@ -109,7 +109,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 <main class="wrap">
   <header class="top">
     <div>
-      <p class="tagline"><a href="./">Back to the tutor</a> · <a href="bossfight.html">Boss Fight arena</a> · <a href="encyclopedia.html">Encyclopedia</a></p>
+      <p class="tagline">Your fighter stats</p>
       <h1>Player Card</h1>
     </div>
     <p class="pill" id="xpTotal">Level 1 · 0 XP</p>
@@ -354,5 +354,6 @@ import('./relay/progress.js').then(async m => {
 }).catch(() => { $('status').className = 'status bad'; $('status').textContent = 'The card needs to load once while online.'; });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
+<script src="nav.js"></script>
 </body>
 </html>

@@ -21,6 +21,7 @@ const month = hd => {
 };
 const refs = x => !x ? '' : typeof x === 'string' ? x
   : (Array.isArray(x) ? x : [x]).map(a => a.k + ' ' + a.b + '-' + a.e).join('; ');
+const refList = x => !x ? [] : (Array.isArray(x) ? x : [x]).map(a => a.k + ' ' + a.b + '-' + a.e);
 const readings = [], readingIdx = new Map();
 const reading = sat => {
   const l = getLeyningOnDate(sat, false);
@@ -33,6 +34,9 @@ const reading = sat => {
     haftara: l ? refs(l.haftara) : '',
     seph: l && l.seph ? refs(l.seph) : '',
     also: evs.filter(e => !/^Parashat /.test(e.getDesc())).map(e => e.render('en')).join(', '),
+    // Text references for showing the reading itself: the 7 aliyot and maftir, and the haftarah.
+    aliyot: l && l.fullkriyah ? Object.entries(l.fullkriyah).map(([n, a]) => [n === 'M' ? 'Maftir' : 'Aliyah ' + n, a.k + ' ' + a.b + '-' + a.e]) : [],
+    haftRefs: l ? refList(l.haft) : [],
   };
   const key = JSON.stringify(r);
   if (!readingIdx.has(key)) { readingIdx.set(key, readings.length); readings.push(r); }

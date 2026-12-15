@@ -38,7 +38,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .cta.alt{background:var(--cyan);color:#00221f}
 .cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tab{padding:12px 6px;border:2px solid var(--line);border-radius:12px;background:var(--panel);font:400 20px/1 var(--display);letter-spacing:.05em;color:var(--ink)}
 .tab small{display:block;margin-top:4px;font:500 11px/1.2 var(--body);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
 .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:#000;box-shadow:3px 3px 0 #000}
@@ -81,15 +81,14 @@ summary .he-t{font:600 18px/1.2 "Noto Serif Hebrew",serif;color:var(--muted);dir
 <div class="wrap">
   <header class="top">
     <div>
-      <p class="tagline"><a href="./">PAPT</a> · <a href="barmitzvah.html">Bar Mitzvah</a> · <a href="encyclopedia.html">Encyclopedia</a></p>
+      
       <h1 id="h1">Prayers</h1>
     </div>
   </header>
   <div class="tabs" role="tablist" id="tabs">
     <button class="tab" role="tab" data-v="en">English<small>Christian</small></button>
     <button class="tab" role="tab" data-v="es">Español<small>Cristiano</small></button>
-    <button class="tab" role="tab" data-v="a">Ashkenazi<small>Jewish</small></button>
-    <button class="tab" role="tab" data-v="s">Sephardic<small>Jewish</small></button>
+    <button class="tab" role="tab" data-v="c">Hebrew<small>Jewish · Chabad</small></button>
   </div>
   <div class="chips" id="opts"></div>
   <main id="list" class="group" aria-live="polite"></main>
@@ -121,7 +120,7 @@ function listenBtn(text, lang, labels) {
     if (b.classList.contains('on')) { V.stop(); idle(); return; }
     V.stop(); document.querySelectorAll('.listen.on').forEach(x => { x.classList.remove('on'); x.textContent = labels.listen; });
     b.classList.add('on'); b.textContent = labels.stop;
-    V.speak(lang === 'he' ? text.replace(/יְהֹוָה|יְיָ/g, 'אֲדֹנָי').replace(/\(בשבת:[^)]*\)/g, '') : text, { prefer: lang, onend: idle });
+    V.speak(lang === 'he' ? V.chabad(text.replace(/\((?:בשבת|ביום טוב|בעשרה|בראש השנה|בסוכות)[^)]*\)/g, '')) : text, { prefer: lang, onend: idle });
   });
   return b;
 }
@@ -159,9 +158,9 @@ function rosary(L) {
 }
 
 function jewish() {
-  const tr = st.view; // 'a' | 's'
+  const tr = 'c';
   $('h1').textContent = 'Prayers';
-  $('opts').innerHTML = `<button class="chip" type="button" data-t="tr" aria-pressed="${st.tr}">Transliteration</button><button class="chip" type="button" data-t="en" aria-pressed="${st.en}">English</button><a class="chip" href="barmitzvah.html" style="text-decoration:none;color:inherit">Bar Mitzvah parasha →</a>`;
+  $('opts').innerHTML = `<button class="chip" type="button" data-t="tr" aria-pressed="${st.tr}">Transliteration</button><button class="chip" type="button" data-t="en" aria-pressed="${st.en}">English</button>`;
   const list = $('list'); list.innerHTML = '';
   list.className = 'group' + (st.tr ? '' : ' hidden-tr') + (st.en ? '' : ' hidden-en');
   for (const cat of Object.keys(JCATS)) {
@@ -173,8 +172,7 @@ function jewish() {
       const note = pick(p.note, tr);
       d.innerHTML = `<summary><span>${esc(p.title.en)}</span><span class="he-t" lang="he">${esc(p.title.he)}</span></summary><div class="pb">${p.when ? `<p class="when">${esc(p.when)}</p>` : ''}${lines}${note ? `<p class="tip">${esc(note)}</p>` : ''}</div>`;
       const pb = d.querySelector('.pb');
-      if (tr === 's') { const b = listenBtn(p.lines.map(l => pick(l.he, tr)).join(' '), 'he', T.en); if (b) pb.append(b); }
-      else pb.insertAdjacentHTML('beforeend', '<p class="note">🔇 The app voice speaks modern Israeli Hebrew, so Ashkenazi read-aloud will use real recordings (coming soon).</p>');
+      const b = listenBtn(p.lines.map(l => pick(l.he, tr)).join(' '), 'he', T.en); if (b) pb.append(b);
       sec.append(d);
     }
     list.append(sec);
@@ -197,8 +195,10 @@ $('list').addEventListener('click', e => {
   const a = e.target.closest('[data-open]'); if (!a) return;
   e.preventDefault(); const d = $('p-' + a.dataset.open); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 });
-if (!['en', 'es', 'a', 's'].includes(st.view)) st.view = 'en';
+if (st.view === 'a' || st.view === 's') st.view = 'c';
+if (!['en', 'es', 'c'].includes(st.view)) st.view = 'en';
 render();
 </script>
+<script src="nav.js"></script>
 </body>
 </html>
