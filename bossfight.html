@@ -1567,10 +1567,15 @@ function heFor(r) {
   const t = (window.PAPT_HE_SPEAK || {})[r.q];
   return t ? { q: t[0], h: t[1] } : null;
 }
+// The Hebrew wrapper talks like a 20-year-old Israeli: a little clean slang, the same for the guy and the woman voice.
+// The opener and closer are picked from the question itself, so a replayed hint is the same clip (saved, no new cost).
+const HE_OPEN = ['יאללה, בוא נעשה את זה ביחד.', 'סבבה, בוא נפרק את זה.', 'אוקיי, תקשיב רגע.', 'וואלה, שאלה טובה. בוא נראה.'];
+const HE_CLOSE = ['קח את הזמן. קטן עליך!', 'אתה תותח, אתה תפצח את זה.', 'בקטנה, אתה יכול!', 'יאללה, יא מלך, תנסה.'];
+const pickBy = (list, key) => list[[...String(key)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % list.length];
 function hintScript(r, hint, last) {
   const he = heFor(r);
-  if (he) return (window.PAPT_HE_SPOKEN || (t => t))('טוב, בוא נעשה את זה ביחד. השאלה היא: ' + he.q + ' רמז: ' + he.h +
-    (last && r.type === 'pick' ? ' זאת אחת משתי התשובות שנשארו על המסך.' : '') + ' קח את הזמן. אתה יכול!');   // plain text + word fixes
+  if (he) return (window.PAPT_HE_SPOKEN || (t => t))(pickBy(HE_OPEN, he.q) + ' השאלה: ' + he.q + ' רמז: ' + he.h +
+    (last && r.type === 'pick' ? ' נשארו רק שתי תשובות על המסך, ואחת מהן נכונה.' : '') + ' ' + pickBy(HE_CLOSE, he.h));   // plain text + word fixes
   const ask = [r.q, r.eq].filter(Boolean).join(' ');
   return 'Okay, let\'s go through it out loud. The question is: ' + ask + (/[.?!]$/.test(ask) ? ' ' : '. ') + 'Here is the hint. ' + hint +
     (last && r.type === 'pick' ? ' It is one of the two answers still on the screen.' : '') + ' Take your time. You\'ve got this.';

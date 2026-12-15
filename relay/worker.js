@@ -1143,7 +1143,7 @@ async function routeQuiz(request, env) {
     'Difficulty: ' + diff + ' (easy = one idea, plain recall or a simple example; medium = apply the idea to a new example; hard = two steps, compare, or explain why).\n' +
     'Rules: each question tests understanding of the idea, not trivia and not the wording of a school assignment. Exactly one answer is clearly correct; check every fact and every calculation twice. ' +
     'The 3 wrong answers are common mix-ups. All 4 answers are short and about the same length. No "all of the above". The hint teaches the idea without giving the answer. Plain text only. Never mention grades or scores.\n' +
-    'Hebrew class questions also get question_he and hint_he, which are read aloud to him: the way an Israeli teacher talks today (modern Israeli Hebrew, never formal or prayer-style), everyday words for a beginner, said to a boy, normal full spelling (בוקר, not בקר), no digits or English. Put the Hebrew word being taught in "quotes" with nikud; no nikud anywhere else. The Hebrew question must not give away the answer.\n\n' +
+    'Hebrew class questions also get question_he and hint_he, which are read aloud to him: the way a friendly 20-year-old Israeli big brother or sister talks in 2026 (casual modern Israeli Hebrew with a little clean, kid-safe slang like יאללה, סבבה, אחלה, וואלה, תכלס, בקטנה, קטן עליך; never formal or prayer-style, never rude), everyday words for a beginner, said to a boy, normal full spelling (בוקר, not בקר), no digits or English. Put the Hebrew word being taught in "quotes" with nikud; no nikud anywhere else. The Hebrew question must not give away the answer.\n\n' +
     (plan || '') +
     (ms.length ? 'RECENT MISTAKES NOT FIXED YET:\n' + ms.map(m => '- ' + m.class + ': ' + m.skill + ' (' + m.kind + ')').join('\n') + '\n' : '') +
     (avoid.length ? 'ALREADY ASKED, do not repeat these:\n' + avoid.map(a => '- ' + a).join('\n') + '\n' : '');
@@ -1629,12 +1629,13 @@ async function routeParent(request, env, path) {
 }
 
 // ---------------------------------------------------------------- natural voice
-// POST /tts { lang: 'en' | 'es' | 'he', text } -> audio/mpeg. Any other answer means "use the device voice".
+// POST /tts { lang: 'en' | 'es' | 'he', text, voice?: 'm' | 'f' (Hebrew only) } -> audio/mpeg. Any other answer means "use the device voice".
 async function routeTts(request, env, cors) {
   const body = await readJson(request);
   const lang = String((body && body.lang) || ''), text = String((body && body.text) || '');
   let r;
-  try { r = await TTS.synthesize(env, lang, text); }
+  const who = body && (body.voice === 'f' || body.voice === 'm') ? body.voice : undefined;
+  try { r = await TTS.synthesize(env, lang, text, { who }); }
   catch (e) {
     // A bad key or voice name would fail every time: tell the parent once. Google being busy (429/5xx) is not worth a message.
     if (!(e.status === 429 || e.status >= 500)) await notifyParent(env, 'problem', 'The natural voice is not working', String(e.message).slice(0, 300) + ' The app is using the device voice meanwhile. Check GOOGLE_TTS_KEY and TTS_VOICE in the relay settings.', 'tts-err-' + String(e.status));

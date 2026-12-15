@@ -6,12 +6,15 @@
 //   GOOGLE_TTS_KEY      Secret. Google Cloud API key, restricted to "Cloud Text-to-Speech API" only.
 //   TTS_VOICE           Text, optional. Chirp 3: HD voice name used for all three languages. Default Achird.
 //   TTS_VOICE_EN / _ES / _HE   Text, optional. A different voice for one language.
+//   TTS_VOICE_HE_M / _HE_F     Text, optional. The two Hebrew voices the student picks from (a young guy, a young woman).
+//                              Defaults Puck (upbeat, male) and Leda (youthful, female).
 //   TTS_MONTHLY_CHARS   Text, optional. Characters sent to Google per month before switching to device voices.
 //                       Default 900000, under Google's 1,000,000 free characters for Chirp 3: HD.
 // R2 binding: TTS (bucket papt-tts). KV binding: KV (already used by the relay) holds the monthly count.
 
 export const LOCALES = { en: 'en-US', es: 'es-US', he: 'he-IL' };
 export const DEFAULT_VOICE = 'Achird';
+export const HE_VOICES = { m: 'Puck', f: 'Leda' };
 export const DEFAULT_MONTHLY = 900000;
 export const MAX_CHARS = 4000;           // one request; the app sends ~220-character pieces, longer text is chunked by bytes below
 export const GOOGLE_MAX_BYTES = 4800;    // Google's hard limit is 5,000 bytes of text per request
@@ -49,8 +52,9 @@ function hardCut(word, maxBytes) {
   return out;
 }
 
-export function voiceFor(env, lang) {
-  const own = env['TTS_VOICE_' + lang.toUpperCase()];
+export function voiceFor(env, lang, who) {
+  const pick = lang === 'he' && HE_VOICES[who] ? (env['TTS_VOICE_HE_' + who.toUpperCase()] || HE_VOICES[who]) : '';
+  const own = pick || env['TTS_VOICE_' + lang.toUpperCase()];
   const name = String(own || env.TTS_VOICE || DEFAULT_VOICE).trim();
   // A full name ("en-US-Chirp3-HD-Kore") is used as is; a short one ("Kore") gets the language and model added.
   return /Chirp3-HD/i.test(name) ? name : LOCALES[lang] + '-Chirp3-HD-' + name;
@@ -109,7 +113,7 @@ export async function synthesize(env, lang, text, opts = {}) {
   if (!text) return { fallback: 'empty' };
   if (text.length > MAX_CHARS) return { fallback: 'too-long' };
   if (!env.GOOGLE_TTS_KEY || !env.TTS) return { fallback: 'off' };
-  const voice = voiceFor(env, lang);
+  const voice = voiceFor(env, lang, opts.who);
   const key = await cacheKey(voice, text);
   const hit = await env.TTS.get(key);
   if (hit) return { audio: new Uint8Array(await hit.arrayBuffer()), cached: true, voice };

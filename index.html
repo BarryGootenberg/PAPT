@@ -456,8 +456,9 @@ html[data-theme="blush"] .sky .grain{display:none}
   </div>
   <div class="card" id="voiceCard" hidden>
     <h2>Voice check</h2>
-    <p class="muted">"Play hint" in the Boss Fight and "Listen" in the Encyclopedia read out loud with a natural, human-sounding voice from the relay (free: it stops itself before Google's free monthly allowance and never charges). If the device is offline or the month's allowance is used up, this device's own voice reads instead. Below, pick the most natural backup voice for each language. This is saved on this device only.</p>
+    <p class="muted">"Play hint" in the Boss Fight and "Listen" in the Encyclopedia read out loud with a natural, human-sounding voice from the relay (free: it stops itself before Google's free monthly allowance and never charges). If the device is offline or the month's allowance is used up, this device's own voice reads instead. Below, pick the most natural backup voice for each language. Hebrew (the Hebrew class, prayers and the parasha) is read by a young Israeli voice: pick a guy or a woman. This is saved on this device only.</p>
     <div id="vc-rows"></div>
+    <div class="row"><span style="min-width:9em">Hebrew voice:</span> <select id="vc-he" aria-label="Hebrew natural voice"><option value="m">Young guy</option><option value="f">Young woman</option></select> <button class="ghost sm" type="button" id="vc-heTest">Test</button></div>
     <div class="row"><span style="min-width:9em">Reading speed:</span> <select id="vc-rate" aria-label="Reading speed"><option value="0.8">Slower</option><option value="0.95">Normal</option><option value="1.1">Faster</option></select></div>
     <p class="muted" id="vc-tip"></p>
   </div>
@@ -578,7 +579,7 @@ html[data-theme="blush"] .sky .grain{display:none}
       <button class="tool" type="button" data-soon="ai"><span class="ic">🤖</span><span><b>Learn how to build with AI</b><span>Coming soon</span></span><span aria-hidden="true">›</span></button>
       <a class="tool" href="bossfight.html?subject=review"><span class="ic">🔁</span><span><b>Review fight</b><span>Practice what is due for review today</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="card.html"><span class="ic">🪪</span><span><b>My Player Card</b><span>Badges and progress</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="prayers.html"><span class="ic">🙏</span><span><b>Prayers</b><span>English, Spanish and Hebrew (Chabad)</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="prayers.html"><span class="ic">🙏</span><span><b>Prayers</b><span>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="barmitzvah.html"><span class="ic">📜</span><span><b>Bar Mitzvah</b><span>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
     </div>
     <div class="pane" data-pane="quests" hidden>
@@ -1383,7 +1384,7 @@ function showReport(r) {
 const VC = [
   { lang: 'en', name: 'English', sample: 'Okay, let\'s go through it out loud. 3x − 3 = 6. Take your time. You\'ve got this.' },
   { lang: 'es', name: 'Spanish', sample: '¡Muy bien! Yo soy de Florida y mi libro es rojo.' },
-  { lang: 'he', name: 'Hebrew', sample: 'כל הכבוד! בוא נפתור את זה ביחד, צעד אחרי צעד.' },
+  { lang: 'he', name: 'Hebrew', sample: 'יאללה, כל הכבוד! בוא נפרק את זה ביחד, צעד אחרי צעד. קטן עליך.' },
 ];
 const QLABEL = { natural: 'Natural', good: 'OK', basic: 'Robotic', missing: 'Missing' };
 function voiceTip(weak) {
@@ -1420,10 +1421,13 @@ async function paintVoices() {
     box.appendChild(row);
     if (q === 'basic' || q === 'missing') weak.push(L.name);
   }
+  if (V.heVoice) $('vc-he').value = V.heVoice();
   const r = V.rate(), rs = $('vc-rate');
   rs.value = [...rs.options].reduce((best, o) => (Math.abs(o.value - r) < Math.abs(best - r) ? Number(o.value) : best), 0.95);
   $('vc-tip').textContent = voiceTip(weak);
 }
+$('vc-he').addEventListener('change', () => { if (window.PAPT_VOICE) { window.PAPT_VOICE.setHeVoice($('vc-he').value); window.PAPT_VOICE.speak(VC[2].sample); } });
+$('vc-heTest').addEventListener('click', () => { if (window.PAPT_VOICE) window.PAPT_VOICE.speak(VC[2].sample); });
 $('vc-rate').addEventListener('change', () => { if (window.PAPT_VOICE) { window.PAPT_VOICE.setRate(Number($('vc-rate').value)); window.PAPT_VOICE.speak('This is the new reading speed.'); } });
 if (window.PAPT_VOICE && window.PAPT_VOICE.ok) { try { speechSynthesis.addEventListener('voiceschanged', () => { if (!$('voiceCard').hidden) paintVoices(); }); } catch (e) { /* older browser */ } }
 

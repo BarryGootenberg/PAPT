@@ -90,7 +90,7 @@ summary .he-t{font:600 18px/1.2 "Noto Serif Hebrew",serif;color:var(--muted);dir
   <div class="tabs" role="tablist" id="tabs">
     <button class="tab" role="tab" data-v="en">English<small>Christian</small></button>
     <button class="tab" role="tab" data-v="es">Español<small>Cristiano</small></button>
-    <button class="tab" role="tab" data-v="c">Hebrew<small>Jewish · Chabad</small></button>
+    <button class="tab" role="tab" data-v="c">Hebrew<small>Jewish</small></button>
   </div>
   <div class="chips" id="opts"></div>
   <main id="list" class="group" aria-live="polite"></main>
@@ -122,7 +122,7 @@ function listenBtn(text, lang, labels) {
     if (b.classList.contains('on')) { V.stop(); idle(); return; }
     V.stop(); document.querySelectorAll('.listen.on').forEach(x => { x.classList.remove('on'); x.textContent = labels.listen; });
     b.classList.add('on'); b.textContent = labels.stop;
-    V.speak(lang === 'he' ? V.chabad(text.replace(/\((?:בשבת|ביום טוב|בעשרה|בראש השנה|בסוכות)[^)]*\)/g, '')) : text, { prefer: lang, onend: idle });
+    V.speak(lang === 'he' ? V.liturgy(text) : text, { prefer: lang, onend: idle });   // modern Israeli reading, "on Shabbat" inserts skipped
   });
   return b;
 }
@@ -162,7 +162,9 @@ function rosary(L) {
 function jewish() {
   const tr = 'c';
   $('h1').textContent = 'Prayers';
-  $('opts').innerHTML = `<button class="chip" type="button" data-t="tr" aria-pressed="${st.tr}">Transliteration</button><button class="chip" type="button" data-t="en" aria-pressed="${st.en}">English</button>`;
+  const who = V && V.heVoice ? V.heVoice() : 'm';
+  $('opts').innerHTML = `<button class="chip" type="button" data-t="tr" aria-pressed="${st.tr}">Transliteration</button><button class="chip" type="button" data-t="en" aria-pressed="${st.en}">English</button>` +
+    (V && V.setHeVoice ? `<span class="note" style="margin-inline-start:8px">Voice:</span><button class="chip" type="button" data-who="m" aria-pressed="${who === 'm'}">👦 Guy</button><button class="chip" type="button" data-who="f" aria-pressed="${who === 'f'}">👧 Girl</button>` : '');
   const list = $('list'); list.innerHTML = '';
   list.className = 'group' + (st.tr ? '' : ' hidden-tr') + (st.en ? '' : ' hidden-en');
   for (const cat of Object.keys(JCATS)) {
@@ -189,7 +191,8 @@ function render() {
 }
 $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; st.view = b.dataset.v; save(); render(); });
 $('opts').addEventListener('click', e => {
-  const c = e.target.closest('[data-c]'), t = e.target.closest('[data-t]');
+  const c = e.target.closest('[data-c]'), t = e.target.closest('[data-t]'), w = e.target.closest('[data-who]');
+  if (w && V) { V.setHeVoice(w.dataset.who); render(); return; }
   if (c) { st.church = c.dataset.c; save(); render(); }
   if (t) { st[t.dataset.t] = !st[t.dataset.t]; save(); render(); }
 });

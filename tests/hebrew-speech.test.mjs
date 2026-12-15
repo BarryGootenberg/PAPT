@@ -24,3 +24,8 @@ ok(Object.values(H).flat().every(t => !/[\u0591-\u05BD\u05BF-\u05C7"]/.test(S(t)
 ok(S('המילה "יֶלֶד" היא בלשון זכר.') === 'המילה ילד היא בלשון זכר.', 'יֶלֶד goes to the voice as plain ילד, so it is read YE-led (boy), not ye-LED');
 ok(S('הָאָח שלי') === 'האח שלי' && S('ילדים') === 'ילדים', 'the fix list only swaps whole words');
 ok(/routeVoiceReport/.test(readFileSync(new URL('../relay/worker.js', import.meta.url), 'utf8')) && /voice-report/.test(html), 'the 🚩 Sounds wrong button reaches the parent inbox');
+const SLANG = /יאללה|סבבה|אחלה|וואלה|תכלס|בקטנה|קטן עליך|תותח|יא מלך|חבל על הזמן|אש\.|פצצה|ברמות/;
+ok(Object.values(H).filter(([q, h]) => SLANG.test(q + ' ' + h)).length >= 20, 'the lines sound like a 20-year-old Israeli: clean slang in at least 20 of them');
+ok(!lines.some(t => /(^|\s)(עליי|אני חושבת?|אני אוהבת?)([\s.,!?]|$)/.test(t.replace(/"[^"]*"/g, ''))), 'nothing that only fits a male or a female speaker, so both voices can read every line');
+const wrap = html.slice(html.indexOf('const HE_OPEN'), html.indexOf('function stopSpeaking'));
+ok(/יאללה/.test(wrap) && /קטן עליך/.test(wrap) && /pickBy\(HE_OPEN, he\.q\)/.test(wrap), 'Play hint opens and closes with slang, picked from the question so a replayed hint is the same saved clip');

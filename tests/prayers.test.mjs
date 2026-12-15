@@ -27,3 +27,15 @@ ok(/two days/.test(get('shehecheyanu').note), 'diaspora two-day holidays explain
 ok(['kiddush-pesach', 'kiddush-shavuot', 'kiddush-sukkot', 'kiddush-shemini', 'rosh-hashanah', 'havdalah', 'kiddush-friday', 'chanukah', 'seder', 'birkat-hamazon', 'al-hamichyah', 'borei-nefashot'].every(get), 'Shabbat, holiday, Seder and after-meal blessings are all there');
 const bh = get('birkat-hamazon');
 ok(/הזן את/.test(plain(bh.lines.map(l => l.he).join(' '))) && /רצה והחליצנו/.test(plain(bh.lines.map(l => l.he).join(' '))) && /הב לן/.test(plain(bh.lines.map(l => l.he).join(' '))), 'Chabad Birkat HaMazon with zimun and Retzei for Shabbat');
+
+// Transliteration and read-aloud are modern Israeli Hebrew (the wording stays the Chabad siddur's).
+import { readFileSync } from 'node:fs';
+import { line, capitals } from '../scripts/translit-israeli.mjs';
+const trs = D.jewish.flatMap(p => p.lines.map(l => l.tr));
+ok(get('shabbat-candles').lines[0].tr.startsWith("Baruch atah Adonai Eloheinu melech ha'olam, asher kid'shanu b'mitzvotav v'tzivanu l'hadlik ner shel Shabbat kodesh"), 'Israeli transliteration: "Baruch atah Adonai ... Shabbat kodesh"');
+ok(!trs.some(t => /\b(Boruch|atoh|Adonoi|Shabbos|ho'olom|mitzvosov)\b/.test(t)), 'no Chabad-style spellings are left in the transliteration');
+ok(trs.filter(t => /borei p'ri hagafen/.test(t)).length >= 5 && trs.some(t => /shehecheyanu v'kiy'manu v'higi'anu laz'man hazeh/.test(t)), 'common blessings read the Israeli way (borei p\'ri hagafen, shehecheyanu v\'kiy\'manu)');
+ok(D.jewish.every(p => p.lines.every(l => l.tr === capitals(line(l.he)))), 'the saved transliteration is what scripts/translit-israeli.mjs makes from the nikud');
+const page = readFileSync(new URL('../prayers.html', import.meta.url), 'utf8');
+ok(/V\.liturgy\(/.test(page) && !/chabad/i.test(page), 'Prayers read Hebrew with the modern Israeli reading, not the Chabad respelling');
+ok(/data-who="m"/.test(page) && /data-who="f"/.test(page), 'Prayers let the student pick the young guy or young woman voice');

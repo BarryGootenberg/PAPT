@@ -34,5 +34,23 @@ log.length = 0;
 await say('Nice work on that one.');
 ok(!log.some(l => l.startsWith('fetch')) && log.includes('device Nice work on that one.'), 'after a refusal the app rests the relay for a while instead of asking every line');
 
+{
+  // Hebrew lines carry the student's voice pick (young guy / young woman) to the relay; other languages don't.
+  relayStatus = 200;
+  const seen = [], f0 = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { seen.push(JSON.parse(init.body)); return new Response('mp3', { status: 200, headers: { 'content-type': 'audio/mpeg' } }); };
+  const wait = ms => new Promise(res => setTimeout(res, ms));
+  await wait(5);
+  V.setHeVoice('f');
+  ok(V.heVoice() === 'f' && JSON.parse(localStorage.getItem('papt-voice-v1')).heVoice === 'f', 'the young woman voice is picked and saved on this device');
+  // the relay was resting after the refusals above; a fresh load of the page would try again, so wait it out here
+  const now0 = Date.now; Date.now = () => now0() + 11 * 60 * 1000;
+  await say('יאללה, קטן עליך! Nice.');
+  Date.now = now0;
+  globalThis.fetch = f0;
+  const he = seen.find(b => b.lang === 'he'), en = seen.find(b => b.lang === 'en');
+  ok(he && he.voice === 'f' && en && en.voice === undefined, 'a Hebrew line is sent with voice "f", an English one with none: ' + JSON.stringify(seen));
+  V.setHeVoice('m');
+}
 localStorage.setItem('papt-voice-v1', JSON.stringify({ cloud: false }));
 ok(V.cloudOn() === true && V.setCloud === undefined, 'the natural voice is always on, with no switch to turn it off');

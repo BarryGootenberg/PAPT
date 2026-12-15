@@ -17,6 +17,8 @@ ok(T.chunkByBytes(run).every(p => T.bytes(p) <= T.GOOGLE_MAX_BYTES), 'a sentence
 // ---- voice names
 ok(T.voiceFor({}, 'he') === 'he-IL-Chirp3-HD-Achird' && T.voiceFor({ TTS_VOICE: 'Kore' }, 'es') === 'es-US-Chirp3-HD-Kore', 'short voice names get the language added');
 ok(T.voiceFor({ TTS_VOICE: 'Kore', TTS_VOICE_EN: 'en-US-Chirp3-HD-Puck' }, 'en') === 'en-US-Chirp3-HD-Puck', 'one language can have its own voice');
+ok(T.voiceFor({}, 'he', 'm') === 'he-IL-Chirp3-HD-Puck' && T.voiceFor({}, 'he', 'f') === 'he-IL-Chirp3-HD-Leda', 'Hebrew has a young guy (Puck) and a young woman (Leda) voice');
+ok(T.voiceFor({ TTS_VOICE_HE_F: 'Zephyr' }, 'he', 'f') === 'he-IL-Chirp3-HD-Zephyr' && T.voiceFor({}, 'en', 'f') === 'en-US-Chirp3-HD-Achird', 'each Hebrew voice can be changed in the relay settings; other languages ignore the pick');
 
 // ---- a fake Cloudflare and Google
 const kv = new Map(), r2 = new Map();
@@ -93,3 +95,15 @@ googleFail = 0;
 const off = Object.assign({}, env, { GOOGLE_TTS_KEY: '' });
 r = await worker.fetch(new Request('https://relay/tts', { method: 'POST', headers: { Origin: 'https://x.io', 'x-family-code': 'fam', 'content-type': 'application/json' }, body: JSON.stringify({ lang: 'en', text: 'hi' }) }), off);
 ok(r.status === 503 && (await r.json()).fallback === 'off', 'with no Google key the app quietly uses the device voice');
+
+// ---- the two Hebrew voices
+kv.clear();
+{
+  const before = googleCalls;
+  const m = await (await tts({ lang: 'he', text: 'יאללה, קטן עליך.', voice: 'm' })).text();
+  const f = await (await tts({ lang: 'he', text: 'יאללה, קטן עליך.', voice: 'f' })).text();
+  ok(m.startsWith('MP3:he-IL-Chirp3-HD-Puck') && f.startsWith('MP3:he-IL-Chirp3-HD-Leda') && googleCalls === before + 2, 'the app\'s voice pick reaches Google, and each voice\'s clip is saved apart');
+  const x = await (await tts({ lang: 'he', text: 'יאללה, קטן עליך.', voice: 'robot' })).text();
+  ok(x.startsWith('MP3:he-IL-Chirp3-HD-Achird'), 'an unknown pick falls back to the usual voice');
+}
+

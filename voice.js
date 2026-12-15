@@ -141,10 +141,11 @@
   function cloudReady() { return HAS_AUDIO && cloudOn() && Date.now() >= cloudRestUntil && Boolean(relay()); }
   const clips = new Map();                      // text -> Promise<blob URL>, so a replayed line starts at once
   function clip(lang, text) {
-    const k = lang + '|' + text;
+    const who = lang === 'he' ? heVoice() : '';
+    const k = lang + who + '|' + text;
     if (clips.has(k)) return clips.get(k);
     const r = relay();
-    const p = root.fetch(r.url + '/tts', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': r.code }, body: JSON.stringify({ lang, text }) })
+    const p = root.fetch(r.url + '/tts', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': r.code }, body: JSON.stringify(who ? { lang, text, voice: who } : { lang, text }) })
       .then(res => {
         if (!res.ok || !/audio/.test(res.headers.get('content-type') || '')) {
           cloudRestUntil = Date.now() + (res.status === 400 ? 0 : 10 * 60 * 1000);
@@ -223,58 +224,35 @@
     return plan;
   }
 
-  // ---------------------------------------------------------------- Chabad pronunciation
-  // Google's Hebrew voice only speaks modern Israeli Hebrew. To make it sound Chabad (Lubavitch), the text sent to the
-  // voice is respelled; the screen keeps the normal spelling. The rules were checked against recordings of Rabbi Dovid
-  // Hurwitz reading the morning blessings (analysed privately, never stored in the app):
-  //   God's name -> "Adonoy" (short middle vowel, strong "noy" at the end)
-  //   kamatz -> "o" (Boruch, atoh, ho-)          tav without a dagesh -> "s" (mitzvosov, Shabbos)
-  //   tzere -> "ei" (Eloheinu, melech stays e)   cholam in the stressed syllable -> "oy" (ho-OY-lom, TOY-roh)
-  // Chabad stresses the next-to-last syllable, so that is where cholam becomes "oy"; elsewhere it stays "o" (E-lo-HEI-nu).
-  // The changed text is also a different cache key, so Chabad clips are saved apart from Israeli ones.
-  const NAME_SAY = 'אֲדֹנוֹי';   // אֲדֹנוֹי
-  const VOWEL = /[ֱ-ׇֻ]/;
-  function chabadWord(w) {
-    const cl = [];
-    const re = /([א-ת])([ְ-ׇ]*)/g; let m;
-    while ((m = re.exec(w))) cl.push([m[1], m[2]]);
-    if (!cl.length) return w;
-    // vowel nuclei: a letter with a vowel point, or a vav that is itself the vowel (shuruk / cholam male)
-    const isVowelVav = i => cl[i][0] === 'ו' && i > 0 && !VOWEL.test(cl[i - 1][1]) && (cl[i][1] === 'ּ' || /[ֹֺ]/.test(cl[i][1]));
-    const nuclei = [];
-    cl.forEach((c, i) => { if (isVowelVav(i) || (VOWEL.test(c[1]) && !(c[0] === 'ו' && /[ֹֺ]/.test(c[1]) && isVowelVav(i)))) nuclei.push(i); });
-    const stressed = nuclei.length >= 2 ? nuclei[nuclei.length - 2] : -1;
-    let out = '';
-    let skip = 0;
-    cl.forEach(([ch, marks], i) => {
-      if (skip) { skip--; return; }
-      const next = cl[i + 1];
-      // -ָיו at the end of a word (mitzvosov, yodov): the yud is silent, so say "ov"
-      if (/[\u05B8]/.test(marks) && next && next[0] === '\u05D9' && !next[1] && cl[i + 2] && cl[i + 2][0] === '\u05D5' && !cl[i + 2][1] && i + 2 === cl.length - 1) {
-        if (ch === '\u05EA' && !marks.includes('\u05BC')) ch = '\u05E1';
-        out += ch + marks.replace(/\u05B8/g, '') + '\u05D5\u05B9\u05D1'; skip = 2; return;
-      }
-      if (ch === '\u05D5' && /[\u05B8\u05C7]/.test(marks)) marks = marks.replace('\u05BC', '');   // a doubled vav with kamatz is still "vo"
-
-      if (ch === 'ת' && !marks.includes('ּ')) ch = 'ס';                          // soft tav -> s
-      let tail = '';
-      if (/[ָׇ]/.test(marks)) { marks = marks.replace(/[ָׇ]/g, ''); tail = 'וֹ'; }   // kamatz -> written "o"
-      else if (marks.includes('ֵ') && !(next && next[0] === 'י')) tail = 'י';      // tzere -> "ei"
-      const cholam = /[ֹֺ]/.test(marks);
-      if (cholam && i === stressed && !(next && next[0] === 'י')) tail += 'י';            // stressed cholam -> "oy"
-      out += ch + marks + tail;
+  // ---------------------------------------------------------------- prayers and Torah, read in modern Israeli Hebrew
+  // Blessings and the parasha are read the way an Israeli reads them today. The voice gets the full nikud (it needs the
+  // vowels for old words like קִדְּשָׁנוּ), without the trope marks, with God's name said "Adonai", and with the word that
+  // a maqaf joins read as two words. The screen keeps the text exactly as printed.
+  // In the Torah, יֱהֹוִה (after אֲדֹנָי) is read "Elohim".
+  const NAME_SAY = '\u05D0\u05B2\u05D3\u05B9\u05E0\u05B8\u05D9';             // אֲדֹנָי
+  const ELOHIM_SAY = '\u05D0\u05B1\u05DC\u05B9\u05D4\u05B4\u05D9\u05DD';     // אֱלֹהִים
+  const P = '[\u05B0-\u05BC\u05C1\u05C2\u05C7]*';
+  const NAME = new RegExp('(^|[\\s(\u05BE])([\u05D5\u05D1\u05DC\u05DB\u05DE\u05D4]' + P + ')?(\u05D9' + P + '\u05D4' + P + '\u05D5' + P + '\u05D4' + P + '|\u05D9' + P + '\u05D9' + P + ')(?=[\\s,.:;)\u05BE\u05C3]|$)', 'g');
+  function liturgy(text) {
+    let t = String(text || '').normalize('NFD')
+      .replace(/\((?:בשבת|ביום טוב|בעשרה|בראש השנה|בסוכות)[^)]*\)/g, ' ')   // "on Shabbat" inserts are not read out
+      .replace(/[\u0591-\u05AF\u05BD\u05C0\u05C4\u05C5]/g, '')            // trope, meteg, paseq, upper/lower dots
+      .replace(/\u05C3/g, '.').replace(/\u05BE/g, ' ').replace(/\{[פס]\}/g, ' ');
+    t = t.replace(NAME, (m, lead, pre, name) => {
+      const say = /\u05B1|\u05D5\u05B4/.test(name) ? ELOHIM_SAY : NAME_SAY;   // יֱהֹוִה is read Elohim
+      if (!pre) return lead + say;
+      const letter = pre[0], keep = pre.includes('\u05BC') ? '\u05BC' : '';
+      return lead + letter + keep + '\u05B7' + say.normalize('NFD').slice(0, 1) + say.normalize('NFD').slice(2);   // לַאדֹנָי: the prefix takes the a
     });
-    return out;
+    return t.replace(/\s+/g, ' ').trim().normalize('NFC');
   }
-  function chabad(text) {
-    let t = String(text || '').normalize('NFD').replace(/[֑-ֽ֯]/g, '');
-    // God's name, with or without a prefix letter (לַ, בַּ, וַ ...). Marked first so the vowel rules leave it alone.
-    t = t.replace(/([ובלמכה][ְ-ּ]*)?(?:י[ְ-ּ]*ה[ְ-ּ]*ו[ְ-ּ]*ה[ְ-ּ]*|י[ְ-ּ]*י[ְ-ּ]*)(?=[\s,.:;־)]|$)/g,
-      (m, pre) => (pre ? pre.replace(/[ְ-ּ]/g, '') + 'ַ' : '') + '\u0001');
-    t = t.replace(/[א-ת][ְ-ׇא-ת]*/g, chabadWord);
-    return t.replace(/\u0001/g, NAME_SAY).normalize('NFC');
-  }
+
+  // ---------------------------------------------------------------- the Hebrew natural voice: a young guy or a young woman
+  // Both are Google Chirp 3: HD Hebrew voices picked to sound like an Israeli in their twenties. The student or parent picks
+  // one; it is used for every Hebrew line (Hebrew class, prayers, parasha). Saved on this device.
+  function heVoice() { return settings().heVoice === 'f' ? 'f' : 'm'; }
+  function setHeVoice(v) { const s = settings(); s.heVoice = v === 'f' ? 'f' : 'm'; save(s); clips.clear(); }
 
   if (ok) { try { root.speechSynthesis.getVoices(); } catch (e) { /* fine */ } }
-  root.PAPT_VOICE = { chabad, ok: ok || HAS_AUDIO, deviceOk: ok, LANGS, cloudOn, cloudReady, split, langOf, spoken, list, pick, quality, setChoice, rate, setRate, settings, ready, speak, stop };
+  root.PAPT_VOICE = { liturgy, heVoice, setHeVoice, ok: ok || HAS_AUDIO, deviceOk: ok, LANGS, cloudOn, cloudReady, split, langOf, spoken, list, pick, quality, setChoice, rate, setRate, settings, ready, speak, stop };
 })(typeof window !== 'undefined' ? window : globalThis);

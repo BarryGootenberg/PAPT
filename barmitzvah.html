@@ -70,6 +70,12 @@ input[type=date]:focus{border-color:var(--accent);outline:none}
 .rtext{direction:rtl;text-align:right;font:400 var(--fs,30px)/2.1 "SBL Hebrew","Ezra SIL","Noto Serif Hebrew","Times New Roman",serif;color:var(--ink);padding:14px;background:#0e0820;border-radius:12px;min-height:120px}
 .rtext .vn{font:600 13px/1 var(--body);color:var(--cyan);margin-inline:6px;vertical-align:super;direction:ltr;unicode-bidi:isolate}
 .rref{margin:0;font-size:15px;color:var(--muted)}
+.rtext .w{cursor:pointer;border-radius:6px;padding:0 1px}
+.rtext .w:hover{background:color-mix(in srgb,var(--cyan) 22%,transparent)}
+.rtext .w.say{background:var(--cyan);color:#120a24}
+.rtext .vs.now{background:color-mix(in srgb,var(--accent) 22%,transparent);border-radius:8px}
+.listen{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:2px solid var(--cyan);border-radius:999px;background:transparent;color:var(--cyan);font:700 15px/1.2 var(--body)}
+.listen.on,.listen:hover{background:var(--cyan);color:#120a24}
 .src{margin:0;font-size:12px;color:var(--muted)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;600&display=swap" rel="stylesheet">
@@ -108,12 +114,20 @@ input[type=date]:focus{border-color:var(--accent);outline:none}
       <button class="chip" type="button" id="smaller" aria-label="Smaller text">A−</button>
       <button class="chip" type="button" id="bigger" aria-label="Bigger text">A+</button>
     </div>
+    <div class="ropts" id="sayBar" hidden>
+      <button class="listen" type="button" id="sayAll">🔊 Listen</button>
+      <span class="note">Voice:</span>
+      <button class="chip" type="button" data-who="m" aria-pressed="true">👦 Guy</button>
+      <button class="chip" type="button" data-who="f" aria-pressed="false">👧 Girl</button>
+    </div>
+    <p class="note" id="sayNote" hidden>Tap any word to hear just that word. This is a spoken reading in modern Israeli Hebrew, not the chanted trope melody; ask your rabbi for a chanted recording.</p>
     <p class="rref" id="rref"></p>
     <div class="rtext" id="rtext" lang="he"></div>
     <p class="src">Hebrew text: Miqra according to the Masorah (CC BY-SA), loaded from Sefaria. It needs the internet the first time; after that each part is saved on this device.</p>
   </section>
 </div>
 <script src="barmitzvah-data.js"></script>
+<script src="voice.js"></script>
 <script src="barmitzvah.js"></script>
 <script>
 'use strict';
@@ -202,20 +216,67 @@ async function loadPart() {
   const mine = ++loadSeq, box = $('rtext');
   $('rref').textContent = p.label + ': ' + p.refs.join('; ');
   box.innerHTML = '<span class="vn">Loading…</span>';
+  verses = []; paintSay();
   try {
     const all = [];
     for (const ref of p.refs) { const vs = await fetchRef(ref); all.push({ ref, vs }); }
     if (mine !== loadSeq) return;
-    box.innerHTML = all.map(({ vs }) => vs.map(([n, t]) => `<span class="vn">${esc(n)}</span>${esc(shape(t))} `).join('')).join('<br><br>');
+    verses = all.flatMap(({ vs }) => vs.map(([n, t]) => ({ n, t })));
+    let vi = 0;
+    box.innerHTML = all.map(({ vs }) => vs.map(([n, t]) => {
+      const i = vi++, raw = t.split(/\s+/), shown = shape(t).split(/\s+/);
+      const words = shown.map((w, k) => `<span class="w" data-v="${i}" data-k="${k}">${esc(w)}</span>`).join(' ');
+      return `<span class="vs" data-v="${i}"><span class="vn">${esc(n)}</span>${raw.length === shown.length ? words : esc(shape(t))}</span> `;
+    }).join('')).join('<br><br>');
+    paintSay();
   } catch (e) {
     if (mine !== loadSeq) return;
+    verses = []; paintSay();
     box.innerHTML = '<span class="vn" style="direction:ltr">Could not load the text. Check the internet connection and tap the part again.</span>';
   }
 }
 
-$('rtabs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; view.part = b.dataset.p; save(); paintTabs(); loadPart(); });
-$('optTrope').addEventListener('click', () => { view.trope = !view.trope; save(); paintTabs(); loadPart(); });
-$('optVowels').addEventListener('click', () => { view.vowels = !view.vowels; if (!view.vowels) view.trope = false; save(); paintTabs(); loadPart(); });
+// ---- hearing it: the whole part verse by verse (the verse being read is highlighted), or one tapped word.
+// Spoken in modern Israeli Hebrew by the young guy or woman voice; voice.js drops the trope marks and says God's name
+// "Adonai". Each verse is its own saved clip, so hearing a part again costs nothing.
+const V = window.PAPT_VOICE;
+let verses = [], reading = false;
+function paintSay() {
+  const can = Boolean(V && V.ok && verses.length);
+  $('sayBar').hidden = $('sayNote').hidden = !can;
+  if (!can) return;
+  const who = V.heVoice ? V.heVoice() : 'm';
+  for (const b of $('sayBar').querySelectorAll('[data-who]')) b.setAttribute('aria-pressed', String(b.dataset.who === who));
+}
+function stopSay() {
+  reading = false; if (V) V.stop();
+  $('sayAll').classList.remove('on'); $('sayAll').textContent = '🔊 Listen';
+  document.querySelectorAll('.rtext .now, .rtext .say').forEach(x => x.classList.remove('now', 'say'));
+}
+function readFrom(i) {
+  document.querySelectorAll('.rtext .vs.now').forEach(x => x.classList.remove('now'));
+  if (!reading || i >= verses.length) { stopSay(); return; }
+  const el = document.querySelector('.rtext .vs[data-v="' + i + '"]');
+  if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  V.speak(V.liturgy(verses[i].t), { prefer: 'he', onend: () => { if (reading) readFrom(i + 1); } });
+}
+$('sayAll').addEventListener('click', () => {
+  if (reading) { stopSay(); return; }
+  stopSay(); reading = true; $('sayAll').classList.add('on'); $('sayAll').textContent = '⏹ Stop';
+  readFrom(0);
+});
+$('sayBar').addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (!b || !V) return; stopSay(); V.setHeVoice(b.dataset.who); paintSay(); });
+$('rtext').addEventListener('click', e => {
+  const w = e.target.closest('.w'); if (!w || !V || !V.ok) return;
+  stopSay();
+  const raw = (verses[+w.dataset.v] || { t: '' }).t.split(/\s+/)[+w.dataset.k] || w.textContent;
+  w.classList.add('say');
+  V.speak(V.liturgy(raw), { prefer: 'he', onend: () => w.classList.remove('say') });
+});
+
+$('rtabs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; stopSay(); view.part = b.dataset.p; save(); paintTabs(); loadPart(); });
+$('optTrope').addEventListener('click', () => { stopSay(); view.trope = !view.trope; save(); paintTabs(); loadPart(); });
+$('optVowels').addEventListener('click', () => { stopSay(); view.vowels = !view.vowels; if (!view.vowels) view.trope = false; save(); paintTabs(); loadPart(); });
 $('smaller').addEventListener('click', () => { view.fs = Math.max(20, view.fs - 4); save(); paintTabs(); });
 $('bigger').addEventListener('click', () => { view.fs = Math.min(56, view.fs + 4); save(); paintTabs(); });
 $('form').addEventListener('submit', e => { e.preventDefault(); save(); show(); });
