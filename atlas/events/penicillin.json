@@ -1,0 +1,68 @@
+{
+ "id": "penicillin", "title": "The Discovery of Penicillin", "category": "science_law", "era": "modern",
+ "start_year": 1928, "end_year": 1945, "date_display": "1928 – 1945",
+ "coords": {"lat": 51.517, "lng": -0.174}, "region": "Europe", "ss_codes": [],
+ "overview": {
+  "source": "Simple English Wikipedia", "title": "Penicillin", "url": "https://simple.wikipedia.org/wiki/Penicillin",
+  "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "retrieved": "2026-12-15",
+  "note": "A sentence listing diseases, the paragraph on allergies and side effects, and one very technical paragraph were left out.",
+  "paragraphs": [
+   "Penicillin is a group of common antibiotics (penicillins), made to treat bacterial infections. It was one of the first antibiotics to be discovered, and worked well against staphylococci and streptococci. Many strains of bacteria are now resistant. Chemists and many businesses keep changing part of its structure in the effort to keep it working against the bacteria.",
+   "Once the penicillin is inside the bacteria, it destroys the cell wall by stopping new chains in the outer membrane from forming and so the structure of the membrane collapses. This means that there is no longer a structure to support the cell and control how much of substances can enter and leave so a large amount of water from the surroundings enters the cell until it can no longer function and so the cell dies.",
+   "Penicillin was discovered by Scottish scientist Sir Alexander Fleming in 1928, but it was not mass-produced until 1940 when it was first used widely during World War II.",
+   "Penicillin was discovered when Fleming noticed a mold that was stopping bacteria from growing in a petri dish. Australian scientist Howard Walter Florey made the penicillin mold into a medicine. Together with another scientist Ernst Boris Chain, Fleming and Florey were given the Nobel Prize for Medicine in 1945. The first time penicillin was used in medicine to treat a bacterial infection was in 1930.",
+   "The antibiotic penicillin is naturally produced by fungi of the genus Penicillium. There is now a whole group of antibiotics derived from Penicillium including penicillin G (by Pfizer), procaine penicillin, benzathine penicillin, and penicillin V which are effective against different bacterial diseases.",
+   "They are now used regularly in hospitals but because its use is so common in modern medicine, strains of bacteria have developed resistance against the antibiotic. This means the antibiotic can no longer kill those bacteria.",
+   "Chemist John C. Sheehan at the Massachusetts Institute of Technology (MIT) did the first chemical synthesis of penicillin in 1957."
+  ]
+ },
+ "must_know": [
+  {"id": "mk1", "fact": "Penicillin is an antibiotic: a medicine that treats infections caused by bacteria. It was one of the first antibiotics ever discovered."},
+  {"id": "mk2", "fact": "In 1928, Alexander Fleming noticed that a mold growing on one of his bacteria plates in London was stopping the bacteria around it."},
+  {"id": "mk3", "fact": "The mold was a Penicillium, and Fleming named the substance it made \"penicillin.\""},
+  {"id": "mk4", "fact": "Howard Florey and Ernst Chain turned penicillin into a real medicine, and it was mass-produced from 1940, during World War II."},
+  {"id": "mk5", "fact": "Fleming, Florey and Chain shared the Nobel Prize for Medicine in 1945."},
+  {"id": "mk6", "fact": "Penicillin works by breaking down the wall that holds a bacteria cell together."},
+  {"id": "mk7", "fact": "When antibiotics are used a lot, some bacteria become resistant, so scientists keep making new versions."}
+ ],
+ "primary_sources": [
+  {"id": "ps1", "type": "document", "title": "How the discovery happened — Fleming's 1929 paper", "author": "Alexander Fleming, St Mary's Hospital, London", "date_display": "published June 1929",
+   "excerpt": "While working with staphylococcus variants a number of culture-plates were set aside on the laboratory bench and examined from time to time. In the examinations these plates were necessarily exposed to the air and they became contaminated with various micro-organisms. It was noticed that around a large colony of a contaminating mould the staphylococcus colonies became transparent and were obviously undergoing lysis (see Fig. 1).",
+   "source_name": "British Journal of Experimental Pathology, 1929 (PubMed Central scan)", "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2048009/", "covers": ["mk2"]},
+  {"id": "ps2", "type": "document", "title": "What the mould looked like — Fleming's 1929 paper", "author": "Alexander Fleming", "date_display": "published June 1929",
+   "excerpt": "The colony appears as a white fluffy mass which rapidly increases in size and after a few days sporulates, the centre becoming dark green and later in old cultures darkens to almost black. In four or five days a bright yellow colour is produced which diffuses into the medium. … In its morphology this organism is a penicillium and in all its characters it most closely resembles P. rubrum.",
+   "source_name": "British Journal of Experimental Pathology, 1929 (PubMed Central scan)", "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2048009/", "covers": ["mk3"]},
+  {"id": "ps3", "type": "document", "title": "Giving it a name — Fleming's 1929 paper", "author": "Alexander Fleming", "date_display": "published June 1929",
+   "excerpt": "In the rest of this article allusion will constantly be made to experiments with filtrates of a broth culture of this mould, so for convenience and to avoid the repetition of the rather cumbersome phrase \"Mould broth filtrate,\" the name \"penicillin\" will be used. This will denote the filtrate of a broth culture of the particular penicillium with which we are concerned.",
+   "source_name": "British Journal of Experimental Pathology, 1929 (PubMed Central scan)", "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2048009/?page=2", "covers": ["mk3"]}
+ ],
+ "books": [],
+ "images": [
+  {"id": "img1", "kind": "portrait", "title": "Alexander Fleming in his laboratory", "caption": "Fleming at his work bench at St Mary's Hospital in London in 1943, holding a dish where bacteria are grown.", "year": "1943",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Synthetic_Production_of_Penicillin_TR1468.jpg/960px-Synthetic_Production_of_Penicillin_TR1468.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Synthetic_Production_of_Penicillin_TR1468.jpg",
+   "credit": "British Ministry of Information official photographer (Imperial War Museums TR 1468), via Wikimedia Commons", "license": "PD", "license_url": "https://creativecommons.org/publicdomain/mark/1.0/", "museum_name": null, "museum_city": null,
+   "what_is_visible": "Color photo of an older man in a white lab coat and bow tie sitting at a wooden lab bench, holding a culture dish and a small tool; jars of cotton-plugged test tubes, dishes and a desk lamp around him. Nothing else."},
+  {"id": "img2", "kind": "portrait", "title": "Sir Alexander Fleming", "caption": "Fleming's official photo from 1945, the year he shared the Nobel Prize for discovering penicillin.", "year": "1945",
+   "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Alexander_Fleming_1945_%28cropped%29.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Alexander_Fleming_1945_(cropped).jpg",
+   "credit": "Nobel Foundation, via Wikimedia Commons", "license": "PD", "license_url": "https://creativecommons.org/publicdomain/mark/1.0/", "museum_name": null, "museum_city": null,
+   "what_is_visible": "Small black-and-white head-and-shoulders photo of an older man with white hair, dark suit and bow tie. Nothing else."},
+  {"id": "img3", "kind": "artifact", "title": "Penicillium mold growing in a dish", "caption": "Round colonies of Penicillium mold on a Petri dish — the same kind of mold that grew on Fleming's plate.", "year": "photo, 2010s",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Penicillia_on_Petri_dish.jpg/960px-Penicillia_on_Petri_dish.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Penicillia_on_Petri_dish.jpg",
+   "credit": "Photo: Convallaria majalis, via Wikimedia Commons", "license": "CC-BY-SA", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "museum_name": null, "museum_city": null,
+   "what_is_visible": "Clear glass Petri dish on a white table with yellow gel and four round fuzzy mold colonies, three pale green-gray and one dark blue-green. Nothing else."},
+  {"id": "img4", "kind": "artifact", "title": "Stained-glass window of Fleming", "caption": "A church window near St Mary's Hospital in Paddington, London, shows Fleming at his lab bench.", "year": "photo, 2010s",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Alexander_fleming_stained_glass_window.jpg/960px-Alexander_fleming_stained_glass_window.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Alexander_fleming_stained_glass_window.jpg",
+   "credit": "Photo: Cnbrb, via Wikimedia Commons (St James's Church, Sussex Gardens, Paddington)", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "museum_name": null, "museum_city": null,
+   "what_is_visible": "Stained-glass window with leaves and grape decorations around a scene of a man in a white lab coat holding up a dish in a laboratory with bottles, stacked dishes and a microscope. Nothing else."}
+ ],
+ "quiz": [
+  {"id": "q1", "q": "What did Fleming notice on his culture plate in 1928?", "options": ["The bacteria had turned into gold", "A mold was stopping the bacteria around it", "The plate had cracked", "Nothing had grown at all"], "answer_index": 1, "explain": "Around a large colony of mold, the bacteria colonies had become see-through and were being destroyed.", "source_ref": "ps1", "mk": "mk2"},
+  {"id": "q2", "q": "Why did Fleming choose the name \"penicillin\"?", "options": ["It was his friend's name", "It is Latin for \"medicine\"", "It was shorter than saying \"mould broth filtrate\" over and over", "The king picked it"], "answer_index": 2, "explain": "He said the name would save him repeating the clumsy phrase \"mould broth filtrate.\"", "source_ref": "ps3", "mk": "mk3"},
+  {"id": "q3", "q": "Who turned penicillin into a medicine that could be made in large amounts?", "options": ["Howard Florey and Ernst Chain", "Thomas Edison", "Marie Curie", "Louis Pasteur"], "answer_index": 0, "explain": "Florey made the mold into a medicine with Ernst Chain, and it was mass-produced from 1940.", "source_ref": "overview", "mk": "mk4"},
+  {"id": "q4", "q": "What can happen when antibiotics are used too much?", "options": ["Bacteria become resistant", "The medicine turns into mold", "People become allergic to bread", "Nothing at all"], "answer_index": 0, "explain": "Some bacteria survive and become resistant, so the antibiotic no longer works on them.", "source_ref": "overview", "mk": "mk7"}
+ ],
+ "coverage": {
+  "mk1": ["overview:p0"], "mk2": ["ps1", "overview:p3"], "mk3": ["ps3", "ps2"], "mk4": ["overview:p3", "overview:p2"],
+  "mk5": ["overview:p3"], "mk6": ["overview:p1"], "mk7": ["overview:p5", "overview:p0"]
+ }
+}
