@@ -1595,13 +1595,13 @@ function addVoiceButton(r, hint, last) {
   if (appLink.relay && appLink.code) {
     const f = document.createElement('button');
     f.type = 'button'; f.className = 'flag-btn'; f.textContent = '🚩 Sounds wrong';
-    f.setAttribute('aria-label', 'Tell your parent the voice said something wrong');
+    f.setAttribute('aria-label', 'Report that the voice said something wrong');
     f.addEventListener('click', async () => {
       f.disabled = true; f.textContent = 'Sending...';
       try {
         const res = await fetch(appLink.relay + '/voice-report', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': appLink.code },
           body: JSON.stringify({ q: r.q, said: hintScript(r, hint, last), lang: heFor(r) ? 'he' : ((r.sub || subject) === 'spanish' ? 'es' : 'en') }) });
-        f.textContent = res.ok ? 'Thanks! Sent to your parent.' : 'Could not send. Try later.';
+        f.textContent = res.ok ? 'Thanks! We\'ll fix it.' : 'Could not send. Try later.';
       } catch (e) { f.textContent = 'Could not send. Try later.'; f.disabled = false; }
     });
     where.appendChild(f);

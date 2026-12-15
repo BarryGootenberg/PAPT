@@ -19,8 +19,11 @@ ok(sw.includes("'theme.js'") && sw.includes("'theme.css'"), 'offline copy keeps 
 const av = js.match(/const AVATARS = \[([^\]]*)\]/)[1].match(/'([^']+)'/g).map(x => x.slice(1, -1));
 for (const a of av) ok(existsSync('art/t-' + a + '.webp'), 'avatar art exists: ' + a);
 const home = readFileSync('index.html', 'utf8');
-for (const id of ['tutorName', 'xp', 'xpBar', 'xpBarWrap', 'starts', 'quests', 'questList', 'questMirror', 'log', 'text', 'send', 'photoBtn', 'snapBtn', 'photoInput', 'doneBtn', 'parentBtn', 'themeBtn', 'raidLine', 'raidName', 'raidBar', 'raidImg', 'arenaTabs', 'chatError', 'thumbs'])
+for (const id of ['tutorName', 'starts', 'quests', 'questList', 'questMirror', 'log', 'text', 'send', 'photoBtn', 'snapBtn', 'photoInput', 'doneBtn', 'parentBtn', 'themeBtn', 'raidLine', 'raidName', 'raidBar', 'raidImg', 'arenaTabs', 'chatError', 'thumbs'])
   ok(home.includes(`id="${id}"`), 'home keeps #' + id);
 ok(!/chopper/i.test(home + js), 'no third-party character art');
+ok(!home.includes('id="xpBar"') && !/\d+ XP/.test(home.slice(home.indexOf('<section id="s-home"'), home.indexOf('</section>', home.indexOf('<section id="s-home"')))), 'the home screen shows no XP (the parent report is what counts)');
+ok(home.includes('<script src="home-fx.js"></script>') && sw.includes("'home-fx.js'") && readFileSync('home-fx.js', 'utf8').includes('prefers-reduced-motion'), 'home motion loads, works offline and respects reduced motion');
+ok(home.includes('class="sky"') && home.includes('class="seg-ind"') && home.includes('class="horizon"'), 'home has the sky, the sliding tab light and the horizon');
 console.log(fail ? `theme: ${fail} failed` : `theme: ${pass} passed`);
 if (fail) process.exit(1);

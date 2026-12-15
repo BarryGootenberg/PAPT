@@ -1,7 +1,9 @@
 // Runs every test file. Any FAIL (or crash) stops the deploy.
 import { readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-const dir = new URL('.', import.meta.url).pathname;
+import { fileURLToPath } from 'node:url';
+// fileURLToPath (not .pathname) so the folder is right on Windows too, not just on GitHub's Linux machines.
+const dir = fileURLToPath(new URL('.', import.meta.url));
 let failed = 0, passed = 0;
 for (const f of readdirSync(dir).filter(f => f.endsWith('.test.mjs')).sort()) {
   const r = spawnSync(process.execPath, [dir + f], { encoding: 'utf8' });
