@@ -224,30 +224,55 @@
   }
 
   // ---------------------------------------------------------------- Chabad pronunciation
-  // Google's Hebrew voice only speaks modern Israeli Hebrew. To make it sound Chabad (Lubavitch / Eastern Ashkenazi),
-  // the text sent to the voice is respelled; the screen keeps the normal spelling. Rules:
-  // God's name is read "Adoynoy"; tav without a dagesh is "s" (Shabbos); kamatz is "o" (Boruch); tzere is "ei" (Eloheinu, meilech).
+  // Google's Hebrew voice only speaks modern Israeli Hebrew. To make it sound Chabad (Lubavitch), the text sent to the
+  // voice is respelled; the screen keeps the normal spelling. The rules were checked against recordings of Rabbi Dovid
+  // Hurwitz reading the morning blessings (analysed privately, never stored in the app):
+  //   God's name -> "Adonoy" (short middle vowel, strong "noy" at the end)
+  //   kamatz -> "o" (Boruch, atoh, ho-)          tav without a dagesh -> "s" (mitzvosov, Shabbos)
+  //   tzere -> "ei" (Eloheinu, melech stays e)   cholam in the stressed syllable -> "oy" (ho-OY-lom, TOY-roh)
+  // Chabad stresses the next-to-last syllable, so that is where cholam becomes "oy"; elsewhere it stays "o" (E-lo-HEI-nu).
   // The changed text is also a different cache key, so Chabad clips are saved apart from Israeli ones.
+  const NAME_SAY = 'אֲדֹנוֹי';   // אֲדֹנוֹי
+  const VOWEL = /[ֱ-ׇֻ]/;
+  function chabadWord(w) {
+    const cl = [];
+    const re = /([א-ת])([ְ-ׇ]*)/g; let m;
+    while ((m = re.exec(w))) cl.push([m[1], m[2]]);
+    if (!cl.length) return w;
+    // vowel nuclei: a letter with a vowel point, or a vav that is itself the vowel (shuruk / cholam male)
+    const isVowelVav = i => cl[i][0] === 'ו' && i > 0 && !VOWEL.test(cl[i - 1][1]) && (cl[i][1] === 'ּ' || /[ֹֺ]/.test(cl[i][1]));
+    const nuclei = [];
+    cl.forEach((c, i) => { if (isVowelVav(i) || (VOWEL.test(c[1]) && !(c[0] === 'ו' && /[ֹֺ]/.test(c[1]) && isVowelVav(i)))) nuclei.push(i); });
+    const stressed = nuclei.length >= 2 ? nuclei[nuclei.length - 2] : -1;
+    let out = '';
+    let skip = 0;
+    cl.forEach(([ch, marks], i) => {
+      if (skip) { skip--; return; }
+      const next = cl[i + 1];
+      // -ָיו at the end of a word (mitzvosov, yodov): the yud is silent, so say "ov"
+      if (/[\u05B8]/.test(marks) && next && next[0] === '\u05D9' && !next[1] && cl[i + 2] && cl[i + 2][0] === '\u05D5' && !cl[i + 2][1] && i + 2 === cl.length - 1) {
+        if (ch === '\u05EA' && !marks.includes('\u05BC')) ch = '\u05E1';
+        out += ch + marks.replace(/\u05B8/g, '') + '\u05D5\u05B9\u05D1'; skip = 2; return;
+      }
+      if (ch === '\u05D5' && /[\u05B8\u05C7]/.test(marks)) marks = marks.replace('\u05BC', '');   // a doubled vav with kamatz is still "vo"
+
+      if (ch === 'ת' && !marks.includes('ּ')) ch = 'ס';                          // soft tav -> s
+      let tail = '';
+      if (/[ָׇ]/.test(marks)) { marks = marks.replace(/[ָׇ]/g, ''); tail = 'וֹ'; }   // kamatz -> written "o"
+      else if (marks.includes('ֵ') && !(next && next[0] === 'י')) tail = 'י';      // tzere -> "ei"
+      const cholam = /[ֹֺ]/.test(marks);
+      if (cholam && i === stressed && !(next && next[0] === 'י')) tail += 'י';            // stressed cholam -> "oy"
+      out += ch + marks + tail;
+    });
+    return out;
+  }
   function chabad(text) {
     let t = String(text || '').normalize('NFD').replace(/[֑-ֽ֯]/g, '');
-    // God's name, with or without a prefix letter (לַ, בַּ, וַ ...)
+    // God's name, with or without a prefix letter (לַ, בַּ, וַ ...). Marked first so the vowel rules leave it alone.
     t = t.replace(/([ובלמכה][ְ-ּ]*)?(?:י[ְ-ּ]*ה[ְ-ּ]*ו[ְ-ּ]*ה[ְ-ּ]*|י[ְ-ּ]*י[ְ-ּ]*)(?=[\s,.:;־)]|$)/g,
-      (m, pre) => (pre || '') + 'אֲדוֹיְנוֹי'.normalize('NFD'));
-    const out = [];
-    const re = /([א-ת])([ְ-ׇ]*)/g;
-    let last = 0, m;
-    while ((m = re.exec(t))) {
-      out.push(t.slice(last, m.index));
-      let [, ch, marks] = m;
-      if (ch === 'ת' && !marks.includes('ּ')) ch = 'ס';                        // soft tav -> samech
-      let tail = '';
-      if (/[\u05B8\u05C7]/.test(marks)) { marks = marks.replace(/[\u05B8\u05C7]/g, ''); tail = '\u05D5\u05B9'; }   // kamatz -> written vav-holam (o)
-      else if (marks.includes('\u05B5') && t[re.lastIndex] !== '\u05D9') tail = '\u05D9';   // tzere -> tzere + yod (ei)
-      out.push(ch + marks + tail);
-      last = re.lastIndex;
-    }
-    out.push(t.slice(last));
-    return out.join('').normalize('NFC');
+      (m, pre) => (pre ? pre.replace(/[ְ-ּ]/g, '') + 'ַ' : '') + '\u0001');
+    t = t.replace(/[א-ת][ְ-ׇא-ת]*/g, chabadWord);
+    return t.replace(/\u0001/g, NAME_SAY).normalize('NFC');
   }
 
   if (ok) { try { root.speechSynthesis.getVoices(); } catch (e) { /* fine */ } }

@@ -29,7 +29,9 @@ ok(V.spoken('two-step equations') === 'two-step equations', 'hyphenated words ar
   const c = V.chabad('בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, לְהַדְלִיק נֵר שֶׁל שַׁבַּת קֹדֶשׁ. אָמֵן');
   const ok2 = (x, m) => { console.log((x ? 'PASS ' : 'FAIL ') + m); if (!x) process.exitCode = 1; };
   ok2(c.includes('בּוֹרוּךְ'), 'Chabad: kamatz is read "o" (Boruch)');
-  ok2(c.includes('אֲדוֹיְנוֹי') && !/יְיָ/.test(c), 'Chabad: God\'s name is read "Adoynoy"');
+  ok2(c.includes('אֲדֹנוֹי') && !/יְיָ/.test(c), 'Chabad: God\'s name is read "Adonoy"');
+  ok2(V.chabad('הָעוֹלָם').includes('עוֹי') && !V.chabad('אֱלֹהֵינוּ').includes('לֹי'), 'Chabad: stressed cholam is "oy" (ho-OY-lom), unstressed stays "o" (Eloheinu)');
+  ok2(V.chabad('בְּמִצְוֹתָיו').endsWith('סוֹב'), 'Chabad: -otav is read "-osov"');
   ok2(c.includes('שַׁבַּס'), 'Chabad: soft tav is read "s" (Shabbos)');
   ok2(c.includes('נֵיר') && c.includes('אוֹמֵין'), 'Chabad: tzere is read "ei" (neir, omein)');
 }
