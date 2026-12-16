@@ -98,6 +98,7 @@
     scope.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });   // dictionary text only, never user text
     // data-tx: the element's own English text. Its English is remembered, and re-read if a script changed the text since.
     scope.querySelectorAll('[data-tx]').forEach(el => {
+      if (el.children && el.children.length) return;    // a script has since filled it with other elements: leave it alone
       const m = memo.get(el) || {};
       if (m.out === undefined || el.textContent !== m.out) m.src = norm(el.textContent);
       m.out = tx(m.src); if (el.textContent !== m.out) el.textContent = m.out;

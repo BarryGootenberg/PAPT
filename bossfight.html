@@ -58,7 +58,7 @@ h1{margin:0;font:400 clamp(44px,13vw,64px)/.95 var(--display);letter-spacing:.03
     <p class="tagline" data-tx>Practice arena. New questions every fight</p>
     <h1 data-tx>Boss Fight</h1>
   </div>
-  <div class="top-right"><a class="card-link" href="card.html" data-tx>My Profile</a><p class="xp-total" id="xpTotal">Level 1 · 0 XP</p></div>
+  <div class="top-right"><a class="card-link" href="card.html" data-tx>My Profile</a><p class="xp-total" id="xpTotal" data-tx>Level 1 · 0 XP</p></div>
 </header>
 
 <style>
@@ -98,7 +98,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     <h2 id="h-class" data-tx>Pick your class</h2>
     <div class="chips" role="radiogroup" aria-labelledby="h-class">
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="focus" id="focusChip" hidden data-tx>My weak spots</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="review" id="reviewChip" hidden>Review</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="review" id="reviewChip" hidden data-tx>Review</button>
       <button class="chip" type="button" role="radio" aria-checked="true" data-subject="math" data-tx>Math</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="science" data-tx>Science</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="ela" data-tx>Language Arts</button>
@@ -156,7 +156,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <div class="step" data-step="ready" hidden>
     <h2 data-tx>Ready check</h2>
     <dl class="ready" id="readyList"></dl>
-    <button class="cta" type="button" id="enter">Enter the arena</button>
+    <button class="cta" type="button" id="enter" data-tx>Enter the arena</button>
     <p class="note" id="enterFinal"></p>
     <div class="vs" id="readyVs" hidden></div>
     <div class="raid" id="raidBox" hidden>
@@ -174,7 +174,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 
   <div class="stepnav">
     <button class="ghost" type="button" id="stepBack" data-tx>← Back</button>
-    <button class="cta" type="button" id="stepNext">Next →</button>
+    <button class="cta" type="button" id="stepNext" data-tx>Next →</button>
   </div>
 </section>
 
@@ -184,7 +184,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .bar .cta{flex:1}
 </style>
 <section id="s-intro" hidden>
-  <h2 id="introTitle" tabindex="-1">The boss appears</h2>
+  <h2 id="introTitle" tabindex="-1" data-tx>The boss appears</h2>
   <img id="introImg" class="page" alt="" width="784" height="1168">
   <div class="vs" id="introVs" hidden></div>
   <p class="taunt-big" id="introTaunt"></p>
@@ -192,7 +192,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <p class="intro-info" id="introInfo"></p>
   <div class="bar">
     <button class="ghost" type="button" id="backStart" data-tx>Back</button>
-    <button class="cta" type="button" id="fight">Fight!</button>
+    <button class="cta" type="button" id="fight" data-tx>Fight!</button>
   </div>
 </section>
 
@@ -347,7 +347,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     <p class="eq" id="eq" hidden></p>
     <div id="answerArea"></div>
     <p class="feedback" id="feedback" aria-live="polite"></p>
-    <aside class="sticky" id="sticky" aria-live="polite" hidden><span class="sticky-tag" id="stickyTag">Hint</span><p id="stickyHe" class="sticky-he" dir="rtl" lang="he" hidden></p><p id="stickyText"></p></aside>
+    <aside class="sticky" id="sticky" aria-live="polite" hidden><span class="sticky-tag" id="stickyTag" data-tx>Hint</span><p id="stickyHe" class="sticky-he" dir="rtl" lang="he" hidden></p><p id="stickyText"></p></aside>
     <button class="cta" type="button" id="next" hidden data-tx>Next round</button>
   </div>
 </section>
@@ -361,7 +361,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .score .total{padding-top:8px;border-top:2px solid var(--line);color:var(--ink);font-weight:700}
 </style>
 <section id="s-end" hidden>
-  <h2 class="banner" id="endTitle" tabindex="-1">Boss defeated!</h2>
+  <h2 class="banner" id="endTitle" tabindex="-1" data-tx>Boss defeated!</h2>
   <p class="endline" id="endLine"></p>
   <dl class="score" id="score"></dl>
   <div class="extras" id="endExtras"></div>
@@ -369,7 +369,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <div class="vs won" id="endVs" hidden></div>
   <div class="bar">
     <button class="ghost" type="button" id="change" data-tx>Change boss</button>
-    <button class="cta" type="button" id="again">Fight again</button>
+    <button class="cta" type="button" id="again" data-tx>Fight again</button>
   </div>
 </section>
 
@@ -532,70 +532,70 @@ const BOSSES = {};
 
 // The fighters. The student picks one to be, and fights any of the others. Each opponent has a level.
 const TIERS = {
-  easy: { label: 'Easy', first: 10, clear: 5 },
-  medium: { label: 'Medium', first: 15, clear: 10 },
-  hard: { label: 'Hard', first: 20, clear: 15 },
-  boss: { label: 'Boss', first: 20, clear: 15 },
+  easy: { label: tx('Easy'), first: 10, clear: 5 },
+  medium: { label: tx('Medium'), first: 15, clear: 10 },
+  hard: { label: tx('Hard'), first: 20, clear: 15 },
+  boss: { label: tx('Boss'), first: 20, clear: 15 },
 };
 const TALK = {
-  easy: { open: 'Ready for a friendly match?', hit: ['Nice one!', 'Whoa, you are good.', 'You got me. Good game!'], miss: ['Blocked! Try again.', 'So close.', 'One more miss and I win.'] },
-  medium: { open: 'Show me what you know.', hit: ['Solid hit.', 'You are making me work.', 'I am out. Well fought!'], miss: ['Not this time.', 'I saw that coming.', 'My guard is still up.'] },
-  hard: { open: 'You will need your very best.', hit: ['That actually hurt.', 'Nobody lands that on me.', 'Beaten. I did not expect that.'], miss: ['Too slow.', 'Is that all?', 'You are running out of shields.'] },
+  easy: { open: tx('Ready for a friendly match?'), hit: [tx('Nice one!'), tx('Whoa, you are good.'), tx('You got me. Good game!')], miss: [tx('Blocked! Try again.'), tx('So close.'), tx('One more miss and I win.')] },
+  medium: { open: tx('Show me what you know.'), hit: [tx('Solid hit.'), tx('You are making me work.'), tx('I am out. Well fought!')], miss: [tx('Not this time.'), tx('I saw that coming.'), tx('My guard is still up.')] },
+  hard: { open: tx('You will need your very best.'), hit: [tx('That actually hurt.'), tx('Nobody lands that on me.'), tx('Beaten. I did not expect that.')], miss: [tx('Too slow.'), tx('Is that all?'), tx('You are running out of shields.')] },
 };
 // id, name, level, fighting style. Pictures: art/c-<id>.webp (full) and art/t-<id>.webp (small card).
 const FIGHTERS = [
-  ['volt', 'Volt Raijin', 'hard', 'Lightning brawler. Chain-shock combos with voltage-charged fists.'],
-  ['kai', 'Kai Steelwind', 'medium', 'Dual-dagger duelist. Fast slashing flurries and counter-parries.'],
-  ['rio', 'Captain Rio Marlowe', 'medium', 'Navigator tactician. Reads the battlefield and always finds the weak point.'],
-  ['shade', 'Shade Kurogane', 'hard', 'Dark-storm bruiser. Spiked gauntlets crackle with purple lightning.'],
-  ['blaze', 'Blaze Cogsworth', 'medium', 'Steam-powered fighter. Piston punches and crushing grapples.'],
-  ['vesper', 'Lord Vesper Nyx', 'hard', 'Shadow-mist sorcerer. Curses, illusions and swirling violet smoke.'],
-  ['pip', 'Pip Wilder', 'easy', 'Ruin runner. Agile, full of traps, spots openings no one else sees.'],
-  ['ace', 'Ace Valerian', 'medium', 'Gunslinger. Rapid twin-pistol fire and impossible trick shots.'],
-  ['rook', 'Rook Tidewell', 'easy', 'Pirate street fighter. Relentless fists and a never-quit grin.'],
-  ['sylas', 'Sylas Verdant', 'medium', 'Crystal paladin. An emerald staff that heals and throws up light shields.'],
-  ['theo', 'Theo Quark', 'easy', 'Gadget genius. Plasma-core blasts and deployable force fields.'],
-  ['valen', 'Count Valen Rosethorn', 'hard', 'Thorn duelist. Rose-vine whips and disarming charm.'],
-  ['dash', 'Dash Kimura', 'easy', 'Speedster. Blitz strikes too fast to block.'],
-  ['seraph', 'Seraph Aldric', 'hard', 'Holy knight commander. Radiant sword strikes and an iron defense.'],
-  ['jasper', 'Jasper Grin', 'medium', 'Showman trickster. Skull-cane strikes and sleight-of-hand misdirection.'],
-  ['scarlet', 'Scarlet Ironheart', 'hard', 'Greatsword vanguard. Heavy cleaving blows that break through guards.'],
-  ['nix', 'Nix Sprocket', 'easy', 'Field tinkerer. Gadgets, traps, and fixes anything mid-fight.'],
-  ['amethyst', 'Amethyst Veyra', 'hard', 'Arcane mage. Orb bolts and barrier spells from her staff.'],
-  ['rena', 'Rena Thunderclap', 'medium', 'Thunder brawler. Lightning gauntlet punches that shake the ground.'],
-  ['sunny', 'Sunny Marigold', 'easy', 'Swashbuckling deckhand. Acrobatic kicks and rope-swing ambushes.'],
-  ['noctis', 'Lady Noctis Kuroha', 'hard', 'Shadow noble. A cold strategist who controls the fight from afar.'],
-  ['rivet', 'Rivet Bluebell', 'easy', 'Mech-fist kid. Rocket-powered punches with huge knockback.'],
-  ['zahra', 'Zahra Moonveil', 'medium', 'Desert oracle. Sand storms and foresight that sees attacks coming.'],
-  ['juniper', 'Juniper Fairwind', 'easy', 'Treasure hunter. Map-smart tactics, wind gusts and booby traps.'],
-  ['kiko', 'Kiko Starling', 'easy', 'Island scrapper. Fast kicks and endless energy.'],
-  ['crimson', 'Admiral Crimson Vale', 'hard', 'Fleet commander. Rapier mastery and naval battle tactics.'],
-  ['nova', 'Nova Twinkle', 'easy', 'Pop-star acrobat. Star-burst blasts and dazzling aerial combos.'],
-  ['ivy', 'Dr. Ivy Gearlock', 'medium', 'Battle chemist. Explosive potions and alchemy smoke bombs.'],
-  ['celestine', 'Dame Celestine Fleur', 'hard', 'Shield-wall knight. Unbreakable defense and righteous counterstrikes.'],
-  ['aria', 'Aria Brushwood', 'medium', 'Bard-artist. Paint-splash spells and battle songs that power up allies.'],
+  ['volt', 'Volt Raijin', 'hard', tx('Lightning brawler. Chain-shock combos with voltage-charged fists.')],
+  ['kai', 'Kai Steelwind', 'medium', tx('Dual-dagger duelist. Fast slashing flurries and counter-parries.')],
+  ['rio', 'Captain Rio Marlowe', 'medium', tx('Navigator tactician. Reads the battlefield and always finds the weak point.')],
+  ['shade', 'Shade Kurogane', 'hard', tx('Dark-storm bruiser. Spiked gauntlets crackle with purple lightning.')],
+  ['blaze', 'Blaze Cogsworth', 'medium', tx('Steam-powered fighter. Piston punches and crushing grapples.')],
+  ['vesper', 'Lord Vesper Nyx', 'hard', tx('Shadow-mist sorcerer. Curses, illusions and swirling violet smoke.')],
+  ['pip', 'Pip Wilder', 'easy', tx('Ruin runner. Agile, full of traps, spots openings no one else sees.')],
+  ['ace', 'Ace Valerian', 'medium', tx('Gunslinger. Rapid twin-pistol fire and impossible trick shots.')],
+  ['rook', 'Rook Tidewell', 'easy', tx('Pirate street fighter. Relentless fists and a never-quit grin.')],
+  ['sylas', 'Sylas Verdant', 'medium', tx('Crystal paladin. An emerald staff that heals and throws up light shields.')],
+  ['theo', 'Theo Quark', 'easy', tx('Gadget genius. Plasma-core blasts and deployable force fields.')],
+  ['valen', 'Count Valen Rosethorn', 'hard', tx('Thorn duelist. Rose-vine whips and disarming charm.')],
+  ['dash', 'Dash Kimura', 'easy', tx('Speedster. Blitz strikes too fast to block.')],
+  ['seraph', 'Seraph Aldric', 'hard', tx('Holy knight commander. Radiant sword strikes and an iron defense.')],
+  ['jasper', 'Jasper Grin', 'medium', tx('Showman trickster. Skull-cane strikes and sleight-of-hand misdirection.')],
+  ['scarlet', 'Scarlet Ironheart', 'hard', tx('Greatsword vanguard. Heavy cleaving blows that break through guards.')],
+  ['nix', 'Nix Sprocket', 'easy', tx('Field tinkerer. Gadgets, traps, and fixes anything mid-fight.')],
+  ['amethyst', 'Amethyst Veyra', 'hard', tx('Arcane mage. Orb bolts and barrier spells from her staff.')],
+  ['rena', 'Rena Thunderclap', 'medium', tx('Thunder brawler. Lightning gauntlet punches that shake the ground.')],
+  ['sunny', 'Sunny Marigold', 'easy', tx('Swashbuckling deckhand. Acrobatic kicks and rope-swing ambushes.')],
+  ['noctis', 'Lady Noctis Kuroha', 'hard', tx('Shadow noble. A cold strategist who controls the fight from afar.')],
+  ['rivet', 'Rivet Bluebell', 'easy', tx('Mech-fist kid. Rocket-powered punches with huge knockback.')],
+  ['zahra', 'Zahra Moonveil', 'medium', tx('Desert oracle. Sand storms and foresight that sees attacks coming.')],
+  ['juniper', 'Juniper Fairwind', 'easy', tx('Treasure hunter. Map-smart tactics, wind gusts and booby traps.')],
+  ['kiko', 'Kiko Starling', 'easy', tx('Island scrapper. Fast kicks and endless energy.')],
+  ['crimson', 'Admiral Crimson Vale', 'hard', tx('Fleet commander. Rapier mastery and naval battle tactics.')],
+  ['nova', 'Nova Twinkle', 'easy', tx('Pop-star acrobat. Star-burst blasts and dazzling aerial combos.')],
+  ['ivy', 'Dr. Ivy Gearlock', 'medium', tx('Battle chemist. Explosive potions and alchemy smoke bombs.')],
+  ['celestine', 'Dame Celestine Fleur', 'hard', tx('Shield-wall knight. Unbreakable defense and righteous counterstrikes.')],
+  ['aria', 'Aria Brushwood', 'medium', tx('Bard-artist. Paint-splash spells and battle songs that power up allies.')],
 ];
 for (const [id, name, tier, tag] of FIGHTERS) {
-  BOSSES[id] = Object.assign({ name, tier, tag, roster: true, face: 'art/c-' + id + '.webp', thumb: 'art/t-' + id + '.webp', escaped: name + ' takes this round. Train up and run it back.' }, TALK[tier]);
+  BOSSES[id] = Object.assign({ name, tier, tag, roster: true, face: 'art/c-' + id + '.webp', thumb: 'art/t-' + id + '.webp', escaped: tx('{name} takes this round. Train up and run it back.', { name }) }, TALK[tier]);
 }
 
 // The final bosses. One per class; the Grand Boss takes the mix, weak-spot fights and any class without its own boss.
-const FINAL_HIT = ['You actually hurt me?!', 'Impossible. Again?!', 'NO! Defeated by a 7th grader!'];
+const FINAL_HIT = [tx('You actually hurt me?!'), tx('Impossible. Again?!'), tx('NO! Defeated by a 7th grader!')];
 const FINALS = {
-  math: { name: 'Equation Queen', tag: 'Every problem bends to her rule. Solve or kneel.', open: 'Every equation answers to me. Solve this or kneel!', miss: ['The numbers obey ME.', 'Wrong variable, little hero.', 'Your math crumbles before my throne.'] },
-  science: { name: 'Professor Volt', tag: 'Mad scientist. Turns every fact into a lab explosion.', open: 'My hypothesis: you lose. Let us run the experiment!', miss: ['Experiment failed. For you!', 'Data says: you are wrong.', 'Ha! Back to the lab notebook.'] },
-  ela: { name: 'Ink Sorceress', tag: 'Writes your defeat in permanent ink.', open: 'I have already written how this story ends.', miss: ['Plot twist: you missed.', 'Your sentence ends here.', 'Not a word of that was right.'] },
-  civics: { name: 'Judge Titan', tag: 'Rules the court of the Constitution.', open: 'Order in the court! Your final trial begins.', miss: ['Objection sustained!', 'The court finds that wrong.', 'Case closed. Against you.'] },
-  spanish: { name: 'El Campeón', tag: 'Undefeated champion of the Spanish ring.', open: '¡Prepárate! The champion never loses.', miss: ['¡No, no, no!', '¡Casi! But no.', 'The champion still stands.'] },
-  hebrew: { name: 'Desert Guardian', tag: 'Ancient keeper of the desert letters.', open: 'Only the worthy pass the desert gate.', miss: ['The sands swallow that answer.', 'The gate stays shut.', 'The desert does not forgive.'] },
-  pe: { name: 'Coach Titan', tag: 'Drills you until the whistle blows.', open: 'Drop and give me one right answer!', miss: ['Run it again!', 'That was a foul!', 'Twenty laps for that one.'] },
-  law: { name: 'Scale Warlord', tag: 'Weighs every answer on his iron scales.', open: 'My scales weigh every answer. Yours will come up light.', miss: ['The scales tip my way.', 'Guilty of a wrong answer.', 'Justice is mine.'] },
-  cs: { name: 'Code Inventor', tag: 'Hacks the arena with endless code.', open: 'Your code ends at my final bug.', miss: ['Syntax error, hero.', 'Bug detected. In you.', 'Compiling your defeat...'] },
-  art: { name: 'Paint Titan', tag: 'Paints the arena in your defeat.', open: 'This arena is my canvas, and you are just a sketch.', miss: ['Smudged it!', 'Wrong color, wrong answer.', 'Back to the sketchbook.'] },
-  money: { name: 'Tycoon Dragon', tag: 'Hoards gold, and every right answer.', open: 'My vault is full of fighters like you.', miss: ['That cost you!', 'Bankrupt answer.', 'Another coin for my hoard.'] },
-  overlord: { name: 'Overlord', tag: 'The Grand Boss. Masters every subject.', open: 'I rule every subject. Kneel before the Overlord!', miss: ['The Overlord sees all.', 'Pathetic. Again!', 'Every subject bows to me.'] },
+  math: { name: tx('Equation Queen'), tag: tx('Every problem bends to her rule. Solve or kneel.'), open: tx('Every equation answers to me. Solve this or kneel!'), miss: [tx('The numbers obey ME.'), tx('Wrong variable, little hero.'), tx('Your math crumbles before my throne.')] },
+  science: { name: tx('Professor Volt'), tag: tx('Mad scientist. Turns every fact into a lab explosion.'), open: tx('My hypothesis: you lose. Let us run the experiment!'), miss: [tx('Experiment failed. For you!'), tx('Data says: you are wrong.'), tx('Ha! Back to the lab notebook.')] },
+  ela: { name: tx('Ink Sorceress'), tag: tx('Writes your defeat in permanent ink.'), open: tx('I have already written how this story ends.'), miss: [tx('Plot twist: you missed.'), tx('Your sentence ends here.'), tx('Not a word of that was right.')] },
+  civics: { name: tx('Judge Titan'), tag: tx('Rules the court of the Constitution.'), open: tx('Order in the court! Your final trial begins.'), miss: [tx('Objection sustained!'), tx('The court finds that wrong.'), tx('Case closed. Against you.')] },
+  spanish: { name: tx('El Campeón'), tag: tx('Undefeated champion of the Spanish ring.'), open: tx('¡Prepárate! The champion never loses.'), miss: [tx('¡No, no, no!'), tx('¡Casi! But no.'), tx('The champion still stands.')] },
+  hebrew: { name: tx('Desert Guardian'), tag: tx('Ancient keeper of the desert letters.'), open: tx('Only the worthy pass the desert gate.'), miss: [tx('The sands swallow that answer.'), tx('The gate stays shut.'), tx('The desert does not forgive.')] },
+  pe: { name: tx('Coach Titan'), tag: tx('Drills you until the whistle blows.'), open: tx('Drop and give me one right answer!'), miss: [tx('Run it again!'), tx('That was a foul!'), tx('Twenty laps for that one.')] },
+  law: { name: tx('Scale Warlord'), tag: tx('Weighs every answer on his iron scales.'), open: tx('My scales weigh every answer. Yours will come up light.'), miss: [tx('The scales tip my way.'), tx('Guilty of a wrong answer.'), tx('Justice is mine.')] },
+  cs: { name: tx('Code Inventor'), tag: tx('Hacks the arena with endless code.'), open: tx('Your code ends at my final bug.'), miss: [tx('Syntax error, hero.'), tx('Bug detected. In you.'), tx('Compiling your defeat...')] },
+  art: { name: tx('Paint Titan'), tag: tx('Paints the arena in your defeat.'), open: tx('This arena is my canvas, and you are just a sketch.'), miss: [tx('Smudged it!'), tx('Wrong color, wrong answer.'), tx('Back to the sketchbook.')] },
+  money: { name: tx('Tycoon Dragon'), tag: tx('Hoards gold, and every right answer.'), open: tx('My vault is full of fighters like you.'), miss: [tx('That cost you!'), tx('Bankrupt answer.'), tx('Another coin for my hoard.')] },
+  overlord: { name: tx('Overlord'), tag: tx('The Grand Boss. Masters every subject.'), open: tx('I rule every subject. Kneel before the Overlord!'), miss: [tx('The Overlord sees all.'), tx('Pathetic. Again!'), tx('Every subject bows to me.')] },
 };
-for (const [id, b] of Object.entries(FINALS)) Object.assign(b, { id, subject: id !== 'overlord', face: 'art/b-' + id + '.webp', hit: FINAL_HIT, escaped: b.name + ' laughs and vanishes. Train up and come back.' });
+for (const [id, b] of Object.entries(FINALS)) Object.assign(b, { id, subject: id !== 'overlord', face: 'art/b-' + id + '.webp', hit: FINAL_HIT, escaped: tx('{name} laughs and vanishes. Train up and come back.', { name: b.name }) });
 function finalBoss() { return FINALS[subject] || FINALS.overlord; }
 
 // Every fight builds new rounds for the opponent's level.
@@ -1260,7 +1260,7 @@ async function sendPendingXp(relay, code) {
 
 // The arena shows the same total as the tutor's home page.
 function appStore() { try { return JSON.parse(localStorage.getItem('papt-app-v1') || '{}') || {}; } catch (e) { return {}; } }
-function paintTotal() { const xp = sharedXp(appStore().state); $('xpTotal').textContent = 'Level ' + (Math.floor(xp / 100) + 1) + ' · ' + xp + ' XP'; }
+function paintTotal() { const xp = sharedXp(appStore().state); $('xpTotal').textContent = tx('Level {n} · {xp} XP', { n: Math.floor(xp / 100) + 1, xp }); }
 // ---------------------------------------------------------------- progression: boss forms, weekly raid, badges (relay/progress.js)
 // Finished fights wait on this device in ARENA_PENDING_KEY until the relay has them, so nothing is lost offline.
 // What the student sees is the saved record with those waiting fights added on top, using the same rules as the relay.
@@ -1324,9 +1324,9 @@ function paintRaid() {
   $('raidName').textContent = b.name;
   $('raidFill').style.width = (left / r.hp * 100) + '%';
   $('raidHp').textContent = r.beaten ? 'DEFEATED' : left + ' / ' + r.hp + ' HP';
-  $('raidBar').setAttribute('aria-label', r.beaten ? 'Raid boss defeated' : 'Raid boss health ' + left + ' of ' + r.hp);
-  $('raidNote').textContent = r.beaten ? 'Defeated this week. A new Raid Boss arrives Monday.'
-    : 'Every right answer in any fight this week hits it (first try hits for 2). ' + (r.boss === 'overlord' ? 'Mix and weak-spot fights' : PG.CLASS_NAMES[r.boss] + ' fights') + ' hit double. Ends Sunday.';
+  $('raidBar').setAttribute('aria-label', r.beaten ? tx('Raid boss defeated') : tx('Raid boss health {left} of {hp}', { left, hp: r.hp }));
+  $('raidNote').textContent = r.beaten ? tx('Defeated this week. A new Raid Boss arrives Monday.')
+    : tx('Every right answer in any fight this week hits it (first try hits for 2).') + ' ' + (r.boss === 'overlord' ? tx('Mix and weak-spot fights hit double. Ends Sunday.') : tx('{cls} fights hit double. Ends Sunday.', { cls: tx(PG.CLASS_NAMES[r.boss]) }));
 }
 
 function paintTiers() {
@@ -1339,17 +1339,17 @@ function paintTiers() {
     const open = i <= best, b = document.createElement('button');
     b.type = 'button'; b.className = 'chip tier-' + t.id + (open ? '' : ' locked'); b.setAttribute('role', 'radio');
     b.setAttribute('aria-checked', String(t.id === tierKey));
-    b.textContent = (open ? '' : '🔒 ') + t.name + (i < best ? ' ✓' : '');
+    b.textContent = (open ? '' : '🔒 ') + tx(t.name) + (i < best ? ' ✓' : '');
     if (!open) { b.setAttribute('aria-disabled', 'true'); b.title = 'Locked'; }
     b.addEventListener('click', () => { if (!open) return; tierKey = t.id; paintTiers(); enterLabel(); });
     box.appendChild(b);
   });
   const t = tierById(tierKey), boss = FINALS[f] || FINALS.overlord;
-  let note = t.name + ' ' + boss.name + ': ' + (t.hits === 1 ? 'takes 1 hit' : 'takes ' + t.hits + ' hits with the hardest questions') + ', +' + t.bonus + ' XP. ';
-  if (best === 0) note += 'Beat the Rookie form to unlock Elite.';
-  else if (best === 1) note += 'Beat the Elite form to unlock Legend.';
-  else if (best === 2) note += 'Beat the Legend form to master this class.';
-  else note += 'Every form beaten. Rematch any form for XP and raid damage.';
+  let note = (t.hits === 1 ? tx('{form} {boss}: takes 1 hit, +{bonus} XP.', { form: tx(t.name), boss: boss.name, bonus: t.bonus }) : tx('{form} {boss}: takes {hits} hits with the hardest questions, +{bonus} XP.', { form: tx(t.name), boss: boss.name, hits: t.hits, bonus: t.bonus })) + ' ';
+  if (best === 0) note += tx('Beat the Rookie form to unlock Elite.');
+  else if (best === 1) note += tx('Beat the Elite form to unlock Legend.');
+  else if (best === 2) note += tx('Beat the Legend form to master this class.');
+  else note += tx('Every form beaten. Rematch any form for XP and raid damage.');
   $('tierNote').textContent = note;
 }
 
@@ -1375,16 +1375,16 @@ function pickRadio(group, el) {
 }
 function enterLabel() {
   const b = BOSSES[bossKey];
-  $('enter').textContent = 'Fight ' + b.name + ' · ' + TIERS[diffKey].label + ' · ' + effLen() + ' questions';
+  $('enter').textContent = tx('Fight {boss} · {diff} · {n} questions', { boss: b.name, diff: TIERS[diffKey].label, n: effLen() });
   const fb = finalBoss(), t = pickedTier();
-  $('enterFinal').textContent = (t.hits === 1 ? 'Final boss on the last question: ' : 'Final boss on the last ' + t.hits + ' questions: ') + fb.name + (t.id === 'rookie' ? '' : ' (' + t.name + ' form)') + (fb.subject ? '' : ' (Grand Boss)') + '.';
+  $('enterFinal').textContent = (t.hits === 1 ? tx('Final boss on the last question:') : tx('Final boss on the last {n} questions:', { n: t.hits })) + ' ' + fb.name + (t.id === 'rookie' ? '' : ' ' + tx('({form} form)', { form: tx(t.name) })) + (fb.subject ? '' : ' ' + tx('(Grand Boss)')) + '.';
 }
 function lenNote() {
   const have = uniqueCount(subject), note = $('lenNote');
   note.hidden = fightLen <= have && subject !== 'focus' && subject !== 'review';
-  if (subject === 'review') { const d = dueSkills(); note.textContent = 'Review fights test the ' + d.length + ' skill' + (d.length === 1 ? '' : 's') + ' the tutor says are due today, 2 questions each, whatever fight length you pick: ' + d.map(x => x.name).join(', ') + '. Your answers update when each skill comes back.'; }
-  if (subject === 'focus') note.textContent = 'Weak-spot fights are written fresh for you each time, from what you need most. They are up to ' + FOCUS_MAX + ' questions long.';
-  else if (fightLen > have) note.textContent = CLASS_NAME(subject) + ' has ' + have + ' questions so far, so a ' + fightLen + '-question fight will repeat some. Math and the mix of all classes never run out.';
+  if (subject === 'review') { const d = dueSkills(); note.textContent = tx({ one: 'Review fights test the {count} skill the tutor says is due today, 2 questions each, whatever fight length you pick: {list}. Your answers update when each skill comes back.', other: 'Review fights test the {count} skills the tutor says are due today, 2 questions each, whatever fight length you pick: {list}. Your answers update when each skill comes back.' }, { count: d.length, list: d.map(x => x.name).join(', ') }); }
+  if (subject === 'focus') note.textContent = tx('Weak-spot fights are written fresh for you each time, from what you need most. They are up to {n} questions long.', { n: FOCUS_MAX });
+  else if (fightLen > have) note.textContent = tx('{cls} has {have} questions so far, so a {len}-question fight will repeat some. Math and the mix of all classes never run out.', { cls: CLASS_NAME(subject), have, len: fightLen });
 }
 function chooseBoss(id) {
   bossKey = id;
@@ -1450,11 +1450,11 @@ $('enter').addEventListener('click', () => {
   $('introFinalImg').src = fb.face;
   $('introFinalName').textContent = fb.name;
   $('introFinalLine').textContent = fb.tag;
-  $('fight').textContent = 'Fight! · ' + effLen() + ' questions';
+  $('fight').textContent = tx('Fight! · {n} questions', { n: effLen() });
   $('introTaunt').textContent = TALK[diffKey].open;
   const t = pickedTier(), n = effLen() + (subject === 'focus' || subject === 'review' ? 0 : t.hits - 1), sh = shieldsFor(n) + t.shields;
-  $('introFinalLine').textContent = fb.tag + (t.id === 'rookie' ? '' : ' ' + t.name.toUpperCase() + ' FORM: ' + t.hits + ' hits, hardest questions.');
-  $('introInfo').textContent = TIERS[diffKey].label + ' fight. ' + n + ' questions. You have ' + sh + ' shields: every wrong answer costs one. Beat ' + boss.name + ', then the final boss steps in for the last ' + (t.hits === 1 ? 'question.' : t.hits + ' questions.');
+  $('introFinalLine').textContent = fb.tag + (t.id === 'rookie' ? '' : ' ' + tx('{FORM} FORM: {hits} hits, hardest questions.', { FORM: tx(t.name).toUpperCase(), hits: t.hits }));
+  $('introInfo').textContent = (t.hits === 1 ? tx('{diff} fight. {n} questions. You have {sh} shields: every wrong answer costs one. Beat {boss}, then the final boss steps in for the last question.', { diff: TIERS[diffKey].label, n, sh, boss: boss.name }) : tx('{diff} fight. {n} questions. You have {sh} shields: every wrong answer costs one. Beat {boss}, then the final boss steps in for the last {hits} questions.', { diff: TIERS[diffKey].label, n, sh, boss: boss.name, hits: t.hits }));
   show('intro', 'introTitle');
 });
 $('backStart').addEventListener('click', () => { paintResume(); show('start'); showStep(STEPS().indexOf('ready')); });
@@ -1467,7 +1467,7 @@ const shieldsFor = n => Math.max(3, Math.ceil(n * 0.3));
 // Small fights show one marker per point. Big fights show a bar or a number.
 function pips(el, total, left, noun) {
   el.textContent = '';
-  el.setAttribute('aria-label', noun === 'hp' ? 'Boss health ' + left + ' of ' + total : left + ' of ' + total + ' shields left');
+  el.setAttribute('aria-label', noun === 'hp' ? tx('Boss health {left} of {total}', { left, total }) : tx('{left} of {total} shields left', { left, total }));
   if (noun === 'hp') {
     el.classList.toggle('bar', total > 10);
     el.classList.toggle('many', total > 5 && total <= 10);
@@ -1501,7 +1501,7 @@ function loadSave() {
 function paintResume() {
   const v = loadSave(), btn = $('resume');
   btn.hidden = !v;
-  if (v) btn.textContent = 'Continue your fight with ' + BOSSES[v.bossKey].name + ': question ' + (v.st.round + 1) + ' of ' + v.st.total;
+  if (v) btn.textContent = tx('Continue your fight with {boss}: question {n} of {total}', { boss: BOSSES[v.bossKey].name, n: v.st.round + 1, total: v.st.total });
 }
 
 // Weak-spot fights: the tutor writes fresh questions from the parent's grade plan and the mistake log.
@@ -1518,7 +1518,7 @@ async function focusRounds(n, diff) {
   if (appLink.state) body.state = appLink.state;
   const res = await fetch(appLink.relay + '/quiz', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': appLink.code }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => null);
-  if (!res.ok || !data || !Array.isArray(data.questions) || data.questions.length < 3) throw new Error((data && data.error) || 'The questions could not be loaded.');
+  if (!res.ok || !data || !Array.isArray(data.questions) || data.questions.length < 3) throw new Error((data && data.error) || tx('The questions could not be loaded.'));
   try { localStorage.setItem(ASKED_KEY, JSON.stringify(asked.concat(data.questions.map(q => String(q.q).slice(0, 100))).slice(-60))); } catch (e) { /* fine without it */ }
   return data.questions.map((q, i) => {
     const options = shuffled([q.right, ...q.wrong]);
@@ -1585,34 +1585,34 @@ function hintScript(r, hint, last) {
   return 'Okay, let\'s go through it out loud. The question is: ' + ask + (/[.?!]$/.test(ask) ? ' ' : '. ') + 'Here is the hint. ' + hint +
     (last && r.type === 'pick' ? ' It is one of the two answers still on the screen.' : '') + ' Take your time. You\'ve got this.';
 }
-function stopSpeaking() { VOICE.stop(); document.querySelectorAll('.voice-btn.on').forEach(b => { b.classList.remove('on'); b.textContent = '🔊 Play hint'; }); }
+function stopSpeaking() { VOICE.stop(); document.querySelectorAll('.voice-btn.on').forEach(b => { b.classList.remove('on'); b.textContent = tx('🔊 Play hint'); }); }
 function addVoiceButton(r, hint, last) {
   if (!canSpeak || !hint) return;
   const b = document.createElement('button');
-  b.type = 'button'; b.className = 'voice-btn'; b.textContent = '🔊 Play hint';
-  b.setAttribute('aria-label', 'Play the hint out loud');
+  b.type = 'button'; b.className = 'voice-btn'; b.textContent = tx('🔊 Play hint');
+  b.setAttribute('aria-label', tx('Play the hint out loud'));
   b.addEventListener('click', () => {
     if (b.classList.contains('on')) { stopSpeaking(); return; }
     r.voice = true;
     saveFight();
-    b.classList.add('on'); b.textContent = '⏹ Stop';
+    b.classList.add('on'); b.textContent = tx('⏹ Stop');
     const prefer = heFor(r) ? 'he' : (r.sub || subject) === 'spanish' || /spanish/i.test(r.cls || '') ? 'es' : undefined;
-    VOICE.speak(hintScript(r, hint, last), { prefer, onend: () => { b.classList.remove('on'); b.textContent = '🔊 Play hint'; } });
+    VOICE.speak(hintScript(r, hint, last), { prefer, onend: () => { b.classList.remove('on'); b.textContent = tx('🔊 Play hint'); } });
   });
   const where = $('sticky').hidden ? $('feedback') : $('sticky');
   where.appendChild(b);
   // 🚩 Sounds wrong: one tap tells the parent which hint the voice said badly, so the word can be added to the fix list.
   if (appLink.relay && appLink.code) {
     const f = document.createElement('button');
-    f.type = 'button'; f.className = 'flag-btn'; f.textContent = '🚩 Sounds wrong';
-    f.setAttribute('aria-label', 'Report that the voice said something wrong');
+    f.type = 'button'; f.className = 'flag-btn'; f.textContent = tx('🚩 Sounds wrong');
+    f.setAttribute('aria-label', tx('Report that the voice said something wrong'));
     f.addEventListener('click', async () => {
-      f.disabled = true; f.textContent = 'Sending...';
+      f.disabled = true; f.textContent = tx('Sending...');
       try {
         const res = await fetch(appLink.relay + '/voice-report', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': appLink.code },
           body: JSON.stringify({ q: r.q, said: hintScript(r, hint, last), lang: heFor(r) ? 'he' : ((r.sub || subject) === 'spanish' ? 'es' : 'en') }) });
-        f.textContent = res.ok ? 'Thanks! We\'ll fix it.' : 'Could not send. Try later.';
-      } catch (e) { f.textContent = 'Could not send. Try later.'; f.disabled = false; }
+        f.textContent = res.ok ? tx('Thanks! We\'ll fix it.') : tx('Could not send. Try later.');
+      } catch (e) { f.textContent = tx('Could not send. Try later.'); f.disabled = false; }
     });
     where.appendChild(f);
   }
@@ -1629,7 +1629,7 @@ function dueSkills() {
 function paintReviewChip() {
   const n = (appLink.relay && appLink.code) ? dueSkills().length : 0;
   $('reviewChip').hidden = !n;
-  $('reviewChip').textContent = 'Review (' + n + ' due)';
+  $('reviewChip').textContent = tx('Review ({n} due)', { n });
   if (!n && subject === 'review') document.querySelector('.chip[data-subject="mix"]').click();
 }
 async function reviewRounds(diff) {
@@ -1644,14 +1644,14 @@ async function reviewRounds(diff) {
       const body = { n: Math.max(3, ask.length * 2), difficulty: diff, skills: ask.map(x => x.code) };
       const res = await fetch(appLink.relay + '/quiz', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': appLink.code }, body: JSON.stringify(body) });
       const data = await res.json().catch(() => null);
-      if (!res.ok || !data || !Array.isArray(data.questions)) throw new Error((data && data.error) || 'The review questions could not be loaded.');
+      if (!res.ok || !data || !Array.isArray(data.questions)) throw new Error((data && data.error) || tx('The review questions could not be loaded.'));
       data.questions.forEach((q, i) => {
         const options = shuffled([q.right, ...q.wrong]);
         rounds.push({ skill: q.skill, code: q.code, cls: q.cls || undefined, q: q.q, qHe: q.qHe || undefined, hintHe: q.hintHe || undefined, type: 'pick', level: 1, options, a: options.indexOf(q.right), hints: [q.hint] });
       });
     } catch (e) { if (rounds.length < 2) throw e; }    // the math part still works without the tutor
   }
-  if (rounds.length < 2) throw new Error('Nothing to review right now.');
+  if (rounds.length < 2) throw new Error(tx('Nothing to review right now.'));
   for (let i = rounds.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rounds[i], rounds[j]] = [rounds[j], rounds[i]]; }
   return rounds;
 }
@@ -1670,9 +1670,9 @@ async function begin() {
     const label = $('fight').textContent;
     starting = true;
     $('fight').disabled = true; $('again').disabled = true;
-    $('fight').textContent = 'Building your review...';
+    $('fight').textContent = tx('Building your review...');
     try { startFight(await reviewRounds(diffOf())); }
-    catch (e) { subject = 'mix'; startFight(); setFeedback('', 'The review could not be built right now.', 'Here is a mix of all classes instead. ' + (e && e.message ? e.message : '')); }
+    catch (e) { subject = 'mix'; startFight(); setFeedback('', tx('The review could not be built right now.'), tx('Here is a mix of all classes instead.') + ' ' + (e && e.message ? e.message : '')); }
     finally { starting = false; $('fight').disabled = false; $('again').disabled = false; $('fight').textContent = label; }
     return;
   }
@@ -1680,13 +1680,13 @@ async function begin() {
   const label = $('fight').textContent;
   starting = true;
   $('fight').disabled = true; $('again').disabled = true;
-  $('fight').textContent = 'Writing your questions...';
+  $('fight').textContent = tx('Writing your questions...');
   try {
     startFight(await focusRounds(fightLen, diffOf()));
   } catch (e) {
     subject = 'mix';
     startFight();
-    setFeedback('', 'The tutor could not write new questions right now.', 'Here is a mix of all classes instead. ' + (e && e.message ? e.message : ''));
+    setFeedback('', tx('The tutor could not write new questions right now.'), tx('Here is a mix of all classes instead.') + ' ' + (e && e.message ? e.message : ''));
   } finally {
     starting = false;
     $('fight').disabled = false; $('again').disabled = false;
@@ -1720,7 +1720,7 @@ function paintFoe() {
   fig.classList.toggle('final', isFinal());
   fig.dataset.tier = isFinal() ? (st.tier || 'rookie') : '';
   fig.style.animation = '';
-  $('bossTitle').textContent = isFinal() ? ((st.tier && st.tier !== 'rookie') ? st.tier[0].toUpperCase() + st.tier.slice(1) + ' boss · ' : 'Final boss · ') + f.name : f.name;
+  $('bossTitle').textContent = isFinal() ? ((st.tier && st.tier !== 'rookie') ? tx('{form} boss ·', { form: tx(st.tier[0].toUpperCase() + st.tier.slice(1)) }) + ' ' : tx('Final boss ·') + ' ') + f.name : f.name;
   paintHp();
 }
 function paintHp() {
@@ -1773,7 +1773,7 @@ function renderRound(keepTries) {
   if (!endingSound) stopSound();
   if (isFinal() && !$('foeFig').classList.contains('final')) enterFinal();
   $('breakNote').hidden = !(st.round > 0 && st.round % 25 === 0 && st.tries === 0);
-  $('round').textContent = 'Round ' + (st.round + 1) + ' of ' + st.total + ' · ' + (r.cls ? r.cls + ' · ' : '') + r.skill;
+  $('round').textContent = tx('Round {n} of {total}', { n: st.round + 1, total: st.total }) + ' · ' + (r.cls ? tx(r.cls) + ' · ' : '') + r.skill;
   $('prompt').textContent = r.q;
   $('eq').hidden = !r.eq;
   $('eq').textContent = r.eq || '';
@@ -1815,13 +1815,13 @@ function renderRound(keepTries) {
     // No Attack button: Enter (or Go on a tablet keyboard) answers, and Next round moves on.
     const tip = document.createElement('p');
     tip.className = 'enter-tip';
-    tip.textContent = 'Press Enter to answer.';
+    tip.textContent = tx('Press Enter to answer.');
     form.append(label, input, tip);
     form.addEventListener('submit', e => {
       e.preventDefault();
       if (st.done || !$('next').hidden) return;
       const v = parseNum(input.value);
-      if (v === null) { setFeedback('', 'Type a number.', 'For example 7, -2.5 or 3/4.'); return; }
+      if (v === null) { setFeedback('', tx('Type a number.'), tx('For example 7, -2.5 or 3/4.')); return; }
       if (Math.abs(v - r.a) < 1e-9) correct(); else { wrong(); input.select(); }
     });
     area.appendChild(form);
@@ -1851,10 +1851,10 @@ function correct() {
   $('taunt').textContent = down ? f.hit[2] : f.hit[st.round % 2];
   playSound(st.hp === 0 ? 'win' : 'good', { combo: first ? st.combo : 0, final: isFinal(), flawless: st.shields === st.maxShields });
   clash(true, down, first ? st.combo : 0);
-  setFeedback('good', first ? 'First-Try Clear! +' + gain + ' XP' : 'Cleared. +' + gain + ' XP', first ? 'No fixes needed. That is the goal.' : 'You found it after the hint.');
+  setFeedback('good', first ? tx('First-Try Clear! +{n} XP', { n: gain }) : tx('Cleared. +{n} XP', { n: gain }), first ? tx('No fixes needed. That is the goal.') : tx('You found it after the hint.'));
   const next = $('next');
-  if (st.hp === 0) { st.done = true; st.won = true; next.textContent = 'Finish the fight'; }
-  else next.textContent = 'Next round';
+  if (st.hp === 0) { st.done = true; st.won = true; next.textContent = tx('Finish the fight'); }
+  else next.textContent = tx('Next round');
   next.hidden = false;
   next.focus({ preventScroll: true });
 }
@@ -1876,9 +1876,9 @@ function wrong() {
     stopSpeaking();
     lockAnswers();
     showSticky('', '');
-    setFeedback('bad', 'Out of shields.', f.name + ' gets away this time. Every miss is a respawn, not a game over.');
+    setFeedback('bad', tx('Out of shields.'), tx('{boss} gets away this time. Every miss is a respawn, not a game over.', { boss: f.name }));
     const next = $('next');
-    next.textContent = 'Continue';
+    next.textContent = tx('Continue');
     next.hidden = false;
     next.focus({ preventScroll: true });
     return;
@@ -1896,10 +1896,10 @@ function wrong() {
   }
   saveFight();
   // Short header up top, the help itself on a sticky note. Never the word "wrong".
-  if (last) setFeedback('bad', 'Last shield! Here is a bigger help.', r.type === 'pick' ? 'It is one of the two answers left.' : '');
-  else setFeedback('bad', 'Not yet. Shield down.', '');
+  if (last) setFeedback('bad', tx('Last shield! Here is a bigger help.'), r.type === 'pick' ? tx('It is one of the two answers left.') : '');
+  else setFeedback('bad', tx('Not yet. Shield down.'), '');
   const he = heFor(r);
-  showSticky(/^First step done for you/i.test(hint) ? 'Example' : (last ? 'Big hint' : (he ? 'רמז · Hint' : 'Hint')), hint.replace(/^First step done for you:\s*/i, 'First step, done for you: '), he && he.h.replace(/"/g, ''));
+  showSticky(/^First step done for you/i.test(hint) ? tx('Example') : (last ? tx('Big hint') : (he ? 'רמז · Hint' : tx('Hint'))), hint.replace(/^First step done for you:\s*/i, tx('First step, done for you:') + ' '), he && he.h.replace(/"/g, ''));
   addVoiceButton(r, hint, last);
 }
 
@@ -1920,9 +1920,9 @@ $('resume').addEventListener('click', () => {
   st.t0 = Date.now(); st.hiddenAt = 0;       // time away from the app does not count
   if (st.tries > 0) {
     const r = st.rounds[st.round], hint = r.hints[Math.min(st.tries - 1, r.hints.length - 1)];
-    setFeedback('bad', 'Welcome back.', 'You already used a hint on this one.');
+    setFeedback('bad', tx('Welcome back.'), tx('You already used a hint on this one.'));
     const he = heFor(r);
-    showSticky(he ? 'רמז · Hint' : 'Hint', hint, he && he.h.replace(/"/g, ''));
+    showSticky(he ? 'רמז · Hint' : tx('Hint'), hint, he && he.h.replace(/"/g, ''));
     addVoiceButton(r, hint, st.shields === 1);
   }
 });
@@ -1959,20 +1959,20 @@ function paintExtras(pred, xpBefore, gained) {
   if (lvAfter > lvBefore) {
     const frame = PG.FRAMES.find(fr => fr.level > lvBefore && fr.level <= lvAfter);
     const title = PG.LEVEL_TITLES.find(t => t.level > lvBefore && t.level <= lvAfter);
-    tile('lvl', '⬆️', 'LEVEL UP! Level ' + lvAfter, [frame ? 'New card frame: ' + frame.name + '.' : '', title ? 'New title: ' + title.title + '.' : ''].join(' ').trim() || 'Keep climbing.');
+    tile('lvl', '⬆️', tx('LEVEL UP! Level {n}', { n: lvAfter }), [frame ? tx('New card frame: {name}.', { name: tx(frame.name) }) : '', title ? tx('New title: {name}.', { name: tx(title.title) }) : ''].join(' ').trim() || tx('Keep climbing.'));
   }
   if (pred.tierUp) {
     const boss = FINALS[pred.tierUp.final] || FINALS.overlord;
     if (pred.tierUp.next) {
       const nx = tierById(pred.tierUp.next);
-      tile('unlock' + (nx.id === 'legend' ? ' legend' : ''), nx.id === 'legend' ? '🐉' : '🔓', nx.name.toUpperCase() + ' ' + boss.name + ' unlocked!', 'Next time pick the ' + nx.name + ' form: ' + nx.hits + ' hits, hardest questions, +' + nx.bonus + ' XP.');
-    } else tile('unlock legend', '🐉', 'LEGEND ' + boss.name + ' defeated!', 'You beat the strongest form there is.');
+      tile('unlock' + (nx.id === 'legend' ? ' legend' : ''), nx.id === 'legend' ? '🐉' : '🔓', tx('{FORM} {boss} unlocked!', { FORM: tx(nx.name).toUpperCase(), boss: boss.name }), tx('Next time pick the {form} form: {hits} hits, hardest questions, +{bonus} XP.', { form: tx(nx.name), hits: nx.hits, bonus: nx.bonus }));
+    } else tile('unlock legend', '🐉', tx('LEGEND {boss} defeated!', { boss: boss.name }), tx('You beat the strongest form there is.'));
   }
   const r = pred.raid, rb = FINALS[r.boss] || FINALS.overlord;
-  if (r.justBeaten) tile('raidkill', '⚡', 'RAID BOSS DOWN! +' + PG.RAID_XP + ' XP', rb.name + ' falls. A new Raid Boss arrives Monday.');
+  if (r.justBeaten) tile('raidkill', '⚡', tx('RAID BOSS DOWN! +{n} XP', { n: PG.RAID_XP }), tx('{boss} falls. A new Raid Boss arrives Monday.', { boss: rb.name }));
   else if (r.dealt > 0) {
     const left = Math.max(0, r.hp - r.dmg);
-    const body = tile('raidhit', '💥', 'Raid hit: −' + r.dealt + ' HP on ' + rb.name, left + ' HP left. Ends Sunday.');
+    const body = tile('raidhit', '💥', tx('Raid hit: −{n} HP on {boss}', { n: r.dealt, boss: rb.name }), tx('{left} HP left. Ends Sunday.', { left }));
     const bar = document.createElement('div'); bar.className = 'raidbar';
     const fill = document.createElement('i'); fill.style.width = ((left + r.dealt) / r.hp * 100) + '%';
     const txt = document.createElement('span'); txt.textContent = left + ' / ' + r.hp + ' HP';
@@ -1981,11 +1981,11 @@ function paintExtras(pred, xpBefore, gained) {
   }
   for (const id of pred.earned) {
     const bd = PG.badgeById(id);
-    if (bd) tile('badge', BADGE_ICON[id] || '★', 'New badge: ' + bd.name, bd.how + ' Title unlocked: ' + bd.title + '.');
+    if (bd) tile('badge', BADGE_ICON[id] || '★', tx('New badge: {name}', { name: tx(bd.name) }), tx(bd.how) + ' ' + tx('Title unlocked: {name}.', { name: tx(bd.title) }));
   }
-  if (reviewNote) tile('review', '🧠', 'Review saved: ' + reviewNote.n + ' skill' + (reviewNote.n === 1 ? '' : 's'), reviewNote.text);
+  if (reviewNote) tile('review', '🧠', tx({ one: 'Review saved: {count} skill', other: 'Review saved: {count} skills' }, { count: reviewNote.n }), reviewNote.text);
   if (pred.earned.length || lvAfter > lvBefore) {
-    const a = document.createElement('a'); a.href = 'card.html'; a.textContent = 'See it on your Player Card';
+    const a = document.createElement('a'); a.href = 'card.html'; a.textContent = tx('See it on your Player Card');
     a.className = 'card-link'; a.style.justifySelf = 'start';
     $('endExtras').appendChild(a);
   }
@@ -2011,33 +2011,33 @@ function endFight() {
   reviewNote = null;
   if (rec.review && rec.review.length) {
     const strong = rec.review.filter(x => x.rating === 'good').length, again = rec.review.filter(x => x.rating === 'again').length;
-    const mid = rec.review.length - strong - again, it = k => (k === 1 ? 'it comes' : 'they come');
-    reviewNote = { n: rec.review.length, text: (strong ? strong + ' strong, so ' + it(strong) + ' back later. ' : '') + (mid ? mid + ' needed a hint, so ' + it(mid) + ' back a bit sooner. ' : '') + (again ? again + ' missed, so ' + it(again) + ' back tomorrow. ' : '') + 'The tutor will know too.' };
+    const mid = rec.review.length - strong - again;
+    reviewNote = { n: rec.review.length, text: [strong ? tx({ one: '{count} strong, so it comes back later.', other: '{count} strong, so they come back later.' }, { count: strong }) : '', mid ? tx({ one: '{count} needed a hint, so it comes back a bit sooner.', other: '{count} needed a hint, so they come back a bit sooner.' }, { count: mid }) : '', again ? tx({ one: '{count} missed, so it comes back tomorrow.', other: '{count} missed, so they come back tomorrow.' }, { count: again }) : '', tx('The tutor will know too.')].filter(Boolean).join(' ') };
   }
   paintExtras(pred, xpBefore, total);
   syncXp();
   const dl = $('score');
   dl.textContent = '';
-  row(dl, 'First-Try Clears: ' + st.firsts + ' × ' + st.xpFirst, '+' + st.firsts * st.xpFirst);
-  row(dl, 'Clears after a hint: ' + st.clears + ' × ' + st.xpClear, '+' + st.clears * st.xpClear);
-  if (st.won) row(dl, 'Final boss defeated' + (ftier.id === 'rookie' ? '' : ' (' + ftier.name + ' form)'), '+' + bonus);
-  row(dl, 'Fight total', '+' + total + ' XP', 'total');
+  row(dl, tx('First-Try Clears:') + ' ' + st.firsts + ' × ' + st.xpFirst, '+' + st.firsts * st.xpFirst);
+  row(dl, tx('Clears after a hint:') + ' ' + st.clears + ' × ' + st.xpClear, '+' + st.clears * st.xpClear);
+  if (st.won) row(dl, tx('Final boss defeated') + (ftier.id === 'rookie' ? '' : ' ' + tx('({form} form)', { form: tx(ftier.name) })), '+' + bonus);
+  row(dl, tx('Fight total'), '+' + total + ' XP', 'total');
   const pct = Math.round((st.firsts + st.clears / 2) / st.total * 100);
-  if (st.won) row(dl, 'Grade: full credit on the first try, half after a hint', gradeFor(pct) + ' (' + pct + '%)', 'total');
-  else row(dl, 'Rounds cleared before your shields ran out', (st.firsts + st.clears) + ' of ' + st.total, 'total');   // no letter grade on a fight that ended early
+  if (st.won) row(dl, tx('Grade: full credit on the first try, half after a hint'), gradeFor(pct) + ' (' + pct + '%)', 'total');
+  else row(dl, tx('Rounds cleared before your shields ran out'), tx('{n} of {total}', { n: st.firsts + st.clears, total: st.total }), 'total');   // no letter grade on a fight that ended early
   const img = $('endImg');
   if (st.won) {
     $('endTitle').textContent = BOSSES[heroKey].name + ' wins!';
-    $('endLine').textContent = boss.name + ' and the final boss, ' + finalBoss().name + ', are down. ' + st.firsts + ' of ' + st.total + ' rounds cleared on the first try.' + (st.missed.length ? ' Back in your next checkup: ' + st.missed.join(', ') + '.' : '');
+    $('endLine').textContent = tx('{boss} and the final boss, {final}, are down. {n} of {total} rounds cleared on the first try.', { boss: boss.name, final: finalBoss().name, n: st.firsts, total: st.total }) + (st.missed.length ? ' ' + tx('Back in your next checkup: {list}.', { list: st.missed.join(', ') }) : '');
     img.hidden = true; img.removeAttribute('src'); paintVs($('endVs'), true);
-    $('again').textContent = 'Fight again';
+    $('again').textContent = tx('Fight again');
   } else {
-    $('endTitle').textContent = isFinal() ? 'The final boss got away' : 'The boss got away';
-    $('endLine').textContent = foe().escaped + ' Rematch list: ' + st.missed.join(', ') + '.';
+    $('endTitle').textContent = isFinal() ? tx('The final boss got away') : tx('The boss got away');
+    $('endLine').textContent = foe().escaped + ' ' + tx('Rematch list: {list}.', { list: st.missed.join(', ') });
     img.hidden = true;
     img.removeAttribute('src');
     $('endVs').hidden = true;
-    $('again').textContent = 'Rematch';
+    $('again').textContent = tx('Rematch');
   }
   $('s-end').classList.toggle('noimg', !st.won);
   show('end', 'endTitle');
@@ -2157,7 +2157,7 @@ paintReviewChip();
 // class (only when it was not picked on the home page) -> fighter -> rival -> difficulty + boss form -> rounds -> ready check
 var classLocked = classLocked || false;
 let stepAt = 0;
-const STEP_NAMES = { class: 'Class', hero: 'Fighter', rival: 'Rival', diff: 'Difficulty', len: 'Rounds', ready: 'Ready' };
+const STEP_NAMES = { class: tx('Class'), hero: tx('Fighter'), rival: tx('Rival'), diff: tx('Difficulty'), len: tx('Rounds'), ready: tx('Ready') };
 const STEPS = () => ['class', 'hero', 'rival', 'diff', 'len', 'ready'].filter(x => x !== 'class' || !classLocked);
 function paintLock() {
   $('lockBanner').hidden = !classLocked;
@@ -2170,8 +2170,8 @@ function paintReady() {
   paintVs($('readyVs'), false);
   const t = pickedTier(), dl = $('readyList');
   dl.textContent = '';
-  const rows = [['Class', CLASS_NAME(subject)], ['You', BOSSES[heroKey].name], ['Rival', BOSSES[bossKey].name], ['Difficulty', TIERS[diffKey].label],
-    ['Final boss', finalBoss().name + (t.id === 'rookie' ? '' : ' (' + t.name + ' form)')], ['Rounds', String(effLen())]];
+  const rows = [[tx('Class'), CLASS_NAME(subject)], [tx('You'), BOSSES[heroKey].name], [tx('Rival'), BOSSES[bossKey].name], [tx('Difficulty'), TIERS[diffKey].label],
+    [tx('Final boss'), finalBoss().name + (t.id === 'rookie' ? '' : ' ' + tx('({form} form)', { form: tx(t.name) }))], [tx('Rounds'), String(effLen())]];
   for (const [k, v] of rows) { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); }
   enterLabel();
 }
@@ -2184,7 +2184,7 @@ function showStep(i) {
   list.forEach((n, k) => { const li = document.createElement('li'); li.textContent = (k + 1) + '. ' + STEP_NAMES[n]; li.className = k === stepAt ? 'on' : k < stepAt ? 'done' : ''; if (k === stepAt) li.setAttribute('aria-current', 'step'); dots.append(li); });
   $('stepBack').hidden = stepAt === 0;
   $('stepNext').hidden = name === 'ready';
-  $('stepNext').textContent = list[stepAt + 1] === 'ready' ? 'Ready check →' : 'Next: ' + STEP_NAMES[list[stepAt + 1]] + ' →';
+  $('stepNext').textContent = list[stepAt + 1] === 'ready' ? tx('Ready check →') : tx('Next: {step} →', { step: STEP_NAMES[list[stepAt + 1]] });
   $('quickStart').hidden = !(stepAt === 0 && lastPicks.used);
   if (name === 'diff') paintTiers();
   if (name === 'len') lenNote();
@@ -2199,7 +2199,7 @@ $('quickStart').addEventListener('click', () => showStep(STEPS().indexOf('ready'
 if (BOSSES[lastPicks.boss] && lastPicks.boss !== heroKey) chooseBoss(lastPicks.boss);
 document.querySelectorAll('[data-diff]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.diff === diffKey)));
 { const lb = lastPicks.len && document.querySelector('.chip[data-len="' + Number(lastPicks.len) + '"]'); if (lb) { pickRadio(lb.parentElement, lb); fightLen = Number(lastPicks.len); } }
-$('quickStart').textContent = '⚡ Same as last time: ' + BOSSES[heroKey].name.split(' ')[0] + ' vs ' + BOSSES[bossKey].name.split(' ').slice(-1)[0] + ' · ' + TIERS[diffKey].label + ' · ' + fightLen + ' rounds';
+$('quickStart').textContent = tx('⚡ Same as last time: {hero} vs {rival} · {diff} · {n} rounds', { hero: BOSSES[heroKey].name.split(' ')[0], rival: BOSSES[bossKey].name.split(' ').slice(-1)[0], diff: TIERS[diffKey].label, n: fightLen });
 showStep(0);
 
 // Boss forms, the weekly raid and badges use the same rules file as the relay.

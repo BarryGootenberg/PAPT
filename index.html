@@ -463,7 +463,7 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
   </div>
   <form id="si-pin" hidden autocomplete="off" style="display:flex;flex-direction:column;gap:14px">
     <div class="si-who"><span class="av" id="si-av" aria-hidden="true"></span><div><h1 id="si-hi"></h1><p class="muted" id="si-say"></p></div></div>
-    <label><span id="si-codeLabel">Your PIN</span> <input id="si-code" class="si-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
+    <label><span id="si-codeLabel" data-tx>Your PIN</span> <input id="si-code" class="si-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
     <div class="si-new" id="si-newBox" hidden>
       <label><span data-tx>Type it again</span> <input id="si-code2" class="si-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
       <label><span data-tx>A hint to help you remember (not the PIN itself)</span> <input id="si-hintIn" type="text" maxlength="60" autocomplete="off" placeholder="My dog's birthday" data-tx-attr="placeholder"></label>
@@ -472,7 +472,7 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
     <p class="si-hint" id="si-hintText" hidden></p>
     <p class="error" id="si-error" role="alert"></p>
     <div class="row">
-      <button class="cta" type="submit" id="si-go">Sign in</button>
+      <button class="cta" type="submit" id="si-go" data-tx>Sign in</button>
       <button class="ghost" type="button" id="si-forgot" data-tx>Forgot my PIN?</button>
       <button class="ghost" type="button" id="si-back" data-tx>← Back</button>
     </div>
@@ -522,10 +522,10 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
         <label><span data-tx>Parent PIN (optional, 4 to 8 digits)</span> <input id="pin1" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
         <label><span data-tx>PIN again</span> <input id="pin2" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
       </div>
-      <p class="muted" id="pinHelp">The PIN opens this parent screen later. It is saved on this device only.</p>
+      <p class="muted" id="pinHelp" data-tx>The PIN opens this parent screen later. It is saved on this device only.</p>
       <p class="error" id="setupError" role="alert"></p>
       <div class="row">
-        <button class="cta" type="submit" id="setupBtn">Save and unlock the tutor</button>
+        <button class="cta" type="submit" id="setupBtn" data-tx>Save and unlock the tutor</button>
         <button class="ghost" type="button" id="setupCancel" hidden data-tx>Back to the tutor</button>
       </div>
     </form>
@@ -538,7 +538,7 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
         <select id="g-class"><option data-tx value="Science">Science</option><option data-tx value="Math">Math</option><option data-tx value="Language Arts">Language Arts</option><option data-tx value="Social Studies">Social Studies</option><option data-tx value="Elective">Elective</option></select>
       </label>
       <button class="ghost" type="button" id="g-pick" data-tx>Add gradebook pictures</button>
-      <button class="cta" type="button" id="g-read" disabled>Read the grades</button>
+      <button class="cta" type="button" id="g-read" disabled data-tx>Read the grades</button>
     </div>
     <input type="file" id="g-files" accept="image/*" multiple hidden>
     <p class="muted" id="g-picked" hidden></p>
@@ -555,7 +555,7 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
     <form class="row" id="r-form" autocomplete="off">
       <label><span data-tx>Parent password</span> <input id="r-secret" type="password" autocomplete="off" maxlength="200"></label>
       <button class="cta" type="submit" id="r-open" data-tx>Open inbox and report</button>
-      <button class="ghost" type="button" id="r-make" disabled>Make this week's report now</button>
+      <button class="ghost" type="button" id="r-make" disabled data-tx>Make this week's report now</button>
       <select id="r-weeks" hidden aria-label="Choose a week" data-tx-attr="aria-label"></select>
     </form>
     <p class="error" id="r-error" role="alert"></p>
@@ -580,7 +580,7 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
         <div class="lv-grid" id="r-levels"></div>
         <div class="row"><button class="ghost" type="button" id="r-levelsSave" data-tx>Save Levels</button></div>
       </details>
-      <span class="muted" id="r-gradeMsg">Only the parent password can change these. The tutor, quizzes, skill list and library all follow them.</span>
+      <span class="muted" id="r-gradeMsg" data-tx>Only the parent password can change these. The tutor, quizzes, skill list and library all follow them.</span>
       <details>
         <summary data-tx>Add a child</summary>
         <div class="row">
@@ -687,7 +687,7 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
     </header>
     <div class="rematch" id="rematchCard" hidden>
       <span class="rm-tag" data-tx>⚔️ Skill Rematch</span>
-      <b id="rmTitle">Skill Rematch</b>
+      <b id="rmTitle" data-tx>Skill Rematch</b>
       <div class="rm-tags" id="rmTags"></div>
       <span class="muted" id="rmCount"></span>
       <button class="cta" type="button" id="rmStart" data-i18n="rematch.start">Start Rematch</button>
@@ -796,7 +796,7 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
   <div style="display:flex;flex-direction:column;gap:12px">
     <div class="row" style="justify-content:space-between"><h2 id="rmDTitle" style="margin:0" data-tx>⚔️ Skill Rematch</h2><span class="muted" id="rmStep"></span></div>
     <span class="rm-tags" id="rmSubj"></span>
-    <p class="rm-q" id="rmQ">Building your rematch…</p>
+    <p class="rm-q" id="rmQ" data-tx>Building your rematch…</p>
     <div class="rm-choices" id="rmChoices" hidden></div>
     <input id="rmAns" type="text" autocomplete="off" placeholder="Your answer" aria-label="Your answer" data-i18n-attr="placeholder:rematch.answer|aria-label:rematch.answer" hidden>
     <p class="rm-fb" id="rmFb" role="status"></p>
@@ -833,8 +833,8 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
 
 <dialog id="pinDialog">
   <form method="dialog" id="pinForm" style="display:flex;flex-direction:column;gap:12px">
-    <h2 id="pinTitle">Parent PIN</h2>
-    <label><span id="pinLabel">PIN</span> <input id="pinEntry" type="password" autocomplete="off"></label>
+    <h2 id="pinTitle" data-tx>Parent PIN</h2>
+    <label><span id="pinLabel" data-tx>PIN</span> <input id="pinEntry" type="password" autocomplete="off"></label>
     <p class="error" id="pinError" role="alert"></p>
     <div class="row"><button class="cta" type="submit" value="ok" data-tx>Open</button><button class="ghost" type="button" id="pinCancel" data-i18n="common.cancel">Cancel</button></div>
   </form>
