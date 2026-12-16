@@ -129,19 +129,36 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .sl .note2{font-size:14px;color:var(--muted)}
 .sl .ex{font-size:14px;color:var(--muted)}
 .sl .ex b{color:var(--ink);font-weight:600}
-.sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.sym{display:flex;flex-direction:column;gap:6px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
-.sym .ch{display:flex;align-items:center;gap:10px}
-.sym .big{font-size:34px;line-height:1;min-width:44px;text-align:center}
-.sym .nm{font-weight:600;font-size:14px}
-.sym .copy{margin-left:auto;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
-.sym .copy.done{border-color:var(--good,#30a46c);color:var(--good,#30a46c)}
-.keys{display:flex;flex-direction:column;gap:4px;font-size:13px}
-.keys span{display:flex;gap:6px;align-items:baseline}
-.keys .os{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;border:1px solid var(--line);color:var(--muted);min-width:34px;text-align:center}
-.keys .os.mine{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.keys kbd{font:inherit;font-weight:600}
-.howto{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:2px dashed var(--line);border-radius:12px;font-size:14px}
+/* Symbols & Shortcuts: OS switch, glyph tiles, real keycaps */
+.sx-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.os-switch{display:inline-flex;padding:4px;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px}
+.os-switch button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.os-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 18px -4px var(--accent)}
+.sx-find{flex:1 1 200px;max-width:280px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:15px}
+.sx-how{border:1px dashed var(--line);border-radius:var(--radius-s,12px);padding:10px 14px;font-size:14px;color:var(--muted)}
+.sx-how summary{cursor:pointer;color:var(--ink);font-weight:600}
+.sx-how p{margin:8px 0 0}
+.sx-group{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.sx-group h3{margin:0;font:800 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sx-group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px}
+.sym{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius-s,14px);color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .2s}
+.sym:hover,.sym:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 30px -16px var(--accent);outline:none}
+.sym:active{transform:translateY(-1px) scale(.98)}
+.sym .well{display:grid;place-items:center;height:86px;border-radius:12px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%),var(--bg2,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line))}
+.sym .glyph{font:500 52px/1 "Inter",system-ui,sans-serif;color:var(--ink);text-shadow:0 0 22px color-mix(in srgb,var(--accent) 70%,transparent)}
+.sym .nm{font-weight:700;font-size:14px;line-height:1.25}
+.sym .caps{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:30px}
+.sym .plus{color:var(--muted);font-size:12px;font-weight:700}
+.sym .then{color:var(--muted);font-size:12px}
+.sym .alt{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.sym .alt b{color:var(--ink);font-weight:600}
+.sym .tip{font-size:11.5px;color:var(--muted)}
+kbd.cap{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;font:700 12.5px/1 "Inter",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 10%,var(--panel2)),var(--panel2));border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+kbd.cap.num{min-width:24px;padding:0 6px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 22%,var(--panel2)),var(--panel2));border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.sym .flash{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--good,#30a46c) 88%,transparent);color:#04140c;font-weight:800;font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.sym.copied .flash{opacity:1}
+@media (prefers-reduced-motion:reduce){.sym,.sym:hover{transition:none;transform:none}}
 .dictbox input{flex:1 1 220px;min-width:0;padding:12px 14px;border:2px solid var(--line);border-radius:10px;font-size:17px}
 .source{font-size:13px;color:var(--muted)}
 </style>
@@ -802,50 +819,89 @@ async function copyText(t) {
     ta.remove(); return ok;
   }
 }
-function keyLine(os, text, mine) {
-  const s = document.createElement('span');
-  const o = document.createElement('span'); o.className = 'os' + (mine ? ' mine' : ''); o.textContent = os;
-  const k = document.createElement('kbd'); k.textContent = text;
-  s.append(o, k); return s;
+// Keys as real keycaps: "Option + Shift + 8" → [Option] + [Shift] + [8]; "Alt + 0176" → [Alt] + [0][1][7][6] (number pad).
+const MAC_SYM = { Option: '⌥ Option', Shift: '⇧ Shift', Command: '⌘ Cmd', Control: '⌃ Ctrl' };
+function capsFor(combo, mac) {
+  const box = document.createElement('div'); box.className = 'caps';
+  combo.split(' + ').forEach((k, i) => {
+    if (i) { const p = document.createElement('span'); p.className = 'plus'; p.textContent = '+'; box.append(p); }
+    if (/^\d{3,4}$/.test(k)) {
+      [...k].forEach(d => { const c = document.createElement('kbd'); c.className = 'cap num'; c.textContent = d; box.append(c); });
+      return;
+    }
+    const c = document.createElement('kbd'); c.className = 'cap'; c.textContent = mac ? (MAC_SYM[k] || k) : k; box.append(c);
+  });
+  return box;
+}
+function keysFor(sy, os) {
+  if (os === 'mac') {
+    if (sy.mac.keys) return { caps: capsFor(sy.mac.keys, true), then: '' };
+    return { caps: capsFor('Control + Command + Space', true), then: 'then search "' + sy.name.split(' (')[0].toLowerCase() + '"' };
+  }
+  if (sy.win.alt) return { caps: capsFor(sy.win.alt, false), then: '' };
+  return { caps: capsFor('Win + .', false), then: 'then the Ω Symbols tab' };
 }
 function symbolsPane(art) {
   document.title = 'Symbols & Shortcuts · PAPT Encyclopedia';
-  const how = document.createElement('div'); how.className = 'howto';
-  const hw = document.createElement('span'); hw.textContent = '🪟 ' + SH.HOW_TO.win;
-  const hm = document.createElement('span'); hm.textContent = '🍎 ' + SH.HOW_TO.mac;
-  how.append(IS_MAC ? hm : hw, IS_MAC ? hw : hm);
-  const tip = document.createElement('p'); tip.className = 'note'; tip.textContent = 'Tap Copy, then paste it anywhere (Ctrl + V on Windows, Command + V on Mac).';
+  let os = IS_MAC ? 'mac' : 'win';
+  try { os = localStorage.getItem('papt-symbols-os') || os; } catch (e) { /* default */ }
+  const bar = document.createElement('div'); bar.className = 'sx-bar';
+  const sw = document.createElement('div'); sw.className = 'os-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Show keys for');
+  const find = document.createElement('input'); find.type = 'search'; find.className = 'sx-find'; find.placeholder = 'Find a symbol…'; find.setAttribute('aria-label', 'Find a symbol'); find.autocomplete = 'off';
+  bar.append(sw, find);
+  const how = document.createElement('details'); how.className = 'sx-how';
+  const sum = document.createElement('summary'); const hp = document.createElement('p');
+  how.append(sum, hp);
   const out = document.createElement('div');
-  let group = '';
-  SH.SYMBOLS.forEach(sy => {
-    if (sy.group !== group) {
-      group = sy.group;
-      const h = document.createElement('h3'); h.textContent = group; h.style.margin = '14px 0 8px';
-      out.append(h, Object.assign(document.createElement('div'), { className: 'sym-grid' }));
-    }
-    const card = document.createElement('div'); card.className = 'sym';
-    const ch = document.createElement('div'); ch.className = 'ch';
-    const big = document.createElement('span'); big.className = 'big'; big.textContent = sy.char;
-    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = sy.name;
-    const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'copy'; cp.textContent = 'Copy';
-    cp.setAttribute('aria-label', 'Copy ' + sy.name);
-    cp.addEventListener('click', async () => {
-      const ok = await copyText(sy.char);
-      cp.textContent = ok ? '✓ Copied' : 'Select it'; cp.classList.toggle('done', ok);
-      if (!ok) { const r = document.createRange(); r.selectNodeContents(big); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
-      setTimeout(() => { cp.textContent = 'Copy'; cp.classList.remove('done'); }, 1600);
+  const ICON = { Common: '⭐', Money: '💰', Math: '➗', Writing: '✍️' };
+  const paint = () => {
+    sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.os === os)));
+    sum.textContent = os === 'mac' ? '🍎 How do Mac shortcuts work?' : '🪟 How do Alt codes work?';
+    hp.textContent = (os === 'mac' ? SH.HOW_TO.mac : SH.HOW_TO.win) + ' Tap any tile to copy the symbol, then paste it with ' + (os === 'mac' ? 'Command + V.' : 'Ctrl + V.');
+    const n = find.value.trim().toLowerCase();
+    out.textContent = '';
+    let grid = null, group = '';
+    SH.SYMBOLS.filter(sy => !n || sy.name.toLowerCase().includes(n) || sy.char === n || sy.group.toLowerCase().includes(n)).forEach(sy => {
+      if (sy.group !== group) {
+        group = sy.group;
+        const g = document.createElement('div'); g.className = 'sx-group';
+        const h = document.createElement('h3'); h.textContent = (ICON[group] || '') + '  ' + group;
+        g.append(h); grid = document.createElement('div'); grid.className = 'sym-grid';
+        out.append(g, grid);
+      }
+      const t = document.createElement('button'); t.type = 'button'; t.className = 'sym';
+      t.setAttribute('aria-label', 'Copy ' + sy.name + ' ' + sy.char);
+      const well = document.createElement('span'); well.className = 'well';
+      const gl = document.createElement('span'); gl.className = 'glyph'; gl.textContent = sy.char; well.append(gl);
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = sy.name;
+      const k = keysFor(sy, os);
+      t.append(well, nm, k.caps);
+      if (k.then) { const th = document.createElement('span'); th.className = 'then'; th.textContent = k.then; t.append(th); }
+      if (os === 'win' && sy.win.tip) { const tp = document.createElement('span'); tp.className = 'tip'; tp.textContent = sy.win.tip; t.append(tp); }
+      const other = os === 'mac' ? (sy.win.alt || 'Win + .') : (sy.mac.keys || 'Ctrl + Cmd + Space');
+      const alt = document.createElement('span'); alt.className = 'alt';
+      const ab = document.createElement('b'); ab.textContent = os === 'mac' ? 'Windows: ' : 'Mac: ';
+      alt.append(ab, other);
+      const fl = document.createElement('span'); fl.className = 'flash'; fl.textContent = '✓ Copied ' + sy.char;
+      t.append(alt, fl);
+      t.addEventListener('click', async () => {
+        const ok = await copyText(sy.char);
+        fl.textContent = ok ? '✓ Copied ' + sy.char : 'Press ' + (os === 'mac' ? '⌘' : 'Ctrl') + ' + C';
+        if (!ok) { const r = document.createRange(); r.selectNodeContents(gl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+        t.classList.add('copied'); clearTimeout(t._f); t._f = setTimeout(() => t.classList.remove('copied'), 1100);
+      });
+      grid.append(t);
     });
-    ch.append(big, nm, cp);
-    const keys = document.createElement('div'); keys.className = 'keys';
-    const win = keyLine('Win', sy.win.alt || 'Win + . → Symbols', !IS_MAC);
-    const mac = keyLine('Mac', sy.mac.keys || 'Ctrl + Cmd + Space', IS_MAC);
-    const lines = IS_MAC ? [mac, win] : [win, mac];
-    keys.append(...lines);
-    if (sy.win.tip) { const t = document.createElement('span'); t.className = 'note'; t.style.fontSize = '12px'; t.textContent = sy.win.tip; keys.append(t); }
-    card.append(ch, keys);
-    out.lastChild.append(card);
+    if (!out.childNodes.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'No symbol by that name yet.'; out.append(p); }
+  };
+  [['win', '🪟 Windows'], ['mac', '🍎 Mac']].forEach(([id, label]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.os = id; b.textContent = label;
+    b.addEventListener('click', () => { os = id; try { localStorage.setItem('papt-symbols-os', id); } catch (e) { /* fine */ } paint(); });
+    sw.append(b);
   });
-  art.append(how, tip, out);
+  find.addEventListener('input', paint);
+  art.append(bar, how, out);
+  paint();
 }
 // A slang match right on the main search ("brb" → card above the entries).
 function paintSlangHit(q) {
