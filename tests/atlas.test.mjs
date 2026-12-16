@@ -125,7 +125,7 @@ const page = read('atlas.html'), js = read('atlas.js'), sw = read('sw.js'), home
 ok(['atlas/world.js', 'atlas-data.js', 'voice.js', 'atlas.js', 'nav.js', 'theme.js'].every(f => page.includes('src="' + f + '"')), 'atlas.html loads its scripts');
 ok(['atlas.html', 'atlas.js', 'atlas-data.js', 'atlas/world.js'].every(f => sw.includes("'" + f + "'")), 'the Atlas works offline (sw.js)');
 ok(home.includes('href="atlas.html"') && enc.includes('href="atlas.html"'), 'Home and Learn link to the Atlas');
-ok((nav.match(/label: '/g) || []).length === 5, 'the bottom bar still has 5 tabs');
+ok(!nav.includes('pnav-bar') && nav.includes('pnavBack') && nav.includes('pnav-home'), 'no bottom bar: floating Back and Home buttons only');
 ok(!/youtube/i.test(page + js), 'no YouTube anywhere in the Atlas');
 ok(!/\bXP\b/.test(page + js), 'no XP in the Atlas');
 ok(!/innerHTML/.test(js), 'the Atlas page never builds HTML from strings');
