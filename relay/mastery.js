@@ -1,3 +1,5 @@
+import { MALE_IDS, FEMALE_IDS } from './progress.js';
+import { allUnlocked } from './unlocks.js';
 // Mistake-to-Mastery, Phases 1-3 (spec: claude/papt-mistake-to-mastery-spec.md in the PAPT project).
 // Phase 2: a rematch miss on a skill already missed REMATCH_MISS_TRIGGER times starts the ladder at Rung 3 (a [viz] picture);
 // still a miss after that = the skill cools down for COOLDOWN_DAYS and comes back one level easier; mastered skills get a
@@ -687,7 +689,8 @@ export async function perks(env) {
     available: true,
     choices: rows.filter(r => r.kind === 'perk_choice' && !r.used_at).map(r => r.id),
     shields: rows.filter(r => r.kind === 'shield' && !r.used_at).map(r => r.id),
-    colors: rows.filter(r => r.kind === 'color' && r.ref).map(r => r.ref),     // "fighterId:color"
+    // "fighterId:color"; the 7th grader (relay/unlocks.js) has every color on every fighter
+    colors: allUnlocked(student) ? [...MALE_IDS, ...FEMALE_IDS].flatMap(f => COLORS.map(c => f + ':' + c)) : rows.filter(r => r.kind === 'color' && r.ref).map(r => r.ref),
     palette: COLORS,
   };
 }

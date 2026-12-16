@@ -95,7 +95,9 @@ ok(r.loadout.frame === null && r.loadout.crown === false, 'items he does not own
 c = await H.card(db, 'kid', '2026-12-22');
 ok(c.loadout.frame === 'frame-gold', 'the saved loadout is what he wears');
 c = await H.card(db, 'main', '2026-12-16');
-ok(c.owned.includes('frame-copper') && c.loadout.frame === 'frame-copper', 'the original profile has Copper on from day one');
+ok(H.ITEMS.every(i => c.owned.includes(i.id)) && c.loadout.frame === 'frame-diamond' && c.loadout.crown && c.next === null, 'the 7th grader (main) owns every frame, the crown and every badge from day one, wearing Diamond');
+{ const k = await H.card(db, 'k6324c122a9', '2026-12-16');
+  ok(!k.owned.includes('frame-diamond') && !k.owned.includes('crown') && !k.owned.includes('frame-copper'), 'another child (the 9th grader) still earns frames, the crown and badges'); }
 
 // ---- report lines
 put('b1', 'rep', W52.start + 1e6, 'A'); put('b2', 'rep', W52.start + 2e6, 'A'); put('b3', 'rep', W52.start + 3e6, 'X', 'careless_slip'); put('b4', 'rep', W52.start + 4e6, 'X', 'careless_slip'); put('b5', 'rep', W52.start + 5e6, 'X', 'careless_slip'); put('b6', 'rep', W52.start + 6e6, 'X', 'careless_slip');
@@ -120,3 +122,14 @@ g = await call('/profile/loadout', 'POST', { frame: 'frame-copper' });
 ok(g.status === 200 && g.body.ok && g.body.loadout.frame === 'frame-copper', 'POST /profile/loadout saves');
 g = await call('/profile/loadout', 'POST', { frame: null }, 'dad');
 ok(g.status === 200 && g.body.sandbox === true && (await H.card(db, 'main', '2026-12-16')).loadout.frame === 'frame-copper', 'a parent trying the app never changes the loadout');
+
+// Fighter colors: every color on every fighter for the 7th grader only (relay/unlocks.js)
+{
+  const { allUnlocked } = await import('../relay/unlocks.js');
+  ok(allUnlocked('main') && !allUnlocked('k6324c122a9') && !allUnlocked(''), 'only the 7th grader has everything unlocked');
+  const P = await import('../relay/progress.js');
+  const pm = await M.perks({ MDB: db, STUDENT_ID: 'main' });
+  const pk = await M.perks({ MDB: db, STUDENT_ID: 'k6324c122a9' });
+  ok(pm.colors.length === (P.MALE_IDS.length + P.FEMALE_IDS.length) * M.COLORS.length, 'the 7th grader has all ' + pm.colors.length + ' fighter colors');
+  ok(pk.colors.length === 0, 'the 9th grader starts with no fighter colors');
+}

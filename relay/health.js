@@ -17,6 +17,7 @@
 //   loadout(student_id, frame, crown, badges, sound_pack, updated_at)
 
 import { isoWeek, weekEnd } from './progress.js';
+import { allUnlocked } from './unlocks.js';
 
 export const HP = { START: 100, REPEAT_2: -5, REPEAT_3PLUS: -10, CARELESS_REPEAT: -3, HEAL: 5, FLOOR: 20, CAP: 100, CLEAN_WEEK_BONUS: 25, CROWN_AT: 90, COMEBACK_HEALS: 3, STREAK_WEEKS: 3 };
 // Banking starts with the week this shipped, so no one gets Power for weeks before mistakes were logged.
@@ -39,7 +40,9 @@ export const ITEMS = [
 // here as Oran picks them; until then only the default exists.
 export const SOUND_PACKS = [{ id: 'default', name: 'Arena (default)', power: 0 }];
 // His original profile has history from before this shipped, so it starts with Copper.
-const GRANTED = { main: ['frame-copper'] };
+// The 7th grader (`main`, see relay/unlocks.js) owns every item and sound pack from the start.
+const GRANTED = {};
+const grantedFor = student => allUnlocked(student) ? [...ITEMS.map(i => i.id), ...SOUND_PACKS.filter(p => p.power > 0).map(p => 'sound-' + p.id)] : (GRANTED[student] || []);
 
 const itemById = id => ITEMS.find(i => i.id === id);
 const FRAMES = ITEMS.filter(i => i.kind === 'frame');
@@ -143,7 +146,7 @@ export async function bank(db, student, thisWeek, now = Date.now()) {
 
 // What he has earned so far (kept forever once earned).
 export function earned(student, power, weeks, current) {
-  const out = new Set(GRANTED[student] || []);
+  const out = new Set(grantedFor(student));
   for (const f of FRAMES) if (power >= f.power) out.add(f.id);
   const sorted = weeks.slice().sort((a, b) => (a.iso_week < b.iso_week ? -1 : 1));
   if (sorted.some(w => w.health >= HP.CROWN_AT)) out.add('crown');
@@ -181,7 +184,7 @@ export async function card(db, student, today, now = Date.now()) {
   const owned = new Set(ownedRows.map(r => r.item_id));
   const fresh = [...want].filter(id => !owned.has(id));
   for (const id of fresh) {
-    await db.prepare('INSERT OR IGNORE INTO cosmetics_owned (student_id, item_id, earned_at, reason) VALUES (?1, ?2, ?3, ?4)').bind(student, id, now, GRANTED[student] && GRANTED[student].includes(id) ? 'granted' : 'earned').run();
+    await db.prepare('INSERT OR IGNORE INTO cosmetics_owned (student_id, item_id, earned_at, reason) VALUES (?1, ?2, ?3, ?4)').bind(student, id, now, grantedFor(student).includes(id) ? 'granted' : 'earned').run();
     owned.add(id);
   }
   const lrow = await db.prepare('SELECT frame, crown, badges, sound_pack FROM loadout WHERE student_id = ?1').bind(student).first();
