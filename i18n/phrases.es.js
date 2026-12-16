@@ -1147,4 +1147,5 @@
  "👎 I don't like": "👎 No me gusta",
  "😤 Gets me mad": "😤 Me enoja",
  "Classes now match {grade}. Check them and press Save to keep them.": "Las clases ahora corresponden a {grade}. Revísalas y presiona Guardar para conservarlas.",
+ "You already have a PIN. Type it to sign in.": "Ya tienes un PIN. Escríbelo para entrar.",
 };

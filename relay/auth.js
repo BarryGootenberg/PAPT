@@ -63,10 +63,19 @@ async function tooMany(env, id) {
 }
 async function noteWrong(env, id, n) { await env.KV.put('pinfail:' + id, String(n + 1), { expirationTtl: 300 }); }
 
+// Open sign-in (Oran, Dec 16 2026, for the 9th grader's first test): these profiles sign in with ANY 4-6 digit PIN,
+// and "make a PIN" just signs them in. Remove the id from this list to go back to a normal PIN.
+export const OPEN_PIN = new Set(['k6324c122a9']);
+async function openRecord(env, id) {
+  let rec = await getPin(env, id);
+  if (!rec) { rec = { pin: 'open', hint: 'Any PIN works for now', v: crypto.randomUUID().slice(0, 8), set: new Date().toISOString() }; await putPin(env, id, rec); }
+  return rec;
+}
+
 // Which profiles have a PIN yet (for the sign-in picker; never the PIN or hint).
 export async function pinStatus(env, ids) {
   const out = {};
-  for (const id of ids) out[id] = Boolean(await getPin(env, id));
+  for (const id of ids) out[id] = OPEN_PIN.has(id) || Boolean(await getPin(env, id));
   return out;
 }
 
@@ -78,6 +87,13 @@ export async function route(env, path, method, body, ctx) {
   const id = String(b.id || '');
   const needKid = async () => { if (!id || !(await ctx.profileExists(id))) throw new AuthError(404, 'Pick your name first.'); };
 
+  if ((path === '/signin/student' || path === '/signin/student/create') && method === 'POST' && OPEN_PIN.has(id)) {
+    await needKid();
+    if (!validPin(b.pin)) throw new AuthError(400, 'Type any 4 to 6 numbers.');
+    const rec = await openRecord(env, id);
+    await env.KV.delete('pinfail:' + id);
+    return { token: await makeToken(env, { r: 's', p: id, v: rec.v }), role: 'student', profile: ctx.publicProfile(id) };
+  }
   if (path === '/signin/student' && method === 'POST') {
     await needKid();
     const rec = await getPin(env, id);

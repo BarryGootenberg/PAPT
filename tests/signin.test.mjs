@@ -105,3 +105,27 @@ ok(profJs.includes("'x-session'") && profJs.includes('PAPT_SESSION') && profJs.i
 ok(src.includes('Interests and hobbies HE added himself') && src.includes('for (const k of KID_LISTS) clean[k] = cleanInterests(was[k])'), 'tutor sees his own interests; parent form never wipes them');
 ok(read('wrangler.toml').includes('SIGNIN = "on"'), 'sign-in is on in the live relay settings');
 ok(home.includes("if (!$('r-newGrade').dataset.touched) fillSelect($('r-newGrade'), GRADE_OPTS, '1');") && home.includes("$(id).dataset.touched = '1'"), 'a reload of the children list never resets the grade the parent picked for a new child');
+
+// ---- open sign-in for the 9th grader (any PIN works for now)
+{
+  const AU = await import('../relay/auth.js');
+  const store = new Map();
+  const kvO = { get: async k => store.has(k) ? store.get(k) : null, put: async (k, v) => { store.set(k, v); }, delete: async k => { store.delete(k); } };
+  const envO = { KV: kvO, SESSION_SECRET: 'test-secret-123', AUTH_SECRET: 'test-secret-123', PARENT_SECRET: 'dad-pass' };
+  const ctx = { profileExists: async id => ['k6324c122a9', 'main'].includes(id), publicProfile: id => ({ id }) };
+  ok(AU.OPEN_PIN.has('k6324c122a9') && !AU.OPEN_PIN.has('main'), 'only the 9th grader is on open sign-in');
+  ok((await AU.pinStatus(envO, ['k6324c122a9']))['k6324c122a9'] === true, 'the picker shows "Type your PIN" for him (never the create screen)');
+  const a1 = await AU.route(envO, '/signin/student', 'POST', { id: 'k6324c122a9', pin: '0000' }, ctx);
+  const a2 = await AU.route(envO, '/signin/student', 'POST', { id: 'k6324c122a9', pin: '5550' }, ctx);
+  const a3 = await AU.route(envO, '/signin/student/create', 'POST', { id: 'k6324c122a9', pin: '123456', hint: '' }, ctx);
+  ok(a1.token && a2.token && a3.token && a1.role === 'student', '0000, 5550 and a "new PIN" all sign him in');
+  const t1 = await AU.readToken(envO, a1.token), t3 = await AU.readToken(envO, a3.token);
+  ok(t1 && t3 && t1.p === 'k6324c122a9', 'his sessions stay valid (each sign-in does not sign out the others)');
+  let bad = null; try { await AU.route(envO, '/signin/student', 'POST', { id: 'k6324c122a9', pin: 'abc' }, ctx); } catch (e) { bad = e.status; }
+  ok(bad === 400, 'it still has to be 4 to 6 numbers');
+  for (let i = 0; i < 7; i++) await AU.route(envO, '/signin/student', 'POST', { id: 'k6324c122a9', pin: String(1000 + i) }, ctx);
+  ok((await AU.route(envO, '/signin/student', 'POST', { id: 'k6324c122a9', pin: '9999' }, ctx)).token, 'many sign-ins in a row never lock him out');
+  let mainNeeds = await AU.route(envO, '/signin/student', 'POST', { id: 'main', pin: '0000' }, ctx);
+  ok(mainNeeds.needsPin === true, 'the 7th grader is unchanged (normal PIN rules)');
+}
+ok(home.includes("err.status === 409") && home.includes('You already have a PIN. Type it to sign in.'), 'sign-in screen: a stale "make a PIN" screen switches to "Type your PIN" instead of repeating the error');

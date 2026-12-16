@@ -2766,7 +2766,12 @@ $('si-pin').addEventListener('submit', async e => {
       if (r.needsPin) { siInfo.hasPin = Object.assign({}, siInfo.hasPin, { [siKid.id]: false }); siPinMode(siKid); return; }
       await siDone(r);
     }
-  } catch (err) { $('si-error').textContent = err.message; $('si-code').value = ''; $('si-code').focus(); }
+  } catch (err) {
+    // The screen thought there was no PIN yet, but one was saved meanwhile (another device, or a first save that went
+    // through): switch to plain "Type your PIN" instead of repeating "You already have a PIN" forever.
+    if (siCreate && err.status === 409) { siInfo.hasPin = Object.assign({}, siInfo.hasPin, { [siKid.id]: true }); siPinMode(siKid); $('si-error').textContent = tx('You already have a PIN. Type it to sign in.'); return; }
+    $('si-error').textContent = err.message; $('si-code').value = ''; $('si-code').focus();
+  }
   finally { $('si-go').disabled = false; }
 });
 $('si-parentForm').addEventListener('submit', async e => {
