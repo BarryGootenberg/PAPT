@@ -11,7 +11,7 @@ const worldSrc = readFileSync(new URL('atlas/world.js', root), 'utf8');
 const world = JSON.parse(worldSrc.slice(worldSrc.indexOf('=') + 1).trim().replace(/;$/, ''));
 const files = readdirSync(new URL('atlas/events/', root)).filter(f => f.endsWith('.json')).sort();
 const events = files.map(f => JSON.parse(readFileSync(new URL('atlas/events/' + f, root), 'utf8')));
-const own = ['atlas.js', 'atlas-globe.js', ...files.map(f => 'atlas/events/' + f)].map(name => ({ name, text: readFileSync(new URL(name, root), 'utf8') }));
+const own = ['atlas.js', 'atlas-places.js', 'atlas-globe.js', ...files.map(f => 'atlas/events/' + f)].map(name => ({ name, text: readFileSync(new URL(name, root), 'utf8') }));
 const errs = [...events.flatMap(check), ...mangledLinks(own)];
 if (errs.length) { console.error('Atlas check failed:\n- ' + errs.join('\n- ')); process.exit(1); }
 events.sort((a, b) => a.start_year - b.start_year);

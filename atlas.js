@@ -66,8 +66,13 @@
       line.addEventListener('click', e => { e.stopPropagation(); open(ev.id); });
       g.append(line);
       for (const st of r.stops) {
-        const d = svg('g', { class: 'stop', 'data-x': st.x, 'data-y': st.y });
-        d.append(svg('circle', { r: 4 }));
+        const d = svg('g', { class: 'stop', 'data-x': st.x, 'data-y': st.y, role: st.id ? 'button' : null, tabindex: st.id ? '0' : null, 'aria-label': st.id ? st.name : null });
+        d.append(svg('circle', { class: 'stop-hit', r: 12 }), svg('circle', { r: 5 }));
+        if (st.id) {
+          const go = e => { e.stopPropagation(); if (window.PAPT_PLACES) window.PAPT_PLACES.openStop(ev.id, st.id); };
+          d.addEventListener('click', go);
+          d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
+        }
         const t = svg('text', { x: 0, y: 15 }); t.textContent = st.name; d.append(t);
         g.append(d);
       }
@@ -86,7 +91,7 @@
   const pts = new Map();
   let lastPinch = 0, moved = false;
   function toMap(cx, cy) { const b = map.getBoundingClientRect(); return { x: view.x + (cx - b.left) / b.width * view.w, y: view.y + (cy - b.top) / b.height * view.h }; }
-  map.addEventListener('pointerdown', e => { if (e.target.closest('.pin')) return; map.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false; map.classList.add('drag'); });
+  map.addEventListener('pointerdown', e => { if (e.target.closest('.pin, .stop, .route')) return; map.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false; map.classList.add('drag'); });
   map.addEventListener('pointermove', e => {
     if (!pts.has(e.pointerId)) return;
     const prev = pts.get(e.pointerId), b = map.getBoundingClientRect();
@@ -101,7 +106,14 @@
       lastPinch = d; moved = true;
     }
   });
-  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) lastPinch = 0; if (!pts.size) map.classList.remove('drag'); };
+  const up = e => {
+    const tap = pts.has(e.pointerId) && pts.size === 1 && !moved && e.type === 'pointerup';
+    pts.delete(e.pointerId); if (pts.size < 2) lastPinch = 0; if (!pts.size) map.classList.remove('drag');
+    if (!tap) return;
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    const c = hit && hit.closest && hit.closest('.ctry');
+    if (c && window.PAPT_PLACES) { const k = COUNTRY_BY_Q[c.dataset.q]; window.PAPT_PLACES.openCountry(c.dataset.q, k); }
+  };
   map.addEventListener('pointerup', up); map.addEventListener('pointercancel', up);
   map.addEventListener('wheel', e => { e.preventDefault(); const m = toMap(e.clientX, e.clientY); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, m.x, m.y); }, { passive: false });
   // The same + / − / ⟲ buttons drive the 3D globe when it is showing (atlas-globe.js).
@@ -110,6 +122,26 @@
   $('zout').addEventListener('click', () => { if (G()) return G().zoom(-1); zoomAt(1 / 1.5, view.x + view.w / 2, view.y + view.h / 2); });
   $('zreset').addEventListener('click', () => { if (G()) return G().reset(); Object.assign(view, { x: 0, y: 0, w: W.w, h: W.h }); setView(); });
 
+  // Countries on the flat map: loaded only when the flat map is actually showing (the globe has its own copy).
+  const COUNTRY_BY_Q = {};
+  let ctryLoading = false;
+  function loadCountries() {
+    if (ctryLoading || map.hasAttribute('hidden')) return;
+    ctryLoading = true;
+    const s = document.createElement('script');
+    s.src = 'atlas/countries.js';
+    s.onload = () => {
+      const list = window.PAPT_COUNTRIES || [];
+      const g = svg('g', { id: 'ctry' });
+      for (const c of list) { COUNTRY_BY_Q[c.q] = { en: c.en, es: c.es, he: c.he }; g.append(svg('path', { class: 'ctry', d: c.d, 'data-q': c.q })); }
+      map.insertBefore(g, $('pins'));
+      if (window.PAPT_PLACES) window.PAPT_PLACES.setNames(list);
+    };
+    document.head.append(s);
+  }
+  window.PAPT_FLAT_SELECT = q => { for (const p of map.querySelectorAll('.ctry.on')) p.classList.remove('on'); if (q) for (const p of map.querySelectorAll('.ctry[data-q="' + q + '"]')) p.classList.add('on'); };
+  new MutationObserver(loadCountries).observe(map, { attributes: true, attributeFilter: ['hidden'] });
+  setTimeout(loadCountries, 0);
   // ---------------------------------------------------------------- eras + list
   // An event can belong to more than one era (the Silk Road is Ancient and Medieval); its main era is ev.era.
   const inEra = (ev, k) => k === 'all' || (ev.eras || [ev.era]).includes(k);
@@ -196,6 +228,13 @@
     const l = listen(text);
     if (l) body.append(el('div', { class: 'row', style: 'margin:0 0 10px' }, l));
     for (const p of ov.paragraphs) body.append(el('p', { class: 'para' }, p));
+    const stops = (ev.routes || []).flatMap(r => r.stops).filter(st => st.id);
+    if (stops.length) {
+      const lang = window.PAPT_I18N ? PAPT_I18N.lang() : 'en';
+      body.append(el('h3', null, tx('🐪 Stops along the way')), el('p', { class: 'meta' }, tx('Tap a city to see what the Silk Road brought it and what it cost it.')),
+        el('div', { class: 'pchips' }, stops.map((st, i) => el('button', { type: 'button', class: 'pchip', onclick: () => window.PAPT_PLACES && PAPT_PLACES.openStop(ev.id, st.id) },
+          el('span', { class: 'ic', 'aria-hidden': 'true' }, String(i + 1)), el('span', null, (st.names && st.names[lang]) || st.name)))));
+    }
     body.append(el('p', { class: 'credit' }, tx('From:') + ' ', link(ov.url, ov.source + ' · "' + ov.title + '"'), ', ', link(ov.license_url, ov.license), '. ' + tx('Saved and checked on {date}.', { date: ov.retrieved })));
   }
   function sourceCard(s, isBook) {
@@ -313,7 +352,9 @@
           b.opts.forEach((o, i) => { o.disabled = true; o.classList.toggle('right', i === res.answer); o.classList.toggle('wrong', i === picks[b.q.id] && !res.right); });
           b.fb.hidden = false; b.fb.textContent = (res.right ? '✅ ' : '💡 ') + res.explain;
           const src = b.q.source_ref === 'overview' ? null : all.find(s => s.id === b.q.source_ref);
+          const stopRef = /^stop:(.+)$/.exec(b.q.source_ref || '');
           if (!res.right) b.fb.append(' ', el('button', { type: 'button', class: 'btn', style: 'min-height:36px;margin-top:6px', onclick: () => {
+            if (stopRef && window.PAPT_PLACES) { PAPT_PLACES.openStop(ev.id, stopRef[1]); return; }
             tab = src ? 'read' : 'overview'; drawTab();
             if (src) { const c = document.getElementById('src-' + src.id); if (c) c.scrollIntoView({ block: 'start' }); }
           } }, tx('📖 Read where this is answered')));

@@ -19,6 +19,12 @@ export function project(world, lng, lat) {
 
 // The text a coverage reference points to ("overview:p3", or a primary source / book id).
 export function refText(ev, ref) {
+  const st = /^stop:([a-z0-9-]+)$/.exec(ref);
+  if (st) {   // a Silk Road stop card (English text) counts as a passage
+    const w = (ev.routes || []).flatMap(r => r.waypoints || []).find(x => x.id === st[1]);
+    const i = w && w.info && w.info.en;
+    return i ? [i.happened, ...(i.gave || []), ...(i.cost || [])].join(' ') : '';
+  }
   const m = /^overview:p(\d+)$/.exec(ref);
   if (m) return (ev.overview && ev.overview.paragraphs || [])[+m[1]] || '';
   const s = [...(ev.primary_sources || []), ...(ev.books || [])].find(x => x.id === ref);
@@ -40,6 +46,16 @@ export function check(ev) {
   for (const r of ev.routes || []) {
     need(/^[a-z0-9-]+$/.test(r.id || '') && r.name && Array.isArray(r.waypoints) && r.waypoints.length >= 2, 'route ' + (r.id || '?') + ' has id, name and 2+ stops');
     for (const w of r.waypoints || []) need(w.name && Math.abs(w.lat) <= 90 && Math.abs(w.lng) <= 180 && /^https:\/\//.test(w.source_url || ''), 'route ' + r.id + ' stop ' + (w.name || '?') + ' has a name, coordinates and an https source');
+    // Stop cards: what happened there, what the route gave it, what it cost it, in English, Spanish and Hebrew, with sources.
+    for (const w of (r.waypoints || []).filter(x => x.info)) {
+      need(/^[a-z0-9-]+$/.test(w.id || '') && /^Q\d+$/.test(w.country || ''), 'stop ' + w.name + ' has an id and its country');
+      for (const l of ['en', 'es', 'he']) {
+        const i = w.info[l] || {};
+        need(i.happened && i.happened.length >= 60 && Array.isArray(i.gave) && i.gave.length && Array.isArray(i.cost) && i.cost.length, 'stop ' + w.name + ' (' + l + ') has what happened, what it gave and what it cost');
+      }
+      need(['es', 'he'].every(l => w.info[l] && w.info[l].gave.length === w.info.en.gave.length && w.info[l].cost.length === w.info.en.cost.length), 'stop ' + w.name + ': translations have the same number of points');
+      need(Array.isArray(w.sources) && w.sources.length && w.sources.every(x => x.name && /^https:\/\//.test(x.url || '')), 'stop ' + w.name + ' names https sources');
+    }
   }
   const ov = ev.overview || {};
   need(Array.isArray(ov.paragraphs) && ov.paragraphs.length >= 3, 'overview has 3+ paragraphs');
@@ -75,10 +91,11 @@ export function check(ev) {
   for (const q of quiz) {
     need(q.id && q.q && Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer_index) && q.answer_index >= 0 && q.answer_index < q.options.length, 'quiz ' + (q.id || '?') + ' is complete');
     need(mk.some(f => f.id === q.mk), 'quiz ' + q.id + ' is tied to a must-know fact');
-    need(q.source_ref === 'overview' || ids.includes(q.source_ref), 'quiz ' + q.id + ' cites a passage in the drawer');
+    need(q.source_ref === 'overview' || ids.includes(q.source_ref) || (/^stop:/.test(q.source_ref) && refText(ev, q.source_ref)), 'quiz ' + q.id + ' cites a passage in the drawer');
   }
   // Nothing the student reads may contain a blocked word.
-  const read = [ev.title, ...(ov.paragraphs || []), ...mk.map(f => f.fact), ...srcs.flatMap(s => [s.title, s.excerpt]), ...imgs.flatMap(i => [i.title, i.caption]), ...quiz.flatMap(q => [q.q, ...q.options, q.explain])];
+  const stopText = (ev.routes || []).flatMap(r => r.waypoints || []).filter(w => w.info).flatMap(w => ['en', 'es', 'he'].flatMap(l => { const i = w.info[l] || {}; return [i.happened, ...(i.gave || []), ...(i.cost || []), i.goods]; }));
+  const read = [ev.title, ...stopText, ...(ov.paragraphs || []), ...mk.map(f => f.fact), ...srcs.flatMap(s => [s.title, s.excerpt]), ...imgs.flatMap(i => [i.title, i.caption]), ...quiz.flatMap(q => [q.q, ...q.options, q.explain])];
   const bad = read.filter(t => BLOCK_WORDS.test(String(t || '')));
   need(!bad.length, 'blocked word in: ' + bad.map(t => String(t).slice(0, 60)).join(' | '));
   return errs;
@@ -90,11 +107,12 @@ export function forApp(ev, world) {
     id: ev.id, title: ev.title, category: ev.category, era: ev.era, start_year: ev.start_year, end_year: ev.end_year,
     date_display: ev.date_display, region: ev.region, ss_codes: ev.ss_codes || [], pin: project(world, ev.coords.lng, ev.coords.lat),
     coords: { lat: ev.coords.lat, lng: ev.coords.lng }, eras: ev.eras || [ev.era], min_zoom: ev.min_zoom || 1,
-    routes: (ev.routes || []).map(r => ({ id: r.id, name: r.name, note: r.note || '', stops: r.waypoints.map(w => ({ name: w.name, lat: w.lat, lng: w.lng, ...project(world, w.lng, w.lat) })) })),
+    routes: (ev.routes || []).map(r => ({ id: r.id, name: r.name, note: r.note || '', stops: r.waypoints.map(w => Object.assign({ name: w.name, lat: w.lat, lng: w.lng, ...project(world, w.lng, w.lat) },
+      w.info ? { id: w.id, country: w.country, names: w.names || {}, info: w.info, sources: w.sources } : {})) })),
     overview: ev.overview, must_know: ev.must_know, primary_sources: ev.primary_sources, books: ev.books || [],
     images: ev.images.map(i => ({ id: i.id, kind: i.kind, title: i.title, caption: i.caption, year: i.year, credit: i.credit, license: i.license,
       license_url: i.license_url, source_url: i.source_url, museum_name: i.museum_name || null, museum_city: i.museum_city || null, accession_number: i.accession_number || null })),
-    quiz: ev.quiz.map(q => ({ id: q.id, q: q.q, options: q.options })),
+    quiz: ev.quiz.map(q => ({ id: q.id, q: q.q, options: q.options, source_ref: q.source_ref })),
   };
 }
 // What only the relay keeps.

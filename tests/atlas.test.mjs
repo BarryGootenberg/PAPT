@@ -207,6 +207,21 @@ ok(/id: 'names-countries'/.test(globe) && !/'names-countries'[^}]*minzoom/.test(
   const app = fs.readFileSync(new URL('../atlas-data.js', import.meta.url), 'utf8');
   ok(/"routes":\[\{"id":"land"/.test(app) && /"name":"Damascus","lat":33.51,"lng":36.29,"x":/.test(app), 'the app data carries the route with flat-map positions');
   const gl = fs.readFileSync(new URL('../atlas-globe.js', import.meta.url), 'utf8');
-  ok(gl.indexOf("id: 'route-line'") < gl.indexOf("id: 'pin-hit'") && /layers: \['pin-hit'\] \}\)\[0\] \|\| map\.queryRenderedFeatures\(pt, \{ layers: \['route-hit'\]/.test(gl), 'globe: routes draw under the pins, and a tap checks pins first');
+  const hit = gl.slice(gl.indexOf('const hitAt'), gl.indexOf("map.on('click'"));
+  ok(gl.indexOf("id: 'route-line'") < gl.indexOf("id: 'pin-hit'") && hit.indexOf("'pin-hit'") < hit.indexOf("'stop-hit'") && hit.indexOf("'stop-hit'") < hit.indexOf("'route-hit'") && hit.indexOf("'route-hit'") < hit.indexOf("'country-hit'"),
+    'globe: routes draw under the pins, and a tap checks pin, then Silk Road stop, then route, then country');
+  ok(gl.indexOf("id: 'country-hit'") < gl.indexOf("id: 'route-line'") && /'fill-opacity': 0 \}/.test(gl), 'globe: countries are an invisible tap layer under routes and pins');
+  // Stop cards: every stop has what happened, what it gave, what it cost, in three languages, with sources and its country.
+  const stops = r.waypoints;
+  ok(stops.length === 7 && stops.every(w => w.id && /^Q\d+$/.test(w.country) && ['en', 'es', 'he'].every(l => w.info[l] && w.info[l].happened && w.info[l].gave.length && w.info[l].cost.length) && w.sources.every(x => /^https:\/\//.test(x.url))), 'all 7 Silk Road stops have a full card in English, Spanish and Hebrew');
+  ok(stops.every(w => /[א-ת]/.test(w.info.he.happened) && /[áéíóúñ]|\b(la|el|de)\b/.test(w.info.es.happened)), 'the Hebrew and Spanish cards really are in Hebrew and Spanish');
+  const bad2 = JSON.parse(JSON.stringify(silk)); bad2.routes[0].waypoints[4].info.es.cost = [];
+  ok(chk(bad2).some(e => /stop Merv \(es\)/.test(e)), 'a stop card missing its Spanish "what it cost" stops the build');
+  const bad3 = JSON.parse(JSON.stringify(silk)); bad3.routes[0].waypoints[0].info.he.gave.push('נקודה נוספת');
+  ok(chk(bad3).some(e => /same number of points/.test(e)), 'translations must match the English point for point');
+  const bad4 = JSON.parse(JSON.stringify(silk)); bad4.routes[0].waypoints[3].info.en.cost[0] = 'The city was left bloody.';
+  ok(chk(bad4).some(e => /blocked word/.test(e)), 'stop cards go through the blocked-word check too');
+  ok(silk.quiz.some(q => q.source_ref === 'stop:samarkand') && /"source_ref":"stop:samarkand"/.test(app) && !/"answer_index"/.test(app), 'quiz questions can cite a stop card (no answers in the app data)');
+  ok(/"id":"merv","country":"Q874"/.test(app) && /"he":"מרב"/.test(app), 'the app data carries each stop card and its names');
   ok(/'MultiLineString'/.test(gl), 'route layers match LineString and MultiLineString');
 }

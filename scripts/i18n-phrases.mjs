@@ -9,7 +9,7 @@ const norm = s => String(s).replace(/\s+/g, ' ').trim();
 const unent = s => s.replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const unq = s => s.replace(/\\(['"`\\])/g, '$1').replace(/\\n/g, '\n');
 
-export const SCRIPT_FILES = ['encyclopedia.js', 'atlas.js', 'atlas-globe.js', 'barmitzvah.js', 'profile.js', 'nav.js', 'home-fx.js', 'voice.js'];
+export const SCRIPT_FILES = ['encyclopedia.js', 'atlas.js', 'atlas-places.js', 'atlas-globe.js', 'barmitzvah.js', 'profile.js', 'nav.js', 'home-fx.js', 'voice.js'];
 
 export function collect(root = '.') {
   const plain = new Set(), plural = new Map(), where = new Map();

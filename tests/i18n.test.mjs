@@ -139,7 +139,7 @@ ok(/data-i18n-attr="title:perk\.shield"/.test(bf) && /PAPT_I18N\.t\('perk\.hint'
 ok(/localizeReport/.test(home) && /'digest\.sessions'/.test(home) && /'digest\.talk'/.test(home), 'weekly report shows its fixed parts through the digest keys');
 ok(!/"value"/.test('') && /<option data-tx value="Grade 7 Math">/.test(home), 'translated options keep their English value');
 
-for (const f of readdirSync('.').filter(f => f.endsWith('.html')).concat(['atlas.js', 'atlas-globe.js']))
+for (const f of readdirSync('.').filter(f => f.endsWith('.html')).concat(['atlas.js', 'atlas-places.js', 'atlas-globe.js']))
   ok(!/\]\s*\.map\(\s*\w+\s*=>\s*tx\(\s*\w+\s*\)\s*\)/.test(readFileSync(f, 'utf8')), f + ': no tx() over a literal list (wrap each item so the translation check sees it)');
 ok(/html\[dir="rtl"\] \.eq/.test(readFileSync('theme.css', 'utf8')) && /unicode-bidi:plaintext/.test(readFileSync('theme.css', 'utf8')), 'math stays left to right and lesson content keeps its own direction in Hebrew');
 // ---- relay: uiLang reaches the tutor as how to TALK, not what to teach

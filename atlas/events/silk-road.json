@@ -12,8 +12,8 @@
  "end_year": 1453,
  "date_display": "about 130 BCE – 1450s",
  "coords": {
-  "lat": 39.65,
-  "lng": 66.96
+  "lat": 39.81,
+  "lng": 85.33
  },
  "region": "Asia and Europe",
  "ss_codes": [],
@@ -71,6 +71,10 @@
   {
    "id": "mk8",
    "fact": "The name \"Silk Road\" came much later: a German geographer named it in 1877."
+  },
+  {
+   "id": "mk9",
+   "fact": "Cities along the Silk Road, like Samarkand and Merv, grew rich from trade and learning, but they were also conquered by invaders such as the Mongols, and diseases spread along the routes."
   }
  ],
  "primary_sources": [
@@ -235,6 +239,34 @@
    "explain": "People traded ideas too. Buddhism reached China along the Silk Road.",
    "source_ref": "overview",
    "mk": "mk4"
+  },
+  {
+   "id": "q9",
+   "q": "Which Silk Road city opened the first paper mill in the Islamic world?",
+   "options": [
+    "Damascus",
+    "Samarkand",
+    "Kashgar",
+    "Chang'an"
+   ],
+   "answer_index": 1,
+   "explain": "The story goes that papermaking was learned from Chinese prisoners after the Battle of Talas in 751, and the first paper mill in the Islamic world opened in Samarkand.",
+   "source_ref": "stop:samarkand",
+   "mk": "mk9"
+  },
+  {
+   "id": "q10",
+   "q": "Besides goods and ideas, what else spread along the Silk Road and hurt cities like Damascus?",
+   "options": [
+    "Diseases such as the Black Death",
+    "Snowstorms",
+    "Volcanoes",
+    "Nothing else"
+   ],
+   "answer_index": 0,
+   "explain": "Diseases traveled along the trade routes too: the Black Death of 1348 to 1349 took as much as half of the people of Damascus.",
+   "source_ref": "stop:damascus",
+   "mk": "mk9"
   }
  ],
  "coverage": {
@@ -266,6 +298,11 @@
   ],
   "mk8": [
    "overview:p3"
+  ],
+  "mk9": [
+   "stop:samarkand",
+   "stop:merv",
+   "stop:damascus"
   ]
  },
  "routes": [
@@ -278,43 +315,415 @@
      "name": "Chang'an (Xi'an)",
      "lat": 34.27,
      "lng": 108.95,
-     "source_url": "https://asiasociety.org/node/13210"
+     "source_url": "https://asiasociety.org/node/13210",
+     "id": "chang-an",
+     "country": "Q148",
+     "names": {
+      "es": "Chang'an (Xi'an)",
+      "he": "צ'אנג-אן (שיאן)"
+     },
+     "info": {
+      "en": {
+       "happened": "Chang'an (today's Xi'an) was the capital of China for many dynasties and, at times, the largest city in the world. Under the Tang dynasty it was the busy eastern end of the land Silk Road. Its East and West Markets opened at noon to the beat of a big drum.",
+       "gave": [
+        "Travelers from Central Asia brought their religions, such as Islam and the Church of the East, a Christian church.",
+        "It became a meeting place of cultures, where Chinese and foreign customs mixed."
+       ],
+       "cost": [
+        "During the An Lushan Rebellion the city was attacked again and again, and much of it was destroyed.",
+        "Some laws kept foreigners apart from Chinese people, and some of their religions were banned at times.",
+        "In 904, as the Tang dynasty fell, most people still living there were forced to move to Luoyang."
+       ],
+       "goods": "Silk, porcelain and paper heading west"
+      },
+      "es": {
+       "happened": "Chang'an (hoy Xi'an) fue la capital de China durante muchas dinastías y, en algunas épocas, la ciudad más grande del mundo. Con la dinastía Tang fue el animado extremo oriental de la Ruta de la Seda por tierra. Sus Mercados del Este y del Oeste abrían al mediodía al sonido de un gran tambor.",
+       "gave": [
+        "Viajeros de Asia Central trajeron sus religiones, como el islam y la Iglesia del Oriente, una iglesia cristiana.",
+        "Se volvió un lugar de encuentro de culturas, donde se mezclaban costumbres chinas y extranjeras."
+       ],
+       "cost": [
+        "Durante la rebelión de An Lushan la ciudad fue atacada una y otra vez, y gran parte quedó destruida.",
+        "Algunas leyes separaban a los extranjeros de los chinos, y a veces se prohibieron algunas de sus religiones.",
+        "En 904, cuando caía la dinastía Tang, obligaron a casi toda la gente que quedaba a mudarse a Luoyang."
+       ],
+       "goods": "Seda, porcelana y papel rumbo al oeste"
+      },
+      "he": {
+       "happened": "צ'אנג-אן (היום שיאן) הייתה בירת סין בתקופת שושלות רבות, ובזמנים מסוימים העיר הגדולה בעולם. בימי שושלת טאנג היא הייתה הקצה המזרחי והשוקק של דרך המשי היבשתית. השוק המזרחי והשוק המערבי שלה נפתחו בצהריים לקול תוף גדול.",
+       "gave": [
+        "נוסעים ממרכז אסיה הביאו איתם את הדתות שלהם, כמו האסלאם וכנסיית המזרח, כנסייה נוצרית.",
+        "העיר הפכה למקום מפגש של תרבויות, שבו מנהגים סיניים וזרים התערבבו."
+       ],
+       "cost": [
+        "במרד אן לושאן העיר הותקפה שוב ושוב, וחלק גדול ממנה נהרס.",
+        "חוקים מסוימים הפרידו בין זרים לסינים, ולפעמים נאסרו חלק מהדתות שלהם.",
+        "בשנת 904, כששושלת טאנג נפלה, רוב האנשים שעוד גרו בעיר נאלצו לעבור ללואויאנג."
+       ],
+       "goods": "משי, חרסינה ונייר בדרך מערבה"
+      }
+     },
+     "sources": [
+      {
+       "name": "Wikipedia: Chang'an",
+       "url": "https://en.wikipedia.org/wiki/Chang%27an"
+      }
+     ]
     },
     {
      "name": "Dunhuang",
      "lat": 40.14,
      "lng": 94.66,
-     "source_url": "https://fr.unesco.org/silkroad/modules/custom/silkroad_interactive_map/html/SilkRoadMap.html"
+     "source_url": "https://fr.unesco.org/silkroad/modules/custom/silkroad_interactive_map/html/SilkRoadMap.html",
+     "id": "dunhuang",
+     "country": "Q148",
+     "names": {
+      "es": "Dunhuang",
+      "he": "דונהואנג"
+     },
+     "info": {
+      "en": {
+       "happened": "Dunhuang is an oasis town at the edge of the desert, beside Crescent Lake and the Singing Sand Dunes. It sat at a crossroads of Silk Road routes and guarded the entrance to the narrow Hexi Corridor into China.",
+       "gave": [
+        "Buddhism: near the town is a system of 500 cave temples, the Mogao Caves, begun in the fourth century.",
+        "A hidden Library Cave, walled up in the 11th century and found in 1900, held a huge pile of old writings.",
+        "Among them is the Diamond Sutra from 868, the earliest printed book with a date."
+       ],
+       "cost": [
+        "When China grew weak after the An Lushan Rebellion, the Tibetan Empire took over the town for a time.",
+        "In 1907 the explorer Aurel Stein took away many of the cave's writings and paintings, in exchange for a donation."
+       ],
+       "goods": "Food, water and rest before the desert crossing"
+      },
+      "es": {
+       "happened": "Dunhuang es un pueblo-oasis al borde del desierto, junto al Lago de la Media Luna y las Dunas que Cantan. Estaba en un cruce de caminos de la Ruta de la Seda y vigilaba la entrada al estrecho Corredor de Hexi hacia China.",
+       "gave": [
+        "El budismo: cerca del pueblo hay 500 templos en cuevas, las Cuevas de Mogao, comenzadas en el siglo IV.",
+        "Una Cueva Biblioteca escondida, tapiada en el siglo XI y encontrada en 1900, guardaba una enorme cantidad de escritos antiguos.",
+        "Entre ellos está el Sutra del Diamante del año 868, el libro impreso con fecha más antiguo."
+       ],
+       "cost": [
+        "Cuando China se debilitó tras la rebelión de An Lushan, el Imperio tibetano tomó el pueblo por un tiempo.",
+        "En 1907 el explorador Aurel Stein se llevó muchos escritos y pinturas de la cueva a cambio de una donación."
+       ],
+       "goods": "Comida, agua y descanso antes de cruzar el desierto"
+      },
+      "he": {
+       "happened": "דונהואנג היא עיירת נווה מדבר בקצה המדבר, ליד אגם הסהר ודיונות החול המזמרות. היא שכנה בצומת של דרכי משי ושמרה על הכניסה למסדרון חשי הצר אל סין.",
+       "gave": [
+        "בודהיזם: ליד העיירה יש 500 מקדשים במערות, מערות מוגאו, שהתחילו לחצוב במאה הרביעית.",
+        "מערת ספרייה נסתרת, שנאטמה במאה ה-11 ונמצאה בשנת 1900, החביאה ערימה ענקית של כתבים עתיקים.",
+        "ביניהם סוטרת היהלום משנת 868, הספר המודפס הקדום ביותר שיש עליו תאריך."
+       ],
+       "cost": [
+        "כשסין נחלשה אחרי מרד אן לושאן, האימפריה הטיבטית השתלטה על העיירה לזמן מה.",
+        "בשנת 1907 החוקר אורל שטיין לקח משם הרבה כתבים וציורים, בתמורה לתרומה."
+       ],
+       "goods": "אוכל, מים ומנוחה לפני חציית המדבר"
+      }
+     },
+     "sources": [
+      {
+       "name": "Wikipedia: Dunhuang",
+       "url": "https://en.wikipedia.org/wiki/Dunhuang"
+      },
+      {
+       "name": "Wikipedia: Mogao Caves",
+       "url": "https://en.wikipedia.org/wiki/Mogao_Caves"
+      }
+     ]
     },
     {
      "name": "Kashgar",
      "lat": 39.47,
      "lng": 75.99,
-     "source_url": "https://asiasociety.org/node/13210"
+     "source_url": "https://asiasociety.org/node/13210",
+     "id": "kashgar",
+     "country": "Q148",
+     "names": {
+      "es": "Kashgar",
+      "he": "קשגר"
+     },
+     "info": {
+      "en": {
+       "happened": "Kashgar is one of the oldest cities in the world where people have never stopped living. For thousands of years it was an important oasis on the Silk Road, linking China with Central Asia, West Asia and Europe. West of Kashgar the routes split again.",
+       "gave": [
+        "The Buddhist scholar Xuanzang passed through in 644 on his long journey.",
+        "Its Sunday Market is famous as the biggest market in Central Asia, and it is still busy today."
+       ],
+       "cost": [
+        "Because it mattered so much, many groups fought over it.",
+        "Turkic and Mongol empires and Chinese dynasties took turns ruling it."
+       ],
+       "goods": "Animals, cloth and goods from every direction"
+      },
+      "es": {
+       "happened": "Kashgar es una de las ciudades más antiguas del mundo donde la gente nunca dejó de vivir. Durante miles de años fue un oasis importante de la Ruta de la Seda, que unía China con Asia Central, Asia Occidental y Europa. Al oeste de Kashgar los caminos se separaban otra vez.",
+       "gave": [
+        "El sabio budista Xuanzang pasó por aquí en 644 durante su largo viaje.",
+        "Su Mercado del Domingo es famoso como el mercado más grande de Asia Central, y sigue lleno de gente hoy."
+       ],
+       "cost": [
+        "Como era tan importante, muchos grupos lucharon por ella.",
+        "Imperios turcos y mongoles y dinastías chinas se turnaron para gobernarla."
+       ],
+       "goods": "Animales, telas y productos de todas partes"
+      },
+      "he": {
+       "happened": "קשגר היא אחת הערים העתיקות בעולם שאנשים לא הפסיקו לגור בהן אף פעם. במשך אלפי שנים היא הייתה נווה מדבר חשוב בדרך המשי, שחיבר את סין עם מרכז אסיה, מערב אסיה ואירופה. ממערב לקשגר הדרכים התפצלו שוב.",
+       "gave": [
+        "החכם הבודהיסטי שואן-דזאנג עבר בה בשנת 644 במסע הארוך שלו.",
+        "שוק יום ראשון שלה מפורסם כשוק הגדול ביותר במרכז אסיה, והוא הומה אנשים גם היום."
+       ],
+       "cost": [
+        "מכיוון שהיא הייתה כל כך חשובה, הרבה קבוצות נלחמו עליה.",
+        "אימפריות טורקיות ומונגוליות ושושלות סיניות שלטו בה בתורות."
+       ],
+       "goods": "בעלי חיים, בדים וסחורות מכל הכיוונים"
+      }
+     },
+     "sources": [
+      {
+       "name": "Wikipedia: Kashgar",
+       "url": "https://en.wikipedia.org/wiki/Kashgar"
+      },
+      {
+       "name": "Wikipedia: Silk Road",
+       "url": "https://en.wikipedia.org/wiki/Silk_Road"
+      }
+     ]
     },
     {
      "name": "Samarkand",
      "lat": 39.65,
      "lng": 66.96,
-     "source_url": "https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/what%20is%20the%20silk%20route.pdf"
+     "source_url": "https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/what%20is%20the%20silk%20route.pdf",
+     "id": "samarkand",
+     "country": "Q265",
+     "names": {
+      "es": "Samarcanda",
+      "he": "סמרקנד"
+     },
+     "info": {
+      "en": {
+       "happened": "Samarkand was the central city of the Sogdians, famous traders of the Silk Road. It grew rich from its place on the Silk Road between China, Persia and Europe.",
+       "gave": [
+        "The story goes that after the Battle of Talas in 751, papermaking was learned from two Chinese prisoners, and the first paper mill in the Islamic world opened here.",
+        "In the 1420s the astronomer Ulugh Beg built a great observatory here to study the stars."
+       ],
+       "cost": [
+        "Alexander the Great conquered it in 329 BC, when it was called Marakanda.",
+        "Genghis Khan's Mongol Empire conquered it in 1220, and there was widespread destruction."
+       ],
+       "goods": "Paper, cloth and goods passing between China, Persia and Europe"
+      },
+      "es": {
+       "happened": "Samarcanda era la ciudad central de los sogdianos, famosos comerciantes de la Ruta de la Seda. Se hizo rica gracias a su lugar en la Ruta de la Seda, entre China, Persia y Europa.",
+       "gave": [
+        "Se cuenta que después de la batalla de Talas, en 751, se aprendió a hacer papel de dos prisioneros chinos, y aquí abrió el primer molino de papel del mundo islámico.",
+        "En la década de 1420 el astrónomo Ulugh Beg construyó aquí un gran observatorio para estudiar las estrellas."
+       ],
+       "cost": [
+        "Alejandro Magno la conquistó en el año 329 a. C., cuando se llamaba Maracanda.",
+        "El Imperio mongol de Gengis Kan la conquistó en 1220 y hubo una gran destrucción."
+       ],
+       "goods": "Papel, telas y productos entre China, Persia y Europa"
+      },
+      "he": {
+       "happened": "סמרקנד הייתה העיר המרכזית של הסוגדים, סוחרים מפורסמים של דרך המשי. היא התעשרה בזכות המקום שלה על דרך המשי, בין סין, פרס ואירופה.",
+       "gave": [
+        "מספרים שאחרי קרב טלאס בשנת 751 למדו כאן להכין נייר משני שבויים סינים, וכאן נפתחה טחנת הנייר הראשונה בעולם האסלאמי.",
+        "בשנות ה-1420 האסטרונום אולוג בג בנה כאן מצפה כוכבים גדול כדי לחקור את הכוכבים."
+       ],
+       "cost": [
+        "אלכסנדר הגדול כבש אותה בשנת 329 לפני הספירה, כשהיא נקראה מרקנדה.",
+        "האימפריה המונגולית של ג'ינגיס חאן כבשה אותה בשנת 1220, והיה הרס רב."
+       ],
+       "goods": "נייר, בדים וסחורות בין סין, פרס ואירופה"
+      }
+     },
+     "sources": [
+      {
+       "name": "Wikipedia: Samarkand",
+       "url": "https://en.wikipedia.org/wiki/Samarkand"
+      },
+      {
+       "name": "Wikipedia: Ulugh Beg Observatory",
+       "url": "https://en.wikipedia.org/wiki/Ulugh_Beg_Observatory"
+      }
+     ]
     },
     {
      "name": "Merv",
      "lat": 37.66,
      "lng": 62.19,
-     "source_url": "https://en.wikipedia.org/wiki/Silk_Road"
+     "source_url": "https://en.wikipedia.org/wiki/Silk_Road",
+     "id": "merv",
+     "country": "Q874",
+     "names": {
+      "es": "Merv",
+      "he": "מרב"
+     },
+     "info": {
+      "en": {
+       "happened": "Merv was a big oasis city on the Silk Road, near today's Mary in Turkmenistan. In the 1100s and 1200s it may have been the largest city in the world, with up to 500,000 people.",
+       "gave": [
+        "For many centuries it was a city of Buddhist learning, and later a chief center of Islamic science and culture, with poets, doctors, mathematicians and astronomers.",
+        "A geographer counted as many as 10 giant libraries there."
+       ],
+       "cost": [
+        "In 1221 a Mongol army came, and the city suffered massive destruction.",
+        "Today it is a field of ruins: the oldest and best-preserved of the Silk Road oasis cities in Central Asia."
+       ],
+       "goods": "Goods and books carried by caravans between Persia and China"
+      },
+      "es": {
+       "happened": "Merv era una gran ciudad-oasis de la Ruta de la Seda, cerca de la actual Mary, en Turkmenistán. En los siglos XII y XIII quizá fue la ciudad más grande del mundo, con hasta 500.000 habitantes.",
+       "gave": [
+        "Durante muchos siglos fue una ciudad de estudio budista, y después un gran centro de ciencia y cultura islámicas, con poetas, médicos, matemáticos y astrónomos.",
+        "Un geógrafo contó hasta 10 bibliotecas gigantes allí."
+       ],
+       "cost": [
+        "En 1221 llegó un ejército mongol y la ciudad sufrió una destrucción enorme.",
+        "Hoy es un campo de ruinas: la más antigua y mejor conservada de las ciudades-oasis de la Ruta de la Seda en Asia Central."
+       ],
+       "goods": "Productos y libros llevados por caravanas entre Persia y China"
+      },
+      "he": {
+       "happened": "מרב הייתה עיר נווה מדבר גדולה על דרך המשי, ליד העיר מארי של היום בטורקמניסטן. במאות ה-12 וה-13 אולי הייתה העיר הגדולה בעולם, עם עד 500,000 תושבים.",
+       "gave": [
+        "במשך מאות שנים היא הייתה עיר של לימוד בודהיסטי, ואחר כך מרכז ראשי של מדע ותרבות אסלאמיים, עם משוררים, רופאים, מתמטיקאים ואסטרונומים.",
+        "גאוגרף אחד ספר שם עד 10 ספריות ענקיות."
+       ],
+       "cost": [
+        "בשנת 1221 הגיע צבא מונגולי, והעיר נהרסה מאוד.",
+        "היום היא שדה של חורבות: העתיקה והשמורה ביותר מבין ערי נווה המדבר של דרך המשי במרכז אסיה."
+       ],
+       "goods": "סחורות וספרים שהובילו שיירות בין פרס לסין"
+      }
+     },
+     "sources": [
+      {
+       "name": "Wikipedia: Merv",
+       "url": "https://en.wikipedia.org/wiki/Merv"
+      }
+     ]
     },
     {
      "name": "Rayy (near Tehran)",
      "lat": 35.59,
      "lng": 51.44,
-     "source_url": "https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/what%20is%20the%20silk%20route.pdf"
+     "source_url": "https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/what%20is%20the%20silk%20route.pdf",
+     "id": "rayy",
+     "country": "Q794",
+     "names": {
+      "es": "Rayy (cerca de Teherán)",
+      "he": "ריי (ליד טהראן)"
+     },
+     "info": {
+      "en": {
+       "happened": "Rayy was a leading city of the Medes in ancient times. Goods brought by Silk Road traders were sold in its bazaar. Today it is part of Tehran, the capital of Iran.",
+       "gave": [
+        "The great scholar Rhazes (al-Razi), one of the most important figures in the history of medicine, came from Rayy.",
+        "One idea is that the Radhanites, merchants who kept trade routes open across Europe and Asia, were named after the city."
+       ],
+       "cost": [
+        "Arab, Turkish and Mongol invaders badly damaged the city in the Middle Ages."
+       ],
+       "goods": "Goods from the Silk Road sold in its bazaar"
+      },
+      "es": {
+       "happened": "Rayy fue una ciudad importante de los medos en la Antigüedad. Los productos que traían los comerciantes de la Ruta de la Seda se vendían en su bazar. Hoy es parte de Teherán, la capital de Irán.",
+       "gave": [
+        "El gran sabio Rhazes (al-Razi), una de las figuras más importantes en la historia de la medicina, era de Rayy.",
+        "Una idea es que los radanitas, comerciantes que mantenían abiertas las rutas entre Europa y Asia, se llamaban así por la ciudad."
+       ],
+       "cost": [
+        "Invasores árabes, turcos y mongoles dañaron mucho la ciudad en la Edad Media."
+       ],
+       "goods": "Productos de la Ruta de la Seda vendidos en su bazar"
+      },
+      "he": {
+       "happened": "ריי הייתה עיר חשובה של המדיים בימי קדם. סחורות שהביאו סוחרי דרך המשי נמכרו בשוק שלה. היום היא חלק מטהראן, בירת איראן.",
+       "gave": [
+        "החכם הגדול א-ראזי, מהדמויות החשובות ביותר בתולדות הרפואה, בא מריי.",
+        "יש רעיון שהראדאניטים, סוחרים ששמרו על דרכי מסחר פתוחות בין אירופה לאסיה, נקראו על שם העיר."
+       ],
+       "cost": [
+        "פולשים ערבים, טורקים ומונגולים פגעו קשות בעיר בימי הביניים."
+       ],
+       "goods": "סחורות מדרך המשי שנמכרו בשוק שלה"
+      }
+     },
+     "sources": [
+      {
+       "name": "Wikipedia: Ray, Iran",
+       "url": "https://en.wikipedia.org/wiki/Ray,_Iran"
+      }
+     ]
     },
     {
      "name": "Damascus",
      "lat": 33.51,
      "lng": 36.29,
-     "source_url": "https://asiasociety.org/node/13210"
+     "source_url": "https://asiasociety.org/node/13210",
+     "id": "damascus",
+     "country": "Q858",
+     "names": {
+      "es": "Damasco",
+      "he": "דמשק"
+     },
+     "info": {
+      "en": {
+       "happened": "Damascus is one of the oldest cities in the world where people have never stopped living. It was a caravan city where trade routes from Arabia, Palmyra, Petra and the Silk Road all met. From 661 to 750 it was the capital of the Umayyad Caliphate.",
+       "gave": [
+        "Patterned silks sold there gave the English language the word damask.",
+        "Trade in spices and incense with Arabia brought it wealth.",
+        "The Umayyad Mosque, begun in 706, is one of its great buildings."
+       ],
+       "cost": [
+        "Diseases traveled along the trade routes too: the Black Death of 1348 to 1349 took as much as half of the city's people.",
+        "In 1400 the conqueror Timur surrounded and attacked the city."
+       ],
+       "goods": "Silks, spices and incense"
+      },
+      "es": {
+       "happened": "Damasco es una de las ciudades más antiguas del mundo donde la gente nunca dejó de vivir. Era una ciudad de caravanas donde se juntaban rutas desde Arabia, Palmira, Petra y la Ruta de la Seda. Del 661 al 750 fue la capital del Califato omeya.",
+       "gave": [
+        "Las sedas con dibujos que se vendían allí le dieron al inglés la palabra damask (damasco, un tipo de tela).",
+        "El comercio de especias e incienso con Arabia le trajo riqueza.",
+        "La Mezquita de los Omeyas, comenzada en 706, es uno de sus grandes edificios."
+       ],
+       "cost": [
+        "Las enfermedades también viajaban por las rutas: la Peste Negra de 1348 a 1349 se llevó hasta la mitad de la población.",
+        "En 1400 el conquistador Tamerlán rodeó y atacó la ciudad."
+       ],
+       "goods": "Sedas, especias e incienso"
+      },
+      "he": {
+       "happened": "דמשק היא אחת הערים העתיקות בעולם שאנשים לא הפסיקו לגור בהן אף פעם. היא הייתה עיר שיירות שבה נפגשו דרכי מסחר מערב, מתדמור, מפטרה ומדרך המשי. משנת 661 עד 750 היא הייתה בירת הח'ליפות האומיית.",
+       "gave": [
+        "בדי המשי המעוטרים שנמכרו בה נתנו לשפה האנגלית את המילה damask (דמשק, סוג של בד).",
+        "המסחר בתבלינים ובקטורת עם ערב הביא לה עושר.",
+        "המסגד האומיי, שהתחילו לבנות בשנת 706, הוא אחד הבניינים הגדולים שלה."
+       ],
+       "cost": [
+        "גם מחלות עברו בדרכי המסחר: המוות השחור בשנים 1348 עד 1349 לקח עד מחצית מתושבי העיר.",
+        "בשנת 1400 הכובש טימור כיתר את העיר ותקף אותה."
+       ],
+       "goods": "משי, תבלינים וקטורת"
+      }
+     },
+     "sources": [
+      {
+       "name": "Wikipedia: Damascus",
+       "url": "https://en.wikipedia.org/wiki/Damascus"
+      },
+      {
+       "name": "Wikipedia: Silk Road",
+       "url": "https://en.wikipedia.org/wiki/Silk_Road"
+      }
+     ]
     }
    ]
   }

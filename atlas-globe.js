@@ -78,7 +78,7 @@
   }
   function stopData() {
     return { type: 'FeatureCollection', features: shownEvents().flatMap(ev => (ev.routes || []).flatMap(r => r.stops.map(st => ({
-      type: 'Feature', geometry: { type: 'Point', coordinates: [st.lng, st.lat] }, properties: { id: ev.id, name: st.name } })))) };
+      type: 'Feature', geometry: { type: 'Point', coordinates: [st.lng, st.lat] }, properties: { id: ev.id, name: st.name, stop: st.id || '' } })))) };
   }
   // Country names: every country and territory in the same layer, by the same rule. A name shows as soon as there is
   // room for it; larger countries are placed first only because they take more room. Zoom in and every name appears.
@@ -108,6 +108,8 @@
         pins: { type: 'geojson', data: pinData() },
         routes: { type: 'geojson', data: routeData() },
         stops: { type: 'geojson', data: stopData() },
+        // Every country as a tap target (Natural Earth 1:50m, same household rules as the names).
+        countries: { type: 'geojson', data: BASE + 'atlas/countries.geojson', attribution: 'Borders: Natural Earth (public domain)' },
       },
       layers: [
         { id: 'space', type: 'background', paint: { 'background-color': '#06101d' } },
@@ -116,6 +118,10 @@
         // (and below the historical map overlays that Slice B adds).
         { id: 'sentinel2', type: 'raster', source: 's2', minzoom: 4,
           paint: { 'raster-fade-duration': 250, 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0, 5, 1] } },
+        // Countries: invisible until one is picked, then a soft fill and outline show which one is open.
+        { id: 'country-hit', type: 'fill', source: 'countries', paint: { 'fill-color': '#000', 'fill-opacity': 0 } },
+        { id: 'country-sel', type: 'fill', source: 'countries', filter: ['==', ['get', 'q'], ''], paint: { 'fill-color': '#f2c94c', 'fill-opacity': 0.16 } },
+        { id: 'country-sel-line', type: 'line', source: 'countries', filter: ['==', ['get', 'q'], ''], paint: { 'line-color': '#ffe6a3', 'line-width': 2.2 } },
         waterLayer('names-oceans', 'ocean', 0),
         waterLayer('names-seas', 'sea', 2.5),
         countryLayer(),
@@ -123,7 +129,8 @@
         { id: 'route-hit', type: 'line', source: 'routes', filter: ['in', ['geometry-type'], ['literal', ['LineString', 'MultiLineString']]], paint: { 'line-width': 24, 'line-opacity': 0 } },
         { id: 'route-line', type: 'line', source: 'routes', filter: ['in', ['geometry-type'], ['literal', ['LineString', 'MultiLineString']]],
           layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#f2c94c', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 2.5, 6, 5], 'line-dasharray': [2, 1.2], 'line-opacity': 0.95 } },
-        { id: 'stop-dot', type: 'circle', source: 'stops', paint: { 'circle-radius': 4, 'circle-color': '#f2c94c', 'circle-stroke-width': 1.5, 'circle-stroke-color': '#07111f' } },
+        { id: 'stop-hit', type: 'circle', source: 'stops', paint: { 'circle-radius': 16, 'circle-opacity': 0, 'circle-stroke-opacity': 0 } },
+        { id: 'stop-dot', type: 'circle', source: 'stops', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 5, 5, 7], 'circle-color': '#f2c94c', 'circle-stroke-width': 1.5, 'circle-stroke-color': '#07111f' } },
         { id: 'stop-name', type: 'symbol', source: 'stops', minzoom: 2.6,
           layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13, 'text-anchor': 'top', 'text-offset': [0, 0.6] },
           paint: { 'text-color': '#ffe6a3', 'text-halo-color': '#07111f', 'text-halo-width': 1.8 } },
@@ -191,14 +198,30 @@
       applyTheme();
       show(get(PREF, 'globe') !== 'flat');
     });
-    // One tap handler: the nearest pin under the finger opens the drawer; the view stays where it is.
-    // Priority: pin, then route (so overlapping features never open two drawers).
-    const hitAt = pt => map.queryRenderedFeatures(pt, { layers: ['pin-hit'] })[0] || map.queryRenderedFeatures(pt, { layers: ['route-hit'] })[0];
+    // One tap handler: the nearest thing under the finger opens; the view stays where it is.
+    // Priority: pin, then Silk Road stop, then route, then the country underneath (so one tap never opens two panels).
+    const first = (pt, layer) => map.queryRenderedFeatures(pt, { layers: [layer] })[0];
+    const hitAt = pt => {
+      const pin = first(pt, 'pin-hit'); if (pin) return { kind: 'event', f: pin };
+      const stop = first(pt, 'stop-hit'); if (stop && stop.properties.stop) return { kind: 'stop', f: stop };
+      const route = first(pt, 'route-hit'); if (route) return { kind: 'event', f: route };
+      const c = first(pt, 'country-hit'); if (c) return { kind: 'country', f: c };
+      return null;
+    };
     map.on('click', e => {
       const hit = hitAt(e.point);
-      if (hit && window.PAPT_ATLAS_OPEN) window.PAPT_ATLAS_OPEN(hit.properties.id);
+      if (!hit) return;
+      const p = hit.f.properties;
+      if (hit.kind === 'event' && window.PAPT_ATLAS_OPEN) window.PAPT_ATLAS_OPEN(p.id);
+      else if (hit.kind === 'stop' && window.PAPT_PLACES) window.PAPT_PLACES.openStop(p.id, p.stop);
+      else if (hit.kind === 'country' && window.PAPT_PLACES) window.PAPT_PLACES.openCountry(p.q, { en: p.en, es: p.es, he: p.he });
     });
-    map.on('mousemove', e => { map.getCanvas().style.cursor = hitAt(e.point) ? 'pointer' : ''; });
+    map.on('mousemove', e => { const h = hitAt(e.point); map.getCanvas().style.cursor = h && h.kind !== 'country' ? 'pointer' : ''; });
+    map.on('sourcedata', e => {
+      if (e.sourceId !== 'countries' || !e.isSourceLoaded || api.namesSent || !window.PAPT_PLACES) return;
+      const feats = map.querySourceFeatures('countries');
+      if (feats.length) { api.namesSent = true; window.PAPT_PLACES.setNames(feats.map(f => f.properties)); }
+    });
     new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
@@ -215,6 +238,13 @@
     const ev = events.find(e => e.id === id);
     if (map && api.ready && api.active && ev) map.flyTo({ center: [ev.coords.lng, ev.coords.lat], zoom: Math.max(map.getZoom(), 2.6), duration: 1100 });
   };
+  // The place panel shows which country is open.
+  api.select = q => {
+    if (!map || !api.ready) return;
+    const f = ['==', ['get', 'q'], q || ''];
+    map.setFilter('country-sel', f); map.setFilter('country-sel-line', f);
+  };
+  api.flyTo = (lng, lat) => { if (map && api.ready && api.active) map.flyTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), 3), duration: 900 }); };
   api.screen = (lng, lat) => map ? map.project([lng, lat]) : null;   // for tests
   api.map = () => map;                                                // for tests
   api.zoom = dir => { if (map) dir > 0 ? map.zoomIn() : map.zoomOut(); };
