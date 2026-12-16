@@ -337,6 +337,37 @@ html[data-theme="blush"] .sky .grain{display:none}
 .kids-panel{display:flex;flex-direction:column;gap:12px;padding:12px;border:2px solid var(--line);border-radius:12px}
 .kids-panel .row{flex-wrap:wrap}
 .lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+
+/* Challenge Arena & Subjects, big screens: everything visible at once, no scrolling. Tiles grow or shrink with the screen height. */
+@media (min-width:1280px){
+  .arena{overflow:hidden;gap:12px}
+  .arena .pane{flex:1;min-height:0;gap:10px}
+  .arena .pane[data-pane="quests"]{overflow-y:auto}
+  .arena .raid-card{flex-direction:row;align-items:center;gap:10px;padding:10px 12px;border-radius:14px}
+  .arena .raid-top{flex:1;grid-template-columns:46px 1fr;gap:10px}
+  .arena .raid-top img{width:46px;height:46px;border-radius:10px}
+  .arena .raid-top small{font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+  .arena .raid-top b{font-size:15px;margin:1px 0 6px}
+  .arena .raid-line{font-size:11.5px;margin-top:4px}
+  .arena .pc-link{flex:none;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:13px;white-space:nowrap}
+  .arena .pc-link .pc-tx{display:none}
+  .arena h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:2px 0 0}
+  .arena .boss-grid{flex:1;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px}
+  .arena .boss{min-height:0;padding:5px 5px 6px;gap:4px;border-radius:12px;justify-content:flex-end;overflow:hidden}
+  .arena .boss img{flex:1 1 0;min-height:0;width:100%;height:auto;aspect-ratio:auto;border-radius:9px}
+  .arena .boss b{font-size:12px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .arena .boss b small{display:none}
+  .arena .boss.grand{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:12px;padding:6px 14px 6px 6px}
+  .arena .boss.grand img{flex:none;height:100%;width:auto;aspect-ratio:1}
+  .arena .boss.grand b{font-size:15px;white-space:normal}
+  .arena .boss.grand b small{display:block;font-size:12px}
+  .arena .pane[data-pane="study"]:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px}
+  .arena .pane[data-pane="study"] .tool{min-height:0;grid-template-columns:none;grid-template-rows:auto auto;justify-items:center;align-content:center;text-align:center;gap:6px;padding:8px;overflow:hidden}
+  .arena .pane[data-pane="study"] .tool .ic{font-size:26px;line-height:1}
+  .arena .pane[data-pane="study"] .tool b{font-size:13px;line-height:1.2}
+  .arena .pane[data-pane="study"] .tool b + span,.arena .pane[data-pane="study"] .tool > span:last-child{display:none}
+  .arena .pane[data-pane="study"] button.tool{width:auto}
+}
 </style>
 </head>
 <body>
@@ -592,35 +623,35 @@ html[data-theme="blush"] .sky .grain{display:none}
     <div class="pane" data-pane="arena">
       <div class="raid-card">
         <div class="raid-top"><img id="raidImg" src="art/b-overlord.webp" alt=""><div><small>Weekly Raid Challenge</small><b id="raidName">This week's Raid Boss</b><div class="raid-bar"><i id="raidBar"></i></div><span class="raid-line" id="raidLine" hidden></span></div></div>
-        <a class="pc-link" href="card.html">🪪 My Player Card <span aria-hidden="true">›</span></a>
+        <a class="pc-link" href="card.html" title="My Player Card">🪪<span class="pc-tx"> My Player Card</span> <span aria-hidden="true">›</span></a>
       </div>
       <h3>Interactive Subject Arena</h3>
       <div class="boss-grid">
-      <a class="boss" href="bossfight.html?subject=math"><img src="art/b-math.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Math<small>Equation Queen</small></b></a>
-      <a class="boss" href="bossfight.html?subject=science"><img src="art/b-science.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Science<small>Professor Volt</small></b></a>
-      <a class="boss" href="bossfight.html?subject=ela"><img src="art/b-ela.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Language Arts<small>Ink Sorceress</small></b></a>
-      <a class="boss" href="bossfight.html?subject=civics"><img src="art/b-civics.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Civics<small>Judge Titan</small></b></a>
-      <a class="boss" href="bossfight.html?subject=spanish"><img src="art/b-spanish.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Spanish<small>El Campeón</small></b></a>
-      <a class="boss" href="bossfight.html?subject=hebrew"><img src="art/b-hebrew.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Hebrew<small>Desert Guardian</small></b></a>
-      <a class="boss" href="bossfight.html?subject=pe"><img src="art/b-pe.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>PE<small>Coach Titan</small></b></a>
-      <a class="boss" href="bossfight.html?subject=law"><img src="art/b-law.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Law Studies<small>Scale Warlord</small></b></a>
-      <a class="boss" href="bossfight.html?subject=cs"><img src="art/b-cs.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Computer Science<small>Code Inventor</small></b></a>
-      <a class="boss" href="bossfight.html?subject=art"><img src="art/b-art.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Art<small>Paint Titan</small></b></a>
-      <a class="boss" href="bossfight.html?subject=money"><img src="art/b-money.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Money Smarts<small>Tycoon Dragon</small></b></a>
-      <a class="boss grand" href="bossfight.html?subject=mix"><img src="art/b-overlord.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>All classes<small>Overlord</small></b></a>
+      <a class="boss" href="bossfight.html?subject=math" title="Math: Equation Queen"><img src="art/b-math.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Math<small>Equation Queen</small></b></a>
+      <a class="boss" href="bossfight.html?subject=science" title="Science: Professor Volt"><img src="art/b-science.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Science<small>Professor Volt</small></b></a>
+      <a class="boss" href="bossfight.html?subject=ela" title="Language Arts: Ink Sorceress"><img src="art/b-ela.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Language Arts<small>Ink Sorceress</small></b></a>
+      <a class="boss" href="bossfight.html?subject=civics" title="Civics: Judge Titan"><img src="art/b-civics.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Civics<small>Judge Titan</small></b></a>
+      <a class="boss" href="bossfight.html?subject=spanish" title="Spanish: El Campeón"><img src="art/b-spanish.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Spanish<small>El Campeón</small></b></a>
+      <a class="boss" href="bossfight.html?subject=hebrew" title="Hebrew: Desert Guardian"><img src="art/b-hebrew.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Hebrew<small>Desert Guardian</small></b></a>
+      <a class="boss" href="bossfight.html?subject=pe" title="PE: Coach Titan"><img src="art/b-pe.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>PE<small>Coach Titan</small></b></a>
+      <a class="boss" href="bossfight.html?subject=law" title="Law Studies: Scale Warlord"><img src="art/b-law.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Law Studies<small>Scale Warlord</small></b></a>
+      <a class="boss" href="bossfight.html?subject=cs" title="Computer Science: Code Inventor"><img src="art/b-cs.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Computer Science<small>Code Inventor</small></b></a>
+      <a class="boss" href="bossfight.html?subject=art" title="Art: Paint Titan"><img src="art/b-art.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Art<small>Paint Titan</small></b></a>
+      <a class="boss" href="bossfight.html?subject=money" title="Money Smarts: Tycoon Dragon"><img src="art/b-money.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Money Smarts<small>Tycoon Dragon</small></b></a>
+      <a class="boss grand" href="bossfight.html?subject=mix" title="All classes: Overlord"><img src="art/b-overlord.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>All classes<small>Overlord</small></b></a>
     </div>
     </div>
     <div class="pane" data-pane="study" hidden>
-      <a class="tool" href="encyclopedia.html"><span class="ic">📚</span><span><b>Study Encyclopedia</b><span>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="atlas.html"><span class="ic">🌍</span><span><b>World Atlas</b><span>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#dictionary"><span class="ic">📖</span><span><b>Dictionary</b><span>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#slang"><span class="ic">💬</span><span><b>Slang &amp; Shorthand</b><span>What brb, ngl, no cap and /s mean, and if they're OK for school</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#symbols"><span class="ic">⌨️</span><span><b>Symbols &amp; Shortcuts</b><span>Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy</span></span><span aria-hidden="true">›</span></a>
-      <button class="tool" type="button" data-soon="ai"><span class="ic">🤖</span><span><b>Learn how to build with AI</b><span>Coming soon</span></span><span aria-hidden="true">›</span></button>
-      <a class="tool" href="bossfight.html?subject=review"><span class="ic">🔁</span><span><b>Review fight</b><span>Practice what is due for review today</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="card.html"><span class="ic">🪪</span><span><b>My Player Card</b><span>Badges and progress</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="prayers.html"><span class="ic">🙏</span><span><b>Prayers</b><span>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="barmitzvah.html"><span class="ic">📜</span><span><b>Bar Mitzvah</b><span>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day"><span class="ic">📚</span><span><b>Study Encyclopedia</b><span>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time"><span class="ic">🌍</span><span><b>World Atlas</b><span>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words"><span class="ic">📖</span><span><b>Dictionary</b><span>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#slang" title="What brb, ngl, no cap and /s mean, and if they're OK for school"><span class="ic">💬</span><span><b>Slang &amp; Shorthand</b><span>What brb, ngl, no cap and /s mean, and if they're OK for school</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#symbols" title="Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy"><span class="ic">⌨️</span><span><b>Symbols &amp; Shortcuts</b><span>Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy</span></span><span aria-hidden="true">›</span></a>
+      <button class="tool" type="button" data-soon="ai" title="Coming soon"><span class="ic">🤖</span><span><b>Learn how to build with AI</b><span>Coming soon</span></span><span aria-hidden="true">›</span></button>
+      <a class="tool" href="bossfight.html?subject=review" title="Practice what is due for review today"><span class="ic">🔁</span><span><b>Review fight</b><span>Practice what is due for review today</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="card.html" title="Badges and progress"><span class="ic">🪪</span><span><b>My Player Card</b><span>Badges and progress</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew"><span class="ic">🙏</span><span><b>Prayers</b><span>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="barmitzvah.html" title="Find and read your parasha"><span class="ic">📜</span><span><b>Bar Mitzvah</b><span>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
     </div>
     <div class="pane" data-pane="quests" hidden>
       <p class="muted">Quests come from topics you are still learning. Finish one to hit the Raid Boss.</p>
