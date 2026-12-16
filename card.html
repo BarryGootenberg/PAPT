@@ -122,13 +122,39 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .review-btn span{color:var(--muted);font-size:14px}
 .pin-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}
 .pin-form input{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+
+/* No scrolling: one screen. Card on the left sized to the screen height, everything else in tabs on the right. */
+.pc-review{display:flex;align-items:center;justify-content:center;gap:1.6cqw;padding:1.8cqw;border:3px solid #000;border-radius:9px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font:400 5.2cqw/1 var(--display);letter-spacing:.05em;box-shadow:0 .8cqw 0 #000}
+.pc-review small{font:700 2.6cqw/1 var(--body);letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.pc-review:hover{filter:brightness(1.08)}
+.pc-review:active{transform:translateY(.5cqw);box-shadow:0 .3cqw 0 #000}
+.side-col{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;padding:5px;background:var(--panel);border:2px solid var(--line);border-radius:14px}
+.ptabs button{flex:1 1 auto;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:700;font-size:15px}
+.ptabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.badges,.forms{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+@media (min-width:900px){
+  body,body.pnav-on{height:100dvh;overflow:hidden;padding-top:0}
+  .wrap{height:100dvh;max-width:1400px;padding:14px 20px 16px;gap:12px}
+  .top{padding-left:120px;padding-right:150px;align-items:center;min-height:44px}
+  .top h1{font-size:44px}
+  .layout{flex:1;min-height:0;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:stretch}
+  .card-col{position:static;min-height:0;justify-content:center;gap:10px}
+  .pcard{width:auto;height:min(calc(100dvh - 190px),720px)}
+  .card-col .row{justify-content:center}
+  .card-col .status{min-height:0;margin:0}
+  .side-col{min-height:0}
+  .side-col > .panel{flex:1;min-height:0;overflow-y:auto}
+  .heroes{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  .badges{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .forms{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="top">
     <div>
-      <p class="tagline">Your player card, your favorite things, your review</p>
       <h1>My Profile</h1>
     </div>
     <p class="pill" id="xpTotal">Level 1 · 0 XP</p>
@@ -149,6 +175,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
             <div><b id="sSkills">0</b><span>Skills owned</span></div>
             <div><b id="sStreak">0</b><span>Day streak</span></div>
           </div>
+          <a class="pc-review" href="bossfight.html?subject=review"><span aria-hidden="true">🔁</span> Review fight <small>what's due today</small></a>
           <div class="pc-badges" id="pcBadges" aria-label="Badges"></div>
           <div class="pc-foot"><span>PAPT · Boss Fight</span><span id="pcFrame">Street</span></div>
         </div>
@@ -160,8 +187,15 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
       <p class="status" id="status" role="status"></p>
     </div>
 
-    <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
-      <section class="panel" id="aboutMe">
+    <div class="side-col">
+      <div class="ptabs" role="tablist" id="ptabs">
+        <button type="button" role="tab" data-p="about" aria-selected="true">⭐ About me</button>
+        <button type="button" role="tab" data-p="design" aria-selected="false">🎨 Design my card</button>
+        <button type="button" role="tab" data-p="badges" aria-selected="false">🏅 Badges</button>
+        <button type="button" role="tab" data-p="forms" aria-selected="false">👑 Boss forms</button>
+        <button type="button" role="tab" data-p="pin" aria-selected="false" id="pinTab" hidden>🔐 My PIN</button>
+      </div>
+      <section class="panel" id="aboutMe" data-pane="about">
         <h2>About me</h2>
         <p class="note">Add the things you love, like games, sports, shows, hobbies and new stuff you get into. Your tutor uses them to make examples and quests just for you. Add or remove anytime.</p>
         <div class="me-tags" id="meTags"></div>
@@ -172,8 +206,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
         <div class="me-ideas" id="meIdeas" aria-label="Ideas"></div>
         <p class="status" id="meStatus" role="status"></p>
       </section>
-      <a class="review-btn" href="bossfight.html?subject=review"><span class="ic">🔁</span><span><b>Review fight</b><span>Practice what is due for review today, so it sticks</span></span><span aria-hidden="true">›</span></a>
-      <section class="panel" id="pinPanel" hidden>
+      <section class="panel" id="pinPanel" data-pane="pin" hidden>
         <h2>🔐 Change my PIN</h2>
         <form class="pin-form" id="pinForm" autocomplete="off">
           <label class="note">Current PIN <input id="pinOld" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></label>
@@ -184,7 +217,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
         </form>
         <p class="status" id="pinStatus" role="status"></p>
       </section>
-      <section class="panel">
+      <section class="panel" data-pane="design" hidden>
         <h2>Design your card</h2>
         <p class="note">Pick your fighter, a title you earned, a frame and a motto. New titles come from badges; new frames from levels.</p>
         <h3 class="note" style="color:var(--ink);font-weight:700">Fighter</h3>
@@ -196,11 +229,11 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
         <label class="note" for="motto" style="color:var(--ink);font-weight:700">Motto (40 letters max)</label>
         <input class="motto" id="motto" maxlength="40" placeholder="Never stop leveling up" autocomplete="off">
       </section>
-      <section class="panel">
+      <section class="panel" data-pane="badges" hidden>
         <h2>Badges <span class="note" id="badgeCount"></span></h2>
         <div class="badges" id="badges"></div>
       </section>
-      <section class="panel">
+      <section class="panel" data-pane="forms" hidden>
         <h2>Final boss forms</h2>
         <p class="note">Purple: Rookie beaten. Gold: Elite beaten. Red: Legend beaten. Tap a boss to fight it.</p>
         <div class="forms" id="forms"></div>
@@ -425,8 +458,15 @@ $('meForm').addEventListener('submit', e => {
 });
 paintMe();
 
+
+// Tabs on the right (one screen, no scrolling).
+function openPane(name) {
+  document.querySelectorAll('#ptabs [role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.p === name)));
+  document.querySelectorAll('[data-pane]').forEach(x => { x.hidden = x.dataset.pane !== name; });
+}
+$('ptabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) openPane(b.dataset.p); });
 // ---------------------------------------------------------------- change my PIN (students only)
-if (window.PAPT_SESSION && PAPT_SESSION.role === 'student') $('pinPanel').hidden = false;
+if (window.PAPT_SESSION && PAPT_SESSION.role === 'student') $('pinTab').hidden = false;
 $('pinForm').addEventListener('submit', async e => {
   e.preventDefault();
   const a = app(), st = $('pinStatus');
