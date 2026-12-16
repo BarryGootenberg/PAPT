@@ -10,8 +10,10 @@ export const FINAL_NAMES = { math: 'Equation Queen', science: 'Professor Volt', 
   pe: 'Coach Titan', law: 'Scale Warlord', cs: 'Code Inventor', art: 'Paint Titan', money: 'Tycoon Dragon', overlord: 'Overlord' };
 export const CLASS_NAMES = { math: 'Math', science: 'Science', ela: 'Language Arts', civics: 'Civics', spanish: 'Spanish', hebrew: 'Hebrew', pe: 'PE', law: 'Law Studies',
   cs: 'Computer Science', art: 'Art', money: 'Money Smarts', overlord: 'All classes' };
-const SUBJECTS = FINAL_IDS.concat(['mix', 'focus', 'review', 'music', 'health']);
-export const finalFor = subject => (FINAL_IDS.includes(subject) && subject !== 'overlord' ? subject : 'overlord');
+const SUBJECTS = FINAL_IDS.concat(['mix', 'focus', 'review', 'music', 'health', 'dl']);
+// Classes without art of their own borrow a final boss: Digital Literacy faces the Code Inventor (Computer Science).
+const FINAL_ALIAS = { dl: 'cs' };
+export const finalFor = subject => (FINAL_ALIAS[subject] || (FINAL_IDS.includes(subject) && subject !== 'overlord' ? subject : 'overlord'));
 
 // Boss tiers. Beat a class's final boss to unlock its next form. Hits = right answers needed in the final-boss phase.
 export const TIERS = [

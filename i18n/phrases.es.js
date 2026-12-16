@@ -1026,4 +1026,7 @@
  "Unlock now": "Desbloquear ahora",
  "Unlocked. They see it next time they open Boss Fight.": "Desbloqueado. Lo verá la próxima vez que abra Pelea de jefe.",
  "{n} of 30 open. One more unlocks each day after 20 minutes of real work.": "{n} de 30 abiertos. Cada día se desbloquea uno más después de 20 minutos de trabajo real.",
+ "Digital": "Digital",
+ "Digital Literacy": "Alfabetización digital",
+ "Digital Literacy: Code Inventor": "Alfabetización digital: Inventor del Código",
 };

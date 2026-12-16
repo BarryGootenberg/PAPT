@@ -144,6 +144,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="art" data-tx>Art</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="health" data-tx>Health and Safety</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="money" data-tx>Money Smarts</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="dl" data-tx>Digital Literacy</button>
     </div>
   </div>
 
@@ -587,6 +588,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 #readyVs img{max-height:220px;width:100%;object-fit:cover;object-position:50% 10%}
 </style>
 <script src="bank.js"></script>
+<script src="shorthand-data.js"></script>
 <script src="voice.js"></script>
 <script src="hebrew-speech.js"></script>
 <script>
@@ -659,7 +661,7 @@ const FINALS = {
   overlord: { name: tx('Overlord'), tag: tx('The Grand Boss. Masters every subject.'), open: tx('I rule every subject. Kneel before the Overlord!'), miss: [tx('The Overlord sees all.'), tx('Pathetic. Again!'), tx('Every subject bows to me.')] },
 };
 for (const [id, b] of Object.entries(FINALS)) Object.assign(b, { id, subject: id !== 'overlord', face: 'art/b-' + id + '.webp', hit: FINAL_HIT, escaped: tx('{name} laughs and vanishes. Train up and come back.', { name: b.name }) });
-function finalBoss() { return FINALS[subject] || FINALS.overlord; }
+function finalBoss() { return FINALS[subject] || FINALS[({ dl: 'cs' })[subject]] || FINALS.overlord; }   // Digital Literacy borrows the Code Inventor
 
 // Every fight builds new rounds for the opponent's level.
 // Math rounds are made with fresh numbers each time. The other classes draw from a pool,
@@ -1095,6 +1097,29 @@ const POOL = {
   ],
 };
 
+// Digital Literacy (spec: Shortcuts & Slang): questions made from shorthand-data.js, the same data as the Dictionary tabs.
+// Easy: what a texting term means. Medium: where it is OK to use (school, work, friends). Hard: keyboard shortcuts for symbols.
+// Rude terms ("avoid") are left out of the drills. Each kind of question has its own skill code (PAPT-DL-*).
+const DL_CODE = { 'Texting shorthand': 'PAPT-DL-DECODE', 'Where it is OK to use': 'PAPT-DL-TONE', 'Formal version': 'PAPT-DL-FORMAL', 'Symbol shortcuts (Windows)': 'PAPT-DL-SYMWIN', 'Symbol shortcuts (Mac)': 'PAPT-DL-SYMMAC' };
+(function buildDigitalLiteracy() {
+  const SH = window.PAPT_SHORTHAND;
+  if (!SH) return;
+  const terms = SH.SLANG.filter(t => t.use !== 'avoid' && t.cat !== 'rude' && t.meaning);
+  const others = (list, me, key, n = 3) => shuffled(list.filter(x => x !== me && x[key] && x[key] !== me[key])).slice(0, 60).map(x => x[key]).filter((v, i, a) => a.indexOf(v) === i).slice(0, n);
+  const first = t => t.term.split(' / ')[0];
+  const easy = terms.map(t => ['Texting shorthand', 'What does "' + first(t) + '" mean?', t.meaning, ...others(terms, t, 'meaning'), t.example ? 'Example: "' + t.example + '"' : 'Say it out loud and think about where you have seen it.']).filter(r => r.length === 7);
+  const USE = SH.USE, uses = Object.keys(USE);
+  const mid = terms.map(t => ['Where it is OK to use', 'Where is "' + first(t) + '" (' + t.meaning + ') OK to use?', USE[t.use], ...uses.filter(u => u !== t.use).map(u => USE[u]), t.note || 'Ask yourself: would I write this to a teacher?'])
+    .concat(terms.filter(t => t.formal).map(t => ['Formal version', 'Which is the best way to write "' + t.example + '" in a school email?', t.formal, ...others(terms.filter(x => x.formal), t, 'formal'), 'School writing uses full words and full sentences.']))
+    .filter(r => r.length === 7);
+  const sy = SH.SYMBOLS;
+  const hard = sy.filter(x => x.win.alt).map(x => ['Symbol shortcuts (Windows)', 'On Windows, how do you type ' + x.char + ' (' + x.name + ') with the number pad?', x.win.alt, ...others(sy.map(y => ({ k: y.win.alt })).filter(y => y.k), { k: x.win.alt }, 'k'), 'Hold Alt and type the numbers on the number pad. No number pad? Win + . opens the symbols.'])
+    .concat(sy.filter(x => x.mac.keys).map(x => ['Symbol shortcuts (Mac)', 'On a Mac, which keys type ' + x.char + ' (' + x.name + ')?', x.mac.keys, ...others(sy.map(y => ({ k: y.mac.keys })).filter(y => y.k), { k: x.mac.keys }, 'k'), 'Mac symbol shortcuts start with Option.']))
+    .filter(r => r.length === 7);
+  if (easy.length && mid.length && hard.length) POOL.dl = [easy, mid, hard];
+})();
+if (!POOL.dl) { const c = document.querySelector('.chip[data-subject="dl"]'); if (c) c.hidden = true; }   // no data file: no class
+
 // The extra question bank (bank.js) adds to the built-in one. If it did not load, the built-in questions still work.
 for (const [subj, levels] of Object.entries(window.PAPT_BANK || {})) {
   if (POOL[subj]) levels.forEach((qs, i) => { if (POOL[subj][i]) POOL[subj][i].push(...qs); });
@@ -1112,7 +1137,7 @@ function levelFor(i, n, diff) {
 
 // CLASS_EN: fixed English class names for skill keys, logs and the relay (never translated, so a Hebrew screen
 // cannot change what a skill is saved under). CLASS_NAME: the name shown on screen, in the interface language.
-const CLASS_EN_NAMES = {"focus": "My weak spots", "review": "Review", "math": "Math", "science": "Science", "ela": "Language Arts", "civics": "Civics", "mix": "Mix of all classes", "spanish": "Spanish", "hebrew": "Hebrew", "pe": "PE", "music": "Music", "law": "Law Studies", "cs": "Computer Science", "art": "Art", "health": "Health and Safety", "money": "Money Smarts"};
+const CLASS_EN_NAMES = {"focus": "My weak spots", "review": "Review", "math": "Math", "science": "Science", "ela": "Language Arts", "civics": "Civics", "mix": "Mix of all classes", "spanish": "Spanish", "hebrew": "Hebrew", "pe": "PE", "music": "Music", "law": "Law Studies", "cs": "Computer Science", "art": "Art", "health": "Health and Safety", "money": "Money Smarts", "dl": "Digital Literacy"};
 const CLASS_EN = s => CLASS_EN_NAMES[s] || s;
 const CLASS_NAME = s => { const c = document.querySelector('.chip[data-subject="' + s + '"]'); return c ? c.textContent : CLASS_EN(s); };
 const uniqueCount = s => (s === 'math' || s === 'mix' || s === 'review' ? Infinity : s === 'focus' ? 25 : POOL[s].flat().length);
@@ -1152,6 +1177,7 @@ function drawOne(s, level, seen, inFight) {
     mine.push(level + ':' + q);
     const options = shuffled([right, w1, w2, w3]);
     r = { skill, q, type: 'pick', level, options, a: options.indexOf(right), hints: [hint] };
+    if (s === 'dl' && DL_CODE[skill]) r.code = DL_CODE[skill];
   }
   seen[s] = mine;
   return r;

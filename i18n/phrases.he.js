@@ -1030,4 +1030,7 @@
  "Unlock now": "לפתוח עכשיו",
  "Unlocked. They see it next time they open Boss Fight.": "נפתח. זה יופיע בפעם הבאה שייכנסו לקרב הבוס.",
  "{n} of 30 open. One more unlocks each day after 20 minutes of real work.": "{n} מתוך 30 פתוחים. כל יום נפתח עוד אחד אחרי 20 דקות של עבודה אמיתית.",
+ "Digital": "דיגיטל",
+ "Digital Literacy": "אוריינות דיגיטלית",
+ "Digital Literacy: Code Inventor": "אוריינות דיגיטלית: ממציא הקוד",
 };

@@ -72,3 +72,5 @@ ok(P.framesFor(1).join() === 'street' && P.framesFor(8).includes('holo') && !P.f
 const card = P.cleanCard({ hero: 'kai', title: 'Arena Legend', frame: 'cyber', motto: '  <b>Never   quit</b>\n' + 'x'.repeat(80) }, a, 5);
 ok(card.hero === 'kai' && card.title !== 'Arena Legend' && card.frame === 'neon' && !/[<>]/.test(card.motto) && card.motto.length <= 40, 'locked title and frame are refused, motto is cleaned and short');
 ok(P.cleanCard({ hero: 'hacker' }, P.blankArena(), 1).hero === 'volt', 'unknown fighter falls back to the default');
+// Digital Literacy: its own class in fights, facing the Code Inventor until it has its own boss art.
+ok(P.finalFor('dl') === 'cs' && P.cleanFight({ id: 'fight-dl-00001', date: day, subject: 'dl', total: 5, firsts: 5, won: true }, day).subject === 'dl', 'Digital Literacy fights are kept and face the Code Inventor');
