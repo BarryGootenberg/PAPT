@@ -240,6 +240,9 @@
   const KEEP_SHORT = new Set(['משה', 'זאת', 'לא', 'ראש', 'כל']);
   // Common prayer words whose everyday spelling the rules can't guess (plain letters, as the rules leave them -> as written today).
   const LITURGY_FIX = { 'והיגיענו': 'והגיענו', 'וקימנו': 'וקיימנו', 'שהחינו': 'שהחיינו', 'קדשו': 'קודשו', 'קדשך': 'קודשך',
+    // לֵאמֹר is said "le-MOR" (the alef is silent); plain לאמור gets read "le-emor", so it is sent spelled the way it sounds,
+    // with nikud on this one word only, so it can't be read any other way.
+    'לאמור': '\u05DC\u05B5\u05DE\u05D5\u05B9\u05E8', 'לאמר': '\u05DC\u05B5\u05DE\u05D5\u05B9\u05E8',
     'אלהם': 'אליהם', 'חכמה': 'חוכמה', 'צהרים': 'צוהריים', 'ירושלים': 'ירושלים', 'עלינו': 'עלינו' };
   function fullSpelling(w) {
     const L = []; const re = /([\u05D0-\u05EA])([\u05B0-\u05C7]*)/g; let m;

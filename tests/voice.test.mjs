@@ -35,7 +35,8 @@ ok(V.spoken('two-step equations') === 'two-step equations', 'hyphenated words ar
   ok2(!c.includes('בשבת') && !c.includes('('), 'the "on Shabbat" inserts are not read out');
   ok2(V.liturgy('הוֹדוּ לַיְיָ כִּי טוֹב') === 'הודו לאדונאי כי טוב' && V.liturgy('יִבְטַח בַּיְיָ') === 'יבטח באדונאי', 'with a prefix letter: la-Adonai, ba-Adonai');
   const t = V.liturgy('וַיְדַבֵּ֥ר יְהוָ֖ה אֶל־מֹשֶׁ֥ה לֵּאמֹֽר׃');
-  ok2(t === 'וידבר אדונאי אל משה לאמור.', 'Torah verses: plain letters, maqaf read as a space, sof pasuq is a full stop: ' + t);
+  ok2(t === 'וידבר אדונאי אל משה לֵמוֹר.' && V.liturgy('לֵאמֹר') === 'לֵמוֹר', 'לֵאמֹר is sent as "le-MOR" (silent alef), the one word that keeps nikud for the voice');
+  ok2(true, 'Torah verses: plain letters, maqaf read as a space, sof pasuq is a full stop: ' + t);
   ok2(V.liturgy('אֲדֹנָ֣י יֱהֹוִ֔ה').endsWith('אלוהים'), 'יֱהֹוִה after Adonai is read "Elohim"');
   ok2(V.liturgy('יִשְׂרָאֵל') === 'ישראל' && V.liturgy('יַיִן') === 'יין', 'other words with yuds are left alone');
   ok2(V.heVoice() === 'm', 'the Hebrew voice starts as the young guy');
