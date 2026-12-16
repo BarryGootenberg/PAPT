@@ -1062,7 +1062,11 @@ function levelFor(i, n, diff) {
   return i < Math.ceil(n * 0.8) ? 1 : 2;
 }
 
-const CLASS_NAME = s => { const c = document.querySelector('.chip[data-subject="' + s + '"]'); return c ? c.textContent : s; };
+// CLASS_EN: fixed English class names for skill keys, logs and the relay (never translated, so a Hebrew screen
+// cannot change what a skill is saved under). CLASS_NAME: the name shown on screen, in the interface language.
+const CLASS_EN_NAMES = {"focus": "My weak spots", "review": "Review", "math": "Math", "science": "Science", "ela": "Language Arts", "civics": "Civics", "mix": "Mix of all classes", "spanish": "Spanish", "hebrew": "Hebrew", "pe": "PE", "music": "Music", "law": "Law Studies", "cs": "Computer Science", "art": "Art", "health": "Health and Safety", "money": "Money Smarts"};
+const CLASS_EN = s => CLASS_EN_NAMES[s] || s;
+const CLASS_NAME = s => { const c = document.querySelector('.chip[data-subject="' + s + '"]'); return c ? c.textContent : CLASS_EN(s); };
 const uniqueCount = s => (s === 'math' || s === 'mix' || s === 'review' ? Infinity : s === 'focus' ? 25 : POOL[s].flat().length);
 const FOCUS_MAX = 25;
 const effLen = () => (subject === 'focus' ? Math.min(fightLen, FOCUS_MAX) : subject === 'review' ? Math.max(2, Math.min(12, 2 * dueSkills().length)) : fightLen);
@@ -1115,7 +1119,7 @@ function buildRounds(subj, n = fightLen, diff = 'medium', hardFrom = Infinity) {
     if (!bag.length) bag = shuffled(classes);
     const s = bag.pop();
     const r = drawOne(s, i >= hardFrom ? 2 : levelFor(i, n, diff), seen, inFight);   // Elite and Legend final bosses ask the hardest level
-    if (subj === 'mix') r.cls = CLASS_NAME(s);
+    if (subj === 'mix') r.cls = CLASS_EN(s);
     r.sub = s;
     rounds.push(r);
   }
@@ -1633,7 +1637,7 @@ const slugOf = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').re
 function roundClass(r) {
   if (r.cls) return r.cls;
   const s = r.sub || subject;
-  return s === 'mix' || s === 'focus' || s === 'review' ? 'Mixed' : CLASS_NAME(s);
+  return s === 'mix' || s === 'focus' || s === 'review' ? 'Mixed' : CLASS_EN(s);
 }
 function roundKey(r) {
   if (r.code) return r.code;
@@ -1641,6 +1645,13 @@ function roundKey(r) {
   return 'X.' + (slugOf(roundClass(r)) || 'class') + '.' + (slugOf(r.skill) || 'skill');
 }
 // One line per question for the parent's Progress card: result, seconds to solve, wrong answers, spoken hint used.
+// The question and his first wrong answer, per round, for Skill Rematch (relay/mastery.js). English question text only.
+function noteMiss(r, given) {
+  st.misses = st.misses || [];
+  if (st.misses.some(m => m.i === st.round) || st.misses.length >= 20 || given == null || String(given).trim() === '') return;
+  const q = [r.q, r.eq].filter(Boolean).join(' ') + (Array.isArray(r.options) ? ' Choices: ' + r.options.join(' | ') : '');
+  st.misses.push({ i: st.round, k: roundKey(r), n: r.skill || '', c: roundClass(r), q: q.slice(0, 900), a: String(given).slice(0, 400) });
+}
 function logRound(r, result, wrongs) {
   st.log = st.log || [];
   st.log.push({ k: roundKey(r), n: r.skill || '', c: roundClass(r), r: result, s: Math.max(1, Math.round((Date.now() - (st.t0 || Date.now())) / 1000)), w: wrongs, v: r.voice ? 1 : 0 });
@@ -1884,7 +1895,7 @@ function renderRound(keepTries) {
       b.textContent = text;
       b.addEventListener('click', () => {
         if (i === r.a) { b.classList.add('right'); correct(); }
-        else { b.classList.add('wrong'); b.disabled = true; wrong(); }
+        else { b.classList.add('wrong'); b.disabled = true; wrong(text); }
       });
       box.appendChild(b);
     });
@@ -1914,7 +1925,7 @@ function renderRound(keepTries) {
       if (st.done || !$('next').hidden) return;
       const v = parseNum(input.value);
       if (v === null) { setFeedback('', tx('Type a number.'), tx('For example 7, -2.5 or 3/4.')); return; }
-      if (Math.abs(v - r.a) < 1e-9) correct(); else { wrong(); input.select(); }
+      if (Math.abs(v - r.a) < 1e-9) correct(); else { wrong(input.value.trim()); input.select(); }
     });
     area.appendChild(form);
   }
@@ -1951,10 +1962,11 @@ function correct() {
   next.focus({ preventScroll: true });
 }
 
-function wrong() {
+function wrong(given) {
   const f = foe();
   const r = st.rounds[st.round];
   if (!st.missed.includes(r.skill)) st.missed.push(r.skill);
+  noteMiss(r, given);
   st.shields--;
   st.combo = 0;
   pips($('shields'), st.maxShields, st.shields, 'shields');
@@ -2095,6 +2107,7 @@ function endFight() {
     total: st.total, firsts: st.firsts, clears: st.clears, shieldsLeft: st.shields, won: st.won,
     secs: st.started ? Math.max(0, Math.min(7200, Math.round((Date.now() - st.started) / 1000))) : 0 };
   if (st.log && st.log.length) rec.log = st.log.slice(0, 130);
+  if (st.misses && st.misses.length) rec.misses = st.misses.map(m => Object.assign({}, m, { fixed: ((st.log || [])[m.i] || {}).r === 'hint' }));   // st.log has one entry per round, in order
   if (subject === 'review' && st.rr) rec.review = Object.entries(st.rr).map(([code, rating]) => ({ code, rating }));
   let pred = null;
   if (PG) { try { pred = PG.applyFight(before, PG.cleanFight(rec, rec.date)); } catch (e) { pred = null; } }

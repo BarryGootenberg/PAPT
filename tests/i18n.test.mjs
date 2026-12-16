@@ -197,5 +197,11 @@ let w = await wrapCall('he');
 ok(/APP LANGUAGE: Hebrew\. Write "summary" and each "clicked" line in Hebrew\. Keep class_name, topic, mode, every skill name/.test(w), '/wrapup: Hebrew UI writes the summary in Hebrew, skill names English');
 w = await wrapCall('en'); ok(!/APP LANGUAGE/.test(w), '/wrapup: English unchanged');
 
+// Skill keys and logs never use the translated class name (a Hebrew screen once turned every key into X.class.*).
+{
+  const bfs = readFileSync('bossfight.html', 'utf8');
+  ok(/function roundClass[\s\S]{0,200}CLASS_EN\(s\)/.test(bfs) && !/function roundClass[\s\S]{0,200}CLASS_NAME\(s\)/.test(bfs), 'Boss Fight skill keys use the fixed English class name');
+  ok(/r\.cls = CLASS_EN\(s\)/.test(bfs), 'mix rounds store the English class name');
+}
 console.log(fail ? `i18n: ${fail} failed` : `i18n: ${pass} passed`);
 if (fail) process.exit(1);

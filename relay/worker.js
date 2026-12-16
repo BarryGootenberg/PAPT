@@ -1316,6 +1316,13 @@ function arenaFor(env, st) {
   return a;
 }
 const fighterName = id => id.charAt(0).toUpperCase() + id.slice(1);
+// A Boss Fight miss as a mastery event. The arena cannot tell a slip from a gap, so: wrong and never got it = concept gap,
+// wrong then fixed after the hint = procedure error. Both go to the Skill Rematch queue.
+const MASTERY_CLASS = { Math: 'Math', Science: 'Science', 'Language Arts': 'Language Arts', Civics: 'Civics', Spanish: 'Spanish', Hebrew: 'Hebrew' };
+function bossMiss(m) {
+  return { mode: 'boss_fight', subject: MASTERY_CLASS[String(m.c || '')] || 'Elective', skill_code: String(m.k || '').slice(0, 80), skill_name: String(m.n || '').slice(0, 90),
+    error_tag: m.fixed === true ? 'procedure_error' : 'concept_gap', problem_text: String(m.q || '').slice(0, 900), wrong_answer: String(m.a || '').slice(0, 400) };
+}
 async function routeArena(request, env) {
   const body = (await readJson(request)) || {};
   const add = Math.max(0, Math.min(5000, parseInt(body.add, 10) || 0));
@@ -1328,6 +1335,8 @@ async function routeArena(request, env) {
   for (const f of raw) if (f && Array.isArray(f.review)) reviewOf[String(f.id)] = f.review.slice(0, 12).filter(r => r && RATINGS[r.rating]).map(r => ({ code: String(r.code || '').slice(0, 80), rating: r.rating }));
   const wantCard = body.card && typeof body.card === 'object' ? body.card : null;
   const wantRoster = body.roster && typeof body.roster === 'object' ? body.roster : null;
+  const missesOf = {};                       // Boss Fight misses (question + his answer) for Skill Rematch
+  for (const f of raw) if (f && f.id && Array.isArray(f.misses)) missesOf[String(f.id)] = f.misses.slice(0, 8);
   const secsOf = {};                         // fight length in seconds, for the daily work that unlocks fighters
   for (const f of raw) if (f && f.id) secsOf[String(f.id)] = Math.max(0, Math.min(7200, parseInt(f.secs, 10) || 0));
   if (!dataOn(env)) return { data: false, add, results: [] };
@@ -1361,6 +1370,12 @@ async function routeArena(request, env) {
     st.arena = arena;
   }, 'arena' + (fights.length ? ': ' + fights.length + ' fight' + (fights.length > 1 ? 's' : '') : '') + (add ? ' +' + add + ' xp' : '') + (wantCard ? ' card' : ''));
   const fresh = results.filter(r => !r.dup);
+  if (M.available(env)) {
+    for (const r of fresh) for (const m of missesOf[r.id] || []) {
+      if (!m || typeof m !== 'object') continue;
+      await M.logMistake(env, bossMiss(m), { session: 'fight-' + r.id }).catch(e => console.error('boss miss', e && e.message));
+    }
+  }
   for (const id of unlockedNow) await notifyParent(env, 'milestone', 'New fighter unlocked: ' + fighterName(id), 'Another day with ' + P.DAILY_WORK_MIN + '+ minutes of real work unlocked the fighter he picked.');
   const badges = fresh.flatMap(r => r.earned).map(id => P.badgeById(id)).filter(Boolean);
   if (badges.length) await notifyParent(env, 'milestone', 'Boss Fight badge' + (badges.length > 1 ? 's' : '') + ': ' + badges.map(b => b.name).join(', '), badges.map(b => b.name + ': ' + b.how).join(' '));
