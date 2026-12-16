@@ -31,25 +31,50 @@
   apply(current());
 
   // ---- the picker (a sheet that slides over the page)
+  // Interface language lives in i18n.js; the sheet just shows it. Falls back to English text if i18n.js is missing.
+  const tr = (k, d) => (root.PAPT_I18N ? root.PAPT_I18N.t(k) : d);
+  function langRow() {
+    const I = root.PAPT_I18N; if (!I) return '';
+    const cur = I.lang();
+    return '<h3>' + tr('sheet.lang', 'App language') + '</h3><p class="theme-sub">' + tr('sheet.langSub', '') + '</p>' +
+      '<div class="lang-grid" role="radiogroup" aria-label="' + tr('sheet.lang', 'App language') + '">' +
+      I.LANGS.map(l => `<button type="button" class="lang-opt" role="radio" data-lang="${l.id}" lang="${l.id}" dir="${l.dir}" aria-checked="${l.id === cur}">${l.native}</button>`).join('') + '</div>';
+  }
+  function paintSheetText(wrap) {
+    wrap.setAttribute('aria-label', tr('sheet.aria', 'Pick a theme'));
+    wrap.querySelector('.theme-head h2').textContent = tr('sheet.title', 'Make it yours');
+    wrap.querySelector('.theme-x').setAttribute('aria-label', tr('sheet.close', 'Close'));
+    wrap.querySelector('.theme-sub').textContent = tr('sheet.sub', 'Pick a look. It changes the whole app on this device.');
+    wrap.querySelector('.av-head').textContent = tr('sheet.avatars', 'Tutor picture');
+    const lr = wrap.querySelector('.lang-row'); if (lr) lr.innerHTML = langRow();
+  }
+
+  // ---- the picker (a sheet that slides over the page)
   function open() {
     if (document.getElementById('themeSheet')) return;
     const wrap = document.createElement('div');
-    wrap.id = 'themeSheet'; wrap.className = 'theme-sheet'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', 'Pick a theme');
+    wrap.id = 'themeSheet'; wrap.className = 'theme-sheet'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true');
     const cur = current(), av = avatar();
-    wrap.innerHTML = '<div class="theme-panel"><div class="theme-head"><h2>Make it yours</h2><button type="button" class="theme-x" aria-label="Close">✕</button></div>' +
-      '<p class="theme-sub">Pick a look. It changes the whole app on this device.</p>' +
+    wrap.innerHTML = '<div class="theme-panel"><div class="theme-head"><h2></h2><button type="button" class="theme-x">✕</button></div>' +
+      '<p class="theme-sub"></p>' +
       '<div class="theme-grid">' + THEMES.map(t => `<button type="button" class="theme-opt" data-id="${t.id}" aria-pressed="${t.id === cur}"><span class="theme-sw" style="background:linear-gradient(135deg,${t.sw[0]} 0 45%,${t.sw[1]} 45% 75%,${t.sw[2]} 75%)"></span><span>${t.name}</span></button>`).join('') + '</div>' +
-      '<h3>Tutor picture</h3><div class="av-grid">' + AVATARS.map(a => `<button type="button" class="av-opt" data-av="${a}" aria-pressed="${a === av}"><img src="art/t-${a}.webp" alt="${a}" loading="lazy"></button>`).join('') + '</div></div>';
+      '<div class="lang-row"></div>' +
+      '<h3 class="av-head"></h3><div class="av-grid">' + AVATARS.map(a => `<button type="button" class="av-opt" data-av="${a}" aria-pressed="${a === av}"><img src="art/t-${a}.webp" alt="${a}" loading="lazy"></button>`).join('') + '</div></div>';
+    paintSheetText(wrap);
     document.body.appendChild(wrap);
-    const close = () => { wrap.remove(); document.removeEventListener('keydown', onKey); };
+    const onLang = () => paintSheetText(wrap);
+    const close = () => { wrap.remove(); document.removeEventListener('keydown', onKey); root.removeEventListener('papt:langchange', onLang); };
     const onKey = e => { if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', onKey);
+    root.addEventListener('papt:langchange', onLang);
     wrap.addEventListener('click', e => {
       if (e.target === wrap || e.target.closest('.theme-x')) return close();
       const t = e.target.closest('.theme-opt');
       if (t) { set(KEY, t.dataset.id); apply(t.dataset.id); wrap.querySelectorAll('.theme-opt').forEach(b => b.setAttribute('aria-pressed', String(b === t))); }
       const a = e.target.closest('.av-opt');
       if (a) { set(AV_KEY, a.dataset.av); paintAvatars(); wrap.querySelectorAll('.av-opt').forEach(b => b.setAttribute('aria-pressed', String(b === a))); }
+      const l = e.target.closest('.lang-opt');
+      if (l && root.PAPT_I18N) { root.PAPT_I18N.setLang(l.dataset.lang); const f = wrap.querySelector(`.lang-opt[data-lang="${l.dataset.lang}"]`); if (f) f.focus(); }
     });
     const first = wrap.querySelector('.theme-opt[aria-pressed="true"]') || wrap.querySelector('.theme-opt'); if (first) first.focus();
   }

@@ -6,7 +6,8 @@
   // Colors come from the active theme (theme.css). The fallbacks keep it readable if theme.css fails to load.
   const css = `
 .pnav-fab{position:fixed;top:12px;z-index:60;display:flex;gap:8px}
-.pnav-fab.l{left:12px}.pnav-fab.r{right:12px}
+.pnav-fab.l{inset-inline-start:12px}.pnav-fab.r{inset-inline-end:12px}
+html[dir=rtl] .pnav-back .i{display:inline-block;transform:scaleX(-1)}
 .pnav-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line,#1f4f86);font:700 16px/1 var(--body,system-ui,sans-serif);text-decoration:none;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 24px -12px rgba(0,0,0,.7)}
 .pnav-btn:hover{filter:brightness(1.1)}
 .pnav-btn:active{transform:translateY(1px)}
@@ -21,13 +22,23 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
   function build() {
     if (document.querySelector('.pnav-fab')) return;
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    const tr = (k, d) => (window.PAPT_I18N ? window.PAPT_I18N.t(k) : d);
     const left = document.createElement('nav');
-    left.className = 'pnav-fab l'; left.setAttribute('aria-label', 'Back');
-    left.innerHTML = '<button type="button" class="pnav-btn pnav-back" id="pnavBack"><span class="i" aria-hidden="true">⬅</span> Back</button>';
+    left.className = 'pnav-fab l';
+    left.innerHTML = '<button type="button" class="pnav-btn pnav-back" id="pnavBack"><span class="i" aria-hidden="true">⬅</span> <span class="t"></span></button>';
     const right = document.createElement('nav');
-    right.className = 'pnav-fab r'; right.setAttribute('aria-label', 'Theme and home');
-    right.innerHTML = '<button type="button" class="pnav-btn pnav-theme" id="pnavTheme" aria-label="Change theme"><span class="i" aria-hidden="true">🎨</span></button>' +
-      '<a class="pnav-btn pnav-home" href="./"><span class="i" aria-hidden="true">🏠</span><span class="t">Home</span></a>';
+    right.className = 'pnav-fab r';
+    right.innerHTML = '<button type="button" class="pnav-btn pnav-theme" id="pnavTheme"><span class="i" aria-hidden="true">🎨</span></button>' +
+      '<a class="pnav-btn pnav-home" href="./"><span class="i" aria-hidden="true">🏠</span><span class="t"></span></a>';
+    const paint = () => {
+      left.setAttribute('aria-label', tr('nav.backLabel', 'Back'));
+      right.setAttribute('aria-label', tr('nav.rightLabel', 'Theme and home'));
+      left.querySelector('.t').textContent = tr('nav.back', 'Back');
+      right.querySelector('.pnav-home .t').textContent = tr('nav.home', 'Home');
+      right.querySelector('.pnav-theme').setAttribute('aria-label', tr('nav.theme', 'Change theme'));
+    };
+    paint();
+    window.addEventListener('papt:langchange', paint);
     document.body.append(left, right);
     document.body.classList.add('pnav-on');
     // Make room under the buttons only when something on this page would sit under them (most pages leave the corners free).

@@ -15,6 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650&display=swap" rel="stylesheet">
 <script src="theme.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n/es.js"></script>
+<script src="i18n/he.js"></script>
+<script src="i18n.js"></script>
 <script src="profile.js"></script>
 <script src="stt.js" defer></script>
 <link rel="stylesheet" href="theme.css">
@@ -50,7 +54,7 @@ textarea{resize:vertical;min-height:46px}
 .ghost{padding:10px 14px;background:transparent;border:2px solid var(--line);border-radius:10px;font-weight:500}
 a.ghost{color:var(--ink)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.error{padding:10px 12px;border-left:5px solid var(--bad);background:var(--bg);border-radius:0 8px 8px 0}
+.error{padding:10px 12px;border-inline-start:5px solid var(--bad);background:var(--bg);border-radius:0 8px 8px 0}
 .error:empty{display:none}
 .check{flex-direction:row;align-items:center;gap:10px;font-weight:400}
 .check input{width:20px;height:20px;flex:none}
@@ -73,7 +77,7 @@ a.ghost{color:var(--ink)}
 .msg .sticky b{display:block;margin-bottom:4px;font:700 12px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#7a5a00}
 .starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:560px){.starts{grid-template-columns:1fr}}
-.start{display:flex;flex-direction:column;gap:4px;padding:14px;text-align:left;background:var(--panel);border:3px solid var(--line);border-radius:10px}
+.start{display:flex;flex-direction:column;gap:4px;padding:14px;text-align:start;background:var(--panel);border:3px solid var(--line);border-radius:10px}
 .start b{font:400 21px/1.1 var(--display);letter-spacing:.04em;color:var(--accent)}
 .start span{font-size:14px;color:var(--muted)}
 a.start{text-decoration:none;color:inherit}
@@ -83,7 +87,7 @@ a.start{text-decoration:none;color:inherit}
 .plan{display:flex;flex-direction:column;gap:6px;padding:12px;border:2px solid var(--line);border-radius:8px}
 .plan h3{margin:0;font:700 17px/1.2 var(--body)}
 .plan p{margin:0}
-.plan ul{margin:0;padding-left:1.2em}
+.plan ul{margin:0;padding-inline-start:1.2em}
 .composer{position:sticky;bottom:0;display:flex;flex-direction:column;gap:8px;padding:12px 0 4px;background:linear-gradient(transparent,var(--bg) 22%)}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}
 .thumb{position:relative}
@@ -111,7 +115,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .lvl{height:12px;border:0;border-radius:999px;background:color-mix(in srgb,var(--line) 60%,var(--bg2));overflow:hidden}
 .lvl i{display:block;height:100%;width:0;border-radius:inherit;background:repeating-linear-gradient(90deg,transparent 0 22%,color-mix(in srgb,var(--bg) 60%,transparent) 22% 23%),linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px color-mix(in srgb,var(--accent) 60%,transparent);transition:width .5s}
 .starts{display:flex;flex-direction:column;gap:12px}
-.start{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px;text-align:left;color:var(--ink);text-decoration:none;
+.start{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px;text-align:start;color:var(--ink);text-decoration:none;
   background:linear-gradient(135deg,color-mix(in srgb,var(--mc,var(--accent)) 16%,var(--panel)),var(--panel));border:1px solid color-mix(in srgb,var(--mc,var(--accent)) 45%,var(--line));border-radius:16px;transition:transform .12s,border-color .12s,box-shadow .12s}
 .start:hover{transform:translateY(-2px);border-color:var(--mc,var(--accent));box-shadow:0 14px 30px -16px var(--mc,var(--accent))}
 .start .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--mc,var(--accent)) 24%,transparent);border:1px solid color-mix(in srgb,var(--mc,var(--accent)) 55%,transparent);font-size:22px}
@@ -168,7 +172,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .tool:hover{border-color:var(--accent)}
 .tool .ic{font-size:24px}
 .tool b{display:block;font-size:15px}
-button.tool{width:100%;text-align:left;font:inherit;cursor:pointer}
+button.tool{width:100%;text-align:start;font:inherit;cursor:pointer}
 .rematch{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;border:2px solid var(--accent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--panel)),var(--panel));box-shadow:0 14px 30px -16px var(--accent)}
 .rematch .rm-tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .rematch b{font-size:19px;line-height:1.2}
@@ -177,7 +181,7 @@ button.tool{width:100%;text-align:left;font:inherit;cursor:pointer}
 #rmDialog{max-width:560px}
 .rm-q{font-size:19px;line-height:1.45;white-space:pre-wrap;margin:0}
 .rm-choices{display:flex;flex-direction:column;gap:8px}
-.rm-choices button{text-align:left;padding:12px 14px}
+.rm-choices button{text-align:start;padding:12px 14px}
 .rm-choices button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--panel2))}
 .rm-fb{margin:0;font-weight:700;min-height:1.4em}
 .rm-fb.good{color:var(--good)}
@@ -192,7 +196,7 @@ button.tool{width:100%;text-align:left;font:inherit;cursor:pointer}
   .side,.arena{overflow-y:auto}
   #s-home #starts[hidden]{display:flex!important}   /* on a big screen the three modes stay in the side panel during a chat */
   .composer{position:static;margin:0 auto;width:min(100%,980px)}
-  .log{padding-right:6px}
+  .log{padding-inline-end:6px}
   .log .msg{font-size:17px}
 }
 @media (min-width:1280px){
@@ -201,7 +205,7 @@ button.tool{width:100%;text-align:left;font:inherit;cursor:pointer}
   .arena-link{display:none}
 }
 .report{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:var(--bg);border:2px solid var(--line);border-radius:10px}
-.badge{display:inline-block;margin-left:.4em;padding:.1em .55em;border-radius:999px;background:var(--bad,#ff7d8c);color:#111;font:700 .55em/1.4 var(--body);vertical-align:middle}
+.badge{display:inline-block;margin-inline-start:.4em;padding:.1em .55em;border-radius:999px;background:var(--bad,#ff7d8c);color:#111;font:700 .55em/1.4 var(--body);vertical-align:middle}
 .inbox{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow-y:auto;margin-top:8px}
 .tabs{display:flex;gap:6px}
 .vc-row{display:grid;grid-template-columns:9em minmax(0,1fr) auto auto;gap:8px;align-items:center;margin:8px 0}
@@ -218,7 +222,7 @@ details.msg-item > summary::after{content:"▸";grid-column:3;grid-row:2;justify
 details.msg-item[open] > summary::after{content:"▾"}
 .msg-body{margin-top:8px;color:var(--ink);font-size:14px}
 .msg-body p{margin:4px 0;color:var(--ink)}
-.msg-body ul{margin:4px 0;padding-left:20px}
+.msg-body ul{margin:4px 0;padding-inline-start:20px}
 .msg-body li{margin:3px 0}
 .msg-state{grid-column:1 / -1;font-size:12px;color:var(--good)}
 .msg-item.k-progress{border-left-color:#f5c542}
@@ -230,7 +234,7 @@ details.msg-item[open] > summary::after{content:"▾"}
 .msg-item.k-safety{border-left-color:#ff5d73}.msg-item.k-problem,.msg-item.k-credit{border-left-color:#f5a442}.msg-item.k-milestone{border-left-color:#5fe3a1}.msg-item.k-report{border-left-color:#8ab4ff}
 .report h3{margin:0;font:400 1.4em/1.1 var(--display);color:var(--accent)}
 .report h4{margin:8px 0 0;font:400 1.15em/1.1 var(--display);letter-spacing:.03em}
-.report ul{margin:0;padding-left:1.2em}
+.report ul{margin:0;padding-inline-start:1.2em}
 .report p{margin:0}
 
 /* ================================================================ Home look (Dec 2026)
@@ -301,6 +305,7 @@ html[data-theme="blush"] .sky .grain{display:none}
 #s-home .seg button{position:relative;z-index:1}
 #s-home .seg button[aria-selected="true"]{background:none;box-shadow:none;color:var(--ink)}
 #s-home .seg-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 16px) / 3);border-radius:10px;background:color-mix(in srgb,var(--mode) 22%,var(--panel2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mode) 40%,transparent),0 8px 24px -10px var(--mode);transform:translateX(calc(var(--i,0) * (100% + 4px)));transition:transform .55s cubic-bezier(.2,.9,.25,1.2),background 1s,box-shadow 1s}
+html[dir=rtl] #s-home .seg-ind{left:auto;right:4px;transform:translateX(calc(var(--i,0) * -1 * (100% + 4px)))}
 #s-home .arena .pane:not([hidden]){animation:pane-in .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes pane-in{from{opacity:0;transform:translateY(12px);filter:blur(8px)}}
 
@@ -685,38 +690,38 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
       <b id="rmTitle">Skill Rematch</b>
       <div class="rm-tags" id="rmTags"></div>
       <span class="muted" id="rmCount"></span>
-      <button class="cta" type="button" id="rmStart">Start Rematch</button>
+      <button class="cta" type="button" id="rmStart" data-i18n="rematch.start">Start Rematch</button>
     </div>
     <div class="starts" id="starts">
-      <button class="start m-check" type="button" data-start="Check my work! I finished my homework and I'm sending a photo."><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4 12 14l-3-3"/></svg></span><span class="tx"><b>Check My Work</b><span>Homework review and feedback</span></span><span class="chev" aria-hidden="true">›</span></button>
-      <button class="start m-stuck" type="button" data-start="I'm stuck on my homework."><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span><span class="tx"><b>I'm Stuck</b><span>Step-by-step hints, never the answer</span></span><span class="chev" aria-hidden="true">›</span></button>
-      <button class="start m-learn" type="button" data-start="I didn't get something from class. Can you teach it to me?"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span><span class="tx"><b>Learn It</b><span>Explore and master new ideas</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="start m-check" type="button" data-start="Check my work! I finished my homework and I'm sending a photo." data-i18n-attr="data-start:home.check.msg"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4 12 14l-3-3"/></svg></span><span class="tx"><b data-i18n="home.check.title">Check My Work</b><span data-i18n="home.check.sub">Homework review and feedback</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="start m-stuck" type="button" data-start="I'm stuck on my homework." data-i18n-attr="data-start:home.stuck.msg"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span><span class="tx"><b data-i18n="home.stuck.title">I'm Stuck</b><span data-i18n="home.stuck.sub">Step-by-step hints, never the answer</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="start m-learn" type="button" data-start="I didn't get something from class. Can you teach it to me?" data-i18n-attr="data-start:home.learn.msg"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span><span class="tx"><b data-i18n="home.learn.title">Learn It</b><span data-i18n="home.learn.sub">Explore and master new ideas</span></span><span class="chev" aria-hidden="true">›</span></button>
     </div>
     <div class="quests" id="quests" hidden>
-      <h2>Today's quests</h2>
+      <h2 data-i18n="home.quests">Today's quests</h2>
       <div id="questList" class="quests"></div>
-      <a class="start" href="bossfight.html?subject=focus"><span class="tx"><b>Weak-spot boss fight</b><span>Fresh questions made for you</span></span><span class="chev" aria-hidden="true">›</span></a>
+      <a class="start" href="bossfight.html?subject=focus"><span class="tx"><b data-i18n="home.weak.title">Weak-spot boss fight</b><span data-i18n="home.weak.sub">Fresh questions made for you</span></span><span class="chev" aria-hidden="true">›</span></a>
     </div>
     <div class="side-foot">
-      <a class="ghost" href="card.html" id="profileBtn">🪪 My Profile</a>
-      <button class="ghost" type="button" id="doneBtn">📝 Done for today</button>
-      <button class="ghost" type="button" id="parentBtn">👪 Parent Center</button>
-      <button class="ghost" type="button" id="themeBtn">🎨 Theme</button>
-      <button class="ghost" type="button" id="signOutBtn" hidden>🚪 Sign out</button>
+      <a class="ghost" href="card.html" id="profileBtn" data-i18n="home.profile">🪪 My Profile</a>
+      <button class="ghost" type="button" id="doneBtn" data-i18n="home.done">📝 Done for today</button>
+      <button class="ghost" type="button" id="parentBtn" data-i18n="home.parent">👪 Parent Center</button>
+      <button class="ghost" type="button" id="themeBtn" data-i18n="home.themeBtn">🎨 Theme</button>
+      <button class="ghost" type="button" id="signOutBtn" data-i18n="home.signOut" hidden>🚪 Sign out</button>
     </div>
   </aside>
 
   <div class="chat">
     <div class="horizon" aria-hidden="true"></div>
     <div class="hero" id="hero">
-      <h2>The tutor that learns you.</h2>
-      <p>It learns how you think, then teaches the way you learn best. Pick a mode or ask anything below.</p>
+      <h2 data-i18n="hero.title">The tutor that learns you.</h2>
+      <p data-i18n="hero.sub">It learns how you think, then teaches the way you learn best. Pick a mode or ask anything below.</p>
       <div class="sugg" id="sugg">
-        <button class="chip" type="button" data-fill="Can you review my math worksheet? I'll send a photo.">Review my math worksheet</button>
-        <button class="chip" type="button" data-fill="Explain photosynthesis to me step by step.">Explain photosynthesis</button>
-        <button class="chip" type="button" data-fill="Help me plan the structure of my essay.">Help with essay structure</button>
-        <button class="chip" type="button" data-fill="Give me a practice quiz on what I learned this week.">Practice quiz</button>
-        <button class="chip" type="button" data-fill="Make me a study plan for my next test.">Study plan for a test</button>
+        <button class="chip" type="button" data-fill="Can you review my math worksheet? I'll send a photo." data-i18n="sugg.review" data-i18n-attr="data-fill:sugg.review.msg">Review my math worksheet</button>
+        <button class="chip" type="button" data-fill="Explain photosynthesis to me step by step." data-i18n="sugg.photo" data-i18n-attr="data-fill:sugg.photo.msg">Explain photosynthesis</button>
+        <button class="chip" type="button" data-fill="Help me plan the structure of my essay." data-i18n="sugg.essay" data-i18n-attr="data-fill:sugg.essay.msg">Help with essay structure</button>
+        <button class="chip" type="button" data-fill="Give me a practice quiz on what I learned this week." data-i18n="sugg.quiz" data-i18n-attr="data-fill:sugg.quiz.msg">Practice quiz</button>
+        <button class="chip" type="button" data-fill="Make me a study plan for my next test." data-i18n="sugg.plan" data-i18n-attr="data-fill:sugg.plan.msg">Study plan for a test</button>
       </div>
     </div>
     <div class="log" id="log" aria-live="polite"></div>
@@ -724,29 +729,29 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
       <div class="thumbs" id="thumbs"></div>
       <p class="error" id="chatError" role="alert"></p>
       <div class="send-row">
-        <textarea id="text" rows="1" maxlength="4000" placeholder="Ask anything or upload homework…" aria-label="Message to your tutor" dir="auto" data-stt data-stt-send="send"></textarea>
-        <button class="cta" type="button" id="send">➤ Send</button>
+        <textarea id="text" rows="1" maxlength="4000" placeholder="Ask anything or upload homework…" aria-label="Message to your tutor" dir="auto" data-stt data-stt-send="send" data-i18n-attr="placeholder:composer.placeholder|aria-label:composer.aria"></textarea>
+        <button class="cta" type="button" id="send" data-i18n="composer.send">➤ Send</button>
       </div>
       <div class="tools">
-        <button class="ghost" type="button" id="photoBtn">🖼 Add Photo</button>
-        <button class="ghost" type="button" id="snapBtn" hidden>📸 Capture Screen</button>
+        <button class="ghost" type="button" id="photoBtn" data-i18n="composer.photo">🖼 Add Photo</button>
+        <button class="ghost" type="button" id="snapBtn" data-i18n="composer.snap" hidden>📸 Capture Screen</button>
         <input type="file" id="photoInput" accept="image/*" multiple hidden>
-        <a class="ghost arena-link" href="bossfight.html">⚔️ Boss Fight</a>
-        <a class="ghost arena-link" href="encyclopedia.html">📚 Learn</a>
-        <a class="ghost arena-link" href="prayers.html">🙏 Prayers</a>
-        <a class="ghost arena-link" href="barmitzvah.html">📜 Bar Mitzvah</a>
-        <button class="ghost arena-link" type="button" data-soon="ai">🤖 Build with AI</button>
+        <a class="ghost arena-link" href="bossfight.html" data-i18n="tools.boss">⚔️ Boss Fight</a>
+        <a class="ghost arena-link" href="encyclopedia.html" data-i18n="tools.learn">📚 Learn</a>
+        <a class="ghost arena-link" href="prayers.html" data-i18n="tools.prayers">🙏 Prayers</a>
+        <a class="ghost arena-link" href="barmitzvah.html" data-i18n="tools.barmitzvah">📜 Bar Mitzvah</a>
+        <button class="ghost arena-link" type="button" data-soon="ai" data-i18n="tools.ai">🤖 Build with AI</button>
       </div>
     </div>
   </div>
 
-  <aside class="arena" aria-label="Challenge arena and subjects">
-    <h2>Challenge Arena &amp; Subjects</h2>
+  <aside class="arena" aria-label="Challenge arena and subjects" data-i18n-attr="aria-label:arena.aria">
+    <h2 data-i18n="arena.title">Challenge Arena &amp; Subjects</h2>
     <div class="seg" role="tablist" id="arenaTabs">
       <span class="seg-ind" aria-hidden="true"></span>
-      <button type="button" role="tab" data-tab="arena" aria-selected="true">Challenge Arena</button>
-      <button type="button" role="tab" data-tab="study" aria-selected="false">Study Tools</button>
-      <button type="button" role="tab" data-tab="quests" aria-selected="false">Weekly Quests</button>
+      <button type="button" role="tab" data-tab="arena" data-i18n="arena.tab.arena" aria-selected="true">Challenge Arena</button>
+      <button type="button" role="tab" data-tab="study" data-i18n="arena.tab.study" aria-selected="false">Study Tools</button>
+      <button type="button" role="tab" data-tab="quests" data-i18n="arena.tab.quests" aria-selected="false">Weekly Quests</button>
     </div>
     <div class="pane" data-pane="arena">
       <div class="raid-card">
@@ -793,14 +798,14 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
     <span class="rm-tags" id="rmSubj"></span>
     <p class="rm-q" id="rmQ">Building your rematch…</p>
     <div class="rm-choices" id="rmChoices" hidden></div>
-    <input id="rmAns" type="text" autocomplete="off" placeholder="Your answer" aria-label="Your answer" hidden>
+    <input id="rmAns" type="text" autocomplete="off" placeholder="Your answer" aria-label="Your answer" data-i18n-attr="placeholder:rematch.answer|aria-label:rematch.answer" hidden>
     <p class="rm-fb" id="rmFb" role="status"></p>
     <div class="row">
-      <button class="cta" type="button" id="rmCheck">Lock it in</button>
-      <button class="cta alt" type="button" id="rmNext" hidden>Next ›</button>
-      <button class="ghost" type="button" id="rmHelp" hidden>💡 Get help from your tutor</button>
-      <button class="ghost" type="button" id="rmSkip" hidden>Skip for now</button>
-      <button class="ghost" type="button" id="rmClose">Close</button>
+      <button class="cta" type="button" id="rmCheck" data-i18n="rematch.lock">Lock it in</button>
+      <button class="cta alt" type="button" id="rmNext" data-i18n="common.next" hidden>Next ›</button>
+      <button class="ghost" type="button" id="rmHelp" data-i18n="rematch.help" hidden>💡 Get help from your tutor</button>
+      <button class="ghost" type="button" id="rmSkip" data-i18n="rematch.skip" hidden>Skip for now</button>
+      <button class="ghost" type="button" id="rmClose" data-i18n="common.close">Close</button>
     </div>
   </div>
 </dialog>
@@ -821,7 +826,7 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
     <label id="whoPassBox" hidden>Parent password <input id="whoPass" type="password" autocomplete="off" maxlength="200"></label>
     <p class="muted" id="whoHelp" style="margin:0">Pick who's using Tutr on this device. A parent password is needed to switch.</p>
     <p class="error" id="whoError" role="alert" hidden></p>
-    <div class="row"><button class="cta" type="submit" id="whoGo" disabled>Start</button><button class="ghost" type="button" id="whoCancel">Cancel</button></div>
+    <div class="row"><button class="cta" type="submit" id="whoGo" disabled>Start</button><button class="ghost" type="button" id="whoCancel" data-i18n="common.cancel">Cancel</button></div>
   </form>
 </dialog>
 
@@ -830,7 +835,7 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
     <h2 id="pinTitle">Parent PIN</h2>
     <label><span id="pinLabel">PIN</span> <input id="pinEntry" type="password" autocomplete="off"></label>
     <p class="error" id="pinError" role="alert"></p>
-    <div class="row"><button class="cta" type="submit" value="ok">Open</button><button class="ghost" type="button" id="pinCancel">Cancel</button></div>
+    <div class="row"><button class="cta" type="submit" value="ok">Open</button><button class="ghost" type="button" id="pinCancel" data-i18n="common.cancel">Cancel</button></div>
   </form>
 </dialog>
 
@@ -1030,7 +1035,7 @@ async function start() {
       if (!me || !me.role) { PAPT_SESSION.clear(); openSignin(info); return; }
       document.documentElement.dataset.role = me.role;
       $('signOutBtn').hidden = false;
-      $('signOutBtn').textContent = me.role === 'parent' ? '🚪 Sign out (parent)' : '🚪 Sign out';
+      $('signOutBtn').dataset.i18n = me.role === 'parent' ? 'home.signOutParent' : 'home.signOut'; $('signOutBtn').textContent = PAPT_I18N.t($('signOutBtn').dataset.i18n);
       if (me.role === 'student') PAPT_PROFILE.set(me.profile.id);
       else if (!whoList.find(p => p.id === PAPT_PROFILE.id) && whoList[0]) PAPT_PROFILE.set(whoList[0].id);
     } else {
@@ -1370,7 +1375,7 @@ async function loadRematch() {
     $('rmTags').textContent = '';
     for (const sbj of rm.subjects) { const t = document.createElement('span'); t.textContent = sbj; $('rmTags').append(t); }
     $('rmCount').textContent = rm.left === rm.count ? rm.count + ' questions' : rm.left + ' of ' + rm.count + ' questions left';
-    $('rmStart').textContent = rm.left === rm.count ? 'Start Rematch' : 'Continue Rematch';
+    $('rmStart').dataset.i18n = rm.left === rm.count ? 'rematch.start' : 'rematch.continue'; $('rmStart').textContent = PAPT_I18N.t($('rmStart').dataset.i18n);
   } catch (e) { $('rematchCard').hidden = true; }
 }
 function rmShow(text, cls) { $('rmFb').textContent = text || ''; $('rmFb').className = 'rm-fb' + (cls ? ' ' + cls : ''); }
@@ -1537,7 +1542,7 @@ async function send(textOverride) {
   busy = true; $('send').disabled = true;
   const typing = bubble('tutor', '...');
   try {
-    const body = { messages: payloadMessages(), session: sessionId };
+    const body = { messages: payloadMessages(), session: sessionId, uiLang: window.PAPT_I18N ? PAPT_I18N.lang() : 'en' };
     if (rematchHelp) body.rematch = rematchHelp;
     if (!server.data) body.state = state;
     const out = await api('/chat', { method: 'POST', body });
@@ -1561,7 +1566,7 @@ $('text').addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
 });
 document.querySelectorAll('.start[data-start]').forEach(b => b.addEventListener('click', () => {
-  if (b.dataset.start.startsWith('Check my work') && !pending.length) { $('text').value = b.dataset.start; $('photoInput').click(); return; }
+  if (b.classList.contains('m-check') && !pending.length) { $('text').value = b.dataset.start; $('photoInput').click(); return; }
   send(b.dataset.start);
 }));
 

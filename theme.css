@@ -73,7 +73,7 @@ html[data-theme] .msg img{border:1px solid var(--line)}
 .theme-sub{margin:6px 0 16px;color:var(--muted)}
 .theme-panel h3{margin:20px 0 10px;font:700 16px/1.2 var(--body)}
 .theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.theme-opt{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--ink);font:600 14px/1.2 var(--body);cursor:pointer;text-align:left}
+.theme-opt{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--ink);font:600 14px/1.2 var(--body);cursor:pointer;text-align:start}
 .theme-opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
 .theme-sw{display:block;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.12)}
 .av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
@@ -81,3 +81,18 @@ html[data-theme] .msg img{border:1px solid var(--line)}
 .av-opt img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .av-opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
 @media (prefers-reduced-motion:reduce){html[data-theme] *{transition:none!important}}
+
+/* ---- interface language (i18n.js). Layout uses logical properties (inline-start/end), so most of it mirrors by itself in Hebrew. */
+.lang-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lang-opt{min-height:48px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--ink);font:700 16px/1.2 var(--body);cursor:pointer}
+.lang-opt[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+/* Bangers has no Hebrew letters: Hebrew headings use Rubik (which does) at a heavy weight instead of a random fallback. */
+html[lang="he"]{--display:"Rubik","Arial Hebrew","Segoe UI",sans-serif}
+html[lang="he"] h1,html[lang="he"] h2,html[lang="he"] .cta{font-weight:800;letter-spacing:0}
+/* Arrows and chevrons point the way you read. */
+html[dir="rtl"] .chev,html[dir="rtl"] .flip-rtl{display:inline-block;transform:scaleX(-1)}
+html[dir="rtl"] .error{border-radius:8px 0 0 8px}
+/* Things that must stay left to right inside Hebrew: math, code, answers typed in English. */
+html[dir="rtl"] .ltr,html[dir="rtl"] code,html[dir="rtl"] kbd,html[dir="rtl"] .math{direction:ltr;unicode-bidi:isolate}
+/* Chat bubbles: each one follows its own text (a Hebrew UI can still show an English grammar lesson). */
+.log .msg,.log .bubble{unicode-bidi:plaintext}

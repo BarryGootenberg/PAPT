@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tutr Boss Fight</title>
 <script src="theme.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n/es.js"></script>
+<script src="i18n/he.js"></script>
+<script src="i18n.js"></script>
 <script src="profile.js"></script>
 <link rel="stylesheet" href="theme.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -61,7 +65,7 @@ h1{margin:0;font:400 clamp(44px,13vw,64px)/.95 var(--display);letter-spacing:.03
 section{display:flex;flex-direction:column;gap:16px}
 h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:balance}
 .bosses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.boss-card{display:flex;flex-direction:column;gap:6px;padding:0 0 12px;text-align:left;background:var(--panel);border:3px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.boss-card{display:flex;flex-direction:column;gap:6px;padding:0 0 12px;text-align:start;background:var(--panel);border:3px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .12s,box-shadow .12s}
 .boss-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 15%}
 .boss-card span{padding:0 12px}
 .boss-name{font:400 22px/1.1 var(--display);letter-spacing:.04em;padding-top:6px!important}
@@ -269,7 +273,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .hero{display:flex;align-items:center;gap:14px;padding:10px 12px;background:var(--panel);border:2px solid var(--line);border-radius:10px}
 .avatar{width:52px;height:52px;border-radius:50%;border:3px solid var(--accent);object-fit:cover;flex:none}
 .stat{display:flex;flex-direction:column;gap:4px}
-.stat.right{margin-left:auto;align-items:flex-end}
+.stat.right{margin-inline-start:auto;align-items:flex-end}
 .label{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .shields{display:flex;gap:9px;padding:3px 4px}
 .shields i{width:15px;height:15px;transform:rotate(45deg);background:var(--accent);border:2px solid var(--accent);border-radius:2px}
@@ -280,7 +284,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .prompt{margin:0;font:500 19px/1.4 var(--body);letter-spacing:0;text-wrap:pretty}
 .eq{margin:0;font:700 clamp(24px,7vw,30px)/1.2 var(--body);font-variant-numeric:tabular-nums;color:var(--accent)}
 .opts{display:grid;gap:10px}
-.opt{padding:12px 14px;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:8px;line-height:1.35}
+.opt{padding:12px 14px;text-align:start;background:var(--bg);border:2px solid var(--line);border-radius:8px;line-height:1.35}
 .opt:hover:not(:disabled){border-color:var(--accent)}
 .opt.out{opacity:.35;text-decoration:line-through}
 .opt:disabled{cursor:default}
@@ -290,7 +294,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .numform label{font-weight:700;font-size:20px}
 .numform input{flex:1;min-width:110px;padding:12px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:8px;font:700 20px/1 var(--body)}
 .numform .cta{font-size:20px;padding:12px 18px}
-.feedback{margin:0;padding:10px 12px;border-left:5px solid var(--line);background:var(--bg);border-radius:0 8px 8px 0}
+.feedback{margin:0;padding:10px 12px;border-inline-start:5px solid var(--line);background:var(--bg);border-radius:0 8px 8px 0}
 .feedback:empty{display:none}
 .feedback.good{border-color:var(--good)}
 .feedback.bad{border-color:var(--bad)}
@@ -300,11 +304,11 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .sticky::before{content:"";position:absolute;top:-9px;left:50%;width:74px;height:18px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08)}
 .sticky .sticky-tag{display:block;margin-bottom:4px;font:700 13px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#7a5a00}
 .sticky p{margin:0;white-space:pre-wrap}
-.sticky .sticky-he{margin-bottom:6px;font-size:20px;text-align:right}
+.sticky .sticky-he{margin-bottom:6px;font-size:20px;text-align:end}
 .sticky .sticky-he:not([hidden]) + p{font-size:15px;color:#5c4a12}
 .sticky .voice-btn{background:#2b2100;color:#fff1a8;border-color:#2b2100}
 .flag-btn{margin:8px 0 2px;padding:6px 12px;border:1px dashed currentColor;border-radius:999px;background:transparent;color:inherit;font:600 .85em/1.2 var(--body);opacity:.8;cursor:pointer}
-.sticky .flag-btn{color:#5c4a12;margin-left:6px}
+.sticky .flag-btn{color:#5c4a12;margin-inline-start:6px}
 .sticky[hidden]{display:none}
 .enter-tip{flex-basis:100%;margin:0;font-size:14px;color:var(--muted)}
 .voice-btn{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:10px 0 2px;padding:8px 14px;border:2px solid var(--accent);border-radius:999px;background:rgba(0,0,0,.35);color:var(--accent);font:700 .95em/1.2 var(--body);cursor:pointer}
@@ -353,7 +357,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .endline{margin:0;max-width:60ch}
 .score{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:14px 16px;background:var(--panel);border:2px solid var(--line);border-radius:10px;font-variant-numeric:tabular-nums}
 .score dt{color:var(--muted)}
-.score dd{margin:0;text-align:right;font-weight:700}
+.score dd{margin:0;text-align:end;font-weight:700}
 .score .total{padding-top:8px;border-top:2px solid var(--line);color:var(--ink);font-weight:700}
 </style>
 <section id="s-end" hidden>

@@ -75,7 +75,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .body p{margin:0 0 14px;font-size:17px;max-width:68ch}
 .facts{padding:16px 18px;background:var(--panel2);border:2px solid var(--c,var(--accent));border-radius:14px}
 .facts h3{margin:0 0 8px;font:400 24px/1 var(--display);letter-spacing:.05em;color:var(--c,var(--accent))}
-.facts ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.facts ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
 .related h3{margin:0 0 8px;font:400 22px/1 var(--display);letter-spacing:.05em}
 .related .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
@@ -91,8 +91,8 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .dict .w{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .dict .w b{font:400 26px/1 var(--display);letter-spacing:.04em}
 .dict .ipa{color:var(--muted);font-size:15px}
-.dict ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
-.dict .pos{color:var(--cyan);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.dict ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:4px}
+.dict .pos{color:var(--cyan);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-inline-end:6px}
 .dict .ex{display:block;color:var(--muted);font-style:italic;font-size:14px}
 .tile.lib::before{background:var(--c,var(--cyan))}
 .lib-loading{color:var(--muted);font-size:14px}
@@ -118,7 +118,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .dtabs .tab{padding:9px 14px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
 .dtabs .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .sl-list{display:flex;flex-direction:column;gap:10px}
-.sl{display:flex;flex-direction:column;gap:5px;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:12px}
+.sl{display:flex;flex-direction:column;gap:5px;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-inline-start:4px solid var(--cyan);border-radius:12px}
 .sl.avoid{border-left-color:var(--bad,#e5484d)}
 .sl .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .sl .term{font:700 20px/1.1 var(--display);letter-spacing:.02em}
@@ -152,7 +152,7 @@ body.wide-entry .entry{max-width:none}
   body.wide-entry .entry-head .ic{display:none}
   body.wide-entry .entry-head h2{font-size:30px}
   .sym-grid{grid-template-columns:repeat(auto-fill,minmax(222px,1fr));gap:8px}
-  body.wide-entry .wrap{padding-bottom:14px;padding-left:20px;padding-right:20px}
+  body.wide-entry .wrap{padding-bottom:14px;padding-inline-start:20px;padding-inline-end:20px}
   .sx-bar .sx-how{position:relative;flex:1 1 auto;padding:8px 14px}
   .sx-how[open] p{position:absolute;z-index:5;top:calc(100% + 6px);left:0;width:min(560px,80vw);margin:0;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px #000}
   .sym-grid .sym{display:grid;grid-template-columns:70px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px;row-gap:5px;padding:9px;align-items:center}
@@ -164,7 +164,7 @@ body.wide-entry .entry{max-width:none}
   .sym-grid .sym .alt{padding-top:4px;border-top:0;padding:0}
   .sx-bar{flex-wrap:nowrap}
 }
-.sym{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius-s,14px);color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .2s}
+.sym{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius-s,14px);color:var(--ink);font:inherit;text-align:start;cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .2s}
 .sym:hover,.sym:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 30px -16px var(--accent);outline:none}
 .sym:active{transform:translateY(-1px) scale(.98)}
 .sym .well{display:grid;place-items:center;height:86px;border-radius:12px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%),var(--bg2,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line))}
