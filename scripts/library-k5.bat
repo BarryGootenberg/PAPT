@@ -1,6 +1,11 @@
 @echo off
 rem PAPT: grades K-12 content on Cryptoranium, all at $0 (spec: claude/papt-child-profiles-spec.md).
-rem   1. Real readers and literature (Gutenberg, Standard Ebooks, NASA, plus any files in data\raw\readers)
+rem Only sources whose license allows AI use. CK-12 is never used.
+rem   1. Real readers and curriculum
+rem        automatic: OpenStax high school books, Open Up / Illustrative Math 6-8 + HS Algebra 1, Geometry, Algebra 2,
+rem                   Gutenberg, Standard Ebooks, NASA
+rem        manual drop folders in data\raw\readers: core-knowledge\grade-N (K-5), storyweaver\level-N (K-5),
+rem                   openscied\grade-6..8 (needs a free OpenSciEd registration to download)
 rem   2. Local simplifier (Ollama) for K-5 Science / Social Studies benchmarks the readers do not cover
 rem   3. Age tags for every library chunk (Ollama), so younger children only see what fits their age
 rem Every step is resumable: run it again and it continues where it stopped. Nothing in data\ is deleted.
@@ -19,7 +24,7 @@ where ollama >nul 2>nul || (echo  Ollama is not installed or not on PATH. Instal
 ollama list | findstr /i /c:"%PAPT_LOCAL_MODEL%" >nul || (echo  The model %PAPT_LOCAL_MODEL% is not in Ollama. Run:  ollama pull %PAPT_LOCAL_MODEL%   or set PAPT_LOCAL_MODEL to the name in "ollama list". & goto :stop)
 
 echo.
-echo [1/6] Real readers and literature: download + build
+echo [1/6] Readers and curriculum: download what is new + read the drop folders, then build
 %PY% scripts\ingest_readers.py fetch || goto :fail
 %PY% scripts\ingest_readers.py build || goto :fail
 echo [2/6] Local simplifier for uncovered K-5 benchmarks (up to 4 hours)

@@ -1,47 +1,417 @@
 {
-  "_about": "Real, pre-leveled readers and literature for PAPT (spec section 3, Step A). Each Gutenberg / Standard Ebooks entry is checked against the downloaded book's own title before it is kept, so a wrong id is skipped, never loaded. grades = [youngest, oldest] (0 = K). Add books by adding lines; run `python scripts/ingest_readers.py fetch` again and only new ones download. CK-12 is left out on purpose: its Terms of Use do not allow using its content with AI.",
+  "_about": "Real, pre-leveled readers and curriculum for PAPT, K-12 (spec section 3, Step A). Only sources whose license allows AI use are listed: public domain (Gutenberg, NASA), CC0 (Standard Ebooks), CC BY 4.0 (OpenStax books below, Open Up Resources / Illustrative Mathematics 6-8, OpenSciEd middle school, StoryWeaver) and CC BY-NC-SA (Core Knowledge, family use). CK-12 is not allowed. Each Gutenberg / Standard Ebooks entry is checked against the downloaded book's own title before it is kept. grades = [youngest, oldest] (0 = K). Add lines and run `python scripts/ingest_readers.py fetch` again: only new ones download.",
   "gutenberg": [
-    {"id": 19994, "title": "The Aesop for Children", "grades": [0, 3], "kind": "fable"},
-    {"id": 136, "title": "A Child's Garden of Verses", "grades": [0, 3], "kind": "poetry"},
-    {"id": 10607, "title": "The Real Mother Goose", "grades": [0, 2], "kind": "poetry"},
-    {"id": 2781, "title": "Just So Stories", "grades": [2, 5], "kind": "story"},
-    {"id": 55, "title": "The Wonderful Wizard of Oz", "grades": [3, 5], "kind": "novel"},
-    {"id": 11, "title": "Alice's Adventures in Wonderland", "grades": [3, 6], "kind": "novel"},
-    {"id": 289, "title": "The Wind in the Willows", "grades": [3, 6], "kind": "novel"},
-    {"id": 2591, "title": "Grimms' Fairy Tales", "grades": [3, 6], "kind": "story"},
-    {"id": 16, "title": "Peter Pan", "grades": [3, 6], "kind": "novel"},
-    {"id": 113, "title": "The Secret Garden", "grades": [4, 7], "kind": "novel"},
-    {"id": 271, "title": "Black Beauty", "grades": [4, 7], "kind": "novel"},
-    {"id": 236, "title": "The Jungle Book", "grades": [5, 8], "kind": "novel"},
-    {"id": 45, "title": "Anne of Green Gables", "grades": [6, 8], "kind": "novel"},
-    {"id": 120, "title": "Treasure Island", "grades": [6, 8], "kind": "novel"},
-    {"id": 74, "title": "The Adventures of Tom Sawyer", "grades": [6, 8], "kind": "novel"},
-    {"id": 215, "title": "The Call of the Wild", "grades": [6, 9], "kind": "novel"},
-    {"id": 514, "title": "Little Women", "grades": [6, 9], "kind": "novel"},
-    {"id": 46, "title": "A Christmas Carol", "grades": [6, 9], "kind": "novel"},
-    {"id": 1727, "title": "The Odyssey", "grades": [8, 12], "kind": "epic"},
-    {"id": 23, "title": "Narrative of the Life of Frederick Douglass", "grades": [8, 12], "kind": "memoir"},
-    {"id": 1513, "title": "Romeo and Juliet", "grades": [9, 12], "kind": "drama"},
-    {"id": 1522, "title": "Julius Caesar", "grades": [9, 12], "kind": "drama"},
-    {"id": 1524, "title": "Hamlet", "grades": [10, 12], "kind": "drama"},
-    {"id": 84, "title": "Frankenstein", "grades": [9, 12], "kind": "novel"},
-    {"id": 1342, "title": "Pride and Prejudice", "grades": [9, 12], "kind": "novel"},
-    {"id": 33, "title": "The Scarlet Letter", "grades": [10, 12], "kind": "novel"},
-    {"id": 73, "title": "The Red Badge of Courage", "grades": [9, 12], "kind": "novel"},
-    {"id": 64317, "title": "The Great Gatsby", "grades": [10, 12], "kind": "novel"},
-    {"id": 1322, "title": "Leaves of Grass", "grades": [10, 12], "kind": "poetry"},
-    {"id": 12242, "title": "Poems by Emily Dickinson", "grades": [8, 12], "kind": "poetry"},
-    {"id": 3026, "title": "North of Boston", "grades": [8, 12], "kind": "poetry"}
+    {
+      "id": 19994,
+      "title": "The Aesop for Children",
+      "grades": [
+        0,
+        3
+      ],
+      "kind": "fable"
+    },
+    {
+      "id": 136,
+      "title": "A Child's Garden of Verses",
+      "grades": [
+        0,
+        3
+      ],
+      "kind": "poetry"
+    },
+    {
+      "id": 10607,
+      "title": "The Real Mother Goose",
+      "grades": [
+        0,
+        2
+      ],
+      "kind": "poetry"
+    },
+    {
+      "id": 2781,
+      "title": "Just So Stories",
+      "grades": [
+        2,
+        5
+      ],
+      "kind": "story"
+    },
+    {
+      "id": 55,
+      "title": "The Wonderful Wizard of Oz",
+      "grades": [
+        3,
+        5
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 11,
+      "title": "Alice's Adventures in Wonderland",
+      "grades": [
+        3,
+        6
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 289,
+      "title": "The Wind in the Willows",
+      "grades": [
+        3,
+        6
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 2591,
+      "title": "Grimms' Fairy Tales",
+      "grades": [
+        3,
+        6
+      ],
+      "kind": "story"
+    },
+    {
+      "id": 16,
+      "title": "Peter Pan",
+      "grades": [
+        3,
+        6
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 113,
+      "title": "The Secret Garden",
+      "grades": [
+        4,
+        7
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 271,
+      "title": "Black Beauty",
+      "grades": [
+        4,
+        7
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 236,
+      "title": "The Jungle Book",
+      "grades": [
+        5,
+        8
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 45,
+      "title": "Anne of Green Gables",
+      "grades": [
+        6,
+        8
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 120,
+      "title": "Treasure Island",
+      "grades": [
+        6,
+        8
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 74,
+      "title": "The Adventures of Tom Sawyer",
+      "grades": [
+        6,
+        8
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 215,
+      "title": "The Call of the Wild",
+      "grades": [
+        6,
+        9
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 514,
+      "title": "Little Women",
+      "grades": [
+        6,
+        9
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 46,
+      "title": "A Christmas Carol",
+      "grades": [
+        6,
+        9
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 1727,
+      "title": "The Odyssey",
+      "grades": [
+        8,
+        12
+      ],
+      "kind": "epic"
+    },
+    {
+      "id": 23,
+      "title": "Narrative of the Life of Frederick Douglass",
+      "grades": [
+        8,
+        12
+      ],
+      "kind": "memoir"
+    },
+    {
+      "id": 1513,
+      "title": "Romeo and Juliet",
+      "grades": [
+        9,
+        12
+      ],
+      "kind": "drama"
+    },
+    {
+      "id": 1522,
+      "title": "Julius Caesar",
+      "grades": [
+        9,
+        12
+      ],
+      "kind": "drama"
+    },
+    {
+      "id": 1524,
+      "title": "Hamlet",
+      "grades": [
+        10,
+        12
+      ],
+      "kind": "drama"
+    },
+    {
+      "id": 84,
+      "title": "Frankenstein",
+      "grades": [
+        9,
+        12
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 1342,
+      "title": "Pride and Prejudice",
+      "grades": [
+        9,
+        12
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 33,
+      "title": "The Scarlet Letter",
+      "grades": [
+        10,
+        12
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 73,
+      "title": "The Red Badge of Courage",
+      "grades": [
+        9,
+        12
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 64317,
+      "title": "The Great Gatsby",
+      "grades": [
+        10,
+        12
+      ],
+      "kind": "novel"
+    },
+    {
+      "id": 1322,
+      "title": "Leaves of Grass",
+      "grades": [
+        10,
+        12
+      ],
+      "kind": "poetry"
+    },
+    {
+      "id": 12242,
+      "title": "Poems by Emily Dickinson",
+      "grades": [
+        8,
+        12
+      ],
+      "kind": "poetry"
+    },
+    {
+      "id": 3026,
+      "title": "North of Boston",
+      "grades": [
+        8,
+        12
+      ],
+      "kind": "poetry"
+    }
   ],
   "standard_ebooks": [
-    {"slug": "jack-london/white-fang", "title": "White Fang", "grades": [6, 9], "kind": "novel"},
-    {"slug": "jules-verne/twenty-thousand-leagues-under-the-sea/f-p-walter", "title": "Twenty Thousand Leagues Under the Sea", "grades": [6, 9], "kind": "novel"},
-    {"slug": "robert-louis-stevenson/the-strange-case-of-dr-jekyll-and-mr-hyde", "title": "The Strange Case of Dr. Jekyll and Mr. Hyde", "grades": [9, 12], "kind": "novel"}
+    {
+      "slug": "jack-london/white-fang",
+      "title": "White Fang",
+      "grades": [
+        6,
+        9
+      ],
+      "kind": "novel"
+    },
+    {
+      "slug": "jules-verne/twenty-thousand-leagues-under-the-sea/f-p-walter",
+      "title": "Twenty Thousand Leagues Under the Sea",
+      "grades": [
+        6,
+        9
+      ],
+      "kind": "novel"
+    },
+    {
+      "slug": "robert-louis-stevenson/the-strange-case-of-dr-jekyll-and-mr-hyde",
+      "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+      "grades": [
+        9,
+        12
+      ],
+      "kind": "novel"
+    }
   ],
+  "openstax": [
+    {
+      "repo": "osbooks-college-algebra-bundle",
+      "slug": "college-algebra-2e",
+      "subject": "math",
+      "grades": [
+        9,
+        12
+      ]
+    },
+    {
+      "repo": "osbooks-biology-bundle",
+      "slug": "biology-2e",
+      "subject": "science",
+      "grades": [
+        10,
+        12
+      ]
+    },
+    {
+      "repo": "osbooks-principles-economics-bundle",
+      "slug": "principles-economics-3e",
+      "subject": "social_studies",
+      "grades": [
+        11,
+        12
+      ]
+    }
+  ],
+  "_openstax_note": "Already in the first library build (ingest_curated_k12.py, not loaded twice): Prealgebra, Elementary and Intermediate Algebra, Precalculus, Statistics, Physics, Concepts of Biology, Biology for AP, Chemistry 2e, Astronomy, U.S. History, Life Liberty and the Pursuit of Happiness, World History 1-2, American Government, Python. OpenStax has no Geometry book, so Geometry comes from Open Up High School Math below.",
+  "open_up_math": {
+    "attribution": "Open Up Resources (openupresources.org), CC BY 4.0. IM 6-8 Math was originally developed by Open Up Resources and authored by Illustrative Mathematics.",
+    "courses": [
+      {
+        "id": "g6",
+        "name": "Grade 6 Math",
+        "base": "https://access.openupresources.org/curricula/our6-8math/en/grade-6/",
+        "grades": [
+          6,
+          6
+        ]
+      },
+      {
+        "id": "g7",
+        "name": "Grade 7 Math",
+        "base": "https://access.openupresources.org/curricula/our6-8math/en/grade-7/",
+        "grades": [
+          7,
+          7
+        ]
+      },
+      {
+        "id": "g8",
+        "name": "Grade 8 Math",
+        "base": "https://access.openupresources.org/curricula/our6-8math/en/grade-8/",
+        "grades": [
+          8,
+          8
+        ]
+      },
+      {
+        "id": "alg1",
+        "name": "Algebra 1",
+        "base": "https://access.openupresources.org/curricula/our-hs-math/en/aga/algebra-1/",
+        "grades": [
+          9,
+          9
+        ],
+        "attribution": "Open Up High School Math, Open Up Resources (openupresources.org), CC BY 4.0."
+      },
+      {
+        "id": "geo",
+        "name": "Geometry",
+        "base": "https://access.openupresources.org/curricula/our-hs-math/en/aga/geometry/",
+        "grades": [
+          9,
+          10
+        ],
+        "attribution": "Open Up High School Math, Open Up Resources (openupresources.org), CC BY 4.0."
+      },
+      {
+        "id": "alg2",
+        "name": "Algebra 2",
+        "base": "https://access.openupresources.org/curricula/our-hs-math/en/aga/algebra-2/",
+        "grades": [
+          10,
+          11
+        ],
+        "attribution": "Open Up High School Math, Open Up Resources (openupresources.org), CC BY 4.0."
+      }
+    ]
+  },
   "nasa": {
-    "sitemaps": ["https://spaceplace.nasa.gov/sitemap.xml", "https://climatekids.nasa.gov/sitemap.xml"],
+    "sitemaps": [
+      "https://spaceplace.nasa.gov/sitemap.xml",
+      "https://climatekids.nasa.gov/sitemap.xml"
+    ],
     "urls": [],
-    "grades": [1, 5],
+    "grades": [
+      1,
+      5
+    ],
     "max_pages": 400
   }
-}
+}

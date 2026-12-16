@@ -203,6 +203,48 @@ ok([k["code"] for k in L.jsonl_read(SL.KEPT)] == ["SC.2.E.7.1", "SS.1.A.2.1"], "
 R.cmd_build(A())
 ok(any(x["code"] == "SS.1.A.2.1" and x["score"] == 1.0 for x in L.jsonl_read(R.LINKS)), "simplified articles are built like readers, linked to their benchmark")
 
+# ------------------------------------------------------------------ automatic curriculum sources + the CK-12 block
+PAGES = {
+    "https://x.test/g6/index.html": '<a href="unit-1/index.html">Unit 1</a>',
+    "https://x.test/g6/unit-1/index.html": '<a href="lesson-1/index.html">L1</a> <a href="lesson-2/index.html">L2</a> <a href="lesson-2/teacher.html">T</a>',
+    "https://x.test/g6/unit-1/lesson-1/index.html": "<title>Tape Diagrams | Open Up</title><main><h1>Lesson 1</h1><p>" + "A tape diagram shows parts of a whole. " * 12
+                                                    + "</p><p>Open Up Resources licensed under Creative Commons.</p></main>",
+    "https://x.test/g6/unit-1/lesson-2/index.html": "<main><p>Too short.</p></main>",
+}
+real_fetch = R.fetch
+R.fetch = lambda url, **kw: PAGES[url] if url in PAGES else (_ for _ in ()).throw(RuntimeError("404 " + url))
+cfg = {"open_up_math": {"attribution": "Open Up Resources, CC BY 4.0", "courses": [{"id": "g6", "name": "Grade 6 Math", "base": "https://x.test/g6/", "grades": [6, 6]}]}}
+got = R.fetch_open_up_math(cfg, A(), set())
+ok(len(got) == 1 and got[0]["key"] == "open_up_math:g6:u1l1" and got[0]["grade_min"] == 6 and got[0]["license"] == "CC BY 4.0", "Open Up math: course -> unit -> lesson, teacher pages and empty lessons skipped")
+ok("Creative Commons" not in " ".join(got[0]["chunks"]) and got[0]["title"].startswith("Grade 6 Math, Unit 1, Lesson 1: Tape Diagrams"), "license boilerplate is left out of the lesson text")
+ok(R.fetch_open_up_math(cfg, A(), {"open_up_math:g6:u1l1"}) == [], "a lesson already fetched is not fetched again")
+R.fetch = real_fetch
+
+import ingest_curated_k12 as ck  # noqa: E402
+clones = []
+ck.sparse_clone = lambda repo: clones.append(repo) or Path("/nowhere")
+ck.openstax_book_docs = lambda d, slug, subj, g0, g1, ct: [{"doc_id": f"{slug}/m1", "title": "Supply and Demand (Principles of Economics 3e)", "topic": "Ch 3",
+                                                           "grade_min": g0, "grade_max": g1, "url": "https://openstax.org/details/books/" + slug,
+                                                           "license": "CC BY 4.0", "attribution": "OpenStax", "chunks": ["Demand is how much people want to buy."]}]
+ost = R.fetch_openstax({"openstax": [{"repo": "osbooks-principles-economics-bundle", "slug": "principles-economics-3e", "subject": "social_studies", "grades": [11, 12]},
+                                     {"repo": "osbooks-physics", "slug": "physics", "subject": "science", "grades": [9, 12]}]}, A(), set())
+ok(clones == ["osbooks-principles-economics-bundle"] and ost[0]["key"] == "openstax_hs:principles-economics-3e/m1" and ost[0]["subject"] == "social_studies",
+   "OpenStax: a new book is cloned; a book the first library already has (Physics) is not loaded twice")
+
+(R.DROP / "ck12" / "grade-4").mkdir(parents=True)
+(R.DROP / "ck12" / "source.json").write_text('{"license": "CC BY-NC 3.0"}')
+(R.DROP / "ck12" / "grade-4" / "x.txt").write_text("Plants need water to grow and live in soil.")
+ok(not any(d["source"] == "ck12" for d in R.fetch_drop_folders(A(), set())), "a CK-12 drop folder is refused")
+L.jsonl_append(R.DOCS, {"key": "x:1", "source": "web", "doc_id": "1", "title": "t", "subject": "science", "grade_min": 3, "grade_max": 3,
+                        "url": "https://www.ck12.org/c/biology", "license": "CC BY-NC", "chunks": ["Cells are small."]})
+before = json.loads(R.LEDGER.read_text())["next_id"]
+R.cmd_build(A())
+ok(json.loads(R.LEDGER.read_text())["next_id"] == before, "a CK-12 page that got into the document list is never built")
+(R.DROP / "openscied" / "grade-7").mkdir(parents=True)
+(R.DROP / "openscied" / "grade-7" / "reading.txt").write_text("Sound travels as a wave through air and water.")
+osd = [d for d in R.fetch_drop_folders(A(), set()) if d["source"] == "openscied"]
+ok(osd and osd[0]["license"] == "CC BY 4.0" and osd[0]["subject"] == "science" and osd[0]["grade_min"] == 7, "OpenSciEd readings come in through the drop folder as CC BY 4.0 science")
+
 # ------------------------------------------------------------------ the SQL really loads (SQLite = what D1 runs)
 import sqlite3  # noqa: E402
 db = sqlite3.connect(":memory:")
@@ -211,7 +253,7 @@ for name in ("k12_readers", "k12_suitability"):
         db.executescript((ik.OUT / f"{name}_parts" / m["file"]).read_text())
 n_chunks = db.execute("SELECT COUNT(*) FROM k12_chunks WHERE id >= 5000001").fetchone()[0]
 hit = db.execute("SELECT rowid FROM k12_chunks_fts WHERE k12_chunks_fts MATCH 'roots'").fetchall()
-ok(n_chunks == 4 and hit and db.execute("SELECT COUNT(*) FROM chunk_standards").fetchone()[0] >= 3 and db.execute("SELECT COUNT(*) FROM chunk_suitability").fetchone()[0] == 3,
+ok(n_chunks >= 4 and hit and db.execute("SELECT COUNT(*) FROM chunk_standards").fetchone()[0] >= 3 and db.execute("SELECT COUNT(*) FROM chunk_suitability").fetchone()[0] == 3,
    "every part loads into SQLite: chunks, word search, benchmark links and age tags")
 
 print(f"\n{passed} checks passed")

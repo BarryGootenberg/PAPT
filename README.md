@@ -76,9 +76,12 @@ under `kids/<id>/` in the data repo and under their own `student_id` in D1. Read
 
 ## K-12 content on the PC ($0): readers, simplifier, age tags
 Double-click `scripts\library-k5.bat` on Cryptoranium (needs Ollama with the local model; set `PAPT_LOCAL_MODEL` if its name differs).
-- `scripts/ingest_readers.py`: real readers and literature (Project Gutenberg, Standard Ebooks, NASA Space Place / Climate Kids,
-  plus Core Knowledge PDFs and StoryWeaver ePubs dropped in `data/raw/readers/<source>/grade-N/`), linked to Florida benchmarks.
-  CK-12 is not used: its Terms of Use forbid using its content with AI.
+- `scripts/ingest_readers.py`: real readers and curriculum, only from sources whose license allows AI use. Automatic: OpenStax
+  high school books (College Algebra, Biology 2e, Principles of Economics, on top of the first library's Precalculus, Physics,
+  Chemistry, U.S. History...), Open Up Resources math (Illustrative Math 6-8, HS Algebra 1, Geometry, Algebra 2; CC BY 4.0),
+  Project Gutenberg, Standard Ebooks, NASA Space Place / Climate Kids. Manual drop folders in `data/raw/readers/`: Core Knowledge
+  PDFs and StoryWeaver ePubs (K-5), OpenSciEd readings (6-8, free registration). All linked to Florida benchmarks.
+  CK-12 is never used (its Terms of Use forbid AI use): no fetcher, and a CK-12 folder or page is refused.
 - `scripts/simplify_local.py`: K-5 Science / Social Studies benchmarks still uncovered get a rewrite of Simple Wikipedia / OpenStax facts,
   kept only if it passes the reading-level, fact and age checks. `export` / `import` hand hard K-2 topics to Claude Max or Gemini.
 - `scripts/k12_suitability.py`: tags every chunk with the youngest band that may see it (or blocked). The relay hides chunks above the

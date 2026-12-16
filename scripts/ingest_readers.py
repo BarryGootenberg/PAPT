@@ -1,7 +1,8 @@
 """PAPT Step A: real, pre-leveled readers and literature for K-12 (spec: claude/papt-child-profiles-spec.md, section 3).
 No AI writes any of this text. It runs on the family PC (it needs the internet) and adds to the existing K-12 library.
 
-  python scripts/ingest_readers.py fetch        # Gutenberg + Standard Ebooks + NASA (readers_sources.json) + drop folders
+  python scripts/ingest_readers.py fetch        # automatic: Gutenberg, Standard Ebooks, OpenStax (high school), Open Up /
+                                                #   Illustrative Math 6-8, NASA; manual: the drop folders below
   python scripts/ingest_readers.py build        # NEW documents only -> chunks, R2 bundles, D1 SQL parts, standards map
   python scripts/ingest_readers.py upload-r2    # bundles -> R2 papt-knowledge (key readers/...)
   python scripts/ingest_readers.py upload-d1    # parts -> D1 papt-k12 (tables k12_chunks + k12_chunks_fts + chunk_standards)
@@ -11,13 +12,15 @@ No AI writes any of this text. It runs on the family PC (it needs the internet) 
 Drop folders (for sites that make you click "Download"): put the files here and run fetch again.
   data/raw/readers/core-knowledge/grade-2/<any>.pdf     Core Knowledge student readers (CKLA, CKHG, CK Science)
   data/raw/readers/storyweaver/level-1/<any>.epub      StoryWeaver stories (level 1-2 -> K-2 band, 3-4 -> 3-5 band)
+  data/raw/readers/openscied/grade-6/<any>.pdf         OpenSciEd middle school student readings (free registration to download)
   data/raw/readers/<anything>/source.json              any other source: {"source", "license", "attribution", "grades": [lo, hi], "subject"}
   Grade folders: grade-k, grade-1 ... grade-12 (or the grades in source.json). Files: .pdf (needs `pip install pypdf`), .epub, .txt, .html
 
 Append-only: chunk ids start at 5,000,001 and a document is built once (data/state/readers_ledger.json). Loaded parts and
 bundles are never rewritten, so a later run only sends what is new, and the existing library is never touched.
 Licenses travel with every chunk. NonCommercial (Core Knowledge, CC BY-NC-SA 3.0) is fine for family use; recheck
-before PAPT is sold. CK-12 is not used: its Terms of Use forbid using its content with AI.
+before PAPT is sold. Only sources whose license allows this use are read here; CK-12 is not one of them (its Terms of Use
+forbid using its content with AI), so there is no CK-12 fetcher and a ck12 drop folder is refused.
 """
 from __future__ import annotations
 
@@ -56,6 +59,12 @@ MAP_SCHEMA = """CREATE TABLE IF NOT EXISTS chunk_standards (chunk_id INTEGER NOT
 CREATE INDEX IF NOT EXISTS idx_cs_code ON chunk_standards(code);
 """
 SUBJECTS = {"ela", "science", "social_studies", "math"}
+# Sources whose terms forbid AI use. Never fetched, never built, even if a file or a doc line names them.
+NOT_ALLOWED = re.compile(r"ck-?12", re.I)
+
+
+def allowed(d: dict) -> bool:
+    return not any(NOT_ALLOWED.search(str(d.get(k) or "")) for k in ("key", "source", "url", "attribution", "license"))
 
 
 # ------------------------------------------------------------------------------------------------ fetching
@@ -222,6 +231,88 @@ def fetch_standard_ebooks(cfg, args, have) -> list[dict]:
     return out
 
 
+def fetch_openstax(cfg, args, have) -> list[dict]:
+    """High-school OpenStax books not in the first library build (same CNXML clone and parser as ingest_curated_k12.py).
+    Books the first build already loaded are skipped, so nothing is loaded twice."""
+    import ingest_curated_k12 as ck
+    already = {slug for _, slug, *_ in ck.OPENSTAX_BOOKS}
+    out = []
+    for e in cfg.get("openstax", []):
+        if e["slug"] in already:
+            continue
+        if any(k.startswith(f"openstax_hs:{e['slug']}/") for k in have):
+            continue
+        try:
+            repo_dir = ck.sparse_clone(e["repo"])
+            docs = ck.openstax_book_docs(repo_dir, e["slug"], e["subject"], e["grades"][0], e["grades"][1], args.chunk_tokens)
+        except Exception as err:   # git missing, repo renamed, book moved: skip this book, keep going
+            ik.log(f"openstax {e['slug']}: skipped ({err})")
+            continue
+        for d in docs:
+            out.append({"key": f"openstax_hs:{d['doc_id']}", "source": "openstax", "doc_id": d["doc_id"], "title": d["title"],
+                        "topic": d["topic"], "subject": e.get("subject_as", e["subject"]), "grade_min": d["grade_min"],
+                        "grade_max": d["grade_max"], "url": d["url"], "license": d["license"], "attribution": d["attribution"],
+                        "chunks": d["chunks"]})
+        ik.log(f"openstax {e['slug']}: {len(docs)} sections")
+    return out
+
+
+LINK = re.compile(r'href="([^"#?]+)"')
+
+
+def fetch_open_up_math(cfg, args, have) -> list[dict]:
+    """Open Up Resources math, CC BY 4.0: 6-8 Math (authored by Illustrative Mathematics) and Open Up HS Math (Algebra 1,
+    Geometry, Algebra 2). Walks course -> unit -> lesson and keeps the student lesson page (learning target, activities,
+    lesson summary, practice). Each lesson is fetched once; a later run only fetches lessons it has not seen."""
+    from urllib.parse import urljoin
+    c = cfg.get("open_up_math") or {}
+    out = []
+    for course in c.get("courses", []):
+        base = course["base"].rstrip("/") + "/"
+        g0, g1 = course["grades"]
+        try:
+            cpage = fetch(base + "index.html")
+        except RuntimeError as err:
+            ik.log(f"open up math {course['id']}: {err}")
+            continue
+        units = sorted({int(m) for m in re.findall(r"unit-(\d+)/index\.html", cpage)})
+        n_new = 0
+        for u in units:
+            uurl = f"{base}unit-{u}/index.html"
+            try:
+                upage = fetch(uurl)
+            except RuntimeError as err:
+                ik.log(f"open up math {course['id']} unit {u}: {err}")
+                continue
+            lessons: dict[int, str] = {}
+            for href in LINK.findall(upage):
+                m = re.search(r"lesson-(\d+)/([\w-]+\.html)$", href)
+                if m and not re.search(r"teacher|answer|key|assess", href, re.I):
+                    lessons.setdefault(int(m.group(1)), urljoin(uurl, href))
+            for n, url in sorted(lessons.items()):
+                key = f"open_up_math:{course['id']}:u{u}l{n}"
+                if key in have:
+                    continue
+                try:
+                    title, paras = html_paragraphs(fetch(url))
+                except RuntimeError as err:
+                    ik.log(f"open up math {key}: {err}")
+                    continue
+                paras = [p for p in paras if not re.search(r"open up resources|licensed under|creative commons|illustrative mathematics|"
+                                                           r"mathematics vision project", p, re.I)]
+                if sum(len(p.split()) for p in paras) < 60:
+                    continue
+                name = re.sub(r"\s*[|•].*$", "", title).strip() or f"Lesson {n}"
+                out.append({"key": key, "source": "open_up_math", "doc_id": f"{course['id']}/u{u}/l{n}",
+                            "title": f"{course['name']}, Unit {u}, Lesson {n}: {name}"[:200], "topic": f"{course['name']} Unit {u}",
+                            "subject": "math", "grade_min": g0, "grade_max": g1, "url": url, "license": course.get("license", "CC BY 4.0"),
+                            "attribution": course.get("attribution", c.get("attribution", "")),
+                            "chunks": ik.chunk_paragraphs(paras, args.chunk_tokens)})
+                n_new += 1
+        ik.log(f"open up math {course['name']}: {n_new} new lesson(s)")
+    return out
+
+
 def fetch_nasa(cfg, args, have) -> list[dict]:
     n = cfg.get("nasa") or {}
     urls = list(n.get("urls") or [])
@@ -256,6 +347,10 @@ def fetch_nasa(cfg, args, have) -> list[dict]:
 
 # ---------------------------------------------------------------------------------------------- drop folders
 SOURCE_DEFAULTS = {
+    # OpenSciEd asks for a free registration before its Google Drive downloads, so its student readings come in
+    # through the drop folder (data/raw/readers/openscied/grade-6 ... grade-8). Middle school units are CC BY 4.0.
+    "openscied": {"source": "openscied", "license": "CC BY 4.0", "subject": "science",
+                  "attribution": "OpenSciEd middle school science (openscied.org), CC BY 4.0."},
     "core-knowledge": {"source": "core_knowledge", "license": "CC BY-NC-SA 3.0",
                        "attribution": "This work is based on an original work of the Core Knowledge® Foundation made available "
                                       "through licensing under a Creative Commons Attribution-NonCommercial-ShareAlike 3.0 "
@@ -337,6 +432,9 @@ def fetch_drop_folders(args, have) -> list[dict]:
     if not DROP.exists():
         return out
     for folder in sorted(p for p in DROP.iterdir() if p.is_dir()):
+        if NOT_ALLOWED.search(folder.name):
+            ik.log(f"{folder.name}: CK-12 does not allow its content to be used with AI - skipped")
+            continue
         cfg = dict(SOURCE_DEFAULTS.get(folder.name, {}))
         side = folder / "source.json"
         if side.exists():
@@ -394,11 +492,15 @@ def cmd_fetch(args) -> int:
     new = []
     for step in (fetch_gutenberg, fetch_standard_ebooks):
         new += step(cfg, args, have)
+    if not args.skip_openstax:
+        new += fetch_openstax(cfg, args, have)
+    if not args.skip_math:
+        new += fetch_open_up_math(cfg, args, have)
     if not args.skip_nasa:
         new += fetch_nasa(cfg, args, have)
     new += fetch_drop_folders(args, have)
     for d in new:
-        if d["chunks"]:
+        if d["chunks"] and allowed(d):
             L.jsonl_append(DOCS, d)
     ik.log(f"fetch: {len(new)} new document(s); {len(have) + len(new)} in {DOCS}")
     return 0
@@ -450,7 +552,7 @@ class StandardsMap:
 # ------------------------------------------------------------------------------------------------- build
 def cmd_build(args, smap: StandardsMap | None = None) -> int:
     ledger = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"next_id": FIRST_ID, "docs": {}}
-    new_docs = [d for d in L.jsonl_read(DOCS) if d["key"] not in ledger["docs"] and d.get("chunks")]
+    new_docs = [d for d in L.jsonl_read(DOCS) if d["key"] not in ledger["docs"] and d.get("chunks") and allowed(d)]
     if not new_docs:
         ik.log("build: nothing new")
         return 0
@@ -546,6 +648,8 @@ def build_parser():
         p.add_argument("--chunk-tokens", type=int, default=400)
         p.add_argument("--max-chunks-per-book", type=int, default=150)
         p.add_argument("--skip-nasa", action="store_true")
+        p.add_argument("--skip-openstax", action="store_true")
+        p.add_argument("--skip-math", action="store_true", help="skip Open Up Resources / Illustrative Mathematics 6-8")
         p.add_argument("--part-writes", type=int, default=90_000)
         p.add_argument("--bundle-mb", type=float, default=8.0)
         p.add_argument("--k12-db", default=D1_DB)
