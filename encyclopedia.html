@@ -113,6 +113,35 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .soon{display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--panel2);border:2px dashed var(--c,var(--cyan));border-radius:14px}
 .soon b{font-size:22px}
 .dictbox{display:flex;gap:10px;flex-wrap:wrap}
+/* Dictionary tabs + Shortcuts & Slang */
+.dtabs{display:flex;gap:8px;flex-wrap:wrap}
+.dtabs .tab{padding:9px 14px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.dtabs .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sl-list{display:flex;flex-direction:column;gap:10px}
+.sl{display:flex;flex-direction:column;gap:5px;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:12px}
+.sl.avoid{border-left-color:var(--bad,#e5484d)}
+.sl .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sl .term{font:700 20px/1.1 var(--display);letter-spacing:.02em}
+.sl .mean{font-size:16px}
+.sl .use{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.sl .use.avoid{color:var(--bad,#e5484d);border-color:currentColor}
+.sl .use.work,.sl .use.any{color:var(--good,#30a46c);border-color:currentColor}
+.sl .note2{font-size:14px;color:var(--muted)}
+.sl .ex{font-size:14px;color:var(--muted)}
+.sl .ex b{color:var(--ink);font-weight:600}
+.sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sym{display:flex;flex-direction:column;gap:6px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.sym .ch{display:flex;align-items:center;gap:10px}
+.sym .big{font-size:34px;line-height:1;min-width:44px;text-align:center}
+.sym .nm{font-weight:600;font-size:14px}
+.sym .copy{margin-left:auto;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.sym .copy.done{border-color:var(--good,#30a46c);color:var(--good,#30a46c)}
+.keys{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.keys span{display:flex;gap:6px;align-items:baseline}
+.keys .os{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;border:1px solid var(--line);color:var(--muted);min-width:34px;text-align:center}
+.keys .os.mine{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.keys kbd{font:inherit;font-weight:600}
+.howto{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:2px dashed var(--line);border-radius:12px;font-size:14px}
 .dictbox input{flex:1 1 220px;min-width:0;padding:12px 14px;border:2px solid var(--line);border-radius:10px;font-size:17px}
 .source{font-size:13px;color:var(--muted)}
 </style>
@@ -145,6 +174,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
       </div>
       <div class="grid" id="discGrid"></div>
     </section>
+    <div class="sl-list" id="slangHit" hidden></div>
     <h2 id="entriesTitle" style="margin:0 0 12px;font-size:22px">📚 PAPT entries</h2>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>Nothing matches that yet. Try another word, or ask your tutor.</p>
@@ -163,6 +193,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 </div>
 
 <script src="encyclopedia.js"></script>
+<script src="shorthand-data.js"></script>
 <script src="discover.js"></script>
 <script src="voice.js"></script>
 <script>
@@ -345,7 +376,7 @@ function route() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (/^lib-\d+$/.test(id)) { openLibraryEntry(id.slice(4)); return; }
   if (id.startsWith('wiki/')) { openDiscovery(id.slice(5)); return; }
-  if (id === 'dictionary') { openDictionary(); return; }
+  if (id === 'dictionary' || id === 'slang' || id === 'symbols') { openDictionary(id); return; }
   const e = BY_ID[id];
   if (e) {
     addRecent(e.id);
@@ -664,9 +695,7 @@ function dictCard(entries) {
   d.append(w, ol);
   return d;
 }
-async function openDictionary() {
-  const art = openShell('var(--cyan)');
-  art.append(headOf('📖', 'Word tools', 'Dictionary'));
+async function dictWords(art) {
   document.title = 'Dictionary · PAPT Encyclopedia';
   const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = 'Checking the dictionary…';
   art.append(wait);
@@ -703,7 +732,132 @@ async function openDictionary() {
   input.focus();
 }
 
-$('q').addEventListener('input', () => { query = $('q').value; paintGrid(); scheduleLibrary(); });
+
+// ---------------------------------------------------------------- Dictionary tabs: Words | Slang & Shorthand | Symbols & Shortcuts
+const SH = window.PAPT_SHORTHAND;
+const IS_MAC = /Mac|iPhone|iPad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent);
+function openDictionary(tab) {
+  tab = tab === 'slang' || tab === 'symbols' ? tab : 'dictionary';
+  const art = openShell('var(--cyan)');
+  art.append(headOf('📖', 'Word tools', tab === 'slang' ? 'Slang & Shorthand' : tab === 'symbols' ? 'Symbols & Shortcuts' : 'Dictionary'));
+  const bar = document.createElement('div'); bar.className = 'dtabs'; bar.setAttribute('role', 'tablist');
+  [['dictionary', '📖 Words'], ['slang', '💬 Slang & Shorthand'], ['symbols', '⌨️ Symbols & Shortcuts']].forEach(([id, label]) => {
+    const a = document.createElement('a'); a.className = 'tab'; a.href = '#' + id; a.textContent = label;
+    a.setAttribute('role', 'tab'); a.setAttribute('aria-selected', String(id === tab));
+    bar.append(a);
+  });
+  art.append(bar);
+  if (tab === 'slang') slangPane(art);
+  else if (tab === 'symbols') symbolsPane(art);
+  else dictWords(art);
+}
+function slangCard(e) {
+  const c = document.createElement('div'); c.className = 'sl' + (e.use === 'avoid' ? ' avoid' : '');
+  const top = document.createElement('div'); top.className = 'top';
+  const t = document.createElement('span'); t.className = 'term'; t.textContent = e.term;
+  const m = document.createElement('span'); m.className = 'mean'; m.textContent = e.meaning;
+  const u = document.createElement('span'); u.className = 'use ' + e.use; u.textContent = SH.USE[e.use];
+  top.append(t, m, u); c.append(top);
+  if (e.note) { const n = document.createElement('span'); n.className = 'note2'; n.textContent = e.note; c.append(n); }
+  if (e.example || e.formal) {
+    const ex = document.createElement('span'); ex.className = 'ex';
+    if (e.example) { const b = document.createElement('b'); b.textContent = 'Text: '; ex.append(b, '“' + e.example + '”'); }
+    if (e.example && e.formal) ex.append('  →  ');
+    if (e.formal) { const b = document.createElement('b'); b.textContent = 'Formal: '; ex.append(b, e.formal); }
+    c.append(ex);
+  }
+  return c;
+}
+function slangPane(art) {
+  document.title = 'Slang & Shorthand · PAPT Encyclopedia';
+  const intro = document.createElement('p'); intro.className = 'note';
+  intro.textContent = SH.SLANG.length + ' texting, gaming and online terms: what they mean, the tone, and whether they are OK for school or work.';
+  const box = document.createElement('div'); box.className = 'dictbox';
+  const input = document.createElement('input'); input.type = 'search'; input.placeholder = 'Type brb, idk, no cap, /s…'; input.setAttribute('aria-label', 'Search slang and shorthand'); input.autocomplete = 'off';
+  box.append(input);
+  const chips = document.createElement('div'); chips.className = 'chips';
+  let cat = 'all';
+  const list = document.createElement('div'); list.className = 'sl-list'; list.setAttribute('aria-live', 'polite');
+  const paint = () => {
+    const found = SH.search(input.value, cat);
+    list.textContent = '';
+    if (!found.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Not in the list yet. Ask ' + (TUTOR || 'your tutor') + ' in the chat.'; list.append(p); return; }
+    found.forEach(e => list.append(slangCard(e)));
+  };
+  [['all', '✨ All']].concat(Object.entries(SH.CATS).map(([k, v]) => [k, v.icon + ' ' + v.name])).forEach(([k, label]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.setAttribute('aria-pressed', String(k === cat));
+    b.addEventListener('click', () => { cat = k; chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); paint(); });
+    chips.append(b);
+  });
+  input.addEventListener('input', paint);
+  art.append(intro, box, chips, list);
+  paint();
+  input.focus();
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {
+    const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.append(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    ta.remove(); return ok;
+  }
+}
+function keyLine(os, text, mine) {
+  const s = document.createElement('span');
+  const o = document.createElement('span'); o.className = 'os' + (mine ? ' mine' : ''); o.textContent = os;
+  const k = document.createElement('kbd'); k.textContent = text;
+  s.append(o, k); return s;
+}
+function symbolsPane(art) {
+  document.title = 'Symbols & Shortcuts · PAPT Encyclopedia';
+  const how = document.createElement('div'); how.className = 'howto';
+  const hw = document.createElement('span'); hw.textContent = '🪟 ' + SH.HOW_TO.win;
+  const hm = document.createElement('span'); hm.textContent = '🍎 ' + SH.HOW_TO.mac;
+  how.append(IS_MAC ? hm : hw, IS_MAC ? hw : hm);
+  const tip = document.createElement('p'); tip.className = 'note'; tip.textContent = 'Tap Copy, then paste it anywhere (Ctrl + V on Windows, Command + V on Mac).';
+  const out = document.createElement('div');
+  let group = '';
+  SH.SYMBOLS.forEach(sy => {
+    if (sy.group !== group) {
+      group = sy.group;
+      const h = document.createElement('h3'); h.textContent = group; h.style.margin = '14px 0 8px';
+      out.append(h, Object.assign(document.createElement('div'), { className: 'sym-grid' }));
+    }
+    const card = document.createElement('div'); card.className = 'sym';
+    const ch = document.createElement('div'); ch.className = 'ch';
+    const big = document.createElement('span'); big.className = 'big'; big.textContent = sy.char;
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = sy.name;
+    const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'copy'; cp.textContent = 'Copy';
+    cp.setAttribute('aria-label', 'Copy ' + sy.name);
+    cp.addEventListener('click', async () => {
+      const ok = await copyText(sy.char);
+      cp.textContent = ok ? '✓ Copied' : 'Select it'; cp.classList.toggle('done', ok);
+      if (!ok) { const r = document.createRange(); r.selectNodeContents(big); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+      setTimeout(() => { cp.textContent = 'Copy'; cp.classList.remove('done'); }, 1600);
+    });
+    ch.append(big, nm, cp);
+    const keys = document.createElement('div'); keys.className = 'keys';
+    const win = keyLine('Win', sy.win.alt || 'Win + . → Symbols', !IS_MAC);
+    const mac = keyLine('Mac', sy.mac.keys || 'Ctrl + Cmd + Space', IS_MAC);
+    const lines = IS_MAC ? [mac, win] : [win, mac];
+    keys.append(...lines);
+    if (sy.win.tip) { const t = document.createElement('span'); t.className = 'note'; t.style.fontSize = '12px'; t.textContent = sy.win.tip; keys.append(t); }
+    card.append(ch, keys);
+    out.lastChild.append(card);
+  });
+  art.append(how, tip, out);
+}
+// A slang match right on the main search ("brb" → card above the entries).
+function paintSlangHit(q) {
+  const box = $('slangHit'); box.textContent = '';
+  const n = String(q || '').trim().toLowerCase();
+  const hits = n ? SH.search(n).filter(e => e.term.toLowerCase().split(' / ').includes(n)) : [];
+  box.hidden = !hits.length;
+  hits.slice(0, 2).forEach(e => box.append(slangCard(e)));
+  if (hits.length) { const a = document.createElement('a'); a.className = 'ghost'; a.href = '#slang'; a.textContent = '💬 All slang & shorthand'; a.style.alignSelf = 'flex-start'; box.append(a); }
+}
+
+$('q').addEventListener('input', () => { query = $('q').value; paintGrid(); scheduleLibrary(); paintSlangHit(query); });
 $('random').addEventListener('click', () => {
   if (!query.trim() && filter === 'all' && Math.random() < 0.6) { location.hash = 'wiki/' + randomDiscovery(); return; }
   const pool = matches().length ? matches() : E;
