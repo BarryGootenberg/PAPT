@@ -64,6 +64,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .tile:hover{transform:translateY(-2px);border-color:var(--c,var(--accent))}
 .tile::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c,var(--accent))}
 .tile .ic{font-size:28px;line-height:1}
+.tile .new{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--c,var(--accent));color:#000}
 .tile h3{margin:0;font-size:17px;line-height:1.25}
 .tile p{margin:0;font-size:14px;color:var(--muted)}
 .tag{align-self:flex-start;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--accent)) 22%,transparent);color:var(--c,var(--accent));font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
@@ -246,8 +247,12 @@ kbd.cap.num{min-width:22px;padding:0 5px;background:linear-gradient(180deg,color
 const $ = id => document.getElementById(id);
 const E = (window.PAPT_ENCYCLOPEDIA || []).slice();
 const BY_ID = Object.fromEntries(E.map(e => [e.id, e]));
+// Entries carry an `added` date (YYYY-MM-DD). Anything added in the last 14 days gets a ✨ New badge and its own chip.
+const NEW_DAYS = 14;
+const isNew = e => !!e.added && (Date.now() - Date.parse(e.added + 'T00:00:00')) < NEW_DAYS * 864e5;
 const CLASSES = [
   { key: 'all', name: tx('All') },
+  { key: 'new', name: tx('✨ New') },
   { key: 'science', name: tx('Science'), c: '#5fe3a1' },
   { key: 'math', name: tx('Math'), c: '#f5c542' },
   { key: 'ela', name: tx('Language Arts'), c: '#ff8fd0' },
@@ -287,7 +292,7 @@ const TITLE_HAY = Object.fromEntries(E.map(e => [e.id, norm(e.title + ' ' + e.ho
 
 function matches() {
   const words = norm(query).split(/\s+/).filter(Boolean);
-  let list = E.filter(e => (filter === 'all' || e.cls === filter) && words.every(w => HAY[e.id].includes(w)));
+  let list = E.filter(e => (filter === 'all' || (filter === 'new' ? isNew(e) : e.cls === filter)) && words.every(w => HAY[e.id].includes(w)));
   if (words.length) { // title hits first
     const score = e => words.filter(w => TITLE_HAY[e.id].includes(w)).length;
     list = list.map((e, i) => [e, score(e), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]);
@@ -306,13 +311,14 @@ function tile(e) {
   const h = document.createElement('h3'); h.textContent = e.title;
   const p = document.createElement('p'); p.textContent = e.hook;
   a.append(ic, tag, h, p);
+  if (isNew(e)) { const nb = document.createElement('span'); nb.className = 'new'; nb.textContent = tx('New'); a.append(nb); }
   return a;
 }
 
 function paintChips() {
   const box = $('classes'); box.textContent = '';
   for (const c of CLASSES) {
-    const n = c.key === 'all' ? E.length : E.filter(e => e.cls === c.key).length;
+    const n = c.key === 'all' ? E.length : c.key === 'new' ? E.filter(isNew).length : E.filter(e => e.cls === c.key).length;
     if (!n) continue;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.dataset.key = c.key;

@@ -1,6 +1,8 @@
 // Spanish (neutral Latin American, "tú") phrase table: English text exactly as the pages show it -> translation. Made by hand; check with tests/i18n.test.mjs.
 // A phrase missing here shows in English. Plural phrases are keyed by their English "other" form.
 (window.PAPT_I18N_PHRASES = window.PAPT_I18N_PHRASES || {}).es = {
+ "New": "Nuevo",
+ "✨ New": "✨ Nuevo",
  "\"Play hint\" in the Boss Fight and \"Listen\" in the Encyclopedia read out loud with a natural, human-sounding voice from the relay (free: it stops itself before Google's free monthly allowance and never charges). If the device is offline or the month's allowance is used up, this device's own voice reads instead. Below, pick the most natural backup voice for each language. Hebrew (the Hebrew class, prayers and the parasha) is read by a young Israeli voice: pick a guy or a woman. This is saved on this device only.": "\"Pista en voz alta\" en Pelea de jefe y \"Escuchar\" en la Enciclopedia leen en voz alta con una voz natural, casi humana, desde el relay (gratis: se detiene antes del límite mensual gratuito de Google y nunca cobra). Si el dispositivo no tiene internet o ya se usó el límite del mes, lee la voz propia de este dispositivo. Abajo, elige la voz de respaldo más natural para cada idioma. El hebreo (la clase de hebreo, las oraciones y la parashá) lo lee una voz joven israelí: elige un chico o una mujer. Esto se guarda solo en este dispositivo.",
  "(Grand Boss)": "(Jefe supremo)",
  "(none)": "(ninguna)",

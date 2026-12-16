@@ -1,6 +1,8 @@
 // Hebrew (everyday modern Israeli, no nikud, said to a boy; parent screens in plural) phrase table: English text exactly as the pages show it -> translation. Made by hand; check with tests/i18n.test.mjs.
 // A phrase missing here shows in English. Plural phrases are keyed by their English "other" form.
 (window.PAPT_I18N_PHRASES = window.PAPT_I18N_PHRASES || {}).he = {
+ "New": "חדש",
+ "✨ New": "✨ חדש",
  "\"Play hint\" in the Boss Fight and \"Listen\" in the Encyclopedia read out loud with a natural, human-sounding voice from the relay (free: it stops itself before Google's free monthly allowance and never charges). If the device is offline or the month's allowance is used up, this device's own voice reads instead. Below, pick the most natural backup voice for each language. Hebrew (the Hebrew class, prayers and the parasha) is read by a young Israeli voice: pick a guy or a woman. This is saved on this device only.": "\"השמעת רמז\" בקרב הבוס ו\"להאזין\" באנציקלופדיה מקריאים בקול טבעי, כמעט אנושי, מהממסר (בחינם: הוא עוצר לפני המכסה החודשית החינמית של Google ולעולם לא גובה כסף). אם המכשיר לא מחובר לאינטרנט או שהמכסה של החודש נגמרה, הקול של המכשיר הזה מקריא במקום. למטה בוחרים את קול הגיבוי הכי טבעי לכל שפה. עברית (שיעור העברית, התפילות והפרשה) מוקראת בקול ישראלי צעיר: אפשר לבחור בחור או בחורה. ההגדרה נשמרת רק במכשיר הזה.",
  "(Grand Boss)": "(הבוס הגדול)",
  "(none)": "(אין)",
