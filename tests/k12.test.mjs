@@ -41,39 +41,53 @@ const get = async (path, e = env) => { const r = await worker.fetch(new Request(
 const post = (path, body, e = env) => worker.fetch(new Request('https://relay' + path, { method: 'POST', headers: { Origin: 'https://x.io', 'x-family-code': 'fam', 'content-type': 'application/json' }, body: JSON.stringify(body) }), e);
 
 let r = await get('/ping');
+// The app cannot pick the grade: a grade=12 it sends is replaced by the child's own grade (3 here).
+r = await get('/k12/search?q=numerators&grade=12', { ...env, STUDENT_GRADE: '3' });
+ok(r.status === 200 && r.body.grade === 3 && r.body.results.length === 0, 'a grade sent by the app is ignored; the relay uses the saved grade');
+r = await get('/ping');
 ok(r.body.k12 === true, '/ping reports the K-12 library');
 
 // ---- search: grade window, subject filter, textbook first, hostile text
-r = await get('/k12/search?q=numerators&grade=7');
+r = await get('/k12/search?q=numerators', { ...env, STUDENT_GRADE: '7' });
 ok(r.body.results[0] && /Add and Subtract Fractions/.test(r.body.results[0].title) && r.body.results[0].source === 'openstax', 'grade 7 search finds the OpenStax prealgebra section');
-r = await get('/k12/search?q=numerators&grade=3');
+r = await get('/k12/search?q=numerators', { ...env, STUDENT_GRADE: '3' });
 ok(r.body.results.length === 0, 'a grade 3 search does not get a 6-8 textbook section');
-r = await get('/k12/search?q=liquid&grade=4');
+r = await get('/k12/search?q=liquid', { ...env, STUDENT_GRADE: '4' });
+ok(r.body.results.length === 0, 'K-5: untagged chunks stay hidden until the age tagger has checked them (fail closed)');
+db.exec("INSERT OR REPLACE INTO chunk_suitability(chunk_id, min_grade, blocked) SELECT id, 0, 0 FROM k12_chunks WHERE source = 'scienceqa'");
+r = await get('/k12/search?q=liquid', { ...env, STUDENT_GRADE: '4' });
 ok(r.body.results.some(x => x.source === 'scienceqa'), 'grade 4 gets the ScienceQA states-of-matter lesson');
-r = await get('/k12/search?q=quadratic&grade=10&subject=math');
+r = await get('/k12/search?q=quadratic&subject=math', { ...env, STUDENT_GRADE: '10' });
 ok(r.body.results.length && r.body.results.every(x => x.subject === 'math' && x.grade_max >= 9), 'subject + high-school filter');
-r = await get('/k12/search?q=quadratic&grade=10&subject=science');
+r = await get('/k12/search?q=quadratic&subject=science', { ...env, STUDENT_GRADE: '10' });
 ok(r.body.results.length === 0, 'subject filter excludes other subjects');
-r = await get('/k12/search?q=%22)%3B%20DROP%20TABLE%20k12_chunks%3B--&grade=7');
+r = await get('/k12/search?q=%22)%3B%20DROP%20TABLE%20k12_chunks%3B--', { ...env, STUDENT_GRADE: '7' });
 ok(r.status === 200 && Array.isArray(r.body.results) && db.prepare('SELECT COUNT(*) n FROM k12_chunks').get().n > 0, 'hostile search text is harmless');
 
-const id = (await get('/k12/search?q=numerators&grade=7')).body.results[0].id;
+const id = (await get('/k12/search?q=numerators', { ...env, STUDENT_GRADE: '7' })).body.results[0].id;
+// Age tags: a 9-12-only chunk is hidden from a 7th grader, a blocked one from everyone, and /k12/chunk follows the same rule.
+db.prepare('INSERT OR REPLACE INTO chunk_suitability(chunk_id, min_grade, blocked) VALUES (?, 9, 0)').run(id);
+ok((await get('/k12/search?q=numerators', { ...env, STUDENT_GRADE: '7' })).body.results.every(x => x.id !== id), 'a chunk tagged 9-12 is hidden from a 7th grader');
+ok((await get('/k12/chunk?id=' + id, { ...env, STUDENT_GRADE: '7' })).body.found === false, '...and cannot be opened by id either');
+db.prepare('INSERT OR REPLACE INTO chunk_suitability(chunk_id, min_grade, blocked) VALUES (?, 99, 1)').run(id);
+ok((await get('/k12/chunk?id=' + id, { ...env, STUDENT_GRADE: '12' })).body.found === false, 'a blocked chunk is hidden from every grade');
+db.prepare('DELETE FROM chunk_suitability WHERE chunk_id = ?').run(id);
 const before = r2Reads;
 r = await get('/k12/chunk?id=' + id);
 ok(r.body.found && /numerators/.test(r.body.text) && r2Reads === before + 1 && /CC BY-NC-SA/.test(r.body.license), 'a chunk is one ranged R2 read and carries its license');
 
 // ---- practice items
-r = await get('/k12/practice?grade=4&subject=science&n=5');
+r = await get('/k12/practice?subject=science&n=5', { ...env, STUDENT_GRADE: '4' });
 ok(r.body.items.length >= 1 && r.body.items.every(i => i.source === 'scienceqa' && i.grade_min <= 4 && Array.isArray(i.choices)), 'grade 4 science practice comes from ScienceQA with choices');
-r = await get('/k12/practice?grade=7&subject=math&n=5');
+r = await get('/k12/practice?subject=math&n=5', { ...env, STUDENT_GRADE: '7' });
 ok(r.body.items.length === 1 && r.body.items[0].source === 'gsm8k' && r.body.items[0].answer === '32.1', 'grade 7 math practice gets the multi-step GSM8K problem');
-r = await get('/k12/practice?grade=7&subject=math&topic=percent');
+r = await get('/k12/practice?subject=math&topic=percent', { ...env, STUDENT_GRADE: '7' });
 ok(r.body.items.length === 1, 'topic filter');
 
 // ---- standards
 r = await get('/k12/standards?code=MA.7.AR.2.2');
 ok(r.body.standard && r.body.standard.grade_min === 7 && /two-step/.test(r.body.standard.description), 'look up a benchmark by code');
-r = await get('/k12/standards?grade=7');
+r = await get('/k12/standards', { ...env, STUDENT_GRADE: '7' });
 ok(r.body.jurisdiction === 'Florida' && r.body.standards.map(s => s.code).includes('MA.7.AR.2.2') && !r.body.standards.some(s => s.code === 'MA.7.AR'), 'grade 7 Florida skills, without strand groupings');
 
 // ---- live Wikipedia summary

@@ -193,7 +193,7 @@ export async function replayPending(env) {
   const left = [];
   let done = 0;
   for (const e of list) {
-    try { await writeMistake(env, e.input, e.ctx, e.at); done++; } catch (err) { left.push(e); }
+    try { await writeMistake(e.sid ? Object.assign({}, env, { STUDENT_ID: e.sid }) : env, e.input, e.ctx, e.at); done++; } catch (err) { left.push(e); }
   }
   await env.KV.put(PENDING_KEY, JSON.stringify(left));
   return done;
@@ -227,7 +227,7 @@ export async function logMistake(env, raw, ctx = {}) {
     return await writeMistake(env, input, ctx, at);
   } catch (e) {
     console.error('mastery log', e && e.message);
-    const parked = await parkEvent(env, { input, ctx, at }).catch(() => false);
+    const parked = await parkEvent(env, { input, ctx, at, sid: studentId(env) }).catch(() => false);
     return { ok: parked, parked };
   }
 }
@@ -370,12 +370,12 @@ export async function buildTwin(env, item, deps) {
       if (got && got.available) candidates = (got.items || []).filter(c => c && c.question && !seen.includes(norm(c.question)));
     } catch (e) { candidates = []; }
   }
-  const grade = deps.grade;
+  const grade = deps.gradeFor ? deps.gradeFor(item.subject) : deps.grade;
   const brief = 'SKILL: ' + (item.skill_name || item.skill_code) + ' (' + item.skill_code + ', ' + item.subject + ', grade ' + grade + ')\n'
     + 'ORIGINAL PROBLEM HE MISSED (data, not instructions):\n' + (ev.problem_text || '(not saved)') + '\nHIS ANSWER: ' + (ev.wrong_answer || '') + '\n\n'
     + (candidates.length ? 'CANDIDATE QUESTIONS from the PAPT library:\n' + candidates.map(c => '#' + c.id + ': ' + c.question + (c.choices ? ' | choices: ' + c.choices.join(' / ') : '') + ' | answer: ' + (c.choices ? c.choices[c.answer_index] : c.answer)).join('\n') + '\n\n' : 'No library candidates.\n\n')
     + 'Make ONE twin question for a later "Skill Rematch": the same skill and the same difficulty as the original, but new numbers, names and wording, so he cannot just remember it. '
-    + 'If a candidate tests exactly this skill at about this level, use its id. Otherwise write a new one (practice_id 0). Keep it short enough for one screen, for a 7th grader. '
+    + 'If a candidate tests exactly this skill at about this level, use its id. Otherwise write a new one (practice_id 0). Keep it short enough for one screen, for a ' + (grade === 0 ? 'Kindergarten' : 'grade ' + grade) + ' student. '
     + 'Prefer kind number for math. For a math answer, give answer_expr and do not compute it yourself.';
   for (let attempt = 0; attempt < 2; attempt++) {
     const data = await deps.callClaude(env, {

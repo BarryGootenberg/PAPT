@@ -23,6 +23,7 @@ import * as TTS from './tts.js';      // Natural read-aloud voice (Google Chirp 
 import * as KB from './knowledge.js';
 import * as K12 from './k12.js';
 import * as A from './atlas.js';      // World Atlas: fixed image list with a safety check, 🚩 hiding, "Did you get it?"
+import * as PF from './profiles.js';  // Child profiles: who is learning, their grade and subject Levels (KV "profiles")
 import * as M from './mastery.js';     // Mistake-to-Mastery: mistake log + Skill Rematch (D1 binding MDB)     // Curated K-12 library (OpenStax, ScienceQA, GSM8K, FineWeb-Edu), standards tree, live Wikipedia summaries // Dictionary + big encyclopedia (D1 binding KB, R2 binding ENC), loaded by scripts/ingest_knowledge.py
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
@@ -705,7 +706,12 @@ function ghHeaders(env) {
   return { 'Authorization': 'Bearer ' + env.GITHUB_TOKEN, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'papt-relay', 'content-type': 'application/json' };
 }
 
+// Each child's own files (state.json, sessions.csv, practice.json, digests/) live under their profile's prefix
+// (kids/<id>/; the first child keeps the top folder). The parent inbox, its archive and the arena sounds are shared.
+const HOUSEHOLD_FILE = /^(inbox\.json$|archive\/|sound-)/;
+const kidPath = (env, path) => (env && env.DATA_PREFIX && !HOUSEHOLD_FILE.test(path) ? env.DATA_PREFIX + path : path);
 async function ghGet(env, path) {
+  path = kidPath(env, path);
   const r = await fetch('https://api.github.com/repos/' + env.DATA_REPO + '/contents/' + path, { headers: ghHeaders(env) });
   if (r.status === 404) return { text: null, sha: null };
   if (!r.ok) throw new Fail(502, 'Could not read the data repo (GitHub said ' + r.status + '). Check the GitHub token and the DATA_REPO setting.');
@@ -714,6 +720,7 @@ async function ghGet(env, path) {
 }
 
 async function ghPut(env, path, text, sha, message) {
+  path = kidPath(env, path);
   const body = { message, content: toBase64(text) };
   if (sha) body.sha = sha;
   const r = await fetch('https://api.github.com/repos/' + env.DATA_REPO + '/contents/' + path, { method: 'PUT', headers: ghHeaders(env), body: JSON.stringify(body) });
@@ -876,31 +883,43 @@ function systemBlocks(state, env) {
   const grade = 'GRADE LEVEL (set by the parent): ' + gradeName(g) + '.' + (g !== 7 ? ' Wherever these rules say 7th grade or 7th grader, teach at this grade instead: its classes, its Florida standards, its reading level.' : '') + '\n';
   return [
     { type: 'text', text: TUTOR_RULES, cache_control: { type: 'ephemeral' } },
-    { type: 'text', text: profileBlock(state) + grade + area },
+    { type: 'text', text: profileBlock(state) + grade + PF.promptLine(env) + area },
   ];
 }
 
 // ---------------------------------------------------------------- grade level (Parent Center only)
 // The parent picks the grade on the Parent screen (parent password). It is kept in KV and wins over the
 // STUDENT_GRADE text setting, so library search, the skill list, quizzes and the tutor all follow it.
-const GRADE_KEY = 'setting:grade';
-const gradeName = g => (g === 0 ? 'Kindergarten' : g + (g === 1 ? 'st' : g === 2 ? 'nd' : g === 3 ? 'rd' : 'th') + ' grade');
-async function withGrade(env) {
+const gradeName = PF.gradeName;
+// Who is learning: the app sends only the profile id (x-profile-id). Grade, subject Levels, student id and data folder
+// all come from the saved profile here, on every request (relay/profiles.js). Without KV the old text settings stay.
+async function withProfile(env, request) {
   if (!env || !env.KV) return env;
   try {
-    const g = await env.KV.get(GRADE_KEY);
-    if (g != null && /^\d{1,2}$/.test(g) && Number(g) <= 12) return Object.assign({}, env, { STUDENT_GRADE: String(Number(g)) });
+    const store = await PF.load(env);
+    if (store) return PF.applyTo(env, store, request && request.headers.get('x-profile-id'));
   } catch (e) { /* the text setting or the default (7) stays */ }
   return env;
 }
+// The Parent screen's grade box changes the grade of the child who is picked on that device.
 async function routeGrade(request, env) {
-  if (request.method === 'GET') return { grade: K12.studentGrade(env), name: gradeName(K12.studentGrade(env)), canSave: Boolean(env.KV) };
+  if (request.method === 'GET') return { grade: K12.studentGrade(env), name: gradeName(K12.studentGrade(env)), canSave: Boolean(env.KV), profile: env.PROFILE ? PF.publicView(env.PROFILE) : null };
   if (!env.KV) throw new Fail(400, 'PARENT: saving the grade needs the KV binding in the relay.');
   const body = (await readJson(request)) || {};
   const g = parseInt(body.grade, 10);
   if (!Number.isInteger(g) || g < 0 || g > 12) throw new Fail(400, 'Pick a grade from Kindergarten to 12.');
-  await env.KV.put(GRADE_KEY, String(g));
+  await profileCall(env, 'POST', { action: 'update', id: (env.PROFILE && env.PROFILE.id) || 'main', grade: g });
   return { grade: g, name: gradeName(g), canSave: true };
+}
+// The app never chooses the grade: any grade it sends is replaced by this child's grade (or subject Level).
+function serverGrade(env, params) {
+  const p = new URLSearchParams(params);
+  p.set('grade', String(PF.gradeFor(env, p.get('subject'))));
+  return p;
+}
+async function profileCall(env, method, body) {
+  try { return await PF.parentRoute(env, method, body); }
+  catch (e) { if (e.status) throw new Fail(e.status, e.message); throw e; }
 }
 
 // ---------------------------------------------------------------- limits (need the optional KV binding)
@@ -1138,7 +1157,7 @@ async function routeQuiz(request, env) {
   if (!plan && !ms.length) throw new Fail(400, 'There are no weak spots saved yet. A parent can add school grades on the Parent screen.');
   await countMessage(env);
   const avoid = (Array.isArray(body.avoid) ? body.avoid : []).slice(-40).map(x => str(x, 110)).filter(Boolean);
-  const ask = 'Write ' + n + ' multiple-choice practice questions for a ' + gradeName(K12.studentGrade(env)) + ' student in Florida and save them with the save_quiz tool.\n' +
+  const ask = 'Write ' + n + ' multiple-choice practice questions for a ' + gradeName(K12.studentGrade(env)) + ' student in Florida and save them with the save_quiz tool.\n' + PF.promptLine(env) +
     'Aim them at this student\'s weak spots, weakest first, and at what is coming up. Spread them over the topics; do not ask about the same fact twice.\n' +
     'Difficulty: ' + diff + ' (easy = one idea, plain recall or a simple example; medium = apply the idea to a new example; hard = two steps, compare, or explain why).\n' +
     'Rules: each question tests understanding of the idea, not trivia and not the wording of a school assignment. Exactly one answer is clearly correct; check every fact and every calculation twice. ' +
@@ -1284,7 +1303,7 @@ async function routeState(request, env) {
 }
 
 // ---------------------------------------------------------------- Skill Rematch (relay/mastery.js)
-const masteryDeps = env => ({ callClaude, grade: K12.studentGrade(env), practice: (e, o) => K12.practice(e, Object.assign({ grade: K12.studentGrade(env) }, o)) });
+const masteryDeps = env => ({ callClaude, grade: K12.studentGrade(env), gradeFor: subj => PF.gradeFor(env, subj), practice: (e, o) => K12.practice(e, Object.assign({}, o, { grade: PF.gradeFor(env, o && o.subject) })) });
 // A rematch win: one FSRS review (Good first try, Hard after help) and a bonus hit on the weekly Raid Boss, in one save.
 // Hits that could not be saved (no data repo, a failed save) stay unused in D1 and land with the next win.
 async function applyMastered(env, m) {
@@ -1445,7 +1464,8 @@ async function notifyParent(env, kind, title, body, onceKey) {
       await env.KV.put('inbox-once:' + onceKey, '1', { expirationTtl: 21600 });
     }
     const at = new Date().toISOString();
-    const item = { id: newMsgId(at), at, kind: INBOX_KINDS[kind] ? kind : 'problem', title: str(title, 120), body: str(body, 600) };
+    const who = env.PROFILE && env.PROFILE_COUNT > 1 ? env.PROFILE.name + ': ' : '';
+    const item = { id: newMsgId(at), at, kind: INBOX_KINDS[kind] ? kind : 'problem', title: str(who + title, 120), body: str(body, 600) };
     await addToInbox(env, item, null, 'inbox: ' + kind);
     return true;
   } catch (e) { return false; }
@@ -1589,7 +1609,7 @@ async function routeParent(request, env, path) {
   const today = new Date().toISOString().slice(0, 10);
   if (path === '/parent/report' && request.method === 'POST') return saveReport(env, today);
   if (path === '/parent/report' && request.method === 'GET') {
-    const r = await fetch('https://api.github.com/repos/' + env.DATA_REPO + '/contents/digests', { headers: ghHeaders(env) });
+    const r = await fetch('https://api.github.com/repos/' + env.DATA_REPO + '/contents/' + kidPath(env, 'digests'), { headers: ghHeaders(env) });
     const weeks = r.ok ? (await r.json()).map(x => x.name).filter(n => /^\d{4}-W\d{2}\.md$/.test(n)).map(n => n.slice(0, -3)).sort().reverse() : [];
     const want = new URL(request.url).searchParams.get('week');
     const week = weeks.includes(want) ? want : weeks[0];
@@ -1655,7 +1675,11 @@ export default {
   async scheduled(event, env, ctx) {
     if (!dataOn(env) || !env.ANTHROPIC_API_KEY) return;
     const end = new Date((event && event.scheduledTime ? event.scheduledTime : Date.now()) - 6 * 3600 * 1000).toISOString().slice(0, 10);
-    ctx.waitUntil(saveReport(env, end).catch(() => {}));
+    // One report per child (each in their own folder); without KV, the single-student report as before.
+    const store = env.KV ? await PF.load(env).catch(() => null) : null;
+    const kids = store ? PF.active(store) : [];
+    if (!kids.length) { ctx.waitUntil(saveReport(env, end).catch(() => {})); return; }
+    ctx.waitUntil(Promise.all(kids.map(k => saveReport(PF.applyTo(env, store, k.id), end).catch(() => {}))));
   },
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
@@ -1673,10 +1697,11 @@ export default {
         throw new Fail(401, 'Wrong family code.');
       }
       if (wrongTries) await clearWrongCodes(env, ip);
-      env = await withGrade(env);
+      env = await withProfile(env, request);
       const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
       let out;
-      if (path === '/ping' && request.method === 'GET') out = { ok: true, data: dataOn(env), limits: Boolean(env.KV), model: env.MODEL || DEFAULT_MODEL, tts: Boolean(env.GOOGLE_TTS_KEY && env.TTS && env.KV), library: Boolean(env.KB && env.ENC), k12: Boolean(env.K12 && env.KR2), grade: K12.studentGrade(env), mastery: M.available(env) };
+      if (path === '/ping' && request.method === 'GET') out = { ok: true, data: dataOn(env), limits: Boolean(env.KV), model: env.MODEL || DEFAULT_MODEL, tts: Boolean(env.GOOGLE_TTS_KEY && env.TTS && env.KV), library: Boolean(env.KB && env.ENC), k12: Boolean(env.K12 && env.KR2), grade: K12.studentGrade(env), mastery: M.available(env), profile: env.PROFILE ? PF.publicView(env.PROFILE) : null, children: env.PROFILE_COUNT || 0 };
+      else if (path === '/profiles' && request.method === 'GET') out = { profiles: env.KV ? PF.active(await PF.load(env)).map(PF.publicView) : [], current: env.PROFILE ? env.PROFILE.id : null };
       else if (path === '/tts' && request.method === 'POST') return await routeTts(request, env, cors);
       else if (path === '/atlas/image' && request.method === 'GET') {
         const r = await A.image(env, new URL(request.url).searchParams, { callClaude, notifyParent });
@@ -1697,9 +1722,10 @@ export default {
       else if (path === '/voice-report' && request.method === 'POST') out = await routeVoiceReport(request, env);
       else if (path.startsWith('/mastery/')) out = await routeMastery(request, env, path);
       else if (path.startsWith('/parent/mastery/')) { await checkParent(request, env, ip); out = await routeParentMastery(request, env, path); }
+      else if (path === '/parent/profiles' && (request.method === 'GET' || request.method === 'POST')) { await checkParent(request, env, ip); out = await profileCall(env, request.method, request.method === 'POST' ? await readJson(request) : null); }
       else if (path === '/parent/grade' && (request.method === 'GET' || request.method === 'POST')) { await checkParent(request, env, ip); out = await routeGrade(request, env); }
       else if (path.startsWith('/parent/')) { await checkParent(request, env, ip); out = await routeParent(request, env, path); }
-      else if ((path.startsWith('/k12/') || path === '/wiki/summary' || path === '/wiki/more') && request.method === 'GET') { out = await K12.route(env, path, new URL(request.url).searchParams); if (out === null) throw new Fail(404, 'Not found.'); }
+      else if ((path.startsWith('/k12/') || path === '/wiki/summary' || path === '/wiki/more') && request.method === 'GET') { out = await K12.route(env, path, serverGrade(env, new URL(request.url).searchParams)); if (out === null) throw new Fail(404, 'Not found.'); }
       else if ((path === '/dict' || path.startsWith('/library/')) && request.method === 'GET') { out = await KB.route(env, path, new URL(request.url).searchParams); if (out === null) throw new Fail(404, 'Not found.'); }
       else if (path === '/sounds' && request.method === 'GET') out = await routeSounds(env, new URL(request.url).searchParams.get('have') || '');
       else throw new Fail(404, 'Not found.');

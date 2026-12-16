@@ -67,6 +67,24 @@ Optional: `python scripts/ingest_curated_k12.py vectorize` adds meaning-based se
 
 The Simple Wikipedia dump (`ingest_knowledge.py encyclopedia`) is now optional; live Wikipedia covers what the library doesn't.
 
+## Children (Who's learning?)
+One household, one family code. Children are added, changed and archived on the Parent screen (parent password), under Children.
+Each device picks its child once in "Who's learning?" (the parent password is needed to switch). The app only sends the child's id
+(`x-profile-id`); the relay looks up the grade (K-12) and any subject Level itself on every request (`relay/profiles.js`, KV key
+`profiles`). The first child was made from the old grade setting and keeps the existing files; every other child's progress lives
+under `kids/<id>/` in the data repo and under their own `student_id` in D1. Reading bands: K-2 = `1-2`, `3-5`, `6-8`, `9-12`.
+
+## K-12 content on the PC ($0): readers, simplifier, age tags
+Double-click `scripts\library-k5.bat` on Cryptoranium (needs Ollama with the local model; set `PAPT_LOCAL_MODEL` if its name differs).
+- `scripts/ingest_readers.py`: real readers and literature (Project Gutenberg, Standard Ebooks, NASA Space Place / Climate Kids,
+  plus Core Knowledge PDFs and StoryWeaver ePubs dropped in `data/raw/readers/<source>/grade-N/`), linked to Florida benchmarks.
+  CK-12 is not used: its Terms of Use forbid using its content with AI.
+- `scripts/simplify_local.py`: K-5 Science / Social Studies benchmarks still uncovered get a rewrite of Simple Wikipedia / OpenStax facts,
+  kept only if it passes the reading-level, fact and age checks. `export` / `import` hand hard K-2 topics to Claude Max or Gemini.
+- `scripts/k12_suitability.py`: tags every chunk with the youngest band that may see it (or blocked). The relay hides chunks above the
+  child's band, blocked chunks from everyone, and untagged chunks from K-5 until they are tagged. The Encyclopedia is not age-filtered.
+Tests: `tests/profiles.test.mjs`, `python tests/test_local_ai.py`.
+
 ## Big library (dictionary + encyclopedia)
 
 The Encyclopedia page searches a big library through the relay once its data is loaded. Until then it just shows the hand-written entries.

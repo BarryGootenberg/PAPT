@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650&display=swap" rel="stylesheet">
 <script src="theme.js"></script>
+<script src="profile.js"></script>
 <link rel="stylesheet" href="theme.css">
 <style>
 :root{
@@ -323,6 +324,19 @@ html[data-theme="blush"] .sky .grain{display:none}
 @media (min-width:1000px){.horizon{display:block}}
 @keyframes rise{from{opacity:0;transform:translateY(28px) scale(.985)}}
 @media (prefers-reduced-motion:reduce){.sky .au{animation:none}.fx-layer{display:none}}
+/* Who's learning: the chip on home, the picker and the parent's Children panel */
+.who-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border:2px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:600 14px/1.2 var(--body);cursor:pointer}
+.who-chip .av{font-size:20px;line-height:1}
+.who-chip small{color:var(--muted);font-weight:500}
+.kid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.kid{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;font:600 15px/1.2 var(--body)}
+.kid .av{font-size:40px;line-height:1}
+.kid small{color:var(--muted);font-weight:500}
+.kid[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+#whoDialog{max-width:520px}
+.kids-panel{display:flex;flex-direction:column;gap:12px;padding:12px;border:2px solid var(--line);border-radius:12px}
+.kids-panel .row{flex-wrap:wrap}
+.lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 </style>
 </head>
 <body>
@@ -423,16 +437,39 @@ html[data-theme="blush"] .sky .grain{display:none}
       <select id="r-weeks" hidden aria-label="Choose a week"></select>
     </form>
     <p class="error" id="r-error" role="alert"></p>
-    <div class="row" id="r-gradeBox" hidden>
-      <label>His grade level
-        <select id="r-grade" aria-label="Grade level">
-          <option value="0">Kindergarten</option><option value="1">1st grade</option><option value="2">2nd grade</option><option value="3">3rd grade</option>
-          <option value="4">4th grade</option><option value="5">5th grade</option><option value="6">6th grade</option><option value="7">7th grade</option>
-          <option value="8">8th grade</option><option value="9">9th grade</option><option value="10">10th grade</option><option value="11">11th grade</option><option value="12">12th grade</option>
-        </select>
-      </label>
-      <button class="ghost" type="button" id="r-gradeSave">Save grade</button>
-      <span class="muted" id="r-gradeMsg">Only the parent password can change this. The tutor, quizzes, skill list and library all follow it.</span>
+    <div class="kids-panel" id="r-kids" hidden>
+      <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Children</h3>
+        <label>Showing <select id="r-kidPick" aria-label="Which child the inbox, report and settings below are for"></select></label></div>
+      <div class="row" id="r-gradeBox">
+        <label>Grade
+          <select id="r-grade" aria-label="Grade level">
+            <option value="0">Kindergarten</option><option value="1">1st grade</option><option value="2">2nd grade</option><option value="3">3rd grade</option>
+            <option value="4">4th grade</option><option value="5">5th grade</option><option value="6">6th grade</option><option value="7">7th grade</option>
+            <option value="8">8th grade</option><option value="9">9th grade</option><option value="10">10th grade</option><option value="11">11th grade</option><option value="12">12th grade</option>
+          </select>
+        </label>
+        <label>Name <input id="r-kidName" maxlength="24" autocomplete="off"></label>
+        <label>Picture <select id="r-kidAvatar" aria-label="Picture"></select></label>
+        <button class="ghost" type="button" id="r-gradeSave">Save</button>
+      </div>
+      <details>
+        <summary>Subject Levels (optional)</summary>
+        <p class="muted" style="font-size:13px">Teach one subject at a different Level from the grade. Leave it on "Same as grade" otherwise.</p>
+        <div class="lv-grid" id="r-levels"></div>
+        <div class="row"><button class="ghost" type="button" id="r-levelsSave">Save Levels</button></div>
+      </details>
+      <span class="muted" id="r-gradeMsg">Only the parent password can change these. The tutor, quizzes, skill list and library all follow them.</span>
+      <details>
+        <summary>Add a child</summary>
+        <div class="row">
+          <label>Name <input id="r-newName" maxlength="24" autocomplete="off"></label>
+          <label>Grade <select id="r-newGrade" aria-label="Grade of the new child"></select></label>
+          <label>Picture <select id="r-newAvatar" aria-label="Picture of the new child"></select></label>
+          <button class="ghost" type="button" id="r-addKid">Add child</button>
+        </div>
+      </details>
+      <div class="row"><button class="ghost" type="button" id="r-archiveKid">Archive this child</button><span class="muted" style="font-size:13px">Archiving hides a child from the picker. Nothing is deleted, and you can bring them back.</span></div>
+      <div id="r-archived"></div>
     </div>
     <details id="r-auditBox" hidden>
       <summary>Skill Rematch check: latest twins and mistake tags</summary>
@@ -484,6 +521,7 @@ html[data-theme="blush"] .sky .grain{display:none}
           <span class="role">Built for every student. Tailored to you.</span>
         </div>
       </div>
+      <button class="who-chip" type="button" id="whoChip" hidden aria-label="Who's learning? Switch child"><span class="av" id="whoAv"></span><span id="whoName"></span><small id="whoGrade"></small></button>
     </header>
     <div class="rematch" id="rematchCard" hidden>
       <span class="rm-tag">⚔️ Skill Rematch</span>
@@ -617,6 +655,17 @@ html[data-theme="blush"] .sky .grain{display:none}
   </form>
 </dialog>
 
+<dialog id="whoDialog" aria-labelledby="whoTitle">
+  <form method="dialog" id="whoForm" style="display:flex;flex-direction:column;gap:12px">
+    <h2 id="whoTitle">Who's learning?</h2>
+    <div class="kid-grid" id="whoGrid"></div>
+    <label id="whoPassBox" hidden>Parent password <input id="whoPass" type="password" autocomplete="off" maxlength="200"></label>
+    <p class="muted" id="whoHelp" style="margin:0">Pick who's using PAPT on this device. A parent password is needed to switch.</p>
+    <p class="error" id="whoError" role="alert" hidden></p>
+    <div class="row"><button class="cta" type="submit" id="whoGo" disabled>Start</button><button class="ghost" type="button" id="whoCancel">Cancel</button></div>
+  </form>
+</dialog>
+
 <dialog id="pinDialog">
   <form method="dialog" id="pinForm" style="display:flex;flex-direction:column;gap:12px">
     <h2 id="pinTitle">Parent PIN</h2>
@@ -710,6 +759,15 @@ $('connectForm').addEventListener('submit', async e => {
 
 async function start() {
   server = await api('/ping');
+  // Who's learning: one child = that child, nothing to pick. More than one = this device picks once, with the parent password.
+  if (server.profile) {
+    try { whoList = (await api('/profiles')).profiles || []; } catch (e) { whoList = [server.profile]; }
+    const mine = whoList.find(p => p.id === PAPT_PROFILE.id);
+    if (!mine && whoList.length <= 1) PAPT_PROFILE.set(server.profile.id);
+    else if (!mine) { openWho(true); return; }
+    if (server.profile.id !== PAPT_PROFILE.id) server = await api('/ping');
+    paintWho(server.profile);
+  }
   if (server.data) {
     const got = await api('/state');
     state = got.state;
@@ -1353,6 +1411,7 @@ window.addEventListener('beforeunload', e => {
 // ---------------------------------------------------------------- boot
 // ---------------------------------------------------------------- weekly report (parent password kept in this page only)
 let parentSecret = '';
+let parentKid = '';             // the child the Parent screen is showing (the inbox is shared by all)
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function mdToHtml(md) {
   let html = '', list = false;
@@ -1367,7 +1426,7 @@ function mdToHtml(md) {
   return html + (list ? '</ul>' : '');
 }
 async function parentApi(path, method, body) {
-  const res = await fetch(store.relay + path, { method: method || 'GET', headers: Object.assign({ 'x-family-code': store.code, 'x-parent-secret': parentSecret }, body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
+  const res = await fetch(store.relay + path, { method: method || 'GET', headers: Object.assign({ 'x-family-code': store.code, 'x-parent-secret': parentSecret, 'x-profile-id': parentKid || PAPT_PROFILE.id }, body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
   const data = await res.json().catch(() => null);
   if (!res.ok) { const e = new Error((data && data.error) || ('Error ' + res.status)); e.status = res.status; throw e; }
   return data;
@@ -1506,7 +1565,7 @@ async function loadReport(week) {
     $('r-error').textContent = err.message;
   }
 }
-$('r-form').addEventListener('submit', e => { e.preventDefault(); parentSecret = $('r-secret').value; $('r-secret').value = ''; if (parentSecret) { loadReport(); loadGrade(); loadAudit(); } });
+$('r-form').addEventListener('submit', e => { e.preventDefault(); parentSecret = $('r-secret').value; $('r-secret').value = ''; if (parentSecret) { loadReport(); loadKids(); loadAudit(); } });
 // Grade level: shown and saved only with the parent password (the relay checks it too).
 async function loadAudit() {
   try {
@@ -1550,22 +1609,117 @@ $('r-msave').addEventListener('click', async () => {
   $('r-msettings').querySelectorAll('input').forEach(i => { settings[i.dataset.key] = parseInt(i.value, 10); });
   try { await parentApi('/parent/mastery/settings', 'POST', { settings }); $('r-mmsg').textContent = 'Saved.'; } catch (e) { $('r-mmsg').textContent = e.message; }
 });
-async function loadGrade() {
+// Children: grade, name, picture and subject Levels, changed only with the parent password (the relay checks it too).
+const GRADE_OPTS = [['0', 'Kindergarten']].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => [String(g), g + (g === 1 ? 'st' : g === 2 ? 'nd' : g === 3 ? 'rd' : 'th') + ' grade']));
+let kids = { profiles: [], avatars: [], subjects: [] };
+const fillSelect = (sel, opts, cur) => { sel.textContent = ''; for (const [v, t] of opts) { const o = document.createElement('option'); o.value = v; o.textContent = t; o.selected = String(cur) === v; sel.appendChild(o); } };
+async function loadKids() {
   try {
-    const g = await parentApi('/parent/grade');
-    $('r-grade').value = String(g.grade);
-    $('r-gradeSave').disabled = !g.canSave;
-    $('r-gradeBox').hidden = false;
-  } catch (err) { $('r-gradeBox').hidden = true; }
+    kids = await parentApi('/parent/profiles');
+    const live = kids.profiles.filter(p => !p.archived);
+    if (!live.some(p => p.id === parentKid)) parentKid = (live.find(p => p.id === PAPT_PROFILE.id) || live[0] || {}).id || '';
+    fillSelect($('r-kidPick'), live.map(p => [p.id, p.avatar + ' ' + p.name]), parentKid);
+    const k = live.find(p => p.id === parentKid);
+    if (k) {
+      $('r-grade').value = String(k.grade);
+      $('r-kidName').value = k.name;
+      fillSelect($('r-kidAvatar'), kids.avatars.map(a => [a, a]), k.avatar);
+      const box = $('r-levels'); box.textContent = '';
+      for (const sub of kids.subjects) {
+        const l = document.createElement('label'); l.textContent = sub.name + ' ';
+        const sel = document.createElement('select'); sel.dataset.subject = sub.key;
+        fillSelect(sel, [['', 'Same as grade']].concat(GRADE_OPTS.map(([v, t]) => [v, t.replace(' grade', '') + ' Level'])), k.levels[sub.key] == null ? '' : k.levels[sub.key]);
+        l.appendChild(sel); box.appendChild(l);
+      }
+    }
+    fillSelect($('r-newGrade'), GRADE_OPTS, '1');
+    fillSelect($('r-newAvatar'), kids.avatars.map(a => [a, a]), kids.avatars[live.length % kids.avatars.length]);
+    $('r-archiveKid').disabled = live.length < 2;
+    const gone = kids.profiles.filter(p => p.archived);
+    $('r-archived').innerHTML = gone.length ? '<p class="muted" style="font-size:13px;margin:0">Archived: ' + gone.map(p => esc(p.avatar + ' ' + p.name) + ' <button class="ghost" type="button" data-restore="' + esc(p.id) + '">Bring back</button>').join(' ') + '</p>' : '';
+    $('r-kids').hidden = false;
+  } catch (err) { $('r-kids').hidden = true; }
 }
-$('r-gradeSave').addEventListener('click', async () => {
-  $('r-gradeSave').disabled = true;
+async function kidChange(body, msg) {
   try {
-    const g = await parentApi('/parent/grade', 'POST', { grade: parseInt($('r-grade').value, 10) });
-    $('r-gradeMsg').textContent = 'Saved: ' + g.name + '. The tutor uses it from his next message.';
+    await parentApi('/parent/profiles', 'POST', body);
+    $('r-gradeMsg').textContent = msg;
+    await loadKids();
+    refreshWho();
   } catch (err) { $('r-gradeMsg').textContent = err.message; }
-  finally { $('r-gradeSave').disabled = false; }
+}
+$('r-kidPick').addEventListener('change', e => { parentKid = e.target.value; $('r-gradeMsg').textContent = ''; loadKids(); loadReport(); loadAudit(); });
+$('r-gradeSave').addEventListener('click', () => kidChange({ action: 'update', id: parentKid, grade: parseInt($('r-grade').value, 10), name: $('r-kidName').value, avatar: $('r-kidAvatar').value }, 'Saved. The tutor uses it from the next message.'));
+$('r-levelsSave').addEventListener('click', () => {
+  const levels = {};
+  $('r-levels').querySelectorAll('select').forEach(sel => { if (sel.value !== '') levels[sel.dataset.subject] = parseInt(sel.value, 10); });
+  kidChange({ action: 'update', id: parentKid, levels }, 'Levels saved.');
 });
+$('r-addKid').addEventListener('click', () => {
+  const name = $('r-newName').value.trim();
+  if (!name) { $('r-gradeMsg').textContent = 'Type the new child\'s name.'; return; }
+  $('r-newName').value = '';
+  kidChange({ action: 'add', name, grade: parseInt($('r-newGrade').value, 10), avatar: $('r-newAvatar').value }, name + ' was added. Pick them in "Who\'s learning?" on their device.');
+});
+$('r-archiveKid').addEventListener('click', () => {
+  const k = kids.profiles.find(p => p.id === parentKid);
+  if (k && confirm('Archive ' + k.name + '? Their progress is kept, and you can bring them back.')) kidChange({ action: 'archive', id: parentKid }, k.name + ' was archived.');
+});
+$('r-archived').addEventListener('click', e => { const id = e.target.dataset && e.target.dataset.restore; if (id) kidChange({ action: 'restore', id }, 'Brought back.'); });
+
+// ---------------------------------------------------------------- who's learning (home chip + picker)
+let whoList = [], whoChoice = '', whoMust = false;
+function paintWho(p) {
+  const show = p && whoList.length > 1;
+  $('whoChip').hidden = !show;
+  if (!p) return;
+  $('whoAv').textContent = p.avatar; $('whoName').textContent = p.name; $('whoGrade').textContent = p.grade === 0 ? 'K' : p.gradeName.replace(' grade', '');
+}
+async function refreshWho() {
+  try { const r = await api('/profiles'); whoList = r.profiles || []; paintWho(whoList.find(p => p.id === PAPT_PROFILE.id)); } catch (e) { /* keep the chip as it is */ }
+}
+// Opens the picker. must = true when the device has not picked a child yet (no Cancel).
+function openWho(must) {
+  whoMust = must; whoChoice = '';
+  const grid = $('whoGrid'); grid.textContent = '';
+  for (const p of whoList) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'kid'; b.dataset.id = p.id; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="av" aria-hidden="true">' + esc(p.avatar) + '</span>' + esc(p.name) + '<small>' + esc(p.gradeName) + '</small>';
+    grid.appendChild(b);
+  }
+  $('whoPass').value = ''; $('whoPassBox').hidden = true; $('whoGo').disabled = true;
+  $('whoError').hidden = true; $('whoCancel').hidden = must;
+  $('whoDialog').showModal();
+}
+$('whoGrid').addEventListener('click', e => {
+  const b = e.target.closest('.kid'); if (!b) return;
+  whoChoice = b.dataset.id;
+  $('whoGrid').querySelectorAll('.kid').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const same = whoChoice === PAPT_PROFILE.id;
+  $('whoPassBox').hidden = same; $('whoGo').disabled = false;
+  if (!same) $('whoPass').focus();
+});
+$('whoCancel').addEventListener('click', () => $('whoDialog').close());
+$('whoDialog').addEventListener('cancel', e => { if (whoMust) e.preventDefault(); });
+$('whoForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!whoChoice) return;
+  if (whoChoice === PAPT_PROFILE.id) { $('whoDialog').close(); return; }
+  $('whoError').hidden = true; $('whoGo').disabled = true;
+  try {
+    const res = await fetch(store.relay + '/parent/profiles', { headers: { 'x-family-code': store.code, 'x-parent-secret': $('whoPass').value } });
+    if (res.status === 401 || res.status === 429) throw new Error(((await res.json().catch(() => null)) || {}).error || 'Wrong parent password.');
+    if (!res.ok) throw new Error('Could not check the password. Try again.');
+    PAPT_PROFILE.set(whoChoice);
+    // This device's saved copies belong to the child who was here before.
+    try { localStorage.removeItem(FOCUS_KEY); } catch (err) { /* nothing saved */ }
+    delete store.state; save();
+    location.reload();
+  } catch (err) { $('whoError').textContent = err.message; $('whoError').hidden = false; $('whoGo').disabled = false; }
+});
+$('whoChip').addEventListener('click', () => openWho(false));
+
 $('r-weeks').addEventListener('change', e => loadReport(e.target.value));
 $('r-make').addEventListener('click', async () => {
   $('r-make').disabled = true; $('r-make').textContent = 'Making the report...';

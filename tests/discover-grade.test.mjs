@@ -70,5 +70,6 @@ const sw = readFileSync(new URL('sw.js', root), 'utf8');
 ok(ency.includes('id="dictBtn"') && ency.includes('Coming soon!') && ency.includes("'/dict?word=water'"), 'Dictionary button says Coming soon until words are loaded');
 ok(ency.includes('<script src="discover.js"></script>') && ency.includes("'/wiki/more?topic='"), 'Encyclopedia shows daily discoveries');
 ok((home.match(/data-soon="ai"/g) || []).length === 2 && home.includes('id="soonDialog"'), 'Build with AI buttons open the coming-soon note');
-ok(home.includes('id="r-gradeBox" hidden') && home.includes("parentApi('/parent/grade'"), 'grade setting lives behind the parent password');
+ok(home.includes('id="r-kids" hidden') && home.includes("parentApi('/parent/profiles'") && home.includes('id="r-gradeBox"'), 'grade setting lives in the Children panel behind the parent password');
+ok(home.includes('<script src="profile.js"></script>') && home.includes('id="whoDialog"') && home.includes("'x-parent-secret': $('whoPass').value"), "Who's learning picker asks for the parent password");
 ok(sw.includes("'discover.js'"), 'discover.js is in the offline copy');

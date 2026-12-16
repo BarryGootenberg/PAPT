@@ -14,7 +14,7 @@
 
 import { ftsQuery } from './knowledge.js';
 
-export const BANDS = ['K-5', '6-8', '9-12'];
+export const BANDS = ['K-5', '6-8', '9-12'];   // bands of the first library build; new reader bundles use 1-2 / 3-5 / 6-8 / 9-12 (grade_min/grade_max decide either way)
 export const SUBJECTS = ['math', 'science', 'ela', 'social_studies', 'us_history', 'world_history', 'civics', 'computer_science'];
 const SOURCE_RANK = "(CASE c.source WHEN 'openstax' THEN 0 WHEN 'scienceqa' THEN 0.5 ELSE 1.5 END)";   // textbooks first, web last
 const BGE = '@cf/baai/bge-small-en-v1.5';
@@ -29,6 +29,20 @@ export const jurisdiction = env => String((env && env.STANDARDS_JURISDICTION) ||
 const missingTable = e => /no such table/i.test(String(e && e.message || e));
 const bandOf = g => (g <= 5 ? 'K-5' : g <= 8 ? '6-8' : '9-12');
 
+// Age suitability (scripts/k12_suitability.py tags every chunk on the family PC): the youngest grade that may see a
+// chunk, or blocked for everyone (household block-list). Untagged chunks are shown from 6th grade up, as before the
+// tags existed, and hidden from K-5 children until they are tagged (fail closed). The Encyclopedia page uses
+// /library and /wiki, which are not filtered by age.
+const SUIT_SQL = 'CREATE TABLE IF NOT EXISTS chunk_suitability (chunk_id INTEGER PRIMARY KEY, min_grade INTEGER NOT NULL, blocked INTEGER NOT NULL DEFAULT 0, reasons TEXT, model TEXT, tagged_at TEXT)';
+export const UNTAGGED_FROM_GRADE = 6;
+let suitReady = null;
+async function ensureSuitability(env) {
+  if (suitReady === env.K12) return;
+  try { await env.K12.prepare(SUIT_SQL).all(); suitReady = env.K12; } catch (e) { /* read-only or busy: the join below still needs the table */ }
+}
+const SUIT_JOIN = ' LEFT JOIN chunk_suitability s ON s.chunk_id = c.id';
+const suitCond = g => ' AND ((s.chunk_id IS NULL AND ' + Number(g) + ' >= ' + UNTAGGED_FROM_GRADE + ') OR (s.blocked = 0 AND s.min_grade <= ' + Number(g) + '))';
+
 async function guarded(fn) {
   try { return await fn(); }
   catch (e) { if (missingTable(e)) return { available: false }; throw e; }
@@ -41,13 +55,14 @@ export async function search(env, q, opts = {}) {
   const subject = SUBJECTS.includes(opts.subject) ? opts.subject : '';
   const limit = Math.max(1, Math.min(20, Number(opts.limit) || 6));
   const cols = 'c.id, c.source, c.title, c.topic, c.subject, c.grade_band, c.grade_min, c.grade_max, c.url, c.license, c.attribution, c.snippet, c.r2_key, c.r2_offset, c.r2_length';
-  const window = ' AND c.grade_min <= ?2 AND c.grade_max >= ?3' + (subject ? ' AND c.subject = ?4' : '');
+  const window = ' AND c.grade_min <= ?2 AND c.grade_max >= ?3' + (subject ? ' AND c.subject = ?4' : '') + suitCond(grade);
   const binds = [grade + spread, grade - spread].concat(subject ? [subject] : []);
   return guarded(async () => {
+    await ensureSuitability(env);
     let lexical = [];
     const match = ftsQuery(q);
     if (match) {
-      const sql = 'SELECT ' + cols + ' FROM k12_chunks_fts f JOIN k12_chunks c ON c.id = f.rowid WHERE k12_chunks_fts MATCH ?1' + window
+      const sql = 'SELECT ' + cols + ' FROM k12_chunks_fts f JOIN k12_chunks c ON c.id = f.rowid' + SUIT_JOIN + ' WHERE k12_chunks_fts MATCH ?1' + window
         + ' ORDER BY bm25(k12_chunks_fts, 6.0, 3.0, 1.0) + ' + SOURCE_RANK + ' LIMIT ' + (limit * 2);
       lexical = (await env.K12.prepare(sql).bind(match, ...binds).all()).results || [];
     }
@@ -59,7 +74,7 @@ export async function search(env, q, opts = {}) {
         const ids = (hits.matches || []).map(m => Number(m.id)).filter(Number.isInteger).slice(0, 40);
         if (ids.length) {
           const marks = ids.map((_, i) => '?' + (i + binds.length + 1)).join(',');
-          const sql = 'SELECT ' + cols + ' FROM k12_chunks c WHERE 1=1' + window.replace(/\?(\d)/g, (_, d) => '?' + (Number(d) - 1)) + ' AND c.id IN (' + marks + ')';
+          const sql = 'SELECT ' + cols + ' FROM k12_chunks c' + SUIT_JOIN + ' WHERE 1=1' + window.replace(/\?(\d)/g, (_, d) => '?' + (Number(d) - 1)) + ' AND c.id IN (' + marks + ')';
           const rows = (await env.K12.prepare(sql).bind(...binds, ...ids).all()).results || [];
           const byId = new Map(rows.map(r => [r.id, r]));
           semantic = ids.map(id => byId.get(id)).filter(Boolean);
@@ -85,7 +100,8 @@ export async function chunk(env, id) {
   const n = Number(id);
   if (!Number.isInteger(n) || n < 1) return { available: true, found: false };
   return guarded(async () => {
-    const r = await env.K12.prepare('SELECT id, r2_key, r2_offset, r2_length FROM k12_chunks WHERE id = ?1').bind(n).first();
+    await ensureSuitability(env);
+    const r = await env.K12.prepare('SELECT c.id, c.r2_key, c.r2_offset, c.r2_length FROM k12_chunks c' + SUIT_JOIN + ' WHERE c.id = ?1' + suitCond(studentGrade(env))).bind(n).first();
     const body = r && await chunkText(env, r);
     return body ? { available: true, found: true, ...body } : { available: true, found: false };
   });
