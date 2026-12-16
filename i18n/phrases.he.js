@@ -982,5 +982,12 @@
  "🟡 Medium · real fight": "🟡 בינוני · קרב אמיתי",
  "🟢 Easy · warm up": "🟢 קל · חימום",
  "🤖 Learn how to build with AI": "🤖 ללמוד לבנות עם AI",
- "🪟 How do Alt codes work?": "🪟 איך עובדים קודי Alt?"
+ "🪟 How do Alt codes work?": "🪟 איך עובדים קודי Alt?",
+ "Build your starting squad: pick {n} guys and {n} girls. The other fighters unlock one a day: pick the one you want next, then do {min} minutes of real work that day (tutor or Boss Fight). Guys {m}/{n} · Girls {f}/{n}": "תבנה את הצוות הפותח שלך: תבחר {n} בנים ו-{n} בנות. שאר הלוחמים נפתחים אחד ביום: תבחר את מי שאתה רוצה הבא, ותעשה באותו יום {min} דקות של עבודה אמיתית (מורה או קרב בוס). בנים {m}/{n} · בנות {f}/{n}",
+ "Every fighter is unlocked. Legend.": "כל הלוחמים פתוחים. אגדה.",
+ "Lock in my squad": "לנעול את הצוות",
+ "Next unlock: {name}. Today: {mins} of {min} minutes of real work.": "הבא בתור: {name}. היום: {mins} מתוך {min} דקות של עבודה אמיתית.",
+ "Tap a locked fighter to pick who you unlock next. {min} minutes of real work today unlocks them ({left} to go).": "תלחץ על לוחם נעול כדי לבחור את מי תפתח הבא. {min} דקות של עבודה אמיתית היום פותחות אותו (נשארו {left}).",
+ "You unlocked a fighter today. Come back tomorrow for the next one ({left} to go).": "פתחת לוחם היום. תחזור מחר בשביל הבא (נשארו {left}).",
+ "🔓 Unlocked: {names}! Pick who you want next.": "🔓 נפתח: {names}! תבחר את מי אתה רוצה הבא.",
 };

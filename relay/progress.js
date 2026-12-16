@@ -99,13 +99,69 @@ export function titlesFor(arena, level) {
 }
 export const framesFor = level => FRAMES.filter(f => level >= f.level).map(f => f.id);
 
-export function blankArena() {
-  return { fights: 0, wins: 0, questions: 0, firsts: 0, finals: {}, heroWins: {}, days: [], raid: null, raidsBeaten: 0, badges: {}, card: null, seen: [] };
+// Fighter unlocks. A new profile starts with 8 male + 8 female fighters the student picks on first launch. After that,
+// one more fighter (the one the student chose as "next") unlocks on any day with DAILY_WORK_MIN minutes of real work
+// (tutor sessions + Boss Fight time), at most one a day, so the whole roster takes about two weeks.
+// roster.mode: 'all' = every fighter open (his original profile keeps all 30), 'starter' = the unlock path.
+export const MALE_IDS = FIGHTER_IDS.slice(0, 15);
+export const FEMALE_IDS = FIGHTER_IDS.slice(15);
+export const STARTER_EACH = 8;
+export const DAILY_WORK_MIN = 20;
+export function blankRoster(grandfathered) {
+  return grandfathered ? { mode: 'all' } : { mode: 'starter', unlocked: [], next: null, last: null, work: null };
+}
+export function rosterOf(arena) {
+  const r = arena && arena.roster;
+  if (!r || r.mode !== 'starter') return { mode: 'all', unlocked: FIGHTER_IDS.slice(), next: null, last: null, work: null, needsStarters: false };
+  const unlocked = (Array.isArray(r.unlocked) ? r.unlocked : []).filter(id => FIGHTER_IDS.includes(id));
+  const next = FIGHTER_IDS.includes(r.next) && !unlocked.includes(r.next) ? r.next : null;
+  const work = r.work && DAY.test(String(r.work.date || '')) ? { date: r.work.date, mins: Math.max(0, Math.min(1440, Number(r.work.mins) || 0)) } : null;
+  return { mode: 'starter', unlocked, next, last: DAY.test(String(r.last || '')) ? r.last : null, work, needsStarters: unlocked.length === 0 };
+}
+export const isUnlocked = (arena, id) => rosterOf(arena).unlocked.includes(id);
+// First launch: exactly 8 male and 8 female fighters, only while nothing is unlocked yet.
+export function pickStarters(arenaIn, ids) {
+  const arena = normal(arenaIn), r = rosterOf(arena);
+  if (r.mode !== 'starter' || !r.needsStarters) return { arena, ok: false };
+  const set = [...new Set(Array.isArray(ids) ? ids : [])];
+  const m = set.filter(id => MALE_IDS.includes(id)), f = set.filter(id => FEMALE_IDS.includes(id));
+  if (m.length !== STARTER_EACH || f.length !== STARTER_EACH || set.length !== STARTER_EACH * 2) return { arena, ok: false };
+  arena.roster = Object.assign({}, arena.roster, { unlocked: m.concat(f) });
+  return { arena, ok: true };
+}
+// The fighter the student is working toward next. Any locked fighter can be picked.
+export function pickNext(arenaIn, id) {
+  const arena = normal(arenaIn), r = rosterOf(arena);
+  if (r.mode !== 'starter' || r.needsStarters || !FIGHTER_IDS.includes(id) || r.unlocked.includes(id)) return { arena, ok: false };
+  arena.roster = Object.assign({}, arena.roster, { next: id });
+  const out = maybeUnlock(arena, (r.work && r.work.date) || null);   // today's work may already be enough
+  return { arena: out.arena, ok: true, unlocked: out.unlocked };
+}
+function maybeUnlock(arena, date) {
+  const r = rosterOf(arena);
+  if (r.mode !== 'starter' || !date || !r.next || r.last === date || !r.work || r.work.date !== date || r.work.mins < DAILY_WORK_MIN) return { arena, unlocked: null };
+  const id = r.next;
+  arena.roster = Object.assign({}, arena.roster, { unlocked: r.unlocked.concat([id]), next: null, last: date });
+  return { arena, unlocked: id };
+}
+// Minutes of work on a day (tutor session or fight). Returns the fighter that unlocked because of it, if any.
+export function addWork(arenaIn, date, mins) {
+  const arena = normal(arenaIn), r = rosterOf(arena);
+  if (r.mode !== 'starter' || !DAY.test(String(date || ''))) return { arena, unlocked: null };
+  const add = Math.max(0, Math.min(240, Number(mins) || 0));
+  const before = r.work && r.work.date === date ? r.work.mins : 0;
+  arena.roster = Object.assign({}, arena.roster, { work: { date, mins: Math.min(1440, before + add) } });
+  return maybeUnlock(arena, date);
+}
+
+export function blankArena(grandfathered = true) {   // false only for a new child (starter path)
+  return { fights: 0, wins: 0, questions: 0, firsts: 0, finals: {}, heroWins: {}, days: [], raid: null, raidsBeaten: 0, badges: {}, card: null, seen: [], roster: blankRoster(grandfathered) };
 }
 function normal(arena) {
-  const a = Object.assign(blankArena(), arena && typeof arena === 'object' ? JSON.parse(JSON.stringify(arena)) : {});
+  const a = Object.assign(blankArena(true), arena && typeof arena === 'object' ? JSON.parse(JSON.stringify(arena)) : {});
   for (const k of ['finals', 'heroWins', 'badges']) if (!a[k] || typeof a[k] !== 'object' || Array.isArray(a[k])) a[k] = {};
   for (const k of ['days', 'seen']) if (!Array.isArray(a[k])) a[k] = [];
+  if (!a.roster || typeof a.roster !== 'object') a.roster = blankRoster(true);   // a record from before unlocks: keep every fighter open
   return a;
 }
 
@@ -192,7 +248,7 @@ export function cleanCard(raw, arena, level) {
   const titles = titlesFor(arena, level), frames = framesFor(level);
   const motto = String(r.motto || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
   return {
-    hero: FIGHTER_IDS.includes(r.hero) ? r.hero : 'volt',
+    hero: (() => { const open = rosterOf(arena).unlocked; return open.includes(r.hero) ? r.hero : open[0] || 'volt'; })(),
     title: titles.includes(r.title) ? r.title : titles[titles.length - 1] || 'Rookie',
     frame: frames.includes(r.frame) ? r.frame : frames[frames.length - 1],
     motto,

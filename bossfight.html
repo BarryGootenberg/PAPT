@@ -119,6 +119,11 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 
   <div class="step" data-step="hero" hidden>
     <h2 id="h-hero" data-tx>Choose your fighter</h2>
+    <div class="roster-box" id="rosterBox" hidden>
+      <p class="roster-note" id="rosterNote"></p>
+      <div class="roster-bar" id="rosterBarWrap" hidden><span id="rosterBar"></span></div>
+      <button class="cta" type="button" id="rosterGo" hidden data-tx>Lock in my squad</button>
+    </div>
     <div class="heroes" id="heroes" role="radiogroup" aria-labelledby="h-hero"></div>
   </div>
 
@@ -381,6 +386,16 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .hero-card img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 10%}
 .hero-card span{padding:4px 2px 6px;text-align:center;font:400 15px/1.1 var(--display);letter-spacing:.04em}
 .hero-card[aria-checked="true"]{border-color:var(--accent);box-shadow:4px 4px 0 var(--accent);transform:translate(-2px,-2px)}
+.hero-card{position:relative}
+.hero-card.locked img{filter:grayscale(1) brightness(.45)}
+.hero-card.locked::after{content:"🔒";position:absolute;inset-block-start:6px;inset-inline-end:6px;font-size:18px;line-height:1}
+.hero-card.next{border-color:var(--warn,#f5c542);border-style:dashed}
+.hero-card.next::after{content:"⏳"}
+.hero-card.pick{border-color:var(--good,#3ddc84);box-shadow:0 0 0 3px color-mix(in srgb,var(--good,#3ddc84) 40%,transparent)}
+.roster-box{display:grid;gap:8px;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.roster-note{margin:0;font-size:15px;line-height:1.35}
+.roster-bar{height:10px;border-radius:999px;background:var(--panel2,var(--line));overflow:hidden}
+.roster-bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
 .bosses{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
 .boss-card{position:relative}
 .boss-card img{aspect-ratio:3/4;object-position:50% 10%}
@@ -1285,11 +1300,13 @@ let syncing = false;
 async function syncXp() {
   const app = appStore();
   const add = pendingXp(), fights = pendingFights(), card = pendingCard();
-  if (!syncing && (add || fights.length || card) && app.relay && app.code) {
+  if (!syncing && (add || fights.length || card || pendingRoster()) && app.relay && app.code) {
     syncing = true;
     try {
       const body = { add, fights };
       if (card) body.card = card;
+      const rop = pendingRoster();
+      if (rop) body.roster = rop;
       const res = await fetch(app.relay + '/arena', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': app.code }, body: JSON.stringify(body) });
       if (res.status === 404) {                 // an older relay without /arena: send the XP the old way, keep the fights for later
         const got = await sendPendingXp(app.relay, app.code);
@@ -1301,6 +1318,8 @@ async function syncXp() {
           const sent = new Set(fights.map(f => f.id));
           setPendingFights(pendingFights().filter(f => !sent.has(f.id)));
           if (card && JSON.stringify(pendingCard()) === JSON.stringify(card)) try { localStorage.removeItem(CARD_PENDING_KEY); } catch (e) { /* sent again next time */ }
+          if (body.roster && JSON.stringify(pendingRoster()) === JSON.stringify(body.roster)) setPendingRoster(null);
+          if (Array.isArray(out.unlocked) && out.unlocked.length) unlockedToast(out.unlocked);
           if (out.state) app.state = out.state;
           else if (out.data === false) { const st = app.state || {}; st.arenaXp = (st.arenaXp || 0) + add; app.state = st; setPendingFights(fights.concat(pendingFights())); }   // no data repo: this device keeps the record
         }
@@ -1313,6 +1332,79 @@ async function syncXp() {
   paintRaid();
   paintTiers();
   paintReviewChip();
+  paintRoster();
+}
+
+// ---------------------------------------------------------------- fighter unlocks (relay/progress.js)
+// A new child picks 8 guys + 8 girls on first launch, then picks the next fighter to work toward. A day with
+// DAILY_WORK_MIN minutes of real work (tutor + fights) unlocks it, one a day. His original profile keeps all 30.
+// Roster picks not sent yet wait on this device in ROSTER_PENDING_KEY, like fights.
+const ROSTER_PENDING_KEY = 'papt-roster-pending-v1';
+function pendingRoster() { try { const v = JSON.parse(localStorage.getItem(ROSTER_PENDING_KEY) || 'null'); return v && typeof v === 'object' ? v : null; } catch (e) { return null; } }
+function setPendingRoster(v) { try { if (v) localStorage.setItem(ROSTER_PENDING_KEY, JSON.stringify(v)); else localStorage.removeItem(ROSTER_PENDING_KEY); } catch (e) { /* kept for this visit only */ } }
+let starterPicks = [];
+function arenaWithRoster() {
+  let a = arenaNow();
+  if (!PG || !a) return a;
+  for (const f of pendingFights()) if (f && f.secs) a = PG.addWork(a, f.date, Math.round(f.secs / 60)).arena;
+  const op = pendingRoster();
+  if (op && Array.isArray(op.starters)) a = PG.pickStarters(a, op.starters).arena;
+  if (op && typeof op.next === 'string') a = PG.pickNext(a, op.next).arena;
+  return a;
+}
+function rosterNow() { return PG ? PG.rosterOf(arenaWithRoster()) : { mode: 'all', unlocked: FIGHTERS.map(f => f[0]), needsStarters: false }; }
+function paintRoster() {
+  const r = rosterNow(), box = $('rosterBox'), note = $('rosterNote');
+  const cards = document.querySelectorAll('.hero-card');
+  if (r.mode === 'all') { box.hidden = true; cards.forEach(c => c.classList.remove('locked', 'next', 'pick')); return; }
+  box.hidden = false;
+  if (r.needsStarters) {
+    const m = starterPicks.filter(id => PG.MALE_IDS.includes(id)).length, f = starterPicks.length - m;
+    note.textContent = tx('Build your starting squad: pick {n} guys and {n} girls. The other fighters unlock one a day: pick the one you want next, then do {min} minutes of real work that day (tutor or Boss Fight). Guys {m}/{n} · Girls {f}/{n}', { n: PG.STARTER_EACH, min: PG.DAILY_WORK_MIN, m, f });
+    $('rosterBarWrap').hidden = true;
+    $('rosterGo').hidden = false;
+    $('rosterGo').disabled = !(m === PG.STARTER_EACH && f === PG.STARTER_EACH);
+    cards.forEach(c => { c.classList.remove('locked', 'next'); c.classList.toggle('pick', starterPicks.includes(c.dataset.hero)); c.setAttribute('aria-checked', String(starterPicks.includes(c.dataset.hero))); });
+    return;
+  }
+  $('rosterGo').hidden = true;
+  cards.forEach(c => { const id = c.dataset.hero; c.classList.remove('pick'); c.classList.toggle('locked', !r.unlocked.includes(id)); c.classList.toggle('next', id === r.next); });
+  if (!r.unlocked.includes(heroKey)) chooseHero(r.unlocked[0]);
+  const left = FIGHTERS.length - r.unlocked.length, today = localDay();
+  const mins = r.work && r.work.date === today ? r.work.mins : 0;
+  $('rosterBarWrap').hidden = !r.next;
+  if (!left) note.textContent = tx('Every fighter is unlocked. Legend.');
+  else if (r.last === today) note.textContent = tx('You unlocked a fighter today. Come back tomorrow for the next one ({left} to go).', { left });
+  else if (!r.next) note.textContent = tx('Tap a locked fighter to pick who you unlock next. {min} minutes of real work today unlocks them ({left} to go).', { min: PG.DAILY_WORK_MIN, left });
+  else note.textContent = tx('Next unlock: {name}. Today: {mins} of {min} minutes of real work.', { name: BOSSES[r.next].name, mins: Math.min(mins, PG.DAILY_WORK_MIN), min: PG.DAILY_WORK_MIN });
+  $('rosterBar').style.width = Math.min(100, mins / PG.DAILY_WORK_MIN * 100) + '%';
+}
+function heroTap(id) {
+  const r = rosterNow();
+  if (r.mode === 'all') return chooseHero(id);
+  if (r.needsStarters) {
+    const male = PG.MALE_IDS.includes(id), same = starterPicks.filter(x => PG.MALE_IDS.includes(x) === male);
+    if (starterPicks.includes(id)) starterPicks = starterPicks.filter(x => x !== id);
+    else if (same.length < PG.STARTER_EACH) starterPicks = starterPicks.concat([id]);
+    return paintRoster();
+  }
+  if (r.unlocked.includes(id)) return chooseHero(id);
+  setPendingRoster(Object.assign({}, pendingRoster() || {}, { next: id }));
+  paintRoster();
+  syncXp();
+}
+$('rosterGo').addEventListener('click', () => {
+  if (!PG || starterPicks.length !== PG.STARTER_EACH * 2) return;
+  setPendingRoster({ starters: starterPicks.slice() });
+  chooseHero(starterPicks[0]);
+  starterPicks = [];
+  paintRoster();
+  syncXp();
+});
+function unlockedToast(ids) {
+  const names = ids.map(id => (BOSSES[id] && BOSSES[id].name) || id).join(', ');
+  const n = $('rosterNote');
+  if (n) n.textContent = tx('🔓 Unlocked: {names}! Pick who you want next.', { names });
 }
 
 function paintRaid() {
@@ -1409,7 +1501,7 @@ function makeCard(cls, key, id, parts) {
 }
 for (const [id] of FIGHTERS) {
   const c = makeCard('hero-card', 'hero', id, [['', BOSSES[id].name]]);
-  c.addEventListener('click', () => chooseHero(id));
+  c.addEventListener('click', () => heroTap(id));
   $('heroes').appendChild(c);
 }
 for (const id of FIGHTERS.map(f => f[0])) {
@@ -1701,7 +1793,7 @@ function startFight(custom) {
   const n = Array.isArray(custom) ? custom.length : fightLen + hits - 1, shields = shieldsFor(n) + ft.shields;
   const tier = TIERS[diffKey];
   st = null;                                            // a new fight uses the difficulty picked now
-  st = { diff: diffKey, rounds: Array.isArray(custom) ? custom : buildRounds(subject, n, diffOf(), ft.id === 'rookie' ? Infinity : n - hits), xpFirst: tier.first, xpClear: tier.clear, total: n, finalHits: hits, tier: ft.id, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
+  st = { started: Date.now(), diff: diffKey, rounds: Array.isArray(custom) ? custom : buildRounds(subject, n, diffOf(), ft.id === 'rookie' ? Infinity : n - hits), xpFirst: tier.first, xpClear: tier.clear, total: n, finalHits: hits, tier: ft.id, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
   saveFight();
   const pre = new Image(); pre.src = finalBoss().face;
   paintBattle(false);
@@ -2000,7 +2092,8 @@ function endFight() {
   const xpBefore = sharedXp(appStore().state);
   const before = arenaNow();
   const rec = { id: 'f-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), date: localDay(), subject, hero: heroKey, boss: bossKey, tier: ftier.id,
-    total: st.total, firsts: st.firsts, clears: st.clears, shieldsLeft: st.shields, won: st.won };
+    total: st.total, firsts: st.firsts, clears: st.clears, shieldsLeft: st.shields, won: st.won,
+    secs: st.started ? Math.max(0, Math.min(7200, Math.round((Date.now() - st.started) / 1000))) : 0 };
   if (st.log && st.log.length) rec.log = st.log.slice(0, 130);
   if (subject === 'review' && st.rr) rec.review = Object.entries(st.rr).map(([code, rating]) => ({ code, rating }));
   let pred = null;
@@ -2177,6 +2270,8 @@ function paintReady() {
 }
 function showStep(i) {
   const list = STEPS();
+  const heroAt = list.indexOf('hero');   // a new child locks in a starting squad before going past the fighter step
+  if (heroAt >= 0 && i > heroAt && rosterNow().needsStarters) i = heroAt;
   stepAt = Math.max(0, Math.min(list.length - 1, i));
   const name = list[stepAt];
   document.querySelectorAll('#s-start .step').forEach(el => { el.hidden = el.dataset.step !== name; });
@@ -2203,7 +2298,7 @@ $('quickStart').textContent = tx('⚡ Same as last time: {hero} vs {rival} · {d
 showStep(0);
 
 // Boss forms, the weekly raid and badges use the same rules file as the relay.
-import('./relay/progress.js').then(m => { PG = m; paintTiers(); enterLabel(); paintRaid(); }).catch(() => { /* old browser or offline before first load: plain Rookie fights */ });
+import('./relay/progress.js').then(m => { PG = m; paintTiers(); enterLabel(); paintRaid(); paintRoster(); }).catch(() => { /* old browser or offline before first load: plain Rookie fights */ });
 
 // Load the final bosses in the background, so the last question never waits for its picture.
 const warm = () => { for (const b of Object.values(FINALS)) { const im = new Image(); im.decoding = 'async'; im.src = b.face; } };

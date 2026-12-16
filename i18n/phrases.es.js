@@ -978,5 +978,12 @@
  "🟡 Medium · real fight": "🟡 Media · pelea de verdad",
  "🟢 Easy · warm up": "🟢 Fácil · para calentar",
  "🤖 Learn how to build with AI": "🤖 Aprende a crear con IA",
- "🪟 How do Alt codes work?": "🪟 ¿Cómo funcionan los códigos Alt?"
+ "🪟 How do Alt codes work?": "🪟 ¿Cómo funcionan los códigos Alt?",
+ "Build your starting squad: pick {n} guys and {n} girls. The other fighters unlock one a day: pick the one you want next, then do {min} minutes of real work that day (tutor or Boss Fight). Guys {m}/{n} · Girls {f}/{n}": "Arma tu equipo inicial: elige {n} chicos y {n} chicas. Los demás luchadores se desbloquean uno por día: elige el que quieres después y haz {min} minutos de trabajo real ese día (tutor o Pelea de jefe). Chicos {m}/{n} · Chicas {f}/{n}",
+ "Every fighter is unlocked. Legend.": "Todos los luchadores están desbloqueados. Leyenda.",
+ "Lock in my squad": "Confirmar mi equipo",
+ "Next unlock: {name}. Today: {mins} of {min} minutes of real work.": "Próximo desbloqueo: {name}. Hoy: {mins} de {min} minutos de trabajo real.",
+ "Tap a locked fighter to pick who you unlock next. {min} minutes of real work today unlocks them ({left} to go).": "Toca un luchador bloqueado para elegir a quién desbloqueas después. {min} minutos de trabajo real hoy lo desbloquean (faltan {left}).",
+ "You unlocked a fighter today. Come back tomorrow for the next one ({left} to go).": "Hoy desbloqueaste un luchador. Vuelve mañana por el siguiente (faltan {left}).",
+ "🔓 Unlocked: {names}! Pick who you want next.": "🔓 ¡Desbloqueado: {names}! Elige a quién quieres después.",
 };

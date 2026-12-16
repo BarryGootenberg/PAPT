@@ -105,3 +105,24 @@ ok(r.body.profiles.filter(p => !p.archived).length === 2, 'an archived child can
 // ---- tutor prompt names the child and her Levels, never "behind"
 const line = PF.promptLine(PF.applyTo(env, JSON.parse(kv.get('profiles')), 'main'));
 ok(/Math at the 9th grade Level/.test(line) && /never call it being behind/.test(line), 'the tutor is told about Levels without "behind grade" wording');
+
+// ---- fighter unlocks: the original profile keeps all 30, a new child starts on the unlock path
+{
+  const day = new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
+  const fight = (id, o) => Object.assign({ id, date: day, subject: 'math', hero: 'volt', boss: 'pip', tier: 'rookie', total: 5, firsts: 5, clears: 0, shieldsLeft: 3, won: true, secs: 600 }, o);
+  let g = await call('/state', { kid: 'main' });
+  ok(!g.body.state.arena || g.body.state.arena.roster === undefined || g.body.state.arena.roster.mode === 'all', 'his original profile is never sent the starter picker');
+  g = await call('/state', { kid: sis.id });
+  ok(g.body.state.arena && g.body.state.arena.roster.mode === 'starter' && g.body.state.arena.roster.unlocked.length === 0, 'a new child is sent the starter picker before any fight');
+  const M = ['volt', 'kai', 'rio', 'shade', 'blaze', 'vesper', 'pip', 'ace'], F = ['scarlet', 'nix', 'amethyst', 'rena', 'sunny', 'noctis', 'rivet', 'zahra'];
+  let a = await call('/arena', { method: 'POST', kid: sis.id, body: { roster: { starters: M.concat(F.slice(0, 7)) } } });
+  ok(a.body.roster === false, 'a starter squad of 8 + 7 is refused by the relay');
+  a = await call('/arena', { method: 'POST', kid: sis.id, body: { roster: { starters: M.concat(F), next: 'theo' } } });
+  ok(a.body.roster === true && a.body.state.arena.roster.unlocked.length === 16 && a.body.state.arena.roster.next === 'theo', 'starters and the next pick are saved for the child');
+  a = await call('/arena', { method: 'POST', kid: sis.id, body: { fights: [fight('fight-kid-0001')] } });
+  ok(!a.body.unlocked.length && a.body.state.arena.roster.work.mins === 10, '10 minutes of fighting: not unlocked yet');
+  a = await call('/arena', { method: 'POST', kid: sis.id, body: { fights: [fight('fight-kid-0002', { secs: 660 })] } });
+  ok(a.body.unlocked.join() === 'theo' && a.body.state.arena.roster.unlocked.includes('theo'), '21 minutes in a day unlocks the picked fighter');
+  a = await call('/arena', { method: 'POST', kid: 'main', body: { fights: [fight('fight-main-0001', { secs: 3000 })] } });
+  ok(!a.body.unlocked.length && (a.body.state.arena.roster || { mode: 'all' }).mode === 'all', 'fights on his original profile never touch the roster');
+}

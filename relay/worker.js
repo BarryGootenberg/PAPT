@@ -1141,7 +1141,12 @@ async function routeWrapup(request, env) {
       st.strategies = ((st.strategies || []).concat(record.strategies)).slice(-40);
       ownedBefore = new Set(Object.keys(st.skills || {}).filter(k => st.skills[k].status === 'owned'));
       record.skillsSaved = applySkills(st, record.skills, record.mistakes, record.clicked, date);
+      if (record.minutes > 0) {                // tutor time counts toward today's fighter unlock
+        const w = P.addWork(arenaFor(env, st), floridaDay(), record.minutes);
+        st.arena = w.arena; record.unlocked = w.unlocked;
+      }
     }, 'state ' + date);
+    if (record.unlocked) await notifyParent(env, 'milestone', 'New fighter unlocked: ' + fighterName(record.unlocked), 'A day with ' + P.DAILY_WORK_MIN + '+ minutes of real work unlocked the fighter he picked.');
     const nowOwned = Object.keys(st.skills || {}).filter(k => st.skills[k].status === 'owned' && !ownedBefore.has(k)).map(k => st.skills[k].name);
     if (nowOwned.length) await notifyParent(env, 'milestone', 'Mastered: ' + nowOwned.slice(0, 3).join(', '), 'He has now shown he owns this over several spaced reviews. Ask him to teach it to you.');
     try {
@@ -1300,6 +1305,17 @@ async function routeVoiceReport(request, env) {
   return { ok: true };
 }
 
+// His original profile (id "main") keeps all 30 fighters; every later child starts on the unlock path.
+const isMainProfile = env => !env.PROFILE || env.PROFILE.id === 'main';
+// The arena record for the current child: a child other than the original profile always gets the unlock path,
+// even if they fought before unlocks existed (their record has no roster yet).
+function arenaFor(env, st) {
+  const a = st && st.arena;
+  if (!a) return P.blankArena(isMainProfile(env));
+  if (!a.roster && !isMainProfile(env)) return Object.assign({}, a, { roster: P.blankRoster(false) });
+  return a;
+}
+const fighterName = id => id.charAt(0).toUpperCase() + id.slice(1);
 async function routeArena(request, env) {
   const body = (await readJson(request)) || {};
   const add = Math.max(0, Math.min(5000, parseInt(body.add, 10) || 0));
@@ -1311,14 +1327,20 @@ async function routeArena(request, env) {
   for (const f of raw) if (f && Array.isArray(f.log)) logOf[String(f.id)] = PR.cleanLog(f.log);
   for (const f of raw) if (f && Array.isArray(f.review)) reviewOf[String(f.id)] = f.review.slice(0, 12).filter(r => r && RATINGS[r.rating]).map(r => ({ code: String(r.code || '').slice(0, 80), rating: r.rating }));
   const wantCard = body.card && typeof body.card === 'object' ? body.card : null;
+  const wantRoster = body.roster && typeof body.roster === 'object' ? body.roster : null;
+  const secsOf = {};                         // fight length in seconds, for the daily work that unlocks fighters
+  for (const f of raw) if (f && f.id) secsOf[String(f.id)] = Math.max(0, Math.min(7200, parseInt(f.secs, 10) || 0));
   if (!dataOn(env)) return { data: false, add, results: [] };
-  let results = [], levelBefore = 1, levelAfter = 1;
+  let results = [], levelBefore = 1, levelAfter = 1, unlockedNow = [], rosterOk = null;
   const st = await updateState(env, st => {
-    results = [];
-    let arena = st.arena || P.blankArena(), gained = add;
+    results = []; unlockedNow = []; rosterOk = null;
+    let arena = arenaFor(env, st), gained = add;
+    if (wantRoster && Array.isArray(wantRoster.starters)) { const r = P.pickStarters(arena, wantRoster.starters); arena = r.arena; rosterOk = r.ok; }
+    if (wantRoster && typeof wantRoster.next === 'string') { const r = P.pickNext(arena, wantRoster.next); arena = r.arena; rosterOk = r.ok; if (r.unlocked) unlockedNow.push(r.unlocked); }
     for (const f of fights) {
       const r = P.applyFight(arena, f);
       arena = r.arena;
+      if (!r.dup && secsOf[f.id]) { const w = P.addWork(arena, f.date, Math.round(secsOf[f.id] / 60)); arena = w.arena; if (w.unlocked) unlockedNow.push(w.unlocked); }
       gained += r.bonusXp;
       if (!r.dup && reviewOf[f.id] && reviewOf[f.id].length) {
         const known = st.skills || {};
@@ -1331,7 +1353,7 @@ async function routeArena(request, env) {
     const xpBefore = (st.xp || 0) + (st.arenaXp || 0);
     levelBefore = P.levelOf(xpBefore); levelAfter = P.levelOf(xpBefore + gained);
     if (wantCard) arena.card = P.cleanCard(wantCard, arena, levelAfter);
-    if (!gained && !fights.length && !wantCard) return false;
+    if (!gained && !fights.length && !wantCard && !wantRoster) return false;
     if (gained) {
       st.arenaXp = (st.arenaXp || 0) + gained;
       st.arenaLog = (Array.isArray(st.arenaLog) ? st.arenaLog : []).concat([{ date: today, add: gained }]).slice(-120);
@@ -1339,6 +1361,7 @@ async function routeArena(request, env) {
     st.arena = arena;
   }, 'arena' + (fights.length ? ': ' + fights.length + ' fight' + (fights.length > 1 ? 's' : '') : '') + (add ? ' +' + add + ' xp' : '') + (wantCard ? ' card' : ''));
   const fresh = results.filter(r => !r.dup);
+  for (const id of unlockedNow) await notifyParent(env, 'milestone', 'New fighter unlocked: ' + fighterName(id), 'Another day with ' + P.DAILY_WORK_MIN + '+ minutes of real work unlocked the fighter he picked.');
   const badges = fresh.flatMap(r => r.earned).map(id => P.badgeById(id)).filter(Boolean);
   if (badges.length) await notifyParent(env, 'milestone', 'Boss Fight badge' + (badges.length > 1 ? 's' : '') + ': ' + badges.map(b => b.name).join(', '), badges.map(b => b.name + ': ' + b.how).join(' '));
   const raid = fresh.find(r => r.raid && r.raid.justBeaten);
@@ -1359,7 +1382,7 @@ async function routeArena(request, env) {
       await refreshProgress(env, practice || await loadPractice(env), st, today);
     } catch (e) { console.error('practice save', e && e.message); }
   }
-  return { data: true, state: st, results };
+  return { data: true, state: st, results, unlocked: unlockedNow, roster: rosterOk };
 }
 
 // Hobbies and interests the student adds on My Profile (up to 24, short). The tutor uses them for examples.
@@ -1381,7 +1404,11 @@ async function routeMyInterests(request, env) {
 }
 async function routeState(request, env) {
   if (!dataOn(env)) return { data: false, state: null };
-  if (request.method === 'GET') return { data: true, state: (await loadState(env)).state };
+  if (request.method === 'GET') {
+    const state = (await loadState(env)).state;
+    if (state && !isMainProfile(env)) state.arena = arenaFor(env, state);   // a new child sees the starter picker before their first fight
+    return { data: true, state };
+  }
   const body = await readJson(request);
   const p = body && body.profile;
   if (!p || typeof p !== 'object') throw new Fail(400, 'No profile was sent.');
