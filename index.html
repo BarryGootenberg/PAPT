@@ -576,6 +576,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
 #p-gradeNote{color:var(--accent,#4fb3ff);font-weight:600;margin:0 0 8px}
 .kid-bar select{font-weight:700}
 #p-kidNew{font-size:13px;background:var(--accent,#4fb3ff);margin-bottom:12px}
+.kid-intro{margin:4px 0 10px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:600}
 .kid-said{border:1px dashed var(--line,rgba(120,170,255,.35));border-radius:12px;padding:10px 12px;font-size:14px}
 .kid-said p{margin:4px 0 0}.kid-said span{font-weight:700}
 </style>
@@ -656,6 +657,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <span class="badge" id="p-kidNew" hidden data-tx>Not set up yet</span>
     </div>
     <p class="muted" id="p-gradeNote" role="status" hidden></p>
+    <p class="kid-intro" id="p-kidIntro" hidden data-tx>Tell your tutor about you so it can teach you your way. You can change this anytime on My Profile.</p>
     <p class="muted" data-tx>This tells the tutor who it is teaching. Use a nickname only. No full name, school name, address or birthday.</p>
     <form id="setupForm" class="card" style="padding:0;border:0">
       <div class="grid2">
@@ -688,7 +690,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
         <label><span data-tx>What gets them aggravated or annoyed</span> <input id="p-annoys" maxlength="300" placeholder="Long explanations, being rushed" data-tx-attr="placeholder"></label>
       </div>
       <div class="kid-said" id="p-kidSaid" hidden></div>
-      <label><span data-tx>Coach notes for the tutor</span> <textarea id="p-notes" maxlength="600" rows="3" placeholder="Lead with a win. Push harder on fractions." data-tx-attr="placeholder"></textarea></label>
+      <label id="p-notesBox"><span data-tx>Coach notes for the tutor</span> <textarea id="p-notes" maxlength="600" rows="3" placeholder="Lead with a win. Push harder on fractions." data-tx-attr="placeholder"></textarea></label>
       <label class="check"><input type="checkbox" id="p-testArmor"> <span data-tx>Their teacher takes points off on tests for using a different method</span></label>
       <div class="grid2" id="pinFields">
         <label><span data-tx>Parent PIN (optional, 4 to 8 digits)</span> <input id="pin1" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
@@ -1350,7 +1352,7 @@ async function start() {
     state = store.state || null;
   }
   // A device joins with just the family code. The parent setup only opens when no profile exists yet.
-  if ((!state || !state.profile || !state.profile.nickname) && PAPT_SESSION.role === 'student') { openSignin(); $('si-note').textContent = tx('Your tutor is not set up for you yet. Ask a parent to sign in and finish it, then come back!'); $('si-note').hidden = false; return; }
+  // A student whose tutor isn't set up yet fills it in himself (it used to send him back to sign-in, which looped).
   if (!state || !state.profile || !state.profile.nickname) openSetup(true);
   else openHome();
 }
@@ -1447,12 +1449,18 @@ function openSetup(first) {
   if (!p.nickname && kid && kid.name && kid.name !== 'Student') $('p-nickname').value = kid.name;
   $('p-testArmor').checked = Boolean(p.testArmor);
   paintKidBar(p); paintKidSaid(p);
+  // Signed in as a student: the same form, set up by the student himself (no parent-only parts).
+  const kidSelf = PAPT_SESSION.role === 'student';
+  $('setupTitle').textContent = kidSelf ? tx('Set up your tutor') : tx('Parent setup');
+  $('p-kidIntro').hidden = !kidSelf;
+  if (kidSelf) $('p-kidBar').hidden = true;
+  $('pinFields').hidden = kidSelf; $('pinHelp').hidden = kidSelf; $('p-notesBox').hidden = kidSelf;
   // A second child's first setup is done from the Parent Center, so everything else stays open for the parent.
   if (first && whoList.length > 1 && PAPT_SESSION.role === 'parent') first = false;
   $('pin1').value = ''; $('pin2').value = '';
   const needPin = !store.pinHash;
   $('pinHelp').textContent = needPin ? tx('A PIN is optional. It opens this parent screen on this device. Without one, the Parent button asks for the family code.') : tx('Leave the PIN boxes empty to keep the current PIN.');
-  $('setupBtn').textContent = first ? tx('Save and unlock the tutor') : tx('Save');
+  $('setupBtn').textContent = kidSelf ? tx('Save and start') : first ? tx('Save and unlock the tutor') : tx('Save');
   $('setupCancel').hidden = first;
   $('parentExtras').hidden = first;
   $('voiceCard').hidden = first;
@@ -1484,7 +1492,7 @@ $('setupForm').addEventListener('submit', async e => {
       state = Object.assign({ xp: 0, sessions: 0, mistakes: [], strategies: [] }, state || {}, { profile });
       store.state = state;
     }
-    if (a) store.pinHash = await sha256(a);
+    if (a && PAPT_SESSION.role !== 'student') store.pinHash = await sha256(a);
     save();
     openHome();
   } catch (err) {

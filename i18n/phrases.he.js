@@ -1152,4 +1152,7 @@
  "😤 Gets me mad": "😤 מעצבן אותי",
  "Classes now match {grade}. Check them and press Save to keep them.": "השיעורים מתאימים עכשיו ל{grade}. בדקו אותם ולחצו שמירה כדי לשמור.",
  "You already have a PIN. Type it to sign in.": "כבר יש לך קוד. הקלד אותו כדי להיכנס.",
+ "Set up your tutor": "הגדרת המורה שלך",
+ "Save and start": "לשמור ולהתחיל",
+ "Tell your tutor about you so it can teach you your way. You can change this anytime on My Profile.": "ספר למורה שלך על עצמך כדי שילמד אותך בדרך שלך. אפשר לשנות את זה מתי שרוצים בפרופיל שלי.",
 };

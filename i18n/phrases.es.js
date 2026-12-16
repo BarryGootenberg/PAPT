@@ -1148,4 +1148,7 @@
  "😤 Gets me mad": "😤 Me enoja",
  "Classes now match {grade}. Check them and press Save to keep them.": "Las clases ahora corresponden a {grade}. Revísalas y presiona Guardar para conservarlas.",
  "You already have a PIN. Type it to sign in.": "Ya tienes un PIN. Escríbelo para entrar.",
+ "Set up your tutor": "Configura tu tutor",
+ "Save and start": "Guardar y empezar",
+ "Tell your tutor about you so it can teach you your way. You can change this anytime on My Profile.": "Cuéntale a tu tutor sobre ti para que te enseñe a tu manera. Puedes cambiarlo cuando quieras en Mi perfil.",
 };

@@ -129,3 +129,5 @@ ok(home.includes("if (!$('r-newGrade').dataset.touched) fillSelect($('r-newGrade
   ok(mainNeeds.needsPin === true, 'the 7th grader is unchanged (normal PIN rules)');
 }
 ok(home.includes("err.status === 409") && home.includes('You already have a PIN. Type it to sign in.'), 'sign-in screen: a stale "make a PIN" screen switches to "Type your PIN" instead of repeating the error');
+ok(!home.includes("Your tutor is not set up for you yet. Ask a parent") && /const kidSelf = PAPT_SESSION\.role === 'student'/.test(home) && home.includes("tx('Set up your tutor')"), 'a signed-in student with no tutor profile sets it up himself (no loop back to sign-in)');
+ok(/\$\('pinFields'\)\.hidden = kidSelf; \$\('pinHelp'\)\.hidden = kidSelf; \$\('p-notesBox'\)\.hidden = kidSelf/.test(home), 'the student version hides the parent PIN and the coach notes');
