@@ -141,10 +141,10 @@ export const TOUR_TOOL = {
   description: 'A short, kid-friendly history tour of one country, using only facts from the text given.',
   input_schema: { type: 'object', properties: {
     overview: { type: 'string', description: '2-3 sentences: what the country is like and why its history matters.' },
-    eras: { type: 'array', maxItems: 12, description: 'The big periods in time order, one per main part of the history text.', items: { type: 'object', properties: {
+    eras: { type: 'array', maxItems: 10, description: 'The big periods in time order, one per main part of the history text.', items: { type: 'object', properties: {
       name: { type: 'string' }, years: { type: 'string' },
       text: { type: 'string', description: '2-4 short sentences a 10-year-old understands.' },
-      events: { type: 'array', maxItems: 5, items: ITEM } }, required: ['name', 'years', 'text', 'events'] } },
+      events: { type: 'array', maxItems: 4, items: ITEM } }, required: ['name', 'years', 'text', 'events'] } },
     gifts: { type: 'array', maxItems: 5, items: { type: 'string' }, description: 'Things this country gave the world (inventions, ideas, art, food, sport), one short sentence each.' },
     stories: { type: 'array', maxItems: 6, description: 'Famous stories, myths, books, poems or writers from this country.', items: { type: 'object', properties: {
       title: ITEM.properties.title, label: ITEM.properties.label, text: { type: 'string', description: 'One sentence.' } }, required: ['title', 'label', 'text'] } },
@@ -182,16 +182,19 @@ function scrubItem(it, real, hidden) {
   if (it.text) o.text = scrubText(it.text, 300);
   return o;
 }
+// Some replies send a list as a JSON string; read it either way.
+const list = v => { if (Array.isArray(v)) return v; if (typeof v === 'string') { try { const j = JSON.parse(v); return Array.isArray(j) ? j : []; } catch (e) { return []; } } return []; };
 export async function tidyTour(env, t, hiddenTitles) {
+  t = Object.assign({}, t, { eras: list(t.eras).map(e => Object.assign({}, e, { events: list(e && e.events) })), gifts: list(t.gifts), stories: list(t.stories), places: list(t.places) });
   const all = [...(t.eras || []).flatMap(e => e.events || []), ...(t.stories || []), ...(t.places || [])].map(i => clean(i && i.title, 200));
   const real = await realTitles(env, all);
   const hidden = new Set(hiddenTitles || []);
   const safe = s => !TEXT_BLOCK.test(s);
   return {
     overview: scrubText(t.overview, 700),
-    eras: (t.eras || []).slice(0, 12).filter(e => e && safe(e.name || '') && scrubText(e.text, 700)).map(e => ({
+    eras: (t.eras || []).slice(0, 10).filter(e => e && safe(e.name || '') && scrubText(e.text, 700)).map(e => ({
       name: clean(e.name, 90), years: clean(e.years, 40), text: scrubText(e.text, 700),
-      events: (e.events || []).slice(0, 5).map(i => scrubItem(i, real, hidden)).filter(Boolean) })),
+      events: (e.events || []).slice(0, 4).map(i => scrubItem(i, real, hidden)).filter(Boolean) })),
     gifts: (t.gifts || []).slice(0, 5).map(g => scrubText(g, 240)).filter(Boolean),
     stories: (t.stories || []).slice(0, 6).map(i => scrubItem(i, real, hidden)).filter(Boolean),
     places: (t.places || []).slice(0, 6).map(i => scrubItem(i, real, hidden)).filter(Boolean),
@@ -226,12 +229,16 @@ export async function country(env, params, deps) {
   let budget = 30000;
   hist.secs = hist.secs.filter(s => (budget -= s.text.length) > 0 || s === hist.secs[0]);
   const intro = main ? sections(main.text, 1500).filter(s => /^(Introduction|Culture|Literature|Arts?|Science and technology)$/i.test(s.head)).map(s => '## ' + s.head + '\n' + s.text).join('\n\n') : '';
-  const resp = await deps.callClaude(env, { max_tokens: 4000, system: tourSystem(lang), tools: [TOUR_TOOL], tool_choice: { type: 'tool', name: 'country_tour' },
+  const ask = () => deps.callClaude(env, { max_tokens: 9000, system: tourSystem(lang), tools: [TOUR_TOOL], tool_choice: { type: 'tool', name: 'country_tour' },
     messages: [{ role: 'user', content: tourUser(f.title.en, hist, intro) + '\n\nUse the country_tour tool.' }] });
-  const use = (resp.content || []).find(b => b.type === 'tool_use' && b.name === 'country_tour');
-  if (!use || !use.input) return { error: 'The tour could not be written right now. Try again in a minute.' };
+  let resp = await ask();
+  let use = (resp.content || []).find(b => b.type === 'tool_use' && b.name === 'country_tour');
+  if (!use || !use.input) { resp = await ask(); use = (resp.content || []).find(b => b.type === 'tool_use' && b.name === 'country_tour'); }   // one more try
+  if (!use || !use.input) { console.error('atlas tour: no tool call', q, lang, resp.stop_reason); return { error: 'The tour could not be written right now. Try again in a minute.', why: 'no tool call (' + resp.stop_reason + '; ' + (resp.content || []).map(b => b.type).join(',') + ')' }; }
+  // A reply cut off at the length limit still counts if it has usable eras (lists that were cut are just shorter).
+  if (resp.stop_reason === 'max_tokens') console.error('atlas tour: cut at max_tokens', q, lang);
   const tour = await tidyTour(env, use.input, hidden);
-  if (!tour.eras.length) return { error: 'The tour could not be written right now. Try again in a minute.' };
+  if (!tour.eras.length) { console.error('atlas tour: no usable eras', q, lang, JSON.stringify(use.input).slice(0, 300)); return { error: 'The tour could not be written right now. Try again in a minute.', why: 'no usable eras (' + resp.stop_reason + '; keys ' + Object.keys(use.input).join(',') + '; eras ' + typeof use.input.eras + ')' }; }
   const out = { q, lang, name, facts: factCard(f, lang), ...tour, source: { name: 'Wikipedia', title: hist.title, url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(hist.title.replace(/ \(History\)$/, '').replace(/ /g, '_')), license: 'CC BY-SA 4.0', note: 'Written for kids by Tutr from this article.' }, made: new Date().toISOString().slice(0, 10) };
   await kvPut(env, key, out, TOUR_TTL);
   return out;
@@ -271,7 +278,7 @@ export async function today(env, params, deps) {
     if (text.length > 4000) break;
   }
   if (!text) return { q, lang, items: [], none: true };
-  const resp = await deps.callClaude(env, { max_tokens: 1500, system: todaySystem(lang), tools: [TODAY_TOOL], tool_choice: { type: 'tool', name: 'this_year' },
+  const resp = await deps.callClaude(env, { max_tokens: 2500, system: todaySystem(lang), tools: [TODAY_TOOL], tool_choice: { type: 'tool', name: 'this_year' },
     messages: [{ role: 'user', content: 'Country: ' + f.title.en + '\n' + text + '\n\nUse the this_year tool.' }] });
   const use = (resp.content || []).find(b => b.type === 'tool_use' && b.name === 'this_year');
   const items = ((use && use.input && use.input.items) || []).slice(0, 6).map(i => ({ when: clean(i.when, 40), text: clean(i.text, 300), kind: clean(i.kind, 20) }))
