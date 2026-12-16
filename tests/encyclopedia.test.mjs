@@ -6,7 +6,7 @@ const E = globalThis.PAPT_ENCYCLOPEDIA;
 let bad = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++; };
 const page = readFileSync(new URL('../encyclopedia.html', import.meta.url), 'utf8');
-const CLS = [...page.matchAll(/\{ key: '([a-z]+)', name:/g)].map(m => m[1]).filter(k => k !== 'all' && k !== 'new');
+const CLS = [...page.matchAll(/\{ key: '([a-z]+)', name:/g)].map(m => m[1]).filter(k => !['all', 'new', 'discover'].includes(k));
 const FIGHT = ['math', 'science', 'ela', 'civics', 'spanish', 'hebrew', 'law', 'cs', 'art', 'money', 'music', 'health', 'pe', 'mix'];
 const ids = E.map(e => e.id), idSet = new Set(ids);
 ok(E.length >= 100, 'at least 100 entries (' + E.length + ')');
