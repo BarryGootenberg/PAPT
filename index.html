@@ -329,6 +329,29 @@ html[data-theme="blush"] .sky .grain{display:none}
 .who-chip .av{font-size:20px;line-height:1}
 .who-chip small{color:var(--muted);font-weight:500}
 .kid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+/* Sign in: students with their PIN, parents with the master password */
+html[data-role="student"] #parentBtn{display:none!important}
+#s-signin{max-width:520px;margin:6vh auto 0;display:flex;flex-direction:column;gap:16px}
+#s-signin h1{margin:0;font:800 clamp(26px,4vw,34px)/1.1 var(--display)}
+#s-signin .kid{min-height:120px;justify-content:center}
+#s-signin .kid .tag{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.si-parent{align-self:center;margin-top:6px}
+.si-who{display:flex;align-items:center;gap:14px}
+.si-who .av{font-size:52px;line-height:1}
+.si-who h1{font-size:28px!important}
+.si-who p{margin:4px 0 0}
+.si-code{width:100%;text-align:center;font:800 34px/1 var(--display);letter-spacing:.5em;padding:12px 0 12px .5em!important}
+.si-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.si-pad button{padding:16px 0;font:700 22px/1 var(--body);border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--ink);cursor:pointer}
+.si-pad button:hover{border-color:var(--accent)}
+.si-pad button.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.si-hint{margin:0;padding:12px 14px;border:2px dashed var(--accent);border-radius:12px;font-size:16px}
+.si-new{display:flex;flex-direction:column;gap:10px}
+.pins-list{display:flex;flex-direction:column;gap:10px}
+.pin-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.pin-row .av{font-size:30px}
+.pin-row .pv{font:700 18px/1 var(--display);letter-spacing:.2em}
+.pin-row .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .kid{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;font:600 15px/1.2 var(--body)}
 .kid .av{font-size:40px;line-height:1}
 .kid small{color:var(--muted);font-weight:500}
@@ -393,6 +416,38 @@ html[data-theme="blush"] .sky .grain{display:none}
     <button class="cta" type="submit" id="connectBtn">Connect</button>
   </form>
   <p class="muted">The family code comes from the parent's setup. Without it the tutor stays locked.</p>
+</section>
+
+<!-- 1b. Sign in: each student with their own PIN, a parent with the master password -->
+<section id="s-signin" class="card" hidden>
+  <div id="si-pick" style="display:flex;flex-direction:column;gap:14px">
+    <h1>Who's signing in?</h1>
+    <div class="kid-grid" id="si-kids"></div>
+    <p class="si-hint" id="si-note" hidden></p>
+    <button class="ghost si-parent" type="button" id="si-parentBtn">👪 I'm a parent</button>
+  </div>
+  <form id="si-pin" hidden autocomplete="off" style="display:flex;flex-direction:column;gap:14px">
+    <div class="si-who"><span class="av" id="si-av" aria-hidden="true"></span><div><h1 id="si-hi"></h1><p class="muted" id="si-say"></p></div></div>
+    <label><span id="si-codeLabel">Your PIN</span> <input id="si-code" class="si-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
+    <div class="si-new" id="si-newBox" hidden>
+      <label>Type it again <input id="si-code2" class="si-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
+      <label>A hint to help you remember (not the PIN itself) <input id="si-hintIn" type="text" maxlength="60" autocomplete="off" placeholder="My dog's birthday"></label>
+    </div>
+    <div class="si-pad" id="si-pad" aria-hidden="true"></div>
+    <p class="si-hint" id="si-hintText" hidden></p>
+    <p class="error" id="si-error" role="alert"></p>
+    <div class="row">
+      <button class="cta" type="submit" id="si-go">Sign in</button>
+      <button class="ghost" type="button" id="si-forgot">Forgot my PIN?</button>
+      <button class="ghost" type="button" id="si-back">← Back</button>
+    </div>
+  </form>
+  <form id="si-parentForm" hidden autocomplete="off" style="display:flex;flex-direction:column;gap:14px">
+    <div class="si-who"><span class="av" aria-hidden="true">👪</span><div><h1>Parent sign-in</h1><p class="muted">Everything your child sees, plus the Parent Center.</p></div></div>
+    <label>Parent password <input id="si-pass" type="password" autocomplete="off" maxlength="200"></label>
+    <p class="error" id="si-pError" role="alert"></p>
+    <div class="row"><button class="cta" type="submit" id="si-pGo">Sign in</button><button class="ghost" type="button" id="si-pBack">← Back</button></div>
+  </form>
 </section>
 
 <!-- 2. Parent setup -->
@@ -531,6 +586,12 @@ html[data-theme="blush"] .sky .grain{display:none}
     <div class="row"><span style="min-width:9em">Reading speed:</span> <select id="vc-rate" aria-label="Reading speed"><option value="0.8">Slower</option><option value="0.95">Normal</option><option value="1.1">Faster</option></select></div>
     <p class="muted" id="vc-tip"></p>
   </div>
+  <div class="card" id="pinsCard" hidden>
+    <h2>Student sign-in PINs</h2>
+    <p class="muted">Each child signs in with their own 4–6 digit PIN and a hint they wrote. If one forgets, look it up here, or reset it so they make a new one next time (that signs them out on every device).</p>
+    <div class="pins-list" id="pinsList"></div>
+    <p class="error" id="pinsError" role="alert"></p>
+  </div>
   <div class="card" id="parentExtras" hidden>
     <h2>This device</h2>
     <p class="muted" id="statusLine"></p>
@@ -573,9 +634,11 @@ html[data-theme="blush"] .sky .grain{display:none}
       <a class="start" href="bossfight.html?subject=focus"><span class="tx"><b>Weak-spot boss fight</b><span>Fresh questions made for you</span></span><span class="chev" aria-hidden="true">›</span></a>
     </div>
     <div class="side-foot">
+      <a class="ghost" href="card.html" id="profileBtn">🪪 My Profile</a>
       <button class="ghost" type="button" id="doneBtn">📝 Done for today</button>
       <button class="ghost" type="button" id="parentBtn">👪 Parent Center</button>
       <button class="ghost" type="button" id="themeBtn">🎨 Theme</button>
+      <button class="ghost" type="button" id="signOutBtn" hidden>🚪 Sign out</button>
     </div>
   </aside>
 
@@ -624,7 +687,7 @@ html[data-theme="blush"] .sky .grain{display:none}
     <div class="pane" data-pane="arena">
       <div class="raid-card">
         <div class="raid-top"><img id="raidImg" src="art/b-overlord.webp" alt=""><div><small>Weekly Raid Challenge</small><b id="raidName">This week's Raid Boss</b><div class="raid-bar"><i id="raidBar"></i></div><span class="raid-line" id="raidLine" hidden></span></div></div>
-        <a class="pc-link" href="card.html" title="My Player Card">🪪<span class="pc-tx"> My Player Card</span> <span aria-hidden="true">›</span></a>
+        <a class="pc-link" href="card.html" title="My Profile">🪪<span class="pc-tx"> My Profile</span> <span aria-hidden="true">›</span></a>
       </div>
       <h3>Interactive Subject Arena</h3>
       <div class="boss-grid">
@@ -649,8 +712,6 @@ html[data-theme="blush"] .sky .grain{display:none}
       <a class="tool" href="encyclopedia.html#slang" title="What brb, ngl, no cap and /s mean, and if they're OK for school"><span class="ic">💬</span><span><b>Slang &amp; Shorthand</b><span>What brb, ngl, no cap and /s mean, and if they're OK for school</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="encyclopedia.html#symbols" title="Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy"><span class="ic">⌨️</span><span><b>Symbols &amp; Shortcuts</b><span>Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy</span></span><span aria-hidden="true">›</span></a>
       <button class="tool" type="button" data-soon="ai" title="Coming soon"><span class="ic">🤖</span><span><b>Learn how to build with AI</b><span>Coming soon</span></span><span aria-hidden="true">›</span></button>
-      <a class="tool" href="bossfight.html?subject=review" title="Practice what is due for review today"><span class="ic">🔁</span><span><b>Review fight</b><span>Practice what is due for review today</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="card.html" title="Badges and progress"><span class="ic">🪪</span><span><b>My Player Card</b><span>Badges and progress</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="prayers.html" title="English, Spanish and Hebrew"><span class="ic">🙏</span><span><b>Prayers</b><span>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="barmitzvah.html" title="Find and read your parasha"><span class="ic">📜</span><span><b>Bar Mitzvah</b><span>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
     </div>
@@ -733,7 +794,7 @@ function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || 
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private mode: works until the tab closes */ } }
 
 function show(name, focusId) {
-  for (const s of ['connect', 'setup', 'home']) $('s-' + s).hidden = s !== name;
+  for (const s of ['connect', 'signin', 'setup', 'home']) $('s-' + s).hidden = s !== name;
   document.body.dataset.screen = name;
   window.scrollTo(0, 0);
   if (focusId) $(focusId).focus({ preventScroll: true });
@@ -795,10 +856,23 @@ async function start() {
   server = await api('/ping');
   // Who's learning: one child = that child, nothing to pick. More than one = this device picks once, with the parent password.
   if (server.profile) {
-    try { whoList = (await api('/profiles')).profiles || []; } catch (e) { whoList = [server.profile]; }
-    const mine = whoList.find(p => p.id === PAPT_PROFILE.id);
-    if (!mine && whoList.length <= 1) PAPT_PROFILE.set(server.profile.id);
-    else if (!mine) { openWho(true); return; }
+    let info = null;
+    try { info = await api('/profiles'); whoList = info.profiles || []; } catch (e) { whoList = [server.profile]; }
+    if (info && info.signin) {
+      // Sign-in is on: a student with their PIN, or a parent with the master password.
+      let me = null;
+      if (PAPT_SESSION.get()) { try { me = await api('/me'); } catch (e) { me = null; } }
+      if (!me || !me.role) { PAPT_SESSION.clear(); openSignin(info); return; }
+      document.documentElement.dataset.role = me.role;
+      $('signOutBtn').hidden = false;
+      $('signOutBtn').textContent = me.role === 'parent' ? '🚪 Sign out (parent)' : '🚪 Sign out';
+      if (me.role === 'student') PAPT_PROFILE.set(me.profile.id);
+      else if (!whoList.find(p => p.id === PAPT_PROFILE.id) && whoList[0]) PAPT_PROFILE.set(whoList[0].id);
+    } else {
+      const mine = whoList.find(p => p.id === PAPT_PROFILE.id);
+      if (!mine && whoList.length <= 1) PAPT_PROFILE.set(server.profile.id);
+      else if (!mine) { openWho(true); return; }
+    }
     if (server.profile.id !== PAPT_PROFILE.id) server = await api('/ping');
     paintWho(server.profile);
   }
@@ -809,6 +883,7 @@ async function start() {
     state = store.state || null;
   }
   // A device joins with just the family code. The parent setup only opens when no profile exists yet.
+  if ((!state || !state.profile || !state.profile.nickname) && PAPT_SESSION.role === 'student') { openSignin(); $('si-note').textContent = 'Your tutor is not set up for you yet. Ask a parent to sign in and finish it, then come back!'; $('si-note').hidden = false; return; }
   if (!state || !state.profile || !state.profile.nickname) openSetup(true);
   else openHome();
 }
@@ -995,6 +1070,8 @@ $('disconnect').addEventListener('click', () => {
 });
 
 $('parentBtn').addEventListener('click', () => {
+  if (PAPT_SESSION.role === 'parent') { openParentSession(); return; }
+  if (PAPT_SESSION.role === 'student') return;
   $('pinEntry').value = ''; $('pinError').textContent = '';
   $('pinTitle').textContent = store.pinHash ? 'Parent PIN' : 'Parents only';
   $('pinLabel').textContent = store.pinHash ? 'PIN' : 'Family code';
@@ -1704,7 +1781,8 @@ $('r-archived').addEventListener('click', e => { const id = e.target.dataset && 
 // ---------------------------------------------------------------- who's learning (home chip + picker)
 let whoList = [], whoChoice = '', whoMust = false;
 function paintWho(p) {
-  const show = p && whoList.length > 1;
+  const role = PAPT_SESSION.role;
+  const show = p && whoList.length > 1 && role !== 'student';
   $('whoChip').hidden = !show;
   if (!p) return;
   $('whoAv').textContent = p.avatar; $('whoName').textContent = p.name; $('whoGrade').textContent = p.grade === 0 ? 'K' : p.gradeName.replace(' grade', '');
@@ -1730,7 +1808,7 @@ $('whoGrid').addEventListener('click', e => {
   const b = e.target.closest('.kid'); if (!b) return;
   whoChoice = b.dataset.id;
   $('whoGrid').querySelectorAll('.kid').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  const same = whoChoice === PAPT_PROFILE.id;
+  const same = whoChoice === PAPT_PROFILE.id || PAPT_SESSION.role === 'parent';
   $('whoPassBox').hidden = same; $('whoGo').disabled = false;
   if (!same) $('whoPass').focus();
 });
@@ -1741,6 +1819,11 @@ $('whoForm').addEventListener('submit', async e => {
   if (!whoChoice) return;
   if (whoChoice === PAPT_PROFILE.id) { $('whoDialog').close(); return; }
   $('whoError').hidden = true; $('whoGo').disabled = true;
+  if (PAPT_SESSION.role === 'parent') {
+    PAPT_PROFILE.set(whoChoice);
+    try { localStorage.removeItem(FOCUS_KEY); } catch (err) { /* nothing saved */ }
+    delete store.state; save(); location.reload(); return;
+  }
   try {
     const res = await fetch(store.relay + '/parent/profiles', { headers: { 'x-family-code': store.code, 'x-parent-secret': $('whoPass').value } });
     if (res.status === 401 || res.status === 429) throw new Error(((await res.json().catch(() => null)) || {}).error || 'Wrong parent password.');
@@ -1761,6 +1844,148 @@ $('r-make').addEventListener('click', async () => {
   catch (err) { $('r-error').textContent = err.message; }
   finally { $('r-make').disabled = !parentSecret; $('r-make').textContent = "Make this week's report now"; }
 });
+
+
+// ---------------------------------------------------------------- sign in (students: PIN, parents: master password)
+let siKid = null, siCreate = false, siInfo = null;
+function openSignin(info) {
+  siInfo = info || siInfo || {};
+  document.documentElement.dataset.role = '';
+  const grid = $('si-kids'); grid.textContent = '';
+  for (const p of whoList) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'kid'; b.dataset.id = p.id;
+    const av = document.createElement('span'); av.className = 'av'; av.setAttribute('aria-hidden', 'true'); av.textContent = p.avatar;
+    const nm = document.createElement('span'); nm.textContent = p.name;
+    b.append(av, nm);
+    if (siInfo.hasPin && !siInfo.hasPin[p.id]) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = 'New: make your PIN'; b.append(t); }
+    grid.append(b);
+  }
+  $('si-pick').hidden = false; $('si-pin').hidden = true; $('si-parentForm').hidden = true;
+  show('signin');
+}
+function siPinMode(kid) {
+  siKid = kid; siCreate = !(siInfo.hasPin && siInfo.hasPin[kid.id]);
+  $('si-av').textContent = kid.avatar;
+  $('si-hi').textContent = 'Hi ' + kid.name + '!';
+  $('si-say').textContent = siCreate ? 'Make a secret PIN: 4 to 6 numbers you will remember.' : 'Type your PIN.';
+  $('si-codeLabel').textContent = siCreate ? 'New PIN' : 'Your PIN';
+  $('si-newBox').hidden = !siCreate; $('si-forgot').hidden = siCreate;
+  $('si-go').textContent = siCreate ? 'Save my PIN' : 'Sign in';
+  for (const f of ['si-code', 'si-code2', 'si-hintIn']) $(f).value = '';
+  $('si-error').textContent = ''; $('si-hintText').hidden = true;
+  $('si-pick').hidden = true; $('si-pin').hidden = false;
+  $('si-code').focus();
+}
+async function siDone(r) {
+  const was = PAPT_PROFILE.id;
+  PAPT_SESSION.set({ token: r.token, role: r.role, id: r.profile ? r.profile.id : '', name: r.profile ? r.profile.name : '' });
+  if (r.role === 'student' && r.profile && r.profile.id !== was) {
+    try { localStorage.removeItem(FOCUS_KEY); } catch (e) { /* nothing saved */ }
+    delete store.state; save();
+    PAPT_PROFILE.set(r.profile.id);
+  }
+  try { await start(); } catch (err) { $('connectError').textContent = err.message; show('connect'); }
+}
+// On-screen number pad (tablets and touch screens); types into whichever PIN box is active.
+(function buildPad() {
+  let last = 'si-code';
+  ['si-code', 'si-code2'].forEach(id => $(id).addEventListener('focus', () => { last = id; }));
+  ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓'].forEach(k => {
+    const b = document.createElement('button'); b.type = k === '✓' ? 'submit' : 'button'; b.textContent = k; b.tabIndex = -1;
+    if (k === '✓') b.className = 'go';
+    if (k !== '✓') b.addEventListener('click', () => {
+      const f = $(last);
+      if (k === '⌫') f.value = f.value.slice(0, -1); else if (f.value.length < 6) f.value += k;
+      if (last === 'si-code' && siCreate && f.value.length >= 6) { last = 'si-code2'; }
+    });
+    $('si-pad').append(b);
+  });
+})();
+$('si-kids').addEventListener('click', e => { const b = e.target.closest('.kid'); if (!b) return; const k = whoList.find(p => p.id === b.dataset.id); if (k) siPinMode(k); });
+$('si-back').addEventListener('click', () => openSignin());
+$('si-pBack').addEventListener('click', () => openSignin());
+$('si-parentBtn').addEventListener('click', () => { $('si-pick').hidden = true; $('si-parentForm').hidden = false; $('si-pError').textContent = ''; $('si-pass').value = ''; $('si-pass').focus(); });
+$('si-forgot').addEventListener('click', async () => {
+  try {
+    const r = await api('/signin/hint', { method: 'POST', body: { id: siKid.id } });
+    $('si-hintText').textContent = r.hint ? '💡 Your hint: ' + r.hint + '. Still stuck? A parent can look up your PIN or reset it in the Parent Center.' : 'No hint saved. Ask a parent to look up or reset your PIN.';
+    $('si-hintText').hidden = false;
+  } catch (err) { $('si-error').textContent = err.message; }
+});
+$('si-pin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pin = $('si-code').value.trim();
+  $('si-error').textContent = '';
+  if (!/^\d{4,6}$/.test(pin)) { $('si-error').textContent = 'A PIN is 4 to 6 numbers.'; return; }
+  $('si-go').disabled = true;
+  try {
+    if (siCreate) {
+      if (pin !== $('si-code2').value.trim()) throw new Error('The two PINs do not match. Try again.');
+      await siDone(await api('/signin/student/create', { method: 'POST', body: { id: siKid.id, pin, hint: $('si-hintIn').value } }));
+    } else {
+      const r = await api('/signin/student', { method: 'POST', body: { id: siKid.id, pin } });
+      if (r.needsPin) { siInfo.hasPin = Object.assign({}, siInfo.hasPin, { [siKid.id]: false }); siPinMode(siKid); return; }
+      await siDone(r);
+    }
+  } catch (err) { $('si-error').textContent = err.message; $('si-code').value = ''; $('si-code').focus(); }
+  finally { $('si-go').disabled = false; }
+});
+$('si-parentForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('si-pGo').disabled = true; $('si-pError').textContent = '';
+  try { await siDone(await api('/signin/parent', { method: 'POST', body: { password: $('si-pass').value } })); }
+  catch (err) { $('si-pError').textContent = err.message; }
+  finally { $('si-pGo').disabled = false; $('si-pass').value = ''; }
+});
+$('signOutBtn').addEventListener('click', () => {
+  PAPT_SESSION.clear();
+  try { localStorage.removeItem(FOCUS_KEY); } catch (e) { /* nothing saved */ }
+  delete store.state; save();
+  location.reload();
+});
+// A signed-in parent opens the Parent Center with no extra password; the relay checks the parent session.
+function openParentSession() {
+  openSetup(false);
+  parentSecret = 'session';
+  const box = $('r-secret').closest('label'); if (box) box.hidden = true;
+  $('r-open').hidden = true;
+  $('pinsCard').hidden = false;
+  loadReport(); loadKids(); loadAudit(); loadPins();
+}
+async function loadPins() {
+  $('pinsError').textContent = '';
+  try {
+    const r = await parentApi('/parent/pins');
+    const list = $('pinsList'); list.textContent = '';
+    for (const k of r.pins) {
+      const row = document.createElement('div'); row.className = 'pin-row';
+      const av = document.createElement('span'); av.className = 'av'; av.textContent = k.avatar;
+      const mid = document.createElement('div');
+      const nm = document.createElement('b'); nm.textContent = k.name;
+      const info = document.createElement('div'); info.className = 'muted'; info.style.fontSize = '14px';
+      if (k.hasPin) {
+        const pv = document.createElement('span'); pv.className = 'pv'; pv.textContent = '••••';
+        info.append('PIN ', pv, ' · Hint: ', k.hint || '(none)');
+        mid.append(nm, info);
+        const acts = document.createElement('div'); acts.className = 'acts';
+        const showB = document.createElement('button'); showB.type = 'button'; showB.className = 'ghost'; showB.textContent = '👁 Show';
+        showB.addEventListener('click', () => { const on = pv.textContent === '••••'; pv.textContent = on ? k.pin : '••••'; showB.textContent = on ? '🙈 Hide' : '👁 Show'; });
+        const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'ghost'; reset.textContent = '↺ Reset';
+        reset.addEventListener('click', async () => {
+          if (!confirm('Reset ' + k.name + '\'s PIN? They will make a new one the next time they sign in, and are signed out on every device.')) return;
+          try { await parentApi('/parent/pins', 'POST', { id: k.id, action: 'reset' }); loadPins(); } catch (err) { $('pinsError').textContent = err.message; }
+        });
+        acts.append(showB, reset);
+        row.append(av, mid, acts);
+      } else {
+        info.textContent = 'No PIN yet. They make one the first time they sign in.';
+        mid.append(nm, info);
+        row.append(av, mid, document.createElement('span'));
+      }
+      list.append(row);
+    }
+  } catch (err) { $('pinsError').textContent = err.message; }
+}
 
 (async function boot() {
   if (store.relay && store.code) {

@@ -1,0 +1,98 @@
+// Sign-in: student PINs (made by the kid, 4–6 digits, hint), parent master password, sessions on every call,
+// a student can only ever be themselves, parent can see and reset PINs.
+import worker from '../relay/worker.js';
+const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
+const kv = new Map([['profiles', JSON.stringify({ v: 1, list: [
+  { id: 'kid1', name: 'Ari', avatar: '🦊', grade: 7, levels: {}, archived: false },
+  { id: 'kid2', name: 'Noa', avatar: '🐼', grade: 3, levels: {}, archived: false },
+] })]]);
+const KV = { get: async k => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); }, delete: async k => { kv.delete(k); } };
+globalThis.fetch = async url => { throw new Error('unexpected ' + url); };
+const env = { ANTHROPIC_API_KEY: 'k', FAMILY_CODE: 'fam', PARENT_SECRET: 'dad-pass', ALLOWED_ORIGIN: 'https://x.io', SIGNIN: 'on', KV };
+const call = async (path, { method = 'GET', body, session, secret, profile } = {}) => {
+  const h = { Origin: 'https://x.io', 'x-family-code': 'fam', 'content-type': 'application/json', 'CF-Connecting-IP': '9.9.9.9' };
+  if (session) h['x-session'] = session;
+  if (secret) h['x-parent-secret'] = secret;
+  if (profile) h['x-profile-id'] = profile;
+  const r = await worker.fetch(new Request('https://relay' + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined }), env);
+  return { status: r.status, body: await r.json().catch(() => null) };
+};
+
+// ---- without a session only ping, the profile list and sign-in work
+ok((await call('/ping')).status === 200, '/ping works signed out');
+const prof = await call('/profiles');
+ok(prof.status === 200 && prof.body.profiles.length === 2 && prof.body.hasPin.kid1 === false && prof.body.signin === true, '/profiles lists kids and who has a PIN (no PINs shown)');
+ok(!JSON.stringify(prof.body).includes('pin":"'), 'profile list never carries a PIN');
+const blocked = await call('/me');
+ok(blocked.status === 401 && blocked.body.signin === true, 'everything else asks to sign in');
+ok((await call('/state', { profile: 'kid1' })).status === 401, 'a profile id alone does not get in');
+
+// ---- first sign-in: the kid makes a PIN
+ok((await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '1234' } })).body.needsPin === true, 'no PIN yet → make one');
+ok((await call('/signin/student/create', { method: 'POST', body: { id: 'kid1', pin: '12', hint: 'x' } })).status === 400, 'PIN must be 4–6 digits');
+ok((await call('/signin/student/create', { method: 'POST', body: { id: 'kid1', pin: 'abcd', hint: 'x' } })).status === 400, 'PIN must be numbers');
+ok((await call('/signin/student/create', { method: 'POST', body: { id: 'kid1', pin: '4821', hint: 'it is 4821' } })).status === 400, 'hint cannot contain the PIN');
+const made = await call('/signin/student/create', { method: 'POST', body: { id: 'kid1', pin: '4821', hint: 'dog birthday' } });
+ok(made.status === 200 && made.body.token && made.body.role === 'student' && made.body.profile.name === 'Ari', 'PIN made, signed in');
+ok((await call('/signin/student/create', { method: 'POST', body: { id: 'kid1', pin: '9999', hint: 'x' } })).status === 409, 'cannot make a second PIN over the first');
+const s1 = made.body.token;
+
+// ---- the session works, and a student is always themselves
+const me = await call('/me', { session: s1, profile: 'kid2' });
+ok(me.status === 200 && me.body.role === 'student' && me.body.profile.id === 'kid1', 'student session is that student even if the device sends another id');
+ok((await call('/parent/pins', { session: s1 })).status === 401, 'a student session cannot open parent routes');
+ok((await call('/parent/pins', { session: s1, secret: 'guess' })).status === 401, 'a made-up parent password does not help');
+ok((await call('/me', { session: s1.slice(0, -3) + 'abc' })).status === 401, 'a tampered token is refused');
+
+// ---- signing in, wrong PINs, hint
+ok((await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '4821' } })).body.token, 'right PIN signs in');
+ok((await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '0000' } })).status === 401, 'wrong PIN refused');
+ok((await call('/signin/hint', { method: 'POST', body: { id: 'kid1' } })).body.hint === 'dog birthday', 'Forgot my PIN shows the hint');
+for (let i = 0; i < 5; i++) await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '0000' } });
+ok((await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '4821' } })).status === 429, '5 wrong tries → wait');
+kv.delete('pinfail:kid1');
+
+// ---- change own PIN
+ok((await call('/me/pin', { method: 'POST', session: s1, body: { old: '1111', pin: '5555', hint: 'new' } })).status === 401, 'changing needs the current PIN');
+const ch = await call('/me/pin', { method: 'POST', session: s1, body: { old: '4821', pin: '7070', hint: 'new clue' } });
+ok(ch.status === 200 && ch.body.token, 'student changes their own PIN');
+ok((await call('/me', { session: s1 })).status === 401, 'old session signs out after a PIN change');
+const s2 = ch.body.token;
+ok((await call('/me', { session: s2 })).status === 200, 'new session works');
+
+// ---- parent
+ok((await call('/signin/parent', { method: 'POST', body: { password: 'nope' } })).status === 401, 'wrong parent password refused');
+const par = await call('/signin/parent', { method: 'POST', body: { password: 'dad-pass' } });
+ok(par.status === 200 && par.body.role === 'parent', 'parent signs in with the master password');
+const ps = par.body.token;
+const viewAs = await call('/me', { session: ps, profile: 'kid2' });
+ok(viewAs.body.role === 'parent' && viewAs.body.profile.id === 'kid2', 'parent can open any child');
+const pins = await call('/parent/pins', { session: ps });
+const p1 = pins.body.pins.find(p => p.id === 'kid1'), p2 = pins.body.pins.find(p => p.id === 'kid2');
+ok(p1.pin === '7070' && p1.hint === 'new clue' && p2.hasPin === false, 'parent sees each PIN and hint');
+ok((await call('/parent/pins', { secret: 'dad-pass' })).status === 200, 'the parent password header still works (older Parent screens)');
+ok((await call('/parent/pins', { method: 'POST', session: ps, body: { id: 'kid1', action: 'reset' } })).status === 200, 'parent resets a PIN');
+ok((await call('/me', { session: s2 })).status === 401, 'reset signs the kid out everywhere');
+ok((await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '7070' } })).body.needsPin === true, 'after a reset the kid makes a new PIN');
+ok((await call('/parent/pins', { method: 'POST', session: ps, body: { id: 'kid2', action: 'set', pin: '2468', hint: 'even' } })).status === 200, 'parent can also set a PIN');
+ok((await call('/signin/student', { method: 'POST', body: { id: 'kid2', pin: '2468' } })).body.token, 'kid signs in with the PIN the parent set');
+
+// ---- sign-in off (relay setting) keeps the old behavior
+const off = Object.assign({}, env, { SIGNIN: 'off' });
+const r = await worker.fetch(new Request('https://relay/me', { headers: { Origin: 'https://x.io', 'x-family-code': 'fam' } }), off);
+ok(r.status === 200, 'SIGNIN=off: no sign-in needed');
+
+// ---- app wiring
+import { readFileSync } from 'node:fs';
+const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const home = read('index.html'), card = read('card.html'), profJs = read('profile.js'), src = read('relay/worker.js');
+ok(home.includes('id="s-signin"') && home.includes("Who's signing in?") && home.includes('I\'m a parent'), 'sign-in screen: students and parent');
+ok(home.includes('inputmode="numeric"') && home.includes('id="si-pad"') && home.includes('Forgot my PIN?'), 'PIN box, number pad, Forgot my PIN');
+ok(home.includes('html[data-role="student"] #parentBtn{display:none!important}'), 'Parent Center is hidden from students');
+ok(home.includes('id="signOutBtn"') && home.includes('id="pinsCard"') && home.includes("/parent/pins"), 'Sign out + parent PIN panel');
+ok(!/class="tool" href="card\.html"/.test(home) && !/class="tool" href="bossfight\.html\?subject=review"/.test(home), 'Player Card and Review fight left Study Tools');
+ok(home.includes('id="profileBtn"') && home.includes('🪪 My Profile'), 'My Profile button on home');
+ok(card.includes('<h1>My Profile</h1>') && card.includes('id="meTags"') && card.includes("/me/interests") && card.includes('bossfight.html?subject=review') && card.includes('/me/pin'), 'My Profile: interests, Review fight, change PIN');
+ok(profJs.includes("'x-session'") && profJs.includes('PAPT_SESSION') && profJs.includes('body.signin'), 'every page sends the session and goes to sign-in when asked');
+ok(src.includes('Interests and hobbies HE added himself') && src.includes('clean.myInterests = cleanInterests(st.profile && st.profile.myInterests)'), 'tutor sees his own interests; parent form never wipes them');
+ok(read('wrangler.toml').includes('SIGNIN = "on"'), 'sign-in is on in the live relay settings');

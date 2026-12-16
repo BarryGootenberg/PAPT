@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PAPT Player Card</title>
+<title>PAPT · My Profile</title>
 <script src="theme.js"></script>
 <script src="profile.js"></script>
 <link rel="stylesheet" href="theme.css">
@@ -106,14 +106,30 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .pips i.on{border-color:#000}
 .pips i.on.t1{background:var(--boss)}.pips i.on.t2{background:var(--accent)}.pips i.on.t3{background:#ff3d57}
 .form small{display:block;font-size:11.5px;color:var(--muted)}
+/* My Profile: interests, review fight, change PIN */
+.me-tags{display:flex;flex-wrap:wrap;gap:8px}
+.me-tag{display:inline-flex;align-items:center;gap:6px;padding:7px 8px 7px 14px;border-radius:999px;background:color-mix(in srgb,var(--accent) 22%,var(--bg));border:2px solid var(--accent);font-weight:600}
+.me-tag button{width:24px;height:24px;border-radius:50%;border:0;background:transparent;color:var(--ink);font-size:15px;line-height:1;cursor:pointer}
+.me-tag button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}
+.me-add{display:flex;gap:8px;flex-wrap:wrap}
+.me-add input{flex:1 1 180px;min-width:0;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.me-ideas{display:flex;flex-wrap:wrap;gap:6px}
+.me-ideas button{padding:5px 11px;border:1px dashed var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
+.me-ideas button:hover{border-color:var(--accent);color:var(--ink)}
+.review-btn{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px;border-radius:12px;border:2px solid var(--accent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--panel)),var(--panel));color:var(--ink);text-decoration:none}
+.review-btn .ic{font-size:30px}
+.review-btn b{display:block;font-size:18px}
+.review-btn span{color:var(--muted);font-size:14px}
+.pin-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}
+.pin-form input{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="top">
     <div>
-      <p class="tagline">Your fighter stats</p>
-      <h1>Player Card</h1>
+      <p class="tagline">Your player card, your favorite things, your review</p>
+      <h1>My Profile</h1>
     </div>
     <p class="pill" id="xpTotal">Level 1 · 0 XP</p>
   </header>
@@ -145,6 +161,29 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
     </div>
 
     <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+      <section class="panel" id="aboutMe">
+        <h2>About me</h2>
+        <p class="note">Add the things you love, like games, sports, shows, hobbies and new stuff you get into. Your tutor uses them to make examples and quests just for you. Add or remove anytime.</p>
+        <div class="me-tags" id="meTags"></div>
+        <form class="me-add" id="meForm" autocomplete="off">
+          <input id="meIn" maxlength="40" placeholder="Type something you like (e.g. skateboarding)" aria-label="Something you like">
+          <button class="cta" type="submit">+ Add</button>
+        </form>
+        <div class="me-ideas" id="meIdeas" aria-label="Ideas"></div>
+        <p class="status" id="meStatus" role="status"></p>
+      </section>
+      <a class="review-btn" href="bossfight.html?subject=review"><span class="ic">🔁</span><span><b>Review fight</b><span>Practice what is due for review today, so it sticks</span></span><span aria-hidden="true">›</span></a>
+      <section class="panel" id="pinPanel" hidden>
+        <h2>🔐 Change my PIN</h2>
+        <form class="pin-form" id="pinForm" autocomplete="off">
+          <label class="note">Current PIN <input id="pinOld" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></label>
+          <label class="note">New PIN (4–6 numbers) <input id="pinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></label>
+          <label class="note">New PIN again <input id="pinNew2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></label>
+          <label class="note">New hint <input id="pinHint" maxlength="60" placeholder="A clue only you get"></label>
+          <button class="cta" type="submit">Save new PIN</button>
+        </form>
+        <p class="status" id="pinStatus" role="status"></p>
+      </section>
       <section class="panel">
         <h2>Design your card</h2>
         <p class="note">Pick your fighter, a title you earned, a frame and a motto. New titles come from badges; new frames from levels.</p>
@@ -341,6 +380,69 @@ for (const id of Object.keys(FIGHTER_NAMES)) {
 }
 $('motto').addEventListener('input', () => { touched = true; draft.motto = $('motto').value; $('pcMotto').textContent = draft.motto.trim() ? '"' + draft.motto.trim() + '"' : ''; });
 $('save').addEventListener('click', save);
+
+// ---------------------------------------------------------------- About me: interests he adds himself
+const IDEAS = ['Basketball', 'Soccer', 'Football', 'Baseball', 'Swimming', 'Skateboarding', 'Minecraft', 'Roblox', 'Fortnite', 'Pokémon', 'Trading cards', 'Anime', 'Drawing', 'Music', 'Guitar', 'Coding', 'Robots', 'Space', 'Dinosaurs', 'Animals', 'Cars', 'Cooking', 'Lego', 'YouTube', 'Science experiments', 'Reading', 'Chess', 'Fishing', 'Dance', 'Martial arts'];
+let mine = (((app().state || {}).profile || {}).myInterests || []).slice();
+function paintMe() {
+  const box = $('meTags'); box.textContent = '';
+  if (!mine.length) { const p = document.createElement('p'); p.className = 'note'; p.style.margin = '0'; p.textContent = 'Nothing yet. Add a few!'; box.append(p); }
+  mine.forEach((t, i) => {
+    const tag = document.createElement('span'); tag.className = 'me-tag';
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Remove ' + t);
+    x.addEventListener('click', () => { mine.splice(i, 1); saveMe(); });
+    tag.append(t, x); box.append(tag);
+  });
+  const ideas = $('meIdeas'); ideas.textContent = '';
+  IDEAS.filter(t => !mine.some(m => m.toLowerCase() === t.toLowerCase())).slice(0, 12).forEach(t => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = '+ ' + t;
+    b.addEventListener('click', () => { if (mine.length < 24) { mine.push(t); saveMe(); } });
+    ideas.append(b);
+  });
+}
+async function saveMe() {
+  paintMe();
+  const a = app();
+  if (!a.relay || !a.code) { $('meStatus').textContent = 'Connect to the tutor to save.'; return; }
+  $('meStatus').textContent = 'Saving…';
+  try {
+    const res = await fetch(a.relay + '/me/interests', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-family-code': a.code }, body: JSON.stringify({ interests: mine }) });
+    const out = await res.json().catch(() => null);
+    if (!res.ok) throw new Error((out && out.error) || 'Could not save.');
+    mine = out.interests || mine;
+    if (out.state) { const cur = app(); cur.state = out.state; localStorage.setItem('papt-app-v1', JSON.stringify(cur)); }
+    $('meStatus').textContent = '✓ Saved. Your tutor will use these.';
+    paintMe();
+  } catch (e) { $('meStatus').textContent = e.message; }
+}
+$('meForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = $('meIn').value.replace(/\s+/g, ' ').trim();
+  if (!t) return;
+  if (mine.some(m => m.toLowerCase() === t.toLowerCase())) { $('meIn').value = ''; return; }
+  if (mine.length >= 24) { $('meStatus').textContent = 'That is the most you can add. Remove one first.'; return; }
+  mine.push(t); $('meIn').value = ''; saveMe();
+});
+paintMe();
+
+// ---------------------------------------------------------------- change my PIN (students only)
+if (window.PAPT_SESSION && PAPT_SESSION.role === 'student') $('pinPanel').hidden = false;
+$('pinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const a = app(), st = $('pinStatus');
+  const pin = $('pinNew').value.trim();
+  if (!/^\d{4,6}$/.test(pin)) { st.textContent = 'A PIN is 4 to 6 numbers.'; return; }
+  if (pin !== $('pinNew2').value.trim()) { st.textContent = 'The new PINs do not match.'; return; }
+  try {
+    const res = await fetch(a.relay + '/me/pin', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': a.code }, body: JSON.stringify({ old: $('pinOld').value.trim(), pin, hint: $('pinHint').value }) });
+    const out = await res.json().catch(() => null);
+    if (!res.ok) throw new Error((out && out.error) || 'Could not change it.');
+    const s = PAPT_SESSION.get(); s.token = out.token; PAPT_SESSION.set(s);
+    st.textContent = '✓ New PIN saved. Use it next time you sign in.';
+    for (const f of ['pinOld', 'pinNew', 'pinNew2', 'pinHint']) $(f).value = '';
+  } catch (err) { st.textContent = err.message; }
+});
+
 $('download').addEventListener('click', download);
 
 import('./relay/progress.js').then(async m => {
@@ -351,7 +453,7 @@ import('./relay/progress.js').then(async m => {
     try {
       const r = await fetch(a.relay + '/state', { headers: { 'x-family-code': a.code } });
       const out = r.ok ? await r.json() : null;
-      if (out && out.state) { const cur = app(); cur.state = out.state; localStorage.setItem('papt-app-v1', JSON.stringify(cur)); if (!touched) draft = null; paint(); }
+      if (out && out.state) { const cur = app(); cur.state = out.state; localStorage.setItem('papt-app-v1', JSON.stringify(cur)); if (!touched) draft = null; paint(); mine = ((out.state.profile || {}).myInterests || mine).slice(); paintMe(); }
     } catch (e) { /* offline: the card shows what this device knows */ }
   }
 }).catch(() => { $('status').className = 'status bad'; $('status').textContent = 'The card needs to load once while online.'; });

@@ -26,6 +26,7 @@ import * as A from './atlas.js';      // World Atlas: fixed image list with a sa
 import * as PF from './profiles.js';  // Child profiles: who is learning, their grade and subject Levels (KV "profiles")
 import '../shorthand-data.js';      // Shortcuts & Slang: symbol shortcuts + texting/online shorthand (same file the app uses)
 const SH = globalThis.PAPT_SHORTHAND;
+import * as AU from './auth.js';     // Sign-in: student PINs, parent master password, signed sessions
 import * as M from './mastery.js';     // Mistake-to-Mastery: mistake log + Skill Rematch (D1 binding MDB)     // Curated K-12 library (OpenStax, ScienceQA, GSM8K, FineWeb-Edu), standards tree, live Wikipedia summaries // Dictionary + big encyclopedia (D1 binding KB, R2 binding ENC), loaded by scripts/ingest_knowledge.py
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
@@ -693,7 +694,7 @@ function corsHeaders(origin, allowed) {
   const h = { 'Vary': 'Origin' };
   if (allowed.includes(origin)) {
     h['Access-Control-Allow-Origin'] = origin;
-    h['Access-Control-Allow-Headers'] = 'content-type, x-family-code, x-parent-secret, x-profile-id';
+    h['Access-Control-Allow-Headers'] = 'content-type, x-family-code, x-parent-secret, x-profile-id, x-session';
     h['Access-Control-Allow-Methods'] = 'GET, POST, PUT, OPTIONS';
     h['Access-Control-Max-Age'] = '86400';
   }
@@ -831,6 +832,7 @@ function profileBlock(state) {
   t += line('Social studies class', p.civics);
   t += line('Electives', p.electives);
   t += line('Favorite games and interests', p.interests);
+  t += line('Interests and hobbies HE added himself on his profile (newest last; use them for examples and quests)', cleanInterests(p.myInterests).join(', '));
   t += line('Likes to work', p.works);
   t += line('What bores the student', p.bores);
   t += line('What frustrates the student', p.frustrates);
@@ -926,7 +928,9 @@ async function withProfile(env, request) {
   if (!env || !env.KV) return env;
   try {
     const store = await PF.load(env);
-    if (store) return PF.applyTo(env, store, request && request.headers.get('x-profile-id'));
+    // A signed-in student is always that student, whatever profile id the device sends.
+    const wanted = env.SESSION && env.SESSION.r === 's' ? env.SESSION.p : request && request.headers.get('x-profile-id');
+    if (store) return Object.assign(PF.applyTo(env, store, wanted), { SESSION: env.SESSION || null });
   } catch (e) { /* the text setting or the default (7) stays */ }
   return env;
 }
@@ -1318,6 +1322,23 @@ async function routeArena(request, env) {
   return { data: true, state: st, results };
 }
 
+// Hobbies and interests the student adds on My Profile (up to 24, short). The tutor uses them for examples.
+function cleanInterests(list) {
+  const out = [];
+  for (const x of Array.isArray(list) ? list : []) {
+    const t = String(x || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (t && !out.some(o => o.toLowerCase() === t.toLowerCase())) out.push(t);
+    if (out.length >= 24) break;
+  }
+  return out;
+}
+async function routeMyInterests(request, env) {
+  if (!dataOn(env)) throw new Fail(400, 'Saving needs the private data repo.');
+  const body = (await readJson(request)) || {};
+  const list = cleanInterests(body.interests);
+  const st = await updateState(env, st => { st.profile = Object.assign({}, st.profile || {}, { myInterests: list }); }, 'my interests');
+  return { ok: true, interests: list, state: st };
+}
 async function routeState(request, env) {
   if (!dataOn(env)) return { data: false, state: null };
   if (request.method === 'GET') return { data: true, state: (await loadState(env)).state };
@@ -1327,7 +1348,8 @@ async function routeState(request, env) {
   const clean = {};
   for (const k of ['tutorName', 'nickname', 'math', 'science', 'ela', 'civics', 'electives', 'interests', 'works', 'bores', 'frustrates', 'notes']) clean[k] = String(p[k] || '').slice(0, 600);
   clean.testArmor = Boolean(p.testArmor);
-  const st = await updateState(env, st => { st.profile = clean; }, 'profile update');
+  // The interests the student added on My Profile stay: the parent's form never wipes them.
+  const st = await updateState(env, st => { clean.myInterests = cleanInterests(st.profile && st.profile.myInterests); st.profile = clean; }, 'profile update');
   return { data: true, state: st };
 }
 
@@ -1630,6 +1652,7 @@ async function saveReport(env, endDay) {
 }
 async function checkParent(request, env, ip) {
   if (!env.PARENT_SECRET) throw new Fail(403, 'PARENT: the parent view is not set up yet. Add a PARENT_SECRET in the relay settings.');
+  if (env.SESSION && env.SESSION.r === 'p') return;
   const given = request.headers.get('x-parent-secret') || '';
   if (!given || !(await sameSecret(given, env.PARENT_SECRET))) { await noteWrongCode(env, ip); throw new Fail(401, 'Wrong parent password.'); }
 }
@@ -1726,11 +1749,33 @@ export default {
         throw new Fail(401, 'Wrong family code.');
       }
       if (wrongTries) await clearWrongCodes(env, ip);
-      env = await withProfile(env, request);
       const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
+      // Who is signed in on this device: a signed session, or (older Parent screens) the parent password itself.
+      let session = null;
+      const tok = request.headers.get('x-session');
+      if (tok) session = await AU.readToken(env, tok).catch(() => null);
+      const pass = request.headers.get('x-parent-secret');
+      if (!session && pass && env.PARENT_SECRET && (await sameSecret(pass, env.PARENT_SECRET))) session = { r: 'p' };
+      if (path.startsWith('/signin/')) {
+        const store = env.KV ? await PF.load(env) : null;
+        const kids = store ? PF.active(store) : [];
+        const r = await AU.route(env, path, request.method, (await readJson(request)) || {}, {
+          profileExists: id => kids.some(k => k.id === id),
+          publicProfile: id => { const k = kids.find(x => x.id === id); return k ? PF.publicView(k) : null; },
+          parentOk: pw => sameSecret(pw, env.PARENT_SECRET),
+        });
+        if (r === undefined) throw new Fail(404, 'Not found.');
+        return json(r, 200, cors);
+      }
+      if (AU.required(env) && !session && path !== '/ping' && path !== '/profiles') throw new AU.AuthError(401, 'Please sign in.', { signin: true });
+      env = await withProfile(Object.assign({}, env, { SESSION: session }), request);
       let out;
       if (path === '/ping' && request.method === 'GET') out = { ok: true, data: dataOn(env), limits: Boolean(env.KV), model: env.MODEL || DEFAULT_MODEL, tts: Boolean(env.GOOGLE_TTS_KEY && env.TTS && env.KV), library: Boolean(env.KB && env.ENC), k12: Boolean(env.K12 && env.KR2), grade: K12.studentGrade(env), mastery: M.available(env), profile: env.PROFILE ? PF.publicView(env.PROFILE) : null, children: env.PROFILE_COUNT || 0 };
-      else if (path === '/profiles' && request.method === 'GET') out = { profiles: env.KV ? PF.active(await PF.load(env)).map(PF.publicView) : [], current: env.PROFILE ? env.PROFILE.id : null };
+      else if (path === '/me' && request.method === 'GET') out = { role: session ? (session.r === 'p' ? 'parent' : 'student') : null, profile: env.PROFILE ? PF.publicView(env.PROFILE) : null };
+      else if (path === '/me/interests' && request.method === 'PUT') out = await routeMyInterests(request, env);
+      else if (path === '/me/pin' && request.method === 'POST') out = await AU.changeOwnPin(env, session, (await readJson(request)) || {});
+      else if (path === '/parent/pins' && (request.method === 'GET' || request.method === 'POST')) { await checkParent(request, env, ip); out = await AU.parentPins(env, request.method, request.method === 'POST' ? (await readJson(request)) || {} : null, env.KV ? PF.active(await PF.load(env)) : []); }
+      else if (path === '/profiles' && request.method === 'GET') { const kids = env.KV ? PF.active(await PF.load(env)) : []; out = { profiles: kids.map(PF.publicView), current: env.PROFILE ? env.PROFILE.id : null, hasPin: env.KV ? await AU.pinStatus(env, kids.map(k => k.id)) : {}, signin: AU.required(env) }; }
       else if (path === '/tts' && request.method === 'POST') return await routeTts(request, env, cors);
       else if (path === '/atlas/image' && request.method === 'GET') {
         const r = await A.image(env, new URL(request.url).searchParams, { callClaude, notifyParent });
@@ -1760,6 +1805,7 @@ export default {
       else throw new Fail(404, 'Not found.');
       return json(out, 200, cors);
     } catch (e) {
+      if (e instanceof AU.AuthError) return json(Object.assign({ error: e.message }, e.extra), e.status, cors);
       if (e instanceof Fail) {
         if (e.status >= 500 && !/out of credits/.test(e.message)) await notifyParent(env, 'problem', 'The tutor hit a problem', e.message.replace(/^PARENT: /, '') + (e.detail ? ' Details from Anthropic: ' + String(e.detail).slice(0, 300) : ''), 'fail-' + e.message.slice(0, 40));
         return json({ error: e.message }, e.status, cors);

@@ -8,6 +8,10 @@ workers_dev = true
 # Keep the plain-text settings that live in the Cloudflare dashboard (ALLOWED_ORIGIN, DATA_REPO, ...).
 keep_vars = true
 
+# Students sign in with their own PIN, parents with the master password (relay/auth.js). "off" turns sign-in off.
+[vars]
+SIGNIN = "on"
+
 [[kv_namespaces]]
 binding = "KV"
 id = "703dbcbe0fd542f3a4c9a7aded962468"
