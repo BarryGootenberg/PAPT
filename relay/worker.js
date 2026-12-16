@@ -2021,8 +2021,15 @@ async function guestFetch(request, env, path, cors, token) {
   if (!env.MDB) throw new G.GuestError(403, 'guest_expired', 'Guest passes are turned off.', { reason: 'off' });
   const allowed = G.guestRoute(request.method, path);
   if (!allowed) throw new G.GuestError(403, 'guest_not_allowed', 'That part of Tutr is not open on a guest pass.');
+  if (allowed.billable === true) {
+    // No tutor calls until the guest has picked a grade (nothing is billed for the refusal).
+    const pre = await G.authorize(env.MDB, token);
+    if (pre.grade == null) throw new G.GuestError(409, 'guest_pick_grade', 'Pick your grade first.');
+  }
   const row = await G.authorize(env.MDB, token, { billable: allowed.billable === true });
   if (path === '/guest/status') return json(G.status(row), 200, cors);
+  if (path === '/guest/grade') return json(await G.setGrade(env.MDB, row, ((await readJson(request)) || {}).grade), 200, cors);
+  if (path === '/guest/end') return json(await G.end(env.MDB, row), 200, cors);
   const genv = G.guestEnv(env, row);
   let res;
   try { res = await dispatch(request, genv, path, 'guest:' + row.code, cors, genv.SESSION); }

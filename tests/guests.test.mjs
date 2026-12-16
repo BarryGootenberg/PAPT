@@ -148,8 +148,50 @@ ok(removed >= 1 && !sqlite.prepare('SELECT 1 FROM guest_passes WHERE code = ?').
 ok((await call('/ping', { family: true })).status === 200, 'family code still opens the relay');
 ok((await call('/ping')).status === 401, 'no family code and no guest token → refused');
 
-// ---- the app sets the whole device aside (unsent Boss Fight results, XP, saves), and never wipes it with nothing to restore
 import { readFileSync } from 'node:fs';
+// ---- short passes (5 minutes to 2 hours), the guest picks their grade, sign out ends the pass for good
+const SHORT = { '5m': 300, '10m': 600, '15m': 900, '30m': 1800, '45m': 2700, '60m': 3600, '75m': 4500, '90m': 5400, '105m': 6300, '2h': 7200 };
+let shortOk = true;
+for (const [k, sec] of Object.entries(SHORT)) { const r = await parent({ action: 'create', duration: k }); if (r.status !== 200 || r.body.pass.duration_seconds !== sec) shortOk = false; }
+ok(shortOk, 'every short duration from 5 to 105 minutes and 2 hours can be made');
+ok((await parent({ action: 'create', duration: '20m' })).status === 400, 'an unlisted duration is refused');
+const nog = (await parent({ action: 'create', duration: '5m', label: 'Maya' })).body.pass;
+ok(nog.grade === null, 'an invite made without a grade leaves the grade to the guest');
+const cg = await call('/guest/claim', { method: 'POST', body: { code: nog.code } });
+ok(cg.status === 200 && cg.body.grade === null, 'claim tells the app the guest still has to pick a grade');
+const sg = cg.body.token;
+const rowG = sqlite.prepare('SELECT * FROM guest_passes WHERE code = ?').get(nog.code);
+ok(rowG.expires_at - rowG.activated_at === 300, '5-minute pass expires 5 minutes after first open');
+const early = await call('/chat', { method: 'POST', guest: sg, body: { messages: [{ role: 'user', content: 'hi' }], state: {} } });
+ok(early.status === 409 && early.body.error === 'guest_pick_grade', 'no tutor calls before a grade is picked');
+ok(sqlite.prepare('SELECT api_calls_used FROM guest_passes WHERE code = ?').get(nog.code).api_calls_used === 0, '…and that refusal is not billed');
+ok((await call('/guest/grade', { method: 'POST', guest: sg, body: { grade: 13 } })).status === 400, 'grade must be K–12');
+const pk = await call('/guest/grade', { method: 'POST', guest: sg, body: { grade: 3 } });
+ok(pk.status === 200 && pk.body.grade === 3, 'guest picks 3rd grade');
+ok((await call('/me', { guest: sg })).body.profile.grade === 3 && (await call('/guest/status', { guest: sg })).body.grade === 3, 'the tutor and status now use the picked grade');
+ok((await call('/chat', { method: 'POST', guest: sg, body: { messages: [{ role: 'user', content: 'hi' }], state: {} } })).status === 200, 'chat works once a grade is picked');
+ok((await call('/guest/grade', { method: 'POST', guest: sg, body: { grade: 0 } })).body.grade === 0 && (await call('/me', { guest: sg })).body.profile.grade === 0, 'guest can change to Kindergarten later');
+ok(sqlite.prepare('SELECT api_calls_used FROM guest_passes WHERE code = ?').get(nog.code).api_calls_used === 1, 'picking a grade is free; only the chat counted');
+const out = await call('/guest/end', { method: 'POST', guest: sg, body: {} });
+ok(out.status === 200 && out.body.ended === true, 'guest signs out');
+const after = sqlite.prepare('SELECT * FROM guest_passes WHERE code = ?').get(nog.code);
+ok(after.status === 'expired' && after.expires_at <= Math.floor(Date.now() / 1000), 'signing out ends the pass on the relay');
+ok((await call('/me', { guest: sg })).body.error === 'guest_expired', 'the old token no longer works after sign out');
+const reuse = await call('/guest/claim', { method: 'POST', body: { code: nog.code }, ip: '4.4.4.4' });
+ok(reuse.status === 410 && reuse.body.error === 'invite_claimed', 'the one-time link cannot sign back in after sign out');
+ok((await call('/guest/end', { method: 'POST', guest: sg, body: {} })).body.error === 'guest_expired', 'signing out twice is refused cleanly');
+const legacy = (await parent({ action: 'create', duration: '30m', grade: 6 })).body.pass;
+ok(legacy.grade === 6, 'a grade sent by an older Parent screen is still accepted');
+
+// ---- the app: parent form, invite message, guest grade picker and sign out
+const appNew = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const durOpts = [...appNew.matchAll(/<option value="(\d+[mhd])"/g)].map(m => m[1]);
+ok(['5m', '10m', '15m', '30m', '45m', '60m', '75m', '90m', '105m', '2h'].every(d => durOpts.includes(d) && G.DURATIONS[d]), 'Parent screen lists every short duration, all known to the relay');
+ok(!/id="inv-grade"/.test(appNew) && /\/guest\/grade/.test(appNew) && /askGuestGrade/.test(appNew), 'no grade on the Parent screen; the guest picks it');
+ok(/id="inv-msg"/.test(appNew) && /inviteMessage\(/.test(appNew) && /one-time link/i.test(appNew), 'Create invite builds a ready-to-send one-time message');
+ok(/id="guestOut"/.test(appNew) && /'\/guest\/end'/.test(appNew), 'guests get a Sign out that ends the pass');
+
+// ---- the app sets the whole device aside (unsent Boss Fight results, XP, saves), and never wipes it with nothing to restore
 const app = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 ok(/k\.startsWith\('papt-'\)/.test(app) && /homeKeys\(\)/.test(app), 'guest pass sets aside every papt-* key on the device');
 ok(app.indexOf("localStorage.setItem(GUEST_STASH") < app.indexOf("'/guest/claim'"), 'family data is saved aside before the invite is claimed');

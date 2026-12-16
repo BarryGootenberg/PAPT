@@ -17,7 +17,11 @@
 
 export const INVITE_VALID_SECONDS = 7 * 86400;
 export const CLEANUP_AFTER_SECONDS = 7 * 86400;
-export const DURATIONS = { '2h': 2 * 3600, '24h': 86400, '48h': 2 * 86400, '7d': 7 * 86400 };
+// Short demos (5 minutes to 2 hours) plus the longer passes.
+export const DURATIONS = {
+  '5m': 300, '10m': 600, '15m': 900, '30m': 1800, '45m': 2700, '60m': 3600, '75m': 4500, '90m': 5400, '105m': 6300, '2h': 7200,
+  '24h': 86400, '48h': 2 * 86400, '7d': 7 * 86400,
+};
 export const DEFAULT_MAX_CALLS = 150;
 const CODE_ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 export const CODE_RE = /^[0-9A-Za-z]{6}$/;
@@ -89,8 +93,8 @@ export function effectiveStatus(row, now) {
 export async function create(db, input, now = nowSec()) {
   await ensureSchema(db);
   const b = input || {};
-  const duration = DURATIONS[b.duration] || (Number.isInteger(b.duration_seconds) && b.duration_seconds >= 600 && b.duration_seconds <= 30 * 86400 ? b.duration_seconds : null);
-  if (!duration) throw new GuestError(400, 'bad_duration', 'Pick how long the pass lasts: 2h, 24h, 48h or 7d.');
+  const duration = DURATIONS[b.duration] || (Number.isInteger(b.duration_seconds) && b.duration_seconds >= 300 && b.duration_seconds <= 30 * 86400 ? b.duration_seconds : null);
+  if (!duration) throw new GuestError(400, 'bad_duration', 'Pick how long the pass lasts: 5 minutes to 2 hours, 24h, 48h or 7d.');
   let cap = b.max_api_calls == null || b.max_api_calls === '' ? DEFAULT_MAX_CALLS : parseInt(b.max_api_calls, 10);
   if (!Number.isInteger(cap) || cap < 1 || cap > 5000) throw new GuestError(400, 'bad_cap', 'The call cap has to be a number from 1 to 5000.');
   let grade = b.grade == null || b.grade === '' ? null : parseInt(b.grade, 10);
@@ -176,6 +180,21 @@ export async function claim(db, code, now = nowSec()) {
   throw new GuestError(410, 'invite_expired', 'This invite link has expired.');
 }
 
+// ---------------------------------------------------------------- guest: pick a grade, sign out
+// The guest picks their own grade on first open (the parent no longer sets it) and can change it while the pass runs.
+export async function setGrade(db, row, grade) {
+  const g = typeof grade === 'number' ? grade : parseInt(grade, 10);
+  if (!Number.isInteger(g) || g < 0 || g > 12 || String(grade).trim() === '') throw new GuestError(400, 'bad_grade', 'Pick a grade from K to 12.');
+  await db.prepare('UPDATE guest_passes SET grade = ? WHERE code = ? AND status = \'active\'').bind(g, row.code).run();
+  return { ok: true, grade: g };
+}
+// Signing out ends the pass for good: the token stops working and the link was already used, so it can't sign back in.
+export async function end(db, row, now = nowSec()) {
+  await db.prepare('UPDATE guest_passes SET status = \'expired\', expires_at = CASE WHEN expires_at > ? THEN ? ELSE expires_at END WHERE code = ? AND status = \'active\'')
+    .bind(now, now, row.code).run();
+  return { ok: true, ended: true };
+}
+
 // ---------------------------------------------------------------- guest: every call
 // billable: adds one to api_calls_used in the same statement that checks the limits.
 // Returns the pass row, or throws 403 guest_expired (and marks the pass expired).
@@ -210,7 +229,7 @@ export async function charge(db, code) {
 }
 
 export function status(row, now = nowSec()) {
-  return { label: row.label || '', expires_at: row.expires_at, now, seconds_left: Math.max(0, (row.expires_at || 0) - now), api_calls_used: row.api_calls_used, max_api_calls: row.max_api_calls, lang: row.lang || 'en' };
+  return { label: row.label || '', expires_at: row.expires_at, now, seconds_left: Math.max(0, (row.expires_at || 0) - now), api_calls_used: row.api_calls_used, max_api_calls: row.max_api_calls, lang: row.lang || 'en', grade: row.grade == null ? null : row.grade };
 }
 
 // ---------------------------------------------------------------- what a guest may call
@@ -218,6 +237,7 @@ export function status(row, now = nowSec()) {
 // progress, Skill Rematch, PIN changes. Guests never reach the family's data repo or mastery tables.
 const GUEST_ROUTES = [
   ['GET', /^\/ping$/, false], ['GET', /^\/me$/, false], ['GET', /^\/guest\/status$/, false],
+  ['POST', /^\/guest\/grade$/, false], ['POST', /^\/guest\/end$/, false],
   ['POST', /^\/chat$/, true], ['POST', /^\/wrapup$/, true], ['POST', /^\/quiz$/, true],
   ['POST', /^\/tts$/, 'tts'],
   ['GET', /^\/state$/, false], ['POST', /^\/xp$/, false], ['POST', /^\/arena$/, false],

@@ -364,6 +364,12 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
 .guest-chip{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel2,var(--panel)) 80%,transparent);font-size:13px;color:var(--muted)}
 .guest-chip b{color:var(--ink);font-variant-numeric:tabular-nums}
 .guest-chip.low b{color:var(--bad,#ff7d8c)}
+.guest-chip:has(.g-mini){flex-wrap:wrap;row-gap:6px}
+.guest-chip .g-mini{font:inherit;font-size:12px;font-weight:700;white-space:nowrap;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:0}
+.guest-chip .g-mini:hover{border-color:var(--accent)}
+.g-grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;width:100%}
+.g-grades button{padding:12px 6px;font-size:16px;font-weight:700}
+.inv-msg{width:100%;min-height:92px;resize:vertical;font:inherit;font-size:14px}
 .parent-chip{display:none}
 html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
 /* Parent Center: children's sign-ins and sessions */
@@ -473,6 +479,8 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
   #s-home .top .who{min-width:0}
   #s-home .top .who-chip{flex:none}
   #s-home .top .guest-chip{font-size:11px}
+  #s-home .side .top:has(#guestChip:not([hidden])){flex-wrap:wrap;row-gap:8px}
+  #s-home .top #guestChip{order:5;flex:1 1 100%;justify-content:center}
   #rematchCard{order:1} #warmCard{order:2} #mExtras{order:3}
   #starts{order:4;gap:10px}
   #s-home .start{padding:12px 14px;border-radius:16px}
@@ -550,6 +558,8 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
   <div class="g-mark" id="g-mark" aria-hidden="true">🎟️</div>
   <h1 id="g-title">Opening your guest pass…</h1>
   <p id="g-text" class="muted"></p>
+  <div class="g-grades" id="g-grades" hidden role="group" aria-label="Your grade"></div>
+  <p class="error" id="g-error" role="alert" hidden></p>
   <div class="row" style="justify-content:center"><button class="cta" type="button" id="g-home" hidden>Back to my Tutr</button></div>
 </section>
 
@@ -741,30 +751,29 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
   </div>
   <div class="card" id="invitesCard" hidden>
     <h2>Invites &amp; guest passes</h2>
-    <p class="muted">Make a short link for someone to try Tutr. The clock starts when they first open it, it works on one device only, and it locks by itself when time or the call cap runs out. Guests never see your kids' progress, and nothing they do is saved to it.</p>
+    <p class="muted">Make a one-time link for someone to try Tutr. The clock starts when they first open it, it works on one device only, and it locks by itself when time or the call cap runs out, or when they sign out (the link can't sign them back in). They pick their own grade. Guests never see your kids' progress, and nothing they do is saved to it.</p>
     <form class="inv-form" id="inv-form" autocomplete="off">
       <label>Label (optional) <input id="inv-label" maxlength="60" placeholder="Leo – 48h demo"></label>
       <label>Lasts
-        <select id="inv-duration"><option value="2h">2 hours</option><option value="24h">24 hours</option><option value="48h" selected>48 hours</option><option value="7d">7 days</option></select>
-      </label>
-      <label>Max tutor calls <input id="inv-cap" type="number" min="1" max="5000" step="1" value="150" inputmode="numeric"></label>
-      <label>Grade
-        <select id="inv-grade">
-          <option value="0">Kindergarten</option><option value="1">1st grade</option><option value="2">2nd grade</option><option value="3">3rd grade</option>
-          <option value="4">4th grade</option><option value="5">5th grade</option><option value="6">6th grade</option><option value="7" selected>7th grade</option>
-          <option value="8">8th grade</option><option value="9">9th grade</option><option value="10">10th grade</option><option value="11">11th grade</option><option value="12">12th grade</option>
+        <select id="inv-duration">
+          <option value="5m">5 minutes</option><option value="10m">10 minutes</option><option value="15m">15 minutes</option><option value="30m" selected>30 minutes</option>
+          <option value="45m">45 minutes</option><option value="60m">60 minutes</option><option value="75m">75 minutes</option><option value="90m">90 minutes</option>
+          <option value="105m">105 minutes</option><option value="2h">2 hours</option><option value="24h">24 hours</option><option value="48h">48 hours</option><option value="7d">7 days</option>
         </select>
       </label>
+      <label>Max tutor calls <input id="inv-cap" type="number" min="1" max="5000" step="1" value="150" inputmode="numeric"></label>
       <label>Tutor speaks
         <select id="inv-lang"><option value="en">English</option><option value="es">Spanish</option><option value="he">Hebrew</option></select>
       </label>
       <button class="cta" type="submit" id="inv-make">Create invite</button>
     </form>
     <div class="inv-link" id="inv-out" hidden>
+      <textarea class="inv-msg" id="inv-msg" readonly aria-label="Invite message"></textarea>
       <input id="inv-url" readonly aria-label="Invite link">
-      <button class="ghost" type="button" id="inv-copy">📋 Copy link</button>
+      <button class="cta" type="button" id="inv-copymsg">📋 Copy message</button>
+      <button class="ghost" type="button" id="inv-copy">🔗 Copy link only</button>
     </div>
-    <p class="muted" id="inv-note" hidden style="margin:0">The link can be opened once, on one device, within 7 days.</p>
+    <p class="muted" id="inv-note" hidden style="margin:0">One-time link: it opens once, on one device, within 7 days. Signing out ends the pass for good.</p>
     <p class="error" id="inv-error" role="alert" hidden></p>
     <table class="inv-table" id="inv-table" hidden>
       <thead><tr><th>Guest</th><th>Status</th><th>Time</th><th class="num">Calls</th><th class="hide-sm">Link</th><th></th></tr></thead>
@@ -795,7 +804,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
         </div>
       </div>
       <span class="guest-chip parent-chip" id="parentTryChip" title="Parent try-out">👪 Parent try-out · not saved to <b id="parentTryKid">your child</b>'s stats</span>
-      <span class="guest-chip" id="guestChip" hidden title="Guest pass">🎟️ Guest pass · <b id="guestLeft"></b> left</span>
+      <span class="guest-chip" id="guestChip" hidden title="Guest pass"><span style="white-space:nowrap">🎟️ Guest pass · <b id="guestLeft"></b> left</span> <button class="g-mini" type="button" id="guestGrade" title="Change your grade"></button><button class="g-mini" type="button" id="guestOut" title="Sign out (ends the guest pass)">Sign out</button></span>
       <button class="who-chip" type="button" id="whoChip" hidden aria-label="Who's learning? Switch child" data-tx-attr="aria-label"><span class="av" id="whoAv"></span><span id="whoName"></span><small id="whoGrade"></small></button>
     </header>
     <div class="rematch" id="rematchCard" hidden>
@@ -1072,19 +1081,55 @@ const INVITE_ERRORS = {
 };
 function showGuest(mark, title, text, homeBtn) {
   $('g-mark').textContent = mark; $('g-title').textContent = title; $('g-text').textContent = text || '';
+  $('g-grades').hidden = true; $('g-error').hidden = true;
   let stash = null, own = false; try { stash = localStorage.getItem(GUEST_STASH); own = !TUTR_GUEST.active && Boolean(load().code); } catch (e) { /* none */ }
   $('g-home').hidden = !(homeBtn && (stash || own));
   show('guest');
 }
 let guestTimer = 0;
-function showGuestEnded() {
+function showGuestEnded(signedOut) {
   TUTR_GUEST.markExpired();
   clearInterval(guestTimer);
   chat = []; pending = [];
   try { const a = load(); delete a.state; localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) { /* nothing saved */ }
-  showGuest('⌛', 'Guest pass ended', 'Your Tutr guest pass has ended. Ask for a new invite link to continue.', true);
+  if (signedOut === true) showGuest('👋', 'Signed out', 'Your Tutr guest pass has ended and this invite link no longer works. Ask for a new invite link to come back.', true);
+  else showGuest('⌛', 'Guest pass ended', 'Your Tutr guest pass has ended. Ask for a new invite link to continue.', true);
 }
-window.addEventListener('tutr-guest-expired', showGuestEnded);
+window.addEventListener('tutr-guest-expired', () => showGuestEnded());
+const gradeShort = g => g === 0 ? 'K' : g + (g === 1 ? 'st' : g === 2 ? 'nd' : g === 3 ? 'rd' : 'th');
+// The guest picks their own grade (first open, or from the chip). Resolves once the relay has saved it.
+function askGuestGrade(changing) {
+  return new Promise(resolve => {
+    showGuest('🎓', changing ? 'Change your grade' : 'What grade are you in?', 'Tutr matches every lesson to your grade. You can change it any time from the top of the screen.');
+    const box = $('g-grades'); box.textContent = ''; box.hidden = false;
+    const cur = (TUTR_GUEST.get() || {}).grade;
+    for (let g = 0; g <= 12; g++) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = g === cur ? 'cta' : 'ghost';
+      b.textContent = g === 0 ? 'Kindergarten' : gradeShort(g) + ' grade'; b.dataset.grade = String(g);
+      b.addEventListener('click', async () => {
+        for (const x of box.children) x.disabled = true;
+        $('g-error').hidden = true;
+        try {
+          await api('/guest/grade', { method: 'POST', body: { grade: g } });
+          const cur2 = TUTR_GUEST.get(); if (cur2) { cur2.grade = g; TUTR_GUEST.set(cur2); }
+          resolve(g);
+        } catch (err) {
+          if (TUTR_GUEST.get() && TUTR_GUEST.get().expired) return;
+          $('g-error').hidden = false; $('g-error').textContent = err.message;
+          for (const x of box.children) x.disabled = false;
+        }
+      });
+      box.append(b);
+    }
+  });
+}
+$('guestGrade').addEventListener('click', async () => { await askGuestGrade(true); location.reload(); });
+$('guestOut').addEventListener('click', async () => {
+  if (!confirm('Sign out and end your guest pass? Your invite link will not work again.')) return;
+  $('guestOut').disabled = true;
+  try { await api('/guest/end', { method: 'POST', body: {} }); } catch (e) { /* already ended: lock anyway */ }
+  showGuestEnded(true);
+});
 function guestState() { return { profile: { nickname: 'Guest', tutorName: 'Genie' }, xp: 0, sessions: 0, mistakes: [], strategies: [] }; }
 async function claimInvite(code) {
   showGuest('🎟️', 'Opening your guest pass…', '');
@@ -1115,7 +1160,7 @@ async function claimInvite(code) {
     for (const k of homeKeys()) localStorage.removeItem(k);
     if (theme) localStorage.setItem('papt-theme-v1', theme);   // the look carries over; nothing else does
   } catch (e) { /* private mode */ }
-  TUTR_GUEST.set({ token: data.token, code: data.code, label: data.label || '', expires_at: data.expires_at, skew: (data.now || 0) - Math.floor(Date.now() / 1000), lang: data.lang || 'en', expired: false });
+  TUTR_GUEST.set({ token: data.token, code: data.code, label: data.label || '', expires_at: data.expires_at, skew: (data.now || 0) - Math.floor(Date.now() / 1000), lang: data.lang || 'en', grade: data.grade == null ? null : data.grade, expired: false });
   document.documentElement.dataset.role = 'guest';
   store = { relay, code: 'guest', state: guestState() };
   save();
@@ -1140,6 +1185,7 @@ function paintGuest() {
   const left = g.expires_at - (Math.floor(Date.now() / 1000) + (g.skew || 0));
   $('guestChip').hidden = false;
   $('guestLeft').textContent = fmtLeft(left);
+  $('guestGrade').textContent = g.grade == null ? 'Grade' : gradeShort(g.grade) + ' grade ✎';
   $('guestChip').classList.toggle('low', left < 900);
   if (left <= 0) { clearInterval(guestTimer); api('/guest/status').then(paintGuest, () => {}); }   // the relay has the last word
 }
@@ -1175,6 +1221,9 @@ async function start() {
   if (TUTR_GUEST.active) {
     if (TUTR_GUEST.get().expired) { showGuestEnded(); return; }
     server = await api('/ping');            // a pass that ended answers guest_expired here, and the screen locks
+    const g = TUTR_GUEST.get();
+    if (g.grade === undefined) { try { const st = await api('/guest/status'); g.grade = st.grade == null ? null : st.grade; TUTR_GUEST.set(g); } catch (e) { if (TUTR_GUEST.get().expired) return; throw e; } }
+    if (g.grade == null) { await askGuestGrade(false); server = await api('/ping'); }   // the guest picks their own grade first
     state = store.state || guestState();
     document.documentElement.dataset.role = 'guest';
     startGuestClock();
@@ -2505,6 +2554,11 @@ async function loadActivity() {
 // ---------------------------------------------------------------- Invites & guest passes (parent only)
 // The link holds only a 6-character code; time, cap, grade and language stay on the relay.
 const inviteBase = () => location.origin + location.pathname.replace(/[^/]*$/, '') + 'i/';
+const durLabel = sec => sec % 86400 === 0 ? (sec / 86400) + (sec === 86400 ? ' day' : ' days') : sec % 3600 === 0 && sec >= 7200 ? (sec / 3600) + ' hours' : Math.round(sec / 60) + ' minutes';
+// The text the parent pastes into a text/WhatsApp/email: a personal one-time link and what to expect.
+const inviteMessage = (url, p) => 'Hi' + (p.label ? ' ' + p.label.split(/[\s–-]/)[0] : '') + '! Here\'s your personal Tutr guest pass: ' + durLabel(p.duration_seconds) + ' with your own AI private tutor.\n\n'
+  + 'Tap to start: ' + url + '\n\n'
+  + 'This is a one-time link just for you. It works once, on one device. The clock starts when you open it, you pick your grade, and signing out ends the pass, so the link won\'t sign you back in.';
 let invites = [], invAt = 0, invTimer = 0;
 async function loadInvites() {
   $('inv-error').hidden = true;
@@ -2532,13 +2586,13 @@ function paintInvites() {
     const st = document.createElement('td'); const chip = document.createElement('span'); chip.className = 'inv-st ' + status;
     chip.textContent = { pending: 'Not opened', active: 'Active', expired: 'Ended', revoked: 'Revoked' }[status] || status; st.append(chip);
     const tm = document.createElement('td'); tm.className = 'num';
-    const dur = p.duration_seconds % 86400 === 0 ? p.duration_seconds / 86400 + 'd' : p.duration_seconds % 3600 === 0 ? p.duration_seconds / 3600 + 'h' : fmtLeft(p.duration_seconds);
+    const dur = p.duration_seconds % 86400 === 0 ? p.duration_seconds / 86400 + 'd' : p.duration_seconds % 3600 === 0 && p.duration_seconds >= 7200 ? p.duration_seconds / 3600 + 'h' : Math.round(p.duration_seconds / 60) + 'm';
     if (status === 'active') tm.textContent = fmtLeft(left) + ' left';
     else if (status === 'pending') tm.textContent = dur + ' pass · link valid ' + fmtLeft(p.invite_valid_until - Math.floor(Date.now() / 1000));
     else tm.textContent = dur + ' pass' + (p.activated_at ? ' · opened ' + new Date(p.activated_at * 1000).toLocaleDateString() : '');
     const calls = document.createElement('td'); calls.className = 'num'; calls.textContent = p.api_calls_used + ' / ' + p.max_api_calls;
     const link = document.createElement('td'); link.className = 'hide-sm';
-    if (status === 'pending') { const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost'; b.textContent = '📋 Copy'; b.addEventListener('click', () => copyInvite(inviteBase() + p.code, b)); link.append(b); }
+    if (status === 'pending') { const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost'; b.textContent = '📋 Copy'; b.title = 'Copy the invite message'; b.addEventListener('click', () => copyInvite(inviteMessage(inviteBase() + p.code, p), b)); link.append(b); }
     else { const c = document.createElement('code'); c.textContent = p.code; link.append(c); }
     const act = document.createElement('td');
     if (status === 'pending' || status === 'active') {
@@ -2554,23 +2608,24 @@ function paintInvites() {
   }
 }
 async function copyInvite(url, btn) {
-  try { await navigator.clipboard.writeText(url); } catch (e) { $('inv-url').value = url; $('inv-out').hidden = false; $('inv-url').select(); document.execCommand && document.execCommand('copy'); }
+  try { await navigator.clipboard.writeText(url); } catch (e) { const box = /^https?:\/\/\S+$/.test(url) ? $('inv-url') : $('inv-msg'); box.value = url; $('inv-out').hidden = false; box.select(); document.execCommand && document.execCommand('copy'); }
   if (btn) { const t = btn.textContent; btn.textContent = '✅ Copied'; setTimeout(() => { btn.textContent = t; }, 1600); }
 }
 $('inv-form').addEventListener('submit', async e => {
   e.preventDefault();
   $('inv-error').hidden = true; $('inv-make').disabled = true;
   try {
-    const out = await parentApi('/parent/guests', 'POST', { action: 'create', label: $('inv-label').value, duration: $('inv-duration').value, max_api_calls: $('inv-cap').value, grade: $('inv-grade').value, lang: $('inv-lang').value });
+    const out = await parentApi('/parent/guests', 'POST', { action: 'create', label: $('inv-label').value, duration: $('inv-duration').value, max_api_calls: $('inv-cap').value, lang: $('inv-lang').value });
     const url = inviteBase() + out.pass.code;
-    $('inv-url').value = url; $('inv-out').hidden = false; $('inv-note').hidden = false;
+    $('inv-url').value = url; $('inv-msg').value = inviteMessage(url, out.pass); $('inv-out').hidden = false; $('inv-note').hidden = false;
     $('inv-label').value = '';
-    copyInvite(url, $('inv-copy'));
+    copyInvite($('inv-msg').value, $('inv-copymsg'));
     await loadInvites();
   } catch (err) { $('inv-error').hidden = false; $('inv-error').textContent = err.message; }
   finally { $('inv-make').disabled = false; }
 });
 $('inv-copy').addEventListener('click', () => copyInvite($('inv-url').value, $('inv-copy')));
+$('inv-copymsg').addEventListener('click', () => copyInvite($('inv-msg').value, $('inv-copymsg')));
 
 async function loadPins() {
   $('pinsError').textContent = '';
