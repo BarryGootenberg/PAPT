@@ -1018,4 +1018,12 @@
  "Not set (boy)": "Sin elegir (un chico)",
  "a boy": "un chico",
  "a girl": "una chica",
+ "Boss Fight fighters": "Luchadores de Pelea de jefe",
+ "Every fighter is open for this child.": "Todos los luchadores están abiertos para este niño.",
+ "Locked fighter": "Luchador bloqueado",
+ "Not started yet: they pick 8 guys and 8 girls the first time they open Boss Fight.": "Todavía no empieza: elige 8 chicos y 8 chicas la primera vez que abre Pelea de jefe.",
+ "Unlock all": "Desbloquear todos",
+ "Unlock now": "Desbloquear ahora",
+ "Unlocked. They see it next time they open Boss Fight.": "Desbloqueado. Lo verá la próxima vez que abra Pelea de jefe.",
+ "{n} of 30 open. One more unlocks each day after 20 minutes of real work.": "{n} de 30 abiertos. Cada día se desbloquea uno más después de 20 minutos de trabajo real.",
 };

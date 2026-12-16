@@ -613,6 +613,11 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
         <div class="lv-grid" id="r-levels"></div>
         <div class="row"><button class="ghost" type="button" id="r-levelsSave" data-tx>Save Levels</button></div>
       </details>
+      <details id="r-fighters">
+        <summary data-tx>Boss Fight fighters</summary>
+        <p class="muted" style="font-size:13px" id="r-fStatus"></p>
+        <div class="row" id="r-fRow"><select id="r-fPick" aria-label="Locked fighter" data-tx-attr="aria-label"></select><button class="ghost" type="button" id="r-fOne" data-tx>Unlock now</button><button class="ghost" type="button" id="r-fAll" data-tx>Unlock all</button></div>
+      </details>
       <span class="muted" id="r-gradeMsg" data-tx>Only the parent password can change these. The tutor, quizzes, skill list and library all follow them.</span>
       <details>
         <summary data-tx>Add a child</summary>
@@ -2031,7 +2036,7 @@ async function loadReport(week) {
     $('r-error').textContent = err.message;
   }
 }
-$('r-form').addEventListener('submit', e => { e.preventDefault(); parentSecret = $('r-secret').value; $('r-secret').value = ''; if (parentSecret) { loadReport(); loadKids(); loadAudit(); loadInvites(); loadActivity(); } });
+$('r-form').addEventListener('submit', e => { e.preventDefault(); parentSecret = $('r-secret').value; $('r-secret').value = ''; if (parentSecret) { loadReport(); loadKids(); loadAudit(); loadInvites(); loadActivity(); loadFighters(); } });
 // Grade level: shown and saved only with the parent password (the relay checks it too).
 async function loadAudit() {
   try {
@@ -2117,9 +2122,29 @@ async function kidChange(body, msg) {
     refreshWho();
   } catch (err) { $('r-gradeMsg').textContent = err.message; }
 }
-$('r-kidPick').addEventListener('change', e => { parentKid = e.target.value; $('r-gradeMsg').textContent = ''; loadKids(); loadReport(); loadAudit(); });
+$('r-kidPick').addEventListener('change', e => { parentKid = e.target.value; $('r-gradeMsg').textContent = ''; loadKids(); loadReport(); loadAudit(); loadFighters(); });
 $('r-gradeSave').addEventListener('click', () => { delete $('r-grade').dataset.touched; })
 $('r-gradeSave').addEventListener('click', () => kidChange({ action: 'update', id: parentKid, grade: parseInt($('r-grade').value, 10), name: $('r-kidName').value, avatar: $('r-kidAvatar').value, gender: $('r-kidGender').value }, tx('Saved. The tutor uses it from the next message.')));
+// Boss Fight fighters for the picked child: see what is locked and open one (or all) right away.
+async function loadFighters() {
+  try {
+    const r = await parentApi('/parent/roster');
+    const sel = $('r-fPick'); sel.textContent = '';
+    for (const f of r.locked || []) { const o = document.createElement('option'); o.value = f.id; o.textContent = f.name + (f.id === r.next ? ' ⏳' : ''); sel.append(o); }
+    $('r-fStatus').textContent = r.mode === 'all' ? tx('Every fighter is open for this child.')
+      : r.needsStarters ? tx('Not started yet: they pick 8 guys and 8 girls the first time they open Boss Fight.')
+      : tx('{n} of 30 open. One more unlocks each day after 20 minutes of real work.', { n: (r.unlocked || []).length });
+    $('r-fRow').hidden = r.mode === 'all' || r.needsStarters;
+    $('r-fOne').disabled = !(r.locked || []).length;
+    $('r-fighters').hidden = false;
+  } catch (e) { $('r-fighters').hidden = true; }
+}
+async function unlockFighter(fighter) {
+  try { await parentApi('/parent/roster', 'POST', { fighter }); $('r-gradeMsg').textContent = tx('Unlocked. They see it next time they open Boss Fight.'); } catch (e) { $('r-gradeMsg').textContent = e.message.replace(/^PARENT: /, ''); }
+  loadFighters();
+}
+$('r-fOne').addEventListener('click', () => { if ($('r-fPick').value) unlockFighter($('r-fPick').value); });
+$('r-fAll').addEventListener('click', () => unlockFighter('all'));
 $('r-levelsSave').addEventListener('click', () => {
   const levels = {};
   $('r-levels').querySelectorAll('select').forEach(sel => { if (sel.value !== '') levels[sel.dataset.subject] = parseInt(sel.value, 10); });
@@ -2324,7 +2349,7 @@ function openParentSession() {
   const box = $('r-secret').closest('label'); if (box) box.hidden = true;
   $('r-open').hidden = true;
   $('pinsCard').hidden = false;
-  loadReport(); loadKids(); loadAudit(); loadPins(); loadInvites(); loadActivity();
+  loadReport(); loadKids(); loadAudit(); loadPins(); loadInvites(); loadActivity(); loadFighters();
 }
 // ---------------------------------------------------------------- Children's activity (parent only)
 // Last sign-in, last active, this week, and each recent session with its length and score (relay /parent/activity).

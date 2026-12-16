@@ -52,3 +52,12 @@ ok(P.cleanCard({ hero: target }, a, 1).hero === target, 'an unlocked fighter is 
 // Fights still work with a roster.
 const f = P.cleanFight({ id: 'fight-roster-1', date: d2, subject: 'math', hero: target, boss: 'pip', total: 5, firsts: 5, won: true }, d2);
 ok(P.rosterOf(P.applyFight(a, f).arena).unlocked.length === 18, 'a fight keeps the roster');
+// Parent: open a fighter now, never before the starting squad, and "all".
+{
+  const fresh = P.blankArena(false);
+  ok(P.parentUnlock(fresh, P.MALE_IDS[0]).reason === 'starters', 'the parent can\'t skip the first-launch picker');
+  ok(P.rosterOf(P.parentUnlock(fresh, 'all').arena).mode === 'all', 'Unlock all works any time');
+  const st = P.pickStarters(fresh, P.MALE_IDS.slice(0, 8).concat(P.FEMALE_IDS.slice(0, 8))).arena;
+  const r1 = P.parentUnlock(P.pickNext(st, P.MALE_IDS[12]).arena, P.MALE_IDS[12]);
+  ok(r1.ok && P.isUnlocked(r1.arena, P.MALE_IDS[12]) && P.rosterOf(r1.arena).next === null && P.rosterOf(r1.arena).last === null, 'a parent unlock clears the target and does not use up the day');
+}

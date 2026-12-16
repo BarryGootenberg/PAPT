@@ -1382,6 +1382,23 @@ function bossMiss(m) {
   return { mode: 'boss_fight', subject: MASTERY_CLASS[String(m.c || '')] || 'Elective', skill_code: String(m.k || '').slice(0, 80), skill_name: String(m.n || '').slice(0, 90),
     error_tag: m.fixed === true ? 'procedure_error' : 'concept_gap', problem_text: String(m.q || '').slice(0, 900), wrong_answer: String(m.a || '').slice(0, 400) };
 }
+// Parent Center: see the picked child's fighters and open one (or all) right away.
+async function routeParentRoster(request, env) {
+  if (!dataOn(env)) throw new Fail(400, 'PARENT: Fighter unlocks need the private data repo.');
+  const name = id => ({ id, name: fighterName(id), male: P.MALE_IDS.includes(id) });
+  if (request.method === 'GET') {
+    const st = (await loadState(env)).state || {};
+    const r = P.rosterOf(arenaFor(env, st));
+    return { mode: r.mode, needsStarters: r.needsStarters, next: r.next, unlocked: r.unlocked, locked: P.FIGHTER_IDS.filter(id => !r.unlocked.includes(id)).map(name) };
+  }
+  const b = (await readJson(request)) || {};
+  const id = String(b.fighter || '');
+  let res = null;
+  await updateState(env, st => { res = P.parentUnlock(arenaFor(env, st), id); if (!res.ok || res.already) return false; st.arena = res.arena; }, 'parent unlock: ' + id);
+  if (!res.ok) throw new Fail(400, res.reason === 'starters' ? 'PARENT: Let them pick their 8 + 8 starting fighters in Boss Fight first.' : 'PARENT: Unknown fighter.');
+  const r = P.rosterOf(res.arena);
+  return { ok: true, mode: r.mode, unlocked: r.unlocked, locked: P.FIGHTER_IDS.filter(x => !r.unlocked.includes(x)).map(name) };
+}
 async function routeArena(request, env) {
   const body = (await readJson(request)) || {};
   const add = Math.max(0, Math.min(5000, parseInt(body.add, 10) || 0));
@@ -1969,6 +1986,7 @@ async function dispatch(request, env, path, ip, cors, session) {
     out = { ok: true };
   }
   else if (path === '/parent/activity' && request.method === 'GET') { await checkParent(request, env, ip); out = await routeParentActivity(env); }
+  else if (path === '/parent/roster') { await checkParent(request, env, ip); out = await routeParentRoster(request, env); }
   else if (path === '/chat' && request.method === 'POST') out = await routeChat(request, env);
   else if (path === '/wrapup' && request.method === 'POST') out = await routeWrapup(request, env);
   else if (path === '/state' && (request.method === 'GET' || request.method === 'PUT')) out = await routeState(request, env);

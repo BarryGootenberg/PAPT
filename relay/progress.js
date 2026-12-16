@@ -154,6 +154,18 @@ export function addWork(arenaIn, date, mins) {
   return maybeUnlock(arena, date);
 }
 
+// The parent opens a fighter right away (or every fighter). Not before the child picks a starting squad, so the
+// first-launch picker still happens; a fighter opened this way does not use up the day's unlock.
+export function parentUnlock(arenaIn, id) {
+  const arena = normal(arenaIn), r = rosterOf(arena);
+  if (r.mode !== 'starter') return { arena, ok: true, already: true };
+  if (id === 'all') { arena.roster = { mode: 'all' }; return { arena, ok: true }; }
+  if (r.needsStarters) return { arena, ok: false, reason: 'starters' };
+  if (!FIGHTER_IDS.includes(id)) return { arena, ok: false, reason: 'bad' };
+  if (r.unlocked.includes(id)) return { arena, ok: true, already: true };
+  arena.roster = Object.assign({}, arena.roster, { unlocked: r.unlocked.concat([id]), next: r.next === id ? null : r.next });
+  return { arena, ok: true };
+}
 export function blankArena(grandfathered = true) {   // false only for a new child (starter path)
   return { fights: 0, wins: 0, questions: 0, firsts: 0, finals: {}, heroWins: {}, days: [], raid: null, raidsBeaten: 0, badges: {}, card: null, seen: [], roster: blankRoster(grandfathered) };
 }

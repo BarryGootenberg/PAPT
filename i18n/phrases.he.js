@@ -1022,4 +1022,12 @@
  "Not set (boy)": "לא נבחר (בן)",
  "a boy": "בן",
  "a girl": "בת",
+ "Boss Fight fighters": "לוחמים בקרב הבוס",
+ "Every fighter is open for this child.": "כל הלוחמים פתוחים לילד הזה.",
+ "Locked fighter": "לוחם נעול",
+ "Not started yet: they pick 8 guys and 8 girls the first time they open Boss Fight.": "עוד לא התחיל: בפעם הראשונה בקרב הבוס בוחרים 8 בנים ו-8 בנות.",
+ "Unlock all": "לפתוח את כולם",
+ "Unlock now": "לפתוח עכשיו",
+ "Unlocked. They see it next time they open Boss Fight.": "נפתח. זה יופיע בפעם הבאה שייכנסו לקרב הבוס.",
+ "{n} of 30 open. One more unlocks each day after 20 minutes of real work.": "{n} מתוך 30 פתוחים. כל יום נפתח עוד אחד אחרי 20 דקות של עבודה אמיתית.",
 };
