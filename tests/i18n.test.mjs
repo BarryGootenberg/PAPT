@@ -3,6 +3,7 @@
 // This test is the stand-in for TypeScript's "TranslationKeys" check (PAPT ships plain JS, no build step).
 import { readFileSync, readdirSync } from 'node:fs';
 import worker from '../relay/worker.js';
+import { collect } from '../scripts/i18n-phrases.mjs';
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log('PASS ' + m); } else { fail++; console.log('FAIL ' + m); } };
 
@@ -83,6 +84,60 @@ ok(!home.includes("startsWith('Check my work')"), 'Check My Work is found by its
 ok(/uiLang: window\.PAPT_I18N \? PAPT_I18N\.lang\(\) : 'en'/.test(home), 'chat sends uiLang');
 ok(readFileSync('theme.js', 'utf8').includes('lang-opt'), 'language picker is in the Make it yours sheet');
 ok(readFileSync('nav.js', 'utf8').includes('inset-inline-start'), 'Back/Home buttons mirror in RTL');
+
+// ---- page text (phrase tables): every phrase the pages show has Spanish and Hebrew, same {placeholders}
+const PH = {};
+for (const l of ['es', 'he']) { const w = {}; new Function('window', readFileSync('i18n/phrases.' + l + '.js', 'utf8'))(w); PH[l] = w.PAPT_I18N_PHRASES[l]; }
+const C = collect('.');
+const holesOf = v => [...new Set(String(v).match(/\{\w+\}/g) || [])].sort().join(',');
+for (const l of ['es', 'he']) {
+  const miss = C.plain.filter(p => typeof PH[l][p] !== 'string');
+  ok(!miss.length, l + ': every page phrase has a translation (' + C.plain.length + ')' + (miss.length ? ': missing ' + miss.slice(0, 12).map(m => JSON.stringify(m) + ' in ' + C.where.get(m)).join('; ') : ''));
+  const badHoles = C.plain.filter(p => typeof PH[l][p] === 'string' && holesOf(PH[l][p]) !== holesOf(p));
+  ok(!badHoles.length, l + ': phrase {placeholders} match English' + (badHoles.length ? ': ' + badHoles.slice(0, 5).join(' | ') : ''));
+  const pmiss = C.plural.filter(p => !PH[l][p.other] || typeof PH[l][p.other] !== 'object' || !PH[l][p.other].other);
+  ok(!pmiss.length, l + ': every plural phrase has a plural set' + (pmiss.length ? ': ' + pmiss.map(p => p.other).join(' | ') : ''));
+}
+ok(Object.values(PH.he).every(v => /[א-ת]/.test(typeof v === 'string' ? v : v.other) || /^[^A-Za-z]*$/.test(typeof v === 'string' ? v : v.other) || /^(PAPT|El Campeón|Algebra|Grade 7|Comprehensive|Language Arts 2|Life Science|¡No|Cristiano|Español)/.test(typeof v === 'string' ? v : v.other)), 'Hebrew phrases are in Hebrew (course names and names excepted)');
+ok(!/[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]/.test(JSON.stringify(PH.he)), 'Hebrew phrases have no nikud (the maqaf hyphen is fine)');
+for (const p of ['Next →', 'Ready check →', '← Back', '← All entries']) ok(!/[→←]/.test(PH.he[p]) || PH.he[p].includes(p.includes('→') ? '←' : '→'), 'Hebrew arrow points the reading way: ' + p);
+
+// tx() and data-tx in the engine
+b = boot('he');
+Object.assign(b.I, {}); globalThis.__ph = PH;
+{
+  const w2 = {}; const store = { 'papt-ui-lang-v1': 'he' };
+  const html = { dataset: {}, classList: { add() {}, remove() {} } };
+  const els = [];
+  const doc = { documentElement: html, head: { appendChild() {} }, createElement: () => ({}), addEventListener: (n, f) => { if (n === 'DOMContentLoaded') doc._ready = f; },
+    querySelectorAll: sel => els.filter(e => e.attrs[sel.slice(1, -1)] !== undefined) };
+  Object.assign(w2, { PAPT_I18N_DICTS: win.PAPT_I18N_DICTS, PAPT_I18N_PHRASES: { he: PH.he, es: PH.es }, document: doc, navigator: { languages: ['he'] }, setTimeout() {},
+    localStorage: { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; } }, addEventListener() {}, dispatchEvent() {}, CustomEvent: class { constructor(t, o) { this.detail = o.detail; } } });
+  new Function('window', 'globalThis', readFileSync('i18n.js', 'utf8'))(w2, w2);
+  const T = w2.PAPT_I18N;
+  ok(T.tx('Next round') === PH.he['Next round'], 'tx() finds a phrase');
+  ok(T.tx('Round {n} of {total}', { n: 3, total: 10 }) === 'סיבוב 3 מתוך 10', 'tx() fills placeholders');
+  ok(T.tx({ one: '{count} question', other: '{count} questions' }, { count: 2 }) === 'שתי שאלות' && T.tx({ one: '{count} question', other: '{count} questions' }, { count: 7 }) === '7 שאלות', 'tx() plural sets use Hebrew dual');
+  ok(T.tx('Not in any table {x}', { x: 1 }) === 'Not in any table 1', 'tx() falls back to English');
+  const mk = (attrs, text, kids) => { const e = { attrs, textContent: text, children: kids || [], getAttribute: k => attrs[k], setAttribute: (k, v) => { attrs[k] = v; } }; els.push(e); return e; };
+  const h2 = mk({ 'data-tx': '' }, '\n   Choose your fighter  ');
+  const inp = mk({ 'data-tx-attr': 'placeholder|aria-label', placeholder: 'Search the archive', 'aria-label': 'Search the archive' }, '');
+  const filled = mk({ 'data-tx': '' }, 'Weekly Raid Boss', [{}]);
+  T.applyDom();
+  ok(h2.textContent === PH.he['Choose your fighter'], 'data-tx swaps text (whitespace ignored)');
+  ok(inp.attrs.placeholder === PH.he['Search the archive'] && inp.attrs['aria-label'] === PH.he['Search the archive'], 'data-tx-attr swaps attributes');
+  ok(filled.textContent === 'Weekly Raid Boss', 'data-tx leaves an element a script has filled with children');
+  h2.textContent = 'Next round'; T.applyDom();
+  ok(h2.textContent === PH.he['Next round'], 'data-tx re-reads text a script changed');
+  T.setLang('es', { noReload: true });
+  ok(h2.textContent === PH.es['Next round'], 'switching language re-translates from the English source');
+}
+// no English left in Boss Fight's tables: the data lines are wrapped
+const bf = readFileSync('bossfight.html', 'utf8');
+ok(/open: tx\('Ready for a friendly match\?'\)/.test(bf) && /tag: tx\('Every problem bends to her rule\. Solve or kneel\.'\)/.test(bf), 'Boss Fight taunts and final bosses go through tx()');
+ok(/data-i18n-attr="title:perk\.shield"/.test(bf) && /PAPT_I18N\.t\('perk\.hint'\)/.test(bf), 'perk keys are wired in Boss Fight');
+ok(/localizeReport/.test(home) && /'digest\.sessions'/.test(home) && /'digest\.talk'/.test(home), 'weekly report shows its fixed parts through the digest keys');
+ok(!/"value"/.test('') && /<option data-tx value="Grade 7 Math">/.test(home), 'translated options keep their English value');
 
 // ---- relay: uiLang reaches the tutor as how to TALK, not what to teach
 const calls = [];

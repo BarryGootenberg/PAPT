@@ -862,6 +862,10 @@ let store = load();            // { relay, code, pinHash, state }
 let server = { data: false, limits: false, model: '' };
 let state = null;              // tutor's memory of him: { profile, xp, sessions, mistakes, strategies }
 let chat = [];                 // [{ role:'user'|'assistant', text, images:[{media_type,data,url}] }]
+// Language switch: reload to repaint everything, unless a chat is open (then repaint what we can and keep the chat).
+window.PAPT_I18N_LIVE = true;
+window.addEventListener('papt:langchange', () => { if (!chat.length) location.reload(); });
+window.addEventListener('papt:phrases', () => { try { paintQuests(); } catch (e) { /* drawn on the next open */ } });
 let pending = [];              // photos waiting to be sent
 let startedAt = 0;
 let sessionId = '';            // one id per tutoring session, so the same miss is never logged twice

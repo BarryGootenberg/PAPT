@@ -137,6 +137,7 @@
     if (!(opts && opts.noSave)) put(KEY, id);
     stampRoot();
     applyDom();
+    if (id !== 'en' && !PHRASES[id]) loadPhrases(id, () => { applyDom(); if (root.dispatchEvent && typeof root.CustomEvent === 'function') root.dispatchEvent(new root.CustomEvent('papt:phrases', { detail: { lang: id } })); });
     if (changed && root.dispatchEvent && typeof root.CustomEvent === 'function') root.dispatchEvent(new root.CustomEvent('papt:langchange', { detail: { lang: id, dir: info(id).dir } }));
     // Pages whose scripts draw text reload to repaint it all. A page that repaints itself sets window.PAPT_I18N_LIVE = true.
     if (changed && !root.PAPT_I18N_LIVE && !(opts && opts.noReload) && root.location && typeof root.location.reload === 'function') root.setTimeout(() => root.location.reload(), 60);
@@ -144,6 +145,23 @@
   }
 
   stampRoot();
+  // Page text tables are big, so only the active language's loads: written into <head> right here (same origin,
+  // synchronous), so it is in place before any page script runs. A later switch on a live page loads it on demand.
+  function phraseSrc(id) {
+    let base = 'i18n/';
+    try { const me = root.document.currentScript || [...root.document.getElementsByTagName('script')].find(x => /(^|\/)i18n\.js(\?|$)/.test(x.src)); if (me && me.src) base = me.src.replace(/i18n\.js(\?.*)?$/, 'i18n/'); } catch (e) { /* default path */ }
+    return base + 'phrases.' + id + '.js';
+  }
+  const SRC_BASE = root.document ? phraseSrc('') : '';
+  function loadPhrases(id, done) {
+    if (id === 'en' || PHRASES[id] || !root.document) { if (done) done(); return; }
+    const s = root.document.createElement('script'); s.src = SRC_BASE.replace(/phrases\.\.js$/, 'phrases.' + id + '.js');
+    s.onload = s.onerror = () => { if (done) done(); };
+    (root.document.head || root.document.documentElement).appendChild(s);
+  }
+  if (lang !== 'en' && !PHRASES[lang] && root.document && root.document.readyState === 'loading' && typeof root.document.write === 'function') {
+    try { root.document.write('<script src="' + SRC_BASE.replace(/phrases\.\.js$/, 'phrases.' + lang + '.js') + '"><\/script>'); } catch (e) { loadPhrases(lang); }
+  }
   // Zero flicker for non-English: keep the body hidden until the tagged English text is swapped.
   // The 600 ms fallback means a broken page still shows, even if something throws before DOMContentLoaded.
   const doc = root.document;
