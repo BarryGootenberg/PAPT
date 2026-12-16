@@ -110,6 +110,7 @@
   'digest.clicked': 'Lo que le hizo clic',
   'digest.talk': 'Preguntas para la cena',
   'digest.notes': 'Notas de las sesiones',
+  'digest.rematch': 'Revancha de habilidad',
   'digest.footer': 'Hecho solo con datos de progreso guardados. Tutr no guarda las conversaciones.',
   // Voice input (stt.js). Keep identical to the FALLBACK copy in stt.js.
   'stt.micLabel': "Hablar respuesta",

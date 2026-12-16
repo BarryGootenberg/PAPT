@@ -120,6 +120,7 @@
   'digest.clicked': 'What clicked for him',
   'digest.talk': 'Dinner-table questions',
   'digest.notes': 'Session notes',
+  'digest.rematch': 'Skill Rematch',
   'digest.footer': 'Made from saved progress data only. Tutr does not store chat transcripts.',
   // Voice input (stt.js). Keep identical to the FALLBACK copy in stt.js.
   'stt.micLabel': "Speak answer",

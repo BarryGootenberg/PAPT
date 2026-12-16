@@ -111,3 +111,10 @@ html[dir="rtl"] [lang]:not(html){unicode-bidi:plaintext}
 /* Hebrew headings: Rubik bold, whatever weight a page's own heading style sets. */
 html[lang="he"] h1,html[lang="he"] h2{font-weight:800!important;letter-spacing:0!important}
 html[dir="rtl"] .numform .enter-tip{direction:rtl;unicode-bidi:plaintext;text-align:start}
+
+/* ---- picture hints (viz.js). Shading vs. track >= 3:1 and labels >= 4.5:1 on every theme (tests/viz.test.mjs). */
+html[data-theme]{--viz-primary:var(--accent);--viz-secondary:var(--cyan);--viz-track:var(--panel2);--viz-label:var(--ink);--viz-highlight:var(--accent2);--viz-stroke:var(--ink);--viz-font:var(--body)}
+html[data-theme="blush"]{--viz-primary:#b8473d;--viz-secondary:#2b7a88;--viz-highlight:#7a4bb3}
+.viz{display:block;width:100%;max-width:420px;height:auto;margin:8px 0;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-family:var(--viz-font,inherit)}
+.viz text{font-family:var(--viz-font,inherit)}
+html[dir="rtl"] .viz{direction:ltr}   /* number lines and math read left to right in every language */

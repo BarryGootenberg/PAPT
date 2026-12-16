@@ -119,6 +119,12 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 
   <div class="step" data-step="hero" hidden>
     <h2 id="h-hero" data-tx>Choose your fighter</h2>
+    <div class="perk-box" id="perkBox" hidden>
+      <p class="roster-note" id="perkNote"></p>
+      <div class="row" id="perkPick"><button class="cta" type="button" id="perkShield" data-tx>🛡️ 2nd-chance shield</button><button class="cta alt" type="button" id="perkColor" data-tx>🎨 New color for this fighter</button></div>
+      <div class="perk-colors" id="perkColors" hidden></div>
+    </div>
+    <div class="tint-row" id="tintRow" hidden><span class="muted" data-tx>Color:</span><div class="perk-colors" id="tintChips"></div></div>
     <div class="roster-box" id="rosterBox" hidden>
       <p class="roster-note" id="rosterNote"></p>
       <div class="roster-bar" id="rosterBarWrap" hidden><span id="rosterBar"></span></div>
@@ -392,6 +398,17 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .hero-card.next{border-color:var(--warn,#f5c542);border-style:dashed}
 .hero-card.next::after{content:"⏳"}
 .hero-card.pick{border-color:var(--good,#3ddc84);box-shadow:0 0 0 3px color-mix(in srgb,var(--good,#3ddc84) 40%,transparent)}
+.perk-box{display:grid;gap:8px;margin:0 0 10px;padding:10px 12px;border:2px solid var(--accent2,var(--accent));border-radius:12px;background:var(--panel)}
+.perk-colors{display:flex;gap:6px;flex-wrap:wrap}
+.perk-colors button{padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:700;cursor:pointer}
+.perk-colors button[aria-pressed="true"]{border-color:var(--accent)}
+.tint-row{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+img.tint-crimson{filter:hue-rotate(-40deg) saturate(1.4)}
+img.tint-emerald{filter:hue-rotate(90deg) saturate(1.2)}
+img.tint-gold{filter:sepia(.55) saturate(2) hue-rotate(-12deg)}
+img.tint-frost{filter:hue-rotate(180deg) saturate(.85) brightness(1.08)}
+img.tint-shadow{filter:grayscale(.6) brightness(.72) contrast(1.25)}
+img.tint-neon{filter:saturate(2.2) hue-rotate(250deg) brightness(1.08)}
 .roster-box{display:grid;gap:8px;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .roster-note{margin:0;font-size:15px;line-height:1.35}
 .roster-bar{height:10px;border-radius:999px;background:var(--panel2,var(--line));overflow:hidden}
@@ -1413,6 +1430,64 @@ function unlockedToast(ids) {
   if (n) n.textContent = tx('🔓 Unlocked: {names}! Pick who you want next.', { names });
 }
 
+// ---------------------------------------------------------------- rematch perks (relay/mastery.js)
+// A cleared Skill Rematch earns one perk: a 2nd-chance shield (one extra shield in the next fight; misses still count)
+// or a new color for a fighter (a color filter on his own art). Owned colors are picked per fighter on this screen.
+const TINT_KEY = 'papt-fighter-tint-v1';
+const TINT_NAMES = { crimson: 'Crimson', emerald: 'Emerald', gold: 'Gold', frost: 'Frost', shadow: 'Shadow', neon: 'Neon' };
+let perkState = { choices: [], shields: [], colors: [], palette: [] };
+function tints() { try { return JSON.parse(localStorage.getItem(TINT_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function tintOf(id) { const t = tints()[id]; return t && perkState.colors.includes(id + ':' + t) ? t : ''; }
+function applyTint(img, id) { img.classList.remove(...Object.keys(TINT_NAMES).map(k => 'tint-' + k)); const t = tintOf(id); if (t) img.classList.add('tint-' + t); }
+async function relayCall(path, body) {
+  const app = appStore();
+  if (!app.relay || !app.code) return null;
+  const res = await fetch(app.relay + path, body ? { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': app.code }, body: JSON.stringify(body) } : { headers: { 'x-family-code': app.code } });
+  return res.ok ? res.json() : null;
+}
+async function loadPerks() {
+  try { const out = await relayCall('/mastery/perks'); if (out && out.available) perkState = out; } catch (e) { /* offline: no perks shown */ }
+  paintPerks();
+}
+function paintPerks() {
+  const box = $('perkBox'), have = perkState.choices.length;
+  box.hidden = !have;
+  if (have) {
+    $('perkNote').textContent = tx('🎁 Skill Rematch reward! Pick one: a 2nd-chance shield for your next fight, or a new color for {name}.', { name: BOSSES[heroKey].name });
+    const owned = (perkState.palette || []).filter(c => !perkState.colors.includes(heroKey + ':' + c));
+    $('perkColor').disabled = !owned.length;
+  }
+  const mine = perkState.colors.filter(x => x.startsWith(heroKey + ':')).map(x => x.split(':')[1]);
+  $('tintRow').hidden = !mine.length;
+  const chips = $('tintChips'); chips.textContent = '';
+  for (const c of [''].concat(mine)) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = c ? tx(TINT_NAMES[c]) : tx('Original'); b.setAttribute('aria-pressed', String(tintOf(heroKey) === c));
+    b.addEventListener('click', () => { const t = tints(); if (c) t[heroKey] = c; else delete t[heroKey]; try { localStorage.setItem(TINT_KEY, JSON.stringify(t)); } catch (e) { /* this visit */ } paintPerks(); paintTints(); });
+    chips.append(b);
+  }
+  if (perkState.shields.length) $('perkNote').textContent = (have ? $('perkNote').textContent + ' ' : '') + tx('🛡️ Your next fight starts with a 2nd-chance shield.');
+  if (perkState.shields.length) box.hidden = false;
+  $('perkPick').hidden = !have;
+}
+function paintTints() { document.querySelectorAll('.hero-card').forEach(c => applyTint(c.querySelector('img'), c.dataset.hero)); }
+$('perkShield').addEventListener('click', async () => {
+  const out = await relayCall('/mastery/perks/claim', { choice: perkState.choices[0], pick: 'shield' }).catch(() => null);
+  if (out && out.ok) perkState = out;
+  paintPerks();
+});
+$('perkColor').addEventListener('click', () => {
+  const box = $('perkColors'); box.textContent = ''; box.hidden = false;
+  for (const c of (perkState.palette || []).filter(c => !perkState.colors.includes(heroKey + ':' + c))) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = tx(TINT_NAMES[c] || c);
+    b.addEventListener('click', async () => {
+      const out = await relayCall('/mastery/perks/claim', { choice: perkState.choices[0], pick: 'color', fighter: heroKey, color: c }).catch(() => null);
+      if (out && out.ok) { perkState = out; const t = tints(); t[heroKey] = c; try { localStorage.setItem(TINT_KEY, JSON.stringify(t)); } catch (e) { /* this visit */ } }
+      box.hidden = true; paintPerks(); paintTints();
+    });
+    box.append(b);
+  }
+});
+
 function paintRaid() {
   if (!PG) return;
   const r = PG.currentRaid(arenaNow(), localDay()), b = FINALS[r.boss] || FINALS.overlord, left = Math.max(0, r.hp - r.dmg);
@@ -1492,6 +1567,7 @@ function chooseBoss(id) {
 }
 function chooseHero(id) {
   heroKey = id;
+  setTimeout(() => { if (typeof paintPerks === 'function') paintPerks(); }, 0);
   try { localStorage.setItem(HERO_KEY, id); } catch (e) { /* the pick still holds until the page closes */ }
   document.querySelectorAll('.hero-card').forEach(c => c.setAttribute('aria-checked', String(c.dataset.hero === id)));
   document.querySelectorAll('.boss-card').forEach(c => { c.hidden = c.dataset.boss === id; });   // you cannot fight yourself
@@ -1524,7 +1600,7 @@ function paintVs(el, won) {
     const cap = document.createElement('figcaption'); cap.textContent = who.name;
     fig.append(img, cap); return fig;
   };
-  const mid = document.createElement('span'); mid.className = 'mid'; mid.textContent = won ? 'beats' : 'VS';
+  const mid = document.createElement('span'); mid.className = 'mid'; mid.textContent = won ? tx('beats') : 'VS';
   el.textContent = '';
   el.append(side(BOSSES[heroKey], 'win'), mid, won ? side(finalBoss(), 'lose boss') : side(BOSSES[bossKey], 'lose'));
   el.hidden = false;
@@ -1807,6 +1883,11 @@ function startFight(custom) {
   const tier = TIERS[diffKey];
   st = null;                                            // a new fight uses the difficulty picked now
   st = { started: Date.now(), diff: diffKey, rounds: Array.isArray(custom) ? custom : buildRounds(subject, n, diffOf(), ft.id === 'rookie' ? Infinity : n - hits), xpFirst: tier.first, xpClear: tier.clear, total: n, finalHits: hits, tier: ft.id, maxShields: shields, round: 0, hp: n, shields, tries: 0, firsts: 0, clears: 0, xp: 0, missed: [], done: false, won: false };
+  if (!Array.isArray(custom) && perkState.shields.length) {   // a 2nd-chance shield from a cleared rematch: one extra shield, spent once
+    const id = perkState.shields.shift();
+    st.shields++; st.maxShields++; st.perkShield = id;
+    relayCall('/mastery/perks/shield', { id }).catch(() => {});
+  }
   saveFight();
   const pre = new Image(); pre.src = finalBoss().face;
   paintBattle(false);
@@ -1836,6 +1917,7 @@ function paintBattle(resumed) {
   const hero = BOSSES[heroKey];
   $('meImg').src = hero.face;
   $('meImg').alt = hero.name;
+  applyTint($('meImg'), heroKey); applyTint($('heroImg'), heroKey);
   $('meName').textContent = hero.name;
   $('meFig').style.animation = '';
   $('heroImg').src = hero.thumb;
@@ -2313,7 +2395,7 @@ $('quickStart').textContent = tx('⚡ Same as last time: {hero} vs {rival} · {d
 showStep(0);
 
 // Boss forms, the weekly raid and badges use the same rules file as the relay.
-import('./relay/progress.js').then(m => { PG = m; paintTiers(); enterLabel(); paintRaid(); paintRoster(); }).catch(() => { /* old browser or offline before first load: plain Rookie fights */ });
+import('./relay/progress.js').then(m => { PG = m; paintTiers(); enterLabel(); paintRaid(); paintRoster(); loadPerks().then(paintTints); }).catch(() => { /* old browser or offline before first load: plain Rookie fights */ });
 
 // Load the final bosses in the background, so the last question never waits for its picture.
 const warm = () => { for (const b of Object.values(FINALS)) { const im = new Image(); im.decoding = 'async'; im.src = b.face; } };

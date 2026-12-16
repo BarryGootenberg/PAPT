@@ -110,6 +110,7 @@
   'digest.clicked': 'מה שנפל לו האסימון',
   'digest.talk': 'שאלות לארוחת הערב',
   'digest.notes': 'הערות מהשיעורים',
+  'digest.rematch': 'קרב חוזר',
   'digest.footer': 'נבנה רק מנתוני התקדמות שמורים. Tutr לא שומר את השיחות.',
   // Voice input (stt.js). Keep identical to the FALLBACK copy in stt.js.
   'stt.micLabel': "הקלטת תשובה",

@@ -21,6 +21,7 @@
 <script src="i18n.js"></script>
 <script src="profile.js"></script>
 <script src="stt.js" defer></script>
+<script src="viz.js" defer></script>
 <link rel="stylesheet" href="theme.css">
 <style>
 .arena .boss .sh{display:none}
@@ -185,6 +186,14 @@ button.tool{width:100%;text-align:start;font:inherit;cursor:pointer}
 .rm-choices button{text-align:start;padding:12px 14px}
 .rm-choices button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--panel2))}
 .rm-fb{margin:0;font-weight:700;min-height:1.4em}
+.warm{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;border:1px dashed var(--accent2);background:var(--panel)}
+.warm .rm-tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+.warm .rm-q{font-size:17px}
+.warm input{flex:1;min-width:120px}
+.m-extras{display:flex;gap:8px;flex-wrap:wrap}
+.qf-pill,.perk-note{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none}
+.qf-fact{margin:0;font:800 44px/1.1 var(--display);text-align:center;font-variant-numeric:tabular-nums}
+#qfAns{font-size:24px;text-align:center}
 .rm-fb.good{color:var(--good)}
 .audit-item{padding:10px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:14px}
 .audit-item .votes button{padding:4px 10px;min-width:0}
@@ -716,6 +725,17 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <span class="muted" id="rmCount"></span>
       <button class="cta" type="button" id="rmStart" data-i18n="rematch.start">Start Rematch</button>
     </div>
+    <div class="warm" id="warmCard" hidden>
+      <span class="rm-tag" data-tx>🔥 Quick warm-up</span>
+      <p class="rm-q" id="warmQ"></p>
+      <div class="rm-choices" id="warmChoices" hidden></div>
+      <div class="row"><input id="warmAns" type="text" autocomplete="off" aria-label="Your answer" data-tx-attr="aria-label" hidden><button class="cta" type="button" id="warmCheck" data-tx>Check</button><button class="ghost" type="button" id="warmHide" data-tx>Later</button></div>
+      <p class="rm-fb" id="warmFb" role="status"></p>
+    </div>
+    <div class="m-extras" id="mExtras" hidden>
+      <button class="ghost qf-pill" type="button" id="qfPill" hidden></button>
+      <a class="ghost perk-note" href="bossfight.html" id="perkNote" hidden data-tx>🎁 You earned a Boss Fight perk! Claim it in Boss Fight.</a>
+    </div>
     <div class="starts" id="starts">
       <button class="start m-check" type="button" data-start="Check my work! I finished my homework and I'm sending a photo." data-i18n-attr="data-start:home.check.msg"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4 12 14l-3-3"/></svg></span><span class="tx"><b data-i18n="home.check.title">Check My Work</b><span data-i18n="home.check.sub">Homework review and feedback</span></span><span class="chev" aria-hidden="true">›</span></button>
       <button class="start m-stuck" type="button" data-start="I'm stuck on my homework." data-i18n-attr="data-start:home.stuck.msg"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span><span class="tx"><b data-i18n="home.stuck.title">I'm Stuck</b><span data-i18n="home.stuck.sub">Step-by-step hints, never the answer</span></span><span class="chev" aria-hidden="true">›</span></button>
@@ -815,6 +835,19 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
     </div>
   </aside>
 </section>
+
+<dialog id="qfDialog" aria-labelledby="qfTitle">
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="row" style="justify-content:space-between"><h2 id="qfTitle" style="margin:0" data-tx>⚡ Quick Facts</h2><span class="muted" id="qfStep"></span></div>
+    <p class="qf-fact" id="qfQ" dir="ltr"></p>
+    <input id="qfAns" type="text" inputmode="numeric" autocomplete="off" aria-label="Your answer" data-tx-attr="aria-label">
+    <p class="rm-fb" id="qfFb" role="status"></p>
+    <div class="row">
+      <button class="cta" type="button" id="qfCheck" data-tx>Check</button>
+      <button class="ghost" type="button" id="qfClose" data-tx>Done</button>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="rmDialog" aria-labelledby="rmDTitle">
   <div style="display:flex;flex-direction:column;gap:12px">
@@ -1397,6 +1430,8 @@ async function loadRematch() {
   try {
     const out = await api('/mastery/active');
     rm = out.task;
+    paintExtras(out);
+    loadWarmup();
     $('rematchCard').hidden = !rm;
     if (!rm) return;
     $('rmTitle').textContent = rm.title;
@@ -1413,7 +1448,7 @@ function rmPaint() {
   $('rmNext').hidden = true; $('rmSkip').hidden = true; $('rmHelp').hidden = true;
   if (!it) {
     $('rmStep').textContent = '';
-    $('rmQ').textContent = tx('🏆 Rematch cleared! Every skill you won just hit the Raid Boss.');
+    $('rmQ').textContent = tx('🏆 Rematch cleared! Every skill you won just hit the Raid Boss. A Boss Fight perk is waiting for you too.');
     $('rmChoices').hidden = true; $('rmAns').hidden = true; $('rmCheck').hidden = true;
     $('rmSubj').textContent = '';
     return;
@@ -1448,6 +1483,78 @@ async function openRematch() {
   } catch (e) { $('rmQ').textContent = e.message; }
 }
 $('rmStart').addEventListener('click', openRematch);
+
+// ---------------------------------------------------------------- Quick Facts, 2-week warm-up, perks (relay/mastery.js)
+function paintExtras(out) {
+  const n = (out && out.facts) || 0, perk = (out && out.perkChoices) || 0;
+  $('qfPill').hidden = !n; $('qfPill').textContent = tx('⚡ Quick Facts · {n}', { n });
+  $('perkNote').hidden = !perk;
+  $('mExtras').hidden = !n && !perk;
+}
+let warm = null, warmPick = null;
+async function loadWarmup() {
+  if (!server.mastery || $('warmCard').dataset.later === localDay()) return;
+  try {
+    const out = await api('/mastery/retention');
+    warm = out.check;
+    $('warmCard').hidden = !warm;
+    if (!warm) return;
+    $('warmQ').textContent = warm.question; $('warmFb').textContent = ''; $('warmFb').className = 'rm-fb';
+    $('warmCheck').hidden = false; warmPick = null;
+    const box = $('warmChoices'); box.textContent = ''; box.hidden = warm.kind !== 'choice'; $('warmAns').hidden = warm.kind === 'choice'; $('warmAns').value = '';
+    if (warm.kind === 'choice') warm.choices.forEach((c, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost'; b.textContent = c; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => { warmPick = i; box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+      box.append(b);
+    });
+  } catch (e) { $('warmCard').hidden = true; }
+}
+const localDay = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+$('warmHide').addEventListener('click', () => { $('warmCard').dataset.later = localDay(); $('warmCard').hidden = true; });
+$('warmAns').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('warmCheck').click(); } });
+$('warmCheck').addEventListener('click', async () => {
+  if (!warm) return;
+  const body = { id: warm.id };
+  if (warm.kind === 'choice') { if (warmPick === null) { $('warmFb').textContent = tx('Pick one first.'); return; } body.choice = warmPick; }
+  else { if (!$('warmAns').value.trim()) { $('warmFb').textContent = tx('Type your answer first.'); return; } body.answer = $('warmAns').value.trim(); }
+  $('warmCheck').disabled = true;
+  try {
+    const out = await api('/mastery/retention/answer', { method: 'POST', body });
+    $('warmCheck').hidden = true;
+    if (out.result === 'held') { $('warmFb').className = 'rm-fb good'; $('warmFb').textContent = tx('💪 Still got it, two weeks later. That one is yours.'); }
+    else { $('warmFb').className = 'rm-fb'; $('warmFb').textContent = tx('Not yet, and that\'s useful to know. It goes back in your Skill Rematch so it sticks this time.'); }
+    setTimeout(loadRematch, 2500);
+  } catch (e) { $('warmFb').textContent = e.message; }
+  $('warmCheck').disabled = false;
+});
+let qf = [], qfAt = 0, qfT0 = 0;
+function qfPaint() {
+  $('qfFb').textContent = ''; $('qfFb').className = 'rm-fb';
+  if (qfAt >= qf.length) { $('qfQ').textContent = '🏁'; $('qfStep').textContent = ''; $('qfAns').hidden = true; $('qfCheck').hidden = true; $('qfFb').textContent = tx('Round done. Facts you nail on 2 different days retire for good.'); return; }
+  $('qfStep').textContent = tx('{n} of {total}', { n: qfAt + 1, total: qf.length });
+  $('qfQ').textContent = qf[qfAt].q + ' = ?';
+  $('qfAns').hidden = false; $('qfCheck').hidden = false; $('qfAns').value = ''; qfT0 = Date.now();
+  setTimeout(() => $('qfAns').focus(), 50);
+}
+$('qfPill').addEventListener('click', async () => {
+  const d = $('qfDialog'); if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  $('qfQ').textContent = '…'; qf = []; qfAt = 0;
+  try { qf = (await api('/mastery/facts')).facts || []; } catch (e) { $('qfFb').textContent = e.message; return; }
+  qfPaint();
+});
+$('qfAns').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('qfCheck').click(); } });
+$('qfCheck').addEventListener('click', async () => {
+  const f = qf[qfAt];
+  if (!f || !$('qfAns').value.trim()) return;
+  $('qfCheck').disabled = true;
+  try {
+    const out = await api('/mastery/facts/answer', { method: 'POST', body: { key: f.key, answer: $('qfAns').value.trim(), ms: Date.now() - qfT0 } });
+    if (out.result === 'right') { $('qfFb').className = 'rm-fb good'; $('qfFb').textContent = out.retired ? tx('✅ Retired! You own that fact now.') : tx('✅ Yes!'); qfAt++; setTimeout(qfPaint, 700); }
+    else { $('qfFb').textContent = tx('Not yet. It comes back next round.'); qfAt++; setTimeout(qfPaint, 1400); }
+  } catch (e) { $('qfFb').textContent = e.message; }
+  $('qfCheck').disabled = false;
+});
+$('qfClose').addEventListener('click', () => { $('qfDialog').close(); loadRematch(); });
 $('rmClose').addEventListener('click', () => { $('rmDialog').close(); loadRematch(); });
 $('rmAns').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('rmCheck').click(); } });
 $('rmCheck').addEventListener('click', async () => {
@@ -1466,9 +1573,18 @@ $('rmCheck').addEventListener('click', async () => {
       rmShow(hit ? tx('🎯 Locked in! You won this skill back and hit the Raid Boss for {n}.', { n: hit }) : tx('🎯 Locked in! You won this skill back.'), 'good');
       $('rmCheck').hidden = true; $('rmHelp').hidden = true; $('rmSkip').hidden = true; $('rmNext').hidden = false;
       if (server.data) { api('/state').then(g => { if (g.state) { state = g.state; store.state = state; save(); paintXp(); } }).catch(() => {}); }
+    } else if (out.result === 'not_yet' && out.visual) {
+      it.visual = true;
+      rmShow(tx('Not yet. Let\'s see it as a picture: tap Get help and your tutor will draw it out.'));
+      $('rmCheck').disabled = false; $('rmHelp').hidden = false; $('rmHelp').focus(); $('rmSkip').hidden = !out.offerSkip;
     } else if (out.result === 'not_yet') {
       rmShow(tx('Not yet. One spot to look at. Try again, or get a hand.'));
       $('rmCheck').disabled = false; $('rmHelp').hidden = false; $('rmSkip').hidden = !out.offerSkip;
+    } else if (out.result === 'cooling_down') {
+      it.status = 'cooling_down';
+      if (rematchHelp === it.id) rematchHelp = '';
+      rmShow(tx('This one is being stubborn, and that\'s normal. It takes a short break and comes back in a few days in a friendlier version. You still showed up for it.'));
+      $('rmCheck').hidden = true; $('rmHelp').hidden = true; $('rmSkip').hidden = true; $('rmNext').hidden = false;
     } else { rmShow(tx('This one already counted.')); it.status = 'right'; $('rmNext').hidden = false; $('rmCheck').hidden = true; }
   } catch (e) { rmShow(e.message); $('rmCheck').disabled = false; }
 });
@@ -1499,8 +1615,17 @@ function openHome() {
 }
 
 // The tutor wraps examples in [note]...[/note] (or [note Example]...[/note]). Each one becomes a sticky note.
+// [viz type key=value ...] tags become picture hints drawn by viz.js from fixed templates (a bad tag draws nothing).
 // Built with text nodes only, so nothing the model writes can turn into HTML.
 function fillTutorText(div, text) {
+  const V = window.PAPT_VIZ;
+  if (!V || !/\[viz\s/i.test(text)) return fillNotes(div, text);
+  for (const part of V.split(text)) {
+    if (part.viz) { const svg = V.draw(part.viz, document); if (svg) div.appendChild(svg); }
+    else if (part.text && part.text.trim()) fillNotes(div, part.text);
+  }
+}
+function fillNotes(div, text) {
   const re = /\[note(?:[ :]+([^\]]{1,30}))?\]([\s\S]*?)(?:\[\/note\]|$)/gi;
   let at = 0, m;
   while ((m = re.exec(text))) {
@@ -1728,7 +1853,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // template lines are shown in the app language here; skill names, session notes and dinner questions stay as written.
 const REPORT_HEADS = { 'Please read first': 'digest.readFirst', 'Momentum': 'digest.momentum', 'Mastered this week': 'digest.mastered', 'Practiced': 'digest.practiced',
   'Still training': 'digest.practice', 'Boss Fight arena': 'digest.arena', 'Is the teaching working?': 'digest.working', 'What clicked for him': 'digest.clicked',
-  'Dinner-table questions': 'digest.talk', 'Session notes': 'digest.notes' };
+  'Dinner-table questions': 'digest.talk', 'Session notes': 'digest.notes', 'Skill Rematch': 'digest.rematch' };
 function localizeReport(md) {
   if (PAPT_I18N.lang() === 'en') return md;
   const T = PAPT_I18N.t;

@@ -197,3 +197,97 @@ ok(home.includes("parentApi('/parent/mastery/audit')") && home.includes('id="r-a
   ok(count() === rows.length, 'the same fight sent twice logs nothing new');
   ok(q("SELECT COUNT(*) n FROM skill_queue WHERE skill_code IN ('X.math.two-step-equations','X.civics.branches')")[0].n === 2, 'both skills are in the Skill Rematch queue');
 }
+
+// 14) Phases 2 and 3: picture start, cooldowns (easier on return, struggle flag), 2-week retention, perks, Quick Facts,
+//     the misread nudge and the weekly summary. A separate student so nothing above changes.
+{
+  const e2 = Object.assign({}, env, { STUDENT_ID: 'p2' });
+  const briefs = [];
+  let n = 0;
+  const deps = { grade: 7, gradeFor: () => 7, callClaude: async (e, p) => { briefs.push(JSON.stringify(p.messages)); n++; return { content: [{ type: 'tool_use', name: 'make_twin', input: { practice_id: 0, question: 'Twin question number ' + n + ': what is 6 times 7?', kind: 'number', answer_expr: '6*7' } }] }; } };
+  for (const k of ['A', 'B', 'C']) await M.logMistake(e2, mistake({ skill_code: 'MA.7.P2.' + k, skill_name: 'Skill ' + k, problem_text: 'orig ' + k }), { session: 'p2' });
+  await M.maybeCreateTask(e2, 1);
+  let t = await M.startTask(e2, deps);
+  const [A, B, C] = ['A', 'B', 'C'].map(k => t.task.items.find(i => i.skill === 'Skill ' + k));
+  const qs = code => q("SELECT * FROM skill_queue WHERE student_id = 'p2' AND skill_code = 'MA.7.P2." + code + "'").at(-1);
+  // Miss once (miss count reaches the trigger): picture next.
+  let a = await M.answerItem(e2, A.id, { text: '41' }, deps);
+  ok(a.result === 'not_yet' && a.visual === true && qs('A').status === 'visual_remediation', 'a rematch miss on a skill missed before switches to the picture (Rung 3)');
+  ok((await M.helpContext(e2, A.id)).visual === true && (await M.activeTask(e2)).task.items.find(i => i.id === A.id).visual === true, 'Get help and the card both know to start with a picture');
+  // Still a miss after the picture: cooldown, Again, parent flag.
+  a = await M.answerItem(e2, A.id, { text: '40' }, deps);
+  ok(a.result === 'cooling_down' && a.again && a.again.rating === 'again' && qs('A').status === 'cooling_down' && qs('A').cooldown_count === 1, 'still a miss after the picture: the skill cools down, FSRS Again');
+  ok(qs('A').cooldown_until > Date.now() + 2.9 * 864e5 && q("SELECT * FROM parent_flags WHERE student_id='p2' AND reason='cooled_down'").length === 1, 'cooldown lasts COOLDOWN_DAYS and is flagged for the parent');
+  // Right first try: mastered + retention date.
+  a = await M.answerItem(e2, B.id, { text: '42' }, deps);
+  ok(a.result === 'right' && qs('B').retention_due_at >= Date.now() + 13.9 * 864e5, 'a mastered skill gets its 2-week retention date');
+  // Skip the last: task done, one perk to pick.
+  a = await M.skipItem(e2, C.id);
+  ok(a.taskDone && q("SELECT * FROM bossfight_perks WHERE student_id='p2' AND kind='perk_choice' AND used_at IS NULL").length === 1, 'clearing the task (skips and cooldowns count) earns one perk choice');
+  // Cooldown over: back in the queue one level easier; the twin is written a grade lower.
+  sqlite.prepare("UPDATE skill_queue SET cooldown_until = 1 WHERE student_id='p2' AND skill_code='MA.7.P2.A'").run();
+  await M.reviveCooldowns(e2.MDB, 'p2');
+  ok(qs('A').status === 'queued' && qs('A').difficulty_offset === -1, 'after the cooldown it comes back one level easier');
+  await M.maybeCreateTask(e2, 1);
+  briefs.length = 0;
+  t = await M.startTask(e2, deps);
+  ok(briefs.some(b => b.includes('grade 6')), 'the comeback twin is written one grade lower');
+  const A2 = t.task.items.find(i => i.skill === 'Skill A');
+  await M.answerItem(e2, A2.id, { text: '1' }, deps);
+  a = await M.answerItem(e2, A2.id, { text: '2' }, deps);
+  ok(a.result === 'cooling_down' && q("SELECT * FROM parent_flags WHERE student_id='p2' AND reason='persistent_struggle'").length === 1, 'a second cooldown flags a possible foundation gap');
+  sqlite.prepare("UPDATE skill_queue SET cooldown_until = 1, difficulty_offset = -2 WHERE student_id='p2' AND skill_code='MA.7.P2.A'").run();
+  await M.reviveCooldowns(e2.MDB, 'p2');
+  ok(qs('A').difficulty_offset === -2, 'never more than 2 levels easier');
+  // Retention: due -> a warm-up twin without its answer. A miss = slipped and back in the queue.
+  sqlite.prepare("UPDATE skill_queue SET retention_due_at = 1 WHERE student_id='p2' AND skill_code='MA.7.P2.B' AND status='mastered'").run();
+  let r1 = await M.retentionDue(e2, deps);
+  ok(r1.check && r1.check.question.startsWith('Twin question') && !JSON.stringify(r1).includes('42'), 'a due skill shows one warm-up twin, never its answer');
+  ok((await M.retentionDue(e2, deps)).check.id === r1.check.id, 'the same warm-up until it is answered');
+  a = await M.answerRetention(e2, r1.check.id, { text: '7' }, deps);
+  ok(a.result === 'slipped' && a.again && q("SELECT * FROM skill_queue WHERE student_id='p2' AND skill_code='MA.7.P2.B' AND status='queued'").length === 1, 'a slipped skill goes back in the queue (concept gap), FSRS Again');
+  ok((await M.answerRetention(e2, r1.check.id, { text: '42' }, deps)).already, 'a warm-up counts once');
+  // Perks: a color (once per fighter+color), a shield spent once.
+  let pk = await M.perks(e2);
+  const choice = pk.choices[0];
+  ok(!(await M.claimPerk(e2, choice, 'color', 'nobody', 'crimson', ['volt'])).ok && !(await M.claimPerk(e2, choice, 'color', 'volt', 'plaid', ['volt'])).ok, 'unknown fighters and colors are refused');
+  pk = await M.claimPerk(e2, choice, 'color', 'volt', 'crimson', ['volt']);
+  ok(pk.ok && pk.colors.includes('volt:crimson') && !pk.choices.includes(choice), 'a perk can unlock a fighter color');
+  ok(!(await M.claimPerk(e2, choice, 'shield')).ok, 'a perk choice is used once');
+  sqlite.prepare("INSERT INTO bossfight_perks (id, student_id, kind, source_item_id, created_at) VALUES ('pc2', 'p2', 'perk_choice', 'task:x', 1)").run();
+  pk = await M.claimPerk(e2, 'pc2', 'shield');
+  ok(pk.ok && pk.shields.length === 1, 'or a 2nd-chance shield');
+  ok((await M.useShield(e2, pk.shields[0])).ok && !(await M.useShield(e2, pk.shields[0])).ok, 'a shield is spent once');
+  // Quick Facts.
+  ok(M.factKey('mul: 7 × 8') === 'mul:7x8' && M.factKey('div:56/8') === 'div:56/8' && M.factKey('div:57/8') === null && M.factKey('sub:3-9') === null && M.factKey('pow:2^3') === null, 'only real basic facts become Quick Facts');
+  await M.logMistake(e2, mistake({ error_tag: 'careless_slip', fact_key: 'mul:7x8', problem_text: '7 x 8 in a word problem', wrong_answer: '54' }), { session: 'qf' });
+  let round = await M.factsRound(e2);
+  ok(round.facts.length === 1 && round.facts[0].q === '7 × 8' && !JSON.stringify(round).includes('56'), 'a fact slip becomes a Quick Fact, answer kept on the relay');
+  ok((await M.answerFact(e2, 'mul:7x8', '56', 900, '2026-12-16')).result === 'right' && !(await M.answerFact(e2, 'mul:7x8', '56', 800, '2026-12-16')).retired, 'right answers build a streak');
+  a = await M.answerFact(e2, 'mul:7x8', '56', 700, '2026-12-17');
+  ok(a.retired && (await M.factsCount(e2)) === 0, '3 in a row over 2 different days retires the fact');
+  await M.logMistake(e2, mistake({ error_tag: 'careless_slip', fact_key: 'add:9+6', problem_text: 'p1', wrong_answer: '14' }), { session: 'qf2' });
+  a = await M.answerFact(e2, 'add:9+6', '16', 0, '2026-12-17');
+  ok(a.result === 'not_yet' && a.promoted && q("SELECT * FROM skill_queue WHERE student_id='p2' AND skill_code='FACT.add'").length === 1, 'a fact missed FACT_PROMOTE_AFTER times moves to the skill queue');
+  ok(q("SELECT * FROM parent_flags WHERE student_id='p2' AND reason='fact_promoted'").length === 1, 'and is flagged for the parent');
+  // Misread nudge: once per misread.
+  await M.logMistake(e2, mistake({ error_tag: 'misread_prompt', problem_text: 'read me', wrong_answer: 'x' }), { session: 'mr' });
+  ok(await M.takeMisreadNudge(e2) && !(await M.takeMisreadNudge(e2)), 'a misread gets one habit nudge next session');
+  // Weekly summary.
+  const w = await M.weekSummary(e2, Date.now() - 7 * 864e5, Date.now() + 864e5);
+  ok(w.cooled.length === 2 && w.struggle.join() === 'Skill A' && w.facts.length === 1 && w.misreads === 1 && w.retention.checked === 1 && w.retention.held === 0, 'the weekly summary has cooldowns, struggles, facts, misreads and retention');
+}
+// 15) Routes: the card hears about Quick Facts and perks; the misread nudge reaches the tutor once.
+{
+  await M.logMistake(env, mistake({ error_tag: 'careless_slip', fact_key: 'mul:6x7', problem_text: 'six sevens', wrong_answer: '48' }), { session: 'r15' });
+  let r = await call('/mastery/active');
+  ok(r.body.facts === 1 && typeof r.body.perkChoices === 'number', '/mastery/active reports Quick Facts and perk choices');
+  r = await call('/mastery/facts');
+  ok(r.body.facts[0].q === '6 × 7', '/mastery/facts gives the round');
+  await M.logMistake(env, mistake({ error_tag: 'misread_prompt', problem_text: 'read', wrong_answer: 'y' }), { session: 'r15' });
+  script = [{ stop_reason: 'end_turn', content: [{ type: 'text', text: 'Quick habit: underline what the question asks. Hi!' }] }, { stop_reason: 'end_turn', content: [{ type: 'text', text: 'Hi!' }] }];
+  await call('/chat', 'POST', { messages: [{ role: 'user', content: 'hi' }], session: 'n1' });
+  ok(JSON.stringify(claude.at(-1).system).includes('HABIT NUDGE'), 'the first message after a misread carries the nudge');
+  await call('/chat', 'POST', { messages: [{ role: 'user', content: 'hi again' }], session: 'n2' });
+  ok(!JSON.stringify(claude.at(-1).system).includes('HABIT NUDGE'), 'only once');
+}
