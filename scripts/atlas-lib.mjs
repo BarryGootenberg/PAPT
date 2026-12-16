@@ -33,6 +33,9 @@ export function check(ev) {
   need(/^[a-z0-9-]+$/.test(ev.id || ''), 'id');
   need(ev.title && ev.date_display && ERAS[ev.era], 'title, date and era');
   need(ev.coords && Math.abs(ev.coords.lat) <= 90 && Math.abs(ev.coords.lng) <= 180, 'coordinates');
+  // v1.5 globe: an event may belong to several eras (its main era first) and has the zoom where its pin first shows.
+  if (ev.eras !== undefined) need(Array.isArray(ev.eras) && ev.eras.length && ev.eras.every(k => ERAS[k]) && ev.eras.includes(ev.era) && new Set(ev.eras).size === ev.eras.length, 'eras is a list of known eras that includes its main era');
+  if (ev.min_zoom !== undefined) need(Number.isInteger(ev.min_zoom) && ev.min_zoom >= 1 && ev.min_zoom <= 8, 'min_zoom is a whole number from 1 to 8');
   const ov = ev.overview || {};
   need(Array.isArray(ov.paragraphs) && ov.paragraphs.length >= 3, 'overview has 3+ paragraphs');
   need(ov.url && ov.license && ov.license_url, 'overview credit and license');
@@ -81,6 +84,7 @@ export function forApp(ev, world) {
   return {
     id: ev.id, title: ev.title, category: ev.category, era: ev.era, start_year: ev.start_year, end_year: ev.end_year,
     date_display: ev.date_display, region: ev.region, ss_codes: ev.ss_codes || [], pin: project(world, ev.coords.lng, ev.coords.lat),
+    coords: { lat: ev.coords.lat, lng: ev.coords.lng }, eras: ev.eras || [ev.era], min_zoom: ev.min_zoom || 1,
     overview: ev.overview, must_know: ev.must_know, primary_sources: ev.primary_sources, books: ev.books || [],
     images: ev.images.map(i => ({ id: i.id, kind: i.kind, title: i.title, caption: i.caption, year: i.year, credit: i.credit, license: i.license,
       license_url: i.license_url, source_url: i.source_url, museum_name: i.museum_name || null, museum_city: i.museum_city || null, accession_number: i.accession_number || null })),
@@ -95,4 +99,12 @@ export function forRelay(ev) {
     images: Object.fromEntries(ev.images.map(i => [i.id, { url: i.thumb_url, title: i.title }])),
     quiz: Object.fromEntries(ev.quiz.map(q => [q.id, { q: q.q, options: q.options, answer: q.answer_index, explain: q.explain || '', mk: q.mk }])),
   };
+}
+
+// Copy-paste between chats can turn a plain address into a markdown link ("[https://x](https://x)").
+// Any such link in the Atlas's own code or data stops the build, so a broken address never ships.
+// (A bare "](" is legal JavaScript, e.g. handlers[tab](body), so only "[http…](" counts.)
+export const MANGLED_LINK = /\[(https?:\/\/|pmtiles:\/\/)[^\]\s]*\]\(/;
+export function mangledLinks(files) {
+  return files.filter(f => MANGLED_LINK.test(f.text)).map(f => f.name + ' has a pasted markdown link "[http…](…)"');
 }

@@ -109,3 +109,7 @@ python scripts/ingest_knowledge.py upload-d1 --what encyclopedia
 **D1 free plan writes only 100,000 rows a day.** `upload-d1` loads at most ~90,000 a day (counted per UTC day, across runs), then stops and says so. Run it again after 8 PM Florida time (midnight UTC) and it continues where it left off. `--what all` does the dictionary first, then the encyclopedia. Nothing is ever charged. On Workers Paid, add `--daily-row-budget 0` to load it all at once.
 
 Every step can be re-run safely after a crash: downloads resume, finished Wikipedia shards are skipped, and uploaded parts are remembered in `data/state/`.
+
+## World Atlas globe (v1.5, Slice A)
+
+`atlas-globe.js` draws a 3D globe with MapLibre GL JS v5 (`vendor/maplibre`, BSD-3). Everything it loads is in this repo: satellite tiles `atlas/tiles/bluemarble/{z}/{x}/{y}.webp` (zoom 0–5, made by `scripts/build-atlas-tiles.py` from a NASA Blue Marble world image, public domain), place names `atlas/labels/ne_places.geojson` (`scripts/build-atlas-labels.py`, Natural Earth, public domain) and Noto Sans letters `atlas/fonts/` (OFL, pre-built by Protomaps). No WebGL, or no tiles within 3 seconds: the flat d3 map stays. The 🗺️ Flat map / 🌍 Globe button is remembered on the device. Spec: the PAPT project doc `papt-atlas-v1.5-spec.md`.

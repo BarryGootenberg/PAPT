@@ -1,5 +1,5 @@
 {
- "id": "silk-road", "title": "The Silk Road", "category": "exploration", "era": "ancient",
+ "id": "silk-road", "title": "The Silk Road", "category": "exploration", "era": "ancient", "eras": ["ancient", "medieval"], "min_zoom": 1,
  "start_year": -130, "end_year": 1453, "date_display": "about 130 BCE – 1450s",
  "coords": {"lat": 39.65, "lng": 66.96}, "region": "Asia and Europe", "ss_codes": [],
  "overview": {

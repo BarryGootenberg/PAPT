@@ -1,5 +1,5 @@
 {
- "id": "penicillin", "title": "The Discovery of Penicillin", "category": "science_law", "era": "modern",
+ "id": "penicillin", "title": "The Discovery of Penicillin", "category": "science_law", "era": "modern", "eras": ["modern"], "min_zoom": 1,
  "start_year": 1928, "end_year": 1945, "date_display": "1928 – 1945",
  "coords": {"lat": 51.517, "lng": -0.174}, "region": "Europe", "ss_codes": [],
  "overview": {

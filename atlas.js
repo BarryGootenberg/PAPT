@@ -90,18 +90,25 @@
   const up = e => { pts.delete(e.pointerId); if (pts.size < 2) lastPinch = 0; if (!pts.size) map.classList.remove('drag'); };
   map.addEventListener('pointerup', up); map.addEventListener('pointercancel', up);
   map.addEventListener('wheel', e => { e.preventDefault(); const m = toMap(e.clientX, e.clientY); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, m.x, m.y); }, { passive: false });
-  $('zin').addEventListener('click', () => zoomAt(1.5, view.x + view.w / 2, view.y + view.h / 2));
-  $('zout').addEventListener('click', () => zoomAt(1 / 1.5, view.x + view.w / 2, view.y + view.h / 2));
-  $('zreset').addEventListener('click', () => { Object.assign(view, { x: 0, y: 0, w: W.w, h: W.h }); setView(); });
+  // The same + / − / ⟲ buttons drive the 3D globe when it is showing (atlas-globe.js).
+  const G = () => window.PAPT_GLOBE && window.PAPT_GLOBE.active ? window.PAPT_GLOBE : null;
+  $('zin').addEventListener('click', () => { if (G()) return G().zoom(1); zoomAt(1.5, view.x + view.w / 2, view.y + view.h / 2); });
+  $('zout').addEventListener('click', () => { if (G()) return G().zoom(-1); zoomAt(1 / 1.5, view.x + view.w / 2, view.y + view.h / 2); });
+  $('zreset').addEventListener('click', () => { if (G()) return G().reset(); Object.assign(view, { x: 0, y: 0, w: W.w, h: W.h }); setView(); });
 
   // ---------------------------------------------------------------- eras + list
-  const shown = () => EVENTS.filter(ev => era === 'all' || ev.era === era);
+  // An event can belong to more than one era (the Silk Road is Ancient and Medieval); its main era is ev.era.
+  const inEra = (ev, k) => k === 'all' || (ev.eras || [ev.era]).includes(k);
+  const shown = () => EVENTS.filter(ev => inEra(ev, era));
   function drawEras() {
     const box = $('eras');
     box.textContent = '';
     for (const [k, name] of ERAS) {
-      const n = EVENTS.filter(ev => k === 'all' || ev.era === k).length;
-      box.append(el('button', { type: 'button', class: 'era', 'aria-pressed': String(era === k), onclick: () => { era = k; drawEras(); drawPins(); drawList(); } }, name + (k === 'all' ? '' : ' · ' + n)));
+      const n = EVENTS.filter(ev => inEra(ev, k)).length;
+      box.append(el('button', { type: 'button', class: 'era', 'aria-pressed': String(era === k), onclick: () => {
+        era = k; drawEras(); drawPins(); drawList();
+        if (window.PAPT_GLOBE && window.PAPT_GLOBE.setEra) window.PAPT_GLOBE.setEra(k);
+      } }, name + (k === 'all' ? '' : ' · ' + n)));
     }
   }
   function drawList() {
@@ -109,7 +116,7 @@
     box.textContent = '';
     const evs = shown();
     if (!evs.length) { box.append(el('p', { class: 'empty' }, 'No events in this era yet. More are on the way.')); return; }
-    for (const ev of evs) box.append(el('button', { type: 'button', class: 'ev', onclick: () => open(ev.id) }, el('span', { class: 'tag' }, ERA_NAME[ev.era]), el('b', null, ev.title), el('span', null, ev.date_display + ' · ' + ev.region)));
+    for (const ev of evs) box.append(el('button', { type: 'button', class: 'ev', onclick: () => { if (window.PAPT_GLOBE && window.PAPT_GLOBE.focus) window.PAPT_GLOBE.focus(ev.id); open(ev.id); } }, el('span', { class: 'tag' }, ERA_NAME[ev.era]), el('b', null, ev.title), el('span', null, ev.date_display + ' · ' + ev.region)));
   }
 
   // ---------------------------------------------------------------- drawer
@@ -129,6 +136,7 @@
     $('dClose').focus();
     if (!hiddenLoaded) loadHidden();
   }
+  window.PAPT_ATLAS_OPEN = id => open(id);   // the globe's pins open the same drawer
   function close() {
     stopVoice();
     $('drawer').hidden = true; $('scrim').hidden = true; document.body.style.overflow = '';

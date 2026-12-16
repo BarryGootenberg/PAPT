@@ -11,6 +11,8 @@
  },
  "region": "North America",
  "era": "early_modern",
+ "eras": ["early_modern"],
+ "min_zoom": 1,
  "ss_codes": [
   "SS.7.CG.1.3",
   "SS.7.CG.1.5",

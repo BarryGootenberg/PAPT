@@ -1,0 +1,178 @@
+// PAPT World Atlas v1.5, Slice A: the 3D globe (MapLibre GL JS v5) on top of the flat d3 map.
+// Everything comes from this site: the MapLibre library (vendor/maplibre), NASA Blue Marble tiles (atlas/tiles),
+// Natural Earth place names (atlas/labels) and Noto Sans letters (atlas/fonts). Nothing is fetched from anyone else.
+// If the device has no WebGL, or the tiles don't load within a few seconds, the flat map stays (it works offline).
+// atlas.js owns the era buttons, the list and the drawer; it talks to this file through window.PAPT_GLOBE.
+(function () {
+  'use strict';
+  const PREF = 'papt-atlas-view-v1';   // 'globe' (default) or 'flat', saved on this device
+  const BASE = location.origin + location.pathname.replace(/[^/]*$/, '');   // string join, never new URL(): it would encode {z}/{fontstack}
+  const TILES = BASE + 'atlas/tiles/bluemarble/{z}/{x}/{y}.webp';
+  const MAX_TILE_Z = 5;
+  // Where each era opens (lon, lat, zoom). A ?event= link wins over these.
+  const VIEWS = {
+    all: { center: [20, 28], zoom: 1.6 },
+    ancient: { center: [45, 34], zoom: 2.1 },
+    medieval: { center: [68, 42], zoom: 2.0 },
+    early_modern: { center: [-40, 35], zoom: 1.5 },
+    modern: { center: [-20, 40], zoom: 1.5 },
+  };
+  const $ = id => document.getElementById(id);
+  const get = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
+
+  const api = { active: false, ready: false };
+  window.PAPT_GLOBE = api;
+  let map = null, era = 'all', events = [];
+
+  function canWebGL() {
+    try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; }
+  }
+  // Fetch one tile with a time limit: offline, a cold start on slow Wi-Fi, or a missing file all mean "use the flat map".
+  async function tilesReachable(ms) {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), ms);
+    try { const r = await fetch(BASE + 'atlas/tiles/bluemarble/0/0/0.webp', { signal: ctl.signal }); return r.ok; } catch (e) { return false; } finally { clearTimeout(t); }
+  }
+  function loadScript(src) {
+    return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  }
+  function loadCss(href) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.append(l); }
+
+  // Theme colors: MapLibre can't read CSS variables, so resolve them to rgb() through a hidden element.
+  function color(v) {
+    const p = document.createElement('span'); p.style.color = 'var(' + v + ')'; p.style.display = 'none'; document.body.append(p);
+    const c = getComputedStyle(p).color; p.remove(); return c || '#2f9bff';
+  }
+  function applyTheme() {
+    if (!map || !map.getLayer('pin-dot')) return;
+    const accent = color('--accent'), bg = color('--bg'), ink = color('--ink');
+    map.setPaintProperty('pin-halo', 'circle-color', accent);
+    map.setPaintProperty('pin-dot', 'circle-color', accent);
+    map.setPaintProperty('pin-dot', 'circle-stroke-color', bg);
+    map.setPaintProperty('pin-name', 'text-color', ink);
+    map.setPaintProperty('pin-name', 'text-halo-color', bg);
+    $('globe').style.background = 'radial-gradient(circle at 50% 45%, ' + color('--panel2') + ' 0%, ' + bg + ' 70%)';
+  }
+
+  function pinData() {
+    return { type: 'FeatureCollection', features: events.filter(ev => era === 'all' || ev.eras.includes(era)).map(ev => ({
+      type: 'Feature', geometry: { type: 'Point', coordinates: [ev.coords.lng, ev.coords.lat] },
+      properties: { id: ev.id, title: ev.title, min_zoom: ev.min_zoom } })) };
+  }
+  // Place names show in three steps as you zoom in (built-in minzoom per layer, no zoom math inside filters).
+  function labelLayer(id, from, to, minzoom) {
+    return { id, type: 'symbol', source: 'places', minzoom,
+      filter: ['all', ['>=', ['get', 'minz'], from], ['<', ['get', 'minz'], to]],
+      layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'symbol-sort-key': ['get', 'minz'],
+        'text-size': ['match', ['get', 'kind'], 'ocean', 15, 'sea', 12, 13], 'text-letter-spacing': ['match', ['get', 'kind'], 'ocean', 0.12, 0.02],
+        'text-max-width': 7, 'text-transform': ['match', ['get', 'kind'], 'ocean', 'uppercase', 'none'] },
+      paint: { 'text-color': ['match', ['get', 'kind'], 'country', '#ffffff', '#bfe3ff'], 'text-halo-color': 'rgba(0,10,25,.85)', 'text-halo-width': 1.6, 'text-opacity': 0.95 } };
+  }
+  function style() {
+    return {
+      version: 8,
+      projection: { type: 'globe' },
+      glyphs: BASE + 'atlas/fonts/{fontstack}/{range}.pbf',
+      sky: { 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 4, 0.6, 6, 0] },
+      sources: {
+        earth: { type: 'raster', tiles: [TILES], tileSize: 256, maxzoom: MAX_TILE_Z, attribution: 'Imagery: NASA Blue Marble (public domain)' },
+        places: { type: 'geojson', data: BASE + 'atlas/labels/ne_places.geojson', attribution: 'Names: Natural Earth (public domain)' },
+        pins: { type: 'geojson', data: pinData() },
+      },
+      layers: [
+        { id: 'space', type: 'background', paint: { 'background-color': '#06101d' } },
+        { id: 'earth', type: 'raster', source: 'earth', paint: { 'raster-fade-duration': 150 } },
+        labelLayer('names-1', 0, 2, 0),
+        labelLayer('names-2', 2, 3, 2),
+        labelLayer('names-3', 3, 99, 3),
+        // Pins: an invisible 22 px hit circle under each dot so small fingers can hit it.
+        { id: 'pin-hit', type: 'circle', source: 'pins', paint: { 'circle-radius': 22, 'circle-opacity': 0, 'circle-stroke-opacity': 0 } },
+        { id: 'pin-halo', type: 'circle', source: 'pins', paint: { 'circle-radius': 14, 'circle-color': '#2f9bff', 'circle-opacity': 0.3, 'circle-blur': 0.4 } },
+        { id: 'pin-dot', type: 'circle', source: 'pins', paint: { 'circle-radius': 8, 'circle-color': '#2f9bff', 'circle-stroke-width': 2.5, 'circle-stroke-color': '#07111f' } },
+        { id: 'pin-name', type: 'symbol', source: 'pins',
+          layout: { 'text-field': ['get', 'title'], 'text-font': ['Noto Sans Regular'], 'text-size': 16, 'text-anchor': 'left', 'text-offset': [1.1, 0], 'text-allow-overlap': true },   // always shown; place names step aside for it
+          paint: { 'text-color': '#eaf4ff', 'text-halo-color': '#07111f', 'text-halo-width': 2.2 } },
+      ],
+    };
+  }
+
+  function startView() {
+    const want = new URLSearchParams(location.search).get('event');
+    const ev = want && events.find(e => e.id === want);
+    return ev ? { center: [ev.coords.lng, ev.coords.lat], zoom: 2.6 } : VIEWS[era] || VIEWS.all;
+  }
+
+  function show(globe) {
+    api.active = globe;
+    $('globe').hidden = !globe;
+    $('map').toggleAttribute('hidden', globe);   // the flat map is an <svg>: it has no .hidden property
+    const t = $('viewToggle');
+    if (t) { t.hidden = !api.ready; t.textContent = globe ? '🗺️ Flat map' : '🌍 Globe'; t.setAttribute('aria-label', globe ? 'Switch to the flat map' : 'Switch to the 3D globe'); }
+    if (globe && map) map.resize();
+  }
+  function fallback(why) {
+    api.ready = false;
+    if (map) { try { map.remove(); } catch (e) { /* already gone */ } map = null; }
+    show(false);
+    if (window.console) console.info('Atlas: flat map (' + why + ')');
+  }
+
+  async function init() {
+    events = (window.PAPT_ATLAS && window.PAPT_ATLAS.events) || [];
+    const t = $('viewToggle');
+    if (t) t.addEventListener('click', () => { const g = !api.active; set(PREF, g ? 'globe' : 'flat'); show(g); });
+    if (!canWebGL()) return fallback('no WebGL');
+    if (!(await tilesReachable(3000))) return fallback('tiles did not load');
+    try {
+      loadCss('vendor/maplibre/maplibre-gl.css');
+      await loadScript('vendor/maplibre/maplibre-gl.js');
+    } catch (e) { return fallback('MapLibre did not load'); }
+    const ml = window.maplibregl;
+    let loaded = false;
+    try {
+      map = new ml.Map(Object.assign({
+        container: 'globe', style: style(), minZoom: 0.6, maxZoom: MAX_TILE_Z + 1.2,
+        dragRotate: false, pitchWithRotate: false, touchPitch: false, attributionControl: false,
+        fadeDuration: 150, maxTileCacheZoomLevels: 6,
+      }, startView()));
+    } catch (e) { return fallback('MapLibre could not start'); }
+    map.touchZoomRotate.disableRotation();
+    map.keyboard.disableRotation();
+    map.addControl(new ml.AttributionControl({ compact: true, customAttribution: 'Map engine: MapLibre' }), 'bottom-right');
+    // The base imagery must come up; one missing place-name or letter file is fine.
+    const watchdog = setTimeout(() => { if (!loaded) fallback('globe did not finish loading'); }, 12000);
+    map.on('error', e => { if (!loaded && e && e.sourceId === 'earth') { clearTimeout(watchdog); fallback('base tiles failed'); } });
+    map.getCanvas().addEventListener('webglcontextlost', () => fallback('WebGL context lost'));
+    map.on('load', () => {
+      loaded = true; clearTimeout(watchdog);
+      api.ready = true;
+      applyTheme();
+      show(get(PREF, 'globe') !== 'flat');
+    });
+    // One tap handler: the nearest pin under the finger opens the drawer; the view stays where it is.
+    map.on('click', e => {
+      const hits = map.queryRenderedFeatures(e.point, { layers: ['pin-hit'] });
+      if (hits.length && window.PAPT_ATLAS_OPEN) window.PAPT_ATLAS_OPEN(hits[0].properties.id);
+    });
+    map.on('mousemove', e => { map.getCanvas().style.cursor = map.queryRenderedFeatures(e.point, { layers: ['pin-hit'] }).length ? 'pointer' : ''; });
+    new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
+  // ---- what atlas.js calls
+  api.setEra = k => {
+    era = k;
+    if (!map || !api.ready) return;
+    map.getSource('pins').setData(pinData());
+    map.flyTo(Object.assign({ duration: 1100, essential: false }, VIEWS[k] || VIEWS.all));
+  };
+  api.focus = id => {
+    const ev = events.find(e => e.id === id);
+    if (map && api.ready && api.active && ev) map.flyTo({ center: [ev.coords.lng, ev.coords.lat], zoom: Math.max(map.getZoom(), 2.6), duration: 1100 });
+  };
+  api.screen = (lng, lat) => map ? map.project([lng, lat]) : null;   // for tests
+  api.zoom = dir => { if (map) dir > 0 ? map.zoomIn() : map.zoomOut(); };
+  api.reset = () => { if (map) map.flyTo(Object.assign({ duration: 1000, bearing: 0, pitch: 0 }, VIEWS[era] || VIEWS.all)); };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
