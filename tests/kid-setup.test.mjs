@@ -84,6 +84,13 @@ ok(cl(7).math[0] === 'Grade 7 Math' && cl(7).civics[0] === 'Civics', '7th grade 
 ok(cl(0).math[0] === 'Kindergarten Math' && cl(3).ela[0] === 'Grade 3 Reading and ELA' && cl(12).civics.includes('Economics'), 'K-5 and 12th grade lists');
 ok(card.includes('data-l="dislike"') && card.includes('data-l="annoy"') && card.includes("key: 'dislikes'") && card.includes("key: 'annoys'"), 'My Profile has I like / I don\'t like / Gets me mad lists');
 
+// ---- grade can be changed right above the classes, and the classes follow it without a reload
+ok(home.includes('id="p-grade"') && /\$\('p-grade'\)\.addEventListener\('change'[\s\S]{0,400}action: 'update'[\s\S]{0,200}afterGradeChange\(\)/.test(home), 'Grade picker sits next to the child picker and refreshes the classes');
+ok(/if \(body\.action === 'update' && body\.id === PAPT_PROFILE\.id\) await afterGradeChange\(\)/.test(home), 'a grade saved in the Children card refreshes the classes too');
+ok(/OTHER_GRADE_CLASSES\.has\(cur\)\) \{ cur = ''; swapped = true; \}/.test(home), 'a saved class from another grade (Grade 7 Math for a 9th grader) is swapped for this grade\'s classes');
+const chg = await call('/parent/profiles', { method: 'POST', session: par, kid: 'kid2', body: { action: 'update', id: 'kid2', grade: 10 } });
+ok(chg.status === 200 && (await call('/ping', { session: par, kid: 'kid2' })).body.profile.grade === 10, 'parent session changes a child\'s grade and the next ping has it');
+
 // ---- every inline script on the two pages still parses (a broken page shows nothing); node --check catches a stray return
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';

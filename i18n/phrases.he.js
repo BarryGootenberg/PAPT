@@ -1148,4 +1148,5 @@
  "❤️ I like": "❤️ אוהב",
  "👎 I don't like": "👎 לא אוהב",
  "😤 Gets me mad": "😤 מעצבן אותי",
+ "Classes now match {grade}. Check them and press Save to keep them.": "השיעורים מתאימים עכשיו ל{grade}. בדקו אותם ולחצו שמירה כדי לשמור.",
 };

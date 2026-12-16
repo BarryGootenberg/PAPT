@@ -572,6 +572,8 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
 }
 .kid-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
 .kid-bar label{flex:1 1 220px}
+.kid-bar .kb-grade{flex:0 1 160px}
+#p-gradeNote{color:var(--accent,#4fb3ff);font-weight:600;margin:0 0 8px}
 .kid-bar select{font-weight:700}
 #p-kidNew{font-size:13px;background:var(--accent,#4fb3ff);margin-bottom:12px}
 .kid-said{border:1px dashed var(--line,rgba(120,170,255,.35));border-radius:12px;padding:10px 12px;font-size:14px}
@@ -649,9 +651,11 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
   <div class="card">
     <h2 id="setupTitle" tabindex="-1" data-tx>Parent setup</h2>
     <div class="kid-bar" id="p-kidBar" hidden>
-      <label><span data-tx>Setting up</span> <select id="p-kidPick" aria-label="Which child" data-tx-attr="aria-label"></select></label>
+      <label id="p-kidPickBox"><span data-tx>Setting up</span> <select id="p-kidPick" aria-label="Which child" data-tx-attr="aria-label"></select></label>
+      <label class="kb-grade"><span data-tx>Grade</span> <select id="p-grade"></select></label>
       <span class="badge" id="p-kidNew" hidden data-tx>Not set up yet</span>
     </div>
+    <p class="muted" id="p-gradeNote" role="status" hidden></p>
     <p class="muted" data-tx>This tells the tutor who it is teaching. Use a nickname only. No full name, school name, address or birthday.</p>
     <form id="setupForm" class="card" style="padding:0;border:0">
       <div class="grid2">
@@ -1365,15 +1369,38 @@ function classLists(g) {
   const civics = (G <= 10 ? ['World History', 'World History Honors', 'AP Human Geography', 'AP World History'] : G === 11 ? ['U.S. History', 'U.S. History Honors', 'AP U.S. History'] : ['U.S. Government', 'AP U.S. Government', 'Economics', 'AP Macroeconomics']).concat([ns]);
   return { math, science, ela, civics };
 }
+// Fills the four class lists for a grade. A class the parent typed in some other way stays; a class that belongs to a
+// different grade (e.g. "Grade 7 Math" after moving a child to 9th) is swapped for this grade's first class.
+// Returns true when a saved class was swapped, so the parent knows to press Save.
+const OTHER_GRADE_CLASSES = (() => { const all = new Set(); for (let g = 0; g <= 12; g++) for (const l of Object.values(classLists(g))) l.forEach(c => all.add(c)); return all; })();
 function fillClasses(g, p) {
   const L = classLists(g);
+  let swapped = false;
   for (const k of ['math', 'science', 'ela', 'civics']) {
-    const sel = $('p-' + k), list = L[k].slice(), cur = p[k];
+    const sel = $('p-' + k), list = L[k].slice();
+    let cur = p[k];
+    if (cur && !list.includes(cur) && OTHER_GRADE_CLASSES.has(cur)) { cur = ''; swapped = true; }
     if (cur && !list.includes(cur)) list.unshift(cur);
     sel.textContent = '';
     for (const v of list) { const o = document.createElement('option'); o.value = v; o.textContent = tx(v); sel.append(o); }
     sel.value = cur || list[0];
   }
+  return swapped;
+}
+const formClasses = () => ({ math: $('p-math').value, science: $('p-science').value, ela: $('p-ela').value, civics: $('p-civics').value });
+function gradeNote(swapped, grade) {
+  $('p-gradeNote').textContent = swapped ? tx('Classes now match {grade}. Check them and press Save to keep them.', { grade: grade === 0 ? tx('Kindergarten') : tx(gradeLabel(grade)) }) : '';
+  $('p-gradeNote').hidden = !swapped;
+}
+const gradeLabel = g => g + (g === 1 ? 'st' : g === 2 ? 'nd' : g === 3 ? 'rd' : 'th') + ' grade';
+// After a grade change (top of the screen or the Children card): fresh profile from the relay, then the class lists.
+async function afterGradeChange() {
+  try { server = await api('/ping'); } catch (e) { return; }
+  await refreshWho();
+  const g = server.profile ? server.profile.grade : 7;
+  const swapped = fillClasses(g, formClasses());
+  paintKidBar(Object.assign({}, (state && state.profile) || {}));
+  gradeNote(swapped, g);
 }
 // What the child added on My Profile: shown read-only so the parent sees it next to their own notes.
 function paintKidSaid(p) {
@@ -1387,8 +1414,13 @@ function paintKidSaid(p) {
 function paintKidBar(p) {
   const live = whoList.length ? whoList : [];
   const parentHere = PAPT_SESSION.role === 'parent' || (!PAPT_SESSION.role && live.length > 1);
-  $('p-kidBar').hidden = !(parentHere && live.length > 1);
+  const canGrade = PAPT_SESSION.role === 'parent' || Boolean(parentSecret);
+  $('p-kidBar').hidden = !((parentHere && live.length > 1) || canGrade);
+  $('p-kidPickBox').hidden = live.length < 2;
   fillSelect($('p-kidPick'), live.map(k => [k.id, k.avatar + ' ' + k.name + ' · ' + (k.grade === 0 ? 'K' : tx(k.gradeName))]), PAPT_PROFILE.id);
+  const me = (server && server.profile && server.profile.id === PAPT_PROFILE.id) ? server.profile : live.find(k => k.id === PAPT_PROFILE.id);
+  $('p-grade').closest('label').hidden = !canGrade || !me;
+  if (me) fillSelect($('p-grade'), GRADE_OPTS, String(me.grade));
   $('p-kidNew').hidden = Boolean(p.nickname);
 }
 async function switchParentKid(id) {
@@ -1410,7 +1442,7 @@ function openSetup(first) {
   const p = (state && state.profile) || {};
   $('setupForm').reset();
   const kid = (server && server.profile) || whoList.find(k => k.id === PAPT_PROFILE.id) || null;
-  fillClasses(kid ? kid.grade : 7, p);
+  gradeNote(fillClasses(kid ? kid.grade : 7, p), kid ? kid.grade : 7);
   for (const f of FIELDS) if (p[f] && !['math', 'science', 'ela', 'civics'].includes(f)) $('p-' + f).value = p[f];
   if (!p.nickname && kid && kid.name && kid.name !== 'Student') $('p-nickname').value = kid.name;
   $('p-testArmor').checked = Boolean(p.testArmor);
@@ -2523,11 +2555,18 @@ async function kidChange(body, msg) {
     await parentApi('/parent/profiles', 'POST', body);
     $('r-gradeMsg').textContent = msg;
     await loadKids();
-    refreshWho();
+    if (body.action === 'update' && body.id === PAPT_PROFILE.id) await afterGradeChange(); else refreshWho();
   } catch (err) { $('r-gradeMsg').textContent = err.message; }
 }
 $('r-kidPick').addEventListener('change', e => { $('r-gradeMsg').textContent = ''; switchParentKid(e.target.value); });
 $('p-kidPick').addEventListener('change', e => switchParentKid(e.target.value));
+// Grade right next to the classes: saved with the parent session, then the classes follow it.
+$('p-grade').addEventListener('change', async e => {
+  const sel = e.target; sel.disabled = true; $('setupError').textContent = '';
+  try { await parentApi('/parent/profiles', 'POST', { action: 'update', id: PAPT_PROFILE.id, grade: parseInt(sel.value, 10) }); await afterGradeChange(); loadKids(); }
+  catch (err) { $('setupError').textContent = err.message.replace(/^PARENT: /, ''); }
+  finally { sel.disabled = false; }
+});
 $('r-gradeSave').addEventListener('click', () => { delete $('r-grade').dataset.touched; })
 $('r-gradeSave').addEventListener('click', () => kidChange({ action: 'update', id: parentKid, grade: parseInt($('r-grade').value, 10), name: $('r-kidName').value, avatar: $('r-kidAvatar').value, gender: $('r-kidGender').value }, tx('Saved. The tutor uses it from the next message.')));
 // Boss Fight fighters for the picked child: see what is locked and open one (or all) right away.
