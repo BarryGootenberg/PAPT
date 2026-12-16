@@ -55,6 +55,7 @@
   'composer.thinking': 'חושב…',
   'tools.boss': '⚔️ קרב בוס',
   'tools.learn': '🧰 כלי לימוד',
+  'chat.done': '📝 סיימתי',
   'tools.prayers': '🙏 תפילות',
   'tools.barmitzvah': '📜 בר מצווה',
   'tools.ai': '🤖 לבנות עם AI',

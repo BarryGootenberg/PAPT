@@ -458,6 +458,67 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
   .arena .pane[data-pane="study"] .tool b + span,.arena .pane[data-pane="study"] .tool > span:last-child{display:none}
   .arena .pane[data-pane="study"] button.tool{width:auto}
 }
+/* ===== Phone & small-tablet portrait layout (under 1000px). One clean vertical scroll, message bar pinned to the bottom. ===== */
+.chat-quick{display:none}
+@media (max-width:999px){
+  body[data-screen="home"] .wrap{padding:0 14px calc(var(--dock-h,150px) + 18px);gap:0}
+  #s-home{gap:14px}
+  #s-home .side,#s-home .chat,#s-home .arena{display:contents}
+  /* top bar: slim, stays put while scrolling */
+  #s-home .side .top{order:0;position:sticky;top:0;z-index:20;flex-direction:row;align-items:center;flex-wrap:nowrap;gap:10px;margin:0 -14px;padding:10px 14px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+  #s-home .top .who-row{gap:10px;min-width:0;flex:1}
+  #s-home .top .avatar{width:40px;height:40px;border-width:2px;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+  #s-home .top .who h1{font-size:20px;line-height:1.1}
+  #s-home .top .who .role{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #s-home .top .who{min-width:0}
+  #s-home .top .who-chip{flex:none}
+  #s-home .top .guest-chip{font-size:11px}
+  #rematchCard{order:1} #warmCard{order:2} #mExtras{order:3}
+  #starts{order:4;gap:10px}
+  #s-home .start{padding:12px 14px;border-radius:16px}
+  #mStudy{order:5;scroll-margin-top:76px}
+  #s-home .log .msg:last-child{scroll-margin-bottom:calc(var(--dock-h,150px) + 12px)}
+  .m-study-grid .tool{min-height:0;height:100%}
+  @media (min-width:640px){.m-study-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .m-study-grid .tool > span:nth-child(2) > span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* Challenge Arena joins the scroll on phones */
+  #s-home .arena > h2{order:6;margin:6px 0 0;font:800 20px/1.2 var(--hd,var(--display))}
+  #s-home .arena .seg,#s-home .arena .pane[data-pane="study"],#s-home .arena .pane[data-pane="quests"]{display:none!important}
+  #s-home .arena .pane[data-pane="arena"]{order:7;display:flex!important;flex-direction:column;gap:12px;min-width:0}
+  #s-home .arena .pane h3{margin:2px 0 0;font-size:15px;color:var(--muted);font-weight:700}
+  #s-home .arena .boss-grid{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:0 -14px;padding:2px 14px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #s-home .arena .boss-grid::-webkit-scrollbar{display:none}
+  #s-home .arena .boss{flex:0 0 clamp(108px,31%,168px);scroll-snap-align:start;scroll-margin-inline-start:14px}
+  #s-home .arena .boss img{width:100%;height:auto;aspect-ratio:640/953;object-fit:cover}
+  #quests{order:8}
+  /* the "You" card */
+  #s-home .side-foot{order:9;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 0;padding:12px;background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);border-radius:18px}
+  #s-home .side-foot .ghost{display:flex;align-items:center;justify-content:center;min-height:46px;text-align:center;font-size:14px;padding:10px}
+  #s-home .side-foot [hidden]{display:none}
+  /* the welcome text is covered by the mode cards on a phone */
+  #s-home .hero{display:none}
+  #s-home .log{order:10;min-height:0;overflow:visible;padding-top:4px}
+  /* message bar pinned to the bottom */
+  #s-home .composer{position:fixed;left:max(0px,calc(50% - 380px));right:max(0px,calc(50% - 380px));bottom:0;z-index:30;margin:0;width:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px 8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;border-bottom:0;box-shadow:0 -18px 40px -24px rgba(0,0,0,.75)}
+  #s-home .composer .send-row,#s-home .composer .tools{display:contents}
+  #s-home .composer .chat-quick{grid-column:1 / -1;grid-row:1}
+  #s-home .composer .thumbs{grid-column:1 / -1;grid-row:2}
+  #s-home .composer .error{grid-column:1 / -1;grid-row:3}
+  #s-home .composer .error:empty{display:none}
+  #s-home .composer .thumbs:empty{display:none}
+  #s-home .composer textarea{grid-column:1 / -1;grid-row:4;width:100%;min-height:46px;font-size:17px;padding:11px 14px;background:color-mix(in srgb,var(--panel2) 70%,transparent)!important;border:1px solid var(--line)!important;border-radius:14px}
+  #s-home .composer #photoBtn{grid-column:1;grid-row:5;justify-self:start;white-space:nowrap;padding-inline:12px}
+  #s-home .composer #snapBtn{display:none}
+  #s-home .composer .papt-stt{grid-column:3;grid-row:5;display:flex;gap:6px}
+  #s-home .composer #send{grid-column:4;grid-row:5;min-width:88px;white-space:nowrap}
+  #s-home .composer .ghost,#s-home .composer .cta{min-height:44px}
+  #s-home .composer .arena-link{display:none}
+  /* chat mode: home sections tuck away, quick row appears in the bar */
+  #s-home:has(.log:not(:empty)) :is(#starts,#quests,.side-foot,#mExtras,.arena > h2,.arena .pane){display:none!important}
+  #s-home:has(.log:not(:empty)) .composer .chat-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #s-home .chat-quick .ghost{display:block;min-width:0;min-height:38px!important;line-height:24px;padding:6px 4px;font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+  #s-home .arena .pc-link{display:none}
+}
 </style>
 </head>
 <body>
@@ -802,6 +863,11 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
     </div>
     <div class="log" id="log" aria-live="polite"></div>
     <div class="composer">
+      <div class="chat-quick" id="chatQuick">
+        <button class="ghost" type="button" id="studyLink2"><span aria-hidden="true">🧰</span>&nbsp;<span data-i18n="arena.tab.study">Study Tools</span></button>
+        <a class="ghost" href="bossfight.html" data-i18n="tools.boss">⚔️ Boss Fight</a>
+        <button class="ghost" type="button" id="doneBtn2" data-i18n="chat.done">📝 Done</button>
+      </div>
       <div class="thumbs" id="thumbs"></div>
       <p class="error" id="chatError" role="alert"></p>
       <div class="send-row">
@@ -1689,6 +1755,14 @@ function bubble(kind, text, images) {
   return div;
 }
 
+$('doneBtn2').addEventListener('click', () => $('doneBtn').click());
+$('studyLink2').addEventListener('click', ev => $('studyLink').dispatchEvent(new MouseEvent('click', { cancelable: true })));
+// Phone layout: the message bar is pinned to the bottom, so the page keeps that much room free under the last section.
+(() => {
+  const dock = document.querySelector('#s-home .composer'), root = document.documentElement;
+  if (!dock || !window.ResizeObserver) return;
+  new ResizeObserver(() => root.style.setProperty('--dock-h', Math.ceil(dock.getBoundingClientRect().height) + 'px')).observe(dock);
+})();
 $('studyLink').addEventListener('click', ev => {
   ev.preventDefault();
   const box = $('mStudy'); box.hidden = false;

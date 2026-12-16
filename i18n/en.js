@@ -60,6 +60,7 @@
   'composer.thinking': 'Thinking…',
   'tools.boss': '⚔️ Boss Fight',
   'tools.learn': '🧰 Study Tools',
+  'chat.done': '📝 Done',
   'tools.prayers': '🙏 Prayers',
   'tools.barmitzvah': '📜 Bar Mitzvah',
   'tools.ai': '🤖 Build with AI',

@@ -54,6 +54,7 @@
   'composer.thinking': 'Pensando…',
   'tools.boss': '⚔️ Pelea de jefe',
   'tools.learn': '🧰 Herramientas de estudio',
+  'chat.done': '📝 Terminé',
   'tools.prayers': '🙏 Oraciones',
   'tools.barmitzvah': '📜 Bar Mitzvá',
   'tools.ai': '🤖 Crea con IA',
