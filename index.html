@@ -352,7 +352,8 @@ html[data-theme="blush"] .sky .grain{display:none}
   .arena .pc-link{flex:none;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:13px;white-space:nowrap}
   .arena .pc-link .pc-tx{display:none}
   .arena h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:2px 0 0}
-  .arena .boss-grid{flex:1;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px}
+  .arena .boss-grid{flex:1;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr)) minmax(52px,.55fr);gap:8px}
+  .arena .boss .lg{display:none}
   .arena .boss{min-height:0;padding:5px 5px 6px;gap:4px;border-radius:12px;justify-content:flex-end;overflow:hidden}
   .arena .boss img{flex:1 1 0;min-height:0;width:100%;height:auto;aspect-ratio:auto;border-radius:9px}
   .arena .boss b{font-size:12px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -635,7 +636,7 @@ html[data-theme="blush"] .sky .grain{display:none}
       <a class="boss" href="bossfight.html?subject=hebrew" title="Hebrew: Desert Guardian"><img src="art/b-hebrew.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Hebrew<small>Desert Guardian</small></b></a>
       <a class="boss" href="bossfight.html?subject=pe" title="PE: Coach Titan"><img src="art/b-pe.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>PE<small>Coach Titan</small></b></a>
       <a class="boss" href="bossfight.html?subject=law" title="Law Studies: Scale Warlord"><img src="art/b-law.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Law Studies<small>Scale Warlord</small></b></a>
-      <a class="boss" href="bossfight.html?subject=cs" title="Computer Science: Code Inventor"><img src="art/b-cs.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Computer Science<small>Code Inventor</small></b></a>
+      <a class="boss" href="bossfight.html?subject=cs" title="Computer Science: Code Inventor"><img src="art/b-cs.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Comp<span class="lg">uter</span> Sci<span class="lg">ence</span><small>Code Inventor</small></b></a>
       <a class="boss" href="bossfight.html?subject=art" title="Art: Paint Titan"><img src="art/b-art.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Art<small>Paint Titan</small></b></a>
       <a class="boss" href="bossfight.html?subject=money" title="Money Smarts: Tycoon Dragon"><img src="art/b-money.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Money Smarts<small>Tycoon Dragon</small></b></a>
       <a class="boss grand" href="bossfight.html?subject=mix" title="All classes: Overlord"><img src="art/b-overlord.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>All classes<small>Overlord</small></b></a>
