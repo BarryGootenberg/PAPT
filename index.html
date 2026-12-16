@@ -146,6 +146,18 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0;background:none;border:0;box-shadow:none}
 .tools .ghost{font-size:14px;padding:8px 14px}
 .arena-link{text-decoration:none}
+/* Phones and tablets: the Study Tools panel lives on the home screen under the three modes (the big screen has it in the right panel). */
+.m-study:not([hidden]){display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.m-study h2{margin:4px 0 0;font:800 20px/1.2 var(--hd,var(--display));display:flex;align-items:center;gap:8px}
+.m-study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m-study-grid .tool{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:96px;padding:14px;text-align:start;text-decoration:none;color:inherit;font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:inset 0 1px 0 var(--hi,transparent);width:auto}
+.m-study-grid .tool:active{transform:scale(.97)}
+.m-study-grid .tool .ic{font-size:28px;line-height:1}
+.m-study-grid .tool b{display:block;font-size:15px;line-height:1.2}
+.m-study-grid .tool > span:nth-child(2) > span{display:block;margin-top:3px;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.m-study-grid .tool > span:last-child{display:none}
+.m-study.flash{animation:studyFlash 1.2s ease-out}
+@keyframes studyFlash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent);border-radius:16px}100%{box-shadow:0 0 0 18px transparent}}
 .arena{display:none}
 .arena h2{margin:0;font:800 22px/1.2 var(--display)}
 .arena h3{margin:4px 0 0;font:700 16px/1.2 var(--body)}
@@ -213,6 +225,7 @@ button.tool{width:100%;text-align:start;font:inherit;cursor:pointer}
   #s-home{grid-template-columns:clamp(300px,22vw,420px) minmax(0,1fr) clamp(320px,23vw,460px)}
   .arena{display:flex}
   .arena-link{display:none}
+  .m-study:not([hidden]){display:none}
 }
 .report{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:var(--bg);border:2px solid var(--line);border-radius:10px}
 .badge{display:inline-block;margin-inline-start:.4em;padding:.1em .55em;border-radius:999px;background:var(--bad,#ff7d8c);color:#111;font:700 .55em/1.4 var(--body);vertical-align:middle}
@@ -747,6 +760,19 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <button class="start m-stuck" type="button" data-start="I'm stuck on my homework." data-i18n-attr="data-start:home.stuck.msg"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span><span class="tx"><b data-i18n="home.stuck.title">I'm Stuck</b><span data-i18n="home.stuck.sub">Step-by-step hints, never the answer</span></span><span class="chev" aria-hidden="true">›</span></button>
       <button class="start m-learn" type="button" data-start="I didn't get something from class. Can you teach it to me?" data-i18n-attr="data-start:home.learn.msg"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span><span class="tx"><b data-i18n="home.learn.title">Learn It</b><span data-i18n="home.learn.sub">Explore and master new ideas</span></span><span class="chev" aria-hidden="true">›</span></button>
     </div>
+    <section class="m-study" id="mStudy" aria-labelledby="mStudyTitle">
+      <h2 id="mStudyTitle"><span aria-hidden="true">🧰</span> <span data-i18n="arena.tab.study">Study Tools</span></h2>
+      <div class="m-study-grid">
+      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic">📚</span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic">🌍</span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic">📖</span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#slang" title="What brb, ngl, no cap and /s mean, and if they're OK for school" data-tx-attr="title"><span class="ic">💬</span><span><b data-tx>Slang &amp; Shorthand</b><span data-tx>What brb, ngl, no cap and /s mean, and if they're OK for school</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#symbols" title="Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy" data-tx-attr="title"><span class="ic">⌨️</span><span><b data-tx>Symbols &amp; Shortcuts</b><span data-tx>Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy</span></span><span aria-hidden="true">›</span></a>
+      <button class="tool" type="button" data-soon="ai" title="Coming soon" data-tx-attr="title"><span class="ic">🤖</span><span><b data-tx>Learn how to build with AI</b><span data-tx>Coming soon</span></span><span aria-hidden="true">›</span></button>
+      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew" data-tx-attr="title"><span class="ic">🙏</span><span><b data-tx>Prayers</b><span data-tx>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic">📜</span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
+      </div>
+    </section>
     <div class="quests" id="quests" hidden>
       <h2 data-i18n="home.quests">Today's quests</h2>
       <div id="questList" class="quests"></div>
@@ -787,10 +813,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
         <button class="ghost" type="button" id="snapBtn" data-i18n="composer.snap" hidden>📸 Capture Screen</button>
         <input type="file" id="photoInput" accept="image/*" multiple hidden>
         <a class="ghost arena-link" href="bossfight.html" data-i18n="tools.boss">⚔️ Boss Fight</a>
-        <a class="ghost arena-link" href="encyclopedia.html" data-i18n="tools.learn">📚 Learn</a>
-        <a class="ghost arena-link" href="prayers.html" data-i18n="tools.prayers">🙏 Prayers</a>
-        <a class="ghost arena-link" href="barmitzvah.html" data-i18n="tools.barmitzvah">📜 Bar Mitzvah</a>
-        <button class="ghost arena-link" type="button" data-soon="ai" data-i18n="tools.ai">🤖 Build with AI</button>
+        <a class="ghost arena-link" href="#mStudy" id="studyLink" data-i18n="tools.learn">🧰 Study Tools</a>
       </div>
     </div>
   </div>
@@ -1666,9 +1689,17 @@ function bubble(kind, text, images) {
   return div;
 }
 
+$('studyLink').addEventListener('click', ev => {
+  ev.preventDefault();
+  const box = $('mStudy'); box.hidden = false;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+});
+
 function renderLog() {
   $('log').textContent = '';
   $('starts').hidden = chat.length > 0;
+  $('mStudy').hidden = chat.length > 0;
   $('quests').hidden = chat.length > 0 || !$('quests').dataset.has;
   for (const m of chat) bubble(m.kind || (m.role === 'user' ? 'kid' : 'tutor'), m.text, m.images);
 }
@@ -1843,7 +1874,7 @@ $('doneBtn').addEventListener('click', async () => {
     note.remove();
     busy = false; $('doneBtn').disabled = false; $('send').disabled = false;
     renderLog();
-    $('starts').hidden = false;
+    $('starts').hidden = false; $('mStudy').hidden = false;
     paintQuests(); $('quests').hidden = !$('quests').dataset.has;
   }
 });

@@ -54,7 +54,7 @@
   'composer.snap': '📸 צילום מסך',
   'composer.thinking': 'חושב…',
   'tools.boss': '⚔️ קרב בוס',
-  'tools.learn': '📚 ללמוד',
+  'tools.learn': '🧰 כלי לימוד',
   'tools.prayers': '🙏 תפילות',
   'tools.barmitzvah': '📜 בר מצווה',
   'tools.ai': '🤖 לבנות עם AI',

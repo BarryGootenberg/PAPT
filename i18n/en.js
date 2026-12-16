@@ -59,7 +59,7 @@
   'composer.snap': '📸 Capture Screen',
   'composer.thinking': 'Thinking…',
   'tools.boss': '⚔️ Boss Fight',
-  'tools.learn': '📚 Learn',
+  'tools.learn': '🧰 Study Tools',
   'tools.prayers': '🙏 Prayers',
   'tools.barmitzvah': '📜 Bar Mitzvah',
   'tools.ai': '🤖 Build with AI',
