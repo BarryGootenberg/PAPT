@@ -1761,7 +1761,7 @@ const VC = [
 ];
 const QLABEL = { natural: tx('Natural'), good: tx('OK'), basic: tx('Robotic'), missing: tx('Missing') };
 function voiceTip(weak) {
-  const ua = navigator.userAgent, which = weak.map(w => tx(w)).join(' / ');
+  const ua = navigator.userAgent, which = weak.map(w => ({ English: tx('English'), Spanish: tx('Spanish'), Hebrew: tx('Hebrew') })[w] || w).join(' / ');
   if (!weak.length && /Android/i.test(ua)) return tx('Android does not tell apps which of its voices are high quality, so press Test for each language. If one sounds robotic (free fix): open Settings and search "Text-to-speech". Set the preferred engine to "Speech Services by Google", tap its gear, choose "Install voice data", and download the voice for that language. Then close and reopen Tutr.');
   if (!weak.length) return tx('All three languages have a good voice on this device.');
   if (/Android/i.test(ua)) return tx('To get natural {which} voices on this Android device (free): open Settings and search "Text-to-speech". Set the preferred engine to "Speech Services by Google", tap its gear, choose "Install voice data", and download English (United States), Spanish (United States) and Hebrew. Then close and reopen Tutr. On Samsung, the same setting is under General management → Text-to-speech.', { which });
