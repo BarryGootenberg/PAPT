@@ -155,7 +155,7 @@ const hosts = [...globe.replace(/^\s*\/\/.*$/gm, '').matchAll(/https?:\/\/([^/'"
 ok(hosts.length && hosts.every(h => h === 'tiles.maps.eox.at' || h === 's2maps.eu'), 'the only outside address is EOX Sentinel-2 (and its credit): ' + [...new Set(hosts)].join(', '));
 ok(/s2cloudless_3857\//.test(globe) && !/s2cloudless-20\d\d/.test(globe), 'EOX layer is the 2016 one (CC BY 4.0), not a non-commercial year');
 ok(globe.includes("'Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)'") && /compact: false/.test(globe), 'EOX credit uses the required wording and stays visible');
-ok(/id: 'earth'[\s\S]*id: 'sentinel2'[\s\S]*labelLayer\('names-1'[\s\S]*id: 'pin-dot'/.test(globe), 'layer order: Blue Marble, Sentinel-2, names, pins');
+ok(/id: 'earth'[\s\S]*id: 'sentinel2'[\s\S]*countryLayer\(\)[\s\S]*id: 'pin-dot'/.test(globe), 'layer order: Blue Marble, Sentinel-2, names, pins');
 ok(/type: 'globe'/.test(globe) && /disableRotation/.test(globe) && /'circle-radius': 22/.test(globe), 'globe projection, no tilting/rotating, kid-sized tap circles');
 ok(/MutationObserver\(applyTheme\)/.test(globe), 'the globe follows theme changes');
 ok(/PAPT_ATLAS_OPEN/.test(js) && /PAPT_GLOBE/.test(js), 'globe pins open the same drawer; era buttons and zoom buttons drive the globe');
@@ -166,3 +166,9 @@ ok(['0-255', '256-511', '8192-8447'].every(r => existsSync(new URL('atlas/fonts/
 const places = JSON.parse(read('atlas/labels/ne_places.geojson'));
 ok(places.features.length > 150 && places.features.every(f => f.properties.name && typeof f.properties.minz === 'number'), 'Natural Earth place names are in the repo, each with the zoom it first shows');
 ok(statSync(new URL('vendor/maplibre/maplibre-gl.js', root)).size > 500000 && /maplibre-gl-js\/blob\/v5\./.test(read('vendor/maplibre/maplibre-gl.js').slice(0, 400)), 'MapLibre GL JS v5 is in the repo (not a CDN)');
+// Every country and territory gets a name, by one rule for all: no importance ranking, only room on screen.
+const countries = places.features.filter(f => f.properties.kind === 'country');
+ok(countries.length >= 230 && ['Israel', 'Lebanon', 'Jordan', 'Bahrain', 'Singapore', 'Vatican', 'Malta'].every(n => countries.some(f => f.properties.name === n)), 'every country is in the names file, small ones included (' + countries.length + ')');
+ok(!countries.some(f => f.properties.name === 'Palestine'), 'the Palestine label stays out (household decision, Dec 16 2026)');
+ok(countries.every(f => f.properties.minz === 0) && !countries.some(f => /\.\s|\.$/.test(f.properties.name)), 'no country is held back to a later zoom, and no abbreviated names');
+ok(/id: 'names-countries'/.test(globe) && !/'names-countries'[^}]*minzoom/.test(globe), 'all country names share one layer with no minimum zoom');

@@ -67,14 +67,20 @@
       type: 'Feature', geometry: { type: 'Point', coordinates: [ev.coords.lng, ev.coords.lat] },
       properties: { id: ev.id, title: ev.title, min_zoom: ev.min_zoom } })) };
   }
-  // Place names show in three steps as you zoom in (built-in minzoom per layer, no zoom math inside filters).
-  function labelLayer(id, from, to, minzoom) {
-    return { id, type: 'symbol', source: 'places', minzoom,
-      filter: ['all', ['>=', ['get', 'minz'], from], ['<', ['get', 'minz'], to]],
-      layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'symbol-sort-key': ['get', 'minz'],
-        'text-size': ['match', ['get', 'kind'], 'ocean', 15, 'sea', 12, 13], 'text-letter-spacing': ['match', ['get', 'kind'], 'ocean', 0.12, 0.02],
-        'text-max-width': 7, 'text-transform': ['match', ['get', 'kind'], 'ocean', 'uppercase', 'none'] },
-      paint: { 'text-color': ['match', ['get', 'kind'], 'country', '#ffffff', '#bfe3ff'], 'text-halo-color': 'rgba(0,10,25,.85)', 'text-halo-width': 1.6, 'text-opacity': 0.95 } };
+  // Country names: every country and territory in the same layer, by the same rule. A name shows as soon as there is
+  // room for it; larger countries are placed first only because they take more room. Zoom in and every name appears.
+  function countryLayer() {
+    return { id: 'names-countries', type: 'symbol', source: 'places', filter: ['==', ['get', 'kind'], 'country'],
+      layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'symbol-sort-key': ['get', 'room'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 1, 8, 3, 10, 5, 12, 7, 14], 'text-max-width': 6, 'text-padding': 1,
+        'text-variable-anchor': ['center', 'top', 'bottom', 'left', 'right'], 'text-radial-offset': 0.4 },
+      paint: { 'text-color': '#ffffff', 'text-halo-color': 'rgba(0,10,25,.85)', 'text-halo-width': 1.6 } };
+  }
+  function waterLayer(id, kind, minzoom) {
+    return { id, type: 'symbol', source: 'places', minzoom, filter: ['==', ['get', 'kind'], kind],
+      layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': kind === 'ocean' ? 15 : 12,
+        'text-letter-spacing': kind === 'ocean' ? 0.12 : 0.02, 'text-max-width': 7, 'text-transform': kind === 'ocean' ? 'uppercase' : 'none' },
+      paint: { 'text-color': '#bfe3ff', 'text-halo-color': 'rgba(0,10,25,.85)', 'text-halo-width': 1.6, 'text-opacity': 0.9 } };
   }
   function style() {
     return {
@@ -95,9 +101,9 @@
         // (and below the historical map overlays that Slice B adds).
         { id: 'sentinel2', type: 'raster', source: 's2', minzoom: 4,
           paint: { 'raster-fade-duration': 250, 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0, 5, 1] } },
-        labelLayer('names-1', 0, 2, 0),
-        labelLayer('names-2', 2, 3, 2),
-        labelLayer('names-3', 3, 99, 3),
+        waterLayer('names-oceans', 'ocean', 0),
+        waterLayer('names-seas', 'sea', 2.5),
+        countryLayer(),
         // Pins: an invisible 22 px hit circle under each dot so small fingers can hit it.
         { id: 'pin-hit', type: 'circle', source: 'pins', paint: { 'circle-radius': 22, 'circle-opacity': 0, 'circle-stroke-opacity': 0 } },
         { id: 'pin-halo', type: 'circle', source: 'pins', paint: { 'circle-radius': 14, 'circle-color': '#2f9bff', 'circle-opacity': 0.3, 'circle-blur': 0.4 } },
@@ -183,6 +189,7 @@
     if (map && api.ready && api.active && ev) map.flyTo({ center: [ev.coords.lng, ev.coords.lat], zoom: Math.max(map.getZoom(), 2.6), duration: 1100 });
   };
   api.screen = (lng, lat) => map ? map.project([lng, lat]) : null;   // for tests
+  api.map = () => map;                                                // for tests
   api.zoom = dir => { if (map) dir > 0 ? map.zoomIn() : map.zoomOut(); };
   api.reset = () => { if (map) map.flyTo(Object.assign({ duration: 1000, bearing: 0, pitch: 0 }, VIEWS[era] || VIEWS.all)); };
 
