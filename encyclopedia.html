@@ -341,7 +341,7 @@ function paintGrid() {
   grid.textContent = '';
   list.forEach(e => grid.append(tile(e)));
   $('empty').hidden = list.length > 0;
-  $('count').textContent = (list.length === E.length ? E.length + ' entries' : list.length + ' of ' + E.length + ' entries') + ' · ' + DTOPICS.length + ' discoveries';
+  $('count').textContent = (list.length === E.length ? tx('{n} entries', { n: E.length }) : tx('{n} of {total} entries', { n: list.length, total: E.length })) + ' · ' + tx('{n} discoveries', { n: DTOPICS.length });
   $('entriesTitle').hidden = !list.length;
   paintDiscover();
 }
@@ -604,7 +604,7 @@ function seeded(seed) {
 const shuffled = (arr, rnd) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const DAY_SEED = (() => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); })();
 let dRound = 0;
-const TEASERS = ['Tap to find out what makes it amazing.', 'Open it. Bet you learn something new.', 'What do you already know about this?', 'A two-minute adventure.', 'Curious? Dive in.', 'This one has a surprise in it.'].map(x => tx(x));
+const TEASERS = [tx('Tap to find out what makes it amazing.'), tx('Open it. Bet you learn something new.'), tx('What do you already know about this?'), tx('A two-minute adventure.'), tx('Curious? Dive in.'), tx('This one has a surprise in it.')];
 // One topic from each category in turn, so a day's set is always a mix. Topics he already opened wait until the rest are read.
 function dailyPicks(n) {
   const rnd = seeded(DAY_SEED + '#' + dRound), read = new Set(dRead());

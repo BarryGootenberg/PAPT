@@ -427,7 +427,7 @@ $('motto').addEventListener('input', () => { touched = true; draft.motto = $('mo
 $('save').addEventListener('click', save);
 
 // ---------------------------------------------------------------- About me: interests he adds himself
-const IDEAS = ['Basketball', 'Soccer', 'Football', 'Baseball', 'Swimming', 'Skateboarding', 'Minecraft', 'Roblox', 'Fortnite', 'Pokémon', 'Trading cards', 'Anime', 'Drawing', 'Music', 'Guitar', 'Coding', 'Robots', 'Space', 'Dinosaurs', 'Animals', 'Cars', 'Cooking', 'Lego', 'YouTube', 'Science experiments', 'Reading', 'Chess', 'Fishing', 'Dance', 'Martial arts'].map(x => tx(x));
+const IDEAS = [tx('Basketball'), tx('Soccer'), tx('Football'), tx('Baseball'), tx('Swimming'), tx('Skateboarding'), tx('Minecraft'), tx('Roblox'), tx('Fortnite'), tx('Pokémon'), tx('Trading cards'), tx('Anime'), tx('Drawing'), tx('Music'), tx('Guitar'), tx('Coding'), tx('Robots'), tx('Space'), tx('Dinosaurs'), tx('Animals'), tx('Cars'), tx('Cooking'), tx('Lego'), tx('YouTube'), tx('Science experiments'), tx('Reading'), tx('Chess'), tx('Fishing'), tx('Dance'), tx('Martial arts')];
 let mine = (((app().state || {}).profile || {}).myInterests || []).slice();
 function paintMe() {
   const box = $('meTags'); box.textContent = '';

@@ -88,7 +88,7 @@ html[data-theme] .msg img{border:1px solid var(--line)}
 .lang-opt[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
 /* Bangers has no Hebrew letters: Hebrew headings use Rubik (which does) at a heavy weight instead of a random fallback. */
 html[lang="he"]{--display:"Rubik","Arial Hebrew","Segoe UI",sans-serif}
-html[lang="he"] h1,html[lang="he"] h2,html[lang="he"] .cta{font-weight:800;letter-spacing:0}
+html[lang="he"] .cta{font-weight:800;letter-spacing:0}
 /* Arrows and chevrons point the way you read. */
 html[dir="rtl"] .chev,html[dir="rtl"] .flip-rtl{display:inline-block;transform:scaleX(-1)}
 html[dir="rtl"] .error{border-radius:8px 0 0 8px}
@@ -96,3 +96,18 @@ html[dir="rtl"] .error{border-radius:8px 0 0 8px}
 html[dir="rtl"] .ltr,html[dir="rtl"] code,html[dir="rtl"] kbd,html[dir="rtl"] .math{direction:ltr;unicode-bidi:isolate}
 /* Chat bubbles: each one follows its own text (a Hebrew UI can still show an English grammar lesson). */
 .log .msg,.log .bubble{unicode-bidi:plaintext}
+/* Mixed directions in a Hebrew interface (found in the RTL screenshot check):
+   math and number answers always run left to right (−3(x − 1) = −12 must never be mirrored);
+   lesson content (questions, choices, hints, articles, sources) takes its direction from its own text,
+   so an English question stays English-shaped and a Hebrew hint stays right to left. */
+html[dir="rtl"] .eq,html[dir="rtl"] .numform,html[dir="rtl"] input[inputmode="decimal"],html[dir="rtl"] input[type="number"]{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .numform{justify-content:flex-end}
+html[dir="rtl"] #prompt,html[dir="rtl"] #stickyText,html[dir="rtl"] #answerArea button,html[dir="rtl"] #answerArea label,html[dir="rtl"] #taunt,
+html[dir="rtl"] #introTaunt,html[dir="rtl"] #rmQ,html[dir="rtl"] #rmChoices button,
+html[dir="rtl"] #entry p,html[dir="rtl"] #entry li,html[dir="rtl"] #entry h2,html[dir="rtl"] #entry h3,html[dir="rtl"] #entry blockquote,
+html[dir="rtl"] #dBody p,html[dir="rtl"] #dBody li,html[dir="rtl"] #dBody h2,html[dir="rtl"] #dBody blockquote,html[dir="rtl"] #dBody figcaption,
+html[dir="rtl"] .msg-body p,html[dir="rtl"] .msg-body li,html[dir="rtl"] #r-body p,html[dir="rtl"] #r-body li,
+html[dir="rtl"] [lang]:not(html){unicode-bidi:plaintext}
+/* Hebrew headings: Rubik bold, whatever weight a page's own heading style sets. */
+html[lang="he"] h1,html[lang="he"] h2{font-weight:800!important;letter-spacing:0!important}
+html[dir="rtl"] .numform .enter-tip{direction:rtl;unicode-bidi:plaintext;text-align:start}

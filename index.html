@@ -23,6 +23,7 @@
 <script src="stt.js" defer></script>
 <link rel="stylesheet" href="theme.css">
 <style>
+.arena .boss .sh{display:none}
 :root{
   color-scheme:dark;
   --bg:#120a24; --panel:#1d1238; --ink:#f6f1ff; --muted:#b9a9dc; --line:#3f2c70;
@@ -404,6 +405,7 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
   .arena h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:2px 0 0}
   .arena .boss-grid{flex:1;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr)) minmax(52px,.55fr);gap:8px}
   .arena .boss .lg{display:none}
+  .arena .boss .sh{display:inline}
   .arena .boss{min-height:0;padding:5px 5px 6px;gap:4px;border-radius:12px;justify-content:flex-end;overflow:hidden}
   .arena .boss img{flex:1 1 0;min-height:0;width:100%;height:auto;aspect-ratio:auto;border-radius:9px}
   .arena .boss b{font-size:12px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -755,39 +757,39 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
     </div>
     <div class="pane" data-pane="arena">
       <div class="raid-card">
-        <div class="raid-top"><img id="raidImg" src="art/b-overlord.webp" alt=""><div><small>Weekly Raid Challenge</small><b id="raidName">This week's Raid Boss</b><div class="raid-bar"><i id="raidBar"></i></div><span class="raid-line" id="raidLine" hidden></span></div></div>
-        <a class="pc-link" href="card.html" title="My Profile">🪪<span class="pc-tx"> My Profile</span> <span aria-hidden="true">›</span></a>
+        <div class="raid-top"><img id="raidImg" src="art/b-overlord.webp" alt=""><div><small data-tx>Weekly Raid Challenge</small><b id="raidName" data-tx>This week's Raid Boss</b><div class="raid-bar"><i id="raidBar"></i></div><span class="raid-line" id="raidLine" hidden></span></div></div>
+        <a class="pc-link" href="card.html" title="My Profile" data-tx-attr="title">🪪<span class="pc-tx" data-tx> My Profile</span> <span aria-hidden="true">›</span></a>
       </div>
-      <h3>Interactive Subject Arena</h3>
+      <h3 data-tx>Interactive Subject Arena</h3>
       <div class="boss-grid">
-      <a class="boss" href="bossfight.html?subject=math" title="Math: Equation Queen"><img src="art/b-math.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Math<small>Equation Queen</small></b></a>
-      <a class="boss" href="bossfight.html?subject=science" title="Science: Professor Volt"><img src="art/b-science.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Science<small>Professor Volt</small></b></a>
-      <a class="boss" href="bossfight.html?subject=ela" title="Language Arts: Ink Sorceress"><img src="art/b-ela.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Language Arts<small>Ink Sorceress</small></b></a>
-      <a class="boss" href="bossfight.html?subject=civics" title="Civics: Judge Titan"><img src="art/b-civics.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Civics<small>Judge Titan</small></b></a>
-      <a class="boss" href="bossfight.html?subject=spanish" title="Spanish: El Campeón"><img src="art/b-spanish.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Spanish<small>El Campeón</small></b></a>
-      <a class="boss" href="bossfight.html?subject=hebrew" title="Hebrew: Desert Guardian"><img src="art/b-hebrew.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Hebrew<small>Desert Guardian</small></b></a>
-      <a class="boss" href="bossfight.html?subject=pe" title="PE: Coach Titan"><img src="art/b-pe.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>PE<small>Coach Titan</small></b></a>
-      <a class="boss" href="bossfight.html?subject=law" title="Law Studies: Scale Warlord"><img src="art/b-law.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Law Studies<small>Scale Warlord</small></b></a>
-      <a class="boss" href="bossfight.html?subject=cs" title="Computer Science: Code Inventor"><img src="art/b-cs.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Comp<span class="lg">uter</span> Sci<span class="lg">ence</span><small>Code Inventor</small></b></a>
-      <a class="boss" href="bossfight.html?subject=art" title="Art: Paint Titan"><img src="art/b-art.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Art<small>Paint Titan</small></b></a>
-      <a class="boss" href="bossfight.html?subject=money" title="Money Smarts: Tycoon Dragon"><img src="art/b-money.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>Money Smarts<small>Tycoon Dragon</small></b></a>
-      <a class="boss grand" href="bossfight.html?subject=mix" title="All classes: Overlord"><img src="art/b-overlord.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b>All classes<small>Overlord</small></b></a>
+      <a class="boss" href="bossfight.html?subject=math" title="Math: Equation Queen" data-tx-attr="title"><img src="art/b-math.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Math</span><small data-tx>Equation Queen</small></b></a>
+      <a class="boss" href="bossfight.html?subject=science" title="Science: Professor Volt" data-tx-attr="title"><img src="art/b-science.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Science</span><small data-tx>Professor Volt</small></b></a>
+      <a class="boss" href="bossfight.html?subject=ela" title="Language Arts: Ink Sorceress" data-tx-attr="title"><img src="art/b-ela.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Language Arts</span><small data-tx>Ink Sorceress</small></b></a>
+      <a class="boss" href="bossfight.html?subject=civics" title="Civics: Judge Titan" data-tx-attr="title"><img src="art/b-civics.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Civics</span><small data-tx>Judge Titan</small></b></a>
+      <a class="boss" href="bossfight.html?subject=spanish" title="Spanish: El Campeón" data-tx-attr="title"><img src="art/b-spanish.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Spanish</span><small data-tx>El Campeón</small></b></a>
+      <a class="boss" href="bossfight.html?subject=hebrew" title="Hebrew: Desert Guardian" data-tx-attr="title"><img src="art/b-hebrew.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Hebrew</span><small data-tx>Desert Guardian</small></b></a>
+      <a class="boss" href="bossfight.html?subject=pe" title="PE: Coach Titan" data-tx-attr="title"><img src="art/b-pe.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>PE</span><small data-tx>Coach Titan</small></b></a>
+      <a class="boss" href="bossfight.html?subject=law" title="Law Studies: Scale Warlord" data-tx-attr="title"><img src="art/b-law.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Law Studies</span><small data-tx>Scale Warlord</small></b></a>
+      <a class="boss" href="bossfight.html?subject=cs" title="Computer Science: Code Inventor" data-tx-attr="title"><img src="art/b-cs.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span class="lg" data-tx>Computer Science</span><span class="sh" data-tx>Comp Sci</span><small data-tx>Code Inventor</small></b></a>
+      <a class="boss" href="bossfight.html?subject=art" title="Art: Paint Titan" data-tx-attr="title"><img src="art/b-art.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Art</span><small data-tx>Paint Titan</small></b></a>
+      <a class="boss" href="bossfight.html?subject=money" title="Money Smarts: Tycoon Dragon" data-tx-attr="title"><img src="art/b-money.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Money Smarts</span><small data-tx>Tycoon Dragon</small></b></a>
+      <a class="boss grand" href="bossfight.html?subject=mix" title="All classes: Overlord" data-tx-attr="title"><img src="art/b-overlord.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>All classes</span><small data-tx>Overlord</small></b></a>
     </div>
     </div>
     <div class="pane" data-pane="study" hidden>
-      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day"><span class="ic">📚</span><span><b>Study Encyclopedia</b><span>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time"><span class="ic">🌍</span><span><b>World Atlas</b><span>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words"><span class="ic">📖</span><span><b>Dictionary</b><span>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#slang" title="What brb, ngl, no cap and /s mean, and if they're OK for school"><span class="ic">💬</span><span><b>Slang &amp; Shorthand</b><span>What brb, ngl, no cap and /s mean, and if they're OK for school</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#symbols" title="Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy"><span class="ic">⌨️</span><span><b>Symbols &amp; Shortcuts</b><span>Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy</span></span><span aria-hidden="true">›</span></a>
-      <button class="tool" type="button" data-soon="ai" title="Coming soon"><span class="ic">🤖</span><span><b>Learn how to build with AI</b><span>Coming soon</span></span><span aria-hidden="true">›</span></button>
-      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew"><span class="ic">🙏</span><span><b>Prayers</b><span>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="barmitzvah.html" title="Find and read your parasha"><span class="ic">📜</span><span><b>Bar Mitzvah</b><span>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic">📚</span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic">🌍</span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic">📖</span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#slang" title="What brb, ngl, no cap and /s mean, and if they're OK for school" data-tx-attr="title"><span class="ic">💬</span><span><b data-tx>Slang &amp; Shorthand</b><span data-tx>What brb, ngl, no cap and /s mean, and if they're OK for school</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#symbols" title="Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy" data-tx-attr="title"><span class="ic">⌨️</span><span><b data-tx>Symbols &amp; Shortcuts</b><span data-tx>Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy</span></span><span aria-hidden="true">›</span></a>
+      <button class="tool" type="button" data-soon="ai" title="Coming soon" data-tx-attr="title"><span class="ic">🤖</span><span><b data-tx>Learn how to build with AI</b><span data-tx>Coming soon</span></span><span aria-hidden="true">›</span></button>
+      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew" data-tx-attr="title"><span class="ic">🙏</span><span><b data-tx>Prayers</b><span data-tx>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic">📜</span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
     </div>
     <div class="pane" data-pane="quests" hidden>
-      <p class="muted">Quests come from topics you are still learning. Finish one to hit the Raid Boss.</p>
+      <p class="muted" data-tx>Quests come from topics you are still learning. Finish one to hit the Raid Boss.</p>
       <div id="questMirror" class="starts"></div>
-      <a class="start" href="bossfight.html?subject=focus"><span class="tx"><b>Weak-spot boss fight</b><span>Fresh questions made for you</span></span><span class="chev" aria-hidden="true">›</span></a>
+      <a class="start" href="bossfight.html?subject=focus"><span class="tx"><b data-tx>Weak-spot boss fight</b><span data-tx>Fresh questions made for you</span></span><span class="chev" aria-hidden="true">›</span></a>
     </div>
   </aside>
 </section>
@@ -1708,7 +1710,7 @@ function localizeReport(md) {
   const T = PAPT_I18N.t;
   return String(md || '').split('\n').map(l => {
     let m;
-    if ((m = l.match(/^# PAPT weekly report: (\S+) to (\S+)$/))) return '# ' + T('digest.title') + ': ' + m[1] + ' → ' + m[2];
+    if ((m = l.match(/^# PAPT weekly report: (\S+) to (\S+)$/))) return '# ' + T('digest.title') + ': ' + m[1] + ' – ' + m[2];
     if ((m = l.match(/^## (.+)$/)) && REPORT_HEADS[m[1]]) return '## ' + T(REPORT_HEADS[m[1]]);
     if ((m = l.match(/^- (\d+) tutor sessions?, (\d+) minutes(.*)$/))) return '- ' + T('digest.sessions', { count: +m[1] }) + ', ' + T('digest.minutes', { count: +m[2] }) + m[3];
     if ((m = l.match(/^- XP this week: (\d+) \(tutor (\d+), Boss Fight arena (\d+)\)\. Total: (\d+), level (\d+)$/))) return '- ' + T('digest.xp', { xp: +m[1], tutor: +m[2], arena: +m[3], total: +m[4], level: +m[5] });
