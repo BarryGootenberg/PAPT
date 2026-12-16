@@ -74,6 +74,14 @@ ok((await call('/parent/pins', { secret: 'dad-pass' })).status === 200, 'the par
 ok((await call('/parent/pins', { method: 'POST', session: ps, body: { id: 'kid1', action: 'reset' } })).status === 200, 'parent resets a PIN');
 ok((await call('/me', { session: s2 })).status === 401, 'reset signs the kid out everywhere');
 ok((await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '7070' } })).body.needsPin === true, 'after a reset the kid makes a new PIN');
+// He picks his own PIN on his first sign-in after the reset, and it keeps working after a refresh (a fresh sign-in).
+const own = await call('/signin/student/create', { method: 'POST', body: { id: 'kid1', pin: '918273', hint: 'my jersey' } });
+ok(own.status === 200 && own.body.token && own.body.role === 'student', 'after a reset he creates his own PIN and is signed in');
+ok((await call('/me', { session: own.body.token })).status === 200, 'his new session works');
+ok((await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '918273' } })).body.token, 'after a refresh his own PIN signs him in');
+ok((await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '7070' } })).status === 401, 'the old PIN no longer works');
+ok((await call('/signin/student/create', { method: 'POST', body: { id: 'kid1', pin: '1111', hint: 'x' } })).status === 409, 'nobody else can make a second PIN for him once he has one');
+ok((await call('/parent/pins', { session: ps })).body.pins.find(p => p.id === 'kid1').pin === '918273', 'the parent can still see the PIN he picked');
 ok((await call('/parent/pins', { method: 'POST', session: ps, body: { id: 'kid2', action: 'set', pin: '2468', hint: 'even' } })).status === 200, 'parent can also set a PIN');
 ok((await call('/signin/student', { method: 'POST', body: { id: 'kid2', pin: '2468' } })).body.token, 'kid signs in with the PIN the parent set');
 
