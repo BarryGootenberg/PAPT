@@ -463,6 +463,9 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
 .si-new{display:flex;flex-direction:column;gap:10px}
 .pins-list{display:flex;flex-direction:column;gap:10px}
 .pin-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.pin-lock{margin-top:4px;font-weight:600}
+.pin-lock.is-open{color:var(--warn,#f2c94c)}
+.pin-row .acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .pin-row .av{font-size:30px}
 .pin-row .pv{font:700 18px/1 var(--display);letter-spacing:.2em}
 .pin-row .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -2943,7 +2946,10 @@ async function loadPins() {
       if (k.hasPin) {
         const pv = document.createElement('span'); pv.className = 'pv'; pv.textContent = '••••';
         info.append('PIN ', pv, ' · ' + tx('Hint:') + ' ', k.hint || tx('(none)'));
-        mid.append(nm, info);
+        // PIN lock: locked = nobody can change it; unlocked = his next sign-in makes a new PIN, then it locks itself again.
+        const lockLine = document.createElement('div'); lockLine.className = 'pin-lock ' + (k.locked ? 'is-locked' : 'is-open'); lockLine.style.fontSize = '14px';
+        lockLine.textContent = k.anyPin ? tx('🧪 Any PIN works for now (testing)') : k.locked ? tx('🔒 Locked: the PIN can\'t be changed') : tx('🔓 Unlocked: the next PIN he types becomes his PIN, then it locks again');
+        mid.append(nm, info, lockLine);
         const acts = document.createElement('div'); acts.className = 'acts';
         const showB = document.createElement('button'); showB.type = 'button'; showB.className = 'ghost'; showB.textContent = tx('👁 Show');
         showB.addEventListener('click', () => { const on = pv.textContent === '••••'; pv.textContent = on ? k.pin : '••••'; showB.textContent = on ? tx('🙈 Hide') : tx('👁 Show'); });
@@ -2952,7 +2958,14 @@ async function loadPins() {
           if (!confirm(tx('Reset {name}\'s PIN? They will make a new one the next time they sign in, and are signed out on every device.', { name: k.name }))) return;
           try { await parentApi('/parent/pins', 'POST', { id: k.id, action: 'reset' }); loadPins(); } catch (err) { $('pinsError').textContent = err.message; }
         });
-        acts.append(showB, reset);
+        const lockB = document.createElement('button'); lockB.type = 'button'; lockB.className = k.locked ? 'ghost' : 'cta';
+        lockB.textContent = k.locked ? tx('🔓 Unlock') : tx('🔒 Lock');
+        lockB.hidden = Boolean(k.anyPin);
+        lockB.addEventListener('click', async () => {
+          lockB.disabled = true;
+          try { await parentApi('/parent/pins', 'POST', { id: k.id, action: k.locked ? 'unlock' : 'lock' }); loadPins(); } catch (err) { $('pinsError').textContent = err.message; lockB.disabled = false; }
+        });
+        acts.append(lockB, showB, reset);
         row.append(av, mid, acts);
       } else {
         info.textContent = tx('No PIN yet. They make one the first time they sign in.');

@@ -1155,4 +1155,9 @@
  "Set up your tutor": "הגדרת המורה שלך",
  "Save and start": "לשמור ולהתחיל",
  "Tell your tutor about you so it can teach you your way. You can change this anytime on My Profile.": "ספר למורה שלך על עצמך כדי שילמד אותך בדרך שלך. אפשר לשנות את זה מתי שרוצים בפרופיל שלי.",
+ "🧪 Any PIN works for now (testing)": "🧪 כל קוד עובד בינתיים (בדיקה)",
+ "🔒 Locked: the PIN can't be changed": "🔒 נעול: אי אפשר לשנות את הקוד",
+ "🔓 Unlocked: the next PIN he types becomes his PIN, then it locks again": "🔓 פתוח: הקוד הבא שהוא יקליד יהיה הקוד שלו, ואז זה יינעל שוב",
+ "🔓 Unlock": "🔓 לפתוח",
+ "🔒 Lock": "🔒 לנעול",
 };

@@ -52,12 +52,14 @@ for (let i = 0; i < 5; i++) await call('/signin/student', { method: 'POST', body
 ok((await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '4821' } })).status === 429, '5 wrong tries → wait');
 kv.delete('pinfail:kid1');
 
-// ---- change own PIN
+// ---- change own PIN (only while a parent has it unlocked)
+kv.set('pinopen:kid1', 'test');
 ok((await call('/me/pin', { method: 'POST', session: s1, body: { old: '1111', pin: '5555', hint: 'new' } })).status === 401, 'changing needs the current PIN');
 const ch = await call('/me/pin', { method: 'POST', session: s1, body: { old: '4821', pin: '7070', hint: 'new clue' } });
 ok(ch.status === 200 && ch.body.token, 'student changes their own PIN');
 ok((await call('/me', { session: s1 })).status === 401, 'old session signs out after a PIN change');
 const s2 = ch.body.token;
+ok(!kv.has('pinopen:kid1'), 'changing the PIN locks it again');
 ok((await call('/me', { session: s2 })).status === 200, 'new session works');
 
 // ---- parent
@@ -82,6 +84,21 @@ ok((await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '91
 ok((await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '7070' } })).status === 401, 'the old PIN no longer works');
 ok((await call('/signin/student/create', { method: 'POST', body: { id: 'kid1', pin: '1111', hint: 'x' } })).status === 409, 'nobody else can make a second PIN for him once he has one');
 ok((await call('/parent/pins', { session: ps })).body.pins.find(p => p.id === 'kid1').pin === '918273', 'the parent can still see the PIN he picked');
+// ---- PIN lock: locked by default; a parent unlocks, the child makes a new PIN at sign-in, it locks itself again
+const lk = () => call('/parent/pins', { session: ps }).then(r => r.body.pins.find(p => p.id === 'kid1'));
+ok((await lk()).locked === true, 'a PIN is locked by default');
+ok((await call('/signin/student/create', { method: 'POST', body: { id: 'kid1', pin: '5555', hint: 'five' } })).status === 409, 'locked: nobody can make a new PIN for him');
+ok((await call('/parent/pins', { method: 'POST', session: ps, body: { id: 'kid1', action: 'unlock' } })).status === 200 && (await lk()).locked === false, 'the parent unlocks his PIN');
+ok((await call('/profiles')).body.hasPin.kid1 === false, 'unlocked: the sign-in screen shows "make a new PIN" for him');
+ok((await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '918273' } })).body.needsPin === true, 'unlocked: typing the old PIN takes him to "make a new PIN"');
+const fresh = await call('/signin/student/create', { method: 'POST', body: { id: 'kid1', pin: '246810', hint: 'evens' } });
+ok(fresh.status === 200 && fresh.body.token, 'he types a new PIN and is signed in');
+ok((await lk()).locked === true && (await lk()).pin === '246810', 'the new PIN locks itself right away');
+ok((await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '246810' } })).body.token && (await call('/signin/student', { method: 'POST', body: { id: 'kid1', pin: '918273' } })).status === 401, 'the new PIN works and the old one does not');
+ok((await call('/signin/student/create', { method: 'POST', body: { id: 'kid1', pin: '1357', hint: 'odds' } })).status === 409, 'locked again: no accidental second change');
+ok((await call('/me/pin', { method: 'POST', session: fresh.body.token, body: { old: '246810', pin: '1357', hint: 'odds' } })).status === 423, 'locked: he can\'t change it from his profile either');
+await call('/parent/pins', { method: 'POST', session: ps, body: { id: 'kid1', action: 'unlock' } });
+ok((await call('/parent/pins', { method: 'POST', session: ps, body: { id: 'kid1', action: 'lock' } })).status === 200 && (await lk()).locked === true && (await call('/profiles')).body.hasPin.kid1 === true, 'the parent can lock it again by hand');
 ok((await call('/parent/pins', { method: 'POST', session: ps, body: { id: 'kid2', action: 'set', pin: '2468', hint: 'even' } })).status === 200, 'parent can also set a PIN');
 ok((await call('/signin/student', { method: 'POST', body: { id: 'kid2', pin: '2468' } })).body.token, 'kid signs in with the PIN the parent set');
 

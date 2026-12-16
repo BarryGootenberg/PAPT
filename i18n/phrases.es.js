@@ -1151,4 +1151,9 @@
  "Set up your tutor": "Configura tu tutor",
  "Save and start": "Guardar y empezar",
  "Tell your tutor about you so it can teach you your way. You can change this anytime on My Profile.": "Cuéntale a tu tutor sobre ti para que te enseñe a tu manera. Puedes cambiarlo cuando quieras en Mi perfil.",
+ "🧪 Any PIN works for now (testing)": "🧪 Cualquier PIN sirve por ahora (prueba)",
+ "🔒 Locked: the PIN can't be changed": "🔒 Bloqueado: el PIN no se puede cambiar",
+ "🔓 Unlocked: the next PIN he types becomes his PIN, then it locks again": "🔓 Desbloqueado: el próximo PIN que escriba será su PIN, y luego se bloquea de nuevo",
+ "🔓 Unlock": "🔓 Desbloquear",
+ "🔒 Lock": "🔒 Bloquear",
 };
