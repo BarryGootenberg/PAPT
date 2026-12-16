@@ -1,10 +1,10 @@
 // PAPT offline copy: keeps the app's own pages, artwork and fonts on the device so they open at once.
 // It never touches the relay, so chats, photos and the family code are not stored here.
-const CACHE = 'papt-static-v61';
+const CACHE = 'papt-static-v62';
 // Only files that exist: one missing file here stops the whole offline copy from installing.
 // Fighter and boss pictures are saved the first time they are shown.
 const CORE = [
-  './', 'bossfight.html', 'bank.js', 'card.html', 'encyclopedia.html', 'encyclopedia.js', 'shorthand-data.js', 'discover.js', 'barmitzvah.html', 'barmitzvah.js', 'barmitzvah-data.js', 'prayers.html', 'prayers-data.js', 'voice.js', 'hebrew-speech.js', 'nav.js', 'profile.js', 'atlas.html', 'atlas.js', 'atlas-globe.js', 'atlas-data.js', 'atlas/world.js', 'home-fx.js', 'theme.js', 'theme.css', 'relay/progress.js', 'manifest.webmanifest', 'art/icon-192.png',
+  './', 'bossfight.html', 'bank.js', 'card.html', 'encyclopedia.html', 'encyclopedia.js', 'shorthand-data.js', 'discover.js', 'barmitzvah.html', 'barmitzvah.js', 'barmitzvah-data.js', 'prayers.html', 'prayers-data.js', 'voice.js', 'stt.js', 'hebrew-speech.js', 'nav.js', 'profile.js', 'atlas.html', 'atlas.js', 'atlas-globe.js', 'atlas-data.js', 'atlas/world.js', 'home-fx.js', 'theme.js', 'theme.css', 'relay/progress.js', 'manifest.webmanifest', 'art/icon-192.png',
   'art/b-overlord.webp', 'art/b-math.webp',
 ];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];

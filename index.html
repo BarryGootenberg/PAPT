@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650&display=swap" rel="stylesheet">
 <script src="theme.js"></script>
 <script src="profile.js"></script>
+<script src="stt.js" defer></script>
 <link rel="stylesheet" href="theme.css">
 <style>
 :root{
@@ -660,7 +661,7 @@ html[data-role="student"] #parentBtn{display:none!important}
       <div class="thumbs" id="thumbs"></div>
       <p class="error" id="chatError" role="alert"></p>
       <div class="send-row">
-        <textarea id="text" rows="1" maxlength="4000" placeholder="Ask anything or upload homework…" aria-label="Message to your tutor"></textarea>
+        <textarea id="text" rows="1" maxlength="4000" placeholder="Ask anything or upload homework…" aria-label="Message to your tutor" dir="auto" data-stt data-stt-send="send"></textarea>
         <button class="cta" type="button" id="send">➤ Send</button>
       </div>
       <div class="tools">
