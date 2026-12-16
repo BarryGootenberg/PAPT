@@ -22,12 +22,14 @@ import * as PR from './practice.js';  // Per-question results and the "is the te
 import * as TTS from './tts.js';      // Natural read-aloud voice (Google Chirp 3: HD), cached in R2, capped below the free tier
 import * as KB from './knowledge.js';
 import * as K12 from './k12.js';
+import { EVENTS as ATLAS_EVENTS } from './atlas-data.js';
 import * as A from './atlas.js';      // World Atlas: fixed image list with a safety check, 🚩 hiding, "Did you get it?"
 import * as PF from './profiles.js';  // Child profiles: who is learning, their grade and subject Levels (KV "profiles")
 import '../shorthand-data.js';      // Shortcuts & Slang: symbol shortcuts + texting/online shorthand (same file the app uses)
 const SH = globalThis.PAPT_SHORTHAND;
 import * as AU from './auth.js';     // Sign-in: student PINs, parent master password, signed sessions
 import * as G from './guests.js';     // Guest passes: single-claim invite links with a clock and a call cap (D1 binding MDB)
+import * as ACT from './activity.js';  // Parent Center: last sign-in, session lengths, one report card per session (D1 binding MDB)
 import * as M from './mastery.js';     // Mistake-to-Mastery: mistake log + Skill Rematch (D1 binding MDB)     // Curated K-12 library (OpenStax, ScienceQA, GSM8K, FineWeb-Edu), standards tree, live Wikipedia summaries // Dictionary + big encyclopedia (D1 binding KB, R2 binding ENC), loaded by scripts/ingest_knowledge.py
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
@@ -910,6 +912,7 @@ async function callClaude(env, payload) {
 
 // STUDENT_AREA (optional text setting, e.g. the school district) stays in Cloudflare, out of this public code.
 const GUEST_NOTE = 'GUEST PASS: this student is a guest trying Tutr for a limited time, not the family\'s own child. Nothing from this session is saved and no parent summary is made, so never say a parent will get one; if asked, say plainly that nothing is saved. Their nickname shows as Guest: early on, ask what they like to be called. Do not assume their age, gender, school or district: ask once, gently, if it matters. Everything else in your rules still applies, including safety.\n';
+const PARENT_NOTE = 'PARENT TRYING TUTR: the person using Tutr right now is the student\'s parent, signed in with the parent password, trying it out at this child\'s grade level. Teach them exactly as you would teach the student, so they see the real experience, and answer any questions they have about how you teach. Nothing from this session goes into the child\'s record, skill memory, mistake log or reports, so do not log mistakes and never treat their answers as the child\'s.\n';
 const GUEST_LANG = { es: 'Speak Spanish with this guest (everyday Latin American Spanish) unless they write in another language.\n', he: 'Speak Hebrew with this guest (everyday modern Israeli Hebrew) unless they write in another language.\n' };
 function systemBlocks(state, env) {
   const area = env && env.STUDENT_AREA ? 'School district: ' + String(env.STUDENT_AREA).slice(0, 120) + '\n' : '';
@@ -917,7 +920,7 @@ function systemBlocks(state, env) {
   const grade = 'GRADE LEVEL (set by the parent): ' + gradeName(g) + '.' + (g !== 7 ? ' Wherever these rules say 7th grade or 7th grader, teach at this grade instead: its classes, its Florida standards, its reading level.' : '') + '\n';
   return [
     { type: 'text', text: TUTOR_RULES, cache_control: { type: 'ephemeral' } },
-    { type: 'text', text: profileBlock(state) + grade + PF.promptLine(env) + area + (env && env.GUEST ? GUEST_NOTE + (GUEST_LANG[env.GUEST.lang] || '') : '') },
+    { type: 'text', text: profileBlock(state) + grade + PF.promptLine(env) + area + (env && env.GUEST ? GUEST_NOTE + (GUEST_LANG[env.GUEST.lang] || '') : '') + (env && env.PARENT_TRY ? PARENT_NOTE : '') },
   ];
 }
 
@@ -1089,7 +1092,9 @@ async function routeChat(request, env) {
   let reply = replyText(data);
   const flagged = reply.includes('[[SAFETY]]');
   reply = reply.replace(/\s*\[\[SAFETY\]\]\s*/g, '\n').trim();
-  if (flagged && dataOn(env)) {
+  await trackChat(env);
+  if (flagged) await track(env, { k: 'safety' });
+  if (flagged && dataOn(env) && !env.PARENT_TRY) {
     const now = new Date().toISOString();
     const row = [now.slice(0, 10), now.slice(11, 16), '', '', 'SAFETY FLAG', '', '', '', '', '', '', 'The tutor stopped the lesson and told him to talk to a parent, teacher or counselor.', 'Talk to him today'].map(csvCell).join(',');
     try { await ghAppend(env, 'sessions.csv', SESSION_HEADER, [row], 'safety flag'); } catch (e) { /* the reply still goes back */ }
@@ -1128,8 +1133,9 @@ async function routeWrapup(request, env) {
     const found = await K12.standardsByCodes(env, unknown);
     for (const k of record.skills) if (found[k.code]) k.verifiedName = shortSkill(found[k.code].description);
   }
+  await track(env, { k: 'tutor', cls: record.class, topic: str(record.topic, 80), mode: record.mode, q: record.questions, ft: record.first_try, ah: record.after_hint, m: record.missed, min: record.minutes, sum: str(record.summary, 300), clicked: record.clicked.slice(0, 3) });
   let saved = false;
-  if (dataOn(env)) {
+  if (dataOn(env) && !env.PARENT_TRY) {
     const row = [record.date, record.time, record.minutes, record.class, record.mode, record.topic, record.questions, record.first_try, record.after_hint, record.missed, record.xp, record.summary, record.flagged].map(csvCell).join(',');
     await ghAppend(env, 'sessions.csv', SESSION_HEADER, [row], 'session ' + date);
     await ghAppend(env, 'mistakes.csv', MISTAKE_HEADER, record.mistakes.map(m => [m.date, m.class, m.skill, m.kind, m.fixed ? 'yes' : 'no'].map(csvCell).join(',')), 'mistakes ' + date);
@@ -1160,8 +1166,8 @@ async function routeWrapup(request, env) {
     } catch (e) { /* streaks are a bonus */ }
     saved = true;
   }
-  const rematch = await M.sessionEnd(env);          // "Done for today": queued skills become a Skill Rematch (if there are enough)
-  return { record, saved, rematch: rematch ? { title: rematch.title, count: rematch.count } : null };
+  const rematch = env.PARENT_TRY ? null : await M.sessionEnd(env);          // "Done for today": queued skills become a Skill Rematch (if there are enough)
+  return { record, saved, sandbox: Boolean(env.PARENT_TRY), rematch: rematch ? { title: rematch.title, count: rematch.count } : null };
 }
 
 // Saves or removes one class's grade plan. Without a data repo the app keeps it on the device.
@@ -1282,6 +1288,7 @@ async function routeQuiz(request, env) {
 async function routeXp(request, env) {
   const body = await readJson(request);
   const add = Math.max(0, Math.min(5000, parseInt(body && body.add, 10) || 0));
+  if (env.PARENT_TRY) return { data: false, sandbox: true, add };
   if (!dataOn(env)) return { data: false, add };
   const st = await updateState(env, st => {
     if (!add) return false;
@@ -1350,6 +1357,7 @@ async function routeArena(request, env) {
   for (const f of raw) if (f && f.id && Array.isArray(f.misses)) missesOf[String(f.id)] = f.misses.slice(0, 8);
   const secsOf = {};                         // fight length in seconds, for the daily work that unlocks fighters
   for (const f of raw) if (f && f.id) secsOf[String(f.id)] = Math.max(0, Math.min(7200, parseInt(f.secs, 10) || 0));
+  if (env.PARENT_TRY) return { data: false, sandbox: true, add, results: [] };   // a parent trying the arena: nothing lands in the child's record
   if (!dataOn(env)) return { data: false, add, results: [] };
   let results = [], levelBefore = 1, levelAfter = 1, unlockedNow = [], rosterOk = null;
   const st = await updateState(env, st => {
@@ -1381,6 +1389,7 @@ async function routeArena(request, env) {
     st.arena = arena;
   }, 'arena' + (fights.length ? ': ' + fights.length + ' fight' + (fights.length > 1 ? 's' : '') : '') + (add ? ' +' + add + ' xp' : '') + (wantCard ? ' card' : ''));
   const fresh = results.filter(r => !r.dup);
+  for (const r of fresh) { const f = fights.find(x => x.id === r.id); if (f) await track(env, { k: 'fight', subject: f.subject, won: f.won, total: f.total, firsts: f.firsts, clears: f.clears, min: Math.round((secsOf[f.id] || 0) / 60) }); }
   if (M.available(env)) {
     for (const r of fresh) for (const m of bossRepeats(missesOf[r.id])) {
       await M.logMistake(env, bossMiss(m), { session: 'fight-' + r.id }).catch(e => console.error('boss miss', e && e.message));
@@ -1474,6 +1483,7 @@ async function routeMastery(request, env, path) {
   if (path === '/mastery/start' && request.method === 'POST') { await countMessage(env); return M.startTask(env, masteryDeps(env)); }
   if (path === '/mastery/answer' && request.method === 'POST') {
     const out = await M.answerItem(env, body.item, { text: body.answer, choice: body.choice }, masteryDeps(env));
+    if ((out.result === 'right' || out.result === 'not_yet') && !out.already) await track(env, { k: 'rematch', r: out.result, skill: out.mastered ? str(out.mastered.skill_name, 60) : '' });
     if (out.mastered) {
       try { out.reward = await applyMastered(env, out.mastered); } catch (e) { console.error('rematch reward', e && e.message); out.reward = null; }
       out.mastered = { skill: out.mastered.skill_name, raid_hit: out.mastered.raid_hit };   // the app never needs codes or ratings
@@ -1498,7 +1508,7 @@ async function routeParentMastery(request, env, path) {
 // ---------------------------------------------------------------- parent inbox
 // Messages for the parent only: safety flags, relay problems, reports, milestones. Kept in inbox.json in the
 // private data repo, never in state.json (which the student's device can read). Read through /parent/inbox.
-const INBOX_KINDS = { safety: 'Safety', problem: 'Problem', report: 'Weekly report', milestone: 'Milestone', credit: 'Account', progress: 'Progress' };
+const INBOX_KINDS = { safety: 'Safety', problem: 'Problem', report: 'Weekly report', milestone: 'Milestone', credit: 'Account', progress: 'Progress', session: 'Session' };
 // Nothing in the parent inbox is ever deleted. Opened messages move to archive/YYYY-MM.json (by the month they were
 // sent), listed in archive/index.json. If the inbox itself ever grows past INBOX_MAX unopened messages, the oldest
 // move to the archive too (marked as not opened). An updated Progress card replaces its unopened older version only.
@@ -1598,6 +1608,38 @@ async function refreshProgress(env, practice, st, today) {
     const card = PR.progressCard(practice, today, { owned, due });
     if (card) await upsertParent(env, 'progress', 'progress:' + today, card.title, card.body);
   } catch (e) { console.error('progress card', e && e.message); }
+}
+// ---------------------------------------------------------------- sessions and report cards (relay/activity.js)
+// Only a signed-in student gets sessions. A parent (trying the app) and guests never do.
+const kidSession = env => (env && env.MDB && env.SESSION && env.SESSION.r === 's' && env.SESSION.p ? env.SESSION.p : null);
+async function track(env, ev) {
+  const pid = kidSession(env);
+  if (!pid) return;
+  try { await ACT.addEvent(env.MDB, pid, ev); } catch (e) { console.error('activity', e && e.message); }
+}
+async function trackChat(env) {
+  const pid = kidSession(env);
+  if (!pid) return;
+  try { await ACT.addChat(env.MDB, pid); } catch (e) { console.error('activity', e && e.message); }
+}
+// Ended sessions → one "Session report" message each in the shared parent inbox.
+async function flushSessions(env) {
+  if (!env.MDB || !dataOn(env)) return 0;
+  const store = env.KV ? await PF.load(env).catch(() => null) : null;
+  const kids = (store && store.list) || [];
+  const many = kids.filter(k => !k.archived).length > 1;
+  return ACT.flush(env.MDB, async row => {
+    const kid = kids.find(k => k.id === row.profile_id) || null;
+    const card = ACT.reportCard(row, kid);
+    return upsertParent(env, 'session', 'session:' + row.id, (many && kid ? kid.name + ': ' : '') + card.title, card.body);
+  });
+}
+async function routeParentActivity(env) {
+  if (!env.MDB) throw new Fail(400, 'PARENT: session tracking needs the MDB D1 binding in the relay.');
+  await flushSessions(env).catch(e => console.error('session cards', e && e.message));
+  const store = env.KV ? await PF.load(env).catch(() => null) : null;
+  const kids = store ? PF.active(store) : [];
+  return { now: Date.now(), idleMinutes: ACT.IDLE_MS / 60000, kids: await ACT.overview(env.MDB, kids) };
 }
 async function notifyParent(env, kind, title, body, onceKey) {
   if (!dataOn(env)) return false;
@@ -1760,6 +1802,7 @@ async function routeParent(request, env, path) {
     return { weeks, week: week || null, text: week ? (await ghGet(env, 'digests/' + week + '.md')).text : null };
   }
   if (path === '/parent/inbox' && request.method === 'GET') {
+    await flushSessions(env).catch(e => console.error('session cards', e && e.message));   // sessions that just ended get their report card first
     let box = { items: [] };
     try { box = readBox((await ghGet(env, 'inbox.json')).text); } catch (e) { /* empty */ }
     let months = [];
@@ -1832,7 +1875,18 @@ async function dispatch(request, env, path, ip, cors, session) {
   }
   else if (path === '/atlas/hidden' && request.method === 'GET') out = { hidden: await A.hiddenList(env) };
   else if (path === '/atlas/report' && request.method === 'POST') out = await A.report(env, (await readJson(request)) || {}, { notifyParent });
-  else if (path === '/atlas/check' && request.method === 'POST') out = await A.checkAnswers(env, (await readJson(request)) || {}, { logMistake: M.available(env) ? M.logMistake : null });
+  else if (path === '/atlas/check' && request.method === 'POST') {
+    const b = (await readJson(request)) || {};
+    out = await A.checkAnswers(env, b, { logMistake: M.available(env) ? M.logMistake : null });
+    if (out && out.total) { const ev = ATLAS_EVENTS[String(b.e || '')]; await track(env, { k: 'atlas', score: out.score, total: out.total, topic: str(ev && ev.title, 60) }); }
+  }
+  else if (path === '/activity' && request.method === 'POST') out = { ok: true, tracked: Boolean(kidSession(env)) };   // heartbeat: the session stays open (see fetch)
+  else if (path === '/activity/end' && request.method === 'POST') {
+    const pid = kidSession(env);
+    if (pid) { await ACT.end(env.MDB, pid).catch(e => console.error('activity end', e && e.message)); await flushSessions(env).catch(e => console.error('session cards', e && e.message)); }
+    out = { ok: true };
+  }
+  else if (path === '/parent/activity' && request.method === 'GET') { await checkParent(request, env, ip); out = await routeParentActivity(env); }
   else if (path === '/chat' && request.method === 'POST') out = await routeChat(request, env);
   else if (path === '/wrapup' && request.method === 'POST') out = await routeWrapup(request, env);
   else if (path === '/state' && (request.method === 'GET' || request.method === 'PUT')) out = await routeState(request, env);
@@ -1877,10 +1931,15 @@ async function guestFetch(request, env, path, cors, token) {
   return res;
 }
 
+const PARENT_TRY_ROUTES = new Set(['/chat', '/wrapup', '/xp', '/arena', '/mastery/active', '/mastery/start', '/mastery/answer', '/mastery/skip', '/atlas/check']);
+const SESSION_CRON = '*/15 * * * *';
+
 export default {
   // Sunday about 7 PM Eastern (cron "0 0 * * MON" in UTC, set in Cloudflare: Settings > Trigger events): writes the week's report.
   // Six hours are taken off so the report covers the week ending on Sunday, Florida time.
   async scheduled(event, env, ctx) {
+    // Every 15 minutes: sessions idle for 15+ minutes end, and each gets its report card in the parent inbox.
+    if (event && event.cron === SESSION_CRON) { ctx.waitUntil(flushSessions(env).catch(e => console.error('session cards', e && e.message))); return; }
     if (env.MDB) ctx.waitUntil(G.cleanup(env.MDB).catch(() => {}));   // guest passes that ended over 7 days ago
     if (!dataOn(env) || !env.ANTHROPIC_API_KEY) return;
     const end = new Date((event && event.scheduledTime ? event.scheduledTime : Date.now()) - 6 * 3600 * 1000).toISOString().slice(0, 10);
@@ -1890,7 +1949,7 @@ export default {
     if (!kids.length) { ctx.waitUntil(saveReport(env, end).catch(() => {})); return; }
     ctx.waitUntil(Promise.all(kids.map(k => saveReport(PF.applyTo(env, store, k.id), end).catch(() => {}))));
   },
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin') || '';
     const allowed = String(env.ALLOWED_ORIGIN || '').split(',').map(s => s.trim().replace(/\/+$/, '')).filter(Boolean);
     const cors = corsHeaders(origin, allowed);
@@ -1926,11 +1985,21 @@ export default {
           parentOk: pw => sameSecret(pw, env.PARENT_SECRET),
         });
         if (r === undefined) throw new Fail(404, 'Not found.');
+        if (r.token && r.role === 'student' && env.MDB && r.profile && r.profile.id) await ACT.signin(env.MDB, r.profile.id).catch(e => console.error('signin log', e && e.message));
         return json(r, 200, cors);
       }
       if (AU.required(env) && !session && path !== '/ping' && path !== '/profiles') throw new AU.AuthError(401, 'Please sign in.', { signin: true });
       env = await withProfile(Object.assign({}, env, { SESSION: session }), request);
-      return await dispatch(request, env, path, ip, cors, session);
+      // A parent using the tutor, arena, rematch or Atlas quiz is trying the app: it reads the picked child's level and
+      // plan, but nothing is written to that child's record, mistake log, XP, sessions or reports.
+      if (session && session.r === 'p' && PARENT_TRY_ROUTES.has(path)) env = Object.assign({}, env, { MDB: undefined, PARENT_TRY: true });
+      const res = await dispatch(request, env, path, ip, cors, session);
+      const pid = kidSession(env);
+      if (pid && path !== '/activity/end') {          // any use by a signed-in student keeps their session open
+        const p = ACT.touch(env.MDB, pid).catch(e => console.error('activity', e && e.message));
+        if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(p); else await p;
+      }
+      return res;
     } catch (e) {
       if (e instanceof AU.AuthError) return json(Object.assign({ error: e.message }, e.extra), e.status, cors);
       // Guest answers carry a fixed code the app acts on (guest_expired locks the screen); parent form mistakes carry the words.

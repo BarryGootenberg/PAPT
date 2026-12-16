@@ -60,7 +60,8 @@ database_id = "d5ed49cf-62a0-4fbb-a8db-14fe4d80fe3b"
 
 # Weekly parent report: Monday 00:00 UTC = Sunday 7 PM in Florida (8 PM in summer).
 [triggers]
-crons = ["0 0 * * MON"]
+# Every 15 minutes: finished sessions get their report card in the parent inbox (relay/activity.js).
+crons = ["0 0 * * MON", "*/15 * * * *"]
 
 [observability]
 enabled = true

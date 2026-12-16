@@ -1285,6 +1285,7 @@ function paintTotal() { const xp = sharedXp(appStore().state); $('xpTotal').text
 // What the student sees is the saved record with those waiting fights added on top, using the same rules as the relay.
 let PG = null;
 const ARENA_PENDING_KEY = 'papt-arena-pending-v1', CARD_PENDING_KEY = 'papt-card-pending-v1';
+const parentTry = () => { try { return document.documentElement.dataset.role === 'parent'; } catch (e) { return false; } };
 function pendingFights() { try { const v = JSON.parse(localStorage.getItem(ARENA_PENDING_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
 function setPendingFights(list) { try { if (list.length) localStorage.setItem(ARENA_PENDING_KEY, JSON.stringify(list.slice(-200))); else localStorage.removeItem(ARENA_PENDING_KEY); } catch (e) { /* kept for this visit only */ } }
 function pendingCard() { try { return JSON.parse(localStorage.getItem(CARD_PENDING_KEY) || 'null'); } catch (e) { return null; } }
@@ -1325,6 +1326,7 @@ async function syncXp() {
           if (body.roster && JSON.stringify(pendingRoster()) === JSON.stringify(body.roster)) setPendingRoster(null);
           if (Array.isArray(out.unlocked) && out.unlocked.length) unlockedToast(out.unlocked);
           if (out.state) app.state = out.state;
+          else if (out.sandbox) { /* a parent's try-out: nothing is kept for the child */ }
           else if (out.data === false) { const st = app.state || {}; st.arenaXp = (st.arenaXp || 0) + add; app.state = st; setPendingFights(fights.concat(pendingFights())); }   // no data repo: this device keeps the record
         }
       }
@@ -1393,13 +1395,13 @@ function heroTap(id) {
     return paintRoster();
   }
   if (r.unlocked.includes(id)) return chooseHero(id);
-  setPendingRoster(Object.assign({}, pendingRoster() || {}, { next: id }));
+  if (!parentTry()) setPendingRoster(Object.assign({}, pendingRoster() || {}, { next: id }));
   paintRoster();
   syncXp();
 }
 $('rosterGo').addEventListener('click', () => {
   if (!PG || starterPicks.length !== PG.STARTER_EACH * 2) return;
-  setPendingRoster({ starters: starterPicks.slice() });
+  if (!parentTry()) setPendingRoster({ starters: starterPicks.slice() });
   chooseHero(starterPicks[0]);
   starterPicks = [];
   paintRoster();
@@ -2111,8 +2113,8 @@ function endFight() {
   if (subject === 'review' && st.rr) rec.review = Object.entries(st.rr).map(([code, rating]) => ({ code, rating }));
   let pred = null;
   if (PG) { try { pred = PG.applyFight(before, PG.cleanFight(rec, rec.date)); } catch (e) { pred = null; } }
-  setPendingFights(pendingFights().concat([rec]));
-  setPendingXp(pendingXp() + total);
+  // A parent trying the arena: the fight plays out on screen, but it is never queued for the child's record.
+  if (!parentTry()) { setPendingFights(pendingFights().concat([rec])); setPendingXp(pendingXp() + total); }
   paintTotal();
   reviewNote = null;
   if (rec.review && rec.review.length) {

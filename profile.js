@@ -32,6 +32,22 @@
   try { if (root.document) root.document.documentElement.dataset.role = readG() && readG().token ? 'guest' : (readS() || {}).role || ''; } catch (e) { /* fine */ }
   if (typeof root.fetch !== 'function') return;
   const send = root.fetch.bind(root);
+  // Session heartbeat (signed-in students only): while the screen is in use, a light "still here" every minute keeps
+  // the session open for the Parent Center. No taps, keys or scrolling for 3 minutes, or a hidden tab, sends nothing,
+  // so idle time never counts toward session length.
+  if (root.document && typeof root.addEventListener === 'function' && typeof root.setInterval === 'function') {
+    let lastInput = Date.now();
+    for (const ev of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll']) root.addEventListener(ev, () => { lastInput = Date.now(); }, { passive: true, capture: true });
+    root.setInterval(() => {
+      try {
+        if (root.document.visibilityState !== 'visible' || Date.now() - lastInput > 180000) return;
+        if (readG() || (readS() || {}).role !== 'student') return;
+        const app = JSON.parse(root.localStorage.getItem('papt-app-v1') || '{}') || {};
+        if (!app.relay || !app.code) return;
+        root.fetch(app.relay + '/activity', { method: 'POST', headers: { 'x-family-code': app.code, 'content-type': 'application/json' }, body: '{}' }).catch(() => {});
+      } catch (e) { /* next minute */ }
+    }, 60000);
+  }
   root.fetch = function (input, init) {
     let relayCall = false;
     try {

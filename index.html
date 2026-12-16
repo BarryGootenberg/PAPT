@@ -342,6 +342,21 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
 .guest-chip{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel2,var(--panel)) 80%,transparent);font-size:13px;color:var(--muted)}
 .guest-chip b{color:var(--ink);font-variant-numeric:tabular-nums}
 .guest-chip.low b{color:var(--bad,#ff7d8c)}
+.parent-chip{display:none}
+html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
+/* Parent Center: children's sign-ins and sessions */
+.act-kid{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.act-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.act-head .av{font-size:26px;line-height:1}
+.act-head b{font-size:16px}
+.act-live{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--good,#3ddc97) 22%,transparent);color:var(--good,#3ddc97)}
+.act-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px;font-size:14px}
+.act-stats span{color:var(--muted)}
+.act-stats b{display:block;color:var(--ink);font-variant-numeric:tabular-nums}
+.act-table{width:100%;border-collapse:collapse;font-size:13px}
+.act-table th,.act-table td{padding:5px 6px;border-top:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.act-table th{color:var(--muted);font-weight:600}
+.act-table .num{text-align:right}
 #s-guest{max-width:520px;margin:12vh auto 0;text-align:center;align-items:center}
 #s-guest .g-mark{font-size:54px;line-height:1}
 #s-guest h1{margin:0}
@@ -551,6 +566,12 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
       <input type="file" id="g-importFile" accept=".json,application/json" hidden>
     </div>
   </div>
+  <div class="card" id="activityCard" hidden>
+    <h2>Children's activity</h2>
+    <p class="muted">When each child last signed in and was last active, and how long each session lasted. A session ends after 15 minutes with nothing done, or at Sign out, and its report card lands in your inbox below. Using Tutr yourself as a parent never counts here.</p>
+    <div id="act-list" style="display:flex;flex-direction:column;gap:12px"></div>
+    <p class="error" id="act-error" role="alert"></p>
+  </div>
   <div class="card" id="reportCard" hidden>
     <h2><span data-tx>Parent inbox and weekly report</span> <span class="badge" id="r-badge" hidden></span></h2>
     <p class="muted" data-tx>Your inbox collects a daily Progress card (right and wrong answers, how he is improving, and whether the teaching is working), safety flags, problems with the tutor, skills he masters and streaks. Opened messages move to the Archive, and nothing is ever deleted. The weekly report (wins, what is still training, dinner-table questions) is made every Sunday evening from his saved progress, never from chat transcripts. Both are locked with the parent password you set in the relay. It is not saved on this device: you type it each time.</p>
@@ -684,6 +705,7 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
           <span class="role" data-tx>Built for every student. Tailored to you.</span>
         </div>
       </div>
+      <span class="guest-chip parent-chip" id="parentTryChip" title="Parent try-out">👪 Parent try-out · not saved to <b id="parentTryKid">your child</b>'s stats</span>
       <span class="guest-chip" id="guestChip" hidden title="Guest pass">🎟️ Guest pass · <b id="guestLeft"></b> left</span>
       <button class="who-chip" type="button" id="whoChip" hidden aria-label="Who's learning? Switch child" data-tx-attr="aria-label"><span class="av" id="whoAv"></span><span id="whoName"></span><small id="whoGrade"></small></button>
     </header>
@@ -1667,7 +1689,9 @@ $('doneBtn').addEventListener('click', async () => {
     if (!server.data) body.state = state;
     const out = await api('/wrapup', { method: 'POST', body });
     const r = out.record;
-    if (out.saved) {
+    if (out.sandbox) {
+      // A parent trying the tutor: nothing goes into the child's record, here or on the relay.
+    } else if (out.saved) {
       state = (await api('/state')).state || state;
     } else {
       state.xp = (state.xp || 0) + r.xp;
@@ -1676,7 +1700,7 @@ $('doneBtn').addEventListener('click', async () => {
       state.strategies = (state.strategies || []).concat(r.strategies).slice(-40);
       store.state = state; save();
     }
-    chat = [{ role: 'note', kind: 'note', text: tx('Saved. Nice work today, see you next time!') + (out.rematch ? ' ' + tx('A Skill Rematch is waiting for you next time.') : '') }];
+    chat = [{ role: 'note', kind: 'note', text: out.sandbox ? 'Try-out finished. Nothing from this session was saved to the child\'s stats, skills or reports.' + (r.summary ? ' Summary: ' + r.summary : '') : tx('Saved. Nice work today, see you next time!') + (out.rematch ? ' ' + tx('A Skill Rematch is waiting for you next time.') : '') }];
     startedAt = 0; sessionId = ''; rematchHelp = '';
     loadRematch();
     paintXp();
@@ -1805,11 +1829,11 @@ $('vc-rate').addEventListener('change', () => { if (window.PAPT_VOICE) { window.
 if (window.PAPT_VOICE && window.PAPT_VOICE.ok) { try { speechSynthesis.addEventListener('voiceschanged', () => { if (!$('voiceCard').hidden) paintVoices(); }); } catch (e) { /* older browser */ } }
 
 // Parent messages: the Inbox holds unopened ones. Opening one moves it to the Archive (by month). Nothing is deleted.
-const MSG_TAG = { safety: 'Safety', problem: 'Problem', report: 'Report', milestone: 'Win', credit: 'Account', progress: 'Progress' };   // shown with tx()
+const MSG_TAG = { safety: 'Safety', problem: 'Problem', report: 'Report', milestone: 'Win', credit: 'Account', progress: 'Progress', session: 'Session' };   // shown with tx()
 const MSG_TAG_WORDS = [tx('Safety'), tx('Problem'), tx('Report'), tx('Win'), tx('Account'), tx('Progress')];   // (listed so the translation check sees them)
 let msgView = 'inbox', archiveItems = [], inboxLeft = 0;
 function msgHtml(i, mode) {
-  const body = i.kind === 'progress' || i.kind === 'report' ? mdToHtml(i.body) : '<p>' + esc(i.body) + '</p>';
+  const body = i.kind === 'progress' || i.kind === 'report' || i.kind === 'session' ? mdToHtml(i.body) : '<p>' + esc(i.body) + '</p>';
   const state = mode === 'archive' ? (i.opened ? esc(tx('Opened {when}', { when: new Date(i.opened).toLocaleString(PAPT_I18N.info().locale) })) : esc(tx('Moved here unopened to keep the inbox short'))) : '';
   return '<details class="msg-item k-' + esc(i.kind) + (mode === 'inbox' ? ' unread' : '') + '" data-id="' + esc(i.id) + '"><summary><span class="tag">' + esc(MSG_TAG[i.kind] ? tx(MSG_TAG[i.kind]) : i.kind) + '</span><b>' + esc(i.title) + '</b><span class="when">' + esc(new Date(i.at).toLocaleString(PAPT_I18N.info().locale)) + '</span>' + (state ? '<span class="msg-state">' + state + '</span>' : '') + '</summary><div class="msg-body">' + body + '</div></details>';
 }
@@ -1880,7 +1904,7 @@ async function loadReport(week) {
     $('r-error').textContent = err.message;
   }
 }
-$('r-form').addEventListener('submit', e => { e.preventDefault(); parentSecret = $('r-secret').value; $('r-secret').value = ''; if (parentSecret) { loadReport(); loadKids(); loadAudit(); loadInvites(); } });
+$('r-form').addEventListener('submit', e => { e.preventDefault(); parentSecret = $('r-secret').value; $('r-secret').value = ''; if (parentSecret) { loadReport(); loadKids(); loadAudit(); loadInvites(); loadActivity(); } });
 // Grade level: shown and saved only with the parent password (the relay checks it too).
 async function loadAudit() {
   try {
@@ -1995,6 +2019,7 @@ function paintWho(p) {
   const show = p && whoList.length > 1 && role !== 'student';
   $('whoChip').hidden = !show;
   if (!p) return;
+  $('parentTryKid').textContent = p.name;
   $('whoAv').textContent = p.avatar; $('whoName').textContent = p.name; $('whoGrade').textContent = p.grade === 0 ? 'K' : p.gradeName.replace(' grade', '');
 }
 async function refreshWho() {
@@ -2148,7 +2173,11 @@ $('si-parentForm').addEventListener('submit', async e => {
   catch (err) { $('si-pError').textContent = err.message; }
   finally { $('si-pGo').disabled = false; $('si-pass').value = ''; }
 });
-$('signOutBtn').addEventListener('click', () => {
+$('signOutBtn').addEventListener('click', async () => {
+  // A student's session ends now (its report card goes to the parent inbox). Never blocks signing out.
+  if (PAPT_SESSION.role === 'student' && store.relay && store.code) {
+    try { await Promise.race([fetch(store.relay + '/activity/end', { method: 'POST', headers: { 'x-family-code': store.code, 'content-type': 'application/json' }, body: '{}' }), new Promise(r => setTimeout(r, 2500))]); } catch (e) { /* signs out anyway */ }
+  }
   PAPT_SESSION.clear();
   try { localStorage.removeItem(FOCUS_KEY); } catch (e) { /* nothing saved */ }
   delete store.state; save();
@@ -2161,7 +2190,52 @@ function openParentSession() {
   const box = $('r-secret').closest('label'); if (box) box.hidden = true;
   $('r-open').hidden = true;
   $('pinsCard').hidden = false;
-  loadReport(); loadKids(); loadAudit(); loadPins(); loadInvites();
+  loadReport(); loadKids(); loadAudit(); loadPins(); loadInvites(); loadActivity();
+}
+// ---------------------------------------------------------------- Children's activity (parent only)
+// Last sign-in, last active, this week, and each recent session with its length and score (relay /parent/activity).
+let actTimer = 0;
+const agoText = ms => { const m = Math.round((Date.now() - ms) / 60000); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; const h = Math.round(m / 60); if (h < 24) return h + ' h ago'; const d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago'; };
+const whenText = ms => new Date(ms).toLocaleString(PAPT_I18N.info().locale, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const timeText = ms => new Date(ms).toLocaleTimeString(PAPT_I18N.info().locale, { hour: 'numeric', minute: '2-digit' });
+const durOf = min => (min < 1 ? '<1 min' : min < 60 ? min + ' min' : Math.floor(min / 60) + ' h ' + (min % 60) + ' min');
+function paintActivity(a) {
+  const box = $('act-list'); box.textContent = '';
+  for (const k of a.kids) {
+    const d = document.createElement('div'); d.className = 'act-kid';
+    const head = document.createElement('div'); head.className = 'act-head';
+    head.innerHTML = '<span class="av" aria-hidden="true">' + esc(k.avatar || '🙂') + '</span><b>' + esc(k.name) + '</b>' + (k.activeNow ? '<span class="act-live">● Using Tutr now</span>' : '');
+    const stats = document.createElement('div'); stats.className = 'act-stats';
+    const stat = (label, val) => '<div><span>' + esc(label) + '</span><b>' + esc(val) + '</b></div>';
+    stats.innerHTML = stat('Last signed in', k.lastSignin ? whenText(k.lastSignin) + ' (' + agoText(k.lastSignin) + ')' : 'Not since tracking started')
+      + stat('Last active', k.activeNow ? 'Now' : k.lastActive ? agoText(k.lastActive) : '—')
+      + stat('Last 7 days', k.week.sessions + ' session' + (k.week.sessions === 1 ? '' : 's') + ' · ' + durOf(k.week.minutes));
+    d.append(head, stats);
+    if (k.sessions.length) {
+      const t = document.createElement('table'); t.className = 'act-table';
+      t.innerHTML = '<thead><tr><th>Session</th><th class="num">Length</th><th class="num">✅</th><th class="num">💡</th><th class="num">❌</th></tr></thead><tbody>' + k.sessions.map(s =>
+        '<tr><td>' + esc(whenText(s.start)) + '–' + esc(s.open ? 'now' : timeText(s.end)) + '</td><td class="num">' + esc(durOf(s.minutes)) + '</td><td class="num">' + s.tally.right + '</td><td class="num">' + s.tally.hint + '</td><td class="num">' + s.tally.missed + '</td></tr>').join('') + '</tbody>';
+      d.append(t);
+    } else {
+      const p = document.createElement('p'); p.className = 'muted'; p.style.margin = '0'; p.textContent = 'No sessions yet.'; d.append(p);
+    }
+    box.append(d);
+  }
+  if (!a.kids.length) box.innerHTML = '<p class="muted">No children yet. Add one under Children.</p>';
+}
+async function loadActivity() {
+  $('act-error').textContent = '';
+  try {
+    const a = await parentApi('/parent/activity');
+    $('activityCard').hidden = false;
+    paintActivity(a);
+    clearInterval(actTimer);
+    actTimer = setInterval(() => { if ($('activityCard').hidden || $('s-setup').hidden || document.hidden) return; parentApi('/parent/activity').then(paintActivity).catch(() => {}); }, 60000);
+  } catch (err) {
+    if (err.status === 401) return;
+    $('activityCard').hidden = false;
+    $('act-error').textContent = err.message;
+  }
 }
 // ---------------------------------------------------------------- Invites & guest passes (parent only)
 // The link holds only a 6-character code; time, cap, grade and language stay on the relay.
