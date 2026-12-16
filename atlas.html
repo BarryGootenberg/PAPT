@@ -120,6 +120,17 @@ dialog img{display:block;width:100%;max-height:70vh;object-fit:contain;backgroun
   #globe{height:100%;min-height:0}
   #map{height:100%}
 }
+/* Tablets in portrait: one screen too. The globe takes the room that is left, the events run in one row that swipes sideways. */
+@media (min-width:700px) and (max-width:999px) and (orientation:portrait){
+  html,body{overflow:hidden}
+  .wrap{height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
+  body.pnav-pad .wrap{height:calc(100dvh - 62px);padding-top:0}
+  .wrap > .mapcard{flex:1;min-height:0;display:flex;flex-direction:column}
+  #globe{flex:1;height:auto;min-height:0}
+  .wrap > section{flex:none}
+  .wrap > section .list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:4px}
+  .wrap > section .list > *{flex:0 0 min(46%,340px);scroll-snap-align:start}
+}
 </style>
 </head>
 <body>

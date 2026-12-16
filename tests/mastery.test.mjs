@@ -242,7 +242,7 @@ ok(home.includes("parentApi('/parent/mastery/audit')") && home.includes('id="r-a
   // Retention: due -> a warm-up twin without its answer. A miss = slipped and back in the queue.
   sqlite.prepare("UPDATE skill_queue SET retention_due_at = 1 WHERE student_id='p2' AND skill_code='MA.7.P2.B' AND status='mastered'").run();
   let r1 = await M.retentionDue(e2, deps);
-  ok(r1.check && r1.check.question.startsWith('Twin question') && !JSON.stringify(r1).includes('42'), 'a due skill shows one warm-up twin, never its answer');
+  ok(r1.check && r1.check.question.startsWith('Twin question') && Object.keys(r1.check).sort().join() === 'choices,id,kind,question,subject' && !/answer|value/.test(JSON.stringify(r1)), 'a due skill shows one warm-up twin, never its answer');
   ok((await M.retentionDue(e2, deps)).check.id === r1.check.id, 'the same warm-up until it is answered');
   a = await M.answerRetention(e2, r1.check.id, { text: '7' }, deps);
   ok(a.result === 'slipped' && a.again && q("SELECT * FROM skill_queue WHERE student_id='p2' AND skill_code='MA.7.P2.B' AND status='queued'").length === 1, 'a slipped skill goes back in the queue (concept gap), FSRS Again');

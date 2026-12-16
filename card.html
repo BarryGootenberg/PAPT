@@ -137,14 +137,14 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .ptabs button{flex:1 1 auto;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:700;font-size:15px}
 .ptabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 .badges,.forms{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
-@media (min-width:900px){
+@media (min-width:700px){   /* tablets in portrait too: card and editor side by side, one screen, no page scroll */
   html body,html body.pnav-on{height:100dvh;overflow:hidden;padding-top:0}
   .wrap{height:100dvh;max-width:1400px;padding:14px 20px 16px;gap:12px}
   .top{flex-wrap:nowrap;justify-content:flex-start;gap:18px;padding-inline-start:120px;padding-inline-end:150px;align-items:center;min-height:44px}
   .top h1{font-size:44px}
   .layout{flex:1;min-height:0;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:stretch}
   .card-col{position:static;min-height:0;justify-content:center;gap:10px}
-  .pcard{width:auto;height:min(calc(100dvh - 160px),860px)}
+  .pcard{width:auto;height:min(calc(100dvh - 160px),860px,calc((100vw - 64px) * .62))}
   .card-col .row{justify-content:center}
   .card-col .status{min-height:0;margin:0}
   .side-col{min-height:0}
@@ -160,7 +160,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
   .badges{grid-template-columns:repeat(4,minmax(0,1fr))}
   .forms{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media (min-width:900px) and (max-height:780px){[data-pane="design"] > p.note,[data-pane="about"] > p.note{display:none}}
+@media (min-width:700px) and (max-height:780px){[data-pane="design"] > p.note,[data-pane="about"] > p.note{display:none}}
 </style>
 </head>
 <body>

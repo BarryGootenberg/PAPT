@@ -39,6 +39,36 @@ button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
 .wrap{max-width:600px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Rival step on one screen: compact cards like the fighter grid; the picked rival's description shows in one line above. */
+.boss-card .boss-tag{display:none}
+.boss-card{padding-bottom:6px}
+.boss-name{font-size:15px!important;line-height:1.1;text-align:center}
+.boss-card span{padding:0 4px!important}
+.bosses{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))!important;gap:8px!important}
+.rival-pick{margin:0 0 8px;min-height:1.4em;font-size:15px;color:var(--muted)}
+.rival-pick b{color:var(--ink)}
+@media (min-width:1000px){.bosses{grid-template-columns:repeat(auto-fill,minmax(calc(var(--u)*5.6),1fr))!important;gap:calc(var(--u)*.6)!important}.boss-name{font-size:clamp(13px,calc(var(--u)*1.05),26px)!important}}
+@media (max-width:999px){.boss-card img{aspect-ratio:1/1!important}}
+/* Ready check on one screen in landscape: the summary, button and raid on the left, the VS on the right. */
+@media (min-width:1000px){
+  .step[data-step="ready"]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);column-gap:28px;align-content:start}
+  .step[data-step="ready"] > *{grid-column:1}
+  .step[data-step="ready"] > #readyVs{grid-column:2;grid-row:1 / span 5;align-self:end;margin:0}
+  .step[data-step="ready"] > .raid{grid-column:2;grid-row:6 / span 3;margin:10px 0 0;align-self:start}
+  .step[data-step="ready"] #readyVs img{max-height:26vh;width:auto}
+  .step[data-step="ready"] > p.note:last-of-type{font-size:13px}
+}
+/* Landscape tablets (about 800px tall): a smaller header so every setup step fits, and no header at all during a fight. */
+@media (min-width:1000px) and (max-height:860px){
+  .top h1{font-size:54px!important;line-height:1}
+  .top .tagline{display:none}
+  .wrap{padding-bottom:4px!important}
+}
+@media (min-width:1000px){
+  .wrap:has(#s-battle:not([hidden])) .top{display:none}
+  .step[data-step="ready"] .ready{margin:0 0 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);column-gap:14px}
+  .step[data-step="ready"] > p.note{margin:4px 0}
+}
 </style>
 </head>
 <body data-nav="top">
@@ -136,6 +166,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <div class="step" data-step="rival" hidden>
     <h2 id="h-boss" data-tx>Choose your rival</h2>
     <p class="note" data-tx>Pick who you want to take down. You choose how hard the questions are on the next step.</p>
+    <p class="rival-pick" id="rivalPick" aria-live="polite"></p>
     <div class="bosses" id="bosses" role="radiogroup" aria-labelledby="h-boss"></div>
   </div>
 
@@ -1561,6 +1592,8 @@ function lenNote() {
 }
 function chooseBoss(id) {
   bossKey = id;
+  const rp = $('rivalPick');
+  if (rp && BOSSES[id]) { rp.textContent = ''; const b = document.createElement('b'); b.textContent = BOSSES[id].name; rp.append(b, document.createTextNode(' · ' + tx(BOSSES[id].tag))); }
   if (st === null || (st && st.done)) saveLast();
   document.querySelectorAll('.boss-card').forEach(c => c.setAttribute('aria-checked', String(c.dataset.boss === id)));
   enterLabel();
