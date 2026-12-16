@@ -96,3 +96,4 @@ ok(card.includes('<h1>My Profile</h1>') && card.includes('id="meTags"') && card.
 ok(profJs.includes("'x-session'") && profJs.includes('PAPT_SESSION') && profJs.includes('body.signin'), 'every page sends the session and goes to sign-in when asked');
 ok(src.includes('Interests and hobbies HE added himself') && src.includes('clean.myInterests = cleanInterests(st.profile && st.profile.myInterests)'), 'tutor sees his own interests; parent form never wipes them');
 ok(read('wrangler.toml').includes('SIGNIN = "on"'), 'sign-in is on in the live relay settings');
+ok(home.includes("if (!$('r-newGrade').dataset.touched) fillSelect($('r-newGrade'), GRADE_OPTS, '1');") && home.includes("$(id).dataset.touched = '1'"), 'a reload of the children list never resets the grade the parent picked for a new child');

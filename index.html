@@ -1731,8 +1731,10 @@ async function loadKids() {
     if (!live.some(p => p.id === parentKid)) parentKid = (live.find(p => p.id === PAPT_PROFILE.id) || live[0] || {}).id || '';
     fillSelect($('r-kidPick'), live.map(p => [p.id, p.avatar + ' ' + p.name]), parentKid);
     const k = live.find(p => p.id === parentKid);
-    if (k) {
-      $('r-grade').value = String(k.grade);
+    // The lists reload several times while the Parent Center opens: never undo something the parent already changed.
+    const fresh = k && $('r-grade').dataset.kid !== k.id;
+    if (k && (fresh || !$('r-grade').dataset.touched)) {
+      $('r-grade').value = String(k.grade); $('r-grade').dataset.kid = k.id; delete $('r-grade').dataset.touched;
       $('r-kidName').value = k.name;
       fillSelect($('r-kidAvatar'), kids.avatars.map(a => [a, a]), k.avatar);
       const box = $('r-levels'); box.textContent = '';
@@ -1743,8 +1745,8 @@ async function loadKids() {
         l.appendChild(sel); box.appendChild(l);
       }
     }
-    fillSelect($('r-newGrade'), GRADE_OPTS, '1');
-    fillSelect($('r-newAvatar'), kids.avatars.map(a => [a, a]), kids.avatars[live.length % kids.avatars.length]);
+    if (!$('r-newGrade').dataset.touched) fillSelect($('r-newGrade'), GRADE_OPTS, '1');
+    if (!$('r-newAvatar').dataset.touched) fillSelect($('r-newAvatar'), kids.avatars.map(a => [a, a]), kids.avatars[live.length % kids.avatars.length]);
     $('r-archiveKid').disabled = live.length < 2;
     const gone = kids.profiles.filter(p => p.archived);
     $('r-archived').innerHTML = gone.length ? '<p class="muted" style="font-size:13px;margin:0">Archived: ' + gone.map(p => esc(p.avatar + ' ' + p.name) + ' <button class="ghost" type="button" data-restore="' + esc(p.id) + '">Bring back</button>').join(' ') + '</p>' : '';
@@ -1760,17 +1762,21 @@ async function kidChange(body, msg) {
   } catch (err) { $('r-gradeMsg').textContent = err.message; }
 }
 $('r-kidPick').addEventListener('change', e => { parentKid = e.target.value; $('r-gradeMsg').textContent = ''; loadKids(); loadReport(); loadAudit(); });
+$('r-gradeSave').addEventListener('click', () => { delete $('r-grade').dataset.touched; })
 $('r-gradeSave').addEventListener('click', () => kidChange({ action: 'update', id: parentKid, grade: parseInt($('r-grade').value, 10), name: $('r-kidName').value, avatar: $('r-kidAvatar').value }, 'Saved. The tutor uses it from the next message.'));
 $('r-levelsSave').addEventListener('click', () => {
   const levels = {};
   $('r-levels').querySelectorAll('select').forEach(sel => { if (sel.value !== '') levels[sel.dataset.subject] = parseInt(sel.value, 10); });
   kidChange({ action: 'update', id: parentKid, levels }, 'Levels saved.');
 });
+['r-grade', 'r-newGrade', 'r-newAvatar'].forEach(id => $(id).addEventListener('change', () => { $(id).dataset.touched = '1'; }));
 $('r-addKid').addEventListener('click', () => {
   const name = $('r-newName').value.trim();
   if (!name) { $('r-gradeMsg').textContent = 'Type the new child\'s name.'; return; }
+  const grade = parseInt($('r-newGrade').value, 10), avatar = $('r-newAvatar').value;
   $('r-newName').value = '';
-  kidChange({ action: 'add', name, grade: parseInt($('r-newGrade').value, 10), avatar: $('r-newAvatar').value }, name + ' was added. Pick them in "Who\'s learning?" on their device.');
+  delete $('r-newGrade').dataset.touched; delete $('r-newAvatar').dataset.touched;   // the form starts fresh for the next child
+  kidChange({ action: 'add', name, grade, avatar }, name + ' was added as ' + (grade === 0 ? 'Kindergarten' : $('r-newGrade').selectedOptions[0].textContent) + '. They sign in with their own PIN.');
 });
 $('r-archiveKid').addEventListener('click', () => {
   const k = kids.profiles.find(p => p.id === parentKid);
