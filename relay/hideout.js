@@ -3,7 +3,11 @@
 // A second world next to the Boss Fight arena: a loft that fills up as the kid learns real-life skills (folding a
 // shirt, cooking eggs, budgeting, phone calls). It is just for fun and real life:
 //   - NO XP, no Power, no Health, no fighter unlocks, no Raid hits. Nothing here touches the Boss Fight economy.
-//   - Earned Break: 20 minutes of real work opens a 5-minute Hideout break (both set in the Parent Center).
+//   - Open any time by default (decided Dec 16 2026). The Parent Center can set a daily Hideout time limit, and can
+//     switch on "earned breaks" (20 minutes of real work opens a 5-minute Hideout break).
+//   - Hideout time and schoolwork time are both counted per day, so the parent sees the pattern: a day with more
+//     Hideout than schoolwork (and at least 15 Hideout minutes) is a "heavy" day; the 2nd heavy day in a week sends one
+//     parent inbox note, and the weekly report lists them.
 //   - Work time is counted here on the relay, never in the browser. Every signed-in student call (tutor, Boss Fight,
 //     rematch, Atlas, Encyclopedia, the 1-minute heartbeat) credits the time since the last credited call, up to 90 s.
 //     A longer gap credits nothing, so idle time never counts. Hideout calls never credit work.
@@ -18,6 +22,8 @@
 //   hideout_progress(student_id, skill_id, variant, branch, learned_at)                one row per variant (= one star)
 //   hideout_quests(id, student_id, skill_id, title, asked_at, status, decided_at)      status: pending | confirmed | not_yet
 //   hideout_speedruns(student_id, skill_id, best_ms, last_ms, runs, updated_at)
+//   hideout_days(student_id, day, work_ms, hideout_ms)                                 Florida day; the time pattern
+//   hideout_clock(student_id, last_hide_at, noted_week)                                Hideout time clock + alert once a week
 //   hideout_settings(key, value)                                                       household-wide
 
 import { isoWeek } from './progress.js';
@@ -25,7 +31,10 @@ import { isoWeek } from './progress.js';
 // Branch ids (names in the app): kitchen (Kitchen), fixer (Fixer), home (Home Base), money (Money), work (Work & Social),
 // safety (Survival & Safety).
 export const BRANCHES = ['kitchen', 'fixer', 'home', 'money', 'work', 'safety'];
-export const DEFAULTS = { work_min: 20, break_min: 5, free_play: false };
+export const MODES = ['open', 'earned'];
+export const DEFAULTS = { mode: 'open', daily_limit_min: 0, work_min: 20, break_min: 5 };
+export const HEAVY_MIN_MS = 15 * 60 * 1000;   // a heavy day: more Hideout than schoolwork, and at least this much Hideout
+export const ALERT_AFTER_DAYS = 2;             // heavy days in one week before the parent gets an inbox note
 export const CREDIT_MAX_MS = 90 * 1000;      // the longest gap between calls that still counts as working
 export const CREDIT_MIN_MS = 15 * 1000;      // shorter gaps are left to add up (fewer writes)
 export const GRACE_MS = 3 * 60 * 1000;       // after a break ends, the step on screen can still be finished and saved
@@ -44,6 +53,8 @@ const SCHEMA = [
   'CREATE INDEX IF NOT EXISTS hideout_quests_status ON hideout_quests (status, asked_at)',
   'CREATE TABLE IF NOT EXISTS hideout_speedruns (student_id TEXT NOT NULL, skill_id TEXT NOT NULL, best_ms INTEGER NOT NULL, last_ms INTEGER NOT NULL, runs INTEGER NOT NULL DEFAULT 1, updated_at INTEGER NOT NULL, PRIMARY KEY (student_id, skill_id))',
   'CREATE TABLE IF NOT EXISTS hideout_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS hideout_days (student_id TEXT NOT NULL, day TEXT NOT NULL, work_ms INTEGER NOT NULL DEFAULT 0, hideout_ms INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (student_id, day))',
+  'CREATE TABLE IF NOT EXISTS hideout_clock (student_id TEXT PRIMARY KEY, last_hide_at INTEGER NOT NULL DEFAULT 0, noted_week TEXT)',
 ];
 const ready = new WeakSet();
 export async function ensure(db) {
@@ -53,7 +64,7 @@ export async function ensure(db) {
 }
 
 const str = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
-const floridaDay = t => new Date(t - 5 * 3600 * 1000).toISOString().slice(0, 10);
+export const floridaDay = t => new Date(t - 5 * 3600 * 1000).toISOString().slice(0, 10);
 export const weekOf = t => isoWeek(floridaDay(t));
 export function skillId(raw) {
   const id = String(raw || '').trim().toLowerCase();
@@ -72,9 +83,10 @@ export function cleanSettings(raw) {
   const r = raw || {};
   const int = (v, lo, hi, d) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d; };
   return {
+    mode: MODES.includes(r.mode) ? r.mode : DEFAULTS.mode,
+    daily_limit_min: int(r.daily_limit_min, 0, 240, DEFAULTS.daily_limit_min),   // 0 = no limit
     work_min: int(r.work_min, 5, 120, DEFAULTS.work_min),
     break_min: int(r.break_min, 1, 30, DEFAULTS.break_min),
-    free_play: r.free_play === true || r.free_play === 1 || r.free_play === '1' || r.free_play === 'true',
   };
 }
 export async function settings(db) {
@@ -104,6 +116,11 @@ export function creditFor(row, now) {
   return { add: gap <= CREDIT_MAX_MS ? gap : 0, write: true };
 }
 
+const dayRow = (db, sid, day) => db.prepare('SELECT work_ms, hideout_ms FROM hideout_days WHERE student_id = ? AND day = ?').bind(sid, day).first();
+const addDay = (db, sid, day, col, ms) => db.prepare('INSERT INTO hideout_days (student_id, day, work_ms, hideout_ms) VALUES (?, ?, ?, ?) ON CONFLICT(student_id, day) DO UPDATE SET ' + col + ' = ' + col + ' + excluded.' + col)
+  .bind(sid, day, col === 'work_ms' ? ms : 0, col === 'hideout_ms' ? ms : 0).run();
+export const isHeavy = d => Boolean(d && d.hideout_ms >= HEAVY_MIN_MS && d.hideout_ms > d.work_ms);
+
 // Called by the relay after every signed-in student call that is real work.
 export async function credit(db, sid, now = Date.now()) {
   if (!db || !sid) return;
@@ -112,52 +129,88 @@ export async function credit(db, sid, now = Date.now()) {
   const c = creditFor(row, now);
   if (!c.write) return;
   if (!row) { await db.prepare('INSERT OR IGNORE INTO hideout_state (student_id, work_ms, last_credit_at, break_until, updated_at) VALUES (?, 0, ?, 0, ?)').bind(sid, now, now).run(); return; }
-  await db.prepare('UPDATE hideout_state SET work_ms = MIN(?, work_ms + ?), last_credit_at = ?, updated_at = ? WHERE student_id = ? AND last_credit_at = ?')
+  const r = await db.prepare('UPDATE hideout_state SET work_ms = MIN(?, work_ms + ?), last_credit_at = ?, updated_at = ? WHERE student_id = ? AND last_credit_at = ?')
     .bind(WORK_CAP_MS, c.add, now, now, sid, row.last_credit_at).run();
+  if (c.add && r && r.meta && r.meta.changes) await addDay(db, sid, floridaDay(now), 'work_ms', c.add);
 }
 
-// Pure: what the Hideout looks like for this kid right now.
-export function statusOf(row, s, now) {
+// Called by the relay for Hideout use (its heartbeat /activity?h=1 and its own calls): counts Hideout time per day the
+// same way (gaps over 90 s count nothing). Returns { alert } the first time in a week the 2nd heavy day happens.
+export async function creditHideout(db, sid, now = Date.now()) {
+  if (!db || !sid) return null;
+  await ensure(db);
+  const clock = await db.prepare('SELECT * FROM hideout_clock WHERE student_id = ?').bind(sid).first();
+  const c = creditFor(clock ? { last_credit_at: clock.last_hide_at, break_until: 0 } : null, now);
+  if (!c.write) return null;
+  if (!clock) { await db.prepare('INSERT OR IGNORE INTO hideout_clock (student_id, last_hide_at) VALUES (?, ?)').bind(sid, now).run(); return null; }
+  const r = await db.prepare('UPDATE hideout_clock SET last_hide_at = ? WHERE student_id = ? AND last_hide_at = ?').bind(now, sid, clock.last_hide_at).run();
+  if (!c.add || !r || !r.meta || !r.meta.changes) return null;
+  const day = floridaDay(now);
+  await addDay(db, sid, day, 'hideout_ms', c.add);
+  const week = weekOf(now);
+  if (clock.noted_week === week || !isHeavy(await dayRow(db, sid, day))) return null;
+  const days = (await weekDays(db, sid, week)).filter(isHeavy);
+  if (days.length < ALERT_AFTER_DAYS) return null;
+  const n = await db.prepare('UPDATE hideout_clock SET noted_week = ? WHERE student_id = ? AND (noted_week IS NULL OR noted_week <> ?)').bind(week, sid, week).run();
+  return n && n.meta && n.meta.changes ? { alert: { week, days } } : null;
+}
+// The 7 Florida days of an ISO week, oldest first, with their minutes (days with no use are left out).
+async function weekDays(db, sid, week) {
+  const { results } = await db.prepare('SELECT day, work_ms, hideout_ms FROM hideout_days WHERE student_id = ? ORDER BY day DESC LIMIT 21').bind(sid).all();
+  return (results || []).filter(r => isoWeek(r.day) === week).reverse();
+}
+
+// Pure: what the Hideout looks like for this kid right now. today = { work_ms, hideout_ms } for the Florida day.
+export function statusOf(row, s, now, today) {
   const workMs = row ? row.work_ms : 0;
   const breakUntil = row ? row.break_until : 0;
-  const onBreak = Boolean(breakUntil && now < breakUntil);
+  const earned = s.mode === 'earned';
+  const onBreak = earned && Boolean(breakUntil && now < breakUntil);
   const need = s.work_min * 60000;
+  const used = (today && today.hideout_ms) || 0, limit = s.daily_limit_min * 60000;
+  const overLimit = Boolean(limit) && used >= limit;
+  const breakGrace = earned && !onBreak && Boolean(breakUntil) && now < breakUntil + GRACE_MS;
+  const limitGrace = overLimit && used < limit + GRACE_MS;
   return {
-    work_min: s.work_min, break_min: s.break_min, free_play: s.free_play,
+    mode: s.mode, work_min: s.work_min, break_min: s.break_min,
+    free_play: !earned,                      // older pages: "open any time"
     work_ms: Math.min(workMs, need), need_ms: need,
-    ready: !onBreak && workMs >= need,
+    ready: earned && !onBreak && !overLimit && workMs >= need,
     on_break: onBreak, break_ends_at: onBreak ? breakUntil : null,
-    in_grace: !onBreak && Boolean(breakUntil) && now < breakUntil + GRACE_MS,
-    open: s.free_play || onBreak,
-    now,                                   // the relay's clock, so the break timer is right on any device
+    limit_min: s.daily_limit_min, today_hideout_ms: used, today_work_ms: (today && today.work_ms) || 0,
+    left_ms: limit ? Math.max(0, limit - used) : null, over_limit: overLimit,
+    in_grace: !overLimit ? breakGrace : limitGrace,
+    open: !overLimit && (!earned || onBreak),
+    now,                                     // the relay's clock, so timers are right on any device
   };
 }
 export async function status(db, sid, now = Date.now()) {
   await ensure(db);
-  return statusOf(await stateRow(db, sid), await settings(db), now);
+  const [row, s, today] = await Promise.all([stateRow(db, sid), settings(db), dayRow(db, sid, floridaDay(now))]);
+  return statusOf(row, s, now, today);
 }
 
 export async function startBreak(db, sid, now = Date.now()) {
   await ensure(db);
   const s = await settings(db);
   const row = await stateRow(db, sid);
-  const st = statusOf(row, s, now);
-  if (st.on_break) return st;
-  if (!st.ready) {
-    if (s.free_play) return st;    // free play: the Hideout is open anyway, no break needed
-    throw new HideoutError(409, 'Your break isn\'t ready yet.', 'not_ready');
-  }
+  const today = await dayRow(db, sid, floridaDay(now));
+  const st = statusOf(row, s, now, today);
+  if (st.on_break || (s.mode === 'open' && !st.over_limit)) return st;   // open mode: no break needed
+  if (st.over_limit) throw new HideoutError(403, 'Today\'s Hideout time is used up.', 'limit');
+  if (!st.ready) throw new HideoutError(409, 'Your break isn\'t ready yet.', 'not_ready');
   const until = now + s.break_min * 60000;
   await db.batch([
     db.prepare('UPDATE hideout_state SET work_ms = 0, break_until = ?, last_credit_at = ?, updated_at = ? WHERE student_id = ?').bind(until, now, now, sid),
     db.prepare('INSERT OR IGNORE INTO hideout_breaks (student_id, started_at, iso_week) VALUES (?, ?, ?)').bind(sid, now, weekOf(now)),
   ]);
-  return statusOf(Object.assign({}, row, { work_ms: 0, break_until: until, last_credit_at: now }), s, now);
+  return statusOf(Object.assign({}, row, { work_ms: 0, break_until: until, last_credit_at: now }), s, now, today);
 }
 
 // Saving something in the Hideout is allowed on a break, in free play, or in the grace minutes right after a break.
 async function mustBeOpen(db, sid, now) {
   const st = await status(db, sid, now);
+  if (st.over_limit && !st.in_grace) throw new HideoutError(403, 'Today\'s Hideout time is used up.', 'limit');
   if (!st.open && !st.in_grace) throw new HideoutError(403, 'The Hideout opens on your next break.', 'closed');
   return st;
 }
@@ -235,7 +288,11 @@ export async function parentView(db, kids, now = Date.now()) {
       db.prepare('SELECT COUNT(*) n FROM hideout_quests WHERE student_id = ? AND status = \'confirmed\' AND decided_at >= ?').bind(k.id, now - 7 * DAY_MS).first(),
       db.prepare('SELECT COUNT(DISTINCT skill_id) n FROM hideout_progress WHERE student_id = ?').bind(k.id).first(),
     ]);
-    out.push({ id: k.id, name: k.name, avatar: k.avatar || '', breaks_week: b ? b.n : 0, learned_week: l ? l.n : 0, quests_week: q ? q.n : 0, learned_total: total ? total.n : 0 });
+    const days = await weekDays(db, k.id, week), today = days.find(d => d.day === floridaDay(now)) || { work_ms: 0, hideout_ms: 0 };
+    const sum = col => days.reduce((a, d) => a + d[col], 0), min = ms => Math.round(ms / 60000);
+    out.push({ id: k.id, name: k.name, avatar: k.avatar || '', breaks_week: b ? b.n : 0, learned_week: l ? l.n : 0, quests_week: q ? q.n : 0, learned_total: total ? total.n : 0,
+      today: { work_min: min(today.work_ms), hideout_min: min(today.hideout_ms) }, week: { work_min: min(sum('work_ms')), hideout_min: min(sum('hideout_ms')) },
+      heavy_days: days.filter(isHeavy).map(d => d.day) });
   }
   const names = Object.fromEntries((kids || []).map(k => [k.id, k.name]));
   return { settings: s, pending: (pend || []).map(p => Object.assign({}, p, { name: names[p.student_id] || p.student_id })), kids: out };
@@ -260,10 +317,16 @@ export async function reportLines(db, sid, week) {
   const { results: qs } = await db.prepare('SELECT title, decided_at FROM hideout_quests WHERE student_id = ? AND status = \'confirmed\'').bind(sid).all();
   const quests = (qs || []).filter(q => q.decided_at && weekOf(q.decided_at) === week).map(q => q.title);
   const breaks = b ? b.n : 0;
-  if (!breaks && !learned.length && !quests.length) return [];
+  const days = await weekDays(db, sid, week), min = ms => Math.round(ms / 60000);
+  const hide = days.reduce((a, d) => a + d.hideout_ms, 0), work = days.reduce((a, d) => a + d.work_ms, 0);
+  if (!breaks && !learned.length && !quests.length && !hide) return [];
   const nice = id => id.split('.')[1].replace(/-/g, ' ');
+  const dayName = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+  const heavy = days.filter(isHeavy);
   const L = ['', '## Hideout (life skills, for fun)'];
-  L.push('- Earned breaks taken: ' + breaks);
+  L.push('- Time in the Hideout: ' + min(hide) + ' min (schoolwork in Tutr: ' + min(work) + ' min)');
+  if (heavy.length) L.push('- More Hideout than schoolwork on ' + heavy.length + (heavy.length === 1 ? ' day' : ' days') + ': ' + heavy.map(d => dayName(d.day) + ' (' + min(d.hideout_ms) + ' vs ' + min(d.work_ms) + ' min)').join(', ') + '. You can set a daily limit in the Parent Center.');
+  if (breaks) L.push('- Earned breaks taken: ' + breaks);
   if (learned.length) L.push('- New life skills: ' + learned.map(nice).join(', '));
   if (quests.length) L.push('- Real-world quests you confirmed: ' + quests.join(', '));
   return L;

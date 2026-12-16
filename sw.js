@@ -1,6 +1,6 @@
 // PAPT offline copy: keeps the app's own pages, artwork and fonts on the device so they open at once.
 // It never touches the relay, so chats, photos and the family code are not stored here.
-const CACHE = 'papt-static-v89';
+const CACHE = 'papt-static-v90';
 // Only files that exist: one missing file here stops the whole offline copy from installing.
 // Fighter and boss pictures are saved the first time they are shown.
 const CORE = [

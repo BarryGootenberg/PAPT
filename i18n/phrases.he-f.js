@@ -113,4 +113,6 @@
  "Try the glowing spot.": "תנסי בנקודה הזוהרת.",
  "You earned it. The clock starts when you tap.": "הרווחת את זה. השעון מתחיל כשתלחצי.",
  "drag": "גררי",
+ "Done for today": "סיימת להיום",
+ "Time's up for today: finish this step.": "הזמן של היום נגמר: תסיימי את השלב הזה.",
 };

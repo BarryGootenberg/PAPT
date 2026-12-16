@@ -2073,6 +2073,17 @@ function countsAsWork(path, url) {
   if (path === '/activity') { try { return new URL(url).searchParams.get('h') !== '1'; } catch (e) { return true; } }
   return true;
 }
+function isHideoutTime(path, url) {
+  if (path.startsWith('/hideout/')) return true;
+  if (path === '/activity') { try { return new URL(url).searchParams.get('h') === '1'; } catch (e) { return false; } }
+  return false;
+}
+// The 2nd day in a week with more Hideout than schoolwork: one inbox note (a pattern, not a single day).
+async function hideoutAlert(env, a) {
+  const min = ms => Math.round(ms / 60000);
+  const lines = a.days.map(d => d.day + ': ' + min(d.hideout_ms) + ' min in the Hideout vs ' + min(d.work_ms) + ' min of schoolwork');
+  await notifyParent(env, 'progress', 'More Hideout time than schoolwork this week', 'This week has ' + a.days.length + ' days with more time in the Hideout (life skills) than on schoolwork in Tutr.\n' + lines.join('\n') + '\nIf you want, set a daily Hideout limit or turn on earned breaks in the Parent Center.', 'hideout-heavy-' + a.week);
+}
 async function routeHideout(request, env, path) {
   if (!env.MDB) return { available: false, sandbox: Boolean(env.PARENT_TRY) };   // parent try-out: the app runs it locally, nothing saved
   const sid = M.studentId(env), b = request.method === 'POST' ? (await readJson(request).catch(() => null)) || {} : {};
@@ -2155,6 +2166,10 @@ export default {
         // Earned Break: real work (not the Hideout, sign-in or parent screens) counts toward the next break.
         if (countsAsWork(path, request.url) && res.status < 400) {
           const w = HO.credit(env.MDB, pid).catch(e => console.error('hideout credit', e && e.message));
+          if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(w); else await w;
+        } else if (isHideoutTime(path, request.url) && res.status < 400) {
+          // Hideout time is counted per day next to schoolwork time, so the parent sees the pattern.
+          const w = HO.creditHideout(env.MDB, pid).then(r => (r && r.alert ? hideoutAlert(env, r.alert) : null)).catch(e => console.error('hideout time', e && e.message));
           if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(w); else await w;
         }
       }

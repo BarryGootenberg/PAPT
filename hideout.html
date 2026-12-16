@@ -249,6 +249,16 @@ html[data-theme="blush"] .neon{color:var(--ink);text-shadow:0 0 10px color-mix(i
     </div></div>
   </section>
 
+  <!-- Today's limit used up -->
+  <section class="view" id="vLimit" hidden>
+    <div class="gate"><div class="box card">
+      <div style="font-size:54px">🌙</div>
+      <h1 class="neon" style="margin:0;font:900 30px/1 var(--display);text-transform:uppercase" data-tx>Done for today</h1>
+      <p class="sub" data-tx>You used today's Hideout time. It opens again tomorrow.</p>
+      <a class="btn go" href="./" data-tx>Back to my work</a>
+    </div></div>
+  </section>
+
   <!-- Break's over -->
   <section class="view" id="vOver" hidden>
     <div class="gate"><div class="box card">
@@ -297,10 +307,11 @@ async function api(path, body) {
 
 // ---------------------------------------------------------------- state
 const S = { sandbox: false, status: null, skew: 0, learned: [], quests: [], runs: [], band: '6-8', profile: '', skills: [], scenes: {}, branch: null, skill: null, onBreakEnded: false, inLesson: false };
-const views = ['vGate', 'vRoom', 'vTree', 'vSkill', 'vLesson', 'vBinder', 'vSpeed', 'vOver'];
+const views = ['vGate', 'vRoom', 'vTree', 'vSkill', 'vLesson', 'vBinder', 'vSpeed', 'vOver', 'vLimit'];
 function show(id) { for (const v of views) $(v).hidden = v !== id; if (id !== 'vLesson') { S.inLesson = false; try { V && V.stop(); } catch (e) { /* no voice */ } } }
 const serverNow = () => Date.now() + S.skew;
 const isOpen = () => S.sandbox || (S.status && (S.status.open || S.status.in_grace));
+S.inHideout = true;
 
 async function loadContent() {
   const idx = await (await fetch('life-skills/index.json', { cache: 'no-cache' })).json();
@@ -317,27 +328,45 @@ async function loadState() {
     if (me && me.profile) { S.band = LS.bandOf(me.profile.grade); S.profile = me.profile.id; }
     const v = await api('/hideout/state');
     if (!v || v.available === false) { S.sandbox = true; return; }
-    S.status = v.status; S.skew = v.status.now ? v.status.now - Date.now() : 0;
+    S.status = v.status; S.skew = v.status.now ? v.status.now - Date.now() : 0; S.polledAt = Date.now();
     S.learned = v.learned; S.quests = v.quests; S.runs = v.speedruns;
   } catch (e) { S.sandbox = true; }   // no relay on this device: run it locally, nothing saved
 }
 
 // ---------------------------------------------------------------- break timer
 let tick = null;
+// One timer pill: the earned break's countdown, or what's left of today's limit (counted down between relay checks).
 function paintTimer() {
   const st = S.status, els = [$('timer'), ...document.querySelectorAll('[data-timer]')];
-  if (S.sandbox || !st || !st.on_break || !st.break_ends_at) { els.forEach(e => (e.hidden = true)); return; }
-  const left = Math.max(0, st.break_ends_at - serverNow());
+  if (S.sandbox || !st) { els.forEach(e => (e.hidden = true)); return; }
+  let left = null, ending = null;
+  if (st.on_break && st.break_ends_at) { left = Math.max(0, st.break_ends_at - serverNow()); ending = 'break'; }
+  if (st.left_ms != null) {
+    const lim = Math.max(0, st.left_ms - (S.inHideout ? Date.now() - (S.polledAt || Date.now()) : 0));
+    if (left == null || lim < left) { left = lim; ending = 'limit'; }
+  }
+  if (left == null) { els.forEach(e => (e.hidden = true)); return; }
   const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
-  els.forEach(e => { e.hidden = false; e.textContent = '⏱ ' + m + ':' + String(s).padStart(2, '0'); e.classList.toggle('low', left < 60000); });
+  const label = ending === 'limit' ? tx('{m} min left today', { m: Math.ceil(left / 60000) }) : '⏱ ' + m + ':' + String(s).padStart(2, '0');
+  els.forEach(e => { e.hidden = false; e.textContent = label; e.classList.toggle('low', left < 60000); });
   if (left <= 0 && !S.onBreakEnded) {
-    S.onBreakEnded = true; st.on_break = false; st.open = st.free_play;
-    if (st.free_play) return;
-    if (S.inLesson) { $('fb').className = 'fb bad'; $('fb').textContent = tx('Break\'s over: finish this step, then back to it.'); }
-    else show('vOver');
+    S.onBreakEnded = true; S.endedBy = ending; st.open = false;
+    if (S.inLesson) { $('fb').className = 'fb bad'; $('fb').textContent = ending === 'limit' ? tx('Time\'s up for today: finish this step.') : tx('Break\'s over: finish this step, then back to it.'); }
+    else show(ending === 'limit' ? 'vLimit' : 'vOver');
   }
 }
-function startTick() { clearInterval(tick); tick = setInterval(paintTimer, 500); paintTimer(); }
+const closedView = () => (S.endedBy === 'limit' || (S.status && S.status.over_limit) ? 'vLimit' : 'vOver');
+// Every minute: the relay's numbers (it counts the real Hideout time; a parent may also change the limit or mode).
+async function poll() {
+  if (S.sandbox) return;
+  try {
+    const v = await api('/hideout/state');
+    if (!v || !v.status) return;
+    S.status = v.status; S.skew = v.status.now ? v.status.now - Date.now() : S.skew; S.polledAt = Date.now();
+    if (!v.status.open && !v.status.in_grace && !S.inLesson && !S.onBreakEnded) { S.onBreakEnded = true; show(v.status.over_limit ? 'vLimit' : (v.status.mode === 'earned' ? 'vOver' : 'vLimit')); }
+  } catch (e) { /* try again next minute */ }
+}
+function startTick() { clearInterval(tick); tick = setInterval(paintTimer, 500); paintTimer(); clearInterval(S.pollT); S.pollT = setInterval(poll, 60000); }
 
 // ---------------------------------------------------------------- gate
 function paintGate() {
@@ -452,12 +481,12 @@ function openSkill(s) {
 }
 $('skillBack').addEventListener('click', () => openTree(S.skill.branch));
 async function doQuest(s) {
-  if (!isOpen()) return show('vOver');
+  if (!isOpen()) return show(closedView());
   try {
     if (S.sandbox) S.quests.unshift({ skill_id: s.id, status: 'pending', title: s.irl_quest.title });
     else { const r = await api('/hideout/quest', { skill: s.id, title: s.irl_quest.title }); S.quests.unshift({ id: r.id, skill_id: s.id, status: r.status, title: s.irl_quest.title }); }
     openSkill(s); $('skillFb').className = 'fb good'; $('skillFb').textContent = tx('Sent! A parent will check it and tap ✅. Your card goes Holo.');
-  } catch (e) { $('skillFb').className = 'fb bad'; $('skillFb').textContent = e.code === 'closed' ? tx('The Hideout opens on your next break.') : e.message; }
+  } catch (e) { $('skillFb').className = 'fb bad'; $('skillFb').textContent = e.code === 'closed' ? tx('The Hideout opens on your next break.') : e.code === 'limit' ? tx('Today\'s Hideout time is used up.') : e.message; }
 }
 
 // ---------------------------------------------------------------- lesson engine
@@ -468,7 +497,7 @@ $('sayBtn').addEventListener('click', () => { const st = L.v && L.v.steps[L.i]; 
 $('sayBtn').addEventListener('contextmenu', e => { e.preventDefault(); muted = !muted; localStorage.setItem('tutr-hideout-mute', muted ? '1' : '0'); try { V.stop(); } catch (x) { /* */ } });
 
 function startLesson(s, v) {
-  if (!isOpen()) return show('vOver');
+  if (!isOpen()) return show(closedView());
   L.s = s; L.v = v;
   if (LS.needsGate(s)) {
     const list = $('safetyList'); list.textContent = '';
@@ -524,7 +553,7 @@ function success(it, msg) {
 const pickOne = a => a[Math.floor(Math.random() * a.length)];
 function miss(msg) { $('fb').className = 'fb bad'; $('fb').textContent = msg; }
 $('next').addEventListener('click', () => { if (L.i < L.v.steps.length - 1) { L.i++; paintStep(); } else finishLesson(); });
-$('lessonClose').addEventListener('click', () => { if (S.onBreakEnded && !S.status.free_play && !S.sandbox) return show('vOver'); openSkill(L.s); });
+$('lessonClose').addEventListener('click', () => { if (S.onBreakEnded && !S.sandbox) return show(closedView()); openSkill(L.s); });
 
 function doHotspot(it, act) {
   const el = L.svg.querySelector(it.target); if (!el) return success(it);
@@ -653,7 +682,7 @@ async function finishLesson() {
   if (S.sandbox) { if (isNew) S.learned.push({ skill_id: s.id, variant: v.id, branch: s.branch, learned_at: Date.now() }); }
   else {
     try { const r = await api('/hideout/learn', { skill: s.id, variant: v.id }); isNew = r.new; if (r.new) S.learned.push({ skill_id: s.id, variant: v.id, branch: s.branch, learned_at: Date.now() }); }
-    catch (e) { if (e.code === 'closed') return show('vOver'); $('fb').className = 'fb bad'; $('fb').textContent = e.message; L.done = false; return; }
+    catch (e) { if (e.code === 'closed' || e.code === 'limit') return show(e.code === 'limit' ? 'vLimit' : 'vOver'); $('fb').className = 'fb bad'; $('fb').textContent = e.message; L.done = false; return; }
   }
   const c = LS.cardFor(s, S.learned, S.quests, S.skills.filter(x => x.branch === s.branch));
   $('revealTitle').textContent = isNew ? (c.stars === 1 ? tx('New card!') : tx('★ Star earned!')) : tx('Still got it');
@@ -663,7 +692,7 @@ async function finishLesson() {
 }
 $('revealOk').addEventListener('click', () => {
   $('ovReveal').hidden = true;
-  if (S.onBreakEnded && !S.sandbox && !(S.status && S.status.free_play)) return show('vOver');
+  if (S.onBreakEnded && !S.sandbox) return show(closedView());
   openSkill(L.s);
 });
 
@@ -696,7 +725,7 @@ function openSpeed(s) {
 }
 const runFrame = () => { $('speedClock').textContent = ((performance.now() - sp.t0) / 1000).toFixed(1); sp.raf = requestAnimationFrame(runFrame); };
 $('speedGo').addEventListener('click', async () => {
-  if (!sp.t0) { if (!isOpen()) return show('vOver'); sp.t0 = performance.now(); $('speedGo').textContent = tx('Stop'); $('speedReset').hidden = true; runFrame(); return; }
+  if (!sp.t0) { if (!isOpen()) return show(closedView()); sp.t0 = performance.now(); $('speedGo').textContent = tx('Stop'); $('speedReset').hidden = true; runFrame(); return; }
   cancelAnimationFrame(sp.raf); sp.ms = Math.round(performance.now() - sp.t0); sp.t0 = 0;
   $('speedClock').textContent = (sp.ms / 1000).toFixed(1); $('speedGo').textContent = tx('Go again'); $('speedReset').hidden = false;
   const s = sp.s;
@@ -706,7 +735,7 @@ $('speedGo').addEventListener('click', async () => {
     else { const r = await api('/hideout/speedrun', { skill: s.id, ms: sp.ms }); pb = r.pb; best = r.best_ms; const mine = S.runs.find(x => x.skill_id === s.id); if (mine) mine.best_ms = best; else S.runs.push({ skill_id: s.id, best_ms: best }); }
     $('speedPb').textContent = tx('Your best: {t}s', { t: (best / 1000).toFixed(1) });
     $('speedFb').className = 'fb ' + (pb ? 'good' : ''); $('speedFb').textContent = pb ? tx('🔥 New PB!') : sp.ms / 1000 <= s.speedrun.par_seconds ? tx('Under par. Nice.') : tx('Keep practicing. You\'ve got this.');
-  } catch (e) { $('speedFb').className = 'fb bad'; $('speedFb').textContent = e.code === 'closed' ? tx('The Hideout opens on your next break.') : e.message; }
+  } catch (e) { $('speedFb').className = 'fb bad'; $('speedFb').textContent = e.code === 'closed' ? tx('The Hideout opens on your next break.') : e.code === 'limit' ? tx('Today\'s Hideout time is used up.') : e.message; }
 });
 $('speedReset').addEventListener('click', () => openSpeed(sp.s));
 $('speedBack').addEventListener('click', () => { cancelAnimationFrame(sp.raf); openSkill(sp.s); });
@@ -717,7 +746,9 @@ $('speedBack').addEventListener('click', () => { cancelAnimationFrame(sp.raf); o
   catch (e) { document.querySelector('.ho').innerHTML = '<p class="sub">' + esc(tx('The Hideout could not load. Check the connection and try again.')) + '</p>'; return; }
   if (S.sandbox) return openRoom();
   startTick();
-  if (S.status.open || S.status.in_grace) openRoom(); else paintGate();
+  if (S.status.over_limit && !S.status.in_grace) show('vLimit');
+  else if (S.status.open || S.status.in_grace) openRoom();
+  else paintGate();
 })();
 </script>
 <script src="nav.js"></script>

@@ -156,13 +156,23 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .m-study-grid .tool b{display:block;font-size:15px;line-height:1.2}
 .m-study-grid .tool > span:nth-child(2) > span{display:block;margin-top:3px;font-size:12.5px;line-height:1.3;color:var(--muted)}
 .m-study-grid .tool > span:last-child{display:none}
+.ho-kid{display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.ho-warn{color:var(--bad);font-weight:700}
 .ho-q{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ho-q>span{flex:1 1 220px}
 .ho-settings{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:10px}.ho-settings input[type=number]{width:80px}.ho-check{display:flex;gap:6px;align-items:center}
-.hideout-tool .ho-bar{display:block;width:100%;height:5px;margin-top:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 60%,transparent);overflow:hidden}
-.hideout-tool .ho-bar>i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ff2bd6,#00f0ff);transition:width .6s ease}
-.hideout-tool.ready{border-color:#00f0ff;box-shadow:0 0 0 1px #00f0ff,0 0 22px -4px #00f0ff}
-.hideout-tool.ready #hideoutSub{color:#00f0ff;font-weight:700}
-html[data-role="guest"] .hideout-tool{display:none}
+.hideout-home{position:relative;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;text-decoration:none;color:var(--ink);overflow:hidden;
+  border:1px solid color-mix(in srgb,#ff2bd6 55%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,#ff2bd6 16%,var(--panel)),color-mix(in srgb,#00f0ff 12%,var(--panel)));box-shadow:0 0 26px -12px #ff2bd6}
+.hideout-home:hover{border-color:#00f0ff;box-shadow:0 0 26px -8px #00f0ff}
+.hideout-home .hh-ic{font-size:30px;line-height:1;filter:drop-shadow(0 0 8px #ff2bd6)}
+.hideout-home .hh-tx b{display:block;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+.hideout-home .hh-tx span{display:block;font-size:13px;color:var(--muted)}
+.hideout-home .hh-st{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:150px;font-size:13px;font-weight:700}
+.hideout-home .hh-go{font-size:24px;color:var(--muted)}
+.hideout-home .ho-bar{display:block;width:100%;height:5px;border-radius:99px;background:color-mix(in srgb,var(--line) 60%,transparent);overflow:hidden}
+.hideout-home .ho-bar>i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ff2bd6,#00f0ff);transition:width .6s ease}
+.hideout-home.ready{border-color:#00f0ff}.hideout-home.ready #hideoutSub{color:#00f0ff}
+.hideout-home.done #hideoutSub{color:var(--muted)}
+@media (max-width:560px){.hideout-home{grid-template-columns:auto 1fr auto}.hideout-home .hh-st{grid-column:1/-1;align-items:stretch;min-width:0}.hideout-home .hh-go{grid-row:1;grid-column:3}}
+html[data-role="guest"] .hideout-home{display:none}
 .m-study.flash{animation:studyFlash 1.2s ease-out}
 @keyframes studyFlash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent);border-radius:16px}100%{box-shadow:0 0 0 18px transparent}}
 .arena{display:none}
@@ -741,13 +751,16 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
   </div>
   <div class="card" id="hideoutCard" hidden>
     <h2>The Hideout (life skills)</h2>
-    <p class="muted">Real-life skills on an earned break: 20 minutes of real work opens a short Hideout break. No XP, no Power, no Health: it's just for fun and real life. When a child taps "I did it" on a real-world quest, it waits here for your ✅.</p>
+    <p class="muted">Real-life skills, open any time. No XP, no Power, no Health: it's just for fun and real life. Tutr counts Hideout minutes next to schoolwork minutes, so you can see if it's taking over; the 2nd day in a week with more Hideout than schoolwork sends you a note. When a child taps "I did it" on a real-world quest, it waits here for your ✅.</p>
     <div id="ho-pending" class="ho-pending"></div>
     <div id="ho-kids" class="ho-kids"></div>
     <form id="ho-settings" class="ho-settings" autocomplete="off">
-      <label>Work minutes for a break <input type="number" id="ho-work" min="5" max="120" step="5"></label>
-      <label>Break length (minutes) <input type="number" id="ho-break" min="1" max="30"></label>
-      <label class="ho-check"><input type="checkbox" id="ho-free"> Open any time (free play, e.g. weekends)</label>
+      <label>Daily limit (minutes, 0 = no limit) <input type="number" id="ho-limit" min="0" max="240" step="5"></label>
+      <label>Access
+        <select id="ho-mode"><option value="open">Open any time</option><option value="earned">Earned breaks only</option></select>
+      </label>
+      <label class="ho-earned">Work minutes for a break <input type="number" id="ho-work" min="5" max="120" step="5"></label>
+      <label class="ho-earned">Break length (minutes) <input type="number" id="ho-break" min="1" max="30"></label>
       <button class="ghost" type="submit">Save</button>
     </form>
     <p class="error" id="ho-error" role="alert"></p>
@@ -917,10 +930,15 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <button class="start m-stuck" type="button" data-start="I'm stuck on my homework." data-i18n-attr="data-start:home.stuck.msg"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span><span class="tx"><b data-i18n="home.stuck.title">I'm Stuck</b><span data-i18n="home.stuck.sub">Step-by-step hints, never the answer</span></span><span class="chev" aria-hidden="true">›</span></button>
       <button class="start m-learn" type="button" data-start="I didn't get something from class. Can you teach it to me?" data-i18n-attr="data-start:home.learn.msg"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span><span class="tx"><b data-i18n="home.learn.title">Learn It</b><span data-i18n="home.learn.sub">Explore and master new ideas</span></span><span class="chev" aria-hidden="true">›</span></button>
     </div>
+    <a class="hideout-home" href="hideout.html" id="hideoutTool" aria-labelledby="hideoutTitle">
+      <span class="hh-ic" aria-hidden="true">🛋️</span>
+      <span class="hh-tx"><b id="hideoutTitle" data-tx>The Hideout</b><span data-tx>Real-life skills: cook, fix, fold, get hired</span></span>
+      <span class="hh-st"><span id="hideoutSub" data-tx>Open any time</span><i class="ho-bar" aria-hidden="true"><i id="hideoutBar"></i></i></span>
+      <span class="hh-go" aria-hidden="true">›</span>
+    </a>
     <section class="m-study" id="mStudy" aria-labelledby="mStudyTitle">
       <h2 id="mStudyTitle"><span aria-hidden="true">🧰</span> <span data-i18n="arena.tab.study">Study Tools</span></h2>
       <div class="m-study-grid">
-      <a class="tool hideout-tool" href="hideout.html" id="hideoutTool" title="Life skills on your earned break" data-tx-attr="title"><span class="ic">🛋️</span><span><b data-tx>The Hideout</b><span id="hideoutSub" data-tx>Life skills on your earned break</span><i class="ho-bar" aria-hidden="true"><i id="hideoutBar"></i></i></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic">📚</span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic">🌍</span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic">📖</span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
@@ -1788,11 +1806,20 @@ async function loadHideout() {
   try {
     const out = await api('/hideout/state');
     const st = out && out.status;
-    if (!st) { $('hideoutBar').style.width = '100%'; return; }   // parent try-out: open as a sandbox
-    const pct = st.open ? 100 : Math.round(st.work_ms / st.need_ms * 100);
-    $('hideoutBar').style.width = pct + '%';
+    const bar = $('hideoutBar').parentNode;
+    if (!st) { bar.hidden = true; return; }   // parent try-out: open as a sandbox
+    const used = Math.floor(st.today_hideout_ms / 60000);
     card.classList.toggle('ready', st.ready || st.on_break);
-    $('hideoutSub').textContent = st.on_break ? tx('On your break, jump back in') : st.ready ? tx('Break ready! 🔓 {m} minutes', { m: st.break_min }) : st.free_play ? tx('Open any time') : tx('{a} / {b} min of work to your next break', { a: Math.floor(st.work_ms / 60000), b: st.work_min });
+    card.classList.toggle('done', st.over_limit);
+    bar.hidden = false;
+    if (st.over_limit) { $('hideoutBar').style.width = '100%'; $('hideoutSub').textContent = tx('Done for today. Back tomorrow!'); }
+    else if (st.mode === 'earned' && !st.on_break) {
+      $('hideoutBar').style.width = Math.round(st.work_ms / st.need_ms * 100) + '%';
+      $('hideoutSub').textContent = st.ready ? tx('Break ready! 🔓 {m} minutes', { m: st.break_min }) : tx('{a} / {b} min of work to your next break', { a: Math.floor(st.work_ms / 60000), b: st.work_min });
+    } else if (st.limit_min) {
+      $('hideoutBar').style.width = Math.min(100, Math.round(st.today_hideout_ms / (st.limit_min * 60000) * 100)) + '%';
+      $('hideoutSub').textContent = tx('{a} / {b} min today', { a: used, b: st.limit_min });
+    } else { bar.hidden = true; $('hideoutSub').textContent = st.on_break ? tx('On your break, jump back in') : tx('Open any time'); }
   } catch (e) { /* the card keeps its default line */ }
 }
 async function loadRematch() {
@@ -2892,17 +2919,27 @@ function paintHideout(h) {
     yes.addEventListener('click', act(true)); no.addEventListener('click', act(false));
     row.append(t, yes, no); pend.append(row);
   }
-  $('ho-kids').innerHTML = h.kids.map(k => '<p class="muted">' + esc((k.avatar ? k.avatar + ' ' : '') + k.name) + ': ' + k.breaks_week + ' breaks, ' + k.learned_week + ' new skills and ' + k.quests_week + ' quests this week (' + k.learned_total + ' skills in all)</p>').join('');
-  $('ho-work').value = h.settings.work_min; $('ho-break').value = h.settings.break_min; $('ho-free').checked = h.settings.free_play;
+  $('ho-kids').innerHTML = h.kids.map(k => {
+    const heavy = k.heavy_days.length;
+    return '<div class="ho-kid"><b>' + esc((k.avatar ? k.avatar + ' ' : '') + k.name) + '</b>' +
+      '<span>Today: <b>' + k.today.hideout_min + ' min</b> Hideout · <b>' + k.today.work_min + ' min</b> schoolwork</span>' +
+      '<span>This week: <b>' + k.week.hideout_min + ' min</b> Hideout · <b>' + k.week.work_min + ' min</b> schoolwork</span>' +
+      (heavy ? '<span class="ho-warn">⚠️ More Hideout than schoolwork on ' + heavy + (heavy === 1 ? ' day' : ' days') + ' this week</span>' : '') +
+      '<span class="muted">' + k.learned_week + (k.learned_week === 1 ? ' new skill, ' : ' new skills, ') + k.quests_week + (k.quests_week === 1 ? ' quest' : ' quests') + (k.breaks_week ? ', ' + k.breaks_week + (k.breaks_week === 1 ? ' break' : ' breaks') : '') + ' this week · ' + k.learned_total + ' skills in all</span></div>';
+  }).join('');
+  $('ho-limit').value = h.settings.daily_limit_min; $('ho-mode').value = h.settings.mode;
+  $('ho-work').value = h.settings.work_min; $('ho-break').value = h.settings.break_min;
+  document.querySelectorAll('.ho-earned').forEach(e => { e.hidden = h.settings.mode !== 'earned'; });
 }
 async function loadHideoutParent() {
   $('ho-error').textContent = '';
   try { paintHideout(await parentApi('/parent/hideout')); }
   catch (err) { if (err.status === 401) return; $('hideoutCard').hidden = false; $('ho-error').textContent = err.message; }
 }
+$('ho-mode').addEventListener('change', () => document.querySelectorAll('.ho-earned').forEach(e => { e.hidden = $('ho-mode').value !== 'earned'; }));
 $('ho-settings').addEventListener('submit', async e => {
   e.preventDefault(); $('ho-error').textContent = '';
-  try { paintHideout(await parentApi('/parent/hideout', 'POST', { action: 'settings', settings: { work_min: $('ho-work').value, break_min: $('ho-break').value, free_play: $('ho-free').checked } })); }
+  try { paintHideout(await parentApi('/parent/hideout', 'POST', { action: 'settings', settings: { daily_limit_min: $('ho-limit').value, mode: $('ho-mode').value, work_min: $('ho-work').value, break_min: $('ho-break').value } })); }
   catch (err) { $('ho-error').textContent = err.message; }
 });
 async function loadActivity() {

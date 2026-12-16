@@ -1260,4 +1260,12 @@
  "★ Star earned!": "¡★ Estrella ganada!",
  "🔓 Start my {m}-minute break": "🔓 Empezar mi descanso de {m} minutos",
  "🔥 New PB!": "🔥 ¡Nuevo récord!",
+ "Done for today": "Listo por hoy",
+ "Done for today. Back tomorrow!": "Listo por hoy. ¡Vuelve mañana!",
+ "Real-life skills: cook, fix, fold, get hired": "Habilidades para la vida: cocinar, arreglar, doblar, conseguir trabajo",
+ "Time's up for today: finish this step.": "Se acabó el tiempo de hoy: termina este paso.",
+ "Today's Hideout time is used up.": "Ya usaste el tiempo de hoy en el Escondite.",
+ "You used today's Hideout time. It opens again tomorrow.": "Ya usaste tu tiempo de hoy en el Escondite. Se abre otra vez mañana.",
+ "{a} / {b} min today": "{a} / {b} min hoy",
+ "{m} min left today": "Quedan {m} min hoy",
 };

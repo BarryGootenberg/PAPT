@@ -1264,4 +1264,12 @@
  "★ Star earned!": "★ הרווחת כוכב!",
  "🔓 Start my {m}-minute break": "🔓 להתחיל הפסקה של {m} דקות",
  "🔥 New PB!": "🔥 שיא חדש!",
+ "Done for today": "סיימת להיום",
+ "Done for today. Back tomorrow!": "סיימת להיום. נתראה מחר!",
+ "Real-life skills: cook, fix, fold, get hired": "כישורי חיים: לבשל, לתקן, לקפל, להתקבל לעבודה",
+ "Time's up for today: finish this step.": "הזמן של היום נגמר: תסיים את השלב הזה.",
+ "Today's Hideout time is used up.": "הזמן של היום במחבוא נגמר.",
+ "You used today's Hideout time. It opens again tomorrow.": "השתמשת בכל הזמן של היום במחבוא. הוא ייפתח שוב מחר.",
+ "{a} / {b} min today": "{a} / {b} דק׳ היום",
+ "{m} min left today": "נשארו {m} דק׳ היום",
 };
