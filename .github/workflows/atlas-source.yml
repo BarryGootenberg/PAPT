@@ -1,0 +1,53 @@
+# Atlas overlays, step 1: fetch a public-domain map scan from the Library of Congress (GitHub's runners can reach loc.gov;
+# Claude's workspace can't). Saves a large copy for warping and a small preview to the side branch `atlas-src`.
+# Nothing here touches main or the live site.
+name: Atlas map source
+on:
+  workflow_dispatch:
+    inputs:
+      item: { description: 'LoC item id (loc.gov/item/<id>)', required: true, default: '74693175' }
+      name: { description: 'file name to save as', required: true, default: 'mitchell-1755' }
+      width: { description: 'large copy width in pixels', required: true, default: '7000' }
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find the IIIF image service and download
+        env: { ITEM: '${{ inputs.item }}', NAME: '${{ inputs.name }}', WIDTH: '${{ inputs.width }}' }
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          curl -sSL -A "Tutr-atlas/1.0 (family tutor; github.com/BarryGootenberg/PAPT)" "https://www.loc.gov/item/${ITEM}/?fo=json" -o out/item.json
+          python3 - <<'EOF'
+          import json, re, os
+          d = json.load(open('out/item.json'))
+          text = json.dumps(d)
+          ids = sorted(set(re.findall(r'https://tile\.loc\.gov/image-services/iiif/([^/"\s]+)/', text)))
+          item = d.get('item', {})
+          rights = item.get('rights_advisory') or item.get('rights') or d.get('rights') or ''
+          info = {'item': os.environ['ITEM'], 'title': item.get('title'), 'date': item.get('date'), 'call_number': item.get('call_number'),
+                  'rights': rights, 'iiif_ids': ids, 'url': 'https://www.loc.gov/item/' + os.environ['ITEM'] + '/'}
+          json.dump(info, open('out/info.json', 'w'), indent=1)
+          print(json.dumps(info, indent=1))
+          if not ids: raise SystemExit('no IIIF image service found')
+          open('out/iiif.txt', 'w').write(ids[0])
+          EOF
+          ID=$(cat out/iiif.txt)
+          curl -sSL "https://tile.loc.gov/image-services/iiif/${ID}/info.json" -o out/iiif-info.json
+          cat out/iiif-info.json | head -c 600; echo
+          curl -sSL --fail "https://tile.loc.gov/image-services/iiif/${ID}/full/1600,/0/default.jpg" -o "out/${NAME}-preview.jpg"
+          curl -sSL --fail "https://tile.loc.gov/image-services/iiif/${ID}/full/${WIDTH},/0/default.jpg" -o "out/${NAME}.jpg"
+          ls -la out
+      - name: Save to the atlas-src branch
+        env: { NAME: '${{ inputs.name }}' }
+        run: |
+          set -euo pipefail
+          git init -q src && cd src
+          git config user.name "atlas-source bot"; git config user.email "actions@github.com"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git fetch -q --depth=1 origin atlas-src; then git checkout -q -b atlas-src FETCH_HEAD; else git checkout -q --orphan atlas-src; fi
+          mkdir -p "$NAME"
+          cp ../out/* "$NAME/"
+          git add -A && git commit -qm "Atlas source: ${NAME} (LoC item ${{ inputs.item }})" && git push -q origin atlas-src
