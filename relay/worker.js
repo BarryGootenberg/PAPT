@@ -23,7 +23,8 @@ import * as TTS from './tts.js';      // Natural read-aloud voice (Google Chirp 
 import * as KB from './knowledge.js';
 import * as K12 from './k12.js';
 import { EVENTS as ATLAS_EVENTS } from './atlas-data.js';
-import * as A from './atlas.js';      // World Atlas: fixed image list with a safety check, 🚩 hiding, "Did you get it?"
+import * as A from './atlas.js';
+import * as AC from './atlas-country.js';   // World Atlas: tap any country (Wikidata facts + kid tour from Wikipedia, KV 30 days)      // World Atlas: fixed image list with a safety check, 🚩 hiding, "Did you get it?"
 import * as PF from './profiles.js';  // Child profiles: who is learning, their grade and subject Levels (KV "profiles")
 import '../shorthand-data.js';      // Shortcuts & Slang: symbol shortcuts + texting/online shorthand (same file the app uses)
 const SH = globalThis.PAPT_SHORTHAND;
@@ -1974,6 +1975,10 @@ async function dispatch(request, env, path, ip, cors, session) {
   }
   else if (path === '/atlas/hidden' && request.method === 'GET') out = { hidden: await A.hiddenList(env) };
   else if (path === '/atlas/report' && request.method === 'POST') out = await A.report(env, (await readJson(request)) || {}, { notifyParent });
+  else if (path === '/atlas/country' && request.method === 'GET') out = await AC.country(env, new URL(request.url).searchParams, { callClaude });
+  else if (path === '/atlas/today' && request.method === 'GET') out = await AC.today(env, new URL(request.url).searchParams, { callClaude });
+  else if (path === '/atlas/item' && request.method === 'GET') out = await AC.item(env, new URL(request.url).searchParams);
+  else if (path === '/atlas/country/report' && request.method === 'POST') out = await AC.report(env, (await readJson(request)) || {}, { notifyParent });
   else if (path === '/atlas/check' && request.method === 'POST') {
     const b = (await readJson(request)) || {};
     out = await A.checkAnswers(env, b, { logMistake: M.available(env) ? M.logMistake : null });
