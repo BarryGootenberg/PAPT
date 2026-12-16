@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tutr · My Profile</title>
+<title data-tx>Tutr · My Profile</title>
 <script src="theme.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n/es.js"></script>
+<script src="i18n/he.js"></script>
+<script src="i18n.js"></script>
 <script src="profile.js"></script>
 <link rel="stylesheet" href="theme.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -163,87 +167,87 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 <main class="wrap">
   <header class="top">
     <div>
-      <h1>My Profile</h1>
+      <h1 data-tx>My Profile</h1>
     </div>
     <p class="pill" id="xpTotal">Level 1 · 0 XP</p>
   </header>
 
   <div class="layout">
     <div class="card-col">
-      <article class="pcard" id="card" aria-label="Your player card">
+      <article class="pcard" id="card" aria-label="Your player card" data-tx-attr="aria-label">
         <div class="inner">
-          <div class="pc-head"><span class="pc-title" id="pcTitle">Rookie</span><span class="pc-lv">LV<b id="pcLv">1</b></span></div>
+          <div class="pc-head"><span class="pc-title" id="pcTitle">Rookie</span><span class="pc-lv"><span data-tx>LV</span><b id="pcLv">1</b></span></div>
           <div class="pc-art"><img id="pcImg" alt="" width="480" height="714"><p class="pc-name" id="pcName">Player</p></div>
           <p class="pc-motto" id="pcMotto"></p>
           <div class="pc-stats">
-            <div><b id="sWins">0</b><span>Wins</span></div>
-            <div><b id="sFirst">–</b><span>First try</span></div>
-            <div><b id="sBosses">0/12</b><span>Bosses</span></div>
-            <div><b id="sBadges">0/16</b><span>Badges</span></div>
-            <div><b id="sSkills">0</b><span>Skills owned</span></div>
-            <div><b id="sStreak">0</b><span>Day streak</span></div>
+            <div><b id="sWins">0</b><span data-tx>Wins</span></div>
+            <div><b id="sFirst">–</b><span data-tx>First try</span></div>
+            <div><b id="sBosses">0/12</b><span data-tx>Bosses</span></div>
+            <div><b id="sBadges">0/16</b><span data-tx>Badges</span></div>
+            <div><b id="sSkills">0</b><span data-tx>Skills owned</span></div>
+            <div><b id="sStreak">0</b><span data-tx>Day streak</span></div>
           </div>
-          <a class="pc-review" href="bossfight.html?subject=review"><span aria-hidden="true">🔁</span> Review fight <small>what's due today</small></a>
+          <a class="pc-review" href="bossfight.html?subject=review"><span aria-hidden="true">🔁</span> <span data-tx>Review fight</span> <small data-tx>what's due today</small></a>
           <div class="pc-badges" id="pcBadges" aria-label="Badges"></div>
-          <div class="pc-foot"><span>Tutr · Boss Fight</span><span id="pcFrame">Street</span></div>
+          <div class="pc-foot"><span data-tx>Tutr · Boss Fight</span><span id="pcFrame">Street</span></div>
         </div>
       </article>
       <div class="row">
-        <button class="cta" type="button" id="save">Save my card</button>
-        <button class="ghost" type="button" id="download">Download image</button>
+        <button class="cta" type="button" id="save" data-tx>Save my card</button>
+        <button class="ghost" type="button" id="download" data-tx>Download image</button>
       </div>
       <p class="status" id="status" role="status"></p>
     </div>
 
     <div class="side-col">
       <div class="ptabs" role="tablist" id="ptabs">
-        <button type="button" role="tab" data-p="about" aria-selected="true">⭐ About me</button>
-        <button type="button" role="tab" data-p="design" aria-selected="false">🎨 Design my card</button>
-        <button type="button" role="tab" data-p="badges" aria-selected="false">🏅 Badges</button>
-        <button type="button" role="tab" data-p="forms" aria-selected="false">👑 Boss forms</button>
-        <button type="button" role="tab" data-p="pin" aria-selected="false" id="pinTab" hidden>🔐 My PIN</button>
+        <button type="button" role="tab" data-p="about" aria-selected="true" data-tx>⭐ About me</button>
+        <button type="button" role="tab" data-p="design" aria-selected="false" data-tx>🎨 Design my card</button>
+        <button type="button" role="tab" data-p="badges" aria-selected="false" data-tx>🏅 Badges</button>
+        <button type="button" role="tab" data-p="forms" aria-selected="false" data-tx>👑 Boss forms</button>
+        <button type="button" role="tab" data-p="pin" aria-selected="false" id="pinTab" hidden data-tx>🔐 My PIN</button>
       </div>
       <section class="panel" id="aboutMe" data-pane="about">
-        <h2>About me</h2>
-        <p class="note">Add the things you love, like games, sports, shows, hobbies and new stuff you get into. Your tutor uses them to make examples and quests just for you. Add or remove anytime.</p>
+        <h2 data-tx>About me</h2>
+        <p class="note" data-tx>Add the things you love, like games, sports, shows, hobbies and new stuff you get into. Your tutor uses them to make examples and quests just for you. Add or remove anytime.</p>
         <div class="me-tags" id="meTags"></div>
         <form class="me-add" id="meForm" autocomplete="off">
-          <input id="meIn" maxlength="40" placeholder="Type something you like (e.g. skateboarding)" aria-label="Something you like">
-          <button class="cta" type="submit">+ Add</button>
+          <input id="meIn" maxlength="40" placeholder="Type something you like (e.g. skateboarding)" aria-label="Something you like" data-tx-attr="placeholder|aria-label">
+          <button class="cta" type="submit" data-tx>+ Add</button>
         </form>
-        <div class="me-ideas" id="meIdeas" aria-label="Ideas"></div>
+        <div class="me-ideas" id="meIdeas" aria-label="Ideas" data-tx-attr="aria-label"></div>
         <p class="status" id="meStatus" role="status"></p>
       </section>
       <section class="panel" id="pinPanel" data-pane="pin" hidden>
-        <h2>🔐 Change my PIN</h2>
+        <h2 data-tx>🔐 Change my PIN</h2>
         <form class="pin-form" id="pinForm" autocomplete="off">
-          <label class="note">Current PIN <input id="pinOld" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></label>
-          <label class="note">New PIN (4–6 numbers) <input id="pinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></label>
-          <label class="note">New PIN again <input id="pinNew2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></label>
-          <label class="note">New hint <input id="pinHint" maxlength="60" placeholder="A clue only you get"></label>
-          <button class="cta" type="submit">Save new PIN</button>
+          <label class="note"><span data-tx>Current PIN</span> <input id="pinOld" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></label>
+          <label class="note"><span data-tx>New PIN (4–6 numbers)</span> <input id="pinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></label>
+          <label class="note"><span data-tx>New PIN again</span> <input id="pinNew2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></label>
+          <label class="note"><span data-tx>New hint</span> <input id="pinHint" maxlength="60" placeholder="A clue only you get" data-tx-attr="placeholder"></label>
+          <button class="cta" type="submit" data-tx>Save new PIN</button>
         </form>
         <p class="status" id="pinStatus" role="status"></p>
       </section>
       <section class="panel" data-pane="design" hidden>
-        <h2>Design your card</h2>
-        <p class="note">Pick your fighter, a title you earned, a frame and a motto. New titles come from badges; new frames from levels.</p>
-        <h3 class="note" style="color:var(--ink);font-weight:700">Fighter</h3>
+        <h2 data-tx>Design your card</h2>
+        <p class="note" data-tx>Pick your fighter, a title you earned, a frame and a motto. New titles come from badges; new frames from levels.</p>
+        <h3 class="note" style="color:var(--ink);font-weight:700" data-tx>Fighter</h3>
         <div class="heroes" id="heroes" role="radiogroup" aria-label="Fighter"></div>
-        <h3 class="note" style="color:var(--ink);font-weight:700">Title</h3>
-        <div class="chips" id="titles" role="radiogroup" aria-label="Title"></div>
-        <h3 class="note" style="color:var(--ink);font-weight:700">Frame</h3>
-        <div class="chips" id="frames" role="radiogroup" aria-label="Frame"></div>
-        <label class="note" for="motto" style="color:var(--ink);font-weight:700">Motto (40 letters max)</label>
-        <input class="motto" id="motto" maxlength="40" placeholder="Never stop leveling up" autocomplete="off">
+        <h3 class="note" style="color:var(--ink);font-weight:700" data-tx>Title</h3>
+        <div class="chips" id="titles" role="radiogroup" aria-label="Title" data-tx-attr="aria-label"></div>
+        <h3 class="note" style="color:var(--ink);font-weight:700" data-tx>Frame</h3>
+        <div class="chips" id="frames" role="radiogroup" aria-label="Frame" data-tx-attr="aria-label"></div>
+        <label class="note" for="motto" style="color:var(--ink);font-weight:700"><span data-tx>Motto (40 letters max)</span></label>
+        <input class="motto" id="motto" maxlength="40" placeholder="Never stop leveling up" autocomplete="off" data-tx-attr="placeholder">
       </section>
       <section class="panel" data-pane="badges" hidden>
-        <h2>Badges <span class="note" id="badgeCount"></span></h2>
+        <h2><span data-tx>Badges</span> <span class="note" id="badgeCount"></span></h2>
         <div class="badges" id="badges"></div>
       </section>
       <section class="panel" data-pane="forms" hidden>
-        <h2>Final boss forms</h2>
-        <p class="note">Purple: Rookie beaten. Gold: Elite beaten. Red: Legend beaten. Tap a boss to fight it.</p>
+        <h2 data-tx>Final boss forms</h2>
+        <p class="note" data-tx>Purple: Rookie beaten. Gold: Elite beaten. Red: Legend beaten. Tap a boss to fight it.</p>
         <div class="forms" id="forms"></div>
       </section>
     </div>

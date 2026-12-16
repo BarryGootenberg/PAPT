@@ -428,21 +428,21 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
 <!-- 1. Connect: the parent links this device to the relay -->
 <section id="s-connect" class="card" hidden>
   <h1>Tutr</h1>
-  <p>A parent types the family code once on each device. It is saved on this device, so after that the tutor opens by itself.</p>
+  <p data-tx>A parent types the family code once on each device. It is saved on this device, so after that the tutor opens by itself.</p>
   <form id="connectForm" class="card" style="padding:0;border:0">
-    <label>Family code
+    <label><span data-tx>Family code</span>
       <input id="code" type="password" autocomplete="off" required>
     </label>
     <details id="relayBox">
-      <summary class="muted">Relay address (already filled in)</summary>
-      <label style="margin-top:8px">Relay address
+      <summary class="muted" data-tx>Relay address (already filled in)</summary>
+      <label style="margin-top:8px"><span data-tx>Relay address</span>
         <input id="relay" type="url" inputmode="url" placeholder="https://papt-relay.your-name.workers.dev" autocomplete="off" required>
       </label>
     </details>
     <p class="error" id="connectError" role="alert"></p>
-    <button class="cta" type="submit" id="connectBtn">Connect</button>
+    <button class="cta" type="submit" id="connectBtn" data-tx>Connect</button>
   </form>
-  <p class="muted">The family code comes from the parent's setup. Without it the tutor stays locked.</p>
+  <p class="muted" data-tx>The family code comes from the parent's setup. Without it the tutor stays locked.</p>
 </section>
 
 <!-- 1a. Guest pass: claiming an invite link, or the pass has ended -->
@@ -456,88 +456,88 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
 <!-- 1b. Sign in: each student with their own PIN, a parent with the master password -->
 <section id="s-signin" class="card" hidden>
   <div id="si-pick" style="display:flex;flex-direction:column;gap:14px">
-    <h1>Who's signing in?</h1>
+    <h1 data-tx>Who's signing in?</h1>
     <div class="kid-grid" id="si-kids"></div>
     <p class="si-hint" id="si-note" hidden></p>
-    <button class="ghost si-parent" type="button" id="si-parentBtn">👪 I'm a parent</button>
+    <button class="ghost si-parent" type="button" id="si-parentBtn" data-tx>👪 I'm a parent</button>
   </div>
   <form id="si-pin" hidden autocomplete="off" style="display:flex;flex-direction:column;gap:14px">
     <div class="si-who"><span class="av" id="si-av" aria-hidden="true"></span><div><h1 id="si-hi"></h1><p class="muted" id="si-say"></p></div></div>
     <label><span id="si-codeLabel">Your PIN</span> <input id="si-code" class="si-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
     <div class="si-new" id="si-newBox" hidden>
-      <label>Type it again <input id="si-code2" class="si-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
-      <label>A hint to help you remember (not the PIN itself) <input id="si-hintIn" type="text" maxlength="60" autocomplete="off" placeholder="My dog's birthday"></label>
+      <label><span data-tx>Type it again</span> <input id="si-code2" class="si-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
+      <label><span data-tx>A hint to help you remember (not the PIN itself)</span> <input id="si-hintIn" type="text" maxlength="60" autocomplete="off" placeholder="My dog's birthday" data-tx-attr="placeholder"></label>
     </div>
     <div class="si-pad" id="si-pad" aria-hidden="true"></div>
     <p class="si-hint" id="si-hintText" hidden></p>
     <p class="error" id="si-error" role="alert"></p>
     <div class="row">
       <button class="cta" type="submit" id="si-go">Sign in</button>
-      <button class="ghost" type="button" id="si-forgot">Forgot my PIN?</button>
-      <button class="ghost" type="button" id="si-back">← Back</button>
+      <button class="ghost" type="button" id="si-forgot" data-tx>Forgot my PIN?</button>
+      <button class="ghost" type="button" id="si-back" data-tx>← Back</button>
     </div>
   </form>
   <form id="si-parentForm" hidden autocomplete="off" style="display:flex;flex-direction:column;gap:14px">
-    <div class="si-who"><span class="av" aria-hidden="true">👪</span><div><h1>Parent sign-in</h1><p class="muted">Everything your child sees, plus the Parent Center.</p></div></div>
-    <label>Parent password <input id="si-pass" type="password" autocomplete="off" maxlength="200"></label>
+    <div class="si-who"><span class="av" aria-hidden="true">👪</span><div><h1 data-tx>Parent sign-in</h1><p class="muted" data-tx>Everything your child sees, plus the Parent Center.</p></div></div>
+    <label><span data-tx>Parent password</span> <input id="si-pass" type="password" autocomplete="off" maxlength="200"></label>
     <p class="error" id="si-pError" role="alert"></p>
-    <div class="row"><button class="cta" type="submit" id="si-pGo">Sign in</button><button class="ghost" type="button" id="si-pBack">← Back</button></div>
+    <div class="row"><button class="cta" type="submit" id="si-pGo" data-tx>Sign in</button><button class="ghost" type="button" id="si-pBack" data-tx>← Back</button></div>
   </form>
 </section>
 
 <!-- 2. Parent setup -->
 <section id="s-setup" hidden>
   <div class="card">
-    <h2 id="setupTitle" tabindex="-1">Parent setup</h2>
-    <p class="muted">This tells the tutor who it is teaching. Use a nickname only. No full name, school name, address or birthday.</p>
+    <h2 id="setupTitle" tabindex="-1" data-tx>Parent setup</h2>
+    <p class="muted" data-tx>This tells the tutor who it is teaching. Use a nickname only. No full name, school name, address or birthday.</p>
     <form id="setupForm" class="card" style="padding:0;border:0">
       <div class="grid2">
-        <label>His nickname <input id="p-nickname" maxlength="30" required></label>
-        <label>Tutor's name (he can change it) <input id="p-tutorName" maxlength="30" value="Genie" required></label>
-        <label>Math class
-          <select id="p-math"><option>Grade 7 Math</option><option>Grade 7 Math Advanced</option><option>Grade 7 Accelerated</option><option>Algebra 1 Honors (GEM)</option><option>Not sure</option></select>
+        <label><span data-tx>His nickname</span> <input id="p-nickname" maxlength="30" required></label>
+        <label><span data-tx>Tutor's name (he can change it)</span> <input id="p-tutorName" maxlength="30" value="Genie" required></label>
+        <label><span data-tx>Math class</span>
+          <select id="p-math"><option data-tx value="Grade 7 Math">Grade 7 Math</option><option data-tx value="Grade 7 Math Advanced">Grade 7 Math Advanced</option><option data-tx value="Grade 7 Accelerated">Grade 7 Accelerated</option><option data-tx value="Algebra 1 Honors (GEM)">Algebra 1 Honors (GEM)</option><option data-tx value="Not sure">Not sure</option></select>
         </label>
-        <label>Science class
-          <select id="p-science"><option>Comprehensive Science 2</option><option>Comprehensive Science 2 Advanced</option><option>Life Science</option><option>Life Science Advanced</option><option>Other or not sure</option></select>
+        <label><span data-tx>Science class</span>
+          <select id="p-science"><option data-tx value="Comprehensive Science 2">Comprehensive Science 2</option><option data-tx value="Comprehensive Science 2 Advanced">Comprehensive Science 2 Advanced</option><option data-tx value="Life Science">Life Science</option><option data-tx value="Life Science Advanced">Life Science Advanced</option><option data-tx value="Other or not sure">Other or not sure</option></select>
         </label>
-        <label>Language arts class
-          <select id="p-ela"><option>Language Arts 2</option><option>Language Arts 2 Advanced</option><option>Other or not sure</option></select>
+        <label><span data-tx>Language arts class</span>
+          <select id="p-ela"><option data-tx value="Language Arts 2">Language Arts 2</option><option data-tx value="Language Arts 2 Advanced">Language Arts 2 Advanced</option><option data-tx value="Other or not sure">Other or not sure</option></select>
         </label>
-        <label>Social studies class
-          <select id="p-civics"><option>Civics</option><option>Civics Advanced</option><option>Other or not sure</option></select>
+        <label><span data-tx>Social studies class</span>
+          <select id="p-civics"><option data-tx value="Civics">Civics</option><option data-tx value="Civics Advanced">Civics Advanced</option><option data-tx value="Other or not sure">Other or not sure</option></select>
         </label>
       </div>
-      <label>Electives <input id="p-electives" maxlength="120" placeholder="PE, Spanish"></label>
-      <label>Favorite games, shows, sports, hobbies <textarea id="p-interests" maxlength="500" rows="2"></textarea></label>
+      <label><span data-tx>Electives</span> <input id="p-electives" maxlength="120" placeholder="PE, Spanish" data-tx-attr="placeholder"></label>
+      <label><span data-tx>Favorite games, shows, sports, hobbies</span> <textarea id="p-interests" maxlength="500" rows="2"></textarea></label>
       <div class="grid2">
-        <label>He likes to work
-          <select id="p-works"><option>Both in his head and on paper</option><option>Mostly in his head</option><option>Mostly on paper</option></select>
+        <label><span data-tx>He likes to work</span>
+          <select id="p-works"><option data-tx value="Both in his head and on paper">Both in his head and on paper</option><option data-tx value="Mostly in his head">Mostly in his head</option><option data-tx value="Mostly on paper">Mostly on paper</option></select>
         </label>
-        <label>What bores him <input id="p-bores" maxlength="200"></label>
+        <label><span data-tx>What bores him</span> <input id="p-bores" maxlength="200"></label>
       </div>
-      <label>What frustrates him or makes him shut down <input id="p-frustrates" maxlength="200"></label>
-      <label>Coach notes for the tutor <textarea id="p-notes" maxlength="600" rows="3" placeholder="Lead with a win. Push harder on fractions."></textarea></label>
-      <label class="check"><input type="checkbox" id="p-testArmor"> His teacher takes points off on tests for using a different method</label>
+      <label><span data-tx>What frustrates him or makes him shut down</span> <input id="p-frustrates" maxlength="200"></label>
+      <label><span data-tx>Coach notes for the tutor</span> <textarea id="p-notes" maxlength="600" rows="3" placeholder="Lead with a win. Push harder on fractions." data-tx-attr="placeholder"></textarea></label>
+      <label class="check"><input type="checkbox" id="p-testArmor"> <span data-tx>His teacher takes points off on tests for using a different method</span></label>
       <div class="grid2" id="pinFields">
-        <label>Parent PIN (optional, 4 to 8 digits) <input id="pin1" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
-        <label>PIN again <input id="pin2" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
+        <label><span data-tx>Parent PIN (optional, 4 to 8 digits)</span> <input id="pin1" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
+        <label><span data-tx>PIN again</span> <input id="pin2" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
       </div>
       <p class="muted" id="pinHelp">The PIN opens this parent screen later. It is saved on this device only.</p>
       <p class="error" id="setupError" role="alert"></p>
       <div class="row">
         <button class="cta" type="submit" id="setupBtn">Save and unlock the tutor</button>
-        <button class="ghost" type="button" id="setupCancel" hidden>Back to the tutor</button>
+        <button class="ghost" type="button" id="setupCancel" hidden data-tx>Back to the tutor</button>
       </div>
     </form>
   </div>
   <div class="card" id="gradesCard" hidden>
-    <h2>School grades</h2>
-    <p class="muted">Add screenshots or photos of the gradebook for one class. The tutor reads them once and builds a plan: weak spots, work not turned in, what is coming up, and work habits. The pictures are not saved. The plan is saved with your private results. The student sees quests, never grades.</p>
+    <h2 data-tx>School grades</h2>
+    <p class="muted" data-tx>Add screenshots or photos of the gradebook for one class. The tutor reads them once and builds a plan: weak spots, work not turned in, what is coming up, and work habits. The pictures are not saved. The plan is saved with your private results. The student sees quests, never grades.</p>
     <div class="row">
-      <label>Class
-        <select id="g-class"><option>Science</option><option>Math</option><option>Language Arts</option><option>Social Studies</option><option>Elective</option></select>
+      <label><span data-tx>Class</span>
+        <select id="g-class"><option data-tx value="Science">Science</option><option data-tx value="Math">Math</option><option data-tx value="Language Arts">Language Arts</option><option data-tx value="Social Studies">Social Studies</option><option data-tx value="Elective">Elective</option></select>
       </label>
-      <button class="ghost" type="button" id="g-pick">Add gradebook pictures</button>
+      <button class="ghost" type="button" id="g-pick" data-tx>Add gradebook pictures</button>
       <button class="cta" type="button" id="g-read" disabled>Read the grades</button>
     </div>
     <input type="file" id="g-files" accept="image/*" multiple hidden>
@@ -545,85 +545,85 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
     <p class="error" id="g-error" role="alert"></p>
     <div id="g-plans" style="display:flex;flex-direction:column;gap:10px"></div>
     <div class="row">
-      <button class="ghost" type="button" id="g-import">Import a plan file</button>
+      <button class="ghost" type="button" id="g-import" data-tx>Import a plan file</button>
       <input type="file" id="g-importFile" accept=".json,application/json" hidden>
     </div>
   </div>
   <div class="card" id="reportCard" hidden>
-    <h2>Parent inbox and weekly report <span class="badge" id="r-badge" hidden></span></h2>
-    <p class="muted">Your inbox collects a daily Progress card (right and wrong answers, how he is improving, and whether the teaching is working), safety flags, problems with the tutor, skills he masters and streaks. Opened messages move to the Archive, and nothing is ever deleted. The weekly report (wins, what is still training, dinner-table questions) is made every Sunday evening from his saved progress, never from chat transcripts. Both are locked with the parent password you set in the relay. It is not saved on this device: you type it each time.</p>
+    <h2><span data-tx>Parent inbox and weekly report</span> <span class="badge" id="r-badge" hidden></span></h2>
+    <p class="muted" data-tx>Your inbox collects a daily Progress card (right and wrong answers, how he is improving, and whether the teaching is working), safety flags, problems with the tutor, skills he masters and streaks. Opened messages move to the Archive, and nothing is ever deleted. The weekly report (wins, what is still training, dinner-table questions) is made every Sunday evening from his saved progress, never from chat transcripts. Both are locked with the parent password you set in the relay. It is not saved on this device: you type it each time.</p>
     <form class="row" id="r-form" autocomplete="off">
-      <label>Parent password <input id="r-secret" type="password" autocomplete="off" maxlength="200"></label>
-      <button class="cta" type="submit" id="r-open">Open inbox and report</button>
+      <label><span data-tx>Parent password</span> <input id="r-secret" type="password" autocomplete="off" maxlength="200"></label>
+      <button class="cta" type="submit" id="r-open" data-tx>Open inbox and report</button>
       <button class="ghost" type="button" id="r-make" disabled>Make this week's report now</button>
-      <select id="r-weeks" hidden aria-label="Choose a week"></select>
+      <select id="r-weeks" hidden aria-label="Choose a week" data-tx-attr="aria-label"></select>
     </form>
     <p class="error" id="r-error" role="alert"></p>
     <div class="kids-panel" id="r-kids" hidden>
-      <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Children</h3>
-        <label>Showing <select id="r-kidPick" aria-label="Which child the inbox, report and settings below are for"></select></label></div>
+      <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0" data-tx>Children</h3>
+        <label><span data-tx>Showing</span> <select id="r-kidPick" aria-label="Which child the inbox, report and settings below are for" data-tx-attr="aria-label"></select></label></div>
       <div class="row" id="r-gradeBox">
-        <label>Grade
-          <select id="r-grade" aria-label="Grade level">
-            <option value="0">Kindergarten</option><option value="1">1st grade</option><option value="2">2nd grade</option><option value="3">3rd grade</option>
-            <option value="4">4th grade</option><option value="5">5th grade</option><option value="6">6th grade</option><option value="7">7th grade</option>
-            <option value="8">8th grade</option><option value="9">9th grade</option><option value="10">10th grade</option><option value="11">11th grade</option><option value="12">12th grade</option>
+        <label><span data-tx>Grade</span>
+          <select id="r-grade" aria-label="Grade level" data-tx-attr="aria-label">
+            <option value="0" data-tx>Kindergarten</option><option value="1" data-tx>1st grade</option><option value="2" data-tx>2nd grade</option><option value="3" data-tx>3rd grade</option>
+            <option value="4" data-tx>4th grade</option><option value="5" data-tx>5th grade</option><option value="6" data-tx>6th grade</option><option value="7" data-tx>7th grade</option>
+            <option value="8" data-tx>8th grade</option><option value="9" data-tx>9th grade</option><option value="10" data-tx>10th grade</option><option value="11" data-tx>11th grade</option><option value="12" data-tx>12th grade</option>
           </select>
         </label>
-        <label>Name <input id="r-kidName" maxlength="24" autocomplete="off"></label>
-        <label>Picture <select id="r-kidAvatar" aria-label="Picture"></select></label>
-        <button class="ghost" type="button" id="r-gradeSave">Save</button>
+        <label><span data-tx>Name</span> <input id="r-kidName" maxlength="24" autocomplete="off"></label>
+        <label><span data-tx>Picture</span> <select id="r-kidAvatar" aria-label="Picture" data-tx-attr="aria-label"></select></label>
+        <button class="ghost" type="button" id="r-gradeSave" data-tx>Save</button>
       </div>
       <details>
-        <summary>Subject Levels (optional)</summary>
-        <p class="muted" style="font-size:13px">Teach one subject at a different Level from the grade. Leave it on "Same as grade" otherwise.</p>
+        <summary data-tx>Subject Levels (optional)</summary>
+        <p class="muted" style="font-size:13px" data-tx>Teach one subject at a different Level from the grade. Leave it on "Same as grade" otherwise.</p>
         <div class="lv-grid" id="r-levels"></div>
-        <div class="row"><button class="ghost" type="button" id="r-levelsSave">Save Levels</button></div>
+        <div class="row"><button class="ghost" type="button" id="r-levelsSave" data-tx>Save Levels</button></div>
       </details>
       <span class="muted" id="r-gradeMsg">Only the parent password can change these. The tutor, quizzes, skill list and library all follow them.</span>
       <details>
-        <summary>Add a child</summary>
+        <summary data-tx>Add a child</summary>
         <div class="row">
-          <label>Name <input id="r-newName" maxlength="24" autocomplete="off"></label>
-          <label>Grade <select id="r-newGrade" aria-label="Grade of the new child"></select></label>
-          <label>Picture <select id="r-newAvatar" aria-label="Picture of the new child"></select></label>
-          <button class="ghost" type="button" id="r-addKid">Add child</button>
+          <label><span data-tx>Name</span> <input id="r-newName" maxlength="24" autocomplete="off"></label>
+          <label><span data-tx>Grade</span> <select id="r-newGrade" aria-label="Grade of the new child" data-tx-attr="aria-label"></select></label>
+          <label><span data-tx>Picture</span> <select id="r-newAvatar" aria-label="Picture of the new child" data-tx-attr="aria-label"></select></label>
+          <button class="ghost" type="button" id="r-addKid" data-tx>Add child</button>
         </div>
       </details>
-      <div class="row"><button class="ghost" type="button" id="r-archiveKid">Archive this child</button><span class="muted" style="font-size:13px">Archiving hides a child from the picker. Nothing is deleted, and you can bring them back.</span></div>
+      <div class="row"><button class="ghost" type="button" id="r-archiveKid" data-tx>Archive this child</button><span class="muted" style="font-size:13px" data-tx>Archiving hides a child from the picker. Nothing is deleted, and you can bring them back.</span></div>
       <div id="r-archived"></div>
     </div>
     <details id="r-auditBox" hidden>
-      <summary>Skill Rematch check: latest twins and mistake tags</summary>
-      <p class="muted" style="font-size:13px">👍 or 👎 each twin (same skill, same level, new numbers?) and each tag. Only you can see this.</p>
+      <summary data-tx>Skill Rematch check: latest twins and mistake tags</summary>
+      <p class="muted" style="font-size:13px" data-tx>👍 or 👎 each twin (same skill, same level, new numbers?) and each tag. Only you can see this.</p>
       <div id="r-audit"></div>
-      <h3 style="margin:14px 0 6px">Rematch settings</h3>
+      <h3 style="margin:14px 0 6px" data-tx>Rematch settings</h3>
       <div id="r-msettings" class="grid2"></div>
-      <button class="ghost" type="button" id="r-msave">Save settings</button> <span class="muted" id="r-mmsg"></span>
+      <button class="ghost" type="button" id="r-msave" data-tx>Save settings</button> <span class="muted" id="r-mmsg"></span>
     </details>
     <div id="r-inboxBox" hidden>
       <div class="row" style="justify-content:space-between">
-        <div class="tabs" role="tablist" aria-label="Parent messages"><button class="tab on" type="button" id="r-tabIn" role="tab" aria-selected="true">Inbox <span id="r-inCount"></span></button><button class="tab" type="button" id="r-tabAr" role="tab" aria-selected="false">Archive</button></div>
-        <button class="ghost sm" type="button" id="r-markRead">Archive all</button>
+        <div class="tabs" role="tablist" aria-label="Parent messages" data-tx-attr="aria-label"><button class="tab on" type="button" id="r-tabIn" role="tab" aria-selected="true"><span data-tx>Inbox</span> <span id="r-inCount"></span></button><button class="tab" type="button" id="r-tabAr" role="tab" aria-selected="false" data-tx>Archive</button></div>
+        <button class="ghost sm" type="button" id="r-markRead" data-tx>Archive all</button>
       </div>
-      <div class="row" id="r-arTools" hidden><select id="r-arMonth" aria-label="Archive month"></select><input id="r-arFind" type="search" placeholder="Search this month" aria-label="Search the archive"></div>
-      <p class="muted" id="r-inNote" style="margin:6px 0 0;font-size:13px">Tap a message to read it. Once opened, it moves to the Archive. Nothing is ever deleted.</p>
+      <div class="row" id="r-arTools" hidden><select id="r-arMonth" aria-label="Archive month" data-tx-attr="aria-label"></select><input id="r-arFind" type="search" placeholder="Search this month" aria-label="Search the archive" data-tx-attr="placeholder|aria-label"></div>
+      <p class="muted" id="r-inNote" style="margin:6px 0 0;font-size:13px" data-tx>Tap a message to read it. Once opened, it moves to the Archive. Nothing is ever deleted.</p>
       <div id="r-inbox" class="inbox"></div>
     </div>
     <div id="r-body" class="report" hidden></div>
-    <details id="r-sessionsBox" hidden><summary>Recent session notes</summary><div id="r-sessions"></div></details>
+    <details id="r-sessionsBox" hidden><summary data-tx>Recent session notes</summary><div id="r-sessions"></div></details>
   </div>
   <div class="card" id="voiceCard" hidden>
-    <h2>Voice check</h2>
-    <p class="muted">"Play hint" in the Boss Fight and "Listen" in the Encyclopedia read out loud with a natural, human-sounding voice from the relay (free: it stops itself before Google's free monthly allowance and never charges). If the device is offline or the month's allowance is used up, this device's own voice reads instead. Below, pick the most natural backup voice for each language. Hebrew (the Hebrew class, prayers and the parasha) is read by a young Israeli voice: pick a guy or a woman. This is saved on this device only.</p>
+    <h2 data-tx>Voice check</h2>
+    <p class="muted" data-tx>"Play hint" in the Boss Fight and "Listen" in the Encyclopedia read out loud with a natural, human-sounding voice from the relay (free: it stops itself before Google's free monthly allowance and never charges). If the device is offline or the month's allowance is used up, this device's own voice reads instead. Below, pick the most natural backup voice for each language. Hebrew (the Hebrew class, prayers and the parasha) is read by a young Israeli voice: pick a guy or a woman. This is saved on this device only.</p>
     <div id="vc-rows"></div>
-    <div class="row"><span style="min-width:9em">Hebrew voice:</span> <select id="vc-he" aria-label="Hebrew natural voice"><option value="m">Young guy</option><option value="f">Young woman</option></select> <button class="ghost sm" type="button" id="vc-heTest">Test</button></div>
-    <div class="row"><span style="min-width:9em">Reading speed:</span> <select id="vc-rate" aria-label="Reading speed"><option value="0.8">Slower</option><option value="0.95">Normal</option><option value="1.1">Faster</option></select></div>
+    <div class="row"><span style="min-width:9em" data-tx>Hebrew voice:</span> <select id="vc-he" aria-label="Hebrew natural voice" data-tx-attr="aria-label"><option value="m" data-tx>Young guy</option><option value="f" data-tx>Young woman</option></select> <button class="ghost sm" type="button" id="vc-heTest" data-tx>Test</button></div>
+    <div class="row"><span style="min-width:9em" data-tx>Reading speed:</span> <select id="vc-rate" aria-label="Reading speed" data-tx-attr="aria-label"><option value="0.8" data-tx>Slower</option><option value="0.95" data-tx>Normal</option><option value="1.1" data-tx>Faster</option></select></div>
     <p class="muted" id="vc-tip"></p>
   </div>
   <div class="card" id="pinsCard" hidden>
-    <h2>Student sign-in PINs</h2>
-    <p class="muted">Each child signs in with their own 4–6 digit PIN and a hint they wrote. If one forgets, look it up here, or reset it so they make a new one next time (that signs them out on every device).</p>
+    <h2 data-tx>Student sign-in PINs</h2>
+    <p class="muted" data-tx>Each child signs in with their own 4–6 digit PIN and a hint they wrote. If one forgets, look it up here, or reset it so they make a new one next time (that signs them out on every device).</p>
     <div class="pins-list" id="pinsList"></div>
     <p class="error" id="pinsError" role="alert"></p>
   </div>
@@ -661,12 +661,12 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
     <p class="muted" id="inv-empty" hidden style="margin:0">No passes yet.</p>
   </div>
   <div class="card" id="parentExtras" hidden>
-    <h2>This device</h2>
+    <h2 data-tx>This device</h2>
     <p class="muted" id="statusLine"></p>
-    <p class="muted">The family code and relay address are saved on this device. To open the tutor with one tap, add it as a shortcut: use the button below, or in the browser menu choose "Install Tutr" (computer), "Add to Home screen" (Android), or Share, then "Add to Home Screen" (iPhone and iPad).</p>
+    <p class="muted" data-tx>The family code and relay address are saved on this device. To open the tutor with one tap, add it as a shortcut: use the button below, or in the browser menu choose "Install Tutr" (computer), "Add to Home screen" (Android), or Share, then "Add to Home Screen" (iPhone and iPad).</p>
     <div class="row">
-      <button class="cta" type="button" id="installBtn" hidden>Add Tutr to this device</button>
-      <button class="ghost" type="button" id="disconnect">Disconnect this device</button>
+      <button class="cta" type="button" id="installBtn" hidden data-tx>Add Tutr to this device</button>
+      <button class="ghost" type="button" id="disconnect" data-tx>Disconnect this device</button>
     </div>
   </div>
 </section>
@@ -679,14 +679,14 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
         <img class="avatar" data-tutor-avatar src="art/t-theo.webp" alt="" width="64" height="64">
         <div class="who">
           <h1 id="tutorName" tabindex="-1">Genie</h1>
-          <span class="role">Built for every student. Tailored to you.</span>
+          <span class="role" data-tx>Built for every student. Tailored to you.</span>
         </div>
       </div>
       <span class="guest-chip" id="guestChip" hidden title="Guest pass">🎟️ Guest pass · <b id="guestLeft"></b> left</span>
-      <button class="who-chip" type="button" id="whoChip" hidden aria-label="Who's learning? Switch child"><span class="av" id="whoAv"></span><span id="whoName"></span><small id="whoGrade"></small></button>
+      <button class="who-chip" type="button" id="whoChip" hidden aria-label="Who's learning? Switch child" data-tx-attr="aria-label"><span class="av" id="whoAv"></span><span id="whoName"></span><small id="whoGrade"></small></button>
     </header>
     <div class="rematch" id="rematchCard" hidden>
-      <span class="rm-tag">⚔️ Skill Rematch</span>
+      <span class="rm-tag" data-tx>⚔️ Skill Rematch</span>
       <b id="rmTitle">Skill Rematch</b>
       <div class="rm-tags" id="rmTags"></div>
       <span class="muted" id="rmCount"></span>
@@ -794,7 +794,7 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
 
 <dialog id="rmDialog" aria-labelledby="rmDTitle">
   <div style="display:flex;flex-direction:column;gap:12px">
-    <div class="row" style="justify-content:space-between"><h2 id="rmDTitle" style="margin:0">⚔️ Skill Rematch</h2><span class="muted" id="rmStep"></span></div>
+    <div class="row" style="justify-content:space-between"><h2 id="rmDTitle" style="margin:0" data-tx>⚔️ Skill Rematch</h2><span class="muted" id="rmStep"></span></div>
     <span class="rm-tags" id="rmSubj"></span>
     <p class="rm-q" id="rmQ">Building your rematch…</p>
     <div class="rm-choices" id="rmChoices" hidden></div>
@@ -812,21 +812,22 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
 
 <dialog id="soonDialog" aria-labelledby="soonTitle">
   <form method="dialog" style="display:flex;flex-direction:column;gap:12px">
-    <h2 id="soonTitle">🤖 Learn how to build with AI</h2>
-    <p style="margin:0"><b>Coming soon!</b> Learn how to make your own games, apps, art and tools with AI, step by step, the way real builders do it.</p>
-    <p class="muted" style="margin:0">Stay tuned. This button lights up when it's ready.</p>
-    <div class="row"><button class="cta" type="submit" value="ok">Can't wait</button></div>
+    <h2 id="soonTitle" data-tx>🤖 Learn how to build with AI</h2>
+    <p style="margin:0"><b data-tx>Coming soon!</b> <span data-tx>Learn how to make your own games, apps, art and tools with AI, step by step, the way real builders do it.</span></p>
+    <p class="muted" style="margin:0" data-tx>Stay tuned. This button lights up when it's ready.</p>
+    <div class="row"><button class="cta" type="submit" value="ok" data-tx>Can't wait</button></div>
   </form>
 </dialog>
 
 <dialog id="whoDialog" aria-labelledby="whoTitle">
   <form method="dialog" id="whoForm" style="display:flex;flex-direction:column;gap:12px">
-    <h2 id="whoTitle">Who's learning?</h2>
+    <h2 id="whoTitle" data-tx>Who's learning?</h2>
     <div class="kid-grid" id="whoGrid"></div>
     <label id="whoPassBox" hidden>Parent password <input id="whoPass" type="password" autocomplete="off" maxlength="200"></label>
-    <p class="muted" id="whoHelp" style="margin:0">Pick who's using Tutr on this device. A parent password is needed to switch.</p>
+    <label id="whoPassBox" hidden><span data-tx>Parent password</span> <input id="whoPass" type="password" autocomplete="off" maxlength="200"></label>
+    <p class="muted" id="whoHelp" style="margin:0" data-tx>Pick who's using Tutr on this device. A parent password is needed to switch.</p>
     <p class="error" id="whoError" role="alert" hidden></p>
-    <div class="row"><button class="cta" type="submit" id="whoGo" disabled>Start</button><button class="ghost" type="button" id="whoCancel" data-i18n="common.cancel">Cancel</button></div>
+    <div class="row"><button class="cta" type="submit" id="whoGo" disabled data-tx>Start</button><button class="ghost" type="button" id="whoCancel" data-i18n="common.cancel">Cancel</button></div>
   </form>
 </dialog>
 
@@ -835,7 +836,7 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
     <h2 id="pinTitle">Parent PIN</h2>
     <label><span id="pinLabel">PIN</span> <input id="pinEntry" type="password" autocomplete="off"></label>
     <p class="error" id="pinError" role="alert"></p>
-    <div class="row"><button class="cta" type="submit" value="ok">Open</button><button class="ghost" type="button" id="pinCancel" data-i18n="common.cancel">Cancel</button></div>
+    <div class="row"><button class="cta" type="submit" value="ok" data-tx>Open</button><button class="ghost" type="button" id="pinCancel" data-i18n="common.cancel">Cancel</button></div>
   </form>
 </dialog>
 

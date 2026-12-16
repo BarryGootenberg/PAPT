@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tutr Boss Fight</title>
+<title data-tx>Tutr Boss Fight</title>
 <script src="theme.js"></script>
 <script src="i18n/en.js"></script>
 <script src="i18n/es.js"></script>
@@ -55,10 +55,10 @@ h1{margin:0;font:400 clamp(44px,13vw,64px)/.95 var(--display);letter-spacing:.03
 </style>
 <header class="top">
   <div>
-    <p class="tagline">Practice arena. New questions every fight</p>
-    <h1>Boss Fight</h1>
+    <p class="tagline" data-tx>Practice arena. New questions every fight</p>
+    <h1 data-tx>Boss Fight</h1>
   </div>
-  <div class="top-right"><a class="card-link" href="card.html">My Profile</a><p class="xp-total" id="xpTotal">Level 1 · 0 XP</p></div>
+  <div class="top-right"><a class="card-link" href="card.html" data-tx>My Profile</a><p class="xp-total" id="xpTotal">Level 1 · 0 XP</p></div>
 </header>
 
 <style>
@@ -87,74 +87,74 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <div class="setup-top">
     <div class="lock" id="lockBanner" hidden>
       <img id="lockImg" alt="" width="64" height="95">
-      <div><span class="label">Your class</span><b id="lockName"></b><span class="note">Want a different class? Go <a href="index.html">back to Home</a> and tap it there.</span></div>
+      <div><span class="label" data-tx>Your class</span><b id="lockName"></b><span class="note"><span data-tx>Want a different class? Go</span> <a href="index.html" data-tx>back to Home</a> <span data-tx>and tap it there.</span></span></div>
     </div>
-    <ol class="stepdots" id="stepDots" aria-label="Fight setup steps"></ol>
+    <ol class="stepdots" id="stepDots" aria-label="Fight setup steps" data-tx-attr="aria-label"></ol>
     <button class="ghost" type="button" id="resume" hidden></button>
     <button class="ghost" type="button" id="quickStart" hidden></button>
   </div>
 
   <div class="step" data-step="class" hidden>
-    <h2 id="h-class">Pick your class</h2>
+    <h2 id="h-class" data-tx>Pick your class</h2>
     <div class="chips" role="radiogroup" aria-labelledby="h-class">
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="focus" id="focusChip" hidden>My weak spots</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="focus" id="focusChip" hidden data-tx>My weak spots</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="review" id="reviewChip" hidden>Review</button>
-      <button class="chip" type="button" role="radio" aria-checked="true" data-subject="math">Math</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="science">Science</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="ela">Language Arts</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="civics">Civics</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="mix">Mix of all classes</button>
-      <span class="chip-label">Electives</span>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="spanish">Spanish</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="hebrew">Hebrew</button>
+      <button class="chip" type="button" role="radio" aria-checked="true" data-subject="math" data-tx>Math</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="science" data-tx>Science</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="ela" data-tx>Language Arts</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="civics" data-tx>Civics</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="mix" data-tx>Mix of all classes</button>
+      <span class="chip-label" data-tx>Electives</span>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="spanish" data-tx>Spanish</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="hebrew" data-tx>Hebrew</button>
       <button class="chip" type="button" role="radio" aria-checked="false" data-subject="pe">PE</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="music">Music</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="law">Law Studies</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="cs">Computer Science</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="art">Art</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="health">Health and Safety</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="money">Money Smarts</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="music" data-tx>Music</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="law" data-tx>Law Studies</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="cs" data-tx>Computer Science</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="art" data-tx>Art</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="health" data-tx>Health and Safety</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-subject="money" data-tx>Money Smarts</button>
     </div>
   </div>
 
   <div class="step" data-step="hero" hidden>
-    <h2 id="h-hero">Choose your fighter</h2>
+    <h2 id="h-hero" data-tx>Choose your fighter</h2>
     <div class="heroes" id="heroes" role="radiogroup" aria-labelledby="h-hero"></div>
   </div>
 
   <div class="step" data-step="rival" hidden>
-    <h2 id="h-boss">Choose your rival</h2>
-    <p class="note">Pick who you want to take down. You choose how hard the questions are on the next step.</p>
+    <h2 id="h-boss" data-tx>Choose your rival</h2>
+    <p class="note" data-tx>Pick who you want to take down. You choose how hard the questions are on the next step.</p>
     <div class="bosses" id="bosses" role="radiogroup" aria-labelledby="h-boss"></div>
   </div>
 
   <div class="step" data-step="diff" hidden>
-    <h2 id="h-diff">How hard?</h2>
+    <h2 id="h-diff" data-tx>How hard?</h2>
     <div class="chips" role="radiogroup" aria-labelledby="h-diff" id="diffs">
-      <button class="chip" type="button" role="radio" aria-checked="false" data-diff="easy">🟢 Easy · warm up</button>
-      <button class="chip" type="button" role="radio" aria-checked="true" data-diff="medium">🟡 Medium · real fight</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-diff="hard">🔴 Hard · hardest questions, most XP</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-diff="easy" data-tx>🟢 Easy · warm up</button>
+      <button class="chip" type="button" role="radio" aria-checked="true" data-diff="medium" data-tx>🟡 Medium · real fight</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-diff="hard" data-tx>🔴 Hard · hardest questions, most XP</button>
     </div>
-    <h2 id="h-tier" hidden>Final boss form</h2>
+    <h2 id="h-tier" hidden data-tx>Final boss form</h2>
     <div class="chips" id="tiers" role="radiogroup" aria-labelledby="h-tier" hidden></div>
     <p class="note" id="tierNote" hidden></p>
   </div>
 
   <div class="step" data-step="len" hidden>
-    <h2 id="h-len">How many rounds?</h2>
+    <h2 id="h-len" data-tx>How many rounds?</h2>
     <div class="chips" role="radiogroup" aria-labelledby="h-len">
-      <button class="chip" type="button" role="radio" aria-checked="true" data-len="5">Warm-up · 5 questions</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-len="10">Team fight · 10 questions</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-len="25">Brawl · 25 questions</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-len="50">Gang fight · 50 questions</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-len="75">Tournament · 75 questions</button>
-      <button class="chip" type="button" role="radio" aria-checked="false" data-len="100">Ultimate battle · 100 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="true" data-len="5" data-tx>Warm-up · 5 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-len="10" data-tx>Team fight · 10 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-len="25" data-tx>Brawl · 25 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-len="50" data-tx>Gang fight · 50 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-len="75" data-tx>Tournament · 75 questions</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-len="100" data-tx>Ultimate battle · 100 questions</button>
     </div>
     <p class="note" id="lenNote" hidden></p>
   </div>
 
   <div class="step" data-step="ready" hidden>
-    <h2>Ready check</h2>
+    <h2 data-tx>Ready check</h2>
     <dl class="ready" id="readyList"></dl>
     <button class="cta" type="button" id="enter">Enter the arena</button>
     <p class="note" id="enterFinal"></p>
@@ -162,18 +162,18 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     <div class="raid" id="raidBox" hidden>
       <img id="raidImg" alt="" width="96" height="143">
       <div class="raid-body">
-        <span class="label">Weekly Raid Boss</span>
+        <span class="label" data-tx>Weekly Raid Boss</span>
         <b id="raidName"></b>
         <div class="raidbar" role="img" id="raidBar"><i id="raidFill"></i><span id="raidHp"></span></div>
         <span class="note" id="raidNote"></span>
       </div>
     </div>
-    <p class="note">New questions every fight. You get a grade at the end. A long fight is saved as you go, so you can close the page and continue later.</p>
-    <label class="srow sound"><input type="checkbox" id="soundOn" checked> Play sounds</label>
+    <p class="note" data-tx>New questions every fight. You get a grade at the end. A long fight is saved as you go, so you can close the page and continue later.</p>
+    <label class="srow sound"><input type="checkbox" id="soundOn" checked> <span data-tx>Play sounds</span></label>
   </div>
 
   <div class="stepnav">
-    <button class="ghost" type="button" id="stepBack">← Back</button>
+    <button class="ghost" type="button" id="stepBack" data-tx>← Back</button>
     <button class="cta" type="button" id="stepNext">Next →</button>
   </div>
 </section>
@@ -188,10 +188,10 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <img id="introImg" class="page" alt="" width="784" height="1168">
   <div class="vs" id="introVs" hidden></div>
   <p class="taunt-big" id="introTaunt"></p>
-  <figure class="final-tease" id="introFinal"><img id="introFinalImg" alt="" width="128" height="192"><figcaption><span class="label">Waiting at the last question</span><b id="introFinalName"></b><span class="note" id="introFinalLine"></span></figcaption></figure>
+  <figure class="final-tease" id="introFinal"><img id="introFinalImg" alt="" width="128" height="192"><figcaption><span class="label" data-tx>Waiting at the last question</span><b id="introFinalName"></b><span class="note" id="introFinalLine"></span></figcaption></figure>
   <p class="intro-info" id="introInfo"></p>
   <div class="bar">
-    <button class="ghost" type="button" id="backStart">Back</button>
+    <button class="ghost" type="button" id="backStart" data-tx>Back</button>
     <button class="cta" type="button" id="fight">Fight!</button>
   </div>
 </section>
@@ -322,33 +322,33 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     </div>
     <div class="flash" id="flash"></div>
     <p class="fx" id="fx" aria-hidden="true"></p>
-    <p class="final-banner" id="finalBanner" hidden>FINAL BOSS!</p>
+    <p class="final-banner" id="finalBanner" hidden data-tx>FINAL BOSS!</p>
     <p class="taunt" id="taunt"></p>
     <div class="hud">
       <span class="boss-title" id="bossTitle" tabindex="-1"></span>
-      <div class="hp" id="hp" role="img" aria-label="Boss health 3 of 3"></div>
+      <div class="hp" id="hp" role="img" aria-label="Boss health 3 of 3" data-tx-attr="aria-label"></div>
     </div>
   </div>
   <div class="hero">
     <img class="avatar" id="heroImg" alt="" width="240" height="240">
     <div class="stat">
-      <span class="label">Shields</span>
-      <div class="shields" id="shields" role="img" aria-label="3 of 3 shields left"></div>
+      <span class="label" data-tx>Shields</span>
+      <div class="shields" id="shields" role="img" aria-label="3 of 3 shields left" data-tx-attr="aria-label"></div>
     </div>
     <div class="stat right">
-      <span class="label">Fight XP</span>
+      <span class="label" data-tx>Fight XP</span>
       <span class="fight-xp" id="fightXp">0</span>
     </div>
   </div>
   <div class="qcard">
-    <p class="feedback" id="breakNote" hidden>Nice work so far. This is a good moment for a 2-minute break: stand up, stretch, drink some water.</p>
+    <p class="feedback" id="breakNote" hidden data-tx>Nice work so far. This is a good moment for a 2-minute break: stand up, stretch, drink some water.</p>
     <p class="round" id="round"></p>
     <h2 class="prompt" id="prompt"></h2>
     <p class="eq" id="eq" hidden></p>
     <div id="answerArea"></div>
     <p class="feedback" id="feedback" aria-live="polite"></p>
     <aside class="sticky" id="sticky" aria-live="polite" hidden><span class="sticky-tag" id="stickyTag">Hint</span><p id="stickyHe" class="sticky-he" dir="rtl" lang="he" hidden></p><p id="stickyText"></p></aside>
-    <button class="cta" type="button" id="next" hidden>Next round</button>
+    <button class="cta" type="button" id="next" hidden data-tx>Next round</button>
   </div>
 </section>
 
@@ -368,7 +368,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <img id="endImg" class="page" alt="" width="784" height="1168">
   <div class="vs won" id="endVs" hidden></div>
   <div class="bar">
-    <button class="ghost" type="button" id="change">Change boss</button>
+    <button class="ghost" type="button" id="change" data-tx>Change boss</button>
     <button class="cta" type="button" id="again">Fight again</button>
   </div>
 </section>

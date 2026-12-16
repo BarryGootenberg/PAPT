@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>World Atlas · Tutr</title>
+<title data-tx>World Atlas · Tutr</title>
 <script src="theme.js"></script>
 <script src="i18n/en.js"></script>
 <script src="i18n/es.js"></script>
@@ -126,20 +126,20 @@ dialog img{display:block;width:100%;max-height:70vh;object-fit:contain;backgroun
 <div class="wrap">
   <header class="head">
     <div>
-      <p class="kicker">Learn · History</p>
-      <h1>🌍 World Atlas</h1>
-      <p class="sub">Tap a pin to explore what happened there: the story, real writing from the time, and objects that survived.</p>
+      <p class="kicker" data-tx>Learn · History</p>
+      <h1 data-tx>🌍 World Atlas</h1>
+      <p class="sub" data-tx>Tap a pin to explore what happened there: the story, real writing from the time, and objects that survived.</p>
     </div>
-    <button type="button" class="viewtoggle" id="viewToggle" hidden>🗺️ Flat map</button>
+    <button type="button" class="viewtoggle" id="viewToggle" hidden data-tx>🗺️ Flat map</button>
   </header>
-  <div class="eras" role="group" aria-label="Filter by era" id="eras"></div>
+  <div class="eras" role="group" aria-label="Filter by era" id="eras" data-tx-attr="aria-label"></div>
   <div class="mapcard">
     <svg id="map" role="img" aria-label="World map with history pins"></svg>
-    <div id="globe" hidden role="application" aria-label="3D globe with history pins. Drag to spin, pinch or use + and − to zoom."></div>
-    <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Show the whole world">⟲</button></div>
+    <div id="globe" hidden role="application" aria-label="3D globe with history pins. Drag to spin, pinch or use + and − to zoom." data-tx-attr="aria-label"></div>
+    <div class="zoom"><button type="button" id="zin" aria-label="Zoom in" data-tx-attr="aria-label">+</button><button type="button" id="zout" aria-label="Zoom out" data-tx-attr="aria-label">−</button><button type="button" id="zreset" aria-label="Show the whole world" data-tx-attr="aria-label">⟲</button></div>
   </div>
   <section aria-labelledby="listTitle">
-    <h2 id="listTitle" style="margin:4px 0 10px;font:700 20px/1.2 var(--body)">Events in time order</h2>
+    <h2 id="listTitle" style="margin:4px 0 10px;font:700 20px/1.2 var(--body)" data-tx>Events in time order</h2>
     <div class="list" id="list"></div>
   </section>
 </div>
@@ -148,13 +148,13 @@ dialog img{display:block;width:100%;max-height:70vh;object-fit:contain;backgroun
 <aside class="drawer" id="drawer" hidden aria-labelledby="dTitle" role="dialog" aria-modal="true">
   <div class="dhead">
     <div><span class="tag" id="dEra"></span><h2 id="dTitle"></h2><p id="dWhen"></p></div>
-    <button class="close" type="button" id="dClose" aria-label="Close">✕</button>
+    <button class="close" type="button" id="dClose" aria-label="Close" data-tx-attr="aria-label">✕</button>
   </div>
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-tab="overview" aria-selected="true">📖 Overview</button>
-    <button role="tab" data-tab="read" aria-selected="false">📜 Books &amp; Sources</button>
-    <button role="tab" data-tab="pics" aria-selected="false">🏛️ Images</button>
-    <button role="tab" data-tab="quiz" aria-selected="false">✅ Did you get it?</button>
+    <button role="tab" data-tab="overview" aria-selected="true" data-tx>📖 Overview</button>
+    <button role="tab" data-tab="read" aria-selected="false" data-tx>📜 Books &amp; Sources</button>
+    <button role="tab" data-tab="pics" aria-selected="false" data-tx>🏛️ Images</button>
+    <button role="tab" data-tab="quiz" aria-selected="false" data-tx>✅ Did you get it?</button>
   </div>
   <div class="dbody" id="dBody" role="tabpanel"></div>
 </aside>
@@ -164,7 +164,7 @@ dialog img{display:block;width:100%;max-height:70vh;object-fit:contain;backgroun
   <h3 id="bigTitle" style="margin:12px 0 4px"></h3>
   <p id="bigCap" style="margin:0 0 6px"></p>
   <p class="src" id="bigCredit"></p>
-  <div class="row"><button class="btn primary" type="button" id="bigClose">Close</button></div>
+  <div class="row"><button class="btn primary" type="button" id="bigClose" data-tx>Close</button></div>
 </dialog>
 
 <script src="atlas/world.js"></script>

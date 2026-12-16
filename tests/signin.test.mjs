@@ -92,7 +92,7 @@ ok(home.includes('html[data-role="student"] #parentBtn{display:none!important}')
 ok(home.includes('id="signOutBtn"') && home.includes('id="pinsCard"') && home.includes("/parent/pins"), 'Sign out + parent PIN panel');
 ok(!/class="tool" href="card\.html"/.test(home) && !/class="tool" href="bossfight\.html\?subject=review"/.test(home), 'Player Card and Review fight left Study Tools');
 ok(home.includes('id="profileBtn"') && home.includes('🪪 My Profile'), 'My Profile button on home');
-ok(card.includes('<h1>My Profile</h1>') && card.includes('id="meTags"') && card.includes("/me/interests") && card.includes('bossfight.html?subject=review') && card.includes('/me/pin'), 'My Profile: interests, Review fight, change PIN');
+ok(/<h1( data-tx)?>My Profile<\/h1>/.test(card) && card.includes('id="meTags"') && card.includes("/me/interests") && card.includes('bossfight.html?subject=review') && card.includes('/me/pin'), 'My Profile: interests, Review fight, change PIN');
 ok(profJs.includes("'x-session'") && profJs.includes('PAPT_SESSION') && profJs.includes('body.signin'), 'every page sends the session and goes to sign-in when asked');
 ok(src.includes('Interests and hobbies HE added himself') && src.includes('clean.myInterests = cleanInterests(st.profile && st.profile.myInterests)'), 'tutor sees his own interests; parent form never wipes them');
 ok(read('wrangler.toml').includes('SIGNIN = "on"'), 'sign-in is on in the live relay settings');

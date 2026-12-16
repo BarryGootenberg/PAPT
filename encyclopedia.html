@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tutr Encyclopedia</title>
+<title data-tx>Tutr Encyclopedia</title>
 <script src="theme.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n/es.js"></script>
+<script src="i18n/he.js"></script>
+<script src="i18n.js"></script>
 <script src="profile.js"></script>
 <link rel="stylesheet" href="theme.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -191,8 +195,8 @@ kbd.cap.num{min-width:22px;padding:0 5px;background:linear-gradient(180deg,color
 <div class="wrap">
   <header class="top">
     <div>
-      <p class="tagline">Learn anything you are curious about</p>
-      <h1>Encyclopedia</h1>
+      <p class="tagline" data-tx>Learn anything you are curious about</p>
+      <h1 data-tx>Encyclopedia</h1>
     </div>
     <p class="note" id="count"></p>
   </header>
@@ -200,32 +204,32 @@ kbd.cap.num{min-width:22px;padding:0 5px;background:linear-gradient(180deg,color
   <main id="browse">
     <div class="tools" style="margin-bottom:16px">
       <div class="search">
-        <input id="q" type="search" placeholder="Search: black holes, Bill of Rights, percents..." aria-label="Search the encyclopedia" autocomplete="off">
-        <button class="ghost" id="random" type="button">🎲 Surprise me</button>
-        <a class="ghost" id="dictBtn" href="#dictionary">📖 Dictionary</a>
-        <a class="ghost" id="atlasBtn" href="atlas.html">🌍 World Atlas</a>
+        <input id="q" type="search" placeholder="Search: black holes, Bill of Rights, percents..." aria-label="Search the encyclopedia" autocomplete="off" data-tx-attr="placeholder|aria-label">
+        <button class="ghost" id="random" type="button" data-tx>🎲 Surprise me</button>
+        <a class="ghost" id="dictBtn" href="#dictionary" data-tx>📖 Dictionary</a>
+        <a class="ghost" id="atlasBtn" href="atlas.html" data-tx>🌍 World Atlas</a>
       </div>
-      <div class="chips" id="classes" role="group" aria-label="Filter by class"></div>
+      <div class="chips" id="classes" role="group" aria-label="Filter by class" data-tx-attr="aria-label"></div>
       <div class="recent" id="recent" hidden></div>
     </div>
     <section id="discover" aria-labelledby="discTitle">
       <div class="disc-head">
         <div><h2 id="discTitle">✨ Today's discoveries</h2><p class="note" id="discNote">New topics every day. Tap one and see where it takes you.</p></div>
-        <button class="ghost" id="discMore" type="button">🔀 More discoveries</button>
+        <button class="ghost" id="discMore" type="button" data-tx>🔀 More discoveries</button>
       </div>
       <div class="grid" id="discGrid"></div>
     </section>
     <div class="sl-list" id="slangHit" hidden></div>
-    <h2 id="entriesTitle" style="margin:0 0 12px;font-size:22px">📚 Tutr entries</h2>
+    <h2 id="entriesTitle" style="margin:0 0 12px;font-size:22px" data-tx>📚 Tutr entries</h2>
     <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>Nothing matches that yet. Try another word, or ask your tutor.</p>
+    <p class="empty" id="empty" hidden data-tx>Nothing matches that yet. Try another word, or ask your tutor.</p>
     <section class="library" id="library" hidden aria-live="polite">
       <div class="dict" id="dict" hidden></div>
       <div class="lib-head" id="libhead" hidden>
-        <h2>From the big library</h2>
-        <p class="note">Simple English Wikipedia first, then deeper articles for school subjects.</p>
+        <h2 data-tx>From the big library</h2>
+        <p class="note" data-tx>Simple English Wikipedia first, then deeper articles for school subjects.</p>
       </div>
-      <p class="lib-loading" id="libloading" hidden>Searching the big library…</p>
+      <p class="lib-loading" id="libloading" hidden data-tx>Searching the big library…</p>
       <div class="grid" id="libgrid"></div>
     </section>
   </main>
