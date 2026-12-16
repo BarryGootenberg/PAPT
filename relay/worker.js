@@ -664,7 +664,7 @@ function corsHeaders(origin, allowed) {
   const h = { 'Vary': 'Origin' };
   if (allowed.includes(origin)) {
     h['Access-Control-Allow-Origin'] = origin;
-    h['Access-Control-Allow-Headers'] = 'content-type, x-family-code, x-parent-secret';
+    h['Access-Control-Allow-Headers'] = 'content-type, x-family-code, x-parent-secret, x-profile-id';
     h['Access-Control-Allow-Methods'] = 'GET, POST, PUT, OPTIONS';
     h['Access-Control-Max-Age'] = '86400';
   }
