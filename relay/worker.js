@@ -1977,7 +1977,7 @@ async function dispatch(request, env, path, ip, cors, session) {
   else if (path === '/atlas/report' && request.method === 'POST') out = await A.report(env, (await readJson(request)) || {}, { notifyParent });
   else if (path === '/atlas/country' && request.method === 'GET') out = await AC.country(env, new URL(request.url).searchParams, { callClaude });
   else if (path === '/atlas/today' && request.method === 'GET') out = await AC.today(env, new URL(request.url).searchParams, { callClaude });
-  else if (path === '/atlas/item' && request.method === 'GET') out = await AC.item(env, new URL(request.url).searchParams);
+  else if (path === '/atlas/item' && request.method === 'GET') out = await AC.item(env, new URL(request.url).searchParams, { callClaude });
   else if (path === '/atlas/country/report' && request.method === 'POST') out = await AC.report(env, (await readJson(request)) || {}, { notifyParent });
   else if (path === '/atlas/check' && request.method === 'POST') {
     const b = (await readJson(request)) || {};

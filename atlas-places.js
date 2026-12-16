@@ -88,7 +88,7 @@
     call('/atlas/item?t=' + encodeURIComponent(it.title) + '&lang=' + lang()).then(d => {
       box.textContent = '';
       if (!d.found) { box.append(el('p', { class: 'meta' }, tx('There is no kid-friendly summary for this one yet.'))); return; }
-      box.append(el('h4', null, d.title), el('p', { class: 'para' }, d.extract));
+      box.append(el('h4', null, it.label || d.title), el('p', { class: 'para' }, d.extract));
       const row = el('div', { class: 'row' });
       const l = listen(d.extract); if (l) row.append(l);
       row.append(el('button', { type: 'button', class: 'flag', onclick: async e => {
@@ -96,7 +96,7 @@
         try { await call('/atlas/country/report', { method: 'POST', body: JSON.stringify({ t: it.title, q: cur && cur.q }) }); } catch (err) { /* still hide it here */ }
         onHide();
       } }, tx('🚩 Hide this')));
-      box.append(row, credit(tx('From Wikipedia: "{title}" (CC BY-SA 4.0).', { title: d.title }) + (d.lang !== lang() ? ' ' + tx('Shown in English: there is no page in your language yet.') : '')));
+      box.append(row, credit(d.kid ? tx('Written for kids by Tutr from Wikipedia: "{title}" (CC BY-SA 4.0).', { title: d.source || d.title }) : tx('From Wikipedia: "{title}" (CC BY-SA 4.0).', { title: d.title })));
     }).catch(e => {
       box.textContent = '';
       box.append(el('p', { class: 'meta' }, e.message === 'offline' ? tx('This needs Tutr to be connected. Open the Home page once, then come back.') : tx('Could not load this right now. Try again in a minute.')));

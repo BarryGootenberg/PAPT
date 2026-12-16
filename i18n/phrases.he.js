@@ -1081,4 +1081,5 @@
  "🕰️ Timeline": "🕰️ ציר זמן",
  "🧭 Overview": "🧭 סקירה",
  "🧺 Traded here:": "🧺 סחרו כאן ב:",
+ "Written for kids by Tutr from Wikipedia: \"{title}\" (CC BY-SA 4.0).": "נכתב לילדים על ידי Tutr מוויקיפדיה: \"{title}\" (CC BY-SA 4.0).",
 };

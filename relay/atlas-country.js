@@ -12,10 +12,14 @@ import { wikiAgent, wikiSummary } from './k12.js';
 export const LANGS = ['en', 'es', 'he'];
 const DAY = 86400;
 const TOUR_TTL = 30 * DAY, FACTS_TTL = 30 * DAY, TODAY_TTL = 3 * DAY;
-const V = 'v1';
+const V = 'v2';   // v2: whole history up to today; kid-rewritten item summaries
 const HIDDEN_KEY = 'atlas:country-hidden';
 // Kid filter for titles and text (same spirit as the Atlas build's BLOCK_WORDS and the Encyclopedia's KID_BLOCK).
 export const TEXT_BLOCK = /\b(porn\w*|erotic\w*|sex(ual|ually)?|nude|nudity|naked|prostitut\w*|brothel|rape[ds]?|raping|torture[ds]?|mutilat\w*|behead\w*|decapitat\w*|disembowel\w*|massacre[ds]?|genocide|gore|corpses?|cannibal\w*|suicide|self-harm|serial killer|terroris[mt]s?|bombing|drugs? trafficking|cocaine|heroin|opium|murder(ed|s)?)\b/i;
+// Spanish and Hebrew backstops (Claude already writes calmly; these catch anything that slips through).
+export const ES_BLOCK = /\b(porno\w*|sexual\w*|desnud\w*|prostitu\w*|violaci[oó]n|violad[oa]s?|tortura\w*|masacre\w*|genocidio|decapit\w*|cad[aá]ver\w*|suicidio|terroris\w*|asesinat\w*|drogas?)\b/i;
+export const HE_BLOCK = /(פורנו|מיני(ת|ות|ים)?\b|עירום|זנות|אונס|עינוי|טבח|רצח עם|ג'נוסייד|עריפת|גופות|התאבדות|טרור|סמים)/;
+export const bad = s => { s = String(s || ''); return TEXT_BLOCK.test(s) || ES_BLOCK.test(s) || HE_BLOCK.test(s); };
 const DROP_SECTIONS = /^(see also|references|notes|sources|further reading|external links|bibliography|citations|footnotes|works cited|general and cited (references|sources))$/i;
 const KINDS = ['war', 'revolution', 'independence', 'treaty', 'discovery', 'invention', 'culture', 'leader', 'empire', 'building', 'other'];
 
@@ -156,6 +160,8 @@ export function tourSystem(lang) {
   return 'You write the World Atlas in Tutr, a learning app for children aged 8 to 14. Write in ' + LANG_NAME[lang] + '. ' +
     'Use ONLY facts found in the article text you are given; never add facts from memory, never guess dates. ' +
     'Simple words, short sentences, warm and curious tone. ' +
+    'Cover the WHOLE history in time order, from the earliest period up to the present day: the last era must reach modern times. ' +
+    'If there are more periods than eras allowed, merge neighbouring older periods. ' +
     'Wars, revolutions and conflicts: say who, when, why it started and how it ended, calmly. Never describe killing, wounds, cruelty, ' +
     'torture or death tolls in detail; "many people died" is the most you say. No crime details, nothing sexual, nothing frightening. ' +
     'Stay neutral on present-day politics, religions and disputed borders: describe, never take sides. ' +
@@ -171,11 +177,11 @@ function tourUser(name, hist, extra) {
 // Drop only the sentences that trip the kid filter, so one word never costs a whole era.
 export function scrubText(s, n) {
   const parts = String(s || '').split(/(?<=[.!?。])\s+/);
-  return clean(parts.filter(x => !TEXT_BLOCK.test(x)).join(' '), n);
+  return clean(parts.filter(x => !bad(x)).join(' '), n);
 }
 function scrubItem(it, real, hidden) {
   const title = real.get(clean(it.title, 200));
-  if (!title || hidden.has(title) || TEXT_BLOCK.test(title + ' ' + (it.label || ''))) return null;
+  if (!title || hidden.has(title) || bad(title + ' ' + (it.label || ''))) return null;
   const o = { title, label: clean(it.label, 90) || title };
   if (it.year) o.year = clean(it.year, 30);
   if (it.kind) o.kind = KINDS.includes(it.kind) ? it.kind : 'other';
@@ -189,7 +195,7 @@ export async function tidyTour(env, t, hiddenTitles) {
   const all = [...(t.eras || []).flatMap(e => e.events || []), ...(t.stories || []), ...(t.places || [])].map(i => clean(i && i.title, 200));
   const real = await realTitles(env, all);
   const hidden = new Set(hiddenTitles || []);
-  const safe = s => !TEXT_BLOCK.test(s);
+  const safe = s => !bad(s);
   return {
     overview: scrubText(t.overview, 700),
     eras: (t.eras || []).slice(0, 10).filter(e => e && safe(e.name || '') && scrubText(e.text, 700)).map(e => ({
@@ -225,9 +231,10 @@ export async function country(env, params, deps) {
     if (part) hist = { title: main.title + ' (History)', secs: sections('== History ==\n' + part.replace(/^===\s(.+?)\s===\s*$/gm, '\n== $1 ==\n'), 1400) };
   }
   if (!hist || !hist.secs.length) return { error: 'There is no history article for this place yet.' };
-  // keep the prompt a sensible size: about 30,000 characters of history
-  let budget = 30000;
-  hist.secs = hist.secs.filter(s => (budget -= s.text.length) > 0 || s === hist.secs[0]);
+  // Keep the prompt a sensible size (about 30,000 characters) by shortening every section, never by dropping the
+  // later ones: the tour must reach the present day (Israel's once stopped at the Ottoman period).
+  const per = Math.max(500, Math.floor(30000 / Math.max(1, hist.secs.length)));
+  hist.secs = hist.secs.map(x => ({ head: x.head, text: x.text.slice(0, per) }));
   const intro = main ? sections(main.text, 1500).filter(s => /^(Introduction|Culture|Literature|Arts?|Science and technology)$/i.test(s.head)).map(s => '## ' + s.head + '\n' + s.text).join('\n\n') : '';
   const ask = () => deps.callClaude(env, { max_tokens: 9000, system: tourSystem(lang), tools: [TOUR_TOOL], tool_choice: { type: 'tool', name: 'country_tour' },
     messages: [{ role: 'user', content: tourUser(f.title.en, hist, intro) + '\n\nUse the country_tour tool.' }] });
@@ -282,31 +289,53 @@ export async function today(env, params, deps) {
     messages: [{ role: 'user', content: 'Country: ' + f.title.en + '\n' + text + '\n\nUse the this_year tool.' }] });
   const use = (resp.content || []).find(b => b.type === 'tool_use' && b.name === 'this_year');
   const items = ((use && use.input && use.input.items) || []).slice(0, 6).map(i => ({ when: clean(i.when, 40), text: clean(i.text, 300), kind: clean(i.kind, 20) }))
-    .filter(i => i.text && !TEXT_BLOCK.test(i.text));   // a news item that trips the filter is dropped whole
+    .filter(i => i.text && !bad(i.text));   // a news item that trips the filter is dropped whole
   const out = { q, lang, year, items, source: { name: 'Wikipedia', title, license: 'CC BY-SA 4.0' }, made: new Date().toISOString().slice(0, 10) };
   await kvPut(env, key, out, TODAY_TTL);
   return out;
 }
 
 // ---------------------------------------------------------------- one item
-export async function item(env, params) {
+// The Wikipedia summary (the child's language when there is a page, else Simple English, else English), rewritten by
+// Claude for a 10-year-old in the chosen language, using only that text. Kept 30 days.
+const ITEM_TTL = 30 * DAY;
+export function itemSystem(lang) {
+  return 'You rewrite encyclopedia text for children aged 8 to 14 in the Tutr World Atlas. Write in ' + LANG_NAME[lang] + '. ' +
+    'Use ONLY facts in the text. 3 to 5 short sentences, simple words, explain any hard word. Calm: no details of killing, wounds or cruelty. ' +
+    'Neutral on politics and religion. Reply with the rewritten text only, no title, no lists.';
+}
+export async function item(env, params, deps) {
   const t = clean(params.get('t'), 200), lang = okLang(params.get('lang'));
   if (!t) return { found: false };
-  if ((await hiddenList(env)).includes(t) || TEXT_BLOCK.test(t)) return { found: false, reason: 'hidden' };
+  if ((await hiddenList(env)).includes(t) || bad(t)) return { found: false, reason: 'hidden' };
+  const key = 'atlas:item:' + V + ':' + lang + ':' + t;
+  const hit = await kvGet(env, key);
+  if (hit) return hit;
+  let src = null;
   if (lang !== 'en') {
     const j = await getJson(env, 'https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=langlinks&lllang=' + lang + '&titles=' + encodeURIComponent(t));
     const p = j && j.query && Object.values(j.query.pages || {})[0];
     const other = p && p.langlinks && p.langlinks[0] && p.langlinks[0]['*'];
-    if (other) {
-      const s = await wikiSummary(env, other, lang + '.wikipedia.org');
-      if (s.found && !TEXT_BLOCK.test(s.extract)) return Object.assign(s, { lang });
-    }
+    if (other) { const s2 = await wikiSummary(env, other, lang + '.wikipedia.org'); if (s2.found && !s2.disambiguation) src = s2; }
   }
   for (const host of ['simple.wikipedia.org', 'en.wikipedia.org']) {
-    const s = await wikiSummary(env, t, host);
-    if (s.found && !s.disambiguation && !TEXT_BLOCK.test(s.extract)) return Object.assign(s, { lang: 'en' });
+    if (src) break;
+    const s2 = await wikiSummary(env, t, host);
+    if (s2.found && !s2.disambiguation) src = s2;
   }
-  return { found: false };
+  if (!src) return { found: false };
+  let text = '';
+  if (deps && deps.callClaude) {
+    try {
+      const r = await deps.callClaude(env, { max_tokens: 700, system: itemSystem(lang), messages: [{ role: 'user', content: 'Topic: ' + src.title + '\n\nTEXT:\n' + src.extract }] });
+      text = scrubText((r.content || []).filter(b => b.type === 'text').map(b => b.text).join(' '), 1200);
+    } catch (e) { console.error('atlas item rewrite', e && e.message); }
+  }
+  if (!text) { if (bad(src.extract)) return { found: false }; text = scrubText(src.extract, 1600); }
+  if (!text) return { found: false };
+  const out = { found: true, title: src.title, extract: text, lang, source: src.title, license: 'CC BY-SA 4.0', kid: Boolean(deps && deps.callClaude) };
+  if (out.kid) await kvPut(env, key, out, ITEM_TTL);
+  return out;
 }
 
 export async function report(env, body, deps) {

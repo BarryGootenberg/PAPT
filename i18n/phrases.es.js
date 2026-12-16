@@ -1077,4 +1077,5 @@
  "🕰️ Timeline": "🕰️ Línea del tiempo",
  "🧭 Overview": "🧭 Resumen",
  "🧺 Traded here:": "🧺 Se comerciaba aquí:",
+ "Written for kids by Tutr from Wikipedia: \"{title}\" (CC BY-SA 4.0).": "Escrito para niños por Tutr a partir de Wikipedia: \"{title}\" (CC BY-SA 4.0).",
 };
