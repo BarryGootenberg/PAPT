@@ -1834,7 +1834,14 @@ function hintScript(r, hint, last) {
   return 'Okay, let\'s go through it out loud. The question is: ' + ask + end + 'Here is the hint. ' + hint +
     (last && r.type === 'pick' ? ' It is one of the two answers still on the screen.' : '') + ' Take your time. You\'ve got this.';
 }
-function stopSpeaking() { VOICE.stop(); document.querySelectorAll('.voice-btn.on').forEach(b => { b.classList.remove('on'); b.textContent = tx('🔊 Play hint'); }); }
+// Is the read-aloud voice talking right now (device voice or a natural-voice clip)?
+function talking() {
+  try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) return true; } catch (e) { /* no device voice */ }
+  return Boolean(document.querySelector('.voice-btn.on'));
+}
+// Only cancel the voice when it is actually talking: on Android, cancelling speech grabs the audio output for a moment,
+// which swallowed the attack sound that plays right after a right answer.
+function stopSpeaking() { if (talking()) VOICE.stop(); document.querySelectorAll('.voice-btn.on').forEach(b => { b.classList.remove('on'); b.textContent = tx('🔊 Play hint'); }); }
 function addVoiceButton(r, hint, last) {
   if (!canSpeak || !hint) return;
   const b = document.createElement('button');
@@ -2093,6 +2100,7 @@ function correct() {
   const gain = first ? st.xpFirst : st.xpClear;
   if (first) st.firsts++; else st.clears++;
   logRound(st.rounds[st.round], first ? 'first' : 'hint', st.tries);
+  const wasTalking = talking();
   stopSpeaking();
   st.combo = first ? (st.combo || 0) + 1 : 0;
   st.xp += gain;
@@ -2104,7 +2112,9 @@ function correct() {
   $('breakNote').hidden = true;
   const f = foe(), down = isFinal() ? st.hp === 0 : st.hp === fh();
   $('taunt').textContent = down ? f.hit[2] : f.hit[st.round % 2];
-  playSound(st.hp === 0 ? 'win' : 'good', { combo: first ? st.combo : 0, final: isFinal(), flawless: st.shields === st.maxShields });
+  const hitOpts = { combo: first ? st.combo : 0, final: isFinal(), flawless: st.shields === st.maxShields }, hitKind = st.hp === 0 ? 'win' : 'good';
+  if (wasTalking) setTimeout(() => playSound(hitKind, hitOpts), 180);   // let the phone hand the audio back after the voice stops
+  else playSound(hitKind, hitOpts);
   clash(true, down, first ? st.combo : 0);
   setFeedback('good', first ? tx('First-Try Clear! +{n} XP', { n: gain }) : tx('Cleared. +{n} XP', { n: gain }), first ? tx('No fixes needed. That is the goal.') : tx('You found it after the hint.'));
   const next = $('next');
