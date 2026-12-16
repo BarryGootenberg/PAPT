@@ -14,7 +14,8 @@
 .pnav-home,.pnav-theme{background:color-mix(in srgb,var(--panel2,#11284a) 85%,transparent);color:var(--ink,#eaf4ff)}
 .pnav-theme{padding:8px 12px}
 .pnav-btn .i{font-size:19px;line-height:1}
-body.pnav-on{padding-top:66px}
+body.pnav-pad{padding-top:62px}
+body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
 @media (max-width:600px){.pnav-btn{min-height:42px;padding:8px 13px;font-size:15px}.pnav-home .t{display:none}}
 .pnav-fab :focus-visible{outline:3px solid var(--accent2,#31d0ff);outline-offset:2px}`;
   function build() {
@@ -29,6 +30,25 @@ body.pnav-on{padding-top:66px}
       '<a class="pnav-btn pnav-home" href="./"><span class="i" aria-hidden="true">🏠</span><span class="t">Home</span></a>';
     document.body.append(left, right);
     document.body.classList.add('pnav-on');
+    // Make room under the buttons only when something on this page would sit under them (most pages leave the corners free).
+    const fit = () => {
+      document.body.classList.remove('pnav-pad');
+      const boxes = [left, right].map(f => f.getBoundingClientRect());
+      const big = innerWidth * innerHeight * 0.25;
+      const LEAF = /^(BUTTON|A|IMG|INPUT|SELECT|TEXTAREA|LABEL|H1|H2|H3|P|SVG|CANVAS|SUMMARY)$/;
+      const hit = [...document.body.querySelectorAll('*')].some(el => {
+        if (el.closest('.pnav-fab') || el.closest('dialog')) return false;
+        if (el.children.length && !LEAF.test(el.tagName.toUpperCase())) return false;
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height || r.width * r.height > big) return false;
+        const top = r.top + scrollY, bottom = r.bottom + scrollY;
+        return boxes.some(f => r.left < f.right + 6 && r.right > f.left - 6 && top < f.bottom + 6 && bottom > f.top - 6);
+      });
+      if (hit) document.body.classList.add('pnav-pad');
+    };
+    window.PAPT_NAV_FIT = fit;
+    fit(); setTimeout(fit, 400); setTimeout(fit, 1500);
+    let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
     document.getElementById('pnavBack').addEventListener('click', () => {
       // A page can handle Back itself first (for example, closing an open entry). It returns true when it did.
       if (typeof window.PAPT_onBack === 'function' && window.PAPT_onBack()) return;

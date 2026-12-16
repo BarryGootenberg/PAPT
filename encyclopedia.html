@@ -141,7 +141,29 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .sx-group{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
 .sx-group h3{margin:0;font:800 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .sx-group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-.sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
+.sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px}
+body.in-entry .wrap > header.top{display:none}
+body.wide-entry .wrap{max-width:1360px}
+body.wide-entry .entry{max-width:none}
+.sym .well{position:relative}
+.sym .gtag{position:absolute;top:5px;left:7px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (min-width:900px){
+  body.wide-entry .entry{gap:12px}
+  body.wide-entry .entry-head .ic{display:none}
+  body.wide-entry .entry-head h2{font-size:30px}
+  .sym-grid{grid-template-columns:repeat(auto-fill,minmax(222px,1fr));gap:8px}
+  body.wide-entry .wrap{padding-bottom:14px;padding-left:20px;padding-right:20px}
+  .sx-bar .sx-how{position:relative;flex:1 1 auto;padding:8px 14px}
+  .sx-how[open] p{position:absolute;z-index:5;top:calc(100% + 6px);left:0;width:min(560px,80vw);margin:0;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px #000}
+  .sym-grid .sym{display:grid;grid-template-columns:70px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px;row-gap:5px;padding:9px;align-items:center}
+  .sym-grid .sym .well{grid-row:1/4;width:70px;height:70px}
+  .sym-grid .sym .gtag{display:none}
+  .sym-grid .sym .glyph{font-size:36px}.sym .glyph.sup{font-size:56px}
+  .sym-grid .sym .caps,.sym-grid .sym .nm,.sym-grid .sym .alt{grid-column:2}
+  .sym-grid .sym .then{flex-basis:100%;font-size:11.5px}
+  .sym-grid .sym .alt{padding-top:4px;border-top:0;padding:0}
+  .sx-bar{flex-wrap:nowrap}
+}
 .sym{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius-s,14px);color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .2s}
 .sym:hover,.sym:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 30px -16px var(--accent);outline:none}
 .sym:active{transform:translateY(-1px) scale(.98)}
@@ -405,6 +427,7 @@ function route() {
     window.scrollTo(0, 0);
     $('entry').focus({ preventScroll: true });
   } else {
+    document.body.classList.remove('in-entry', 'wide-entry');
     $('entry').hidden = true; $('browse').hidden = false;
     document.title = 'PAPT Encyclopedia';
     paintRecent(); paintGrid();
@@ -627,10 +650,10 @@ async function relayGet(path) {
 }
 function openShell(color) {
   const art = $('entry');
+  document.body.classList.add('in-entry'); document.body.classList.remove('wide-entry');
   $('browse').hidden = true; art.hidden = false; art.textContent = '';
   art.style.setProperty('--c', color || 'var(--cyan)');
-  const back = document.createElement('a'); back.className = 'ghost'; back.href = '#'; back.textContent = '← All entries'; back.style.alignSelf = 'flex-start';
-  art.append(back);
+
   window.scrollTo(0, 0);
   return art;
 }
@@ -847,6 +870,7 @@ function keysFor(sy, os) {
 }
 function symbolsPane(art) {
   document.title = 'Symbols & Shortcuts · PAPT Encyclopedia';
+  document.body.classList.add('wide-entry');
   let os = IS_MAC ? 'mac' : 'win';
   try { os = localStorage.getItem('papt-symbols-os') || os; } catch (e) { /* default */ }
   const bar = document.createElement('div'); bar.className = 'sx-bar';
@@ -856,6 +880,7 @@ function symbolsPane(art) {
   const how = document.createElement('details'); how.className = 'sx-how';
   const sum = document.createElement('summary'); const hp = document.createElement('p');
   how.append(sum, hp);
+  bar.insertBefore(how, find);
   const out = document.createElement('div');
   const ICON = { Common: '⭐', Money: '💰', Math: '➗', Writing: '✍️' };
   const paint = () => {
@@ -864,24 +889,18 @@ function symbolsPane(art) {
     hp.textContent = (os === 'mac' ? SH.HOW_TO.mac : SH.HOW_TO.win) + ' Tap any tile to copy the symbol, then paste it with ' + (os === 'mac' ? 'Command + V.' : 'Ctrl + V.');
     const n = find.value.trim().toLowerCase();
     out.textContent = '';
-    let grid = null, group = '';
+    const grid = document.createElement('div'); grid.className = 'sym-grid'; out.append(grid);
     SH.SYMBOLS.filter(sy => !n || sy.name.toLowerCase().includes(n) || sy.char === n || sy.group.toLowerCase().includes(n)).forEach(sy => {
-      if (sy.group !== group) {
-        group = sy.group;
-        const g = document.createElement('div'); g.className = 'sx-group';
-        const h = document.createElement('h3'); h.textContent = (ICON[group] || '') + '  ' + group;
-        g.append(h); grid = document.createElement('div'); grid.className = 'sym-grid';
-        out.append(g, grid);
-      }
       const t = document.createElement('button'); t.type = 'button'; t.className = 'sym';
       t.setAttribute('aria-label', 'Copy ' + sy.name + ' ' + sy.char);
       const well = document.createElement('span'); well.className = 'well';
+      const gt = document.createElement('span'); gt.className = 'gtag'; gt.textContent = (ICON[sy.group] || '') + ' ' + sy.group; well.append(gt);
       const gl = document.createElement('span'); gl.className = 'glyph' + ('°™'.includes(sy.char) ? ' sup' : ''); gl.textContent = sy.char; well.append(gl);
       const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = sy.name;
       const k = keysFor(sy, os);
       t.append(well, nm, k.caps);
-      if (k.then) { const th = document.createElement('span'); th.className = 'then'; th.textContent = k.then; t.append(th); }
-      if (os === 'win' && sy.win.tip) { const tp = document.createElement('span'); tp.className = 'tip'; tp.textContent = sy.win.tip; t.append(tp); }
+      if (k.then) { const th = document.createElement('span'); th.className = 'then'; th.textContent = k.then; k.caps.append(th); }
+      if (os === 'win' && sy.win.tip) t.title = sy.win.tip;
       const other = os === 'mac' ? (sy.win.alt || 'Win + .') : (sy.mac.keys || 'Ctrl + Cmd + Space');
       const alt = document.createElement('span'); alt.className = 'alt';
       const ab = document.createElement('b'); ab.textContent = os === 'mac' ? 'Windows: ' : 'Mac: ';
@@ -896,7 +915,7 @@ function symbolsPane(art) {
       });
       grid.append(t);
     });
-    if (!out.childNodes.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'No symbol by that name yet.'; out.append(p); }
+    if (!grid.childNodes.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'No symbol by that name yet.'; out.append(p); }
   };
   [['win', '🪟 Windows'], ['mac', '🍎 Mac']].forEach(([id, label]) => {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.os = id; b.textContent = label;
@@ -904,7 +923,7 @@ function symbolsPane(art) {
     sw.append(b);
   });
   find.addEventListener('input', paint);
-  art.append(bar, how, out);
+  art.append(bar, out);
   paint();
 }
 // A slang match right on the main search ("brb" → card above the entries).
