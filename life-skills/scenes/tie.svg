@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 300" class="scene sc-tie" data-states="drape cross behind across up down snug" role="img" aria-label="A tie around a shirt collar, shown from the front">
+<style>
+.sc-tie .shirt{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}
+.sc-tie .collar{fill:var(--ink,#eaf4ff);stroke:var(--line,#1f4f86);stroke-width:1.5;opacity:.92}
+.sc-tie .wide{fill:var(--pink,#ff6b9d);stroke:var(--ink,#eaf4ff);stroke-width:2;stroke-linejoin:round}
+.sc-tie .narrow{fill:var(--accent2,#31d0ff);stroke:var(--ink,#eaf4ff);stroke-width:2;stroke-linejoin:round}
+.sc-tie .behind{opacity:.45;stroke-dasharray:5 4}
+.sc-tie .loop{fill:none;stroke:var(--pink,#ff6b9d);stroke-width:7;stroke-linecap:round;opacity:.7}
+.sc-tie .fr{display:none}
+.sc-tie.s-drape #f-drape,.sc-tie.s-cross #f-cross,.sc-tie.s-behind #f-behind,.sc-tie.s-across #f-across,.sc-tie.s-up #f-up,.sc-tie.s-down #f-down,.sc-tie.s-snug #f-snug{display:inline;animation:sc-tie-in .45s ease-out}
+@keyframes sc-tie-in{from{opacity:0;transform:translateY(4px)}}
+.sc-tie .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}
+</style>
+<path class="shirt" d="M40 300 L40 90 Q60 64 104 50 L130 70 L156 50 Q200 64 220 90 L220 300 Z"/>
+<path class="loop" d="M114 56 Q130 30 146 56"/>
+<g id="f-drape" class="fr">
+  <path class="narrow" d="M114 54 L124 54 L123 196 L118.5 206 L114 196 Z"/>
+  <path class="wide" d="M136 54 L150 54 L164 258 L151 276 L138 258 Z"/>
+  <text class="lbl" x="58" y="200">narrow</text><text class="lbl" x="172" y="250">wide (12 in lower)</text>
+</g>
+<g id="f-cross" class="fr">
+  <path class="narrow" d="M114 54 L124 54 L123 196 L118.5 206 L114 196 Z"/>
+  <path class="wide" d="M138 54 L152 60 L106 236 L90 246 L88 226 Z"/>
+</g>
+<g id="f-behind" class="fr">
+  <path class="wide behind" d="M138 54 L152 60 L118 104 L104 100 Z"/>
+  <path class="narrow" d="M114 54 L124 54 L123 196 L118.5 206 L114 196 Z"/>
+  <path class="wide behind" d="M110 98 L124 104 L170 250 L158 266 L148 250 Z"/>
+</g>
+<g id="f-across" class="fr">
+  <path class="narrow" d="M114 54 L124 54 L123 196 L118.5 206 L114 196 Z"/>
+  <path class="wide" d="M138 54 L152 60 L132 96 L118 92 Z" opacity=".5"/>
+  <path class="wide" d="M156 92 L156 110 L104 112 L100 96 Z"/>
+  <path class="wide" d="M100 96 L110 112 L96 240 L84 252 L80 236 Z" opacity=".75"/>
+</g>
+<g id="f-up" class="fr">
+  <path class="narrow" d="M114 54 L124 54 L123 196 L118.5 206 L114 196 Z"/>
+  <path class="wide" d="M154 92 L154 110 L106 112 L104 96 Z"/>
+  <path class="wide" d="M122 100 L138 100 L140 30 L130 14 L120 30 Z"/>
+</g>
+<g id="f-down" class="fr">
+  <path class="narrow behind" d="M114 54 L124 54 L123 196 L118.5 206 L114 196 Z"/>
+  <path class="wide" d="M118 62 L142 62 L134 100 L126 100 Z"/>
+  <path class="wide" d="M126 98 L134 98 L148 262 L136 278 L122 262 Z"/>
+  <path class="wide" d="M150 86 L150 104 L110 106 L108 90 Z" opacity=".8"/>
+</g>
+<g id="f-snug" class="fr">
+  <path class="wide" d="M120 56 L140 56 L134 84 L126 84 Z"/>
+  <path class="wide" d="M126 82 L134 82 L150 260 L136 278 L120 260 Z"/>
+  <path d="M130 90 L130 110" stroke="var(--ink,#eaf4ff)" stroke-width="2" opacity=".5"/>
+</g>
+<line id="mv-cross" class="guide" x1="160" y1="150" x2="96" y2="150"/>
+<line id="mv-behind" class="guide" x1="96" y1="170" x2="164" y2="170"/>
+<line id="mv-across" class="guide" x1="160" y1="104" x2="100" y2="104"/>
+<line id="mv-up" class="guide" x1="130" y1="120" x2="130" y2="26"/>
+<line id="mv-down" class="guide" x1="130" y1="36" x2="130" y2="150"/>
+<line id="mv-snug" class="guide" x1="130" y1="170" x2="130" y2="90"/>
+</svg>

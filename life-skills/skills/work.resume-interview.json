@@ -1,0 +1,277 @@
+{
+  "id": "work.resume-interview",
+  "branch": "work",
+  "tier": 1,
+  "title": "First Resume + Interview",
+  "tagline": "Get the job before you're old enough to want one",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "framed-resume",
+    "name": "Framed resume"
+  },
+  "card": {
+    "name": "Hired",
+    "flavor": "Real, short, specific. Ask one question."
+  },
+  "irl_quest": {
+    "title": "Mock interview",
+    "do": "Print your resume and do a 5-minute practice interview with a parent."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "resume",
+      "star": 1,
+      "title": "Build Your Resume",
+      "band": "6-8",
+      "scene": "interview.svg",
+      "steps": [
+        {
+          "state": [
+            "paper"
+          ],
+          "show": "Never had a job? You still have plenty.",
+          "say": "Your first resume isn't about jobs. It's about what you already do.",
+          "interact": {
+            "type": "pick",
+            "prompt": "What goes on a first resume?",
+            "options": [
+              "Nothing yet, wait until you've worked",
+              "Chores, babysitting, volunteering, clubs, school",
+              "Your Social Security number"
+            ],
+            "answer": "Chores, babysitting, volunteering, clubs, school",
+            "why": "Real responsibility counts. Never put your Social Security number on a resume."
+          }
+        },
+        {
+          "state": [
+            "paper"
+          ],
+          "show": "Top to bottom, in this order.",
+          "say": "Managers skim fast. Put things where they expect them.",
+          "interact": {
+            "type": "order",
+            "prompt": "Top to bottom, what's the order?",
+            "items": [
+              "Skills",
+              "Name + contact",
+              "Experience",
+              "School + grade"
+            ],
+            "answer": [
+              "Name + contact",
+              "School + grade",
+              "Experience",
+              "Skills"
+            ]
+          }
+        },
+        {
+          "state": [
+            "paper"
+          ],
+          "show": "Fill it in. It stays on this device.",
+          "say": "Fill in your resume. Only you see it, and you can print it.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "resume",
+            "prompt": "Your resume (saved only on this device)",
+            "fields": [
+              {
+                "id": "name",
+                "label": "Your name",
+                "placeholder": "Ari Cohen"
+              },
+              {
+                "id": "contact",
+                "label": "Phone or email (one your parent okays)",
+                "placeholder": "parent-approved email"
+              },
+              {
+                "id": "school",
+                "label": "School + grade",
+                "placeholder": "8th grade, Westside Middle"
+              },
+              {
+                "id": "experience",
+                "label": "Experience (one per line)",
+                "placeholder": "Babysit my cousins every Saturday\nVolunteer at the food bank",
+                "multi": true
+              },
+              {
+                "id": "skills",
+                "label": "Skills",
+                "placeholder": "Friendly, on time, good with numbers"
+              },
+              {
+                "id": "activities",
+                "label": "Clubs, sports, awards",
+                "placeholder": "Robotics club, honor roll"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "interview",
+      "star": 2,
+      "title": "Mock Interview",
+      "band": "6-8",
+      "scene": "interview.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "First 10 seconds count.",
+          "say": "You walk into the shop for your interview. The manager looks up.",
+          "interact": {
+            "type": "pick",
+            "prompt": "What do you do first?",
+            "options": [
+              "Smile, look them in the eye, say your name",
+              "Keep looking at your phone",
+              "Sit down before they ask"
+            ],
+            "answer": "Smile, look them in the eye, say your name",
+            "why": "A clear hello and eye contact make a strong first impression."
+          }
+        },
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Interview at Scoops Ice Cream.",
+          "say": "Answer the manager's questions. Pick what you'd really say.",
+          "interact": {
+            "type": "branch",
+            "prompt": "Ms. Rivera, manager at Scoops",
+            "start": "q1",
+            "nodes": {
+              "q1": {
+                "text": "Thanks for coming in! Tell me a little about yourself.",
+                "choices": [
+                  {
+                    "label": "I'm in 8th grade. I help run snack sales for my club, and I like working with people.",
+                    "next": "q2",
+                    "good": true,
+                    "why": "Short, real, and it connects to the job."
+                  },
+                  {
+                    "label": "Um... I don't know. I like video games.",
+                    "next": "q2",
+                    "good": false,
+                    "why": "Too vague. Pick two or three real things that fit the job."
+                  }
+                ]
+              },
+              "q2": {
+                "text": "Why do you want to work here?",
+                "choices": [
+                  {
+                    "label": "I want to learn how a real business runs, and I love how busy it gets here on weekends.",
+                    "next": "q3",
+                    "good": true,
+                    "why": "Shows you thought about this place."
+                  },
+                  {
+                    "label": "My mom said I need a job.",
+                    "next": "q3",
+                    "good": false,
+                    "why": "Say what YOU want to get out of it."
+                  }
+                ]
+              },
+              "q3": {
+                "text": "Tell me about a time you worked on a team.",
+                "choices": [
+                  {
+                    "label": "I did everything myself on a group project because the others were slow.",
+                    "next": "q4",
+                    "good": false,
+                    "why": "Sounds like you don't work well with others."
+                  },
+                  {
+                    "label": "On a group project I kept the notes and made sure everyone finished their part on time.",
+                    "next": "q4",
+                    "good": true,
+                    "why": "A specific example of being a team player."
+                  }
+                ]
+              },
+              "q4": {
+                "text": "When can you work?",
+                "choices": [
+                  {
+                    "label": "Whenever, I guess.",
+                    "next": "q5",
+                    "good": false,
+                    "why": "Be specific. Managers build schedules."
+                  },
+                  {
+                    "label": "Saturdays and two weekday afternoons. My parents are on board.",
+                    "next": "q5",
+                    "good": true,
+                    "why": "Clear, and shows your family supports it."
+                  }
+                ]
+              },
+              "q5": {
+                "text": "Do you have any questions for me?",
+                "choices": [
+                  {
+                    "label": "What does a great first week look like for someone new here?",
+                    "next": "end",
+                    "good": true,
+                    "why": "Shows you want to do well."
+                  },
+                  {
+                    "label": "Nope.",
+                    "next": "end",
+                    "good": false,
+                    "why": "Always ask one question. It shows interest."
+                  }
+                ]
+              },
+              "end": {
+                "text": "Great talking with you. We'll call you by Friday!"
+              }
+            }
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "After the interview, one pro move.",
+          "say": "Nice work. One more thing separates you from everyone else.",
+          "interact": {
+            "type": "pick",
+            "prompt": "What do you do after the interview?",
+            "options": [
+              "Send a short thank-you message the same day",
+              "Call them every hour",
+              "Nothing"
+            ],
+            "answer": "Send a short thank-you message the same day",
+            "why": "A quick thank-you is polite and helps them remember you."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

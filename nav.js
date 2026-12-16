@@ -46,7 +46,8 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
       ['bossfight.html', '⚔️', 'nav.go.arena', 'Boss Fight'],
       ['encyclopedia.html', '📚', 'nav.go.ency', 'Encyclopedia'],
       ['encyclopedia.html#dictionary', '📖', 'nav.go.dict', 'Dictionary'],
-      ['atlas.html', '🌍', 'nav.go.atlas', 'World Atlas'], null,
+      ['atlas.html', '🌍', 'nav.go.atlas', 'World Atlas'],
+      ['hideout.html', '🛋️', 'nav.go.hideout', 'The Hideout'], null,
       ['prayers.html', '🙏', 'nav.go.prayers', 'Prayers'],
       ['barmitzvah.html', '📜', 'nav.go.barmitzvah', 'Bar Mitzvah'],
     ];

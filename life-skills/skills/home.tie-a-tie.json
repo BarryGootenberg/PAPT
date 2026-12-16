@@ -1,0 +1,191 @@
+{
+  "id": "home.tie-a-tie",
+  "branch": "home",
+  "tier": 2,
+  "title": "Tie a Tie",
+  "tagline": "Four-in-hand: the knot that works everywhere",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "tie-rack",
+    "name": "Tie rack"
+  },
+  "card": {
+    "name": "Sharp Dresser",
+    "flavor": "Over, behind, across, up, down."
+  },
+  "irl_quest": {
+    "title": "Mirror knot",
+    "do": "Tie a real tie on yourself in the mirror and show a parent the knot."
+  },
+  "speedrun": {
+    "label": "Tie a four-in-hand",
+    "par_seconds": 60
+  },
+  "variants": [
+    {
+      "id": "four-in-hand",
+      "star": 1,
+      "title": "Four-in-Hand Knot",
+      "band": "6-8",
+      "scene": "tie.svg",
+      "steps": [
+        {
+          "state": [
+            "drape"
+          ],
+          "show": "Wide end on your right, a foot lower.",
+          "say": "Hang the tie around your neck with the wide end on your right, about twelve inches lower than the narrow end.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Which end hangs lower?",
+            "options": [
+              "The wide end",
+              "The narrow end",
+              "Both the same"
+            ],
+            "answer": "The wide end",
+            "why": "The knot uses up a lot of the wide end."
+          }
+        },
+        {
+          "state": [
+            "drape"
+          ],
+          "show": "Cross the wide end over to the left.",
+          "say": "Cross the wide end over the front of the narrow end, to your left.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-cross",
+            "dir": "left",
+            "min": 40,
+            "prompt": "Drag the wide end left",
+            "done": [
+              "cross"
+            ]
+          }
+        },
+        {
+          "state": [
+            "cross"
+          ],
+          "show": "Wrap it behind, back to the right.",
+          "say": "Bring the wide end behind the narrow end, back over to your right.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-behind",
+            "dir": "right",
+            "min": 40,
+            "prompt": "Drag it behind to the right",
+            "done": [
+              "behind"
+            ]
+          }
+        },
+        {
+          "state": [
+            "behind"
+          ],
+          "show": "Across the front again, to the left.",
+          "say": "Now bring it across the front again. That makes the band of the knot.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-across",
+            "dir": "left",
+            "min": 40,
+            "prompt": "Drag it across the front",
+            "done": [
+              "across"
+            ]
+          }
+        },
+        {
+          "state": [
+            "across"
+          ],
+          "show": "Up through the neck loop.",
+          "say": "Push the wide end up from underneath, through the loop around your neck.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-up",
+            "dir": "up",
+            "min": 50,
+            "prompt": "Drag it up",
+            "done": [
+              "up"
+            ]
+          }
+        },
+        {
+          "state": [
+            "up"
+          ],
+          "show": "Down through the front band.",
+          "say": "Thread it down through the band you made in front.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-down",
+            "dir": "down",
+            "min": 50,
+            "prompt": "Drag it down",
+            "done": [
+              "down"
+            ]
+          }
+        },
+        {
+          "state": [
+            "down"
+          ],
+          "show": "Hold the narrow end. Slide the knot up.",
+          "say": "Hold the narrow end and slide the knot up until it's snug against your collar.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-snug",
+            "dir": "up",
+            "min": 40,
+            "prompt": "Slide the knot up",
+            "done": [
+              "snug"
+            ]
+          }
+        },
+        {
+          "state": [
+            "snug"
+          ],
+          "show": "Remember the moves.",
+          "say": "Sharp. The tip of the tie should just touch your belt.",
+          "interact": {
+            "type": "order",
+            "prompt": "Put the moves in order",
+            "items": [
+              "Up through the neck loop",
+              "Cross over to the left",
+              "Down through the front",
+              "Behind to the right",
+              "Across the front"
+            ],
+            "answer": [
+              "Cross over to the left",
+              "Behind to the right",
+              "Across the front",
+              "Up through the neck loop",
+              "Down through the front"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

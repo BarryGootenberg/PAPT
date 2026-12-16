@@ -14,6 +14,7 @@
   'nav.go.ency': 'Encyclopedia',
   'nav.go.dict': 'Dictionary',
   'nav.go.atlas': 'World Atlas',
+  'nav.go.hideout': 'The Hideout',
   'nav.go.prayers': 'Prayers',
   'nav.go.barmitzvah': 'Bar Mitzvah',
   'nav.rightLabel': 'Go to',

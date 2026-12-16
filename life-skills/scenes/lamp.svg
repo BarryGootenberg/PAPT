@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" class="scene sc-lamp" data-states="on hot off unplugged cool out label new-in tight" role="img" aria-label="A table lamp plugged into the wall">
+<style>
+.sc-lamp .line{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.sc-lamp .solid{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linejoin:round}
+.sc-lamp .shade{fill:color-mix(in srgb,var(--accent,#2f9bff) 35%,transparent);stroke:var(--accent,#2f9bff);stroke-width:2.5}
+.sc-lamp .glass{fill:color-mix(in srgb,var(--ink,#eaf4ff) 14%,transparent);stroke:var(--ink,#eaf4ff);stroke-width:2.5;transition:fill .4s}
+.sc-lamp #glow{opacity:0;transition:opacity .4s}
+.sc-lamp.s-on #glow{opacity:1;animation:sc-lamp-flick 1.6s steps(2) infinite}
+.sc-lamp.s-on.s-tight #glow{animation:none}
+.sc-lamp.s-on .glass{fill:#fff3b0}
+@keyframes sc-lamp-flick{50%{opacity:.35}}
+.sc-lamp #heat{opacity:0;transition:opacity .5s}
+.sc-lamp.s-hot #heat{opacity:1;animation:sc-lamp-rise 1.2s ease-in-out infinite alternate}
+@keyframes sc-lamp-rise{to{transform:translateY(-4px)}}
+.sc-lamp #switch-knob{transition:transform .25s}
+.sc-lamp.s-off #switch-knob{transform:translateX(-7px)}
+.sc-lamp #plug{transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.sc-lamp.s-unplugged #plug{transform:translate(-34px,8px)}
+.sc-lamp #old-bulb{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .4s .5s}
+.sc-lamp.s-out #old-bulb{transform:translate(150px,30px) rotate(-200deg);opacity:0}
+.sc-lamp #new-bulb{opacity:0;transform:translate(120px,40px);transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .3s}
+.sc-lamp.s-new-in #new-bulb{opacity:1;transform:translate(0,6px)}
+.sc-lamp.s-tight #new-bulb{opacity:1;transform:none}
+.sc-lamp.s-tight #old-bulb{display:none}
+.sc-lamp #sticker{opacity:0;transition:opacity .4s}
+.sc-lamp.s-label #sticker{opacity:1}
+.sc-lamp .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--ink,#eaf4ff)}
+.sc-lamp .tag{fill:var(--good,#2fe0b0)}
+</style>
+<rect class="solid" x="250" y="150" width="40" height="64" rx="8"/>
+<rect x="262" y="166" width="5" height="12" rx="2" fill="var(--ink,#eaf4ff)"/><rect x="274" y="166" width="5" height="12" rx="2" fill="var(--ink,#eaf4ff)"/>
+<path class="line" d="M128 236 C180 248 210 220 230 196"/>
+<g id="plug"><rect class="solid" x="230" y="180" width="22" height="18" rx="4"/><line class="line" x1="252" y1="185" x2="262" y2="185"/><line class="line" x1="252" y1="193" x2="262" y2="193"/></g>
+<path class="solid" d="M70 236 L150 236 L140 222 L80 222 Z"/>
+<line class="line" x1="110" y1="222" x2="110" y2="128" style="stroke-width:6"/>
+<g id="socket"><rect class="solid" x="96" y="112" width="28" height="18" rx="4"/>
+  <g id="switch"><rect class="solid" x="124" y="116" width="22" height="10" rx="5"/><circle id="switch-knob" cx="140" cy="121" r="4.5" fill="var(--good,#2fe0b0)"/></g>
+  <g id="sticker"><rect class="tag" x="22" y="108" width="62" height="22" rx="5"/><text class="lbl" x="28" y="123" style="fill:#00221a">MAX 60W</text><line class="line" x1="84" y1="119" x2="96" y2="120"/></g>
+</g>
+<g id="glow"><circle cx="110" cy="92" r="46" fill="#fff3b0" opacity=".25"/></g>
+<g id="old-bulb"><path class="glass" d="M110 60 C88 60 86 86 98 98 L100 110 L120 110 L122 98 C134 86 132 60 110 60 Z"/><path class="line" d="M101 104 L119 104"/></g>
+<g id="new-bulb"><path class="glass" d="M110 60 C88 60 86 86 98 98 L100 110 L120 110 L122 98 C134 86 132 60 110 60 Z" style="stroke:var(--good,#2fe0b0)"/><text class="lbl" x="98" y="88" style="font-size:9px">LED</text></g>
+<path class="shade" d="M80 44 L140 44 L160 92 L60 92 Z" opacity=".55"/>
+<g id="heat" class="line" style="stroke:var(--bad,#ff6b7f)"><path d="M92 36 q-6 -8 0 -16 t0 -16"/><path d="M110 34 q-6 -8 0 -16 t0 -16"/><path d="M128 36 q-6 -8 0 -16 t0 -16"/></g>
+<path id="turn-out" class="guide" d="M138 76 A30 12 0 0 1 82 76"/>
+<path id="turn-in" class="guide" d="M82 76 A30 12 0 0 0 138 76"/>
+<rect id="hot-switch" class="hot" x="120" y="108" width="32" height="26" rx="8"/>
+<rect id="hot-plug" class="hot" x="222" y="172" width="44" height="34" rx="8"/>
+</svg>

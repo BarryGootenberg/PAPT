@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 270" class="scene sc-btn" data-states="unbuttoned buttoned face-down folded-left folded-right stacked tail half" role="img" aria-label="A button-down shirt">
+<style>
+.sc-btn .fab{fill:var(--accent2,#31d0ff);stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linejoin:round;transition:fill .3s .35s}
+.sc-btn .detail{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2;stroke-linecap:round;opacity:.6}
+.sc-btn .btn{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2;transition:fill .3s}
+.sc-btn.s-buttoned .btn.alt,.sc-btn.s-buttoned #btn-collar{fill:var(--ink,#eaf4ff)}
+.sc-btn #gap{opacity:0;transition:opacity .3s}
+.sc-btn.s-unbuttoned #gap{opacity:.8}
+.sc-btn #back{display:none}
+.sc-btn.s-face-down #front{display:none}
+.sc-btn.s-face-down #back{display:inline}
+.sc-btn.s-folded-left #back,.sc-btn.s-folded-right #back{display:none}
+.sc-btn .flap{transform-box:view-box;transition:transform .75s cubic-bezier(.55,0,.25,1)}
+.sc-btn #flap-left{transform-origin:118px 0}
+.sc-btn #flap-right{transform-origin:182px 0}
+.sc-btn.s-folded-left #flap-left{transform:scaleX(-.75)}
+.sc-btn.s-folded-right #flap-right{transform:scaleX(-.75)}
+.sc-btn.s-folded-left #flap-left .fab,.sc-btn.s-folded-right #flap-right .fab{fill:var(--accent,#2f9bff)}
+.sc-btn #strip{display:none}
+.sc-btn.s-stacked #assembly{display:none}
+.sc-btn.s-stacked #strip{display:inline}
+.sc-btn #st-tail{transform-box:view-box;transform-origin:0 226px;transition:transform .7s cubic-bezier(.55,0,.25,1)}
+.sc-btn #st-half{transform-box:view-box;transform-origin:0 146px;transition:transform .75s cubic-bezier(.55,0,.25,1) .05s}
+.sc-btn.s-tail #st-tail{transform:scaleY(-1)}
+.sc-btn.s-half #st-half{transform:scaleY(-1)}
+.sc-btn.s-tail #st-tail .fab,.sc-btn.s-half #st-half .fab{fill:var(--accent,#2f9bff)}
+.sc-btn .table{fill:color-mix(in srgb,var(--panel2,#11284a) 70%,transparent);stroke:var(--line,#1f4f86);stroke-width:1.5}
+</style>
+<defs>
+  <path id="btn-path" d="M128 46 L150 64 L172 46 L212 56 L268 196 L248 206 L212 116 L212 250 L88 250 L88 116 L52 206 L32 196 L88 56 Z"/>
+  <clipPath id="btn-cl-left"><rect x="0" y="0" width="118" height="270"/></clipPath>
+  <clipPath id="btn-cl-mid"><rect x="118" y="0" width="64" height="270"/></clipPath>
+  <clipPath id="btn-cl-right"><rect x="182" y="0" width="118" height="270"/></clipPath>
+</defs>
+<rect class="table" x="14" y="28" width="272" height="234" rx="16"/>
+<g id="assembly">
+  <g clip-path="url(#btn-cl-mid)"><use href="#btn-path" class="fab"/></g>
+  <g id="flap-left" class="flap"><g clip-path="url(#btn-cl-left)"><use href="#btn-path" class="fab"/></g></g>
+  <g id="flap-right" class="flap"><g clip-path="url(#btn-cl-right)"><use href="#btn-path" class="fab"/></g></g>
+  <g id="front">
+    <path class="fab" d="M128 46 L150 64 L138 80 L120 54 Z"/><path class="fab" d="M172 46 L150 64 L162 80 L180 54 Z"/>
+    <line class="detail" x1="150" y1="66" x2="150" y2="250"/>
+    <path id="gap" class="detail" d="M146 100 L150 140 L154 100"/>
+    <circle id="btn-collar" class="btn" cx="150" cy="70" r="3.6"/>
+    <circle class="btn alt" cx="150" cy="96" r="3.4"/><circle class="btn" cx="150" cy="124" r="3.4"/>
+    <circle class="btn alt" cx="150" cy="152" r="3.4"/><circle class="btn" cx="150" cy="180" r="3.4"/>
+    <circle class="btn alt" cx="150" cy="208" r="3.4"/><circle class="btn" cx="150" cy="236" r="3.4"/>
+  </g>
+  <g id="back"><path class="detail" d="M96 84 Q150 96 204 84"/><path class="detail" d="M134 52 Q150 60 166 52"/></g>
+</g>
+<g id="strip">
+  <rect class="fab" x="116" y="48" width="68" height="98" rx="6"/>
+  <path class="fab" d="M128 46 L150 64 L138 80 L120 54 Z"/><path class="fab" d="M172 46 L150 64 L162 80 L180 54 Z"/>
+  <g id="st-half">
+    <rect class="fab" x="116" y="146" width="68" height="80" rx="6"/>
+    <g id="st-tail"><rect class="fab" x="116" y="226" width="68" height="24" rx="6"/></g>
+  </g>
+</g>
+<line id="fold-left" class="guide" x1="118" y1="44" x2="118" y2="256"/>
+<line id="fold-right" class="guide" x1="182" y1="44" x2="182" y2="256"/>
+<line id="fold-tail" class="guide" x1="102" y1="226" x2="198" y2="226"/>
+<line id="fold-half" class="guide" x1="102" y1="146" x2="198" y2="146"/>
+<circle id="hot-collar-button" class="hot" cx="150" cy="70" r="16"/>
+</svg>

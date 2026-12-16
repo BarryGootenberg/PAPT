@@ -1,0 +1,278 @@
+{
+  "id": "home.fold-shirt",
+  "branch": "home",
+  "tier": 1,
+  "title": "Fold a Shirt",
+  "tagline": "Drawer-ready in 20 seconds, zero wrinkles",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "closet-shelf",
+    "name": "Neat closet shelf"
+  },
+  "card": {
+    "name": "Fold Master",
+    "flavor": "Thirds, then up. Every time."
+  },
+  "irl_quest": {
+    "title": "Fold 5 shirts",
+    "do": "Fold 5 of your own T-shirts the quick way and put them in your drawer."
+  },
+  "speedrun": {
+    "label": "Fold one T-shirt",
+    "par_seconds": 20
+  },
+  "variants": [
+    {
+      "id": "t-shirt",
+      "star": 1,
+      "title": "T-Shirt Quick Fold",
+      "band": "1-2",
+      "scene": "shirt-tee.svg",
+      "steps": [
+        {
+          "state": [
+            "wrinkly"
+          ],
+          "show": "Face-down on a flat surface. Smooth it out.",
+          "say": "Lay the shirt face down on your bed or a table, and smooth out the wrinkles with your hands.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-wrinkles",
+            "prompt": "Tap the shirt to smooth it flat"
+          }
+        },
+        {
+          "state": [
+            "flat"
+          ],
+          "show": "Left third in. Sleeve comes along.",
+          "say": "Fold the left side in toward the middle. The sleeve folds in with it.",
+          "interact": {
+            "type": "fold",
+            "line": "#fold-left",
+            "dir": "right",
+            "min": 50,
+            "prompt": "Drag the left side to the right",
+            "done": [
+              "flat",
+              "folded-left"
+            ]
+          }
+        },
+        {
+          "state": [
+            "flat",
+            "folded-left"
+          ],
+          "show": "Right third in to match.",
+          "say": "Now do the same on the right, so you get a long, neat rectangle.",
+          "interact": {
+            "type": "fold",
+            "line": "#fold-right",
+            "dir": "left",
+            "min": 50,
+            "prompt": "Drag the right side to the left",
+            "done": [
+              "flat",
+              "folded-left",
+              "folded-right"
+            ]
+          }
+        },
+        {
+          "state": [
+            "stacked"
+          ],
+          "show": "Bottom hem up to the collar.",
+          "say": "Grab the bottom edge and bring it straight up to meet the collar.",
+          "interact": {
+            "type": "fold",
+            "line": "#fold-bottom",
+            "dir": "up",
+            "min": 60,
+            "prompt": "Drag the bottom up",
+            "done": [
+              "stacked",
+              "folded-bottom"
+            ]
+          }
+        },
+        {
+          "state": [
+            "stacked",
+            "folded-bottom"
+          ],
+          "show": "Flip it, stack it. Done.",
+          "say": "Flip it over so the front shows, and stack it in your drawer. That's it.",
+          "interact": {
+            "type": "order",
+            "prompt": "Put the moves in order",
+            "items": [
+              "Left side in",
+              "Lay it face-down",
+              "Bottom up to the collar",
+              "Right side in"
+            ],
+            "answer": [
+              "Lay it face-down",
+              "Left side in",
+              "Right side in",
+              "Bottom up to the collar"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "button-down",
+      "star": 2,
+      "title": "Button-Down Shirt",
+      "band": "3-5",
+      "scene": "shirt-button.svg",
+      "steps": [
+        {
+          "state": [
+            "unbuttoned"
+          ],
+          "show": "Collar button + every other button.",
+          "say": "First, button the top collar button and every second button down the front. That keeps the collar sharp.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-collar-button",
+            "prompt": "Tap the collar button to fasten it",
+            "done": [
+              "buttoned"
+            ]
+          }
+        },
+        {
+          "state": [
+            "buttoned"
+          ],
+          "show": "Which side faces up?",
+          "say": "Before you fold, the shirt needs to face the right way.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Which way should it lie before you fold?",
+            "options": [
+              "Face-down, buttons on the table",
+              "Face-up, buttons showing"
+            ],
+            "answer": "Face-down, buttons on the table",
+            "why": "You fold the back, so the front stays smooth.",
+            "done": [
+              "face-down"
+            ]
+          }
+        },
+        {
+          "state": [
+            "face-down"
+          ],
+          "show": "Left side in, sleeve straight down.",
+          "say": "Fold the left side in about three inches from the collar, and lay the sleeve straight down along the fold.",
+          "interact": {
+            "type": "fold",
+            "line": "#fold-left",
+            "dir": "right",
+            "min": 50,
+            "prompt": "Drag the left side in",
+            "done": [
+              "face-down",
+              "folded-left"
+            ]
+          }
+        },
+        {
+          "state": [
+            "face-down",
+            "folded-left"
+          ],
+          "show": "Right side the same way.",
+          "say": "Same on the right. Sleeve straight down, edges lined up.",
+          "interact": {
+            "type": "fold",
+            "line": "#fold-right",
+            "dir": "left",
+            "min": 50,
+            "prompt": "Drag the right side in",
+            "done": [
+              "face-down",
+              "folded-left",
+              "folded-right"
+            ]
+          }
+        },
+        {
+          "state": [
+            "stacked"
+          ],
+          "show": "Tuck the tail up a few inches.",
+          "say": "Fold the bottom tail up a few inches first. It makes the final fold flat.",
+          "interact": {
+            "type": "fold",
+            "line": "#fold-tail",
+            "dir": "up",
+            "min": 30,
+            "prompt": "Drag the tail up",
+            "done": [
+              "stacked",
+              "tail"
+            ]
+          }
+        },
+        {
+          "state": [
+            "stacked",
+            "tail"
+          ],
+          "show": "Now up again, right behind the collar.",
+          "say": "Fold the rest up one more time so it rests just behind the collar.",
+          "interact": {
+            "type": "fold",
+            "line": "#fold-half",
+            "dir": "up",
+            "min": 50,
+            "prompt": "Drag it up to the collar",
+            "done": [
+              "stacked",
+              "tail",
+              "half"
+            ]
+          }
+        },
+        {
+          "state": [
+            "stacked",
+            "tail",
+            "half"
+          ],
+          "show": "Flip it over carefully.",
+          "say": "Turn it over gently. You should see a crisp collar sitting on top.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Flipped right-side up, what should you see?",
+            "options": [
+              "The collar on top, standing up",
+              "A pile of sleeves",
+              "The buttons on the bottom"
+            ],
+            "answer": "The collar on top, standing up",
+            "why": "That's why you buttoned it first."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -32,6 +32,7 @@ import * as AU from './auth.js';     // Sign-in: student PINs, parent master pas
 import * as G from './guests.js';     // Guest passes: single-claim invite links with a clock and a call cap (D1 binding MDB)
 import * as ACT from './activity.js';  // Parent Center: last sign-in, session lengths, one report card per session (D1 binding MDB)
 import * as H from './health.js';     // Weekly Health + Power + profile frames/crown/badges (D1 binding MDB)
+import * as HO from './hideout.js';   // The Hideout: life skills + Earned Break (D1 binding MDB). No XP/Power/Health.
 import * as M from './mastery.js';     // Mistake-to-Mastery: mistake log + Skill Rematch (D1 binding MDB)     // Curated K-12 library (OpenStax, ScienceQA, GSM8K, FineWeb-Edu), standards tree, live Wikipedia summaries // Dictionary + big encyclopedia (D1 binding KB, R2 binding ENC), loaded by scripts/ingest_knowledge.py
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
@@ -1885,6 +1886,8 @@ async function buildReport(env, endDay) {
   }
   // Weekly Health (relay/health.js): repeat mistakes, the skills that cost the most, heals and pattern flags.
   if (env.MDB) L.push(...(await H.reportLines(env.MDB, M.studentId(env), f.week).catch(() => [])));
+  // The Hideout (life skills, just for fun): kept apart from the school numbers above.
+  if (env.MDB) L.push(...(await HO.reportLines(env.MDB, M.studentId(env), f.week).catch(() => [])));
   if (f.clicked.length) L.push('', '## What clicked for him', ...f.clicked.map(x => '- ' + x));
   L.push('', '## Dinner-table questions', ...prompts.map(x => '- ' + x));
   if (f.summaries.length) L.push('', '## Session notes', ...f.summaries.map(x => '- ' + x));
@@ -1978,6 +1981,8 @@ async function dispatch(request, env, path, ip, cors, session) {
   let out;
   if (path === '/ping' && request.method === 'GET') out = { ok: true, data: dataOn(env), limits: Boolean(env.KV), model: env.MODEL || DEFAULT_MODEL, tts: Boolean(env.GOOGLE_TTS_KEY && env.TTS && env.KV), library: Boolean(env.KB && env.ENC), k12: Boolean(env.K12 && env.KR2), grade: K12.studentGrade(env), mastery: M.available(env), profile: env.PROFILE ? PF.publicView(env.PROFILE) : null, children: env.PROFILE_COUNT || 0, guest: Boolean(env.GUEST) };
   else if (path === '/me' && request.method === 'GET') out = { role: session ? (session.r === 'p' ? 'parent' : session.r === 'g' ? 'guest' : 'student') : null, profile: env.PROFILE ? PF.publicView(env.PROFILE) : null };
+  else if (path.startsWith('/hideout/')) out = await routeHideout(request, env, path);
+  else if (path === '/parent/hideout' && (request.method === 'GET' || request.method === 'POST')) { await checkParent(request, env, ip); if (!env.MDB) throw new Fail(400, 'PARENT: the Hideout needs the MDB D1 binding.'); out = await HO.parentRoute(env.MDB, request.method, request.method === 'POST' ? (await readJson(request)) || {} : null, env.KV ? PF.active(await PF.load(env)) : [{ id: 'main', name: 'Student' }]); }
   else if (path === '/profile/card' && request.method === 'GET') out = env.MDB ? await H.card(env.MDB, M.studentId(env), floridaDay()) : { available: false };
   else if (path === '/profile/loadout' && request.method === 'POST') out = env.MDB && !env.PARENT_TRY ? await H.saveLoadout(env.MDB, M.studentId(env), (await readJson(request)) || {}) : { ok: false, sandbox: true };
   else if (path === '/me/interests' && request.method === 'PUT') out = await routeMyInterests(request, env);
@@ -2060,7 +2065,27 @@ async function guestFetch(request, env, path, cors, token) {
   return res;
 }
 
-const PARENT_TRY_ROUTES = new Set(['/profile/loadout', '/chat', '/wrapup', '/xp', '/arena', '/mastery/active', '/mastery/start', '/mastery/answer', '/mastery/skip', '/atlas/check']);
+// ---------------------------------------------------------------- The Hideout (relay/hideout.js)
+// Which student calls count as real work for the Earned Break. The Hideout's own heartbeat comes as /activity?h=1.
+const NOT_WORK = /^\/(hideout|parent|profiles?|me|ping|signin|signout|guest|sounds|tts)(\/|$)/;
+function countsAsWork(path, url) {
+  if (NOT_WORK.test(path) || path === '/activity/end') return false;
+  if (path === '/activity') { try { return new URL(url).searchParams.get('h') !== '1'; } catch (e) { return true; } }
+  return true;
+}
+async function routeHideout(request, env, path) {
+  if (!env.MDB) return { available: false, sandbox: Boolean(env.PARENT_TRY) };   // parent try-out: the app runs it locally, nothing saved
+  const sid = M.studentId(env), b = request.method === 'POST' ? (await readJson(request).catch(() => null)) || {} : {};
+  if (path === '/hideout/state' && request.method === 'GET') return HO.view(env.MDB, sid);
+  if (request.method !== 'POST') throw new Fail(404, 'Not found.');
+  if (path === '/hideout/break') return { status: await HO.startBreak(env.MDB, sid) };
+  if (path === '/hideout/learn') return HO.learn(env.MDB, sid, b.skill, b.variant);
+  if (path === '/hideout/quest') return HO.askQuest(env.MDB, sid, b.skill, b.title);
+  if (path === '/hideout/speedrun') return HO.speedrun(env.MDB, sid, b.skill, b.ms);
+  throw new Fail(404, 'Not found.');
+}
+
+const PARENT_TRY_ROUTES = new Set(['/hideout/state', '/hideout/break', '/hideout/learn', '/hideout/quest', '/hideout/speedrun', '/profile/loadout', '/chat', '/wrapup', '/xp', '/arena', '/mastery/active', '/mastery/start', '/mastery/answer', '/mastery/skip', '/atlas/check']);
 const SESSION_CRON = '*/15 * * * *';
 
 export default {
@@ -2127,11 +2152,17 @@ export default {
       if (pid && path !== '/activity/end') {          // any use by a signed-in student keeps their session open
         const p = ACT.touch(env.MDB, pid).catch(e => console.error('activity', e && e.message));
         if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(p); else await p;
+        // Earned Break: real work (not the Hideout, sign-in or parent screens) counts toward the next break.
+        if (countsAsWork(path, request.url) && res.status < 400) {
+          const w = HO.credit(env.MDB, pid).catch(e => console.error('hideout credit', e && e.message));
+          if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(w); else await w;
+        }
       }
       return res;
     } catch (e) {
       if (e instanceof AU.AuthError) return json(Object.assign({ error: e.message }, e.extra), e.status, cors);
       // Guest answers carry a fixed code the app acts on (guest_expired locks the screen); parent form mistakes carry the words.
+      if (e instanceof HO.HideoutError) return json({ error: e.message, code: e.code }, e.status, cors);
       if (e instanceof G.GuestError) return json(Object.assign(/^(guest_|invite_)/.test(e.code) ? { error: e.code, message: e.message } : { error: e.message, code: e.code }, e.extra), e.status, cors);
       if (e && e.guest) return json({ error: e instanceof Fail ? e.message : 'Tutr hit a problem. Try again in a minute.' }, e instanceof Fail ? e.status : 500, cors);
       if (e instanceof Fail) {

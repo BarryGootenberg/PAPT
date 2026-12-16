@@ -44,7 +44,8 @@
         if (readG() || (readS() || {}).role !== 'student') return;
         const app = JSON.parse(root.localStorage.getItem('papt-app-v1') || '{}') || {};
         if (!app.relay || !app.code) return;
-        root.fetch(app.relay + '/activity', { method: 'POST', headers: { 'x-family-code': app.code, 'content-type': 'application/json' }, body: '{}' }).catch(() => {});
+        root.fetch(app.relay + (root.TUTR_HIDEOUT ? '/activity?h=1' : '/activity'), {   // ?h=1: Hideout time never counts as work (Earned Break)
+        method: 'POST', headers: { 'x-family-code': app.code, 'content-type': 'application/json' }, body: '{}' }).catch(() => {});
       } catch (e) { /* next minute */ }
     }, 60000);
   }

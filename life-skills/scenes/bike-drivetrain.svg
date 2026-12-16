@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" class="scene sc-bike" data-states="off shifted slack hooked seated spinning" role="img" aria-label="A bike's chain, front gear and back gears">
+<style>
+.sc-bike .metal{fill:none;stroke:var(--muted,#8fb0d3);stroke-width:3}
+.sc-bike .teeth{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:9;stroke-dasharray:4 4.4}
+.sc-bike .frame{fill:none;stroke:var(--accent,#2f9bff);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.sc-bike .chain{fill:none;stroke:var(--accent2,#31d0ff);stroke-width:5;stroke-dasharray:6 3;stroke-linecap:round;transition:opacity .4s}
+.sc-bike .hub{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:2}
+.sc-bike #ch-off,.sc-bike #ch-hooked,.sc-bike #ch-seated{opacity:0}
+.sc-bike.s-off #ch-off{opacity:1}
+.sc-bike.s-hooked #ch-hooked{opacity:1}
+.sc-bike.s-seated #ch-seated{opacity:1}
+.sc-bike #cog-small{stroke:var(--ink,#eaf4ff);transition:stroke .3s}
+.sc-bike.s-shifted #cog-small{stroke:var(--good,#2fe0b0);stroke-width:4}
+.sc-bike #shift-lever{transform-box:fill-box;transform-origin:20% 50%;transition:transform .4s}
+.sc-bike.s-shifted #shift-lever{transform:rotate(-28deg)}
+.sc-bike #derailleur{transform-box:view-box;transform-origin:262px 142px;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.sc-bike.s-slack #derailleur{transform:rotate(22deg)}
+.sc-bike #crank{transform-box:view-box;transform-origin:96px 122px}
+.sc-bike.s-spinning #crank{animation:sc-bike-spin 1.4s cubic-bezier(.4,0,.3,1) 1}
+.sc-bike.s-spinning #ring-teeth{animation:sc-bike-spin 1.4s cubic-bezier(.4,0,.3,1) 1;transform-box:view-box;transform-origin:96px 122px}
+.sc-bike.s-seated #ch-seated{stroke-dashoffset:0;animation:sc-bike-run 1.4s linear 1}
+@keyframes sc-bike-spin{to{transform:rotate(360deg)}}
+@keyframes sc-bike-run{to{stroke-dashoffset:-54}}
+.sc-bike .lbl{font:600 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}
+</style>
+<path class="frame" d="M96 122 L190 40 M96 122 L262 116 M190 40 L262 116"/>
+<g id="shifter"><rect class="hub" x="270" y="16" width="56" height="22" rx="11"/><rect id="shift-lever" x="282" y="23" width="30" height="8" rx="4" fill="var(--good,#2fe0b0)"/><text class="lbl" x="272" y="52">shifter</text></g>
+<g id="rear">
+  <circle class="metal" cx="262" cy="116" r="28"/><circle class="metal" cx="262" cy="116" r="23"/>
+  <circle id="cog-small" class="teeth" cx="262" cy="116" r="17" style="stroke-width:7"/>
+  <circle class="hub" cx="262" cy="116" r="6"/>
+</g>
+<g id="ring">
+  <circle class="metal" cx="96" cy="122" r="44"/>
+  <circle id="ring-teeth" class="teeth" cx="96" cy="122" r="49"/>
+  <circle class="hub" cx="96" cy="122" r="10"/>
+</g>
+<g id="crank"><line x1="96" y1="122" x2="96" y2="186" stroke="var(--ink,#eaf4ff)" stroke-width="8" stroke-linecap="round"/><rect class="hub" x="78" y="182" width="36" height="12" rx="4"/></g>
+<g id="derailleur">
+  <path d="M262 142 L250 168 L258 198" fill="none" stroke="var(--muted,#8fb0d3)" stroke-width="6" stroke-linecap="round"/>
+  <circle class="hub" cx="250" cy="168" r="7"/><circle class="hub" cx="258" cy="198" r="7"/>
+</g>
+<path id="ch-off" class="chain" d="M262 99 L150 78 Q120 76 104 98 Q60 170 120 196 Q190 214 258 205 L250 175"/>
+<path id="ch-hooked" class="chain" d="M262 99 L160 84 Q140 82 120 96 M58 150 Q66 172 96 171 L258 205 L250 175"/>
+<path id="ch-seated" class="chain" d="M262 99 L96 73 A49 49 0 0 0 96 171 L258 205 L250 175 L262 133"/>
+<circle id="hot-derailleur" class="hot" cx="254" cy="180" r="26"/>
+<circle id="hot-chainring" class="hot" cx="96" cy="122" r="56"/>
+<rect id="hot-pedal" class="hot" x="66" y="172" width="60" height="32" rx="10"/>
+<text class="lbl" x="218" y="226">derailleur</text><text class="lbl" x="58" y="62">chainring</text>
+</svg>

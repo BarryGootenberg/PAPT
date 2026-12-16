@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" class="scene sc-tee" data-states="wrinkly flat folded-left folded-right stacked folded-bottom" role="img" aria-label="A T-shirt lying flat">
+<style>
+.sc-tee .fab{fill:var(--accent2,#31d0ff);stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linejoin:round;transition:fill .3s .35s}
+.sc-tee .flap{transform-box:view-box;transition:transform .75s cubic-bezier(.55,0,.25,1)}
+.sc-tee #flap-left{transform-origin:120px 0}
+.sc-tee #flap-right{transform-origin:180px 0}
+.sc-tee.s-folded-left #flap-left{transform:scaleX(-.7)}
+.sc-tee.s-folded-right #flap-right{transform:scaleX(-.7)}
+.sc-tee.s-folded-left #flap-left .fab,.sc-tee.s-folded-right #flap-right .fab{fill:var(--accent,#2f9bff)}
+.sc-tee .detail{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2;stroke-linecap:round;opacity:.55}
+.sc-tee #wrinkles{opacity:0;transition:opacity .4s}
+.sc-tee.s-wrinkly #wrinkles{opacity:.9}
+.sc-tee #strip{display:none}
+.sc-tee.s-stacked #assembly{display:none}
+.sc-tee.s-stacked #strip{display:inline}
+.sc-tee #strip-bottom{transform-box:view-box;transform-origin:0 150px;transition:transform .75s cubic-bezier(.55,0,.25,1)}
+.sc-tee.s-folded-bottom #strip-bottom{transform:scaleY(-1)}
+.sc-tee.s-folded-bottom #strip-bottom .fab{fill:var(--accent,#2f9bff)}
+.sc-tee .table{fill:color-mix(in srgb,var(--panel2,#11284a) 70%,transparent);stroke:var(--line,#1f4f86);stroke-width:1.5}
+</style>
+<defs>
+  <path id="tee-path" d="M130 52 Q150 72 170 52 L212 62 L262 94 L246 130 L210 114 L210 240 L90 240 L90 114 L54 130 L38 94 L88 62 Z"/>
+  <clipPath id="tee-cl-left"><rect x="0" y="0" width="120" height="260"/></clipPath>
+  <clipPath id="tee-cl-mid"><rect x="120" y="0" width="60" height="260"/></clipPath>
+  <clipPath id="tee-cl-right"><rect x="180" y="0" width="120" height="260"/></clipPath>
+</defs>
+<rect class="table" x="16" y="30" width="268" height="222" rx="16"/>
+<g id="assembly">
+  <g id="mid" clip-path="url(#tee-cl-mid)"><use href="#tee-path" class="fab"/></g>
+  <g id="flap-left" class="flap"><g clip-path="url(#tee-cl-left)"><use href="#tee-path" class="fab"/></g></g>
+  <g id="flap-right" class="flap"><g clip-path="url(#tee-cl-right)"><use href="#tee-path" class="fab"/></g></g>
+  <path class="detail" d="M134 56 Q150 74 166 56"/>
+  <g id="wrinkles" class="detail">
+    <path d="M100 150 q12 -8 24 0 t24 0"/><path d="M150 190 q10 -7 20 0 t20 0"/><path d="M112 210 q8 -6 16 0"/><path d="M60 104 q8 -5 16 2"/><path d="M226 104 q8 -6 16 0"/>
+  </g>
+</g>
+<g id="strip">
+  <rect class="fab" x="118" y="52" width="64" height="98" rx="6"/>
+  <path class="detail" d="M134 56 Q150 74 166 56"/>
+  <g id="strip-bottom"><rect class="fab" x="118" y="150" width="64" height="90" rx="6"/><line class="detail" x1="124" y1="232" x2="176" y2="232"/></g>
+</g>
+<line id="fold-left" class="guide" x1="120" y1="50" x2="120" y2="246"/>
+<line id="fold-right" class="guide" x1="180" y1="50" x2="180" y2="246"/>
+<line id="fold-bottom" class="guide" x1="104" y1="150" x2="196" y2="150"/>
+<rect id="hot-wrinkles" class="hot" x="88" y="70" width="124" height="170" rx="10"/>
+</svg>

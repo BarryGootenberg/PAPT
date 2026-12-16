@@ -1,0 +1,146 @@
+{
+  "id": "fixer.bike-chain",
+  "branch": "fixer",
+  "tier": 1,
+  "title": "Fix a Dropped Chain",
+  "tagline": "Chain fell off? Back riding in 60 seconds",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Keep fingers out of the gears while the pedals turn.",
+    "Chain grease is messy. Wash your hands after."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "bike-stand",
+    "name": "Bike repair stand"
+  },
+  "card": {
+    "name": "Chain Whisperer",
+    "flavor": "Slack first. Then let the pedals do it."
+  },
+  "irl_quest": {
+    "title": "Bike check",
+    "do": "With a parent, spin your bike's pedals backward and check the chain sits on every tooth."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "main",
+      "star": 1,
+      "title": "Re-seat the Chain",
+      "band": "3-5",
+      "scene": "bike-drivetrain.svg",
+      "steps": [
+        {
+          "state": [
+            "off"
+          ],
+          "show": "Chain off. Pick your first move.",
+          "say": "Your chain slipped off the front gear. Don't force it. There's a trick.",
+          "interact": {
+            "type": "tool",
+            "prompt": "What do you do first?",
+            "options": [
+              "Shift to the smallest back gear",
+              "Pedal hard to force it on",
+              "Pull it with pliers"
+            ],
+            "answer": "Shift to the smallest back gear",
+            "why": "The smallest back gear gives the chain the most slack. No gears? Skip this step.",
+            "done": [
+              "off",
+              "shifted"
+            ]
+          }
+        },
+        {
+          "state": [
+            "off",
+            "shifted"
+          ],
+          "show": "Push the derailleur arm forward.",
+          "say": "Push the lower arm of the back derailleur toward the front of the bike. That makes the chain loose.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-derailleur",
+            "prompt": "Tap the derailleur to push it forward",
+            "done": [
+              "off",
+              "shifted",
+              "slack"
+            ]
+          }
+        },
+        {
+          "state": [
+            "off",
+            "shifted",
+            "slack"
+          ],
+          "show": "Hook the chain onto the front teeth.",
+          "say": "Lay the chain on the bottom teeth of the front gear, then drape it over the top teeth.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-chainring",
+            "prompt": "Tap the front gear to hook the chain on",
+            "done": [
+              "shifted",
+              "slack",
+              "hooked"
+            ]
+          }
+        },
+        {
+          "state": [
+            "shifted",
+            "hooked"
+          ],
+          "show": "Lift the back wheel, pedal forward slowly.",
+          "say": "Lift the back wheel a little and turn the pedal forward slowly. The chain pulls itself into place.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-pedal",
+            "prompt": "Tap the pedal to turn it",
+            "done": [
+              "shifted",
+              "seated",
+              "spinning"
+            ]
+          }
+        },
+        {
+          "state": [
+            "seated"
+          ],
+          "show": "Seated. Remember the order.",
+          "say": "Listen for a smooth spin with no clicking. You fixed it.",
+          "interact": {
+            "type": "order",
+            "prompt": "Put the fix in order",
+            "items": [
+              "Pedal forward slowly",
+              "Hook the chain on the front teeth",
+              "Shift to the smallest back gear",
+              "Push the derailleur forward"
+            ],
+            "answer": [
+              "Shift to the smallest back gear",
+              "Push the derailleur forward",
+              "Hook the chain on the front teeth",
+              "Pedal forward slowly"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

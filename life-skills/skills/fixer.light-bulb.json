@@ -1,0 +1,229 @@
+{
+  "id": "fixer.light-bulb",
+  "branch": "fixer",
+  "tier": 2,
+  "title": "Change a Light Bulb",
+  "tagline": "Power off, cool down, lefty-loosey. Easy.",
+  "hazards": [
+    "electric",
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Never touch a bulb that was just on.",
+    "Pull the plug, never the cord."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "neon-lamp",
+    "name": "Neon desk lamp"
+  },
+  "card": {
+    "name": "Bright Idea",
+    "flavor": "Off. Cool. Lefty-loosey."
+  },
+  "irl_quest": {
+    "title": "Swap a bulb",
+    "do": "With a parent nearby, swap one burned-out bulb at home with the lamp unplugged."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "main",
+      "star": 1,
+      "title": "Lamp Bulb Swap",
+      "band": "6-8",
+      "scene": "lamp.svg",
+      "steps": [
+        {
+          "state": [
+            "on",
+            "hot"
+          ],
+          "show": "The bulb is flickering. First move?",
+          "say": "Your lamp bulb keeps flickering. Time for a new one. But first things first.",
+          "interact": {
+            "type": "tool",
+            "prompt": "What do you do first?",
+            "options": [
+              "Turn it off and unplug it",
+              "Grab the bulb and twist",
+              "Wrap it in a wet towel"
+            ],
+            "answer": "Turn it off and unplug it",
+            "why": "No power, no shock. Water and electricity never mix.",
+            "done": [
+              "on",
+              "hot"
+            ]
+          }
+        },
+        {
+          "state": [
+            "on",
+            "hot"
+          ],
+          "show": "Click the switch OFF.",
+          "say": "Click the lamp switch off.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-switch",
+            "prompt": "Tap the switch",
+            "done": [
+              "off",
+              "hot"
+            ]
+          }
+        },
+        {
+          "state": [
+            "off",
+            "hot"
+          ],
+          "show": "Unplug it. Pull the plug, not the cord.",
+          "say": "Now unplug it from the wall. Hold the plug itself, never yank the cord.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-plug",
+            "prompt": "Tap the plug to pull it out",
+            "done": [
+              "off",
+              "unplugged",
+              "hot"
+            ]
+          }
+        },
+        {
+          "state": [
+            "off",
+            "unplugged",
+            "hot"
+          ],
+          "show": "How long before you touch it?",
+          "say": "Bulbs get really hot. Give it time.",
+          "interact": {
+            "type": "pick",
+            "prompt": "When is it safe to touch the bulb?",
+            "options": [
+              "Right away",
+              "After about 5 minutes, when it's cool",
+              "Never touch bulbs"
+            ],
+            "answer": "After about 5 minutes, when it's cool",
+            "why": "A bulb that was just on can burn your fingers.",
+            "done": [
+              "off",
+              "unplugged",
+              "cool"
+            ]
+          }
+        },
+        {
+          "state": [
+            "off",
+            "unplugged",
+            "cool"
+          ],
+          "show": "Lefty-loosey: turn it counter-clockwise.",
+          "say": "Hold the glass gently and turn it to the left until it comes out.",
+          "interact": {
+            "type": "fold",
+            "line": "#turn-out",
+            "dir": "left",
+            "min": 40,
+            "prompt": "Drag left to unscrew",
+            "done": [
+              "off",
+              "unplugged",
+              "cool",
+              "out",
+              "label"
+            ]
+          }
+        },
+        {
+          "state": [
+            "off",
+            "unplugged",
+            "cool",
+            "out",
+            "label"
+          ],
+          "show": "Read the sticker: MAX 60W.",
+          "say": "Check the sticker near the socket. It tells you the biggest bulb this lamp can take.",
+          "interact": {
+            "type": "tool",
+            "prompt": "Which bulb do you put in?",
+            "options": [
+              "LED 9W (60W equivalent)",
+              "100W bulb",
+              "Any bulb that fits"
+            ],
+            "answer": "LED 9W (60W equivalent)",
+            "why": "It uses only 9 watts, well under the 60W max, and gives the same light.",
+            "done": [
+              "off",
+              "unplugged",
+              "cool",
+              "out",
+              "new-in"
+            ]
+          }
+        },
+        {
+          "state": [
+            "off",
+            "unplugged",
+            "cool",
+            "out",
+            "new-in"
+          ],
+          "show": "Righty-tighty until snug. Don't force it.",
+          "say": "Turn the new bulb to the right until it's snug. Stop when it's firm.",
+          "interact": {
+            "type": "fold",
+            "line": "#turn-in",
+            "dir": "right",
+            "min": 40,
+            "prompt": "Drag right to screw it in",
+            "done": [
+              "off",
+              "unplugged",
+              "cool",
+              "out",
+              "tight"
+            ]
+          }
+        },
+        {
+          "state": [
+            "off",
+            "unplugged",
+            "out",
+            "tight"
+          ],
+          "show": "Plug in. Switch on.",
+          "say": "Plug it back in and switch it on. Let there be light.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-plug",
+            "prompt": "Tap the plug to plug it in",
+            "done": [
+              "on",
+              "out",
+              "tight"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

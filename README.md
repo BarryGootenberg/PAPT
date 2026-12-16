@@ -52,6 +52,10 @@ API keys, the family code, GitHub tokens, the student's profile, homework photos
 - Opened on a family device, the family's own sign-in is put aside and comes back with "Back to my Tutr" when the pass ends.
 - Rows are deleted 7 days after a pass ends (weekly cron, and each time the parent opens the list).
 
+## The Hideout (life skills + Earned Break)
+
+`hideout.html` + `hideout-engine.js` + `relay/hideout.js` (D1 `papt-mastery`, binding `MDB`, tables made on first use). A loft that fills up as kids learn real-life skills. **No XP, Power or Health.** 20 minutes of real work (counted on the relay; idle and Hideout time never count) opens a 5-minute break; the Parent Center sets both and can turn on free play. Lessons are static files in `life-skills/` (one JSON per skill, one stateful SVG per object, six interaction types), so no AI runs while kids play. Real-world quests wait for the parent's ✅; resume text stays in the browser. Check new content with `node scripts/check-life-skills.mjs`. Spec: the project doc `tutr-hideout-life-skills-spec.md`.
+
 ## Skill Rematch (Mistake-to-Mastery, Phase 1)
 
 `relay/mastery.js` with D1 `papt-mastery` (binding `MDB`, tables made on first use; see `migrations/0001_mastery.sql`). The tutor logs real misses on his own work with a hidden `log_mistake` tool. Concept and procedure misses go to a skill queue; at 3 queued skills, or 2 at "Done for today", a **Skill Rematch** card appears on the home page. Each question is a fresh twin (library practice item first, otherwise written by the model with math answers computed by the relay). Answers never leave the relay; the relay checks them. A win is an FSRS review plus a bonus hit on the weekly Raid Boss. The parent screen has an audit of the latest twins and tags (👍/👎) and the tunable settings. If a D1 write fails, the event waits in KV and is written on the next request. Spec: the PAPT project doc `papt-mistake-to-mastery-spec.md`.

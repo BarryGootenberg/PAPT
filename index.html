@@ -156,6 +156,13 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .m-study-grid .tool b{display:block;font-size:15px;line-height:1.2}
 .m-study-grid .tool > span:nth-child(2) > span{display:block;margin-top:3px;font-size:12.5px;line-height:1.3;color:var(--muted)}
 .m-study-grid .tool > span:last-child{display:none}
+.ho-q{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ho-q>span{flex:1 1 220px}
+.ho-settings{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:10px}.ho-settings input[type=number]{width:80px}.ho-check{display:flex;gap:6px;align-items:center}
+.hideout-tool .ho-bar{display:block;width:100%;height:5px;margin-top:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 60%,transparent);overflow:hidden}
+.hideout-tool .ho-bar>i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ff2bd6,#00f0ff);transition:width .6s ease}
+.hideout-tool.ready{border-color:#00f0ff;box-shadow:0 0 0 1px #00f0ff,0 0 22px -4px #00f0ff}
+.hideout-tool.ready #hideoutSub{color:#00f0ff;font-weight:700}
+html[data-role="guest"] .hideout-tool{display:none}
 .m-study.flash{animation:studyFlash 1.2s ease-out}
 @keyframes studyFlash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent);border-radius:16px}100%{box-shadow:0 0 0 18px transparent}}
 .arena{display:none}
@@ -732,6 +739,19 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
     <div id="act-list" style="display:flex;flex-direction:column;gap:12px"></div>
     <p class="error" id="act-error" role="alert"></p>
   </div>
+  <div class="card" id="hideoutCard" hidden>
+    <h2>The Hideout (life skills)</h2>
+    <p class="muted">Real-life skills on an earned break: 20 minutes of real work opens a short Hideout break. No XP, no Power, no Health: it's just for fun and real life. When a child taps "I did it" on a real-world quest, it waits here for your ✅.</p>
+    <div id="ho-pending" class="ho-pending"></div>
+    <div id="ho-kids" class="ho-kids"></div>
+    <form id="ho-settings" class="ho-settings" autocomplete="off">
+      <label>Work minutes for a break <input type="number" id="ho-work" min="5" max="120" step="5"></label>
+      <label>Break length (minutes) <input type="number" id="ho-break" min="1" max="30"></label>
+      <label class="ho-check"><input type="checkbox" id="ho-free"> Open any time (free play, e.g. weekends)</label>
+      <button class="ghost" type="submit">Save</button>
+    </form>
+    <p class="error" id="ho-error" role="alert"></p>
+  </div>
   <div class="card" id="reportCard" hidden>
     <h2><span data-tx>Parent inbox and weekly report</span> <span class="badge" id="r-badge" hidden></span></h2>
     <p class="muted" data-tx>Your inbox collects a daily Progress card (right and wrong answers, how he is improving, and whether the teaching is working), safety flags, problems with the tutor, skills he masters and streaks. Opened messages move to the Archive, and nothing is ever deleted. The weekly report (wins, what is still training, dinner-table questions) is made every Sunday evening from his saved progress, never from chat transcripts. Both are locked with the parent password you set in the relay. It is not saved on this device: you type it each time.</p>
@@ -900,6 +920,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
     <section class="m-study" id="mStudy" aria-labelledby="mStudyTitle">
       <h2 id="mStudyTitle"><span aria-hidden="true">🧰</span> <span data-i18n="arena.tab.study">Study Tools</span></h2>
       <div class="m-study-grid">
+      <a class="tool hideout-tool" href="hideout.html" id="hideoutTool" title="Life skills on your earned break" data-tx-attr="title"><span class="ic">🛋️</span><span><b data-tx>The Hideout</b><span id="hideoutSub" data-tx>Life skills on your earned break</span><i class="ho-bar" aria-hidden="true"><i id="hideoutBar"></i></i></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic">📚</span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic">🌍</span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic">📖</span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
@@ -1760,7 +1781,22 @@ function useAskDraft() {
 // ---------------------------------------------------------------- Skill Rematch (relay/mastery.js)
 // Skills he missed come back as fresh twin questions. The relay keeps the answers and checks them; the app never has them.
 let rm = null, rmAt = 0, rmPick = null;
+// ---------------------------------------------------------------- The Hideout (relay/hideout.js): Earned Break progress
+// Shown only here on the home screen (never during a problem). 20 minutes of real work opens a 5-minute break.
+async function loadHideout() {
+  const card = $('hideoutTool'); if (!card || document.documentElement.dataset.role === 'guest') return;
+  try {
+    const out = await api('/hideout/state');
+    const st = out && out.status;
+    if (!st) { $('hideoutBar').style.width = '100%'; return; }   // parent try-out: open as a sandbox
+    const pct = st.open ? 100 : Math.round(st.work_ms / st.need_ms * 100);
+    $('hideoutBar').style.width = pct + '%';
+    card.classList.toggle('ready', st.ready || st.on_break);
+    $('hideoutSub').textContent = st.on_break ? tx('On your break, jump back in') : st.ready ? tx('Break ready! 🔓 {m} minutes', { m: st.break_min }) : st.free_play ? tx('Open any time') : tx('{a} / {b} min of work to your next break', { a: Math.floor(st.work_ms / 60000), b: st.work_min });
+  } catch (e) { /* the card keeps its default line */ }
+}
 async function loadRematch() {
+  loadHideout();
   if (!server.mastery) { $('rematchCard').hidden = true; return; }
   loadMe();
   try {
@@ -2842,7 +2878,35 @@ function paintActivity(a) {
   }
   if (!a.kids.length) box.innerHTML = '<p class="muted">No children yet. Add one under Children.</p>';
 }
+// ---------------------------------------------------------------- The Hideout: quests to confirm + Earned Break settings
+function paintHideout(h) {
+  $('hideoutCard').hidden = false;
+  const pend = $('ho-pending'); pend.textContent = '';
+  if (!h.pending.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'No quests waiting.'; pend.append(p); }
+  for (const q of h.pending) {
+    const row = document.createElement('div'); row.className = 'ho-q';
+    const t = document.createElement('span'); t.innerHTML = '<b>' + esc(q.name) + '</b> did: ' + esc(q.title) + ' <small class="muted">(' + new Date(q.asked_at).toLocaleString() + ')</small>';
+    const yes = document.createElement('button'); yes.type = 'button'; yes.className = 'cta'; yes.textContent = '✅ Confirm';
+    const no = document.createElement('button'); no.type = 'button'; no.className = 'ghost'; no.textContent = 'Not yet';
+    const act = okv => async () => { yes.disabled = no.disabled = true; try { paintHideout(await parentApi('/parent/hideout', 'POST', { action: 'decide', id: q.id, ok: okv })); } catch (e) { $('ho-error').textContent = e.message; yes.disabled = no.disabled = false; } };
+    yes.addEventListener('click', act(true)); no.addEventListener('click', act(false));
+    row.append(t, yes, no); pend.append(row);
+  }
+  $('ho-kids').innerHTML = h.kids.map(k => '<p class="muted">' + esc((k.avatar ? k.avatar + ' ' : '') + k.name) + ': ' + k.breaks_week + ' breaks, ' + k.learned_week + ' new skills and ' + k.quests_week + ' quests this week (' + k.learned_total + ' skills in all)</p>').join('');
+  $('ho-work').value = h.settings.work_min; $('ho-break').value = h.settings.break_min; $('ho-free').checked = h.settings.free_play;
+}
+async function loadHideoutParent() {
+  $('ho-error').textContent = '';
+  try { paintHideout(await parentApi('/parent/hideout')); }
+  catch (err) { if (err.status === 401) return; $('hideoutCard').hidden = false; $('ho-error').textContent = err.message; }
+}
+$('ho-settings').addEventListener('submit', async e => {
+  e.preventDefault(); $('ho-error').textContent = '';
+  try { paintHideout(await parentApi('/parent/hideout', 'POST', { action: 'settings', settings: { work_min: $('ho-work').value, break_min: $('ho-break').value, free_play: $('ho-free').checked } })); }
+  catch (err) { $('ho-error').textContent = err.message; }
+});
 async function loadActivity() {
+  loadHideoutParent();
   $('act-error').textContent = '';
   try {
     const a = await parentApi('/parent/activity');
