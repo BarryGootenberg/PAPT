@@ -1,13 +1,16 @@
 /*
  * PAPT — on-device speech-to-text for the chat composer.
  *
- * Privacy contract (do not loosen without a spec change):
+ * Privacy contract:
  *  - Web Speech API only. No getUserMedia, MediaRecorder, AudioContext,
  *    audio blobs, or any upload. Nothing here calls fetch/XHR/WebSocket/beacon.
- *  - recognition.processLocally = true. STRICT by default: if the browser
- *    can't promise on-device recognition, the mic stays hidden, because
- *    plain webkitSpeechRecognition streams audio to the browser vendor's cloud
- *    and CSP cannot stop that traffic.
+ *  - On-device first: recognition.processLocally = true whenever the browser can
+ *    do it. If its language pack is only "downloadable", the student's mic tap asks
+ *    the browser to install its own pack once (SR.install, still on-device).
+ *  - Fallback (decided by Oran, Dec 16 2026, after on-device failed on his son's
+ *    phone): where on-device isn't possible, the browser's regular speech service
+ *    is used, like the mic on any website (the browser vendor turns the clip into
+ *    text). Set config.allowCloudFallback = false to go back to on-device only.
  *  - Speech only fills the <textarea>. Never submits. Student reviews, then Send.
  *  - Host shell only: inside any iframe (Build Studio) this module is a no-op.
  *
@@ -43,7 +46,8 @@
       'stt.packMissing': "Offline voice pack for this language isn't installed on this device—please type instead.",
       'stt.micBlocked': 'Microphone permission is blocked in your browser.',
       'stt.errorFallback': 'Voice input stopped. You can edit or type your answer.',
-      'stt.langLabel': 'Voice language: {lang}'
+      'stt.langLabel': 'Voice language: {lang}',
+      'stt.installing': "Getting this language's voice pack (one time)…"
     },
     es: {
       'stt.micLabel': 'Hablar respuesta',
@@ -52,7 +56,8 @@
       'stt.packMissing': 'El paquete de voz sin conexión para este idioma no está instalado en este dispositivo; por favor escribe.',
       'stt.micBlocked': 'El permiso del micrófono está bloqueado en tu navegador.',
       'stt.errorFallback': 'La entrada de voz se detuvo. Puedes editar o escribir tu respuesta.',
-      'stt.langLabel': 'Idioma de voz: {lang}'
+      'stt.langLabel': 'Idioma de voz: {lang}',
+      'stt.installing': 'Descargando el paquete de voz de este idioma (solo una vez)…'
     },
     he: {
       'stt.micLabel': 'הקלטת תשובה',
@@ -61,13 +66,14 @@
       'stt.packMissing': 'חבילת הזיהוי הקולי הלא-מקוונת עבור שפה זו אינה מותקנת במכשיר — אנא הקלד.',
       'stt.micBlocked': 'הרשאת המיקרופון חסומה בדפדפן.',
       'stt.errorFallback': 'הקלט הקולי נעצר. ניתן לערוך או להקליד את התשובה.',
-      'stt.langLabel': 'שפת הקול: {lang}'
+      'stt.langLabel': 'שפת הקול: {lang}',
+      'stt.installing': 'מוריד את חבילת הקול של השפה הזאת (פעם אחת)…'
     }
   };
 
   var config = {
-    // Leave false. true would let browsers without processLocally stream audio to their vendor's cloud.
-    allowCloudFallback: false,
+    // true (Dec 16 2026): where on-device recognition isn't possible, use the browser's own speech service.
+    allowCloudFallback: true,
     noticeMs: 6000
   };
 
@@ -259,14 +265,20 @@
 
     function setListening(on) { listening = on; paint(); if (!on && !gotError) hush(); }
 
-    function checkPack(locale) {
-      // Chrome on-device API: 'available' | 'downloadable' | 'downloading' | 'unavailable'.
-      // We never call SR.install(): no downloads from here; the OS/browser owns pack installs.
-      if (!SR.available) return Promise.resolve(true);
+    // How to listen for this language: 'local' (on-device pack ready), 'install' (the browser offers its on-device pack),
+    // 'cloud' (the browser's regular speech service) or 'none'.
+    // Chrome on-device API: SR.available() -> 'available' | 'downloadable' | 'downloading' | 'unavailable'.
+    function plan(locale) {
+      var cloud = config.allowCloudFallback === true ? 'cloud' : 'none';
+      if (!canRunLocally()) return Promise.resolve(cloud);
+      if (!SR.available) return Promise.resolve('local');
       try {
-        return Promise.resolve(SR.available({ langs: [locale], processLocally: true }))
-          .then(function (s) { return s === 'available'; }, function () { return false; });
-      } catch (e) { return Promise.resolve(false); }
+        return Promise.resolve(SR.available({ langs: [locale], processLocally: true })).then(function (s) {
+          if (s === 'available') return 'local';
+          if ((s === 'downloadable' || s === 'downloading') && typeof SR.install === 'function') return 'install';
+          return cloud;
+        }, function () { return cloud; });
+      } catch (e) { return Promise.resolve(cloud); }
     }
 
     function start() {
@@ -275,18 +287,23 @@
       var locale = LOCALES[lang];
       gotError = false;
       mic.disabled = true;
-      checkPack(locale).then(function (ok) {
-        mic.disabled = false;
-        if (!ok) { say(tr('stt.packMissing'), 'warn'); return; }
-        begin(locale);
+      plan(locale).then(function (how) {
+        if (how === 'none') { mic.disabled = false; say(tr('stt.packMissing'), 'warn'); return; }
+        if (how !== 'install') { mic.disabled = false; begin(locale, how === 'local'); return; }
+        // One time per language: the browser downloads its own on-device pack, then listens. If that fails, fall back.
+        say(tr('stt.installing'), 'info');
+        var cloudOk = config.allowCloudFallback === true;
+        Promise.resolve(SR.install({ langs: [locale], processLocally: true })).then(function (done) {
+          mic.disabled = false; hush();
+          if (done) begin(locale, true); else if (cloudOk) begin(locale, false); else say(tr('stt.packMissing'), 'warn');
+        }, function () { mic.disabled = false; hush(); if (cloudOk) begin(locale, false); else say(tr('stt.packMissing'), 'warn'); });
       });
     }
 
-    function begin(locale) {
+    function begin(locale, onDevice) {
       var r;
       try { r = new SR(); } catch (e) { say(tr('stt.errorFallback'), 'warn'); return; }
-      var local = 'processLocally' in r;
-      if (local) r.processLocally = true;
+      if (onDevice && 'processLocally' in r) r.processLocally = true;
       else if (!config.allowCloudFallback) { say(tr('stt.packMissing'), 'warn'); return; }
 
       r.lang = locale;

@@ -120,4 +120,5 @@
   'stt.micBlocked': "El permiso del micrófono está bloqueado en tu navegador.",
   'stt.errorFallback': "La entrada de voz se detuvo. Puedes editar o escribir tu respuesta.",
   'stt.langLabel': "Idioma de voz: {lang}",
+  'stt.installing': 'Descargando el paquete de voz de este idioma (solo una vez)…',
 };

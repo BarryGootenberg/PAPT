@@ -22,16 +22,17 @@ class Local { constructor() { this.processLocally = false; } }
 
 // Privacy
 for (const bad of ['getUserMedia', 'MediaRecorder', 'AudioContext', 'createMediaStreamSource', 'fetch(', 'XMLHttpRequest',
-  'WebSocket', 'sendBeacon', 'EventSource', 'new Blob', 'FormData', '.install(', 'postMessage'])
+  'WebSocket', 'sendBeacon', 'EventSource', 'new Blob', 'FormData', 'postMessage'])
   ok(!CODE.includes(bad), 'stt.js never uses ' + bad);
 ok(/processLocally\s*=\s*true/.test(CODE), 'asks for on-device recognition');
-ok(/allowCloudFallback:\s*false/.test(CODE), 'cloud fallback is off by default');
+ok(/allowCloudFallback:\s*true/.test(CODE), 'falls back to the browser speech service where on-device is not possible (decided Dec 16 2026)');
+ok(/SR\.install\(\{ langs: \[locale\], processLocally: true \}\)/.test(CODE) && /if \(s === 'available'\) return 'local'/.test(CODE), 'on-device first; a downloadable pack is installed (still on-device) before falling back');
 ok(/interimResults\s*=\s*true/.test(CODE) && /continuous\s*=\s*false/.test(CODE), 'live interim text, stops after one utterance');
 ok(!/\.submit\(|requestSubmit|\.click\(\)/.test(CODE), 'never sends for the student');
 
 // Where the mic shows
 ok(load().isSupported() === false, 'no Web Speech (Firefox): mic hidden');
-ok(load({ window: { webkitSpeechRecognition: class {} } }).isSupported() === false, 'no on-device promise: mic hidden (strict)');
+ok(load({ window: { webkitSpeechRecognition: class {} } }).isSupported() === true, 'no on-device support (many phones): mic still shows, using the browser speech service');
 ok(load({ window: { SpeechRecognition: Local } }).isSupported() === true, 'on-device Chrome/Edge: mic shows');
 const framed = load({ framed: true, window: { SpeechRecognition: Local } });
 ok(framed.isSupported() === false && framed.attach({}) === null, 'does nothing inside an iframe (Build Studio)');
@@ -55,7 +56,7 @@ ok(joinText('The word is "', 'ילד', '"').value === 'The word is "ילד"', 'H
 ok(joinText('abc', '', 'def').value === 'abcdef', 'nothing said leaves the text alone');
 
 // Strings
-const need = ['stt.micLabel', 'stt.stopLabel', 'stt.listening', 'stt.packMissing', 'stt.micBlocked', 'stt.errorFallback', 'stt.langLabel'];
+const need = ['stt.micLabel', 'stt.stopLabel', 'stt.listening', 'stt.packMissing', 'stt.micBlocked', 'stt.errorFallback', 'stt.langLabel', 'stt.installing'];
 for (const l of ['en', 'es', 'he']) {
   ok(JSON.stringify(Object.keys(FALLBACK[l]).sort()) === JSON.stringify([...need].sort()), l + ' has every stt.* string');
   ok(need.every(k => JSON.stringify(FALLBACK[l][k].match(/\{\w+\}/g)) === JSON.stringify(FALLBACK.en[k].match(/\{\w+\}/g))), l + ' keeps the {placeholders}');

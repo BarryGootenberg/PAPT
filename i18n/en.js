@@ -130,4 +130,5 @@
   'stt.micBlocked': "Microphone permission is blocked in your browser.",
   'stt.errorFallback': "Voice input stopped. You can edit or type your answer.",
   'stt.langLabel': "Voice language: {lang}",
+  'stt.installing': "Getting this language's voice pack (one time)…",
 };
