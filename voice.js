@@ -268,6 +268,9 @@
   function liturgy(text) {
     let t = String(text || '').normalize('NFD')
       .replace(/\((?:בשבת|ביום טוב|בעשרה|בראש השנה|בסוכות)[^)]*\)/g, ' ')   // "on Shabbat" inserts are not read out
+      // The big pause marks of the trope (etnachta, segol, shalshelet, zakef, revia) become commas, so the voice pauses where a
+      // reader would. One long run-on verse made Google's voice loop a phrase ("אשר אין בה מום" three times).
+      .replace(/[^\s\u05C3]*[\u0591-\u0595\u0597][^\s\u05C3]*(?=\s|$)/g, w => (/[,.:;]$/.test(w) ? w : w + ','))
       .replace(/[\u0591-\u05AF\u05BD\u05C0\u05C4\u05C5]/g, '')            // trope, meteg, paseq, upper/lower dots
       .replace(/\u05C3/g, '.').replace(/\u05BE/g, ' ').replace(/\{[פס]\}/g, ' ');
     t = t.replace(NAME, (m, lead, pre, name) => {

@@ -37,7 +37,10 @@ ok(V.spoken('two-step equations') === 'two-step equations', 'hyphenated words ar
   const t = V.liturgy('וַיְדַבֵּ֥ר יְהוָ֖ה אֶל־מֹשֶׁ֥ה לֵּאמֹֽר׃');
   ok2(t === 'וידבר אדונאי אל משה לֵמוֹר.' && V.liturgy('לֵאמֹר') === 'לֵמוֹר', 'לֵאמֹר is sent as "le-MOR" (silent alef), the one word that keeps nikud for the voice');
   ok2(true, 'Torah verses: plain letters, maqaf read as a space, sof pasuq is a full stop: ' + t);
-  ok2(V.liturgy('אֲדֹנָ֣י יֱהֹוִ֔ה').endsWith('אלוהים'), 'יֱהֹוִה after Adonai is read "Elohim"');
+  const chukat = V.liturgy('זֹ֚את חֻקַּ֣ת הַתּוֹרָ֔ה אֲשֶׁר־צִוָּ֥ה יְהוָ֖ה לֵאמֹ֑ר דַּבֵּ֣ר ׀ אֶל־בְּנֵ֣י יִשְׂרָאֵ֗ל וְיִקְח֣וּ אֵלֶ֜יךָ פָרָ֨ה אֲדֻמָּ֜ה תְּמִימָ֗ה אֲשֶׁ֤ר אֵֽין־בָּהּ֙ מ֔וּם אֲשֶׁ֛ר לֹא־עָלָ֥ה עָלֶ֖יהָ עֹֽל׃');
+  ok2(chukat === 'זאת חוקת התורה, אשר ציווה אדונאי לֵמוֹר, דבר אל בני ישראל, ויקחו אליך פרה אדומה תמימה, אשר אין בה מום, אשר לא עלה עליה עול.', 'the trope\'s big pauses become commas, so a long verse is read in phrases: ' + chukat);
+  ok2(!/,/.test(V.liturgy('בָּרוּךְ אַתָּה יְיָ')), 'prayers without trope get no extra commas');
+  ok2(V.liturgy('אֲדֹנָ֣י יֱהֹוִ֔ה').replace(/,$/, '').endsWith('אלוהים'), 'יֱהֹוִה after Adonai is read "Elohim"');
   ok2(V.liturgy('יִשְׂרָאֵל') === 'ישראל' && V.liturgy('יַיִן') === 'יין', 'other words with yuds are left alone');
   ok2(V.heVoice() === 'm', 'the Hebrew voice starts as the young guy');
 }
