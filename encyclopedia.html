@@ -47,7 +47,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 
 /* search and filters */
-.tools{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--panel);border:2px solid var(--line);border-radius:14px}
+.tools{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;padding:16px;background:var(--panel);border:2px solid var(--line);border-radius:14px}
 .search{display:flex;gap:10px;flex-wrap:wrap}
 .search input{flex:1 1 240px;min-width:0;padding:12px 14px;background:#0e0820;border:2px solid var(--line);border-radius:10px;font-size:17px}
 .search input:focus{border-color:var(--accent);outline:none}
@@ -58,6 +58,33 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .recent a{padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px}
 .recent a:hover{border-color:var(--accent)}
 
+/* category home */
+.cats{display:flex;flex-direction:column;gap:22px}
+.cat-group h2{margin:0 0 10px;font:700 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cat-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(196px,1fr))}
+.cat{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:11px;align-items:center;padding:13px 12px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 16%,var(--panel)),var(--panel) 70%);border:2px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:16px;color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .12s,border-color .12s,box-shadow .2s}
+.cat:hover,.cat:focus-visible{transform:translateY(-2px);border-color:var(--c);box-shadow:0 14px 30px -18px var(--c);outline:none}
+.cat .ic{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;font-size:24px;border-radius:14px;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.cat b{min-width:0;font-size:16px;line-height:1.2}
+.cat small{font-size:13px;color:var(--muted)}
+.cat .tt{min-width:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.cat .n{flex:none;margin-top:2px;font-size:12px;font-weight:800;color:var(--c)}
+.cat .n.new{padding:2px 8px;border-radius:999px;background:var(--c);color:#000}
+.cat-head{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.cat-head .ghost{align-self:flex-start}
+.cat-title{display:flex;align-items:center;gap:14px}
+.cat-title .ic{display:grid;place-items:center;flex:none;width:64px;height:64px;font-size:34px;border-radius:16px;background:color-mix(in srgb,var(--c,var(--accent)) 22%,var(--panel));border:2px solid var(--c,var(--accent))}
+.cat-title h2{font-size:clamp(30px,6vw,40px);color:var(--c,var(--accent));text-shadow:2px 2px 0 #000}
+.sec-title{margin:0 0 12px;font-size:22px}
+body.in-cat .wrap > header.top{display:none}
+@media (max-width:560px){
+  .cat-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .cat{grid-template-columns:1fr;grid-template-rows:auto auto;row-gap:8px;padding:12px}
+  .cat .ic{grid-row:auto;width:44px;height:44px;font-size:24px}
+  .cat small{display:none}
+  .cat b{font-size:15px}
+  .cats{gap:18px}
+}
 /* entry grid */
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .tile{display:flex;flex-direction:column;gap:6px;padding:14px;background:var(--panel);border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;position:relative;overflow:hidden;transition:transform .12s,border-color .12s}
@@ -192,7 +219,7 @@ kbd.cap.num{min-width:22px;padding:0 5px;background:linear-gradient(180deg,color
 .source{font-size:13px;color:var(--muted)}
 </style>
 </head>
-<body>
+<body data-nav-theme="off">
 <div class="wrap">
   <header class="top">
     <div>
@@ -203,16 +230,20 @@ kbd.cap.num{min-width:22px;padding:0 5px;background:linear-gradient(180deg,color
   </header>
 
   <main id="browse">
-    <div class="tools" style="margin-bottom:16px">
+    <div class="tools" id="tools">
       <div class="search">
         <input id="q" type="search" placeholder="Search: black holes, Bill of Rights, percents..." aria-label="Search the encyclopedia" autocomplete="off" data-tx-attr="placeholder|aria-label">
         <button class="ghost" id="random" type="button" data-tx>🎲 Surprise me</button>
-        <a class="ghost" id="dictBtn" href="#dictionary" data-tx>📖 Dictionary</a>
-        <a class="ghost" id="atlasBtn" href="atlas.html" data-tx>🌍 World Atlas</a>
       </div>
-      <div class="chips" id="classes" role="group" aria-label="Filter by class" data-tx-attr="aria-label"></div>
       <div class="recent" id="recent" hidden></div>
     </div>
+    <!-- Home: every category as one card, grouped. Tapping a card opens that category on its own screen (#cat/<key>). -->
+    <nav id="cats" class="cats" aria-label="Categories" data-tx-attr="aria-label"></nav>
+    <!-- One category's screen -->
+    <header id="catHead" class="cat-head" hidden>
+      <a class="ghost" href="#" id="catBack" data-tx>← All categories</a>
+      <div class="cat-title"><span class="ic" id="catIcon" aria-hidden="true"></span><div><h2 id="catName"></h2><p class="note" id="catNote"></p></div></div>
+    </header>
     <section id="discover" aria-labelledby="discTitle">
       <div class="disc-head">
         <div><h2 id="discTitle" data-tx>✨ Today's discoveries</h2><p class="note" id="discNote" data-tx>New topics every day. Tap one and see where it takes you.</p></div>
@@ -221,7 +252,7 @@ kbd.cap.num{min-width:22px;padding:0 5px;background:linear-gradient(180deg,color
       <div class="grid" id="discGrid"></div>
     </section>
     <div class="sl-list" id="slangHit" hidden></div>
-    <h2 id="entriesTitle" style="margin:0 0 12px;font-size:22px" data-tx>📚 Tutr entries</h2>
+    <h2 id="entriesTitle" class="sec-title" data-tx>📚 Tutr entries</h2>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden data-tx>Nothing matches that yet. Try another word, or ask your tutor.</p>
     <section class="library" id="library" hidden aria-live="polite">
@@ -252,21 +283,30 @@ const NEW_DAYS = 14;
 const isNew = e => !!e.added && (Date.now() - Date.parse(e.added + 'T00:00:00')) < NEW_DAYS * 864e5;
 const CLASSES = [
   { key: 'all', name: tx('All') },
-  { key: 'new', name: tx('✨ New') },
-  { key: 'science', name: tx('Science'), c: '#5fe3a1' },
-  { key: 'math', name: tx('Math'), c: '#f5c542' },
-  { key: 'ela', name: tx('Language Arts'), c: '#ff8fd0' },
-  { key: 'civics', name: tx('Civics'), c: '#7cb8ff' },
-  { key: 'spanish', name: tx('Spanish'), c: '#ff9e57' },
-  { key: 'hebrew', name: tx('Hebrew'), c: '#8fd3ff' },
-  { key: 'law', name: tx('Law Studies'), c: '#d4b5ff' },
-  { key: 'cs', name: tx('Computer Science'), c: '#2ee6d6' },
-  { key: 'art', name: tx('Art'), c: '#ff6b6b' },
-  { key: 'money', name: tx('Money Smarts'), c: '#9be15d' },
-  { key: 'music', name: tx('Music'), c: '#ffd36e' },
-  { key: 'health', name: tx('Health'), c: '#ff7d8c' },
-  { key: 'pe', name: tx('PE'), c: '#57d1ff' },
-  { key: 'world', name: tx('Curious stuff'), c: '#b06bff' },
+  { key: 'new', name: tx('New this week'), icon: '✨', c: '#f5c542', blurb: tx('Fresh entries, just added') },
+  { key: 'discover', name: tx("Today's discoveries"), icon: '🔀', c: '#2ee6d6', blurb: tx('New topics every day') },
+  { key: 'world', name: tx('Curious stuff'), icon: '🌎', c: '#b06bff', blurb: tx('Dinosaurs, space, inventions and more') },
+  { key: 'math', name: tx('Math'), icon: '📐', c: '#f5c542', blurb: tx('Numbers, shapes and patterns') },
+  { key: 'science', name: tx('Science'), icon: '🔬', c: '#5fe3a1', blurb: tx('Life, Earth, matter and energy') },
+  { key: 'ela', name: tx('Language Arts'), icon: '✍️', c: '#ff8fd0', blurb: tx('Reading, writing and words') },
+  { key: 'civics', name: tx('Civics'), icon: '🏛️', c: '#7cb8ff', blurb: tx('Government, rights and history') },
+  { key: 'cs', name: tx('Computer Science'), icon: '💻', c: '#2ee6d6', blurb: tx('Code, computers and the internet') },
+  { key: 'spanish', name: tx('Spanish'), icon: '🗣️', c: '#ff9e57', blurb: tx('Words, verbs and phrases') },
+  { key: 'hebrew', name: tx('Hebrew'), icon: '🔤', c: '#8fd3ff', blurb: tx('Letters, roots and phrases') },
+  { key: 'money', name: tx('Money Smarts'), icon: '💰', c: '#9be15d', blurb: tx('Earning, saving and spending') },
+  { key: 'health', name: tx('Health'), icon: '❤️', c: '#ff7d8c', blurb: tx('Your body and your mind') },
+  { key: 'pe', name: tx('PE'), icon: '🏃', c: '#57d1ff', blurb: tx('Fitness, sports and teamwork') },
+  { key: 'law', name: tx('Law Studies'), icon: '⚖️', c: '#d4b5ff', blurb: tx('Courts and your rights') },
+  { key: 'art', name: tx('Art'), icon: '🎨', c: '#ff6b6b', blurb: tx('Color, design and artists') },
+  { key: 'music', name: tx('Music'), icon: '🎵', c: '#ffd36e', blurb: tx('Rhythm, notes and genres') },
+];
+// The home screen: categories grouped so it is easy to find your way (no long mixed list).
+const CAT_GROUPS = [
+  { name: tx('Start here'), keys: ['new', 'discover', 'world'] },
+  { name: tx('School subjects'), keys: ['math', 'science', 'ela', 'civics', 'cs'] },
+  { name: tx('Languages'), keys: ['spanish', 'hebrew'] },
+  { name: tx('Life skills'), keys: ['money', 'health', 'pe', 'law'] },
+  { name: tx('Arts'), keys: ['art', 'music'] },
 ];
 const CLS = Object.fromEntries(CLASSES.map(c => [c.key, c]));
 const FIGHT_NAME = { math: tx('Math'), science: tx('Science'), ela: tx('Language Arts'), civics: tx('Civics'), spanish: tx('Spanish'), hebrew: tx('Hebrew'), law: tx('Law Studies'), cs: tx('Computer Science'), art: tx('Art'), money: tx('Money Smarts'), music: tx('Music'), health: tx('Health'), pe: tx('PE'), mix: tx('Mixed') };
@@ -278,7 +318,7 @@ const TUTOR = (() => {
   catch (e) { return ''; }
 })();
 
-let filter = 'all', query = '';
+let filter = 'all', query = '', mode = 'home';   // mode: home (category cards) · cat (one category) · search
 
 function recentIds() { try { return (JSON.parse(localStorage.getItem(RECENT_KEY) || '[]') || []).filter(id => BY_ID[id]); } catch (e) { return []; } }
 function addRecent(id) {
@@ -300,7 +340,7 @@ function matches() {
   return list;
 }
 
-function tile(e) {
+function tile(e, noTag) {
   const a = document.createElement('a');
   a.className = 'tile'; a.href = '#' + e.id;
   const c = CLS[e.cls] || {};
@@ -310,31 +350,75 @@ function tile(e) {
   const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = c.name || e.cls;
   const h = document.createElement('h3'); h.textContent = e.title;
   const p = document.createElement('p'); p.textContent = e.hook;
-  a.append(ic, tag, h, p);
+  if (noTag) a.append(ic, h, p); else a.append(ic, tag, h, p);
   if (isNew(e)) { const nb = document.createElement('span'); nb.className = 'new'; nb.textContent = tx('New'); a.append(nb); }
   return a;
 }
 
-function paintChips() {
-  const box = $('classes'); box.textContent = '';
-  for (const c of CLASSES) {
-    const n = c.key === 'all' ? E.length : c.key === 'new' ? E.filter(isNew).length : E.filter(e => e.cls === c.key).length;
-    if (!n) continue;
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.dataset.key = c.key;
-    b.textContent = c.name + ' ' + n;
-    b.setAttribute('aria-pressed', String(filter === c.key));
-    b.addEventListener('click', () => { filter = c.key; paintChips(); paintGrid(); if (typeof scheduleLibrary === 'function') scheduleLibrary(); });
-    box.append(b);
+function catCount(key) {
+  if (key === 'new') return E.filter(isNew).length;
+  if (key === 'discover') return DTOPICS.length;
+  return E.filter(e => e.cls === key).length;
+}
+function paintCats() {
+  const box = $('cats'); box.textContent = '';
+  for (const g of CAT_GROUPS) {
+    const cards = g.keys.map(k => CLS[k]).filter(c => c && catCount(c.key));
+    if (!cards.length) continue;
+    const sec = document.createElement('section'); sec.className = 'cat-group';
+    const h = document.createElement('h2'); h.textContent = g.name;
+    const grid = document.createElement('div'); grid.className = 'cat-grid';
+    for (const c of cards) {
+      const a = document.createElement('a'); a.className = 'cat'; a.href = '#cat/' + c.key;
+      a.style.setProperty('--c', c.c);
+      const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = c.icon; ic.setAttribute('aria-hidden', 'true');
+      const tt = document.createElement('span'); tt.className = 'tt';
+      const b = document.createElement('b'); b.textContent = c.name;
+      const n = document.createElement('span'); n.className = 'n' + (c.key === 'new' ? ' new' : '');
+      n.textContent = String(catCount(c.key));
+      n.title = c.key === 'discover' ? tx('{n} topics', { n: catCount(c.key) }) : tx('{n} entries', { n: catCount(c.key) });
+      tt.append(b, n);
+      const sm = document.createElement('small'); sm.textContent = c.blurb;
+      a.append(ic, tt, sm);
+      grid.append(a);
+    }
+    sec.append(h, grid); box.append(sec);
   }
+}
+
+// Which parts of the page show, per mode. Only one thing at a time, so the screen never feels crowded.
+function setMode(m) {
+  mode = m;
+  document.body.classList.toggle('in-cat', m === 'cat');
+  $('tools').hidden = m === 'cat';
+  $('cats').hidden = m !== 'home';
+  $('catHead').hidden = m !== 'cat';
+  if (m !== 'home') $('recent').hidden = true;
+  if (m === 'home') { $('grid').textContent = ''; $('entriesTitle').hidden = true; $('empty').hidden = true; $('discover').hidden = true; $('slangHit').hidden = true; $('library').hidden = true; }
+}
+
+function openCategory(key) {
+  const c = CLS[key];
+  if (!c || key === 'all') { location.hash = ''; return; }
+  filter = key; query = ''; $('q').value = '';
+  document.body.classList.remove('in-entry', 'wide-entry');
+  $('entry').hidden = true; $('browse').hidden = false;
+  setMode('cat');
+  const head = $('catHead'); head.style.setProperty('--c', c.c);
+  $('catIcon').textContent = c.icon; $('catName').textContent = c.name;
+  $('catNote').textContent = key === 'discover' ? tx('New topics every day. Tap one and see where it takes you.')
+    : c.blurb + ' · ' + tx('{n} entries', { n: catCount(key) });
+  document.title = c.name + ' · ' + tx('Tutr Encyclopedia');
+  paintGrid();
+  window.scrollTo(0, 0);
 }
 
 function paintRecent() {
   const ids = recentIds(), box = $('recent');
   box.textContent = '';
-  box.hidden = !ids.length;
+  box.hidden = !ids.length || mode !== 'home';
   if (!ids.length) return;
-  const lab = document.createElement('span'); lab.textContent = tx('Recently read:');
+  const lab = document.createElement('span'); lab.textContent = tx('Keep reading:');
   box.append(lab);
   for (const id of ids.slice(0, 6)) {
     const a = document.createElement('a'); a.href = '#' + id; a.textContent = BY_ID[id].icon + ' ' + BY_ID[id].title.split(':')[0];
@@ -343,12 +427,15 @@ function paintRecent() {
 }
 
 function paintGrid() {
-  const list = matches(), grid = $('grid');
+  const total = tx('{n} entries', { n: E.length }) + ' · ' + tx('{n} discoveries', { n: DTOPICS.length });
+  if (mode === 'home') { $('count').textContent = total; return; }
+  const disc = mode === 'cat' && filter === 'discover';
+  const list = disc ? [] : matches(), grid = $('grid');
   grid.textContent = '';
-  list.forEach(e => grid.append(tile(e)));
-  $('empty').hidden = list.length > 0;
-  $('count').textContent = (list.length === E.length ? tx('{n} entries', { n: E.length }) : tx('{n} of {total} entries', { n: list.length, total: E.length })) + ' · ' + tx('{n} discoveries', { n: DTOPICS.length });
-  $('entriesTitle').hidden = !list.length;
+  list.forEach(e => grid.append(tile(e, mode === 'cat')));
+  $('empty').hidden = list.length > 0 || mode === 'cat';
+  $('count').textContent = mode === 'search' ? tx('{n} of {total} entries', { n: list.length, total: E.length }) : total;
+  $('entriesTitle').hidden = !list.length || mode === 'cat';
   paintDiscover();
 }
 
@@ -359,7 +446,7 @@ function paintEntry(e) {
   art.style.setProperty('--c', c.c || 'var(--accent)');
   art.textContent = '';
 
-  const back = document.createElement('a'); back.className = 'ghost'; back.href = '#'; back.textContent = tx('← All entries'); back.style.alignSelf = 'flex-start';
+  const back = document.createElement('a'); back.className = 'ghost'; back.href = '#cat/' + e.cls; back.textContent = '← ' + (c.name || tx('All categories')); back.style.alignSelf = 'flex-start';
 
   const head = document.createElement('div'); head.className = 'entry-head';
   const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = e.icon; ic.setAttribute('aria-hidden', 'true');
@@ -424,10 +511,12 @@ function paintEntry(e) {
 
 function route() {
   if (window.PAPT_VOICE) window.PAPT_VOICE.stop();
+  document.body.classList.remove('in-cat');
   const id = decodeURIComponent(location.hash.slice(1));
   if (/^lib-\d+$/.test(id)) { openLibraryEntry(id.slice(4)); return; }
   if (id.startsWith('wiki/')) { openDiscovery(id.slice(5)); return; }
   if (id === 'dictionary' || id === 'slang' || id === 'symbols') { openDictionary(id); return; }
+  if (id.startsWith('cat/')) { openCategory(id.slice(4)); return; }
   const e = BY_ID[id];
   if (e) {
     addRecent(e.id);
@@ -440,7 +529,10 @@ function route() {
     document.body.classList.remove('in-entry', 'wide-entry');
     $('entry').hidden = true; $('browse').hidden = false;
     document.title = tx('Tutr Encyclopedia');
-    paintRecent(); paintGrid();
+    filter = 'all';
+    setMode(query.trim() ? 'search' : 'home');
+    paintCats(); paintRecent(); paintGrid();
+    if (mode === 'search') { scheduleLibrary(); paintSlangHit(query); }
   }
 }
 
@@ -637,11 +729,12 @@ function dTile(x) {
 }
 function paintDiscover() {
   const words = norm(query).split(/\s+/).filter(Boolean);
-  const list = words.length ? DTOPICS.filter(x => words.every(w => norm(x.t + ' ' + x.c.name).includes(w))).slice(0, 24) : dailyPicks(12);
+  const list = mode === 'search' && words.length ? DTOPICS.filter(x => words.every(w => norm(x.t + ' ' + x.c.name).includes(w))).slice(0, 24) : dailyPicks(16);
   $('discTitle').textContent = words.length ? tx('✨ Discoveries') : tx('✨ Today\'s discoveries');
   $('discNote').textContent = words.length ? tx('Topics from the discovery list that match your search.') : tx('New topics every day. Tap one and see where it takes you.');
   $('discMore').hidden = words.length > 0;
-  $('discover').hidden = filter !== 'all' || !list.length;
+  $('discover').hidden = !list.length || !((mode === 'search' && words.length) || (mode === 'cat' && filter === 'discover'));
+  $('discTitle').hidden = mode === 'cat'; $('discNote').hidden = mode === 'cat';
   const g = $('discGrid'); g.textContent = '';
   list.forEach(x => g.append(dTile(x)));
   if (list.length) $('empty').hidden = true;
@@ -946,7 +1039,12 @@ function paintSlangHit(q) {
   if (hits.length) { const a = document.createElement('a'); a.className = 'ghost'; a.href = '#slang'; a.textContent = tx('💬 All slang & shorthand'); a.style.alignSelf = 'flex-start'; box.append(a); }
 }
 
-$('q').addEventListener('input', () => { query = $('q').value; paintGrid(); scheduleLibrary(); paintSlangHit(query); });
+$('q').addEventListener('input', () => {
+  query = $('q').value;
+  setMode(query.trim() ? 'search' : 'home');
+  if (mode === 'home') { paintRecent(); paintGrid(); return; }
+  paintGrid(); scheduleLibrary(); paintSlangHit(query);
+});
 $('random').addEventListener('click', () => {
   if (!query.trim() && filter === 'all' && Math.random() < 0.6) { location.hash = 'wiki/' + randomDiscovery(); return; }
   const pool = matches().length ? matches() : E;
@@ -956,12 +1054,25 @@ $('random').addEventListener('click', () => {
 });
 window.addEventListener('hashchange', route);
 
-paintChips();
 route();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
-<script>window.PAPT_onBack = () => { if (location.hash && location.hash.length > 1) { location.hash = ''; return true; } return false; };</script>
+<script>
+// The big Back button steps up one level: entry → its category → all categories → the page you came from.
+// The Dictionary has its own place in the app, so Back leaves it the way you came in.
+window.PAPT_onBack = () => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h || /^(dictionary|slang|symbols)$/.test(h)) {
+    if (!h && $('q').value.trim()) { $('q').value = ''; $('q').dispatchEvent(new Event('input')); return true; }
+    return false;
+  }
+  if (h.startsWith('cat/')) { location.hash = ''; return true; }
+  if (BY_ID[h]) { location.hash = 'cat/' + BY_ID[h].cls; return true; }
+  if (h.startsWith('wiki/')) { location.hash = 'cat/discover'; return true; }
+  location.hash = ''; return true;
+};
+</script>
 <script src="nav.js"></script>
 </body>
 </html>

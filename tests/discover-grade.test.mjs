@@ -67,7 +67,7 @@ ok(sys.includes('GRADE LEVEL (set by the parent): 5th grade') && sys.includes('t
 const ency = readFileSync(new URL('encyclopedia.html', root), 'utf8');
 const home = readFileSync(new URL('index.html', root), 'utf8');
 const sw = readFileSync(new URL('sw.js', root), 'utf8');
-ok(ency.includes('id="dictBtn"') && ency.includes('Coming soon!') && ency.includes("'/dict?word=water'"), 'Dictionary button says Coming soon until words are loaded');
+ok(!ency.includes('id="dictBtn"') && ency.includes('Coming soon!') && ency.includes("'/dict?word=water'"), 'the Dictionary (its own place, opened from Study Tools and the Go to menu) says Coming soon until words are loaded; no duplicate button on the Encyclopedia');
 ok(ency.includes('<script src="discover.js"></script>') && ency.includes("'/wiki/more?topic='"), 'Encyclopedia shows daily discoveries');
 ok((home.match(/data-soon="ai"/g) || []).length === 2 && home.includes('id="soonDialog"'), 'Build with AI buttons open the coming-soon note');
 ok(home.includes('id="r-kids" hidden') && home.includes("parentApi('/parent/profiles'") && home.includes('id="r-gradeBox"'), 'grade setting lives in the Children panel behind the parent password');

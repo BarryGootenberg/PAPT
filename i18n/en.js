@@ -7,7 +7,16 @@
   'nav.home': 'Home',
   'nav.theme': 'Change theme',
   'nav.backLabel': 'Back',
-  'nav.rightLabel': 'Theme and home',
+  'nav.menu': 'Go to',
+  'nav.menuLabel': 'Go to another page',
+  'nav.go.home': 'Home',
+  'nav.go.arena': 'Boss Fight',
+  'nav.go.ency': 'Encyclopedia',
+  'nav.go.dict': 'Dictionary',
+  'nav.go.atlas': 'World Atlas',
+  'nav.go.prayers': 'Prayers',
+  'nav.go.barmitzvah': 'Bar Mitzvah',
+  'nav.rightLabel': 'Go to',
 
   // theme + language sheet (theme.js)
   'sheet.title': 'Make it yours',

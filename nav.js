@@ -1,5 +1,6 @@
 // PAPT navigation: the same simple controls on every page, floating over the page (no bars, so pages get the whole screen).
-// Top left: Back (goes to the page you came from, or Home). Top right: Theme and Home.
+// Top left: Back (goes to the page you came from, or Home). Top right: Theme and a "Go to" menu (Home and every main page).
+// A page that doesn't need the Theme button (the theme lives in the child's profile) sets <body data-nav-theme="off">.
 // Every place is reached from Home (Challenge Arena, Study Tools), so there is no bottom tab bar.
 (function () {
   'use strict';
@@ -15,9 +16,19 @@ html[dir=rtl] .pnav-back .i{display:inline-block;transform:scaleX(-1)}
 .pnav-home,.pnav-theme{background:color-mix(in srgb,var(--panel2,#11284a) 85%,transparent);color:var(--ink,#eaf4ff)}
 .pnav-theme{padding:8px 12px}
 .pnav-btn .i{font-size:19px;line-height:1}
+.pnav-menu{position:relative}
+.pnav-caret{font-size:11px;opacity:.75;transition:transform .15s}
+.pnav-home[aria-expanded="true"] .pnav-caret{transform:rotate(180deg)}
+.pnav-list{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:236px;display:flex;flex-direction:column;gap:2px;padding:6px;background:var(--panel2,#11284a);border:1px solid var(--line,#1f4f86);border-radius:16px;box-shadow:0 22px 44px -16px rgba(0,0,0,.85)}
+.pnav-list a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:var(--ink,#eaf4ff);text-decoration:none;font:600 15px/1.2 var(--body,system-ui,sans-serif)}
+.pnav-list a .i{font-size:19px;width:24px;text-align:center}
+.pnav-list a:hover,.pnav-list a:focus-visible{background:color-mix(in srgb,var(--accent,#2f9bff) 20%,transparent);outline:none}
+.pnav-list a[aria-current="page"]{color:var(--accent,#2f9bff)}
+.pnav-list a[aria-current="page"]::after{content:"•";margin-inline-start:auto}
+.pnav-list hr{border:0;border-top:1px solid var(--line,#1f4f86);margin:4px 6px}
 body.pnav-pad{padding-top:62px}
 body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
-@media (max-width:600px){.pnav-btn{min-height:42px;padding:8px 13px;font-size:15px}.pnav-home .t{display:none}}
+@media (max-width:600px){.pnav-btn{min-height:42px;padding:8px 13px;font-size:15px}}
 .pnav-fab :focus-visible{outline:3px solid var(--accent2,#31d0ff);outline-offset:2px}`;
   function build() {
     if (document.querySelector('.pnav-fab')) return;
@@ -28,14 +39,62 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
     left.innerHTML = '<button type="button" class="pnav-btn pnav-back" id="pnavBack"><span class="i" aria-hidden="true">⬅</span> <span class="t"></span></button>';
     const right = document.createElement('nav');
     right.className = 'pnav-fab r';
-    right.innerHTML = '<button type="button" class="pnav-btn pnav-theme" id="pnavTheme"><span class="i" aria-hidden="true">🎨</span></button>' +
-      '<a class="pnav-btn pnav-home" href="./"><span class="i" aria-hidden="true">🏠</span><span class="t"></span></a>';
+    const withTheme = document.body.dataset.navTheme !== 'off';
+    // Every main place in the app, one tap from anywhere. The current page is marked.
+    const PLACES = [
+      ['./', '🏠', 'nav.go.home', 'Home'], null,
+      ['bossfight.html', '⚔️', 'nav.go.arena', 'Boss Fight'],
+      ['encyclopedia.html', '📚', 'nav.go.ency', 'Encyclopedia'],
+      ['encyclopedia.html#dictionary', '📖', 'nav.go.dict', 'Dictionary'],
+      ['atlas.html', '🌍', 'nav.go.atlas', 'World Atlas'], null,
+      ['prayers.html', '🙏', 'nav.go.prayers', 'Prayers'],
+      ['barmitzvah.html', '📜', 'nav.go.barmitzvah', 'Bar Mitzvah'],
+    ];
+    right.innerHTML = (withTheme ? '<button type="button" class="pnav-btn pnav-theme" id="pnavTheme"><span class="i" aria-hidden="true">🎨</span></button>' : '') +
+      '<div class="pnav-menu"><button type="button" class="pnav-btn pnav-home" id="pnavGo" aria-haspopup="true" aria-expanded="false" aria-controls="pnavList"><span class="i" aria-hidden="true">🧭</span><span class="t"></span><span class="pnav-caret" aria-hidden="true">▾</span></button>' +
+      '<div class="pnav-list" id="pnavList" role="menu" hidden></div></div>';
+    const list = right.querySelector('#pnavList'), go = right.querySelector('#pnavGo');
+    const here = () => {
+      const file = location.pathname.split('/').pop() || '';
+      const page = file === '' || file === 'index.html' ? './' : file;
+      const dict = page === 'encyclopedia.html' && /^#(dictionary|slang|symbols)$/.test(location.hash);
+      return dict ? 'encyclopedia.html#dictionary' : page;
+    };
+    const fill = () => {
+      list.textContent = '';
+      const cur = here();
+      for (const p of PLACES) {
+        if (!p) { list.append(document.createElement('hr')); continue; }
+        const a = document.createElement('a'); a.href = p[0]; a.setAttribute('role', 'menuitem');
+        const i = document.createElement('span'); i.className = 'i'; i.setAttribute('aria-hidden', 'true'); i.textContent = p[1];
+        a.append(i, document.createTextNode(tr(p[2], p[3])));
+        if (p[0] === cur) a.setAttribute('aria-current', 'page');
+        a.addEventListener('click', () => close());
+        list.append(a);
+      }
+    };
+    const open = () => { fill(); list.hidden = false; go.setAttribute('aria-expanded', 'true'); const f = list.querySelector('a'); if (f) f.focus(); };
+    const close = (refocus) => { if (list.hidden) return; list.hidden = true; go.setAttribute('aria-expanded', 'false'); if (refocus) go.focus(); };
+    go.addEventListener('click', e => { e.stopPropagation(); if (list.hidden) open(); else close(); });
+    document.addEventListener('click', e => { if (!right.contains(e.target)) close(); });
+    document.addEventListener('keydown', e => {
+      if (list.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = [...list.querySelectorAll('a')], i = items.indexOf(document.activeElement);
+        const n = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+        items[n].focus();
+      }
+    });
     const paint = () => {
       left.setAttribute('aria-label', tr('nav.backLabel', 'Back'));
-      right.setAttribute('aria-label', tr('nav.rightLabel', 'Theme and home'));
+      right.setAttribute('aria-label', tr('nav.rightLabel', 'Go to'));
       left.querySelector('.t').textContent = tr('nav.back', 'Back');
-      right.querySelector('.pnav-home .t').textContent = tr('nav.home', 'Home');
-      right.querySelector('.pnav-theme').setAttribute('aria-label', tr('nav.theme', 'Change theme'));
+      go.querySelector('.t').textContent = tr('nav.menu', 'Go to');
+      go.setAttribute('aria-label', tr('nav.menuLabel', 'Go to another page'));
+      if (withTheme) right.querySelector('.pnav-theme').setAttribute('aria-label', tr('nav.theme', 'Change theme'));
+      if (!list.hidden) fill();
     };
     paint();
     window.addEventListener('papt:langchange', paint);
@@ -67,7 +126,7 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
       try { fromHere = document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { /* no referrer */ }
       if (fromHere && history.length > 1) history.back(); else location.href = './';
     });
-    document.getElementById('pnavTheme').addEventListener('click', () => { if (window.PAPT_THEME) window.PAPT_THEME.open(); });
+    if (withTheme) document.getElementById('pnavTheme').addEventListener('click', () => { if (window.PAPT_THEME) window.PAPT_THEME.open(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
