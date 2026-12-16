@@ -1319,6 +1319,17 @@ const fighterName = id => id.charAt(0).toUpperCase() + id.slice(1);
 // A Boss Fight miss as a mastery event. The arena cannot tell a slip from a gap, so: wrong and never got it = concept gap,
 // wrong then fixed after the hint = procedure error. Both go to the Skill Rematch queue.
 const MASTERY_CLASS = { Math: 'Math', Science: 'Science', 'Language Arts': 'Language Arts', Civics: 'Civics', Spanish: 'Spanish', Hebrew: 'Hebrew' };
+// Spec rule: a Boss Fight miss counts only when the same skill is missed twice in one fight. One event per such skill,
+// using its latest question; concept gap if any of those misses was never fixed.
+function bossRepeats(list) {
+  const by = new Map();
+  for (const m of Array.isArray(list) ? list : []) {
+    if (!m || typeof m !== 'object' || !m.k || !String(m.a || '').trim()) continue;
+    const k = String(m.k);
+    by.set(k, (by.get(k) || []).concat([m]));
+  }
+  return [...by.values()].filter(g => g.length >= 2).map(g => Object.assign({}, g[g.length - 1], { fixed: g.every(x => x.fixed === true) }));
+}
 function bossMiss(m) {
   return { mode: 'boss_fight', subject: MASTERY_CLASS[String(m.c || '')] || 'Elective', skill_code: String(m.k || '').slice(0, 80), skill_name: String(m.n || '').slice(0, 90),
     error_tag: m.fixed === true ? 'procedure_error' : 'concept_gap', problem_text: String(m.q || '').slice(0, 900), wrong_answer: String(m.a || '').slice(0, 400) };
@@ -1371,8 +1382,7 @@ async function routeArena(request, env) {
   }, 'arena' + (fights.length ? ': ' + fights.length + ' fight' + (fights.length > 1 ? 's' : '') : '') + (add ? ' +' + add + ' xp' : '') + (wantCard ? ' card' : ''));
   const fresh = results.filter(r => !r.dup);
   if (M.available(env)) {
-    for (const r of fresh) for (const m of missesOf[r.id] || []) {
-      if (!m || typeof m !== 'object') continue;
+    for (const r of fresh) for (const m of bossRepeats(missesOf[r.id])) {
       await M.logMistake(env, bossMiss(m), { session: 'fight-' + r.id }).catch(e => console.error('boss miss', e && e.message));
     }
   }

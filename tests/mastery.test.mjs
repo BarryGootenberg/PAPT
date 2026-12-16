@@ -173,22 +173,27 @@ ok(home.includes('if (rematchHelp) body.rematch = rematchHelp;'), 'Get help send
 ok(!/mistake/i.test(home.slice(home.indexOf('<dialog id="rmDialog"'), home.indexOf('<dialog id="soonDialog"'))), 'the kid-facing rematch box never says "mistake"');
 ok(home.includes("parentApi('/parent/mastery/audit')") && home.includes('id="r-auditBox" hidden'), 'the audit sits behind the parent password');
 
-// 13) Boss Fight misses reach the Skill Rematch queue: the fight sends the question and his answer.
+// 13) Boss Fight misses reach the Skill Rematch queue only when the same skill is missed twice in one fight (spec section 3).
 {
   const day = new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
-  const before = q("SELECT COUNT(*) n FROM mistake_events WHERE mode = 'boss_fight'")[0].n;
+  const count = () => q("SELECT COUNT(*) n FROM mistake_events WHERE mode = 'boss_fight'")[0].n;
+  const before = count();
   const misses = [
     { i: 0, k: 'X.math.two-step-equations', n: 'Two-step equations', c: 'Math', q: 'Solve for x. 3x + 4 = 19', a: '7', fixed: true },
+    { i: 4, k: 'X.math.two-step-equations', n: 'Two-step equations', c: 'Math', q: 'Solve for x. 2x - 1 = 9', a: '4', fixed: true },
     { i: 2, k: 'X.civics.branches', n: 'Branches of government', c: 'Civics', q: 'Who makes laws? Choices: Congress | The President', a: 'The President', fixed: false },
-    { i: 3, k: 'X.art.colors', n: 'Color wheel', c: 'Art', q: 'Mix blue and yellow', a: '' },
+    { i: 5, k: 'X.civics.branches', n: 'Branches of government', c: 'Civics', q: 'Who signs bills? Choices: Congress | The President', a: 'Congress', fixed: true },
+    { i: 3, k: 'X.science.cells', n: 'Cells', c: 'Science', q: 'What is the powerhouse of the cell?', a: 'nucleus', fixed: false },
+    { i: 6, k: 'X.art.colors', n: 'Color wheel', c: 'Art', q: 'Mix blue and yellow', a: '' },
+    { i: 7, k: 'X.art.colors', n: 'Color wheel', c: 'Art', q: 'Mix red and white', a: ' ' },
   ];
-  const f = { id: 'fight-miss-0001', date: day, subject: 'mix', hero: 'volt', boss: 'pip', tier: 'rookie', total: 5, firsts: 2, clears: 1, shieldsLeft: 1, won: true, misses };
+  const f = { id: 'fight-miss-0001', date: day, subject: 'mix', hero: 'volt', boss: 'pip', tier: 'rookie', total: 8, firsts: 2, clears: 1, shieldsLeft: 1, won: true, misses };
   let r = await call('/arena', 'POST', { fights: [f] });
-  const rows = q("SELECT skill_code, subject, error_tag, wrong_answer, session_id FROM mistake_events WHERE mode = 'boss_fight' ORDER BY skill_code");
-  ok(r.status === 200 && rows.length - before === 2, 'two Boss Fight misses logged (the empty answer is skipped)');
-  ok(rows.some(x => x.skill_code === 'X.math.two-step-equations' && x.error_tag === 'procedure_error' && x.subject === 'Math' && x.session_id === 'fight-fight-miss-0001'), 'fixed after the hint = procedure error, tied to the fight');
-  ok(rows.some(x => x.skill_code === 'X.civics.branches' && x.error_tag === 'concept_gap' && x.wrong_answer === 'The President'), 'never got it = concept gap, with his answer');
+  const rows = q("SELECT skill_code, subject, error_tag, wrong_answer, problem_text, session_id FROM mistake_events WHERE mode = 'boss_fight' ORDER BY skill_code");
+  ok(r.status === 200 && count() - before === 2, 'only skills missed twice in one fight are logged (a single miss and blank answers are not)');
+  ok(rows.some(x => x.skill_code === 'X.math.two-step-equations' && x.error_tag === 'procedure_error' && x.subject === 'Math' && /2x - 1/.test(x.problem_text) && x.session_id === 'fight-fight-miss-0001'), 'both fixed after the hint = procedure error, latest question kept');
+  ok(rows.some(x => x.skill_code === 'X.civics.branches' && x.error_tag === 'concept_gap' && x.wrong_answer === 'Congress'), 'one never fixed = concept gap');
   r = await call('/arena', 'POST', { fights: [f] });
-  ok(q("SELECT COUNT(*) n FROM mistake_events WHERE mode = 'boss_fight'")[0].n === rows.length, 'the same fight sent twice logs nothing new');
+  ok(count() === rows.length, 'the same fight sent twice logs nothing new');
   ok(q("SELECT COUNT(*) n FROM skill_queue WHERE skill_code IN ('X.math.two-step-equations','X.civics.branches')")[0].n === 2, 'both skills are in the Skill Rematch queue');
 }
