@@ -258,7 +258,7 @@ function readFrom(i) {
   if (!reading || i >= verses.length) { stopSay(); return; }
   const el = document.querySelector('.rtext .vs[data-v="' + i + '"]');
   if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-  V.speak(V.liturgy(verses[i].t), { prefer: 'he', onend: () => { if (reading) readFrom(i + 1); } });
+  V.speak(V.liturgy(verses[i].t), { prefer: 'he', phrases: true, onend: () => { if (reading) readFrom(i + 1); } });   // phrase by phrase: long verses made the voice loop
 }
 $('sayAll').addEventListener('click', () => {
   if (reading) { stopSay(); return; }

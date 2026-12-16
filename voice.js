@@ -140,12 +140,14 @@
   let cloudRestUntil = 0;                       // after a failure, skip the relay for a while instead of waiting on it every line
   function cloudReady() { return HAS_AUDIO && cloudOn() && Date.now() >= cloudRestUntil && Boolean(relay()); }
   const clips = new Map();                      // text -> Promise<blob URL>, so a replayed line starts at once
-  function clip(lang, text) {
+  // redo: ask the relay for a fresh recording of this line (skipping its saved copy), used when a clip came back looped.
+  function clip(lang, text, redo) {
     const who = lang === 'he' ? heVoice() : '';
     const k = lang + who + '|' + text;
-    if (clips.has(k)) return clips.get(k);
+    if (clips.has(k) && !redo) return clips.get(k);
     const r = relay();
-    const p = root.fetch(r.url + '/tts', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': r.code }, body: JSON.stringify(who ? { lang, text, voice: who } : { lang, text }) })
+    const body = Object.assign({ lang, text }, who ? { voice: who } : {}, redo ? { redo: true } : {});
+    const p = root.fetch(r.url + '/tts', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': r.code }, body: JSON.stringify(body) })
       .then(res => {
         if (!res.ok || !/audio/.test(res.headers.get('content-type') || '')) {
           cloudRestUntil = Date.now() + (res.status === 400 ? 0 : 10 * 60 * 1000);
@@ -166,17 +168,28 @@
   let session = 0;
   function stop() {
     session++;
-    if (player) { try { player.pause(); player.onended = player.onerror = null; } catch (e) { /* not playing */ } }
+    if (player) { try { player.pause(); player.onended = player.onerror = player.onloadedmetadata = null; } catch (e) { /* not playing */ } }
     if (ok) { try { root.speechSynthesis.cancel(); } catch (e) { /* nothing playing */ } }
   }
-  // speak(text, { onend, math, prefer }) reads each language piece with its own voice. math: read math symbols in words.
+  // Google's generative voice sometimes loops a phrase ("אשר אין בה מום, אשר אין בה מום..."). A looped clip is much longer than
+  // its text should take: about 0.085 s per character for Hebrew, a bit less for English and Spanish. Past 1.7x that (plus a
+  // second), the app asks once for a fresh recording, which replaces the saved bad one.
+  const tooLong = (seconds, text) => isFinite(seconds) && seconds > String(text).length * 0.085 * 1.7 + 1;
+  const redone = new Set();
+  // speak(text, { onend, math, prefer, phrases }) reads each language piece with its own voice. math: read math symbols in words.
   // Natural voice first; any piece it can't get is read by the device voice, and so is the rest of that reading.
   // A language this device has no voice for is skipped (an English voice reading Hebrew letters is gibberish).
   // Returns the list of pieces with the voice used for each (handy for the Voice check and for tests).
   function speak(text, opts = {}) {
     stop();
     const mine = ++session, plan = [];
-    const pieces = split(text, opts.prefer).map(p => ({ lang: p.lang, text: p.lang === 'en' && opts.math !== false ? spoken(p.text) : p.text }));
+    let pieces = split(text, opts.prefer).map(p => ({ lang: p.lang, text: p.lang === 'en' && opts.math !== false ? spoken(p.text) : p.text }));
+    // phrases: one clip per phrase (cut at commas and stops) instead of one per sentence. Short clips keep the voice from
+    // looping on long Torah verses. Very short bits stay joined to the phrase before them.
+    if (opts.phrases) pieces = pieces.flatMap(p => p.text.split(/(?<=[,;:.])\s+/).reduce((acc, t) => {
+      if (acc.length && (t.length < 12 || acc[acc.length - 1].text.length < 12)) acc[acc.length - 1].text += ' ' + t; else acc.push({ lang: p.lang, text: t });
+      return acc;
+    }, []));
     const done = () => { if (mine === session && opts.onend) opts.onend(); };
     if (cloudReady() && pieces.length) {
       for (const p of pieces) plan.push({ lang: p.lang, text: p.text, voice: 'natural' });
@@ -195,6 +208,13 @@
     now.then(url => {
       if (mine !== session) return;
       const a = getPlayer();
+      const key = pieces[i].lang + '|' + pieces[i].text;
+      a.onloadedmetadata = () => {
+        if (mine !== session || redone.has(key) || !tooLong(a.duration, pieces[i].text)) return;
+        redone.add(key);                                                       // only once per line, so a long line can't loop the app
+        a.onended = a.onerror = null; try { a.pause(); } catch (e) { /* fine */ }
+        clip(pieces[i].lang, pieces[i].text, true).then(() => playCloud(pieces, i, mine, done)).catch(() => device(pieces.slice(i), mine, done, []));
+      };
       a.onended = () => playCloud(pieces, i + 1, mine, done);
       a.onerror = () => device(pieces.slice(i), mine, done, []);
       a.src = url;
@@ -292,5 +312,5 @@
   function setHeVoice(v) { const s = settings(); s.heVoice = v === 'f' ? 'f' : 'm'; save(s); clips.clear(); }
 
   if (ok) { try { root.speechSynthesis.getVoices(); } catch (e) { /* fine */ } }
-  root.PAPT_VOICE = { liturgy, heVoice, setHeVoice, ok: ok || HAS_AUDIO, deviceOk: ok, LANGS, cloudOn, cloudReady, split, langOf, spoken, list, pick, quality, setChoice, rate, setRate, settings, ready, speak, stop };
+  root.PAPT_VOICE = { tooLong, liturgy, heVoice, setHeVoice, ok: ok || HAS_AUDIO, deviceOk: ok, LANGS, cloudOn, cloudReady, split, langOf, spoken, list, pick, quality, setChoice, rate, setRate, settings, ready, speak, stop };
 })(typeof window !== 'undefined' ? window : globalThis);

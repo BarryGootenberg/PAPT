@@ -52,5 +52,17 @@ ok(!log.some(l => l.startsWith('fetch')) && log.includes('device Nice work on th
   ok(he && he.voice === 'f' && en && en.voice === undefined, 'a Hebrew line is sent with voice "f", an English one with none: ' + JSON.stringify(seen));
   V.setHeVoice('m');
 }
+{
+  // Long Torah verses go to the voice one phrase at a time, and a clip that comes back far too long (a loop) is made again once.
+  relayStatus = 200;
+  const seen = [], f0 = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { seen.push(JSON.parse(init.body)); return new Response('mp3', { status: 200, headers: { 'content-type': 'audio/mpeg' } }); };
+  const now0 = Date.now; Date.now = () => now0() + 30 * 60 * 1000;
+  const verse = 'זאת חוקת התורה, אשר ציווה אדונאי לֵמוֹר, דבר אל בני ישראל, ויקחו אליך פרה אדומה תמימה, אשר אין בה מום, אשר לא עלה עליה עול.';
+  await say(verse, { prefer: 'he', phrases: true });
+  ok(seen.filter(b => b.lang === 'he').length === 6 && seen.map(b => b.text).join(' ') === verse, 'a verse is sent as 6 phrases, in order, nothing repeated or lost: ' + seen.map(b => b.text).join(' | '));
+  Date.now = now0; globalThis.fetch = f0;
+  ok(V.tooLong(20, 'אשר אין בה מום, אשר לא עלה עליה עול.') && !V.tooLong(3, 'אשר אין בה מום, אשר לא עלה עליה עול.') && !V.tooLong(NaN, 'x'), 'a 20-second clip for a 3-second phrase counts as looped; a normal one does not');
+}
 localStorage.setItem('papt-voice-v1', JSON.stringify({ cloud: false }));
 ok(V.cloudOn() === true && V.setCloud === undefined, 'the natural voice is always on, with no switch to turn it off');

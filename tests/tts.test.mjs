@@ -96,6 +96,17 @@ const off = Object.assign({}, env, { GOOGLE_TTS_KEY: '' });
 r = await worker.fetch(new Request('https://relay/tts', { method: 'POST', headers: { Origin: 'https://x.io', 'x-family-code': 'fam', 'content-type': 'application/json' }, body: JSON.stringify({ lang: 'en', text: 'hi' }) }), off);
 ok(r.status === 503 && (await r.json()).fallback === 'off', 'with no Google key the app quietly uses the device voice');
 
+// ---- redo: the app heard a looped clip, so the relay makes it again instead of replaying the saved one
+{
+  const t = 'אשר אין בה מום, אשר לא עלה עליה עול.';
+  await tts({ lang: 'he', text: t, voice: 'm' });
+  const before = googleCalls;
+  await tts({ lang: 'he', text: t, voice: 'm' });
+  const again = googleCalls;
+  const r2 = await tts({ lang: 'he', text: t, voice: 'm', redo: true });
+  ok(again === before && googleCalls === before + 1 && r2.headers.get('x-tts-cached') === '0', 'a normal replay uses the saved clip; redo asks Google again and saves the new one');
+}
+
 // ---- the two Hebrew voices
 kv.clear();
 {

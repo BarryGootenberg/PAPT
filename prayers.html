@@ -122,7 +122,7 @@ function listenBtn(text, lang, labels) {
     if (b.classList.contains('on')) { V.stop(); idle(); return; }
     V.stop(); document.querySelectorAll('.listen.on').forEach(x => { x.classList.remove('on'); x.textContent = labels.listen; });
     b.classList.add('on'); b.textContent = labels.stop;
-    V.speak(lang === 'he' ? V.liturgy(text) : text, { prefer: lang, onend: idle });   // modern Israeli reading, "on Shabbat" inserts skipped
+    V.speak(lang === 'he' ? V.liturgy(text) : text, { prefer: lang, phrases: lang === 'he', onend: idle });   // Hebrew phrase by phrase, so long blessings can't loop   // modern Israeli reading, "on Shabbat" inserts skipped
   });
   return b;
 }

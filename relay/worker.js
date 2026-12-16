@@ -1629,13 +1629,13 @@ async function routeParent(request, env, path) {
 }
 
 // ---------------------------------------------------------------- natural voice
-// POST /tts { lang: 'en' | 'es' | 'he', text, voice?: 'm' | 'f' (Hebrew only) } -> audio/mpeg. Any other answer means "use the device voice".
+// POST /tts { lang: 'en' | 'es' | 'he', text, voice?: 'm' | 'f' (Hebrew only), redo?: true (skip the saved clip, make it again) } -> audio/mpeg. Any other answer means "use the device voice".
 async function routeTts(request, env, cors) {
   const body = await readJson(request);
   const lang = String((body && body.lang) || ''), text = String((body && body.text) || '');
   let r;
   const who = body && (body.voice === 'f' || body.voice === 'm') ? body.voice : undefined;
-  try { r = await TTS.synthesize(env, lang, text, { who }); }
+  try { r = await TTS.synthesize(env, lang, text, { who, redo: Boolean(body && body.redo) }); }
   catch (e) {
     // A bad key or voice name would fail every time: tell the parent once. Google being busy (429/5xx) is not worth a message.
     if (!(e.status === 429 || e.status >= 500)) await notifyParent(env, 'problem', 'The natural voice is not working', String(e.message).slice(0, 300) + ' The app is using the device voice meanwhile. Check GOOGLE_TTS_KEY and TTS_VOICE in the relay settings.', 'tts-err-' + String(e.status));

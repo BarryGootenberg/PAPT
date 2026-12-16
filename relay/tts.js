@@ -115,7 +115,7 @@ export async function synthesize(env, lang, text, opts = {}) {
   if (!env.GOOGLE_TTS_KEY || !env.TTS) return { fallback: 'off' };
   const voice = voiceFor(env, lang, opts.who);
   const key = await cacheKey(voice, text);
-  const hit = await env.TTS.get(key);
+  const hit = opts.redo ? null : await env.TTS.get(key);              // redo: the app heard a looped clip; make it again
   if (hit) return { audio: new Uint8Array(await hit.arrayBuffer()), cached: true, voice };
   const r = await reserve(env, text.length, opts.now);
   if (!r.ok) return { fallback: r.reason, used: r.used, limit: r.limit };
