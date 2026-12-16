@@ -151,3 +151,18 @@ ok(/SC\.7\.X\.1\|Science skill number 1/.test(wr.messages.at(-1).content[0].text
 ok(!wr.tools[0].input_schema.properties.skills.items.properties.code.enum, 'with the tree, codes are checked afterwards instead of a fixed list');
 ok(st.skills['MA.5.FR.2.1'] && /Add and subtract fractions with unlike denominators/.test(st.skills['MA.5.FR.2.1'].name) && st.skills['MA.5.FR.2.1'].due, 'a grade 5 gap is tracked by FSRS under its real code');
 ok(st.skills['MA.7.AR.2.2'] && !st.skills['MA.9.FAKE.1'] && res.record.skillsSaved === 2, 'made-up codes are still ignored');
+
+// ---- Learn It is grounded in the library: the best passages go in as notes, credited; other modes are unchanged
+{
+  const n0 = claude.length;
+  script = [done('Add the tops, keep the bottom.')];
+  let r = await (await post('/chat', { mode: 'learn', messages: [{ role: 'user', content: 'how do I add fractions with numerators' }], state: { profile: {} } })).json();
+  const sys = JSON.stringify(claude[n0].system);
+  ok(/LIBRARY NOTES/.test(sys) && /numerators/.test(sys) && r.sources.some(x => x.name === 'OpenStax'), 'Learn It: library passages at his level go in as notes, credited to OpenStax');
+  script = [done('ok')];
+  await (await post('/chat', { mode: 'stuck', messages: [{ role: 'user', content: 'how do I add fractions with numerators' }], state: { profile: {} } })).json();
+  ok(!/LIBRARY NOTES/.test(JSON.stringify(claude[n0 + 1].system)), 'other modes do not get notes');
+  script = [done('ok')];
+  await (await post('/chat', { mode: 'learn', messages: [{ role: 'user', content: 'ok' }], state: { profile: {} } })).json();
+  ok(!/LIBRARY NOTES/.test(JSON.stringify(claude[n0 + 2].system)), 'a one-word reply does not trigger a library search');
+}

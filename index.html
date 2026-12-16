@@ -1696,6 +1696,7 @@ async function send(textOverride) {
   const typing = bubble('tutor', '...');
   try {
     const body = { messages: payloadMessages(), session: sessionId, uiLang: window.PAPT_I18N ? PAPT_I18N.lang() : 'en' };
+    if (document.body.dataset.mode) body.mode = document.body.dataset.mode;   // check | stuck | learn (Learn It is grounded in the library)
     if (rematchHelp) body.rematch = rematchHelp;
     if (!server.data) body.state = state;
     const out = await api('/chat', { method: 'POST', body });
