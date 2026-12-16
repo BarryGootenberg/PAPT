@@ -36,6 +36,11 @@ export function check(ev) {
   // v1.5 globe: an event may belong to several eras (its main era first) and has the zoom where its pin first shows.
   if (ev.eras !== undefined) need(Array.isArray(ev.eras) && ev.eras.length && ev.eras.every(k => ERAS[k]) && ev.eras.includes(ev.era) && new Set(ev.eras).size === ev.eras.length, 'eras is a list of known eras that includes its main era');
   if (ev.min_zoom !== undefined) need(Number.isInteger(ev.min_zoom) && ev.min_zoom >= 1 && ev.min_zoom <= 8, 'min_zoom is a whole number from 1 to 8');
+  // Routes (v1.5 Slice C): named lines through real places, every stop with its own https source.
+  for (const r of ev.routes || []) {
+    need(/^[a-z0-9-]+$/.test(r.id || '') && r.name && Array.isArray(r.waypoints) && r.waypoints.length >= 2, 'route ' + (r.id || '?') + ' has id, name and 2+ stops');
+    for (const w of r.waypoints || []) need(w.name && Math.abs(w.lat) <= 90 && Math.abs(w.lng) <= 180 && /^https:\/\//.test(w.source_url || ''), 'route ' + r.id + ' stop ' + (w.name || '?') + ' has a name, coordinates and an https source');
+  }
   const ov = ev.overview || {};
   need(Array.isArray(ov.paragraphs) && ov.paragraphs.length >= 3, 'overview has 3+ paragraphs');
   need(ov.url && ov.license && ov.license_url, 'overview credit and license');
@@ -85,6 +90,7 @@ export function forApp(ev, world) {
     id: ev.id, title: ev.title, category: ev.category, era: ev.era, start_year: ev.start_year, end_year: ev.end_year,
     date_display: ev.date_display, region: ev.region, ss_codes: ev.ss_codes || [], pin: project(world, ev.coords.lng, ev.coords.lat),
     coords: { lat: ev.coords.lat, lng: ev.coords.lng }, eras: ev.eras || [ev.era], min_zoom: ev.min_zoom || 1,
+    routes: (ev.routes || []).map(r => ({ id: r.id, name: r.name, note: r.note || '', stops: r.waypoints.map(w => ({ name: w.name, lat: w.lat, lng: w.lng, ...project(world, w.lng, w.lat) })) })),
     overview: ev.overview, must_know: ev.must_know, primary_sources: ev.primary_sources, books: ev.books || [],
     images: ev.images.map(i => ({ id: i.id, kind: i.kind, title: i.title, caption: i.caption, year: i.year, credit: i.credit, license: i.license,
       license_url: i.license_url, source_url: i.source_url, museum_name: i.museum_name || null, museum_city: i.museum_city || null, accession_number: i.accession_number || null })),

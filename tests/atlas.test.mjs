@@ -193,3 +193,20 @@ ok(countries.length >= 230 && ['Israel', 'Lebanon', 'Jordan', 'Bahrain', 'Singap
 ok(!countries.some(f => f.properties.name === 'Palestine'), 'the Palestine label stays out (household decision, Dec 16 2026)');
 ok(countries.every(f => f.properties.minz === 0) && !countries.some(f => /\.\s|\.$/.test(f.properties.name)), 'no country is held back to a later zoom, and no abbreviated names');
 ok(/id: 'names-countries'/.test(globe) && !/'names-countries'[^}]*minzoom/.test(globe), 'all country names share one layer with no minimum zoom');
+
+// ---- Slice C: routes through sourced stops, under the pins, tap priority pin -> route
+{
+  const { check: chk } = await import('../scripts/atlas-lib.mjs');
+  const fs = await import('node:fs');
+  const silk = JSON.parse(fs.readFileSync(new URL('../atlas/events/silk-road.json', import.meta.url), 'utf8'));
+  const r = silk.routes && silk.routes[0];
+  ok(r && r.waypoints.map(w => w.name.split(' ')[0]).join(',') === "Chang'an,Dunhuang,Kashgar,Samarkand,Merv,Rayy,Damascus", 'the Silk Road route runs Chang\'an, Dunhuang, Kashgar, Samarkand, Merv, Rayy, Damascus');
+  ok(r.waypoints.every(w => /^https:\/\//.test(w.source_url)), 'every stop has its own source');
+  const bad = JSON.parse(JSON.stringify(silk)); bad.routes[0].waypoints[2].source_url = '';
+  ok(chk(bad).some(e => /stop Kashgar/.test(e)), 'a stop without a source stops the build');
+  const app = fs.readFileSync(new URL('../atlas-data.js', import.meta.url), 'utf8');
+  ok(/"routes":\[\{"id":"land"/.test(app) && /"name":"Damascus","lat":33.51,"lng":36.29,"x":/.test(app), 'the app data carries the route with flat-map positions');
+  const gl = fs.readFileSync(new URL('../atlas-globe.js', import.meta.url), 'utf8');
+  ok(gl.indexOf("id: 'route-line'") < gl.indexOf("id: 'pin-hit'") && /layers: \['pin-hit'\] \}\)\[0\] \|\| map\.queryRenderedFeatures\(pt, \{ layers: \['route-hit'\]/.test(gl), 'globe: routes draw under the pins, and a tap checks pins first');
+  ok(/'MultiLineString'/.test(gl), 'route layers match LineString and MultiLineString');
+}

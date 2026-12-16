@@ -59,6 +59,8 @@
     map.setPaintProperty('pin-dot', 'circle-stroke-color', bg);
     map.setPaintProperty('pin-name', 'text-color', ink);
     map.setPaintProperty('pin-name', 'text-halo-color', bg);
+    map.setPaintProperty('stop-dot', 'circle-stroke-color', bg);
+    map.setPaintProperty('stop-name', 'text-halo-color', bg);
     $('globe').style.background = 'radial-gradient(circle at 50% 45%, ' + color('--panel2') + ' 0%, ' + bg + ' 70%)';
   }
 
@@ -66,6 +68,17 @@
     return { type: 'FeatureCollection', features: events.filter(ev => era === 'all' || ev.eras.includes(era)).map(ev => ({
       type: 'Feature', geometry: { type: 'Point', coordinates: [ev.coords.lng, ev.coords.lat] },
       properties: { id: ev.id, title: ev.title, min_zoom: ev.min_zoom } })) };
+  }
+  // Routes (Slice C): one line per route through its sourced stops, plus small dots for the stops. Era filter as pins.
+  function shownEvents() { return events.filter(ev => era === 'all' || ev.eras.includes(era)); }
+  function routeData() {
+    return { type: 'FeatureCollection', features: shownEvents().flatMap(ev => (ev.routes || []).map(r => ({
+      type: 'Feature', geometry: { type: 'LineString', coordinates: r.stops.map(st => [st.lng, st.lat]) },
+      properties: { id: ev.id, route: r.id, name: r.name } }))) };
+  }
+  function stopData() {
+    return { type: 'FeatureCollection', features: shownEvents().flatMap(ev => (ev.routes || []).flatMap(r => r.stops.map(st => ({
+      type: 'Feature', geometry: { type: 'Point', coordinates: [st.lng, st.lat] }, properties: { id: ev.id, name: st.name } })))) };
   }
   // Country names: every country and territory in the same layer, by the same rule. A name shows as soon as there is
   // room for it; larger countries are placed first only because they take more room. Zoom in and every name appears.
@@ -93,6 +106,8 @@
         s2: { type: 'raster', tiles: [S2_TILES], tileSize: 256, minzoom: 3, maxzoom: S2_MAX_Z, attribution: S2_CREDIT },
         places: { type: 'geojson', data: BASE + 'atlas/labels/ne_places.geojson', attribution: 'Names: Natural Earth (public domain)' },
         pins: { type: 'geojson', data: pinData() },
+        routes: { type: 'geojson', data: routeData() },
+        stops: { type: 'geojson', data: stopData() },
       },
       layers: [
         { id: 'space', type: 'background', paint: { 'background-color': '#06101d' } },
@@ -104,6 +119,14 @@
         waterLayer('names-oceans', 'ocean', 0),
         waterLayer('names-seas', 'sea', 2.5),
         countryLayer(),
+        // Routes sit under the pins: a dashed caravan line, an invisible wide line for taps, and named stops.
+        { id: 'route-hit', type: 'line', source: 'routes', filter: ['in', ['geometry-type'], ['literal', ['LineString', 'MultiLineString']]], paint: { 'line-width': 24, 'line-opacity': 0 } },
+        { id: 'route-line', type: 'line', source: 'routes', filter: ['in', ['geometry-type'], ['literal', ['LineString', 'MultiLineString']]],
+          layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#f2c94c', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 2.5, 6, 5], 'line-dasharray': [2, 1.2], 'line-opacity': 0.95 } },
+        { id: 'stop-dot', type: 'circle', source: 'stops', paint: { 'circle-radius': 4, 'circle-color': '#f2c94c', 'circle-stroke-width': 1.5, 'circle-stroke-color': '#07111f' } },
+        { id: 'stop-name', type: 'symbol', source: 'stops', minzoom: 2.6,
+          layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13, 'text-anchor': 'top', 'text-offset': [0, 0.6] },
+          paint: { 'text-color': '#ffe6a3', 'text-halo-color': '#07111f', 'text-halo-width': 1.8 } },
         // Pins: an invisible 22 px hit circle under each dot so small fingers can hit it.
         { id: 'pin-hit', type: 'circle', source: 'pins', paint: { 'circle-radius': 22, 'circle-opacity': 0, 'circle-stroke-opacity': 0 } },
         { id: 'pin-halo', type: 'circle', source: 'pins', paint: { 'circle-radius': 14, 'circle-color': '#2f9bff', 'circle-opacity': 0.3, 'circle-blur': 0.4 } },
@@ -169,11 +192,13 @@
       show(get(PREF, 'globe') !== 'flat');
     });
     // One tap handler: the nearest pin under the finger opens the drawer; the view stays where it is.
+    // Priority: pin, then route (so overlapping features never open two drawers).
+    const hitAt = pt => map.queryRenderedFeatures(pt, { layers: ['pin-hit'] })[0] || map.queryRenderedFeatures(pt, { layers: ['route-hit'] })[0];
     map.on('click', e => {
-      const hits = map.queryRenderedFeatures(e.point, { layers: ['pin-hit'] });
-      if (hits.length && window.PAPT_ATLAS_OPEN) window.PAPT_ATLAS_OPEN(hits[0].properties.id);
+      const hit = hitAt(e.point);
+      if (hit && window.PAPT_ATLAS_OPEN) window.PAPT_ATLAS_OPEN(hit.properties.id);
     });
-    map.on('mousemove', e => { map.getCanvas().style.cursor = map.queryRenderedFeatures(e.point, { layers: ['pin-hit'] }).length ? 'pointer' : ''; });
+    map.on('mousemove', e => { map.getCanvas().style.cursor = hitAt(e.point) ? 'pointer' : ''; });
     new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
@@ -182,6 +207,8 @@
     era = k;
     if (!map || !api.ready) return;
     map.getSource('pins').setData(pinData());
+    map.getSource('routes').setData(routeData());
+    map.getSource('stops').setData(stopData());
     map.flyTo(Object.assign({ duration: 1100, essential: false }, VIEWS[k] || VIEWS.all));
   };
   api.focus = id => {

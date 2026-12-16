@@ -1,10 +1,29 @@
 {
- "id": "silk-road", "title": "The Silk Road", "category": "exploration", "era": "ancient", "eras": ["ancient", "medieval"], "min_zoom": 1,
- "start_year": -130, "end_year": 1453, "date_display": "about 130 BCE – 1450s",
- "coords": {"lat": 39.65, "lng": 66.96}, "region": "Asia and Europe", "ss_codes": [],
+ "id": "silk-road",
+ "title": "The Silk Road",
+ "category": "exploration",
+ "era": "ancient",
+ "eras": [
+  "ancient",
+  "medieval"
+ ],
+ "min_zoom": 1,
+ "start_year": -130,
+ "end_year": 1453,
+ "date_display": "about 130 BCE – 1450s",
+ "coords": {
+  "lat": 39.65,
+  "lng": 66.96
+ },
+ "region": "Asia and Europe",
+ "ss_codes": [],
  "overview": {
-  "source": "Simple English Wikipedia", "title": "Silk Road", "url": "https://simple.wikipedia.org/wiki/Silk_Road",
-  "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "retrieved": "2026-12-15",
+  "source": "Simple English Wikipedia",
+  "title": "Silk Road",
+  "url": "https://simple.wikipedia.org/wiki/Silk_Road",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "retrieved": "2026-12-15",
   "note": "Paragraphs with spelling or factual errors were left out, footnote marks were removed, and the list of traded goods is shortened.",
   "paragraphs": [
    "The Silk Road was a group of trade routes across Asia that connected China with the Mediterranean region. It allowed Chinese traders to exchange things with Middle Eastern and Mediterranean traders.",
@@ -21,53 +40,283 @@
   ]
  },
  "must_know": [
-  {"id": "mk1", "fact": "The Silk Road was not one road but a group of trade routes across Asia that connected China with the Mediterranean region."},
-  {"id": "mk2", "fact": "Silk was only made in China, so in Europe it was rare and expensive — a sign of wealth and power."},
-  {"id": "mk3", "fact": "Many other goods traveled too: porcelain and pottery, spices, paper from China, metals and jewels."},
-  {"id": "mk4", "fact": "Ideas traveled with the goods: religion, science and technology. Buddhism reached China along the Silk Road."},
-  {"id": "mk5", "fact": "Most traders did not travel the whole way. They traded goods at stopping points, and the goods moved on from city to city."},
-  {"id": "mk6", "fact": "There were land routes across deserts and mountains, and sea routes across the Indian Ocean."},
-  {"id": "mk7", "fact": "Marco Polo, a merchant from Venice, traveled to China in the late 1200s and wrote about its huge cities full of silk and costly goods."},
-  {"id": "mk8", "fact": "The name \"Silk Road\" came much later: a German geographer named it in 1877."}
+  {
+   "id": "mk1",
+   "fact": "The Silk Road was not one road but a group of trade routes across Asia that connected China with the Mediterranean region."
+  },
+  {
+   "id": "mk2",
+   "fact": "Silk was only made in China, so in Europe it was rare and expensive — a sign of wealth and power."
+  },
+  {
+   "id": "mk3",
+   "fact": "Many other goods traveled too: porcelain and pottery, spices, paper from China, metals and jewels."
+  },
+  {
+   "id": "mk4",
+   "fact": "Ideas traveled with the goods: religion, science and technology. Buddhism reached China along the Silk Road."
+  },
+  {
+   "id": "mk5",
+   "fact": "Most traders did not travel the whole way. They traded goods at stopping points, and the goods moved on from city to city."
+  },
+  {
+   "id": "mk6",
+   "fact": "There were land routes across deserts and mountains, and sea routes across the Indian Ocean."
+  },
+  {
+   "id": "mk7",
+   "fact": "Marco Polo, a merchant from Venice, traveled to China in the late 1200s and wrote about its huge cities full of silk and costly goods."
+  },
+  {
+   "id": "mk8",
+   "fact": "The name \"Silk Road\" came much later: a German geographer named it in 1877."
+  }
  ],
  "primary_sources": [
-  {"id": "ps1", "type": "document", "title": "The Travels of Marco Polo — Prologue", "author": "Marco Polo (written down by Rustichello of Pisa); translated by Henry Yule", "date_display": "about 1298 (translation 1871, revised 1903)",
+  {
+   "id": "ps1",
+   "type": "document",
+   "title": "The Travels of Marco Polo — Prologue",
+   "author": "Marco Polo (written down by Rustichello of Pisa); translated by Henry Yule",
+   "date_display": "about 1298 (translation 1871, revised 1903)",
    "excerpt": "Great Princes, Emperors, and Kings, Dukes and Marquises, Counts, Knights, and Burgesses! and People of all degrees who desire to get knowledge of the various races of mankind and of the diversities of the sundry regions of the World, take this Book and cause it to be read to you. For ye shall find therein all kinds of wonderful things, and the divers histories of the Great Hermenia, and of Persia, and of the Land of the Tartars, and of India, and of many another country of which our Book doth speak, particularly and in regular succession, according to the description of Messer Marco Polo, a wise and noble citizen of Venice, as he saw them with his own eyes.",
-   "source_name": "Project Gutenberg eBook #10636", "source_url": "https://www.gutenberg.org/files/10636/10636-h/10636-h.htm", "covers": ["mk7"]},
-  {"id": "ps2", "type": "document", "title": "The Travels of Marco Polo — the trade of Cambaluc (Beijing)", "author": "Marco Polo; translated by Henry Yule", "date_display": "about 1298 (translation 1871, revised 1903)",
+   "source_name": "Project Gutenberg eBook #10636",
+   "source_url": "https://www.gutenberg.org/files/10636/10636-h/10636-h.htm",
+   "covers": [
+    "mk7"
+   ]
+  },
+  {
+   "id": "ps2",
+   "type": "document",
+   "title": "The Travels of Marco Polo — the trade of Cambaluc (Beijing)",
+   "author": "Marco Polo; translated by Henry Yule",
+   "date_display": "about 1298 (translation 1871, revised 1903)",
    "excerpt": "To this city also are brought articles of greater cost and rarity, and in greater abundance of all kinds, than to any other city in the world. For people of every description, and from every region, bring things (including all the costly wares of India, as well as the fine and precious goods of Cathay itself with its provinces) … As a sample, I tell you, no day in the year passes that there do not enter the city 1000 cart-loads of silk alone, from which are made quantities of cloth of silk and gold, and of other goods.",
-   "source_name": "Project Gutenberg eBook #10636", "source_url": "https://www.gutenberg.org/files/10636/10636-h/10636-h.htm", "covers": ["mk2", "mk7"]},
-  {"id": "ps3", "type": "document", "title": "The Travels of Marco Polo — the city of Cascar (Kashgar)", "author": "Marco Polo; translated by Henry Yule", "date_display": "about 1298 (translation 1871, revised 1903)",
+   "source_name": "Project Gutenberg eBook #10636",
+   "source_url": "https://www.gutenberg.org/files/10636/10636-h/10636-h.htm",
+   "covers": [
+    "mk2",
+    "mk7"
+   ]
+  },
+  {
+   "id": "ps3",
+   "type": "document",
+   "title": "The Travels of Marco Polo — the city of Cascar (Kashgar)",
+   "author": "Marco Polo; translated by Henry Yule",
+   "date_display": "about 1298 (translation 1871, revised 1903)",
    "excerpt": "There are a good number of towns and villages, but the greatest and finest is Cascar itself. The inhabitants live by trade and handicrafts; they have beautiful gardens and vineyards, and fine estates, and grow a great deal of cotton. From this country many merchants go forth about the world on trading journeys.",
-   "source_name": "Project Gutenberg eBook #10636", "source_url": "https://www.gutenberg.org/files/10636/10636-h/10636-h.htm", "covers": ["mk5"]}
+   "source_name": "Project Gutenberg eBook #10636",
+   "source_url": "https://www.gutenberg.org/files/10636/10636-h/10636-h.htm",
+   "covers": [
+    "mk5"
+   ]
+  }
  ],
  "books": [],
  "images": [
-  {"id": "img1", "kind": "map", "title": "Map of the Silk Road routes", "caption": "Red lines show the land routes and blue lines show the sea routes that linked China, India, Persia, Arabia, Egypt and Europe.", "year": "modern map",
-   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Silk_route.jpg/960px-Silk_route.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Silk_route.jpg",
-   "credit": "Splette, using NASA satellite imagery (Wikimedia Commons)", "license": "PD", "license_url": "https://creativecommons.org/publicdomain/mark/1.0/", "museum_name": null, "museum_city": null,
-   "what_is_visible": "Satellite map of Europe, Africa and Asia with red land routes and blue sea routes; labels Europe, Mediterranean Sea, Egypt, Arabia, Persia, India, China, Somalia, Indian Ocean, Java. No people."},
-  {"id": "img2", "kind": "map", "title": "A caravan on the Silk Road, from the Catalan Atlas", "caption": "A painted map from about 1375 showing a merchant caravan with camels and riders on its way to China.", "year": "about 1375",
-   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Caravane_sur_la_Route_de_la_soie_-_Atlas_catalan.jpg/960px-Caravane_sur_la_Route_de_la_soie_-_Atlas_catalan.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Caravane_sur_la_Route_de_la_soie_-_Atlas_catalan.jpg",
-   "credit": "Abraham Cresques, Catalan Atlas (Bibliothèque nationale de France), via Wikimedia Commons", "license": "PD", "license_url": "https://creativecommons.org/publicdomain/mark/1.0/", "museum_name": null, "museum_city": null,
-   "what_is_visible": "Medieval painted map detail: a line of grey camels with packs followed by men on foot and on horseback in colorful clothes and hats; small castle symbols, flags, compass lines and old handwriting. Fully clothed people, no fighting."},
-  {"id": "img3", "kind": "artifact", "title": "Camel figure, Tang dynasty", "caption": "A glazed clay camel made in China in the 700s. Two-humped camels carried goods across the deserts of the Silk Road.", "year": "700s",
-   "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/%E5%94%90_%E4%B8%89%E5%BD%A9%E9%A7%B1%E9%A7%9D%E4%BF%91-Camel_MET_67_43_1.jpeg", "source_url": "https://commons.wikimedia.org/wiki/File:%E5%94%90_%E4%B8%89%E5%BD%A9%E9%A7%B1%E9%A7%9D%E4%BF%91-Camel_MET_67_43_1.jpeg",
-   "credit": "The Metropolitan Museum of Art, 67.43.1 (via Wikimedia Commons)", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "museum_name": "The Metropolitan Museum of Art", "museum_city": "New York", "accession_number": "67.43.1",
-   "what_is_visible": "Black-and-white photo of a glazed ceramic two-humped camel standing on a small base, head raised. Nothing else."},
-  {"id": "img4", "kind": "artifact", "title": "The Registan in Samarkand", "caption": "Samarkand, in today's Uzbekistan, grew rich as a Silk Road trading city. These tiled buildings stand on its main square.", "year": "photo, 2000s",
-   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Memorial_complex_%22Registan%22_in_Samarkand_%2810%29.jpg/960px-Memorial_complex_%22Registan%22_in_Samarkand_%2810%29.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Memorial_complex_%22Registan%22_in_Samarkand_(10).jpg",
-   "credit": "Photo: Gilad Rom (Flickr), via Wikimedia Commons", "license": "CC-BY", "license_url": "https://creativecommons.org/licenses/by/2.0/", "museum_name": null, "museum_city": null,
-   "what_is_visible": "Wide photo of three large tiled buildings with tall arches, minarets and turquoise domes around a square under a blue sky; small tourists walking far away; trees. Nothing else."}
+  {
+   "id": "img1",
+   "kind": "map",
+   "title": "Map of the Silk Road routes",
+   "caption": "Red lines show the land routes and blue lines show the sea routes that linked China, India, Persia, Arabia, Egypt and Europe.",
+   "year": "modern map",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Silk_route.jpg/960px-Silk_route.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Silk_route.jpg",
+   "credit": "Splette, using NASA satellite imagery (Wikimedia Commons)",
+   "license": "PD",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "what_is_visible": "Satellite map of Europe, Africa and Asia with red land routes and blue sea routes; labels Europe, Mediterranean Sea, Egypt, Arabia, Persia, India, China, Somalia, Indian Ocean, Java. No people."
+  },
+  {
+   "id": "img2",
+   "kind": "map",
+   "title": "A caravan on the Silk Road, from the Catalan Atlas",
+   "caption": "A painted map from about 1375 showing a merchant caravan with camels and riders on its way to China.",
+   "year": "about 1375",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Caravane_sur_la_Route_de_la_soie_-_Atlas_catalan.jpg/960px-Caravane_sur_la_Route_de_la_soie_-_Atlas_catalan.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Caravane_sur_la_Route_de_la_soie_-_Atlas_catalan.jpg",
+   "credit": "Abraham Cresques, Catalan Atlas (Bibliothèque nationale de France), via Wikimedia Commons",
+   "license": "PD",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "what_is_visible": "Medieval painted map detail: a line of grey camels with packs followed by men on foot and on horseback in colorful clothes and hats; small castle symbols, flags, compass lines and old handwriting. Fully clothed people, no fighting."
+  },
+  {
+   "id": "img3",
+   "kind": "artifact",
+   "title": "Camel figure, Tang dynasty",
+   "caption": "A glazed clay camel made in China in the 700s. Two-humped camels carried goods across the deserts of the Silk Road.",
+   "year": "700s",
+   "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/%E5%94%90_%E4%B8%89%E5%BD%A9%E9%A7%B1%E9%A7%9D%E4%BF%91-Camel_MET_67_43_1.jpeg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%E5%94%90_%E4%B8%89%E5%BD%A9%E9%A7%B1%E9%A7%9D%E4%BF%91-Camel_MET_67_43_1.jpeg",
+   "credit": "The Metropolitan Museum of Art, 67.43.1 (via Wikimedia Commons)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "museum_name": "The Metropolitan Museum of Art",
+   "museum_city": "New York",
+   "accession_number": "67.43.1",
+   "what_is_visible": "Black-and-white photo of a glazed ceramic two-humped camel standing on a small base, head raised. Nothing else."
+  },
+  {
+   "id": "img4",
+   "kind": "artifact",
+   "title": "The Registan in Samarkand",
+   "caption": "Samarkand, in today's Uzbekistan, grew rich as a Silk Road trading city. These tiled buildings stand on its main square.",
+   "year": "photo, 2000s",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Memorial_complex_%22Registan%22_in_Samarkand_%2810%29.jpg/960px-Memorial_complex_%22Registan%22_in_Samarkand_%2810%29.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Memorial_complex_%22Registan%22_in_Samarkand_(10).jpg",
+   "credit": "Photo: Gilad Rom (Flickr), via Wikimedia Commons",
+   "license": "CC-BY",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "what_is_visible": "Wide photo of three large tiled buildings with tall arches, minarets and turquoise domes around a square under a blue sky; small tourists walking far away; trees. Nothing else."
+  }
  ],
  "quiz": [
-  {"id": "q1", "q": "What was the Silk Road?", "options": ["One long paved road from Rome to Beijing", "A group of trade routes connecting China with the Mediterranean", "A river in China", "A Roman army road"], "answer_index": 1, "explain": "It was a whole network of land and sea routes, not a single road.", "source_ref": "overview", "mk": "mk1"},
-  {"id": "q2", "q": "Why was silk so expensive in Europe?", "options": ["It was only made in China", "It was made of gold", "Only kings were allowed to wear it", "It came from the moon"], "answer_index": 0, "explain": "Silk was only made in China, so it had to travel thousands of miles to reach Europe.", "source_ref": "overview", "mk": "mk2"},
-  {"id": "q3", "q": "According to Marco Polo, how much silk entered the city of Cambaluc (Beijing) every day?", "options": ["10 cart-loads", "100 cart-loads", "1000 cart-loads", "None at all"], "answer_index": 2, "explain": "Marco Polo wrote that 1000 cart-loads of silk came into the city every single day.", "source_ref": "ps2", "mk": "mk7"},
-  {"id": "q4", "q": "Besides goods, what else traveled along the Silk Road?", "options": ["Nothing else", "Only soldiers", "Ideas, like religion, science and technology", "Electricity"], "answer_index": 2, "explain": "People traded ideas too. Buddhism reached China along the Silk Road.", "source_ref": "overview", "mk": "mk4"}
+  {
+   "id": "q1",
+   "q": "What was the Silk Road?",
+   "options": [
+    "One long paved road from Rome to Beijing",
+    "A group of trade routes connecting China with the Mediterranean",
+    "A river in China",
+    "A Roman army road"
+   ],
+   "answer_index": 1,
+   "explain": "It was a whole network of land and sea routes, not a single road.",
+   "source_ref": "overview",
+   "mk": "mk1"
+  },
+  {
+   "id": "q2",
+   "q": "Why was silk so expensive in Europe?",
+   "options": [
+    "It was only made in China",
+    "It was made of gold",
+    "Only kings were allowed to wear it",
+    "It came from the moon"
+   ],
+   "answer_index": 0,
+   "explain": "Silk was only made in China, so it had to travel thousands of miles to reach Europe.",
+   "source_ref": "overview",
+   "mk": "mk2"
+  },
+  {
+   "id": "q3",
+   "q": "According to Marco Polo, how much silk entered the city of Cambaluc (Beijing) every day?",
+   "options": [
+    "10 cart-loads",
+    "100 cart-loads",
+    "1000 cart-loads",
+    "None at all"
+   ],
+   "answer_index": 2,
+   "explain": "Marco Polo wrote that 1000 cart-loads of silk came into the city every single day.",
+   "source_ref": "ps2",
+   "mk": "mk7"
+  },
+  {
+   "id": "q4",
+   "q": "Besides goods, what else traveled along the Silk Road?",
+   "options": [
+    "Nothing else",
+    "Only soldiers",
+    "Ideas, like religion, science and technology",
+    "Electricity"
+   ],
+   "answer_index": 2,
+   "explain": "People traded ideas too. Buddhism reached China along the Silk Road.",
+   "source_ref": "overview",
+   "mk": "mk4"
+  }
  ],
  "coverage": {
-  "mk1": ["overview:p0"], "mk2": ["overview:p2", "ps2"], "mk3": ["overview:p4"], "mk4": ["overview:p9", "overview:p10"],
-  "mk5": ["overview:p6", "ps3"], "mk6": ["overview:p7", "overview:p8"], "mk7": ["ps1", "ps2"], "mk8": ["overview:p3"]
- }
+  "mk1": [
+   "overview:p0"
+  ],
+  "mk2": [
+   "overview:p2",
+   "ps2"
+  ],
+  "mk3": [
+   "overview:p4"
+  ],
+  "mk4": [
+   "overview:p9",
+   "overview:p10"
+  ],
+  "mk5": [
+   "overview:p6",
+   "ps3"
+  ],
+  "mk6": [
+   "overview:p7",
+   "overview:p8"
+  ],
+  "mk7": [
+   "ps1",
+   "ps2"
+  ],
+  "mk8": [
+   "overview:p3"
+  ]
+ },
+ "routes": [
+  {
+   "id": "land",
+   "name": "Main land route",
+   "note": "One of many paths. Caravans split around the Taklamakan Desert and met again at Kashgar.",
+   "waypoints": [
+    {
+     "name": "Chang'an (Xi'an)",
+     "lat": 34.27,
+     "lng": 108.95,
+     "source_url": "https://asiasociety.org/node/13210"
+    },
+    {
+     "name": "Dunhuang",
+     "lat": 40.14,
+     "lng": 94.66,
+     "source_url": "https://fr.unesco.org/silkroad/modules/custom/silkroad_interactive_map/html/SilkRoadMap.html"
+    },
+    {
+     "name": "Kashgar",
+     "lat": 39.47,
+     "lng": 75.99,
+     "source_url": "https://asiasociety.org/node/13210"
+    },
+    {
+     "name": "Samarkand",
+     "lat": 39.65,
+     "lng": 66.96,
+     "source_url": "https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/what%20is%20the%20silk%20route.pdf"
+    },
+    {
+     "name": "Merv",
+     "lat": 37.66,
+     "lng": 62.19,
+     "source_url": "https://en.wikipedia.org/wiki/Silk_Road"
+    },
+    {
+     "name": "Rayy (near Tehran)",
+     "lat": 35.59,
+     "lng": 51.44,
+     "source_url": "https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/what%20is%20the%20silk%20route.pdf"
+    },
+    {
+     "name": "Damascus",
+     "lat": 33.51,
+     "lng": 36.29,
+     "source_url": "https://asiasociety.org/node/13210"
+    }
+   ]
+  }
+ ]
 }

@@ -53,11 +53,25 @@
   function scalePins() {
     const px = map.getBoundingClientRect().width || W.w;
     const s = view.w / px * (px < 700 ? 1.15 : 1);   // map units per screen pixel: pins keep the same size on screen at every zoom and screen size
+    for (const g of map.querySelectorAll('.stop')) g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + g.dataset.y + ') scale(' + s + ')');
+    map.classList.toggle('far', W.w / view.w < 2.2);   // stop names show once zoomed in, so they never pile up
     for (const g of map.querySelectorAll('.pin')) g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + g.dataset.y + ') scale(' + s + ')');
   }
   function drawPins() {
     const g = $('pins');
     g.textContent = '';
+    // Routes first, under the pins: a dashed caravan line through the sourced stops; tapping it opens the event.
+    for (const ev of shown()) for (const r of ev.routes || []) {
+      const line = svg('polyline', { class: 'route', points: r.stops.map(st => st.x + ',' + st.y).join(' '), role: 'button', tabindex: '-1', 'aria-label': r.name + ': ' + r.stops.map(st => st.name).join(', ') });
+      line.addEventListener('click', e => { e.stopPropagation(); open(ev.id); });
+      g.append(line);
+      for (const st of r.stops) {
+        const d = svg('g', { class: 'stop', 'data-x': st.x, 'data-y': st.y });
+        d.append(svg('circle', { r: 4 }));
+        const t = svg('text', { x: 0, y: 15 }); t.textContent = st.name; d.append(t);
+        g.append(d);
+      }
+    }
     for (const ev of shown()) {
       const pin = svg('g', { class: 'pin', tabindex: '0', role: 'button', 'aria-label': ev.title + ', ' + ev.date_display, 'data-x': ev.pin.x, 'data-y': ev.pin.y });
       pin.append(svg('circle', { class: 'halo', r: 14 }), svg('circle', { class: 'dot', r: 8 }));

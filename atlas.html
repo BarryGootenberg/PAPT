@@ -38,6 +38,10 @@ h1{margin:6px 0 0;font:800 clamp(30px,5vw,44px)/1.05 var(--body);letter-spacing:
 #globe .maplibregl-ctrl-attrib-button{filter:invert(1)}
 .viewtoggle{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
 #map.drag{cursor:grabbing}
+#map .route{fill:none;stroke:#f2c94c;stroke-width:3;stroke-dasharray:7 4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;pointer-events:visibleStroke}
+#map.far .stop text{display:none}
+#map .stop circle{fill:#f2c94c;stroke:var(--bg);stroke-width:1.5}
+#map .stop text{font:600 11px/1 var(--body);fill:color-mix(in srgb,#f2c94c 55%,var(--ink));text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
 #map .sea{fill:color-mix(in srgb,var(--accent) 7%,var(--panel2))}
 #map .grid{fill:none;stroke:color-mix(in srgb,var(--line) 55%,transparent);stroke-width:.5;vector-effect:non-scaling-stroke}
 #map .land{fill:color-mix(in srgb,var(--accent2) 24%,var(--panel));stroke:color-mix(in srgb,var(--accent2) 40%,var(--line));stroke-width:.6;vector-effect:non-scaling-stroke}
