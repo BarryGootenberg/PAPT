@@ -147,3 +147,10 @@ ok(removed >= 1 && !sqlite.prepare('SELECT 1 FROM guest_passes WHERE code = ?').
 // ---- the family path is unchanged
 ok((await call('/ping', { family: true })).status === 200, 'family code still opens the relay');
 ok((await call('/ping')).status === 401, 'no family code and no guest token → refused');
+
+// ---- the app sets the whole device aside (unsent Boss Fight results, XP, saves), and never wipes it with nothing to restore
+import { readFileSync } from 'node:fs';
+const app = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+ok(/k\.startsWith\('papt-'\)/.test(app) && /homeKeys\(\)/.test(app), 'guest pass sets aside every papt-* key on the device');
+ok(app.indexOf("localStorage.setItem(GUEST_STASH") < app.indexOf("'/guest/claim'"), 'family data is saved aside before the invite is claimed');
+ok(/if \(!raw\) \{ if \(!TUTR_GUEST\.active\) location\.replace/.test(app), '"Back to my Tutr" with nothing set aside just goes home');

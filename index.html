@@ -848,7 +848,9 @@ const FIELDS = ['nickname', 'tutorName', 'math', 'science', 'ela', 'civics', 'el
 const INVITE = (() => { const m = /[?&]i=([0-9A-Za-z]{6})(?:&|$)/.exec(location.search); return m ? m[1] : ''; })();
 if (INVITE) history.replaceState(null, '', location.pathname + location.hash);
 const GUEST_STASH = 'tutr-home-stash-v1';         // this device's own Tutr, put aside while a guest pass is on it
-const HOME_KEYS = ['papt-app-v1', 'papt-session-v1', 'papt-profile-v1'];
+// Everything Tutr keeps on this device (family code, sign-in, picked child, unsent Boss Fight results and XP, saves,
+// settings) is a papt-* key. A guest pass sets all of them aside and starts clean; they all come back afterwards.
+const homeKeys = () => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('papt-')) out.push(k); } } catch (e) { /* none */ } return out; };
 
 let store = load();            // { relay, code, pinHash, state }
 let server = { data: false, limits: false, model: '' };
@@ -907,8 +909,8 @@ const INVITE_ERRORS = {
 };
 function showGuest(mark, title, text, homeBtn) {
   $('g-mark').textContent = mark; $('g-title').textContent = title; $('g-text').textContent = text || '';
-  let stash = null; try { stash = localStorage.getItem(GUEST_STASH); } catch (e) { /* none */ }
-  $('g-home').hidden = !(homeBtn && stash);
+  let stash = null, own = false; try { stash = localStorage.getItem(GUEST_STASH); own = !TUTR_GUEST.active && Boolean(load().code); } catch (e) { /* none */ }
+  $('g-home').hidden = !(homeBtn && (stash || own));
   show('guest');
 }
 let guestTimer = 0;
@@ -924,23 +926,31 @@ function guestState() { return { profile: { nickname: 'Guest', tutorName: 'Genie
 async function claimInvite(code) {
   showGuest('🎟️', 'Opening your guest pass…', '');
   const relay = String(store.relay || DEFAULT_RELAY).replace(/\/+$/, '');
+  // Set this device's own Tutr aside first (family code, sign-in, unsent fights…). If that can't be saved, stop here:
+  // the invite stays unclaimed and nothing of the family's is touched.
+  let madeStash = false;
+  try {
+    if (!TUTR_GUEST.active && !localStorage.getItem(GUEST_STASH)) {
+      const keep = {}; for (const k of homeKeys()) keep[k] = localStorage.getItem(k);
+      if (load().code) { localStorage.setItem(GUEST_STASH, JSON.stringify(keep)); madeStash = true; }   // only a device with its own family setup
+    }
+  } catch (e) { showGuest('💾', 'This device is out of space', 'Free up some browser storage, then open the invite link again. The link still works.'); return false; }
+  const undoStash = () => { if (madeStash) try { localStorage.removeItem(GUEST_STASH); } catch (e) { /* fine */ } };
   let res, data = null;
   try {
     res = await fetch(relay + '/guest/claim', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) });
     data = await res.json().catch(() => null);
-  } catch (e) { showGuest('📡', 'Could not reach Tutr', 'Check the internet connection, then open the invite link again.'); return false; }
+  } catch (e) { undoStash(); showGuest('📡', 'Could not reach Tutr', 'Check the internet connection, then open the invite link again.'); return false; }
   if (!res.ok || !data || !data.token) {
+    undoStash();
     const m = INVITE_ERRORS[data && data.error] || (res.status === 429 ? ['Too many tries.', 'Wait 15 minutes, then open the link again.'] : ['That invite link did not work.', 'Ask for a new invite link.']);
     showGuest('🔒', m[0], m[1], true);
     return false;
   }
-  // Put this device's own Tutr (family code, sign-in, picked child) aside, so the guest never runs as the family.
   try {
-    if (!TUTR_GUEST.active && !localStorage.getItem(GUEST_STASH)) {
-      const keep = {}; for (const k of HOME_KEYS) keep[k] = localStorage.getItem(k);
-      if (keep['papt-app-v1']) localStorage.setItem(GUEST_STASH, JSON.stringify(keep));
-    }
-    for (const k of HOME_KEYS) localStorage.removeItem(k);
+    const theme = localStorage.getItem('papt-theme-v1');
+    for (const k of homeKeys()) localStorage.removeItem(k);
+    if (theme) localStorage.setItem('papt-theme-v1', theme);   // the look carries over; nothing else does
   } catch (e) { /* private mode */ }
   TUTR_GUEST.set({ token: data.token, code: data.code, label: data.label || '', expires_at: data.expires_at, skew: (data.now || 0) - Math.floor(Date.now() / 1000), lang: data.lang || 'en', expired: false });
   document.documentElement.dataset.role = 'guest';
@@ -949,9 +959,12 @@ async function claimInvite(code) {
   return true;
 }
 function restoreHome() {
+  let raw = null; try { raw = localStorage.getItem(GUEST_STASH); } catch (e) { /* none */ }
+  if (!raw) { if (!TUTR_GUEST.active) location.replace(location.pathname); return; }   // nothing was set aside: just go home
   try {
-    const keep = JSON.parse(localStorage.getItem(GUEST_STASH) || 'null');
-    if (keep) for (const k of HOME_KEYS) { if (keep[k] == null) localStorage.removeItem(k); else localStorage.setItem(k, keep[k]); }
+    const keep = JSON.parse(raw);
+    for (const k of homeKeys()) localStorage.removeItem(k);          // the guest's own leftovers (unsent fights, saves) go
+    if (keep) for (const [k, v] of Object.entries(keep)) if (v != null) localStorage.setItem(k, v);
     localStorage.removeItem(GUEST_STASH);
   } catch (e) { /* private mode */ }
   TUTR_GUEST.clear();
