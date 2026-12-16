@@ -151,7 +151,11 @@ ok(mangledLinks([{ name: 'a.js', text: "'[https://x](https://x)'" }]).length ===
 ok(real.every(ev => (ev.eras || [ev.era]).includes(ev.era)), 'every live event keeps its main era');
 ok(page.includes('src="atlas-globe.js"') && page.includes('id="globe"') && page.includes('id="viewToggle"'), 'atlas.html loads the globe and its Flat map / Globe switch');
 ok(/canWebGL/.test(globe) && /tilesReachable\(3000\)/.test(globe) && /fallback\(/.test(globe), 'no WebGL or no tiles within 3 s: the flat map stays');
-ok(!/https?:\/\//.test(globe.replace(/^\s*\/\/.*$/gm, '')), 'the globe fetches nothing from other sites');
+const hosts = [...globe.replace(/^\s*\/\/.*$/gm, '').matchAll(/https?:\/\/([^/'"\s]+)/g)].map(m => m[1]);
+ok(hosts.length && hosts.every(h => h === 'tiles.maps.eox.at' || h === 's2maps.eu'), 'the only outside address is EOX Sentinel-2 (and its credit): ' + [...new Set(hosts)].join(', '));
+ok(/s2cloudless_3857\//.test(globe) && !/s2cloudless-20\d\d/.test(globe), 'EOX layer is the 2016 one (CC BY 4.0), not a non-commercial year');
+ok(globe.includes("'Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)'") && /compact: false/.test(globe), 'EOX credit uses the required wording and stays visible');
+ok(/id: 'earth'[\s\S]*id: 'sentinel2'[\s\S]*labelLayer\('names-1'[\s\S]*id: 'pin-dot'/.test(globe), 'layer order: Blue Marble, Sentinel-2, names, pins');
 ok(/type: 'globe'/.test(globe) && /disableRotation/.test(globe) && /'circle-radius': 22/.test(globe), 'globe projection, no tilting/rotating, kid-sized tap circles');
 ok(/MutationObserver\(applyTheme\)/.test(globe), 'the globe follows theme changes');
 ok(/PAPT_ATLAS_OPEN/.test(js) && /PAPT_GLOBE/.test(js), 'globe pins open the same drawer; era buttons and zoom buttons drive the globe');

@@ -1,6 +1,8 @@
 // PAPT World Atlas v1.5, Slice A: the 3D globe (MapLibre GL JS v5) on top of the flat d3 map.
-// Everything comes from this site: the MapLibre library (vendor/maplibre), NASA Blue Marble tiles (atlas/tiles),
-// Natural Earth place names (atlas/labels) and Noto Sans letters (atlas/fonts). Nothing is fetched from anyone else.
+// The globe always works from this site alone: the MapLibre library (vendor/maplibre), NASA Blue Marble tiles (atlas/tiles),
+// Natural Earth place names (atlas/labels) and Noto Sans letters (atlas/fonts).
+// One live extra, and the only one: EOX Sentinel-2 cloudless 2016 (CC BY 4.0, commercial-safe) streams in on top from
+// zoom 4 so close-ups stay sharp. Offline or if EOX is slow, Blue Marble simply shows underneath.
 // If the device has no WebGL, or the tiles don't load within a few seconds, the flat map stays (it works offline).
 // atlas.js owns the era buttons, the list and the drawer; it talks to this file through window.PAPT_GLOBE.
 (function () {
@@ -9,6 +11,11 @@
   const BASE = location.origin + location.pathname.replace(/[^/]*$/, '');   // string join, never new URL(): it would encode {z}/{fontstack}
   const TILES = BASE + 'atlas/tiles/bluemarble/{z}/{x}/{y}.webp';
   const MAX_TILE_Z = 5;
+  // EOX Sentinel-2 cloudless, the 2016 layer only: CC BY 4.0. (2018 and later are non-commercial; don't switch without a license.)
+  const S2_TILES = 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg';
+  const S2_MAX_Z = 13, MAX_ZOOM = 14;   // 10 m pixels: sharp to about 13, one level of enlarging allowed
+  // Required wording. The address is plain text, not a link: nothing in the Atlas leads out of PAPT.
+  const S2_CREDIT = 'Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)';
   // Where each era opens (lon, lat, zoom). A ?event= link wins over these.
   const VIEWS = {
     all: { center: [20, 28], zoom: 1.6 },
@@ -77,12 +84,17 @@
       sky: { 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 4, 0.6, 6, 0] },
       sources: {
         earth: { type: 'raster', tiles: [TILES], tileSize: 256, maxzoom: MAX_TILE_Z, attribution: 'Imagery: NASA Blue Marble (public domain)' },
+        s2: { type: 'raster', tiles: [S2_TILES], tileSize: 256, minzoom: 3, maxzoom: S2_MAX_Z, attribution: S2_CREDIT },
         places: { type: 'geojson', data: BASE + 'atlas/labels/ne_places.geojson', attribution: 'Names: Natural Earth (public domain)' },
         pins: { type: 'geojson', data: pinData() },
       },
       layers: [
         { id: 'space', type: 'background', paint: { 'background-color': '#06101d' } },
         { id: 'earth', type: 'raster', source: 'earth', paint: { 'raster-fade-duration': 150 } },
+        // Sharp imagery fades in between zoom 4 and 5, above Blue Marble and below every name and pin
+        // (and below the historical map overlays that Slice B adds).
+        { id: 'sentinel2', type: 'raster', source: 's2', minzoom: 4,
+          paint: { 'raster-fade-duration': 250, 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0, 5, 1] } },
         labelLayer('names-1', 0, 2, 0),
         labelLayer('names-2', 2, 3, 2),
         labelLayer('names-3', 3, 99, 3),
@@ -132,14 +144,14 @@
     let loaded = false;
     try {
       map = new ml.Map(Object.assign({
-        container: 'globe', style: style(), minZoom: 0.6, maxZoom: MAX_TILE_Z + 1.2,
+        container: 'globe', style: style(), minZoom: 0.6, maxZoom: MAX_ZOOM,
         dragRotate: false, pitchWithRotate: false, touchPitch: false, attributionControl: false,
         fadeDuration: 150, maxTileCacheZoomLevels: 6,
       }, startView()));
     } catch (e) { return fallback('MapLibre could not start'); }
     map.touchZoomRotate.disableRotation();
     map.keyboard.disableRotation();
-    map.addControl(new ml.AttributionControl({ compact: true, customAttribution: 'Map engine: MapLibre' }), 'bottom-right');
+    map.addControl(new ml.AttributionControl({ compact: false, customAttribution: 'Map engine: MapLibre' }), 'bottom-right');
     // The base imagery must come up; one missing place-name or letter file is fine.
     const watchdog = setTimeout(() => { if (!loaded) fallback('globe did not finish loading'); }, 12000);
     map.on('error', e => { if (!loaded && e && e.sourceId === 'earth') { clearTimeout(watchdog); fallback('base tiles failed'); } });
