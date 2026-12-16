@@ -1808,6 +1808,7 @@ function openWho(must) {
   }
   $('whoPass').value = ''; $('whoPassBox').hidden = true; $('whoGo').disabled = true;
   $('whoError').hidden = true; $('whoCancel').hidden = must;
+  $('whoHelp').textContent = PAPT_SESSION.role === 'parent' ? 'Pick which child to see. You stay signed in as the parent.' : 'Pick who\'s using PAPT on this device. A parent password is needed to switch.';
   $('whoDialog').showModal();
 }
 $('whoGrid').addEventListener('click', e => {
