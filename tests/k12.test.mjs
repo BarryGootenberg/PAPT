@@ -109,7 +109,7 @@ const done = text => ({ stop_reason: 'end_turn', content: [{ type: 'text', text 
 script = [use('library', 'adding fractions numerators'), done('Same-size pieces: add the tops.')];
 let res = await (await post('/chat', { messages: [{ role: 'user', content: 'how do I add 1/4 + 2/4' }], state: { profile: {} } })).json();
 const toolText = claude[1].messages.at(-1).content[0].content;
-ok(/PAPT library/.test(toolText) && /numerators/.test(toolText) && res.sources[0].name === 'OpenStax', 'look_up library returns the textbook passage and credits OpenStax');
+ok(/Tutr library/.test(toolText) && /numerators/.test(toolText) && res.sources[0].name === 'OpenStax', 'look_up library returns the textbook passage and credits OpenStax');
 ok(claude[0].tools.find(t => t.name === 'look_up').input_schema.properties.shelf.enum[0] === 'library', 'library is the first shelf offered');
 ok(/try this FIRST for anything from school/.test(claude[0].system[0].text), 'tutor is told to use the library first');
 script = [use('encyclopedia', 'Artemis II'), done('It is a Moon flyby.')];

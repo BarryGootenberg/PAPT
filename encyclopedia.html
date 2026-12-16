@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PAPT Encyclopedia</title>
+<title>Tutr Encyclopedia</title>
 <script src="theme.js"></script>
 <script src="profile.js"></script>
 <link rel="stylesheet" href="theme.css">
@@ -216,7 +216,7 @@ kbd.cap.num{min-width:22px;padding:0 5px;background:linear-gradient(180deg,color
       <div class="grid" id="discGrid"></div>
     </section>
     <div class="sl-list" id="slangHit" hidden></div>
-    <h2 id="entriesTitle" style="margin:0 0 12px;font-size:22px">📚 PAPT entries</h2>
+    <h2 id="entriesTitle" style="margin:0 0 12px;font-size:22px">📚 Tutr entries</h2>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>Nothing matches that yet. Try another word, or ask your tutor.</p>
     <section class="library" id="library" hidden aria-live="polite">
@@ -423,13 +423,13 @@ function route() {
     addRecent(e.id);
     paintEntry(e);
     $('browse').hidden = true; $('entry').hidden = false;
-    document.title = e.title.split(':')[0] + ' · PAPT Encyclopedia';
+    document.title = e.title.split(':')[0] + ' · Tutr Encyclopedia';
     window.scrollTo(0, 0);
     $('entry').focus({ preventScroll: true });
   } else {
     document.body.classList.remove('in-entry', 'wide-entry');
     $('entry').hidden = true; $('browse').hidden = false;
-    document.title = 'PAPT Encyclopedia';
+    document.title = 'Tutr Encyclopedia';
     paintRecent(); paintGrid();
   }
 }
@@ -578,7 +578,7 @@ async function openLibraryEntry(id) {
   }
   art.append(body, actions, src);
   art.setAttribute('aria-labelledby', 'entryTitle');
-  document.title = x.title + ' · PAPT Encyclopedia';
+  document.title = x.title + ' · Tutr Encyclopedia';
   window.scrollTo(0, 0);
   art.focus({ preventScroll: true });
 }
@@ -672,10 +672,10 @@ async function openDiscovery(topic) {
   art.append(headOf(x.c.icon, x.c.name, dLabel(x.t)));
   const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = 'Opening it up…';
   art.append(wait);
-  document.title = dLabel(x.t) + ' · PAPT Encyclopedia';
+  document.title = dLabel(x.t) + ' · Tutr Encyclopedia';
   const another = document.createElement('a'); another.className = 'cta alt'; another.textContent = '🎲 Another discovery';
   another.href = '#wiki/' + encodeURIComponent(randomDiscovery());
-  if (!relayInfo()) { wait.textContent = 'Open the PAPT app on this device first, then come back. Discoveries load through your tutor\'s connection.'; return; }
+  if (!relayInfo()) { wait.textContent = 'Open the Tutr app on this device first, then come back. Discoveries load through your tutor\'s connection.'; return; }
   const d = await relayGet('/wiki/more?topic=' + encodeURIComponent(x.t));
   if (decodeURIComponent(location.hash.slice(1)) !== 'wiki/' + topic) return;    // he already went somewhere else
   wait.remove();
@@ -738,7 +738,7 @@ function dictCard(entries) {
   return d;
 }
 async function dictWords(art) {
-  document.title = 'Dictionary · PAPT Encyclopedia';
+  document.title = 'Dictionary · Tutr Encyclopedia';
   const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = 'Checking the dictionary…';
   art.append(wait);
   const probe = await relayGet('/dict?word=water');
@@ -811,7 +811,7 @@ function slangCard(e) {
   return c;
 }
 function slangPane(art) {
-  document.title = 'Slang & Shorthand · PAPT Encyclopedia';
+  document.title = 'Slang & Shorthand · Tutr Encyclopedia';
   const intro = document.createElement('p'); intro.className = 'note';
   intro.textContent = SH.SLANG.length + ' texting, gaming and online terms: what they mean, the tone, and whether they are OK for school or work.';
   const box = document.createElement('div'); box.className = 'dictbox';
@@ -869,7 +869,7 @@ function keysFor(sy, os) {
   return { caps: capsFor('Win + .', false), then: 'then the Ω Symbols tab' };
 }
 function symbolsPane(art) {
-  document.title = 'Symbols & Shortcuts · PAPT Encyclopedia';
+  document.title = 'Symbols & Shortcuts · Tutr Encyclopedia';
   document.body.classList.add('wide-entry');
   let os = IS_MAC ? 'mac' : 'win';
   try { os = localStorage.getItem('papt-symbols-os') || os; } catch (e) { /* default */ }

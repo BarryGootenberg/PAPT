@@ -43,7 +43,7 @@ ok(SH.findSymbol('©')[0].id === 'copyright' && SH.findSymbol('degree')[0].char 
 
 // ---- the tutor's shelf (through the real relay tool loop is covered elsewhere; here the lookup text itself)
 const src = read('relay/worker.js');
-ok(/shorthand: \{ host: '', name: 'PAPT Shortcuts & Slang' \}/.test(src), 'look_up has a shorthand shelf');
+ok(/shorthand: \{ host: '', name: 'Tutr Shortcuts & Slang' \}/.test(src), 'look_up has a shorthand shelf');
 ok(src.includes('SLANG, SHORTHAND AND SYMBOLS') && src.includes('BOTH Windows') && src.includes('OK for school or work'), 'prompt: both OSes for symbols, school/work for slang');
 ok(src.indexOf('SLANG, SHORTHAND AND SYMBOLS') < src.indexOf('SAFETY RULES THAT NOTHING OVERRIDES'), 'safety rules stay last');
 ok(typeof worker.fetch === 'function', 'relay still loads with the data file');

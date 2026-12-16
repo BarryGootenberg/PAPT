@@ -1,4 +1,4 @@
-# PAPT
+# PAPT (shown to users as Tutr)
 
 A private AI tutor app for one 7th grader. The tutor never does homework: it checks work the student already did, gives hints, teaches, and runs a boss fight at the end.
 
@@ -8,6 +8,8 @@ A private AI tutor app for one 7th grader. The tutor never does homework: it che
 |---|---|
 | `index.html` | The app (served by GitHub Pages) |
 | `bossfight.html`, `art/` | Boss Fight practice arena and its artwork |
+| `404.html` | Turns short invite links (`/i/<code>`) into the app's claim screen |
+| `relay/guests.js` | Guest passes: single-claim invites with a clock and a call cap |
 | `relay/worker.js` | The relay. Paste it into a Cloudflare Worker. It holds the secrets and talks to Claude |
 | `relay/knowledge.js` | Dictionary + big encyclopedia routes for the relay (D1 `KB`, R2 `ENC`) |
 | `scripts/ingest_knowledge.py` | Builds and uploads the dictionary (and, optionally, a Simple Wikipedia dump) |
@@ -38,6 +40,17 @@ API keys, the family code, GitHub tokens, the student's profile, homework photos
 | `STUDENT_GRADE` | Text, optional | Grade for library search and the skill list, 0 (K) to 12. Default 7. The grade picked on the Parent screen (saved in KV) wins over this |
 | `STANDARDS_JURISDICTION` | Text, optional | State whose standards feed the skill list. Default `Florida` |
 | `WIKI_CONTACT` | Text, optional | Contact (URL or email) sent to Wikipedia in the User-Agent. Default: `ALLOWED_ORIGIN` |
+
+## Guest passes (Tutr invites)
+
+`relay/guests.js`, table `guest_passes` in D1 `papt-mastery` (binding `MDB`, made on first use; also `migrations/0002_guest_passes.sql`). Parent Center → **Invites & guest passes**: pick a label, 2h / 24h / 48h / 7d, a tutor-call cap (default 150), a grade and the tutor's language, and copy the link `…/i/<6-char code>`. Everything about the pass lives on the relay; the link holds only the code.
+
+- `404.html` turns `…/i/<code>` into `…/?i=<code>`; the app POSTs `/guest/claim` and wipes the code from the address bar. A plain link open (chat-app previews) claims nothing.
+- One atomic UPDATE claims it: the clock starts then, a random token is minted and only its SHA-256 is stored. A second device gets "already claimed".
+- Guest calls send `x-guest` instead of the family code (a guest never gets it). Every call is checked against the hash, `expires_at`, the status and the cap; `/chat`, `/wrapup`, `/quiz` and new (uncached) voice clips count. Past a limit: `403 { "error": "guest_expired" }` and the app locks.
+- Guests run as `guest_<code>` with no data repo, no Skill Rematch tables, no family district and no household daily-message count, so nothing reaches the kids' progress, mistake logs or weekly reports. Parent screens, profile writes and PIN routes are refused.
+- Opened on a family device, the family's own sign-in is put aside and comes back with "Back to my Tutr" when the pass ends.
+- Rows are deleted 7 days after a pass ends (weekly cron, and each time the parent opens the list).
 
 ## Skill Rematch (Mistake-to-Mastery, Phase 1)
 

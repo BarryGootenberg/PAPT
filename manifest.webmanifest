@@ -1,7 +1,7 @@
 {
-  "name": "PAPT Tutor",
-  "short_name": "PAPT",
-  "description": "A private AI tutor and Boss Fight arena for one family.",
+  "name": "Tutr",
+  "short_name": "Tutr",
+  "description": "Tutr: a private AI tutor, tailored to every student, with a Boss Fight arena.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

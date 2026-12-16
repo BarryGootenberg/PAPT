@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PAPT Bar Mitzvah</title>
+<title>Tutr Bar Mitzvah</title>
 <script src="theme.js"></script>
 <script src="profile.js"></script>
 <link rel="stylesheet" href="theme.css">
@@ -149,7 +149,7 @@ function show() {
   const iso = $('dob').value, err = $('err');
   const r = window.PAPT_BM.lookup(window.PAPT_BARMITZVAH, iso, $('sunset').checked);
   if (r.error) {
-    err.textContent = r.error === 'range' ? 'PAPT covers birthdays from ' + nice(r.first) + ' to ' + nice(r.last) + '.' : 'Pick your birthday first.';
+    err.textContent = r.error === 'range' ? 'Tutr covers birthdays from ' + nice(r.first) + ' to ' + nice(r.last) + '.' : 'Pick your birthday first.';
     err.hidden = false; $('out').hidden = true; $('reader').hidden = true; return;
   }
   err.hidden = true;

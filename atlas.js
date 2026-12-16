@@ -227,7 +227,7 @@
     return el('span', null, im.credit + ' · ', link(im.license_url, im.license), ' · ', link(im.source_url, 'record'));
   }
   function drawPics(body, ev) {
-    if (!relay()) { body.append(el('div', { class: 'nopics' }, el('span', { style: 'font-size:28px' }, '📍'), 'Pictures show once PAPT is connected. Open the Home page once, then come back.')); return; }
+    if (!relay()) { body.append(el('div', { class: 'nopics' }, el('span', { style: 'font-size:28px' }, '📍'), 'Pictures show once Tutr is connected. Open the Home page once, then come back.')); return; }
     const list = ev.images.filter(im => !hidden.has(ev.id + '/' + im.id));
     const maps = list.filter(im => im.kind === 'map' || im.kind === 'document'), things = list.filter(im => !(im.kind === 'map' || im.kind === 'document'));
     const none = el('div', { class: 'nopics', hidden: true }, el('span', { style: 'font-size:28px' }, '📍'), 'The pictures for this event are being checked. Read the story and sources in the meantime.');
@@ -309,7 +309,7 @@
         out.append(' ', again);
       } catch (e) {
         btn.disabled = false;
-        out.textContent = e.message === 'offline' ? 'Checking needs PAPT to be connected. Open the Home page once, then come back.' : 'Could not check right now. Try again in a minute.';
+        out.textContent = e.message === 'offline' ? 'Checking needs Tutr to be connected. Open the Home page once, then come back.' : 'Could not check right now. Try again in a minute.';
       }
     });
   }

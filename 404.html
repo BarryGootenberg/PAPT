@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tutr</title>
+<script>
+// This page can be served at any depth, so relative links are anchored at the app's folder.
+document.write('<base href="' + (/^\/PAPT\//.test(location.pathname) ? '/PAPT/' : '/') + '">');
+</script>
+<script>
+// GitHub Pages has no server routes, so a short invite link (…/i/<code>) lands on this page.
+// It hands the code to the app (…/?i=<code>), which claims it with one POST to the relay and then wipes the code
+// from the address bar. The link itself claims nothing, so chat-app link previews can't use the invite up.
+(function () {
+  var m = /^(.*?\/)i\/([0-9A-Za-z]{6})\/?$/.exec(location.pathname);
+  if (m) { location.replace(m[1] + '?i=' + m[2]); return; }
+  document.addEventListener('DOMContentLoaded', function () { document.getElementById('nf').hidden = false; });
+})();
+</script>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<style>
+html,body{height:100%;margin:0;background:var(--bg,#10122b);color:var(--ink,#eaf4ff);font:500 18px/1.5 var(--body,system-ui,sans-serif)}
+main{min-height:100%;display:grid;place-items:center;text-align:center;padding:24px}
+a{color:var(--accent2,#31d0ff)}
+</style>
+</head>
+<body>
+<main><div id="nf" hidden><h1 style="margin:0 0 8px">Tutr</h1><p>That page isn't here.</p><p><a href="./">Open Tutr</a></p></div></main>
+</body>
+</html>

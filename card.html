@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PAPT · My Profile</title>
+<title>Tutr · My Profile</title>
 <script src="theme.js"></script>
 <script src="profile.js"></script>
 <link rel="stylesheet" href="theme.css">
@@ -185,7 +185,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
           </div>
           <a class="pc-review" href="bossfight.html?subject=review"><span aria-hidden="true">🔁</span> Review fight <small>what's due today</small></a>
           <div class="pc-badges" id="pcBadges" aria-label="Badges"></div>
-          <div class="pc-foot"><span>PAPT · Boss Fight</span><span id="pcFrame">Street</span></div>
+          <div class="pc-foot"><span>Tutr · Boss Fight</span><span id="pcFrame">Street</span></div>
         </div>
       </article>
       <div class="row">
@@ -404,7 +404,7 @@ async function download() {
     g.fillStyle = '#b9a9dc'; g.font = '700 17px ' + body; g.fillText(label, x + 101, y + 80);
   });
   g.font = '40px sans-serif'; g.fillText($('pcBadges').textContent, W / 2, 978);
-  g.fillStyle = '#b9a9dc'; g.font = '700 16px ' + body; g.textAlign = 'left'; g.fillText('PAPT · BOSS FIGHT', 56, 1010); g.textAlign = 'right'; g.fillText($('pcFrame').textContent.toUpperCase(), W - 56, 1010);
+  g.fillStyle = '#b9a9dc'; g.font = '700 16px ' + body; g.textAlign = 'left'; g.fillText('TUTR · BOSS FIGHT', 56, 1010); g.textAlign = 'right'; g.fillText($('pcFrame').textContent.toUpperCase(), W - 56, 1010);
   const a = document.createElement('a');
   a.download = 'player-card.png';
   a.href = c.toDataURL('image/png');
