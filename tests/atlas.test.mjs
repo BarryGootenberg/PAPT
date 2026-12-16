@@ -54,7 +54,7 @@ const env = {
   KV: { get: async k => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } },
   KR2: { get: async k => r2.has(k) ? { body: r2.get(k).buf, httpMetadata: r2.get(k).meta } : null, put: async (k, buf, o) => { r2.set(k, { buf, meta: o.httpMetadata }); } },
 };
-let verdict = { safe: true, reason: 'A map.' }, claudeFails = false, fetches = 0, sentImage = null;
+let verdict = { safe: true, reason: 'A map.' }, claudeFails = false, fetches = 0, sentImage = null, textOnly = 0, calls = 0;
 globalThis.fetch = async (url, init = {}) => {
   url = String(url); fetches++;
   ok(init.headers && /PAPT-tutor/.test(init.headers['User-Agent']), 'image download sends a User-Agent (' + url.slice(0, 40) + ')');
@@ -64,7 +64,9 @@ const deps = {
   events: { 'sample-event': rel },
   callClaude: async (env, payload) => {
     if (claudeFails) throw new Error('busy');
+    calls++;
     sentImage = payload.messages[0].content[0];
+    if (textOnly > 0) { textOnly--; return { content: [{ type: 'text', text: 'This looks like a historical document.' }] }; }
     return { content: [{ type: 'tool_use', name: 'image_verdict', input: verdict }] };
   },
   notifyParent: async (env, kind, title, body) => { notes.push({ kind, title, body }); return true; },
@@ -87,6 +89,25 @@ claudeFails = true;
 r = await A.image(env, P('sample-event', 'img3'), deps);
 ok(r.status === 503 && ![...r2.keys()].some(k => k.includes('img3')), 'no safety answer means no picture (fails closed)');
 claudeFails = false; verdict = { safe: true, reason: 'ok' };
+// A reply with no verdict (plain text) is not a judgment: retried once, and if still none, hidden this time only.
+const notesBefore = notes.length;
+textOnly = 2; calls = 0;
+r = await A.image(env, P('sample-event', 'img3'), deps);
+ok(r.status === 503 && calls === 2 && notes.length === notesBefore && ![...kv.entries()].some(([k, v]) => k.includes(':img3:') && v === 'blocked'), 'no verdict: retried once, then no picture, no permanent block and no parent note');
+textOnly = 1; calls = 0;
+r = await A.image(env, P('sample-event', 'img3'), deps);
+ok(r.status === 200 && calls === 2, 'a second try that gives a verdict shows the picture');
+// An old v1 "blocked" (stored back when a missing verdict also blocked) gets one fresh check; an old v1 "ok" is trusted.
+r = await A.image(env, P('sample-event', 'img4'), deps);
+const v2key4 = [...kv.keys()].find(k => k.startsWith('atlas:verdict2:sample-event:img4:'));
+ok(r.status === 200 && v2key4 && kv.get(v2key4) === 'ok', 'a safe picture is stored under the v2 verdict key');
+const v1key4 = v2key4.replace('atlas:verdict2:', 'atlas:verdict:');
+kv.delete(v2key4); kv.set(v1key4, 'blocked'); calls = 0;
+r = await A.image(env, P('sample-event', 'img4'), deps);
+ok(r.status === 200 && calls === 1 && kv.get(v2key4) === 'ok', 'an old v1 block gets one fresh safety check and can come back');
+kv.set(v1key4, 'ok'); kv.delete(v2key4); calls = 0;
+r = await A.image(env, P('sample-event', 'img4'), deps);
+ok(r.status === 200 && calls === 0, 'an old v1 ok is still trusted (no extra check)');
 r = await A.image(env, P('sample-event', 'nope'), deps);
 ok(r.status === 404, 'a picture that is not on the fixed list cannot be fetched');
 r = await A.image(env, P('other', 'img1'), deps);

@@ -52,8 +52,11 @@ export async function image(env, params, deps) {
   const e = params.get('e'), i = params.get('i');
   if ((await hiddenList(env)).includes(e + '/' + i)) return { status: 410 };
   const tag = await urlTag(hit.im.url);
-  const vKey = 'atlas:verdict:' + e + ':' + i + ':' + tag;
-  const verdict = env.KV ? await env.KV.get(vKey) : null;
+  // v2 verdicts: only a real "unsafe" answer is stored as blocked. (v1 also stored "blocked" when the check gave
+  // no answer, which hid safe pictures for good; a v1 "ok" is still trusted, a v1 "blocked" gets one fresh check.)
+  const vKey = 'atlas:verdict2:' + e + ':' + i + ':' + tag;
+  let verdict = env.KV ? await env.KV.get(vKey) : null;
+  if (!verdict && env.KV && (await env.KV.get('atlas:verdict:' + e + ':' + i + ':' + tag)) === 'ok') verdict = 'ok';
   if (verdict === 'blocked') return { status: 410 };
   if (verdict === 'ok' && env.KR2) {
     const obj = await env.KR2.get(key(e, i) + '-' + tag);
@@ -68,16 +71,21 @@ export async function image(env, params, deps) {
   if (!r.ok || !TYPES.includes(type)) return { status: 502 };
   const buf = await r.arrayBuffer();
   if (!buf.byteLength || buf.byteLength > MAX_IMAGE) return { status: 502 };
-  // Fail closed: no check, no picture.
-  let safe = false, reason = 'The safety check did not answer.';
+  // Fail closed: no verdict, no picture this time. A missing verdict is not a judgment, so nothing is stored and the
+  // parent isn't told; the next view checks again. Only a real safe=false answer blocks the picture for good.
+  let answer = null;
   try {
-    const data = await deps.callClaude(env, {
-      max_tokens: 200, tools: [SAFETY_TOOL], tool_choice: { type: 'tool', name: 'image_verdict' },
-      messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: type, data: toBase64(buf) } }, { type: 'text', text: SAFETY_RULES + '\nPicture title: ' + hit.im.title }] }],
-    });
-    const use = (data.content || []).find(c => c.type === 'tool_use' && c.name === 'image_verdict');
-    if (use && use.input) { safe = use.input.safe === true; reason = String(use.input.reason || '').slice(0, 200); }
+    for (let n = 0; n < 2 && !answer; n++) {
+      const data = await deps.callClaude(env, {
+        max_tokens: 200, tools: [SAFETY_TOOL], tool_choice: { type: 'tool', name: 'image_verdict' },
+        messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: type, data: toBase64(buf) } }, { type: 'text', text: SAFETY_RULES + '\nPicture title: ' + hit.im.title }] }],
+      });
+      const use = ((data && data.content) || []).find(c => c.type === 'tool_use' && c.name === 'image_verdict');
+      if (use && use.input && typeof use.input.safe === 'boolean') answer = use.input;
+    }
   } catch (err) { return { status: 503 }; }
+  if (!answer) return { status: 503 };
+  const safe = answer.safe === true, reason = String(answer.reason || '').slice(0, 200);
   if (!safe) {
     if (env.KV) await env.KV.put(vKey, 'blocked');
     await deps.notifyParent(env, 'safety', 'An Atlas picture was blocked', 'The automatic check stopped this picture before your son saw it: "' + hit.im.title + '" (' + hit.ev.title + '). Reason: ' + reason + ' Nothing to do; tell Claude if you want a replacement.', 'atlas-block-' + e + '-' + i);
