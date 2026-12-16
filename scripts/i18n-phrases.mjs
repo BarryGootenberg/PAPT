@@ -33,6 +33,9 @@ export function collect(root = '.') {
   // Names the pages pass to tx() as variables.
   const pg = readFileSync(root + '/relay/progress.js', 'utf8');
   for (const m of pg.matchAll(/\b(?:name|how|title):\s*'((?:[^'\\]|\\.)*)'/g)) add(unq(m[1]), 'relay/progress.js');
+  // Weekly Health items (frames, crown, badges, sound packs) shown in the profile sheet.
+  const hl = readFileSync(root + '/relay/health.js', 'utf8');
+  for (const m of hl.matchAll(/\b(?:name|how):\s*'((?:[^'\\]|\\.)*)'/g)) add(unq(m[1]), 'relay/health.js');
   for (const m of pg.matchAll(/\b(?:name|how|title):\s*"((?:[^"\\]|\\.)*)"/g)) add(unq(m[1]), 'relay/progress.js');
   const cn = pg.match(/CLASS_NAMES\s*=\s*\{([^}]*)\}/);
   if (cn) for (const m of cn[1].matchAll(/:\s*'((?:[^'\\]|\\.)*)'/g)) add(unq(m[1]), 'relay/progress.js');

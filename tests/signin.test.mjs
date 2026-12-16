@@ -91,7 +91,7 @@ ok(home.includes('inputmode="numeric"') && home.includes('id="si-pad"') && home.
 ok(home.includes('html[data-role="student"] #parentBtn{display:none!important}'), 'Parent Center is hidden from students');
 ok(home.includes('id="signOutBtn"') && home.includes('id="pinsCard"') && home.includes("/parent/pins"), 'Sign out + parent PIN panel');
 ok(!/class="tool" href="card\.html"/.test(home) && !/class="tool" href="bossfight\.html\?subject=review"/.test(home), 'Player Card and Review fight left Study Tools');
-ok(home.includes('id="profileBtn"') && home.includes('🪪 My Profile'), 'My Profile button on home');
+ok(home.includes('id="meBtn"') && home.includes('id="meSheet"') && !home.includes('id="profileBtn"') && home.includes('href="card.html" data-i18n="home.profile"'), 'My Profile opens from the avatar (bottom button removed); the sheet links to the full card');
 ok(/<h1( data-tx)?>My Profile<\/h1>/.test(card) && card.includes('id="meTags"') && card.includes("/me/interests") && card.includes('bossfight.html?subject=review') && card.includes('/me/pin'), 'My Profile: interests, Review fight, change PIN');
 ok(profJs.includes("'x-session'") && profJs.includes('PAPT_SESSION') && profJs.includes('body.signin'), 'every page sends the session and goes to sign-in when asked');
 ok(src.includes('Interests and hobbies HE added himself') && src.includes('clean.myInterests = cleanInterests(st.profile && st.profile.myInterests)'), 'tutor sees his own interests; parent form never wipes them');

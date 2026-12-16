@@ -353,6 +353,49 @@ html[dir=rtl] #s-home .seg-ind{left:auto;right:4px;transform:translateX(calc(var
 @media (min-width:1000px){.horizon{display:block}}
 @keyframes rise{from{opacity:0;transform:translateY(28px) scale(.985)}}
 @media (prefers-reduced-motion:reduce){.sky .au{animation:none}.fx-layer{display:none}}
+/* My Profile on the avatar (relay/health.js): frame, crown, weekly health ring + number; tap opens the profile sheet */
+.me-av{--hp:100;--hpc:#2fe39a;--fr:var(--accent);position:relative;flex:none;display:grid;place-items:center;padding:4px;margin:6px;border:0;border-radius:50%;background:var(--fr);cursor:pointer;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.me-av:active{transform:scale(.94)}
+.me-av:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
+.me-av::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--hpc) calc(var(--hp) * 1%),color-mix(in srgb,var(--line) 70%,transparent) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));transition:background .6s}
+.me-av .avatar{border:0!important;box-shadow:none!important;display:block}
+.me-av.f-copper{--fr:linear-gradient(135deg,#5a2c12,#e8915a 30%,#ffd1ae 45%,#b5602d 62%,#4a210c)}
+.me-av.f-silver{--fr:linear-gradient(135deg,#5d6472,#e9edf4 30%,#ffffff 45%,#9aa2b2 62%,#4d5360)}
+.me-av.f-gold{--fr:linear-gradient(135deg,#6e4d0c,#f5d77a 30%,#fff3c4 45%,#c9971c 62%,#6e4d0c)}
+.me-av.f-diamond{--fr:conic-gradient(from var(--spin,0deg),#b9f3ff,#ffffff,#9fd8ff,#e3c9ff,#ffffff,#a6fff0,#b9f3ff);box-shadow:0 0 14px 2px rgba(160,230,255,.55)}
+.me-av.f-gold::after,.me-av.f-diamond::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);background-size:250% 100%;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));animation:me-sheen 3.6s ease-in-out infinite}
+@keyframes me-sheen{0%,55%{background-position:120% 0}100%{background-position:-60% 0}}
+.me-crown{position:absolute;top:-17px;left:50%;width:26px;height:18px;transform:translateX(-50%) rotate(-8deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));pointer-events:none}
+.me-hp{position:absolute;right:-9px;bottom:-7px;min-width:24px;padding:1px 5px;border-radius:999px;background:#0b0d14;border:2px solid var(--hpc);color:var(--hpc);font:800 11px/1.2 var(--body);font-variant-numeric:tabular-nums;text-align:center;pointer-events:none}
+.me-badges{position:absolute;left:-10px;bottom:-8px;display:flex;gap:0;pointer-events:none}
+.me-badges span{display:grid;place-items:center;width:18px;height:18px;margin-right:-5px;border-radius:50%;background:#0b0d14;border:1.5px solid var(--line);font-size:10px;line-height:1}
+#s-home .top .me-av .avatar{width:40px;height:40px}
+/* The profile sheet */
+dialog.me-sheet{max-width:520px;width:calc(100% - 24px);padding:0;overflow:hidden}
+@media (max-width:699px){dialog.me-sheet{margin:auto auto 0;width:100%;max-width:100%;border-radius:18px 18px 0 0;border-bottom:0}}
+.me-sheet .me-in{display:flex;flex-direction:column;gap:11px;padding:14px 16px 14px;max-height:min(92dvh,760px);overflow:auto}
+.me-head{display:flex;align-items:center;gap:16px}
+.me-head .me-av{margin:10px 6px 6px}
+.me-head .me-av .avatar{width:58px;height:58px}
+.me-head .me-crown{top:-20px;width:30px;height:21px}
+.me-head .me-hp{font-size:13px;min-width:30px}
+.me-head h2{margin:0;font:800 22px/1.15 var(--display)}
+.me-stat{display:flex;flex-direction:column;gap:6px}
+.me-stat .lbl{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.me-stat .lbl b{color:var(--ink);font-variant-numeric:tabular-nums}
+.me-bar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.me-bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--hpc,var(--accent));transition:width .6s}
+.me-sec{display:flex;flex-direction:column;gap:6px}
+.me-row2{display:grid;grid-template-columns:auto 1fr;gap:14px}
+.me-sec h3{margin:0;font:700 13px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.me-opts{display:flex;flex-wrap:wrap;gap:8px}
+.me-opt{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:2px solid var(--line);background:var(--panel2,var(--panel));color:var(--ink);font:600 13px/1.2 var(--body);cursor:pointer}
+.me-opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.me-opt:disabled{opacity:.45;cursor:default}
+.me-opt .sw{width:16px;height:16px;border-radius:50%;background:var(--fr,var(--accent));flex:none}
+.me-opt .sw.f-copper{--fr:linear-gradient(135deg,#5a2c12,#e8915a,#ffd1ae,#b5602d)}.me-opt .sw.f-silver{--fr:linear-gradient(135deg,#5d6472,#e9edf4,#fff,#9aa2b2)}.me-opt .sw.f-gold{--fr:linear-gradient(135deg,#6e4d0c,#f5d77a,#fff3c4,#c9971c)}.me-opt .sw.f-diamond{--fr:conic-gradient(#b9f3ff,#fff,#9fd8ff,#e3c9ff,#a6fff0,#b9f3ff)}
+.me-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.me-new{margin:0;padding:6px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 16%,transparent);border:1px solid var(--accent);font-size:14px}
 /* Who's learning: the chip on home, the picker and the parent's Children panel */
 .who-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border:2px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:600 14px/1.2 var(--body);cursor:pointer}
 .who-chip .av{font-size:20px;line-height:1}
@@ -360,7 +403,7 @@ html[dir=rtl] #s-home .seg-ind{left:auto;right:4px;transform:translateX(calc(var
 .kid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 /* Sign in: students with their PIN, parents with the master password */
 html[data-role="student"] #parentBtn{display:none!important}
-html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data-role="guest"] #profileBtn,html[data-role="guest"] #whoChip,html[data-role="guest"] #rematchCard{display:none!important}
+html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data-role="guest"] #meBtn .me-hp,html[data-role="guest"] #meBtn .me-badges,html[data-role="guest"] #whoChip,html[data-role="guest"] #rematchCard{display:none!important}
 .guest-chip{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel2,var(--panel)) 80%,transparent);font-size:13px;color:var(--muted)}
 .guest-chip b{color:var(--ink);font-variant-numeric:tabular-nums}
 .guest-chip.low b{color:var(--bad,#ff7d8c)}
@@ -797,7 +840,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
   <aside class="side">
     <header class="top">
       <div class="who-row">
-        <img class="avatar" data-tutor-avatar src="art/t-theo.webp" alt="" width="64" height="64">
+        <button class="me-av" type="button" id="meBtn" aria-label="My Profile" data-tx-attr="aria-label"><svg class="me-crown" viewBox="0 0 26 18" aria-hidden="true" hidden><defs><linearGradient id="crG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f5c542"/><stop offset="1" stop-color="#a8740f"/></linearGradient></defs><path d="M2 16 1 4l6.5 5L13 1l5.5 8L25 4l-1 12z" fill="url(#crG)" stroke="#5a3d06" stroke-width="1.2" stroke-linejoin="round"/><circle cx="13" cy="10.5" r="1.8" fill="#ff3d6e"/><circle cx="6.5" cy="12" r="1.2" fill="#3de0ff"/><circle cx="19.5" cy="12" r="1.2" fill="#3de0ff"/></svg><img class="avatar" id="meImg" data-tutor-avatar src="art/t-theo.webp" alt="" width="64" height="64"><span class="me-badges" id="meBadges" aria-hidden="true"></span><span class="me-hp" id="meHp" hidden></span></button>
         <div class="who">
           <h1 id="tutorName" tabindex="-1">Genie</h1>
           <span class="role" data-tx>Built for every student. Tailored to you.</span>
@@ -849,7 +892,6 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <a class="start" href="bossfight.html?subject=focus"><span class="tx"><b data-i18n="home.weak.title">Weak-spot boss fight</b><span data-i18n="home.weak.sub">Fresh questions made for you</span></span><span class="chev" aria-hidden="true">›</span></a>
     </div>
     <div class="side-foot">
-      <a class="ghost" href="card.html" id="profileBtn" data-i18n="home.profile">🪪 My Profile</a>
       <button class="ghost" type="button" id="doneBtn" data-i18n="home.done">📝 Done for today</button>
       <button class="ghost" type="button" id="parentBtn" data-i18n="home.parent">👪 Parent Center</button>
       <button class="ghost" type="button" id="themeBtn" data-i18n="home.themeBtn">🎨 Theme</button>
@@ -940,6 +982,35 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
     </div>
   </aside>
 </section>
+
+<dialog id="meSheet" class="me-sheet" aria-labelledby="meTitle">
+  <div class="me-in">
+    <div class="me-head">
+      <span class="me-av" id="meBig" aria-hidden="true"><svg class="me-crown" viewBox="0 0 26 18" aria-hidden="true" hidden><defs><linearGradient id="crG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f5c542"/><stop offset="1" stop-color="#a8740f"/></linearGradient></defs><path d="M2 16 1 4l6.5 5L13 1l5.5 8L25 4l-1 12z" fill="url(#crG2)" stroke="#5a3d06" stroke-width="1.2" stroke-linejoin="round"/><circle cx="13" cy="10.5" r="1.8" fill="#ff3d6e"/><circle cx="6.5" cy="12" r="1.2" fill="#3de0ff"/><circle cx="19.5" cy="12" r="1.2" fill="#3de0ff"/></svg><img class="avatar" id="meBigImg" src="art/t-theo.webp" alt="" width="72" height="72"><span class="me-badges" id="meBigBadges"></span><span class="me-hp" id="meBigHp"></span></span>
+      <div><h2 id="meTitle"></h2><span class="muted" id="meSub"></span></div>
+    </div>
+    <p class="me-new" id="meNew" hidden></p>
+    <div class="me-stat">
+      <span class="lbl"><span data-tx>❤️ Health this week</span><b id="meHpTx"></b></span>
+      <div class="me-bar"><i id="meHpBar"></i></div>
+      <span class="muted" style="font-size:12px" data-tx>Resets to 100 every Monday. Repeating a mistake costs health. Winning a skill back in Skill Rematch heals it.</span>
+    </div>
+    <div class="me-stat">
+      <span class="lbl"><span data-tx>⚡ Power</span><b id="mePowTx"></b></span>
+      <div class="me-bar"><i id="mePowBar" style="--hpc:var(--accent)"></i></div>
+      <span class="muted" style="font-size:12px" id="mePowNote"></span>
+    </div>
+    <div class="me-sec"><h3 data-tx>Frame</h3><div class="me-opts" id="meFrames"></div></div>
+    <div class="me-sec"><h3 data-tx>Badges (pick up to 3)</h3><div class="me-opts" id="meBadgeOpts"></div><span class="muted" style="font-size:12px" id="meBadgeHow"></span></div>
+    <div class="me-row2"><div class="me-sec"><h3 data-tx>Crown</h3><div class="me-opts" id="meCrowns"></div></div><div class="me-sec"><h3 data-tx>Arena sounds</h3><div class="me-opts" id="meSounds"></div></div></div>
+    <p class="error" id="meErr" role="alert"></p>
+    <span class="muted" style="font-size:12px;margin-top:-4px" data-tx>More sound packs coming soon</span>
+    <div class="me-foot">
+      <a class="ghost" href="card.html" data-i18n="home.profile">🪪 My Profile</a>
+      <button class="cta" type="button" id="meClose" data-i18n="common.close">Close</button>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="qfDialog" aria-labelledby="qfTitle">
   <div style="display:flex;flex-direction:column;gap:12px">
@@ -1572,6 +1643,7 @@ function useAskDraft() {
 let rm = null, rmAt = 0, rmPick = null;
 async function loadRematch() {
   if (!server.mastery) { $('rematchCard').hidden = true; return; }
+  loadMe();
   try {
     const out = await api('/mastery/active');
     rm = out.task;
@@ -1746,6 +1818,107 @@ $('rmHelp').addEventListener('click', () => {
   $('rmDialog').close();
   send(tx('Can you help me with my Skill Rematch question? "{q}"', { q: it.question }));
 });
+
+// ---------------------------------------------------------------- My Profile on the avatar (relay/health.js)
+// The top-left circle is his: his Player Card fighter, the frame and crown he wears, up to 3 badges, and this week's
+// health as a ring plus a number. Tap it for the profile sheet (health, Power, what he owns, what he wears).
+let me = null;
+const ME_HP_COLOR = hp => (hp >= 70 ? '#2fe39a' : hp >= 40 ? '#ffb020' : '#ff5a4f');
+function meHero() {
+  const c = state && state.arena && state.arena.card;
+  if (c && c.hero) return c.hero;
+  try { const v = localStorage.getItem('papt-bossfight-hero-v1'); if (v) return /^"/.test(v) ? JSON.parse(v) : v; } catch (e) { /* none */ }
+  return '';
+}
+function meItem(id) { return me && me.items.find(i => i.id === id); }
+function mePaintAv(btn, img, hpEl, badgesEl, crown) {
+  const l = me.loadout;
+  btn.classList.remove('f-copper', 'f-silver', 'f-gold', 'f-diamond');
+  if (l.frame) btn.classList.add(l.frame.replace('frame-', 'f-'));
+  btn.style.setProperty('--hp', me.health);
+  btn.style.setProperty('--hpc', ME_HP_COLOR(me.health));
+  hpEl.hidden = false; hpEl.textContent = me.health;
+  crown.toggleAttribute('hidden', !l.crown);
+  badgesEl.textContent = '';
+  for (const b of l.badges) { const it = meItem(b); if (!it) continue; const sp = document.createElement('span'); sp.textContent = it.icon || '★'; sp.title = tx(it.name); badgesEl.append(sp); }
+  const hero = meHero();
+  if (hero && /^[a-z]+$/.test(hero)) { img.removeAttribute('data-tutor-avatar'); img.src = 'art/t-' + hero + '.webp'; }
+}
+function mePaint() {
+  if (!me) return;
+  mePaintAv($('meBtn'), $('meImg'), $('meHp'), $('meBadges'), $('meBtn').querySelector('.me-crown'));
+  $('meBtn').setAttribute('aria-label', tx('My Profile') + ' · ' + tx('Health {hp} of 100', { hp: me.health }));
+}
+async function loadMe() {
+  if (!server.mastery || (window.TUTR_GUEST && TUTR_GUEST.active)) return;
+  try { const out = await api('/profile/card'); if (out && typeof out.health === 'number') { me = out; mePaint(); } } catch (e) { /* the plain avatar stays */ }
+}
+function meOpt(box, label, on, disabled, onClick, sw) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'me-opt'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.disabled = Boolean(disabled);
+  if (sw !== undefined) { const d = document.createElement('span'); d.className = 'sw' + (sw ? ' ' + sw : ''); b.append(d); }
+  b.append(document.createTextNode(label));
+  if (!disabled) b.addEventListener('click', onClick);
+  box.append(b);
+}
+async function meSave(next) {
+  const before = me.loadout;
+  me.loadout = next; mePaint(); meSheetPaint();
+  $('meErr').textContent = '';
+  try {
+    const out = await api('/profile/loadout', { method: 'POST', body: next });
+    if (out && out.loadout) { me.loadout = out.loadout; mePaint(); meSheetPaint(); }
+  } catch (e) { me.loadout = before; mePaint(); meSheetPaint(); $('meErr').textContent = e.message; }
+}
+function meSheetPaint() {
+  const l = me.loadout, owned = new Set(me.owned);
+  const big = $('meBig');
+  mePaintAv(big, $('meBigImg'), $('meBigHp'), $('meBigBadges'), big.querySelector('.me-crown'));
+  const nick = (state && state.profile && state.profile.nickname) || (server.profile && server.profile.name) || '';
+  $('meTitle').textContent = nick || tx('My Profile');
+  $('meSub').textContent = tx('Power {p}', { p: me.power });
+  $('meHpTx').textContent = me.health + ' / 100';
+  $('meHpBar').style.width = me.health + '%'; $('meHpBar').style.background = ME_HP_COLOR(me.health);
+  $('mePowTx').textContent = String(me.power);
+  const frames = me.items.filter(i => i.kind === 'frame');
+  if (me.next) {
+    const prev = frames.filter(f => f.power <= me.power).pop();
+    const lo = prev ? prev.power : 0;
+    $('mePowBar').style.width = Math.max(2, Math.min(100, (me.power - lo) / (me.next.power - lo) * 100)) + '%';
+    $('mePowNote').textContent = tx('{n} more Power unlocks the {frame} frame. Each week, the health you finish with is added to your Power.', { n: me.next.power - me.power, frame: tx(me.next.name) });
+  } else { $('mePowBar').style.width = '100%'; $('mePowNote').textContent = tx('Every frame unlocked. Legend status.'); }
+  const fresh = (me.fresh || []).map(meItem).filter(Boolean);
+  $('meNew').hidden = !fresh.length;
+  if (fresh.length) $('meNew').textContent = '🎉 ' + tx('New: {items}', { items: fresh.map(i => tx(i.name)).join(', ') });
+  const fb = $('meFrames'); fb.textContent = '';
+  meOpt(fb, tx('None'), !l.frame, false, () => meSave(Object.assign({}, l, { frame: null })), '');
+  for (const f of frames) meOpt(fb, owned.has(f.id) ? tx(f.name) : tx(f.name) + ' · ' + f.power + ' ⚡', l.frame === f.id, !owned.has(f.id), () => meSave(Object.assign({}, l, { frame: f.id })), f.id.replace('frame-', 'f-'));
+  const cb = $('meCrowns'); cb.textContent = '';
+  const crown = meItem('crown');
+  if (owned.has('crown')) { meOpt(cb, tx('On'), l.crown, false, () => meSave(Object.assign({}, l, { crown: true }))); meOpt(cb, tx('Off'), !l.crown, false, () => meSave(Object.assign({}, l, { crown: false }))); }
+  else meOpt(cb, '🔒 👑 ' + tx(crown ? crown.how : ''), false, true);
+  const bb = $('meBadgeOpts'); bb.textContent = '';
+  for (const b of me.items.filter(i => i.kind === 'badge')) {
+    const has = owned.has(b.id), on = l.badges.includes(b.id);
+    meOpt(bb, (has ? '' : '🔒 ') + (b.icon || '★') + ' ' + tx(b.name), on, !has || (!on && l.badges.length >= 3), () => {
+      const list = on ? l.badges.filter(x => x !== b.id) : l.badges.concat([b.id]);
+      meSave(Object.assign({}, l, { badges: list }));
+    });
+  }
+  const next = me.items.find(b => b.kind === 'badge' && !owned.has(b.id));
+  $('meBadgeHow').textContent = next ? '🔒 ' + tx(next.name) + ': ' + tx(next.how) : '';
+  const sb = $('meSounds'); sb.textContent = '';
+  for (const p of me.sounds) meOpt(sb, tx(p.name), l.sound_pack === p.id, me.power < p.power, () => meSave(Object.assign({}, l, { sound_pack: p.id })));
+}
+$('meBtn').addEventListener('click', async () => {
+  if (window.TUTR_GUEST && TUTR_GUEST.active) { location.href = 'card.html'; return; }
+  if (!me) await loadMe();
+  if (!me) { location.href = 'card.html'; return; }
+  meSheetPaint();
+  $('meSheet').showModal();
+});
+$('meClose').addEventListener('click', () => $('meSheet').close());
+$('meSheet').addEventListener('click', ev => { if (ev.target === $('meSheet')) $('meSheet').close(); });
 
 function openHome() {
   $('tutorName').textContent = (state.profile.tutorName || 'Genie');

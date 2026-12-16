@@ -31,6 +31,7 @@ const SH = globalThis.PAPT_SHORTHAND;
 import * as AU from './auth.js';     // Sign-in: student PINs, parent master password, signed sessions
 import * as G from './guests.js';     // Guest passes: single-claim invite links with a clock and a call cap (D1 binding MDB)
 import * as ACT from './activity.js';  // Parent Center: last sign-in, session lengths, one report card per session (D1 binding MDB)
+import * as H from './health.js';     // Weekly Health + Power + profile frames/crown/badges (D1 binding MDB)
 import * as M from './mastery.js';     // Mistake-to-Mastery: mistake log + Skill Rematch (D1 binding MDB)     // Curated K-12 library (OpenStax, ScienceQA, GSM8K, FineWeb-Edu), standards tree, live Wikipedia summaries // Dictionary + big encyclopedia (D1 binding KB, R2 binding ENC), loaded by scripts/ingest_knowledge.py
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
@@ -1870,6 +1871,8 @@ async function buildReport(env, endDay) {
     if (rm.misreads) L.push('- Misread a question ' + rm.misreads + ' time' + (rm.misreads === 1 ? '' : 's') + ' (he got a one-line "underline what it asks" tip)');
     if (rm.retention.checked) L.push('- Still remembered 2 weeks later: ' + rm.retention.held + ' of ' + rm.retention.checked + ' skills (' + Math.round(rm.retention.held / rm.retention.checked * 100) + '%)');
   }
+  // Weekly Health (relay/health.js): repeat mistakes, the skills that cost the most, heals and pattern flags.
+  if (env.MDB) L.push(...(await H.reportLines(env.MDB, M.studentId(env), f.week).catch(() => [])));
   if (f.clicked.length) L.push('', '## What clicked for him', ...f.clicked.map(x => '- ' + x));
   L.push('', '## Dinner-table questions', ...prompts.map(x => '- ' + x));
   if (f.summaries.length) L.push('', '## Session notes', ...f.summaries.map(x => '- ' + x));
@@ -1963,6 +1966,8 @@ async function dispatch(request, env, path, ip, cors, session) {
   let out;
   if (path === '/ping' && request.method === 'GET') out = { ok: true, data: dataOn(env), limits: Boolean(env.KV), model: env.MODEL || DEFAULT_MODEL, tts: Boolean(env.GOOGLE_TTS_KEY && env.TTS && env.KV), library: Boolean(env.KB && env.ENC), k12: Boolean(env.K12 && env.KR2), grade: K12.studentGrade(env), mastery: M.available(env), profile: env.PROFILE ? PF.publicView(env.PROFILE) : null, children: env.PROFILE_COUNT || 0, guest: Boolean(env.GUEST) };
   else if (path === '/me' && request.method === 'GET') out = { role: session ? (session.r === 'p' ? 'parent' : session.r === 'g' ? 'guest' : 'student') : null, profile: env.PROFILE ? PF.publicView(env.PROFILE) : null };
+  else if (path === '/profile/card' && request.method === 'GET') out = env.MDB ? await H.card(env.MDB, M.studentId(env), floridaDay()) : { available: false };
+  else if (path === '/profile/loadout' && request.method === 'POST') out = env.MDB && !env.PARENT_TRY ? await H.saveLoadout(env.MDB, M.studentId(env), (await readJson(request)) || {}) : { ok: false, sandbox: true };
   else if (path === '/me/interests' && request.method === 'PUT') out = await routeMyInterests(request, env);
   else if (path === '/me/pin' && request.method === 'POST') out = await AU.changeOwnPin(env, session, (await readJson(request)) || {});
   else if (path === '/parent/pins' && (request.method === 'GET' || request.method === 'POST')) { await checkParent(request, env, ip); out = await AU.parentPins(env, request.method, request.method === 'POST' ? (await readJson(request)) || {} : null, env.KV ? PF.active(await PF.load(env)) : []); }
@@ -2043,7 +2048,7 @@ async function guestFetch(request, env, path, cors, token) {
   return res;
 }
 
-const PARENT_TRY_ROUTES = new Set(['/chat', '/wrapup', '/xp', '/arena', '/mastery/active', '/mastery/start', '/mastery/answer', '/mastery/skip', '/atlas/check']);
+const PARENT_TRY_ROUTES = new Set(['/profile/loadout', '/chat', '/wrapup', '/xp', '/arena', '/mastery/active', '/mastery/start', '/mastery/answer', '/mastery/skip', '/atlas/check']);
 const SESSION_CRON = '*/15 * * * *';
 
 export default {
