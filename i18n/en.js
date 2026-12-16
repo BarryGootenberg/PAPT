@@ -96,7 +96,7 @@
   'perk.hint': 'Hint',
 
   // weekly report (index.html localizeReport: the saved English report's fixed parts)
-  'digest.title': 'PAPT weekly report',
+  'digest.title': 'Tutr weekly report',
   'digest.readFirst': 'Please read first',
   'digest.momentum': 'Momentum',
   'digest.sessions': { one: '{count} tutor session', other: '{count} tutor sessions' },
@@ -120,5 +120,13 @@
   'digest.clicked': 'What clicked for him',
   'digest.talk': 'Dinner-table questions',
   'digest.notes': 'Session notes',
-  'digest.footer': 'Made from saved progress data only. PAPT does not store chat transcripts.',
+  'digest.footer': 'Made from saved progress data only. Tutr does not store chat transcripts.',
+  // Voice input (stt.js). Keep identical to the FALLBACK copy in stt.js.
+  'stt.micLabel': "Speak answer",
+  'stt.stopLabel': "Stop listening",
+  'stt.listening': "Listening on device...",
+  'stt.packMissing': "Offline voice pack for this language isn't installed on this device—please type instead.",
+  'stt.micBlocked': "Microphone permission is blocked in your browser.",
+  'stt.errorFallback': "Voice input stopped. You can edit or type your answer.",
+  'stt.langLabel': "Voice language: {lang}",
 };

@@ -86,7 +86,7 @@
   'perk.shield': 'Escudo: cada respuesta incorrecta cuesta uno',
   'perk.hint': 'Pista',
 
-  'digest.title': 'Reporte semanal de PAPT',
+  'digest.title': 'Reporte semanal de Tutr',
   'digest.readFirst': 'Lee esto primero',
   'digest.momentum': 'Ritmo',
   'digest.sessions': { one: '{count} sesión con el tutor', other: '{count} sesiones con el tutor' },
@@ -110,5 +110,13 @@
   'digest.clicked': 'Lo que le hizo clic',
   'digest.talk': 'Preguntas para la cena',
   'digest.notes': 'Notas de las sesiones',
-  'digest.footer': 'Hecho solo con datos de progreso guardados. PAPT no guarda las conversaciones.',
+  'digest.footer': 'Hecho solo con datos de progreso guardados. Tutr no guarda las conversaciones.',
+  // Voice input (stt.js). Keep identical to the FALLBACK copy in stt.js.
+  'stt.micLabel': "Hablar respuesta",
+  'stt.stopLabel': "Detener micrófono",
+  'stt.listening': "Escuchando en el dispositivo...",
+  'stt.packMissing': "El paquete de voz sin conexión para este idioma no está instalado en este dispositivo; por favor escribe.",
+  'stt.micBlocked': "El permiso del micrófono está bloqueado en tu navegador.",
+  'stt.errorFallback': "La entrada de voz se detuvo. Puedes editar o escribir tu respuesta.",
+  'stt.langLabel': "Idioma de voz: {lang}",
 };

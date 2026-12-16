@@ -69,7 +69,7 @@ ok(!boot('en').cls.has('i18n-pending'), 'English never hides the body');
 
 // ---- every page loads it in <head>, before the body; offline copy keeps it
 const sw = readFileSync('sw.js', 'utf8');
-for (const f of readdirSync('.').filter(f => f.endsWith('.html'))) {
+for (const f of readdirSync('.').filter(f => f.endsWith('.html') && f !== '404.html')) {   // 404.html only forwards invite links
   const s = readFileSync(f, 'utf8'), head = s.slice(0, s.indexOf('</head>'));
   ok(['i18n/en.js', 'i18n/es.js', 'i18n/he.js', 'i18n.js'].every(x => head.includes(`<script src="${x}"></script>`)) && head.indexOf('i18n/en.js') < head.indexOf('src="i18n.js"'), f + ' loads the dictionaries then i18n.js in <head>');
 }

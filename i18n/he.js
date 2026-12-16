@@ -86,7 +86,7 @@
   'perk.shield': 'מגן: כל תשובה לא נכונה עולה מגן אחד',
   'perk.hint': 'רמז',
 
-  'digest.title': 'הדוח השבועי של PAPT',
+  'digest.title': 'הדוח השבועי של Tutr',
   'digest.readFirst': 'קודם כל, לקרוא',
   'digest.momentum': 'קצב',
   'digest.sessions': { one: 'שיעור אחד עם המורה', two: 'שני שיעורים עם המורה', other: '{count} שיעורים עם המורה' },
@@ -110,5 +110,13 @@
   'digest.clicked': 'מה שנפל לו האסימון',
   'digest.talk': 'שאלות לארוחת הערב',
   'digest.notes': 'הערות מהשיעורים',
-  'digest.footer': 'נבנה רק מנתוני התקדמות שמורים. PAPT לא שומר את השיחות.',
+  'digest.footer': 'נבנה רק מנתוני התקדמות שמורים. Tutr לא שומר את השיחות.',
+  // Voice input (stt.js). Keep identical to the FALLBACK copy in stt.js.
+  'stt.micLabel': "הקלטת תשובה",
+  'stt.stopLabel': "עצור הקלטה",
+  'stt.listening': "מקשיב במכשיר...",
+  'stt.packMissing': "חבילת הזיהוי הקולי הלא-מקוונת עבור שפה זו אינה מותקנת במכשיר — אנא הקלד.",
+  'stt.micBlocked': "הרשאת המיקרופון חסומה בדפדפן.",
+  'stt.errorFallback': "הקלט הקולי נעצר. ניתן לערוך או להקליד את התשובה.",
+  'stt.langLabel': "שפת הקול: {lang}",
 };

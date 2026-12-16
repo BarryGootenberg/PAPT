@@ -1710,7 +1710,7 @@ function localizeReport(md) {
   const T = PAPT_I18N.t;
   return String(md || '').split('\n').map(l => {
     let m;
-    if ((m = l.match(/^# PAPT weekly report: (\S+) to (\S+)$/))) return '# ' + T('digest.title') + ': ' + m[1] + ' – ' + m[2];
+    if ((m = l.match(/^# (?:PAPT|Tutr) weekly report: (\S+) to (\S+)$/))) return '# ' + T('digest.title') + ': ' + m[1] + ' – ' + m[2];
     if ((m = l.match(/^## (.+)$/)) && REPORT_HEADS[m[1]]) return '## ' + T(REPORT_HEADS[m[1]]);
     if ((m = l.match(/^- (\d+) tutor sessions?, (\d+) minutes(.*)$/))) return '- ' + T('digest.sessions', { count: +m[1] }) + ', ' + T('digest.minutes', { count: +m[2] }) + m[3];
     if ((m = l.match(/^- XP this week: (\d+) \(tutor (\d+), Boss Fight arena (\d+)\)\. Total: (\d+), level (\d+)$/))) return '- ' + T('digest.xp', { xp: +m[1], tutor: +m[2], arena: +m[3], total: +m[4], level: +m[5] });
