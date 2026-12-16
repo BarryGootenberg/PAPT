@@ -570,6 +570,12 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
   #s-home .chat-quick .ghost{display:block;min-width:0;min-height:38px!important;line-height:24px;padding:6px 4px;font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
   #s-home .arena .pc-link{display:none}
 }
+.kid-bar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.kid-bar label{flex:1 1 220px}
+.kid-bar select{font-weight:700}
+#p-kidNew{font-size:13px;background:var(--accent,#4fb3ff);margin-bottom:12px}
+.kid-said{border:1px dashed var(--line,rgba(120,170,255,.35));border-radius:12px;padding:10px 12px;font-size:14px}
+.kid-said p{margin:4px 0 0}.kid-said span{font-weight:700}
 </style>
 </head>
 <body>
@@ -642,11 +648,15 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
 <section id="s-setup" hidden>
   <div class="card">
     <h2 id="setupTitle" tabindex="-1" data-tx>Parent setup</h2>
+    <div class="kid-bar" id="p-kidBar" hidden>
+      <label><span data-tx>Setting up</span> <select id="p-kidPick" aria-label="Which child" data-tx-attr="aria-label"></select></label>
+      <span class="badge" id="p-kidNew" hidden data-tx>Not set up yet</span>
+    </div>
     <p class="muted" data-tx>This tells the tutor who it is teaching. Use a nickname only. No full name, school name, address or birthday.</p>
     <form id="setupForm" class="card" style="padding:0;border:0">
       <div class="grid2">
-        <label><span data-tx>His nickname</span> <input id="p-nickname" maxlength="30" required></label>
-        <label><span data-tx>Tutor's name (he can change it)</span> <input id="p-tutorName" maxlength="30" value="Genie" required></label>
+        <label><span data-tx>Nickname</span> <input id="p-nickname" maxlength="30" required></label>
+        <label><span data-tx>Tutor's name (they can change it)</span> <input id="p-tutorName" maxlength="30" value="Genie" required></label>
         <label><span data-tx>Math class</span>
           <select id="p-math"><option data-tx value="Grade 7 Math">Grade 7 Math</option><option data-tx value="Grade 7 Math Advanced">Grade 7 Math Advanced</option><option data-tx value="Grade 7 Accelerated">Grade 7 Accelerated</option><option data-tx value="Algebra 1 Honors (GEM)">Algebra 1 Honors (GEM)</option><option data-tx value="Not sure">Not sure</option></select>
         </label>
@@ -663,14 +673,19 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <label><span data-tx>Electives</span> <input id="p-electives" maxlength="120" placeholder="PE, Spanish" data-tx-attr="placeholder"></label>
       <label><span data-tx>Favorite games, shows, sports, hobbies</span> <textarea id="p-interests" maxlength="500" rows="2"></textarea></label>
       <div class="grid2">
-        <label><span data-tx>He likes to work</span>
+        <label><span data-tx>Likes to work</span>
           <select id="p-works"><option data-tx value="Both in his head and on paper">Both in his head and on paper</option><option data-tx value="Mostly in his head">Mostly in his head</option><option data-tx value="Mostly on paper">Mostly on paper</option></select>
         </label>
-        <label><span data-tx>What bores him</span> <input id="p-bores" maxlength="200"></label>
+        <label><span data-tx>What bores them</span> <input id="p-bores" maxlength="200"></label>
       </div>
-      <label><span data-tx>What frustrates him or makes him shut down</span> <input id="p-frustrates" maxlength="200"></label>
+      <label><span data-tx>What frustrates them or makes them shut down</span> <input id="p-frustrates" maxlength="200"></label>
+      <div class="grid2">
+        <label><span data-tx>Things they don't like (topics, games, foods to keep out of examples)</span> <input id="p-dislikes" maxlength="300"></label>
+        <label><span data-tx>What gets them aggravated or annoyed</span> <input id="p-annoys" maxlength="300" placeholder="Long explanations, being rushed" data-tx-attr="placeholder"></label>
+      </div>
+      <div class="kid-said" id="p-kidSaid" hidden></div>
       <label><span data-tx>Coach notes for the tutor</span> <textarea id="p-notes" maxlength="600" rows="3" placeholder="Lead with a win. Push harder on fractions." data-tx-attr="placeholder"></textarea></label>
-      <label class="check"><input type="checkbox" id="p-testArmor"> <span data-tx>His teacher takes points off on tests for using a different method</span></label>
+      <label class="check"><input type="checkbox" id="p-testArmor"> <span data-tx>Their teacher takes points off on tests for using a different method</span></label>
       <div class="grid2" id="pinFields">
         <label><span data-tx>Parent PIN (optional, 4 to 8 digits)</span> <input id="pin1" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
         <label><span data-tx>PIN again</span> <input id="pin2" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
@@ -1081,7 +1096,7 @@ const KEY = 'papt-app-v1';
 const ORIGIN_HELP = 'PARENT: the relay is running but does not accept this app. In Cloudflare, open the relay, go to Settings > Variables and Secrets, and set ALLOWED_ORIGIN to ' + location.origin + ' (type Text), then deploy.';
 const DEFAULT_RELAY = 'https://papt-relay.barrygootenberg.workers.dev';   // not a secret: it only answers with the family code
 const $ = id => document.getElementById(id);
-const FIELDS = ['nickname', 'tutorName', 'math', 'science', 'ela', 'civics', 'electives', 'interests', 'works', 'bores', 'frustrates', 'notes'];
+const FIELDS = ['nickname', 'tutorName', 'math', 'science', 'ela', 'civics', 'electives', 'interests', 'works', 'bores', 'frustrates', 'dislikes', 'annoys', 'notes'];
 
 // Guest invite (…/i/<code> lands on 404.html, which opens …/?i=<code>): read the code, then wipe it from the address bar.
 const INVITE = (() => { const m = /[?&]i=([0-9A-Za-z]{6})(?:&|$)/.exec(location.search); return m ? m[1] : ''; })();
@@ -1337,10 +1352,71 @@ async function start() {
 }
 
 // ---------------------------------------------------------------- parent setup
+// School classes to pick from, by the child's grade (Florida course names). The saved class always stays on the list.
+function classLists(g) {
+  const G = Number.isInteger(g) ? g : 7, ns = 'Other or not sure';
+  if (G <= 5) { const n = G === 0 ? 'Kindergarten' : 'Grade ' + G; return { math: [n + ' Math', n + ' Math Advanced', 'Not sure'], science: [n + ' Science', ns], ela: [n + ' Reading and ELA', n + ' ELA Advanced', ns], civics: [n + ' Social Studies', ns] }; }
+  if (G === 7) return { math: ['Grade 7 Math', 'Grade 7 Math Advanced', 'Grade 7 Accelerated', 'Algebra 1 Honors (GEM)', 'Not sure'], science: ['Comprehensive Science 2', 'Comprehensive Science 2 Advanced', 'Life Science', 'Life Science Advanced', ns], ela: ['Language Arts 2', 'Language Arts 2 Advanced', ns], civics: ['Civics', 'Civics Advanced', ns] };
+  if (G === 6) return { math: ['Grade 6 Math', 'Grade 6 Math Advanced', 'Grade 6 Accelerated', 'Not sure'], science: ['Comprehensive Science 1', 'Comprehensive Science 1 Advanced', 'Earth/Space Science', ns], ela: ['Language Arts 1', 'Language Arts 1 Advanced', ns], civics: ['World History (6th)', 'World History Advanced (6th)', ns] };
+  if (G === 8) return { math: ['Grade 8 Math', 'Grade 8 Pre-Algebra', 'Algebra 1', 'Algebra 1 Honors', 'Geometry Honors', 'Not sure'], science: ['Comprehensive Science 3', 'Comprehensive Science 3 Advanced', 'Physical Science', 'Physical Science Honors', ns], ela: ['Language Arts 3', 'Language Arts 3 Advanced', ns], civics: ['U.S. History (8th)', 'U.S. History Advanced (8th)', ns] };
+  const math = ['Algebra 1', 'Algebra 1 Honors', 'Geometry', 'Geometry Honors', 'Algebra 2', 'Algebra 2 Honors', 'Precalculus Honors', 'AP Precalculus', 'AP Calculus AB', 'AP Calculus BC', 'AP Statistics', 'Math for College Readiness', 'Not sure'];
+  const science = ['Biology', 'Biology Honors', 'Chemistry', 'Chemistry Honors', 'Physics', 'Physics Honors', 'Earth/Space Science', 'Environmental Science', 'Marine Science', 'Anatomy and Physiology Honors', 'AP Biology', 'AP Chemistry', 'AP Physics 1', 'AP Environmental Science', ns];
+  const eng = G - 8, ela = ['English ' + eng, 'English ' + eng + ' Honors'].concat(G >= 11 ? ['AP English Language', 'AP English Literature'] : [], [ns]);
+  const civics = (G <= 10 ? ['World History', 'World History Honors', 'AP Human Geography', 'AP World History'] : G === 11 ? ['U.S. History', 'U.S. History Honors', 'AP U.S. History'] : ['U.S. Government', 'AP U.S. Government', 'Economics', 'AP Macroeconomics']).concat([ns]);
+  return { math, science, ela, civics };
+}
+function fillClasses(g, p) {
+  const L = classLists(g);
+  for (const k of ['math', 'science', 'ela', 'civics']) {
+    const sel = $('p-' + k), list = L[k].slice(), cur = p[k];
+    if (cur && !list.includes(cur)) list.unshift(cur);
+    sel.textContent = '';
+    for (const v of list) { const o = document.createElement('option'); o.value = v; o.textContent = tx(v); sel.append(o); }
+    sel.value = cur || list[0];
+  }
+}
+// What the child added on My Profile: shown read-only so the parent sees it next to their own notes.
+function paintKidSaid(p) {
+  const box = $('p-kidSaid'); box.textContent = '';
+  const rows = [['myInterests', tx('Likes')], ['myDislikes', tx('Doesn\'t like')], ['myAnnoys', tx('Gets aggravated by')]].filter(([k]) => (p[k] || []).length);
+  if (rows.length) { const h = document.createElement('b'); h.textContent = tx('Added by your child on their profile'); box.append(h); }
+  for (const [k, label] of rows) { const r = document.createElement('p'); const b = document.createElement('span'); b.textContent = label + ': '; r.append(b, document.createTextNode(p[k].join(', '))); box.append(r); }
+  box.hidden = !rows.length;
+}
+// The child picker at the top of the Parent Center (more than one child): the whole screen follows it.
+function paintKidBar(p) {
+  const live = whoList.length ? whoList : [];
+  const parentHere = PAPT_SESSION.role === 'parent' || (!PAPT_SESSION.role && live.length > 1);
+  $('p-kidBar').hidden = !(parentHere && live.length > 1);
+  fillSelect($('p-kidPick'), live.map(k => [k.id, k.avatar + ' ' + k.name + ' · ' + (k.grade === 0 ? 'K' : tx(k.gradeName))]), PAPT_PROFILE.id);
+  $('p-kidNew').hidden = Boolean(p.nickname);
+}
+async function switchParentKid(id) {
+  if (!id || id === PAPT_PROFILE.id) return;
+  PAPT_PROFILE.set(id); parentKid = id;
+  try { localStorage.removeItem(FOCUS_KEY); } catch (e) { /* nothing saved */ }
+  delete store.state; save();
+  $('setupError').textContent = '';
+  try {
+    server = await api('/ping');
+    state = server.data ? (await api('/state')).state : null;
+  } catch (err) { $('setupError').textContent = err.message; return; }
+  paintWho(server.profile);
+  openSetup(false);
+  if (parentSecret) { loadReport(); loadKids(); loadAudit(); loadActivity(); loadFighters(); }
+  window.scrollTo(0, 0);
+}
 function openSetup(first) {
   const p = (state && state.profile) || {};
-  for (const f of FIELDS) if (p[f]) $('p-' + f).value = p[f];
+  $('setupForm').reset();
+  const kid = (server && server.profile) || whoList.find(k => k.id === PAPT_PROFILE.id) || null;
+  fillClasses(kid ? kid.grade : 7, p);
+  for (const f of FIELDS) if (p[f] && !['math', 'science', 'ela', 'civics'].includes(f)) $('p-' + f).value = p[f];
+  if (!p.nickname && kid && kid.name && kid.name !== 'Student') $('p-nickname').value = kid.name;
   $('p-testArmor').checked = Boolean(p.testArmor);
+  paintKidBar(p); paintKidSaid(p);
+  // A second child's first setup is done from the Parent Center, so everything else stays open for the parent.
+  if (first && whoList.length > 1 && PAPT_SESSION.role === 'parent') first = false;
   $('pin1').value = ''; $('pin2').value = '';
   const needPin = !store.pinHash;
   $('pinHelp').textContent = needPin ? tx('A PIN is optional. It opens this parent screen on this device. Without one, the Parent button asks for the family code.') : tx('Leave the PIN boxes empty to keep the current PIN.');
@@ -2450,7 +2526,8 @@ async function kidChange(body, msg) {
     refreshWho();
   } catch (err) { $('r-gradeMsg').textContent = err.message; }
 }
-$('r-kidPick').addEventListener('change', e => { parentKid = e.target.value; $('r-gradeMsg').textContent = ''; loadKids(); loadReport(); loadAudit(); loadFighters(); });
+$('r-kidPick').addEventListener('change', e => { $('r-gradeMsg').textContent = ''; switchParentKid(e.target.value); });
+$('p-kidPick').addEventListener('change', e => switchParentKid(e.target.value));
 $('r-gradeSave').addEventListener('click', () => { delete $('r-grade').dataset.touched; })
 $('r-gradeSave').addEventListener('click', () => kidChange({ action: 'update', id: parentKid, grade: parseInt($('r-grade').value, 10), name: $('r-kidName').value, avatar: $('r-kidAvatar').value, gender: $('r-kidGender').value }, tx('Saved. The tutor uses it from the next message.')));
 // Boss Fight fighters for the picked child: see what is locked and open one (or all) right away.

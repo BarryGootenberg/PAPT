@@ -118,6 +118,9 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .me-add{display:flex;gap:8px;flex-wrap:wrap}
 .me-add input{flex:1 1 180px;min-width:0;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 .me-ideas{display:flex;flex-wrap:wrap;gap:6px}
+.me-lists{display:flex;gap:6px;flex-wrap:wrap}
+.me-lists button{padding:7px 12px;border:2px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.me-lists button[aria-selected=true]{border-color:var(--accent);color:var(--ink);background:color-mix(in srgb,var(--accent) 18%,var(--bg))}
 .me-ideas button{padding:5px 11px;border:1px dashed var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
 .me-ideas button:hover{border-color:var(--accent);color:var(--ink)}
 .review-btn{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px;border-radius:12px;border:2px solid var(--accent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--panel)),var(--panel));color:var(--ink);text-decoration:none}
@@ -209,10 +212,15 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
       </div>
       <section class="panel" id="aboutMe" data-pane="about">
         <h2 data-tx>About me</h2>
-        <p class="note" data-tx>Add the things you love, like games, sports, shows, hobbies and new stuff you get into. Your tutor uses them to make examples and quests just for you. Add or remove anytime.</p>
+        <div class="me-lists" id="meLists" role="tablist" aria-label="My lists" data-tx-attr="aria-label">
+          <button type="button" role="tab" data-l="like" aria-selected="true" data-tx>❤️ I like</button>
+          <button type="button" role="tab" data-l="dislike" aria-selected="false" data-tx>👎 I don't like</button>
+          <button type="button" role="tab" data-l="annoy" aria-selected="false" data-tx>😤 Gets me mad</button>
+        </div>
+        <p class="note" id="meNote"></p>
         <div class="me-tags" id="meTags"></div>
         <form class="me-add" id="meForm" autocomplete="off">
-          <input id="meIn" maxlength="40" placeholder="Type something you like (e.g. skateboarding)" aria-label="Something you like" data-tx-attr="placeholder|aria-label">
+          <input id="meIn" maxlength="40">
           <button class="cta" type="submit" data-tx>+ Add</button>
         </form>
         <div class="me-ideas" id="meIdeas" aria-label="Ideas" data-tx-attr="aria-label"></div>
@@ -426,10 +434,26 @@ for (const id of Object.keys(FIGHTER_NAMES)) {
 $('motto').addEventListener('input', () => { touched = true; draft.motto = $('motto').value; $('pcMotto').textContent = draft.motto.trim() ? '"' + draft.motto.trim() + '"' : ''; });
 $('save').addEventListener('click', save);
 
-// ---------------------------------------------------------------- About me: interests he adds himself
-const IDEAS = [tx('Basketball'), tx('Soccer'), tx('Football'), tx('Baseball'), tx('Swimming'), tx('Skateboarding'), tx('Minecraft'), tx('Roblox'), tx('Fortnite'), tx('Pokémon'), tx('Trading cards'), tx('Anime'), tx('Drawing'), tx('Music'), tx('Guitar'), tx('Coding'), tx('Robots'), tx('Space'), tx('Dinosaurs'), tx('Animals'), tx('Cars'), tx('Cooking'), tx('Lego'), tx('YouTube'), tx('Science experiments'), tx('Reading'), tx('Chess'), tx('Fishing'), tx('Dance'), tx('Martial arts')];
-let mine = (((app().state || {}).profile || {}).myInterests || []).slice();
+// ---------------------------------------------------------------- About me: what he likes, doesn't like, and what gets him mad
+// Three lists the student keeps himself. The tutor uses likes for examples and quests, keeps dislikes out of them,
+// and avoids what gets him aggravated. The parent sees all three in the Parent Center.
+const LISTS = {
+  like: { key: 'interests', field: 'myInterests', note: tx('Add the things you love, like games, sports, shows, hobbies and new stuff you get into. Your tutor uses them to make examples and quests just for you. Add or remove anytime.'), ph: tx('Type something you like (e.g. skateboarding)'),
+    ideas: [tx('Basketball'), tx('Soccer'), tx('Football'), tx('Baseball'), tx('Swimming'), tx('Skateboarding'), tx('Minecraft'), tx('Roblox'), tx('Fortnite'), tx('Pokémon'), tx('Trading cards'), tx('Anime'), tx('Drawing'), tx('Music'), tx('Guitar'), tx('Coding'), tx('Robots'), tx('Space'), tx('Dinosaurs'), tx('Animals'), tx('Cars'), tx('Cooking'), tx('Lego'), tx('YouTube'), tx('Science experiments'), tx('Reading'), tx('Chess'), tx('Fishing'), tx('Dance'), tx('Martial arts')] },
+  dislike: { key: 'dislikes', field: 'myDislikes', note: tx('Add things you don\'t like. Your tutor will keep them out of your examples and quests.'), ph: tx('Type something you don\'t like (e.g. spiders)'),
+    ideas: [tx('Spiders'), tx('Bugs'), tx('Scary stuff'), tx('Princesses'), tx('Cooking'), tx('Sports'), tx('Video games'), tx('Long stories'), tx('Writing essays'), tx('Word problems')] },
+  annoy: { key: 'annoys', field: 'myAnnoys', note: tx('What gets you aggravated or annoyed when you learn? Your tutor will try hard not to do it.'), ph: tx('Type what bugs you (e.g. long explanations)'),
+    ideas: [tx('Long explanations'), tx('Being rushed'), tx('Repeating the same thing'), tx('Too much text'), tx('Timed questions'), tx('Being told I\'m wrong a lot'), tx('Hints that give it away'), tx('Baby-ish examples')] },
+};
+const myLists = {};
+const readLists = st => { const p = (st && st.profile) || {}; for (const [k, L] of Object.entries(LISTS)) myLists[k] = (p[L.field] || []).slice(); };
+readLists(app().state);
+let meList = 'like';
+let mine = myLists.like;
 function paintMe() {
+  const L = LISTS[meList]; mine = myLists[meList];
+  document.querySelectorAll('#meLists [role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.l === meList)));
+  $('meNote').textContent = L.note; $('meIn').placeholder = L.ph; $('meIn').setAttribute('aria-label', L.ph);
   const box = $('meTags'); box.textContent = '';
   if (!mine.length) { const p = document.createElement('p'); p.className = 'note'; p.style.margin = '0'; p.textContent = tx('Nothing yet. Add a few!'); box.append(p); }
   mine.forEach((t, i) => {
@@ -439,22 +463,23 @@ function paintMe() {
     tag.append(t, x); box.append(tag);
   });
   const ideas = $('meIdeas'); ideas.textContent = '';
-  IDEAS.filter(t => !mine.some(m => m.toLowerCase() === t.toLowerCase())).slice(0, 12).forEach(t => {
+  L.ideas.filter(t => !mine.some(m => m.toLowerCase() === t.toLowerCase())).slice(0, 12).forEach(t => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = '+ ' + t;
     b.addEventListener('click', () => { if (mine.length < 24) { mine.push(t); saveMe(); } });
     ideas.append(b);
   });
 }
+$('meLists').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (!b) return; meList = b.dataset.l; $('meStatus').textContent = ''; paintMe(); });
 async function saveMe() {
   paintMe();
-  const a = app();
+  const a = app(), L = LISTS[meList];
   if (!a.relay || !a.code) { $('meStatus').textContent = tx('Connect to the tutor to save.'); return; }
   $('meStatus').textContent = tx('Saving…');
   try {
-    const res = await fetch(a.relay + '/me/interests', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-family-code': a.code }, body: JSON.stringify({ interests: mine }) });
+    const res = await fetch(a.relay + '/me/interests', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-family-code': a.code }, body: JSON.stringify({ [L.key]: myLists[meList] }) });
     const out = await res.json().catch(() => null);
     if (!res.ok) throw new Error((out && out.error) || tx('Could not save.'));
-    mine = out.interests || mine;
+    if (Array.isArray(out[L.key])) myLists[meList] = out[L.key];
     if (out.state) { const cur = app(); cur.state = out.state; localStorage.setItem('papt-app-v1', JSON.stringify(cur)); }
     $('meStatus').textContent = tx('✓ Saved. Your tutor will use these.');
     paintMe();
@@ -507,7 +532,7 @@ import('./relay/progress.js').then(async m => {
     try {
       const r = await fetch(a.relay + '/state', { headers: { 'x-family-code': a.code } });
       const out = r.ok ? await r.json() : null;
-      if (out && out.state) { const cur = app(); cur.state = out.state; localStorage.setItem('papt-app-v1', JSON.stringify(cur)); if (!touched) draft = null; paint(); mine = ((out.state.profile || {}).myInterests || mine).slice(); paintMe(); }
+      if (out && out.state) { const cur = app(); cur.state = out.state; localStorage.setItem('papt-app-v1', JSON.stringify(cur)); if (!touched) draft = null; paint(); readLists(out.state); paintMe(); }
     } catch (e) { /* offline: the card shows what this device knows */ }
   }
 }).catch(() => { $('status').className = 'status bad'; $('status').textContent = tx('The card needs to load once while online.'); });

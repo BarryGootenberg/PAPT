@@ -84,4 +84,10 @@
  "Round done. Facts you nail on 2 different days retire for good.": "הסיבוב נגמר. עובדות שתצליחי בהן ב-2 ימים שונים יוצאות לפנסיה לתמיד.",
  "This one is being stubborn, and that's normal. It takes a short break and comes back in a few days in a friendlier version. You still showed up for it.": "השאלה הזאת עקשנית, וזה נורמלי. היא לוקחת הפסקה קצרה וחוזרת בעוד כמה ימים בגרסה יותר ידידותית. בכל זאת התמודדת איתה.",
  "🎁 You earned a Boss Fight perk! Claim it in Boss Fight.": "🎁 הרווחת פרס בקרב הבוס! תאספי אותו בקרב הבוס.",
+ "Add things you don't like. Your tutor will keep them out of your examples and quests.": "תוסיפי דברים שאת לא אוהבת. המורה שלך ישאיר אותם מחוץ לדוגמאות ולמשימות שלך.",
+ "Type something you don't like (e.g. spiders)": "תכתבי משהו שאת לא אוהבת (למשל עכבישים)",
+ "Type what bugs you (e.g. long explanations)": "תכתבי מה מעצבן אותך (למשל הסברים ארוכים)",
+ "What gets you aggravated or annoyed when you learn? Your tutor will try hard not to do it.": "מה מעצבן או מרגיז אותך כשאת לומדת? המורה שלך ישתדל מאוד לא לעשות את זה.",
+ "❤️ I like": "❤️ אוהבת",
+ "👎 I don't like": "👎 לא אוהבת",
 };

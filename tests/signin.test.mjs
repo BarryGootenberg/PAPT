@@ -94,6 +94,6 @@ ok(!/class="tool" href="card\.html"/.test(home) && !/class="tool" href="bossfigh
 ok(home.includes('id="meBtn"') && home.includes('id="meSheet"') && !home.includes('id="profileBtn"') && home.includes('href="card.html" data-i18n="home.profile"'), 'My Profile opens from the avatar (bottom button removed); the sheet links to the full card');
 ok(/<h1( data-tx)?>My Profile<\/h1>/.test(card) && card.includes('id="meTags"') && card.includes("/me/interests") && card.includes('bossfight.html?subject=review') && card.includes('/me/pin'), 'My Profile: interests, Review fight, change PIN');
 ok(profJs.includes("'x-session'") && profJs.includes('PAPT_SESSION') && profJs.includes('body.signin'), 'every page sends the session and goes to sign-in when asked');
-ok(src.includes('Interests and hobbies HE added himself') && src.includes('clean.myInterests = cleanInterests(st.profile && st.profile.myInterests)'), 'tutor sees his own interests; parent form never wipes them');
+ok(src.includes('Interests and hobbies HE added himself') && src.includes('for (const k of KID_LISTS) clean[k] = cleanInterests(was[k])'), 'tutor sees his own interests; parent form never wipes them');
 ok(read('wrangler.toml').includes('SIGNIN = "on"'), 'sign-in is on in the live relay settings');
 ok(home.includes("if (!$('r-newGrade').dataset.touched) fillSelect($('r-newGrade'), GRADE_OPTS, '1');") && home.includes("$(id).dataset.touched = '1'"), 'a reload of the children list never resets the grade the parent picked for a new child');

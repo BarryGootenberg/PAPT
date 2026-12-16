@@ -850,6 +850,10 @@ function profileBlock(state) {
   t += line('Likes to work', p.works);
   t += line('What bores the student', p.bores);
   t += line('What frustrates the student', p.frustrates);
+  t += line('Things the student does not like (parent; never use these for examples, stories or quests)', p.dislikes);
+  t += line('What gets the student aggravated or annoyed (parent; avoid doing these, and if one happens, ease off and reset calmly)', p.annoys);
+  t += line('Things HE said he does not like on his profile (never use these for examples, stories or quests)', cleanInterests(p.myDislikes).join(', '));
+  t += line('What HE said gets him aggravated or annoyed (avoid doing these; if one happens, ease off and reset calmly)', cleanInterests(p.myAnnoys).join(', '));
   t += line('Teacher takes points off for a different method on tests', p.testArmor ? 'yes: add one short "test armor" line showing how to write it for full points' : '');
   t += line('Coach notes from the parent (follow them unless they conflict with the rules above)', p.notes);
   const xp = ((state && state.xp) || 0) + ((state && state.arenaXp) || 0);
@@ -1492,10 +1496,18 @@ function cleanInterests(list) {
 async function routeMyInterests(request, env) {
   if (!dataOn(env)) throw new Fail(400, 'Saving needs the private data repo.');
   const body = (await readJson(request)) || {};
-  const list = cleanInterests(body.interests);
-  const st = await updateState(env, st => { st.profile = Object.assign({}, st.profile || {}, { myInterests: list }); }, 'my interests');
-  return { ok: true, interests: list, state: st };
+  // Each list is sent only when it changed: interests (what he likes), dislikes, annoys (what gets him aggravated).
+  const add = {};
+  if (Array.isArray(body.interests)) add.myInterests = cleanInterests(body.interests);
+  if (Array.isArray(body.dislikes)) add.myDislikes = cleanInterests(body.dislikes);
+  if (Array.isArray(body.annoys)) add.myAnnoys = cleanInterests(body.annoys);
+  if (!Object.keys(add).length) throw new Fail(400, 'Nothing to save.');
+  const st = await updateState(env, st => { st.profile = Object.assign({}, st.profile || {}, add); }, 'my profile lists');
+  const pr = st.profile || {};
+  return { ok: true, interests: cleanInterests(pr.myInterests), dislikes: cleanInterests(pr.myDislikes), annoys: cleanInterests(pr.myAnnoys), state: st };
 }
+const PROFILE_KEYS = ['tutorName', 'nickname', 'math', 'science', 'ela', 'civics', 'electives', 'interests', 'works', 'bores', 'frustrates', 'dislikes', 'annoys', 'notes'];
+const KID_LISTS = ['myInterests', 'myDislikes', 'myAnnoys'];
 async function routeState(request, env) {
   if (!dataOn(env)) return { data: false, state: null };
   if (request.method === 'GET') {
@@ -1507,10 +1519,10 @@ async function routeState(request, env) {
   const p = body && body.profile;
   if (!p || typeof p !== 'object') throw new Fail(400, 'No profile was sent.');
   const clean = {};
-  for (const k of ['tutorName', 'nickname', 'math', 'science', 'ela', 'civics', 'electives', 'interests', 'works', 'bores', 'frustrates', 'notes']) clean[k] = String(p[k] || '').slice(0, 600);
+  for (const k of PROFILE_KEYS) clean[k] = String(p[k] || '').slice(0, 600);
   clean.testArmor = Boolean(p.testArmor);
-  // The interests the student added on My Profile stay: the parent's form never wipes them.
-  const st = await updateState(env, st => { clean.myInterests = cleanInterests(st.profile && st.profile.myInterests); st.profile = clean; }, 'profile update');
+  // The lists the student added on My Profile stay: the parent's form never wipes them.
+  const st = await updateState(env, st => { const was = st.profile || {}; for (const k of KID_LISTS) clean[k] = cleanInterests(was[k]); st.profile = clean; }, 'profile update');
   return { data: true, state: st };
 }
 
