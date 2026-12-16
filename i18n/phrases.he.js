@@ -1018,4 +1018,8 @@
  "Gold": "זהב",
  "Frost": "כפור",
  "Shadow": "צל",
+ "Hebrew talks to": "העברית פונה אל",
+ "Not set (boy)": "לא נבחר (בן)",
+ "a boy": "בן",
+ "a girl": "בת",
 };

@@ -1763,7 +1763,16 @@ function hintScript(r, hint, last) {
   if (he) return (window.PAPT_HE_SPOKEN || (t => t))(pickBy(HE_OPEN, he.q) + ' השאלה: ' + he.q + ' רמז: ' + he.h +
     (last && r.type === 'pick' ? ' נשארו רק שתי תשובות על המסך, ואחת מהן נכונה.' : '') + ' ' + pickBy(HE_CLOSE, he.h));   // plain text + word fixes
   const ask = [r.q, r.eq].filter(Boolean).join(' ');
-  return 'Okay, let\'s go through it out loud. The question is: ' + ask + (/[.?!]$/.test(ask) ? ' ' : '. ') + 'Here is the hint. ' + hint +
+  // The question and hint stay in their own language (the built-in bank is English); the words around them follow the
+  // app language, and voice.js reads each sentence with a voice for its language.
+  const ui = window.PAPT_I18N ? PAPT_I18N.lang() : 'en', end = /[.?!]$/.test(ask) ? ' ' : '. ';
+  const W = {
+    es: ['¡Bien, vamos a verlo en voz alta! La pregunta es:', '¿Y la pista? Aquí está.', ' Es una de las dos respuestas que quedan en la pantalla.', ' Tómate tu tiempo. ¡Tú puedes!'],
+    he: ['בוא נעבור על זה בקול. השאלה היא:', 'הנה הרמז.', ' זאת אחת משתי התשובות שנשארו על המסך.', ' קח את הזמן. אתה יכול.'],
+    he_f: ['בואי נעבור על זה בקול. השאלה היא:', 'הנה הרמז.', ' זאת אחת משתי התשובות שנשארו על המסך.', ' קחי את הזמן. את יכולה.'],
+  }[ui === 'he' && (() => { try { return localStorage.getItem('papt-ui-gender-v1') === 'girl'; } catch (e) { return false; } })() ? 'he_f' : ui];
+  if (W) return W[0] + ' ' + ask + end + W[1] + ' ' + hint + end.trim() + (last && r.type === 'pick' ? W[2] : '') + W[3];
+  return 'Okay, let\'s go through it out loud. The question is: ' + ask + end + 'Here is the hint. ' + hint +
     (last && r.type === 'pick' ? ' It is one of the two answers still on the screen.' : '') + ' Take your time. You\'ve got this.';
 }
 function stopSpeaking() { VOICE.stop(); document.querySelectorAll('.voice-btn.on').forEach(b => { b.classList.remove('on'); b.textContent = tx('🔊 Play hint'); }); }

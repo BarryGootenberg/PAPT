@@ -126,3 +126,15 @@ ok(/Math at the 9th grade Level/.test(line) && /never call it being behind/.test
   a = await call('/arena', { method: 'POST', kid: 'main', body: { fights: [fight('fight-main-0001', { secs: 3000 })] } });
   ok(!a.body.unlocked.length && (a.body.state.arena.roster || { mode: 'all' }).mode === 'all', 'fights on his original profile never touch the roster');
 }
+
+// ---- Hebrew boy/girl: saved on the profile, sent to the app, and the tutor uses feminine Hebrew for a girl
+{
+  let r = await call('/parent/profiles', { method: 'POST', body: { action: 'update', id: sis.id, gender: 'girl' }, secret: 'dad' });
+  ok(r.status === 200 && r.body.profiles.find(p => p.id === sis.id).gender === 'girl', 'the parent sets "Hebrew talks to a girl"');
+  r = await call('/parent/profiles', { method: 'POST', body: { action: 'update', id: 'main', gender: 'alien' }, secret: 'dad' });
+  ok(r.body.profiles.find(p => p.id === 'main').gender === '', 'anything else is "not set"');
+  r = await call('/profiles');
+  ok(r.body.profiles.find(p => p.id === sis.id).gender === 'girl', 'the app hears it');
+  const PFm = PF.applyTo(env, JSON.parse(kv.get('profiles')), sis.id);
+  ok(/She is a girl/.test(PF.promptLine(PFm)), 'the tutor prompt says she/her for a girl');
+}

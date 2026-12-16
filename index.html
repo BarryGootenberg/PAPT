@@ -604,6 +604,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
         </label>
         <label><span data-tx>Name</span> <input id="r-kidName" maxlength="24" autocomplete="off"></label>
         <label><span data-tx>Picture</span> <select id="r-kidAvatar" aria-label="Picture" data-tx-attr="aria-label"></select></label>
+        <label><span data-tx>Hebrew talks to</span> <select id="r-kidGender"><option value="" data-tx>Not set (boy)</option><option value="boy" data-tx>a boy</option><option value="girl" data-tx>a girl</option></select></label>
         <button class="ghost" type="button" id="r-gradeSave" data-tx>Save</button>
       </div>
       <details>
@@ -2091,6 +2092,7 @@ async function loadKids() {
       $('r-grade').value = String(k.grade); $('r-grade').dataset.kid = k.id; delete $('r-grade').dataset.touched;
       $('r-kidName').value = k.name;
       fillSelect($('r-kidAvatar'), kids.avatars.map(a => [a, a]), k.avatar);
+      $('r-kidGender').value = k.gender || '';
       const box = $('r-levels'); box.textContent = '';
       for (const sub of kids.subjects) {
         const l = document.createElement('label'); l.textContent = sub.name + ' ';
@@ -2117,7 +2119,7 @@ async function kidChange(body, msg) {
 }
 $('r-kidPick').addEventListener('change', e => { parentKid = e.target.value; $('r-gradeMsg').textContent = ''; loadKids(); loadReport(); loadAudit(); });
 $('r-gradeSave').addEventListener('click', () => { delete $('r-grade').dataset.touched; })
-$('r-gradeSave').addEventListener('click', () => kidChange({ action: 'update', id: parentKid, grade: parseInt($('r-grade').value, 10), name: $('r-kidName').value, avatar: $('r-kidAvatar').value }, tx('Saved. The tutor uses it from the next message.')));
+$('r-gradeSave').addEventListener('click', () => kidChange({ action: 'update', id: parentKid, grade: parseInt($('r-grade').value, 10), name: $('r-kidName').value, avatar: $('r-kidAvatar').value, gender: $('r-kidGender').value }, tx('Saved. The tutor uses it from the next message.')));
 $('r-levelsSave').addEventListener('click', () => {
   const levels = {};
   $('r-levels').querySelectorAll('select').forEach(sel => { if (sel.value !== '') levels[sel.dataset.subject] = parseInt(sel.value, 10); });
@@ -2146,6 +2148,12 @@ function paintWho(p) {
   $('whoChip').hidden = !show;
   if (!p) return;
   $('parentTryKid').textContent = p.name;
+  // Hebrew speaks to a boy or a girl differently (i18n.js reads this). A change while Hebrew is on reloads the page once.
+  try {
+    const g = p.gender === 'girl' ? 'girl' : '', was = localStorage.getItem('papt-ui-gender-v1') || '';
+    if (g) localStorage.setItem('papt-ui-gender-v1', g); else localStorage.removeItem('papt-ui-gender-v1');
+    if (g !== was && window.PAPT_I18N && PAPT_I18N.lang() === 'he') setTimeout(() => location.reload(), 60);
+  } catch (e) { /* private mode: masculine Hebrew */ }
   $('whoAv').textContent = p.avatar; $('whoName').textContent = p.name; $('whoGrade').textContent = p.grade === 0 ? 'K' : p.gradeName.replace(' grade', '');
 }
 async function refreshWho() {

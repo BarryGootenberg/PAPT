@@ -203,5 +203,39 @@ w = await wrapCall('en'); ok(!/APP LANGUAGE/.test(w), '/wrapup: English unchange
   ok(/function roundClass[\s\S]{0,200}CLASS_EN\(s\)/.test(bfs) && !/function roundClass[\s\S]{0,200}CLASS_NAME\(s\)/.test(bfs), 'Boss Fight skill keys use the fixed English class name');
   ok(/r\.cls = CLASS_EN\(s\)/.test(bfs), 'mix rounds store the English class name');
 }
+// The spoken hint follows the app language around an English question, and each sentence gets its own voice.
+{
+  const vm = await import('node:vm');
+  const sb = { window: {}, navigator: {} }; sb.globalThis = sb;
+  vm.runInNewContext(readFileSync('voice.js', 'utf8'), sb);
+  const V = sb.window.PAPT_VOICE, bfs = readFileSync('bossfight.html', 'utf8');
+  const es = /es: \['([^']+)', '([^']+)'/.exec(bfs), he = /he: \['([^']+)', '([^']+)'/.exec(bfs);
+  ok(es && he, 'the hint intro has Spanish and Hebrew wording');
+  const langs = t => V.split(t).map(p => p.lang).join(',');
+  ok(langs(es[1] + ' What is 20% of 50? ' + es[2] + ' Find 10% first.') === 'es,en,es,en', 'Spanish intro: Spanish voice for the frame, English voice for the question and hint');
+  ok(langs(he[1] + ' What is 20% of 50? ' + he[2] + ' Find 10% first.') === 'he,en,he,en', 'Hebrew intro: Hebrew voice for the frame, English voice for the question and hint');
+}
+// Hebrew for a girl: same English keys as the Hebrew table, same placeholders, and tx() uses it only for a girl.
+{
+  const vm = await import('node:vm');
+  const load = (files, store) => {
+    const sb = { window: {}, localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } }, navigator: { languages: ['he'] } };
+    sb.window = sb; sb.globalThis = sb;
+    for (const f of files) vm.runInNewContext(readFileSync(f, 'utf8'), sb);
+    return sb;
+  };
+  const base = load(['i18n/phrases.he.js', 'i18n/phrases.he-f.js'], {});
+  const he = base.PAPT_I18N_PHRASES.he, f = base.PAPT_I18N_PHRASES.he_f;
+  const ph = t => (String(t).match(/\{\w+\}/g) || []).sort().join();
+  ok(Object.keys(f).length >= 80 && Object.keys(f).every(k => k in he), 'every feminine phrase is also in the Hebrew table');
+  ok(Object.keys(f).every(k => ph(f[k]) === ph(he[k])), 'feminine phrases keep the same {placeholders}');
+  ok(Object.keys(f).every(k => !/[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]/.test(f[k])), 'feminine phrases have no nikud (the maqaf hyphen is fine)');
+  const run = gender => {
+    const store = { 'papt-ui-lang-v1': 'he' }; if (gender) store['papt-ui-gender-v1'] = gender;
+    const sb = load(['i18n/en.js', 'i18n/es.js', 'i18n/he.js', 'i18n/phrases.he.js', 'i18n/phrases.he-f.js', 'i18n.js'], store);
+    return sb.PAPT_I18N.tx('Choose your fighter');
+  };
+  ok(run('girl') === f['Choose your fighter'] && run('') === he['Choose your fighter'] && run('girl') !== run(''), 'tx() uses the feminine Hebrew only for a girl');
+}
 console.log(fail ? `i18n: ${fail} failed` : `i18n: ${pass} passed`);
 if (fail) process.exit(1);

@@ -142,7 +142,9 @@ let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
 const view = { trope: saved.trope !== false, vowels: saved.vowels !== false, fs: saved.fs || 30, part: saved.part || '' };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nice = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+// Dates in the app language (US English, US Spanish, Israeli Hebrew), always on the US/diaspora calendar data.
+const DATE_LOCALE = { en: 'en-US', es: 'es-US', he: 'he-IL' };
+const nice = iso => new Date(iso + 'T12:00:00').toLocaleDateString(DATE_LOCALE[window.PAPT_I18N ? PAPT_I18N.lang() : 'en'] || 'en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 const daysUntil = iso => Math.round((new Date(iso + 'T12:00:00') - new Date(new Date().toDateString() + ' 12:00:00')) / 86400000);
 const hd = h => h.day + ' ' + h.month + ' ' + h.year;
 const hdHe = h => h.day + ' ' + h.monthHe + ' ' + h.year;

@@ -74,6 +74,10 @@
     return v.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? (typeof vars[k] === 'number' ? fmtNum(vars[k]) : String(vars[k])) : m));
   }
   const norm = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  // Hebrew speaks to the student in the second person, so it depends on whether the child is a boy or a girl
+  // (set on the child's profile in the Parent Center, kept on this device by the home page).
+  const GKEY = 'papt-ui-gender-v1';
+  const girl = () => { try { return root.localStorage.getItem(GKEY) === 'girl'; } catch (e) { return false; } };
   function tx(en, vars) {
     if (en && typeof en === 'object') {                 // plural set, keyed by its "other" form
       const tr = (PHRASES[lang] && PHRASES[lang][en.other]) || en;
@@ -82,7 +86,8 @@
       return fill((n === 0 && set.zero) || set[pluralCat(n)] || set.other || '', vars);
     }
     const s = norm(en);
-    const tr = lang !== 'en' && PHRASES[lang] && PHRASES[lang][s];
+    const fem = lang === 'he' && girl() && PHRASES.he_f && PHRASES.he_f[s];   // Hebrew for a girl, where it differs
+    const tr = fem || (lang !== 'en' && PHRASES[lang] && PHRASES[lang][s]);
     return fill(typeof tr === 'string' ? tr : s, vars);
   }
   function has(key) { return !!((DICTS[lang] && key in DICTS[lang]) || (DICTS.en && key in DICTS.en)); }
@@ -161,6 +166,9 @@
   }
   if (lang !== 'en' && !PHRASES[lang] && root.document && root.document.readyState === 'loading' && typeof root.document.write === 'function') {
     try { root.document.write('<script src="' + SRC_BASE.replace(/phrases\.\.js$/, 'phrases.' + lang + '.js') + '"><\/script>'); } catch (e) { loadPhrases(lang); }
+  }
+  if (lang === 'he' && girl() && !PHRASES.he_f && root.document && root.document.readyState === 'loading' && typeof root.document.write === 'function') {
+    try { root.document.write('<script src="' + SRC_BASE.replace(/phrases\.\.js$/, 'phrases.he-f.js') + '"><\/script>'); } catch (e) { /* masculine Hebrew this visit */ }
   }
   // Zero flicker for non-English: keep the body hidden until the tagged English text is swapped.
   // The 600 ms fallback means a broken page still shows, even if something throws before DOMContentLoaded.

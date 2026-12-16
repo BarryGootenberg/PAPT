@@ -11,6 +11,7 @@
 export const KEY = 'profiles';
 export const GRADE_KEY = 'setting:grade';
 export const MAX_PROFILES = 12;
+export const GENDERS = ['boy', 'girl'];
 export const LEVEL_SUBJECTS = ['math', 'science', 'ela', 'social'];
 export const LEVEL_NAMES = { math: 'Math', science: 'Science', ela: 'Language Arts', social: 'Social Studies' };
 export const AVATARS = ['🦊', '🐯', '🐼', '🦉', '🐙', '🦖', '🐬', '🦄', '🚀', '⚡', '🎮', '🏀', '🎨', '🌟', '🐉', '🤖'];
@@ -60,6 +61,7 @@ function cleanProfile(p, i) {
     avatar: AVATARS.includes(p && p.avatar) ? p.avatar : AVATARS[i % AVATARS.length],
     grade: grade == null ? 7 : grade,
     levels: cleanLevels(p && p.levels),
+    gender: GENDERS.includes(p && p.gender) ? p.gender : '',      // only for Hebrew, which speaks to a boy or a girl differently
     archived: Boolean(p && p.archived),
     created: String((p && p.created) || '').slice(0, 30),
   };
@@ -124,7 +126,7 @@ export function gradeFor(env, subject) {
 export const bandFor = (env, subject) => gradeToBand(gradeFor(env, subject));
 
 // Safe for the child's screen: names, avatars and grades, nothing else.
-export const publicView = p => ({ id: p.id, name: p.name, avatar: p.avatar, grade: p.grade, gradeName: gradeName(p.grade), band: gradeToBand(p.grade), levels: p.levels });
+export const publicView = p => ({ id: p.id, name: p.name, avatar: p.avatar, grade: p.grade, gradeName: gradeName(p.grade), band: gradeToBand(p.grade), levels: p.levels, gender: p.gender || '' });
 
 // One line for the tutor's system prompt.
 export function promptLine(env) {
@@ -132,7 +134,8 @@ export function promptLine(env) {
   if (!p) return '';
   const lv = Object.entries(p.levels || {}).filter(([k, g]) => g !== p.grade).map(([k, g]) => LEVEL_NAMES[k] + ' at the ' + gradeName(g) + ' Level');
   return 'STUDENT: ' + p.name + ' (' + gradeName(p.grade) + ', reading band ' + gradeToBand(p.grade) + ').'
-    + (lv.length ? ' Subject Levels set by the parent: ' + lv.join('; ') + '. Teach those subjects at that Level, and never call it being behind or ahead.' : '') + '\n';
+    + (lv.length ? ' Subject Levels set by the parent: ' + lv.join('; ') + '. Teach those subjects at that Level, and never call it being behind or ahead.' : '')
+    + (p.gender === 'girl' ? ' She is a girl: wherever these instructions say he, him or his, read she and her.' : '') + '\n';
 }
 
 // ---------------------------------------------------------------- parent screen: add / change / archive
@@ -156,6 +159,7 @@ export async function parentRoute(env, method, body) {
     if (b.grade != null) { const g = toGrade(b.grade); if (g == null) throw Object.assign(new Error('Pick a grade from Kindergarten to 12.'), { status: 400 }); p.grade = g; }
     if (b.avatar != null && AVATARS.includes(b.avatar)) p.avatar = b.avatar;
     if (b.levels != null) p.levels = cleanLevels(b.levels);
+    if (b.gender != null) p.gender = GENDERS.includes(b.gender) ? b.gender : '';
   } else if (action === 'archive' || action === 'restore') {
     find().archived = action === 'archive';
   } else throw Object.assign(new Error('Unknown action.'), { status: 400 });

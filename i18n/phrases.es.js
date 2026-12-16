@@ -1014,4 +1014,8 @@
  "Gold": "Dorado",
  "Frost": "Escarcha",
  "Shadow": "Sombra",
+ "Hebrew talks to": "El hebreo le habla a",
+ "Not set (boy)": "Sin elegir (un chico)",
+ "a boy": "un chico",
+ "a girl": "una chica",
 };

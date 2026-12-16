@@ -958,10 +958,12 @@ function wrapLangLine(v) {
   if (!name) return '';
   return '\nAPP LANGUAGE: ' + name + '. Write "summary" and each "clicked" line in ' + name + '. Keep class_name, topic, mode, every skill name and every mistake field in English.';
 }
-function uiLangBlock(v) {
+function uiLangBlock(v, gender) {
   const id = String(v || '').toLowerCase();
   if (!UI_LANG_NOTES[id]) return null;
-  return { type: 'text', text: 'INTERFACE LANGUAGE: ' + UI_LANG_NOTES[id] + '\n' +
+  const he = id === 'he' && gender === 'girl' ? 'This student is a girl: in Hebrew always use the feminine second person (את, תבחרי, תנסי, בואי, את יכולה), and feminine words about her.\n'
+    : id === 'he' && gender === 'boy' ? 'This student is a boy: in Hebrew use the masculine second person.\n' : '';
+  return { type: 'text', text: 'INTERFACE LANGUAGE: ' + UI_LANG_NOTES[id] + '\n' + he +
     'He set the app to this language. Speak to him in it: explanations, hints, encouragement, questions back to him, sticky-note labels and text around examples. ' +
     'This is only the language you talk in, never the subject. Lesson material keeps its own language: in an English grammar, reading or writing lesson the sentences, words and examples he works on stay in English, and you explain them in his app language; Spanish class vocabulary and exercises stay in Spanish; Hebrew class words stay in Hebrew. ' +
     'Math and code stay in numbers, symbols and English keywords. The first time a school term comes up that he will see in English at school or on a test (denominator, photosynthesis, thesis statement), add the English word once in parentheses. ' +
@@ -1073,7 +1075,7 @@ async function routeChat(request, env) {
   const session = str(body.session, 60);
   // The tutor may check its reference shelves up to twice, and check math in its Python sandbox, before it answers.
   const system = systemBlocks(state, env), convo = messages.slice(), sources = [];
-  const ui = uiLangBlock(body.uiLang);
+  const ui = uiLangBlock(body.uiLang, env.PROFILE && env.PROFILE.gender);
   if (ui) system.push(ui);
   // Learn It: ground the explanation in the K-12 library at his level. The best two passages for his latest question go in as
   // notes (data, not instructions); the tutor teaches in its own words and can still use look_up for more.
