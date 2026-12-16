@@ -5,7 +5,7 @@
   'use strict';
   const W = window.PAPT_WORLD, DATA = window.PAPT_ATLAS || { events: [] };
   const EVENTS = DATA.events;
-  const ERAS = [['all', 'All eras'], ['ancient', 'Ancient'], ['medieval', 'Medieval'], ['early_modern', 'Early Modern'], ['modern', 'Modern']];
+  const ERAS = [['all', tx('All eras')], ['ancient', tx('Ancient')], ['medieval', tx('Medieval')], ['early_modern', tx('Early Modern')], ['modern', tx('Modern')]];
   const ERA_NAME = Object.fromEntries(ERAS);
   const $ = id => document.getElementById(id);
   const NS = 'http://www.w3.org/2000/svg';
@@ -115,7 +115,7 @@
     const box = $('list');
     box.textContent = '';
     const evs = shown();
-    if (!evs.length) { box.append(el('p', { class: 'empty' }, 'No events in this era yet. More are on the way.')); return; }
+    if (!evs.length) { box.append(el('p', { class: 'empty' }, tx('No events in this era yet. More are on the way.'))); return; }
     for (const ev of evs) box.append(el('button', { type: 'button', class: 'ev', onclick: () => { if (window.PAPT_GLOBE && window.PAPT_GLOBE.focus) window.PAPT_GLOBE.focus(ev.id); open(ev.id); } }, el('span', { class: 'tag' }, ERA_NAME[ev.era]), el('b', null, ev.title), el('span', null, ev.date_display + ' · ' + ev.region)));
   }
 
@@ -159,14 +159,14 @@
 
   // read-aloud: one button at a time
   let speaking = null;
-  function stopVoice() { if (window.PAPT_VOICE) window.PAPT_VOICE.stop(); if (speaking) { speaking.textContent = '🔊 Listen'; speaking = null; } }
+  function stopVoice() { if (window.PAPT_VOICE) window.PAPT_VOICE.stop(); if (speaking) { speaking.textContent = tx('🔊 Listen'); speaking = null; } }
   function listen(text) {
     if (!window.PAPT_VOICE || !window.PAPT_VOICE.ok) return null;
-    const b = el('button', { type: 'button', class: 'btn' }, '🔊 Listen');
+    const b = el('button', { type: 'button', class: 'btn' }, tx('🔊 Listen'));
     b.addEventListener('click', () => {
       if (speaking === b) { stopVoice(); return; }
-      stopVoice(); speaking = b; b.textContent = '⏹ Stop';
-      window.PAPT_VOICE.speak(text, { onend: () => { if (speaking === b) { b.textContent = '🔊 Listen'; speaking = null; } } });
+      stopVoice(); speaking = b; b.textContent = tx('⏹ Stop');
+      window.PAPT_VOICE.speak(text, { onend: () => { if (speaking === b) { b.textContent = tx('🔊 Listen'); speaking = null; } } });
     });
     return b;
   }
@@ -175,14 +175,14 @@
   const link = (href, text) => el('span', { class: 'cite', title: href }, text + (host(href) && !/^(CC|PD)/.test(text) ? ' (' + host(href) + ')' : ''));
 
   function drawOverview(body, ev) {
-    body.append(el('h3', null, 'What to know'), el('ul', { class: 'know' }, ev.must_know.map(f => el('li', null, f.fact))));
+    body.append(el('h3', null, tx('What to know')), el('ul', { class: 'know' }, ev.must_know.map(f => el('li', null, f.fact))));
     const ov = ev.overview;
-    body.append(el('h3', null, 'The story'));
+    body.append(el('h3', null, tx('The story')));
     const text = ov.paragraphs.join('\n\n');
     const l = listen(text);
     if (l) body.append(el('div', { class: 'row', style: 'margin:0 0 10px' }, l));
     for (const p of ov.paragraphs) body.append(el('p', { class: 'para' }, p));
-    body.append(el('p', { class: 'credit' }, 'From the ', link(ov.url, ov.source + ' article "' + ov.title + '"'), ', ', link(ov.license_url, ov.license), '. Saved and checked on ' + ov.retrieved + '.'));
+    body.append(el('p', { class: 'credit' }, tx('From:') + ' ', link(ov.url, ov.source + ' · "' + ov.title + '"'), ', ', link(ov.license_url, ov.license), '. ' + tx('Saved and checked on {date}.', { date: ov.retrieved })));
   }
   function sourceCard(s, isBook) {
     const card = el('article', { class: 'card', id: 'src-' + s.id });
@@ -192,16 +192,16 @@
     card.append(el('blockquote', null, s.excerpt));
     const row = el('div', { class: 'row' });
     const l = listen(s.excerpt); if (l) row.append(l);
-    row.append(el('span', { class: 'src' }, 'Source: ', link(s.source_url, s.source_name || 'original')));
+    row.append(el('span', { class: 'src' }, tx('Source:') + ' ', link(s.source_url, s.source_name || tx('original'))));
     card.append(row);
     return card;
   }
   function drawRead(body, ev) {
-    body.append(el('h3', null, 'Written at the time'));
-    body.append(el('p', { class: 'meta' }, 'Real words from people who lived through it, exactly as they wrote them.'));
+    body.append(el('h3', null, tx('Written at the time')));
+    body.append(el('p', { class: 'meta' }, tx('Real words from people who lived through it, exactly as they wrote them.')));
     for (const s of ev.primary_sources) body.append(sourceCard(s, false));
     if (ev.books.length) {
-      body.append(el('h3', null, 'From history books'));
+      body.append(el('h3', null, tx('From history books')));
       for (const b of ev.books) body.append(sourceCard(b, true));
     }
   }
@@ -227,10 +227,10 @@
     return el('span', null, im.credit + ' · ', link(im.license_url, im.license), ' · ', link(im.source_url, 'record'));
   }
   function drawPics(body, ev) {
-    if (!relay()) { body.append(el('div', { class: 'nopics' }, el('span', { style: 'font-size:28px' }, '📍'), 'Pictures show once Tutr is connected. Open the Home page once, then come back.')); return; }
+    if (!relay()) { body.append(el('div', { class: 'nopics' }, el('span', { style: 'font-size:28px' }, '📍'), tx('Pictures show once Tutr is connected. Open the Home page once, then come back.'))); return; }
     const list = ev.images.filter(im => !hidden.has(ev.id + '/' + im.id));
     const maps = list.filter(im => im.kind === 'map' || im.kind === 'document'), things = list.filter(im => !(im.kind === 'map' || im.kind === 'document'));
-    const none = el('div', { class: 'nopics', hidden: true }, el('span', { style: 'font-size:28px' }, '📍'), 'The pictures for this event are being checked. Read the story and sources in the meantime.');
+    const none = el('div', { class: 'nopics', hidden: true }, el('span', { style: 'font-size:28px' }, '📍'), tx('The pictures for this event are being checked. Read the story and sources in the meantime.'));
     let left = list.length;
     const gone = (tile) => { tile.remove(); if (--left <= 0) none.hidden = false; };
     const section = (title, items) => {
@@ -239,8 +239,8 @@
       const g = el('div', { class: 'gallery' });
       for (const im of items) {
         const img = el('img', { alt: im.title, hidden: true });
-        const frame = el('button', { type: 'button', class: 'frame', 'aria-label': 'Show bigger: ' + im.title }, el('span', { class: 'wait' }, 'Loading…'), img);
-        const flag = el('button', { type: 'button', class: 'flag', title: 'Hide this picture' }, '🚩 Hide this');
+        const frame = el('button', { type: 'button', class: 'frame', 'aria-label': tx('Show bigger: {title}', { title: im.title }) }, el('span', { class: 'wait' }, tx('Loading…')), img);
+        const flag = el('button', { type: 'button', class: 'flag', title: tx('Hide this picture') }, tx('🚩 Hide this'));
         const cap = el('div', { class: 'cap' }, el('b', null, im.title + (im.year ? ' (' + im.year + ')' : '')), el('span', null, im.caption),
           im.museum_name ? el('span', { class: 'badge' }, '🏛️ ' + im.museum_name + (im.museum_city ? ', ' + im.museum_city : '')) : null, el('span', null, credit(im)), flag);
         const tile = el('figure', { class: 'pic', style: 'margin:0' }, frame, cap);
@@ -254,8 +254,8 @@
       }
       body.append(g);
     };
-    section('Maps and documents', maps);
-    section('Objects and people', things);
+    section(tx('Maps and documents'), maps);
+    section(tx('Objects and people'), things);
     body.append(none);
     if (!list.length) none.hidden = false;
   }
@@ -270,7 +270,7 @@
   $('bigClose').addEventListener('click', () => $('big').close());
 
   function drawQuiz(body, ev) {
-    body.append(el('h3', null, 'Did you get it?'), el('p', { class: 'meta' }, ev.quiz.length + ' quick questions about what you read. Pick an answer for each, then check.'));
+    body.append(el('h3', null, tx('Did you get it?')), el('p', { class: 'meta' }, tx('{n} quick questions about what you read. Pick an answer for each, then check.', { n: ev.quiz.length })));
     const picks = {};
     const all = [...ev.primary_sources, ...ev.books];
     const blocks = ev.quiz.map((q, n) => {
@@ -284,11 +284,11 @@
       return { q, opts, fb };
     });
     const out = el('div', { class: 'result', hidden: true, role: 'status' });
-    const btn = el('button', { type: 'button', class: 'btn primary' }, 'Check my answers');
+    const btn = el('button', { type: 'button', class: 'btn primary' }, tx('Check my answers'));
     body.append(el('div', { class: 'row' }, btn), out);
     btn.addEventListener('click', async () => {
-      if (Object.keys(picks).length < ev.quiz.length) { out.hidden = false; out.textContent = 'Pick an answer for every question first.'; return; }
-      btn.disabled = true; out.hidden = false; out.textContent = 'Checking…';
+      if (Object.keys(picks).length < ev.quiz.length) { out.hidden = false; out.textContent = tx('Pick an answer for every question first.'); return; }
+      btn.disabled = true; out.hidden = false; out.textContent = tx('Checking…');
       try {
         const r = await call('/atlas/check', { method: 'POST', body: JSON.stringify({ e: ev.id, answers: picks }) });
         const d = await r.json();
@@ -302,14 +302,14 @@
           if (!res.right) b.fb.append(' ', el('button', { type: 'button', class: 'btn', style: 'min-height:36px;margin-top:6px', onclick: () => {
             tab = src ? 'read' : 'overview'; drawTab();
             if (src) { const c = document.getElementById('src-' + src.id); if (c) c.scrollIntoView({ block: 'start' }); }
-          } }, '📖 Read where this is answered'));
+          } }, tx('📖 Read where this is answered')));
         }
-        out.textContent = 'You got ' + d.score + ' of ' + d.total + '. ' + (d.score === d.total ? 'Every one right!' : d.rematch ? 'The ones you missed are in your Skill Rematch, so you can win them back.' : 'Read the parts you missed, then try again later.');
-        const again = el('button', { type: 'button', class: 'btn', style: 'margin-left:8px', onclick: drawTab }, '↺ Try again');
+        out.textContent = tx('You got {score} of {total}.', { score: d.score, total: d.total }) + ' ' + (d.score === d.total ? tx('Every one right!') : d.rematch ? tx('The ones you missed are in your Skill Rematch, so you can win them back.') : tx('Read the parts you missed, then try again later.'));
+        const again = el('button', { type: 'button', class: 'btn', style: 'margin-inline-start:8px', onclick: drawTab }, tx('↺ Try again'));
         out.append(' ', again);
       } catch (e) {
         btn.disabled = false;
-        out.textContent = e.message === 'offline' ? 'Checking needs Tutr to be connected. Open the Home page once, then come back.' : 'Could not check right now. Try again in a minute.';
+        out.textContent = e.message === 'offline' ? tx('Checking needs Tutr to be connected. Open the Home page once, then come back.') : tx('Could not check right now. Try again in a minute.');
       }
     });
   }

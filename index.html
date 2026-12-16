@@ -891,7 +891,7 @@ async function api(path, opts = {}) {
     let up = false;
     try { await fetch(store.relay + '/ping', { mode: 'no-cors' }); up = true; } catch (e2) { /* not reachable at all */ }
     if (up) throw new Error(ORIGIN_HELP);
-    throw new Error('Could not reach the relay. Check the internet connection and the relay address. An ad blocker or web filter on this device can also block it.');
+    throw new Error(tx('Could not reach the relay. Check the internet connection and the relay address. An ad blocker or web filter on this device can also block it.'));
   }
   let data = null;
   try { data = await res.json(); } catch (e) { /* not JSON */ }
@@ -899,7 +899,7 @@ async function api(path, opts = {}) {
   if (res.status === 403 && data && data.error === 'guest_expired') { showGuestEnded(); throw new Error('Your Tutr guest pass has ended.'); }
   if (res.status === 403 && data && data.error === 'guest_not_allowed') throw new Error(data.message || 'That part of Tutr is not open on a guest pass.');
   if (!res.ok) {
-    const err = new Error((data && data.error) || ('The relay answered with error ' + res.status + '.'));
+    const err = new Error((data && data.error) || tx('The relay answered with error {n}.', { n: res.status }));
     err.status = res.status;
     throw err;
   }
@@ -998,7 +998,7 @@ $('connectForm').addEventListener('submit', async e => {
   e.preventDefault();
   $('connectError').textContent = '';
   let relay = $('relay').value.trim().replace(/\/+$/, '');
-  if (!/^https:\/\//.test(relay)) { $('connectError').textContent = 'The relay address has to start with https://'; return; }
+  if (!/^https:\/\//.test(relay)) { $('connectError').textContent = tx('The relay address has to start with https://'); return; }
   store.relay = relay;
   store.code = $('code').value;
   $('connectBtn').disabled = true;
@@ -1054,7 +1054,7 @@ async function start() {
     state = store.state || null;
   }
   // A device joins with just the family code. The parent setup only opens when no profile exists yet.
-  if ((!state || !state.profile || !state.profile.nickname) && PAPT_SESSION.role === 'student') { openSignin(); $('si-note').textContent = 'Your tutor is not set up for you yet. Ask a parent to sign in and finish it, then come back!'; $('si-note').hidden = false; return; }
+  if ((!state || !state.profile || !state.profile.nickname) && PAPT_SESSION.role === 'student') { openSignin(); $('si-note').textContent = tx('Your tutor is not set up for you yet. Ask a parent to sign in and finish it, then come back!'); $('si-note').hidden = false; return; }
   if (!state || !state.profile || !state.profile.nickname) openSetup(true);
   else openHome();
 }
@@ -1066,8 +1066,8 @@ function openSetup(first) {
   $('p-testArmor').checked = Boolean(p.testArmor);
   $('pin1').value = ''; $('pin2').value = '';
   const needPin = !store.pinHash;
-  $('pinHelp').textContent = needPin ? 'A PIN is optional. It opens this parent screen on this device. Without one, the Parent button asks for the family code.' : 'Leave the PIN boxes empty to keep the current PIN.';
-  $('setupBtn').textContent = first ? 'Save and unlock the tutor' : 'Save';
+  $('pinHelp').textContent = needPin ? tx('A PIN is optional. It opens this parent screen on this device. Without one, the Parent button asks for the family code.') : tx('Leave the PIN boxes empty to keep the current PIN.');
+  $('setupBtn').textContent = first ? tx('Save and unlock the tutor') : tx('Save');
   $('setupCancel').hidden = first;
   $('parentExtras').hidden = first;
   $('voiceCard').hidden = first;
@@ -1075,8 +1075,7 @@ function openSetup(first) {
   $('gradesCard').hidden = first;
   $('reportCard').hidden = first;
   paintPlans();
-  $('statusLine').textContent = 'Saving results to your private data repo: ' + (server.data ? 'on' : 'off (results stay on this device)') +
-    '. Daily message limit and wrong-code lockout: ' + (server.limits ? 'on' : 'off') + '. Model: ' + (server.model || 'unknown') + '.';
+  $('statusLine').textContent = tx('Saving results to your private data repo: {data}. Daily message limit and wrong-code lockout: {limits}. Model: {model}.', { data: server.data ? tx('on') : tx('off (results stay on this device)'), limits: server.limits ? tx('on') : tx('off'), model: server.model || tx('unknown') });
   $('setupError').textContent = '';
   show('setup', 'setupTitle');
 }
@@ -1086,8 +1085,8 @@ $('setupForm').addEventListener('submit', async e => {
   $('setupError').textContent = '';
   const a = $('pin1').value, b = $('pin2').value;
   if (a || b) {
-    if (!/^[0-9]{4,8}$/.test(a)) { $('setupError').textContent = 'The PIN has to be 4 to 8 digits.'; return; }
-    if (a !== b) { $('setupError').textContent = 'The two PINs do not match.'; return; }
+    if (!/^[0-9]{4,8}$/.test(a)) { $('setupError').textContent = tx('The PIN has to be 4 to 8 digits.'); return; }
+    if (a !== b) { $('setupError').textContent = tx('The two PINs do not match.'); return; }
   }
   const profile = {};
   for (const f of FIELDS) profile[f] = $('p-' + f).value.trim();
@@ -1148,19 +1147,19 @@ function paintPlans() {
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   for (const [cls, p] of Object.entries(plansNow())) {
     const card = el('div', '', 'plan');
-    card.append(el('h3', cls + ' plan, gradebook read ' + p.read));
+    card.append(el('h3', tx('{cls} plan, gradebook read {date}', { cls: tx(cls), date: p.read })));
     if (p.summary) card.append(el('p', p.summary));
     if (p.weak && p.weak.length) {
-      card.append(el('p', 'Weak spots the tutor will work on:', 'muted'));
+      card.append(el('p', tx('Weak spots the tutor will work on:'), 'muted'));
       const ul = el('ul');
       for (const w of p.weak.slice().sort((a, b) => b.level - a.level)) ul.append(el('li', w.topic + ': ' + w.why));
       card.append(ul);
     }
-    if (p.habits && p.habits.length) { card.append(el('p', 'Work habits:', 'muted')); const ul = el('ul'); for (const h of p.habits) ul.append(el('li', h)); card.append(ul); }
-    if (p.upcoming && p.upcoming.length) card.append(el('p', 'Coming up: ' + p.upcoming.join('; ')));
-    if (p.missing && p.missing.length) card.append(el('p', 'Not turned in (' + p.missing.length + '): ' + p.missing.map(m => m.title).join('; ')));
-    if (p.strong && p.strong.length) card.append(el('p', 'Solid: ' + p.strong.join('; '), 'muted'));
-    const rm = el('button', 'Remove this plan', 'ghost');
+    if (p.habits && p.habits.length) { card.append(el('p', tx('Work habits:'), 'muted')); const ul = el('ul'); for (const h of p.habits) ul.append(el('li', h)); card.append(ul); }
+    if (p.upcoming && p.upcoming.length) card.append(el('p', tx('Coming up:') + ' ' + p.upcoming.join('; ')));
+    if (p.missing && p.missing.length) card.append(el('p', tx('Not turned in ({n}):', { n: p.missing.length }) + ' ' + p.missing.map(m => m.title).join('; ')));
+    if (p.strong && p.strong.length) card.append(el('p', tx('Solid:') + ' ' + p.strong.join('; '), 'muted'));
+    const rm = el('button', tx('Remove this plan'), 'ghost');
     rm.type = 'button';
     rm.addEventListener('click', async () => {
       $('g-error').textContent = '';
@@ -1176,7 +1175,7 @@ $('g-pick').addEventListener('click', () => { $('g-files').value = ''; $('g-file
 $('g-files').addEventListener('change', async () => {
   $('g-error').textContent = '';
   for (const file of Array.from($('g-files').files)) {
-    if (gradePics.length >= 6) { $('g-error').textContent = 'Use at most 6 pictures at a time. Do one class at a time.'; break; }
+    if (gradePics.length >= 6) { $('g-error').textContent = tx('Use at most 6 pictures at a time. Do one class at a time.'); break; }
     try {
       const img = new Image();
       const url = URL.createObjectURL(file);
@@ -1184,10 +1183,10 @@ $('g-files').addEventListener('change', async () => {
       const pic = shrink(img, img.naturalWidth, img.naturalHeight, 2000);
       gradePics.push({ media_type: pic.media_type, data: pic.data });
       URL.revokeObjectURL(url);
-    } catch (e) { $('g-error').textContent = 'One picture could not be opened. Use JPG or PNG.'; }
+    } catch (e) { $('g-error').textContent = tx('One picture could not be opened. Use JPG or PNG.'); }
   }
   $('g-picked').hidden = !gradePics.length;
-  $('g-picked').textContent = gradePics.length + (gradePics.length === 1 ? ' picture' : ' pictures') + ' ready. Check the class, then press "Read the grades".';
+  $('g-picked').textContent = tx({ one: '{count} picture ready. Check the class, then press "Read the grades".', other: '{count} pictures ready. Check the class, then press "Read the grades".' }, { count: gradePics.length });
   $('g-read').disabled = !gradePics.length;
 });
 $('g-read').addEventListener('click', async () => {
@@ -1202,7 +1201,7 @@ $('g-read').addEventListener('click', async () => {
   } catch (err) {
     $('g-error').textContent = err.message;
   } finally {
-    $('g-read').textContent = 'Read the grades';
+    $('g-read').textContent = tx('Read the grades');
     $('g-read').disabled = !gradePics.length;
   }
 });
@@ -1213,10 +1212,10 @@ $('g-importFile').addEventListener('change', async () => {
   $('g-error').textContent = '';
   try {
     const data = JSON.parse(await file.text());
-    if (!data || !data.class_name || !data.plan) throw new Error('That file is not a Tutr plan file.');
+    if (!data || !data.class_name || !data.plan) throw new Error(tx('That file is not a Tutr plan file.'));
     applyFocus(await api('/focus', { method: 'PUT', body: { class_name: data.class_name, plan: data.plan } }));
   } catch (err) {
-    $('g-error').textContent = err instanceof SyntaxError ? 'That file is not a Tutr plan file.' : err.message;
+    $('g-error').textContent = err instanceof SyntaxError ? tx('That file is not a Tutr plan file.') : err.message;
   }
 });
 
@@ -1244,8 +1243,8 @@ $('parentBtn').addEventListener('click', () => {
   if (PAPT_SESSION.role === 'parent') { openParentSession(); return; }
   if (PAPT_SESSION.role === 'student') return;
   $('pinEntry').value = ''; $('pinError').textContent = '';
-  $('pinTitle').textContent = store.pinHash ? 'Parent PIN' : 'Parents only';
-  $('pinLabel').textContent = store.pinHash ? 'PIN' : 'Family code';
+  $('pinTitle').textContent = store.pinHash ? tx('Parent PIN') : tx('Parents only');
+  $('pinLabel').textContent = store.pinHash ? 'PIN' : tx('Family code');
   $('pinDialog').showModal();
 });
 $('pinCancel').addEventListener('click', () => $('pinDialog').close());
@@ -1254,7 +1253,7 @@ $('pinForm').addEventListener('submit', async e => {
   const typed = $('pinEntry').value;
   const ok = store.pinHash ? (await sha256(typed)) === store.pinHash : typed.length > 0 && typed === store.code;
   if (ok) { $('pinDialog').close(); openSetup(false); }
-  else $('pinError').textContent = store.pinHash ? 'That is not the PIN.' : 'That is not the family code.';
+  else $('pinError').textContent = store.pinHash ? tx('That is not the PIN.') : tx('That is not the family code.');
 });
 
 // ---------------------------------------------------------------- the tutor
@@ -1296,8 +1295,8 @@ function paintRaidLine() {
   const d = new Date(), day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const r = PG.currentRaid(a, day);
   $('raidLine').hidden = false;
-  $('raidLine').textContent = r.beaten ? 'Defeated this week. A new Raid Boss comes Monday.' : (r.hp - r.dmg) + ' / ' + r.hp + ' HP left · every correct answer hits it';
-  $('raidName').textContent = PG.FINAL_NAMES[r.boss] || 'Raid Boss';
+  $('raidLine').textContent = r.beaten ? tx('Defeated this week. A new Raid Boss comes Monday.') : tx('{left} / {hp} HP left · every correct answer hits it', { left: r.hp - r.dmg, hp: r.hp });
+  $('raidName').textContent = PG.FINAL_NAMES[r.boss] ? tx(PG.FINAL_NAMES[r.boss]) : tx('Raid Boss');
   $('raidBar').style.width = Math.max(0, Math.min(100, Math.round(100 * (r.beaten ? r.hp : r.dmg) / (r.hp || 1)))) + '%';
   const img = document.querySelector('.boss-grid a[href$="subject=' + r.boss + '"] img');
   if (img) $('raidImg').src = img.getAttribute('src');
@@ -1317,20 +1316,20 @@ function paintQuests() {
   for (const q of quests.slice(0, 3)) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'start';
-    const tx = document.createElement('span'); tx.className = 'tx';
+    const txs = document.createElement('span'); txs.className = 'tx';
     const t = document.createElement('b'); t.textContent = q.topic;
-    const d = document.createElement('span'); d.textContent = q.cls + ' quest: learn it, then prove it';
-    tx.append(t, d);
+    const d = document.createElement('span'); d.textContent = tx('{cls} quest: learn it, then prove it', { cls: tx(q.cls) });
+    txs.append(t, d);
     const c = document.createElement('span'); c.className = 'chev'; c.setAttribute('aria-hidden', 'true'); c.textContent = '›';
-    b.append(tx, c);
-    b.addEventListener('click', () => send('I want to do a quest on ' + q.topic + ' (' + q.cls + '). Teach me the idea first, then test me.'));
+    b.append(txs, c);
+    b.addEventListener('click', () => send(tx('I want to do a quest on {topic} ({cls}). Teach me the idea first, then test me.', { topic: q.topic, cls: tx(q.cls) })));
     list.append(b);
   }
   // The same quests in the right panel's Weekly Quests tab.
   const mirror = $('questMirror');
   mirror.textContent = '';
   for (const b of list.children) { const m = b.cloneNode(true); m.addEventListener('click', () => b.click()); mirror.append(m); }
-  if (!quests.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'No quests yet. Send your tutor some homework and quests will show up here.'; mirror.append(p); }
+  if (!quests.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = tx('No quests yet. Send your tutor some homework and quests will show up here.'); mirror.append(p); }
   $('quests').dataset.has = quests.length ? '1' : '';
   if (quests.length) document.body.dataset.quests = '1'; else delete document.body.dataset.quests;
   $('quests').hidden = !quests.length || chat.length > 0;
@@ -1375,7 +1374,7 @@ async function loadRematch() {
     $('rmTitle').textContent = rm.title;
     $('rmTags').textContent = '';
     for (const sbj of rm.subjects) { const t = document.createElement('span'); t.textContent = sbj; $('rmTags').append(t); }
-    $('rmCount').textContent = rm.left === rm.count ? rm.count + ' questions' : rm.left + ' of ' + rm.count + ' questions left';
+    $('rmCount').textContent = rm.left === rm.count ? tx({ one: '{count} question', other: '{count} questions' }, { count: rm.count }) : tx('{left} of {count} questions left', { left: rm.left, count: rm.count });
     $('rmStart').dataset.i18n = rm.left === rm.count ? 'rematch.start' : 'rematch.continue'; $('rmStart').textContent = PAPT_I18N.t($('rmStart').dataset.i18n);
   } catch (e) { $('rematchCard').hidden = true; }
 }
@@ -1386,15 +1385,15 @@ function rmPaint() {
   $('rmNext').hidden = true; $('rmSkip').hidden = true; $('rmHelp').hidden = true;
   if (!it) {
     $('rmStep').textContent = '';
-    $('rmQ').textContent = '🏆 Rematch cleared! Every skill you won just hit the Raid Boss.';
+    $('rmQ').textContent = tx('🏆 Rematch cleared! Every skill you won just hit the Raid Boss.');
     $('rmChoices').hidden = true; $('rmAns').hidden = true; $('rmCheck').hidden = true;
     $('rmSubj').textContent = '';
     return;
   }
   rmAt = rm.items.indexOf(it);
-  $('rmStep').textContent = 'Question ' + (rm.count - open.length + 1) + ' of ' + rm.count;
+  $('rmStep').textContent = tx('Question {n} of {total}', { n: rm.count - open.length + 1, total: rm.count });
   $('rmSubj').textContent = ''; const t = document.createElement('span'); t.textContent = it.subject + ' · ' + it.skill; $('rmSubj').append(t);
-  if (!it.ready) { $('rmQ').textContent = 'This one is still being built. Close and try again in a moment.'; $('rmCheck').hidden = true; return; }
+  if (!it.ready) { $('rmQ').textContent = tx('This one is still being built. Close and try again in a moment.'); $('rmCheck').hidden = true; return; }
   $('rmQ').textContent = it.question;
   $('rmCheck').hidden = false; $('rmCheck').disabled = false;
   rmPick = null;
@@ -1410,13 +1409,13 @@ function rmPaint() {
 async function openRematch() {
   const d = $('rmDialog');
   rmShow('');
-  $('rmQ').textContent = 'Building your rematch… fresh questions, new numbers.';
+  $('rmQ').textContent = tx('Building your rematch… fresh questions, new numbers.');
   $('rmChoices').hidden = true; $('rmAns').hidden = true; $('rmCheck').hidden = true;
   if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   try {
     const out = await api('/mastery/start', { method: 'POST', body: {} });
     rm = out.task;
-    if (!rm) { $('rmQ').textContent = 'No rematch right now. Nice!'; return; }
+    if (!rm) { $('rmQ').textContent = tx('No rematch right now. Nice!'); return; }
     rmPaint();
   } catch (e) { $('rmQ').textContent = e.message; }
 }
@@ -1427,36 +1426,36 @@ $('rmCheck').addEventListener('click', async () => {
   const it = rm && rm.items[rmAt];
   if (!it) return;
   const body = { item: it.id };
-  if (it.kind === 'choice') { if (rmPick === null) { rmShow('Pick one first.'); return; } body.choice = rmPick; }
-  else { if (!$('rmAns').value.trim()) { rmShow('Type your answer first.'); return; } body.answer = $('rmAns').value.trim(); }
-  $('rmCheck').disabled = true; rmShow('Checking…');
+  if (it.kind === 'choice') { if (rmPick === null) { rmShow(tx('Pick one first.')); return; } body.choice = rmPick; }
+  else { if (!$('rmAns').value.trim()) { rmShow(tx('Type your answer first.')); return; } body.answer = $('rmAns').value.trim(); }
+  $('rmCheck').disabled = true; rmShow(tx('Checking…'));
   try {
     const out = await api('/mastery/answer', { method: 'POST', body });
     if (out.result === 'right') {
       it.status = 'right';
       if (rematchHelp === it.id) rematchHelp = '';
       const hit = out.mastered && out.mastered.raid_hit;
-      rmShow('🎯 Locked in! You won this skill back' + (hit ? ' and hit the Raid Boss for ' + hit + '.' : '.'), 'good');
+      rmShow(hit ? tx('🎯 Locked in! You won this skill back and hit the Raid Boss for {n}.', { n: hit }) : tx('🎯 Locked in! You won this skill back.'), 'good');
       $('rmCheck').hidden = true; $('rmHelp').hidden = true; $('rmSkip').hidden = true; $('rmNext').hidden = false;
       if (server.data) { api('/state').then(g => { if (g.state) { state = g.state; store.state = state; save(); paintXp(); } }).catch(() => {}); }
     } else if (out.result === 'not_yet') {
-      rmShow('Not yet. One spot to look at. Try again, or get a hand.');
+      rmShow(tx('Not yet. One spot to look at. Try again, or get a hand.'));
       $('rmCheck').disabled = false; $('rmHelp').hidden = false; $('rmSkip').hidden = !out.offerSkip;
-    } else { rmShow('This one already counted.'); it.status = 'right'; $('rmNext').hidden = false; $('rmCheck').hidden = true; }
+    } else { rmShow(tx('This one already counted.')); it.status = 'right'; $('rmNext').hidden = false; $('rmCheck').hidden = true; }
   } catch (e) { rmShow(e.message); $('rmCheck').disabled = false; }
 });
 $('rmNext').addEventListener('click', () => { rmShow(''); rmPaint(); if (!rm.items.some(i => i.status === 'pending')) loadRematch(); });
 $('rmSkip').addEventListener('click', async () => {
   const it = rm && rm.items[rmAt];
   if (!it) return;
-  try { await api('/mastery/skip', { method: 'POST', body: { item: it.id } }); it.status = 'not_yet'; rmShow('Saved for later. No problem.'); rmPaint(); } catch (e) { rmShow(e.message); }
+  try { await api('/mastery/skip', { method: 'POST', body: { item: it.id } }); it.status = 'not_yet'; rmShow(tx('Saved for later. No problem.')); rmPaint(); } catch (e) { rmShow(e.message); }
 });
 $('rmHelp').addEventListener('click', () => {
   const it = rm && rm.items[rmAt];
   if (!it) return;
   rematchHelp = it.id;
   $('rmDialog').close();
-  send('Can you help me with my Skill Rematch question? "' + it.question + '"');
+  send(tx('Can you help me with my Skill Rematch question? "{q}"', { q: it.question }));
 });
 
 function openHome() {
@@ -1499,7 +1498,7 @@ function bubble(kind, text, images) {
   else div.textContent = text || '';
   for (const im of images || []) {
     const img = document.createElement('img');
-    img.src = im.url; img.alt = 'Photo you sent';
+    img.src = im.url; img.alt = tx('Photo you sent');
     div.appendChild(img);
   }
   $('log').appendChild(div);
@@ -1536,7 +1535,7 @@ async function send(textOverride) {
   $('chatError').textContent = '';
   if (!startedAt) startedAt = Date.now();
   if (!sessionId) sessionId = 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
-  chat.push({ role: 'user', text: text || 'Here is my work.', images: pending });
+  chat.push({ role: 'user', text: text || tx('Here is my work.'), images: pending });
   pending = []; paintThumbs();
   $('text').value = '';
   renderLog();
@@ -1548,13 +1547,13 @@ async function send(textOverride) {
     if (!server.data) body.state = state;
     const out = await api('/chat', { method: 'POST', body });
     chat.push({ role: 'assistant', text: out.reply });
-    if (out.sources && out.sources.length) chat.push({ role: 'note', kind: 'note', text: 'Checked: ' + out.sources.map(x => x.name + ', "' + x.title + '"').join(' · ') });
-    if (out.flagged) chat.push({ role: 'note', kind: 'alert', text: 'Please go talk to your parent right now. They want to help.' });
+    if (out.sources && out.sources.length) chat.push({ role: 'note', kind: 'note', text: tx('Checked:') + ' ' + out.sources.map(x => x.name + ', "' + x.title + '"').join(' · ') });
+    if (out.flagged) chat.push({ role: 'note', kind: 'alert', text: tx('Please go talk to your parent right now. They want to help.') });
   } catch (err) {
     chat.pop();                                   // give the message back so nothing is lost
     $('text').value = text;
     $('chatError').textContent = err.message;
-    if (err.status === 401) { store.code = ''; save(); show('connect'); $('connectError').textContent = 'The family code was not accepted. Ask your parent.'; }
+    if (err.status === 401) { store.code = ''; save(); show('connect'); $('connectError').textContent = tx('The family code was not accepted. Ask your parent.'); }
   } finally {
     typing.remove();
     busy = false; $('send').disabled = false;
@@ -1592,9 +1591,9 @@ function paintThumbs() {
     const wrap = document.createElement('div');
     wrap.className = 'thumb';
     const img = document.createElement('img');
-    img.src = im.url; img.alt = 'Photo ready to send';
+    img.src = im.url; img.alt = tx('Photo ready to send');
     const x = document.createElement('button');
-    x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove this photo');
+    x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', tx('Remove this photo'));
     x.addEventListener('click', () => { pending.splice(i, 1); paintThumbs(); });
     wrap.append(img, x);
     box.appendChild(wrap);
@@ -1612,7 +1611,7 @@ function shrink(source, w, h, max = 1600) {
 }
 
 function addPhoto(item) {
-  if (pending.length >= 3) { $('chatError').textContent = 'Send at most 3 photos at a time.'; return; }
+  if (pending.length >= 3) { $('chatError').textContent = tx('Send at most 3 photos at a time.'); return; }
   pending.push(item); paintThumbs();
 }
 
@@ -1627,7 +1626,7 @@ $('photoInput').addEventListener('change', async () => {
       addPhoto(shrink(img, img.naturalWidth, img.naturalHeight));
       URL.revokeObjectURL(url);
     } catch (e) {
-      $('chatError').textContent = 'That photo could not be opened. Try a JPG or PNG.';
+      $('chatError').textContent = tx('That photo could not be opened. Try a JPG or PNG.');
     }
   }
   $('photoInput').value = '';
@@ -1644,7 +1643,7 @@ $('snapBtn').addEventListener('click', async () => {
     await new Promise(ok => setTimeout(ok, 250));
     addPhoto(shrink(video, video.videoWidth, video.videoHeight));
   } catch (e) {
-    if (e && e.name !== 'NotAllowedError') $('chatError').textContent = 'The screen snap did not work. Use "Add a photo" instead.';
+    if (e && e.name !== 'NotAllowedError') $('chatError').textContent = tx('The screen snap did not work. Use "Add a photo" instead.');
   } finally {
     if (stream) stream.getTracks().forEach(t => t.stop());
   }
@@ -1653,12 +1652,12 @@ $('snapBtn').addEventListener('click', async () => {
 // ---------------------------------------------------------------- done for today
 $('doneBtn').addEventListener('click', async () => {
   if (busy) return;
-  if (!chat.some(m => m.role === 'user')) { $('chatError').textContent = 'Nothing to save yet.'; return; }
+  if (!chat.some(m => m.role === 'user')) { $('chatError').textContent = tx('Nothing to save yet.'); return; }
   $('chatError').textContent = '';
   busy = true; $('doneBtn').disabled = true; $('send').disabled = true;
-  const note = bubble('note', 'Saving your session...');
+  const note = bubble('note', tx('Saving your session...'));
   try {
-    const body = { messages: payloadMessages(), minutes: Math.max(1, Math.round((Date.now() - startedAt) / 60000)) };
+    const body = { messages: payloadMessages(), minutes: Math.max(1, Math.round((Date.now() - startedAt) / 60000)), uiLang: PAPT_I18N.lang() };
     if (!server.data) body.state = state;
     const out = await api('/wrapup', { method: 'POST', body });
     const r = out.record;
@@ -1671,7 +1670,7 @@ $('doneBtn').addEventListener('click', async () => {
       state.strategies = (state.strategies || []).concat(r.strategies).slice(-40);
       store.state = state; save();
     }
-    chat = [{ role: 'note', kind: 'note', text: 'Saved. Nice work today, see you next time!' + (out.rematch ? ' A Skill Rematch is waiting for you next time.' : '') }];
+    chat = [{ role: 'note', kind: 'note', text: tx('Saved. Nice work today, see you next time!') + (out.rematch ? ' ' + tx('A Skill Rematch is waiting for you next time.') : '') }];
     startedAt = 0; sessionId = ''; rematchHelp = '';
     loadRematch();
     paintXp();
@@ -1695,9 +1694,36 @@ window.addEventListener('beforeunload', e => {
 let parentSecret = '';
 let parentKid = '';             // the child the Parent screen is showing (the inbox is shared by all)
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// The weekly report is saved as English markdown (made on Sunday by the relay). Its fixed headings and
+// template lines are shown in the app language here; skill names, session notes and dinner questions stay as written.
+const REPORT_HEADS = { 'Please read first': 'digest.readFirst', 'Momentum': 'digest.momentum', 'Mastered this week': 'digest.mastered', 'Practiced': 'digest.practiced',
+  'Still training': 'digest.practice', 'Boss Fight arena': 'digest.arena', 'Is the teaching working?': 'digest.working', 'What clicked for him': 'digest.clicked',
+  'Dinner-table questions': 'digest.talk', 'Session notes': 'digest.notes' };
+function localizeReport(md) {
+  if (PAPT_I18N.lang() === 'en') return md;
+  const T = PAPT_I18N.t;
+  return String(md || '').split('\n').map(l => {
+    let m;
+    if ((m = l.match(/^# PAPT weekly report: (\S+) to (\S+)$/))) return '# ' + T('digest.title') + ': ' + m[1] + ' → ' + m[2];
+    if ((m = l.match(/^## (.+)$/)) && REPORT_HEADS[m[1]]) return '## ' + T(REPORT_HEADS[m[1]]);
+    if ((m = l.match(/^- (\d+) tutor sessions?, (\d+) minutes(.*)$/))) return '- ' + T('digest.sessions', { count: +m[1] }) + ', ' + T('digest.minutes', { count: +m[2] }) + m[3];
+    if ((m = l.match(/^- XP this week: (\d+) \(tutor (\d+), Boss Fight arena (\d+)\)\. Total: (\d+), level (\d+)$/))) return '- ' + T('digest.xp', { xp: +m[1], tutor: +m[2], arena: +m[3], total: +m[4], level: +m[5] });
+    if ((m = l.match(/^- Right on the first try: (\d+) of (\d+) practice questions \((\d+)%\)$/))) return '- ' + T('digest.firstTry', { n: +m[1], total: +m[2], pct: +m[3] });
+    if (l === '- Nothing newly mastered yet. Mastery takes a few spaced reviews, so this list grows over the weeks.') return '- ' + T('digest.noneMastered');
+    if ((m = l.match(/^- Coming back for review soon: (.*)$/))) return '- ' + T('digest.reviewSoon') + ' ' + m[1];
+    if ((m = l.match(/^- Habits to tighten: (.*)$/))) return '- ' + T('digest.habits') + ' ' + m[1];
+    if ((m = l.match(/^- Fought on (\d+) days? this week$/))) return '- ' + T('digest.fought', { count: +m[1] });
+    if ((m = l.match(/^- New badges: (.*)$/))) return '- ' + T('digest.badges') + ' ' + m[1].split(', ').map(b => tx(b)).join(', ');
+    if ((m = l.match(/^- Final bosses beaten \(highest form\): (.*)$/))) return '- ' + T('digest.bosses') + ' ' + m[1];
+    if ((m = l.match(/^- Weekly Raid Boss \((.+)\): (.*)$/))) return '- ' + T('digest.raid', { boss: tx(m[1]) }) + ' ' + (m[2] === 'defeated' ? T('digest.raidDown') : m[2]);
+    if (/^_For each skill he was taught/.test(l)) return '_' + T('digest.workingNote') + '_';
+    if (/^_Made from saved progress data only/.test(l)) return '_' + T('digest.footer') + '_';
+    return l;
+  }).join('\n');
+}
 function mdToHtml(md) {
   let html = '', list = false;
-  for (const raw of String(md || '').split('\n')) {
+  for (const raw of String(localizeReport(md) || '').split('\n')) {
     const line = esc(raw).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\s)_(.+?)_(?=\s|$)/g, '$1<i>$2</i>');
     if (/^- /.test(raw)) { if (!list) { html += '<ul>'; list = true; } html += '<li>' + line.slice(2) + '</li>'; continue; }
     if (list) { html += '</ul>'; list = false; }
@@ -1716,10 +1742,10 @@ async function parentApi(path, method, body) {
 function showReport(r) {
   const sel = $('r-weeks');
   sel.textContent = '';
-  for (const w of r.weeks || []) { const o = document.createElement('option'); o.value = w; o.textContent = 'Week ' + w; o.selected = w === r.week; sel.appendChild(o); }
+  for (const w of r.weeks || []) { const o = document.createElement('option'); o.value = w; o.textContent = tx('Week {w}', { w }); o.selected = w === r.week; sel.appendChild(o); }
   sel.hidden = !(r.weeks && r.weeks.length > 1);
   $('r-body').hidden = false;
-  $('r-body').innerHTML = r.text ? mdToHtml(r.text) : '<p>No weekly report yet. The first one is made on Sunday evening, or press "Make this week\'s report now".</p>';
+  $('r-body').innerHTML = r.text ? mdToHtml(r.text) : '<p>' + esc(tx('No weekly report yet. The first one is made on Sunday evening, or press "Make this week\'s report now".')) + '</p>';
 }
 // ---------------------------------------------------------------- Voice check (free device voices, per language)
 const VC = [
@@ -1727,35 +1753,35 @@ const VC = [
   { lang: 'es', name: 'Spanish', sample: '¡Muy bien! Yo soy de Florida y mi libro es rojo.' },
   { lang: 'he', name: 'Hebrew', sample: 'יאללה, כל הכבוד! בוא נפרק את זה ביחד, צעד אחרי צעד. קטן עליך.' },
 ];
-const QLABEL = { natural: 'Natural', good: 'OK', basic: 'Robotic', missing: 'Missing' };
+const QLABEL = { natural: tx('Natural'), good: tx('OK'), basic: tx('Robotic'), missing: tx('Missing') };
 function voiceTip(weak) {
-  const ua = navigator.userAgent, which = weak.join(' and ');
-  if (!weak.length && /Android/i.test(ua)) return 'Android does not tell apps which of its voices are high quality, so press Test for each language. If one sounds robotic (free fix): open Settings and search "Text-to-speech". Set the preferred engine to "Speech Services by Google", tap its gear, choose "Install voice data", and download the voice for that language. Then close and reopen Tutr.';
-  if (!weak.length) return 'All three languages have a good voice on this device.';
-  if (/Android/i.test(ua)) return 'To get natural ' + which + ' voices on this Android device (free): open Settings and search "Text-to-speech". Set the preferred engine to "Speech Services by Google", tap its gear, choose "Install voice data", and download English (United States), Spanish (United States) and Hebrew. Then close and reopen Tutr. On Samsung, the same setting is under General management → Text-to-speech.';
-  if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return 'To get natural ' + which + ' voices on this iPhone or iPad (free): Settings → Accessibility → Spoken Content → Voices. For each language, download a voice marked Enhanced or Premium. Then close and reopen Tutr.';
-  if (/Macintosh/i.test(ua)) return 'To get natural ' + which + ' voices on this Mac (free): System Settings → Accessibility → Spoken Content → System voice → Manage Voices, and download an Enhanced or Premium voice for each language. Or open Tutr in Microsoft Edge, which has natural voices built in.';
-  if (/Edg\//.test(ua)) return 'Edge normally has natural ' + which + ' voices built in, marked "Online (Natural)". They need the internet. If they are missing: make sure this device is online, update Edge (Settings → About Microsoft Edge), then reopen Tutr.';
-  return 'For free natural ' + which + ' voices, open Tutr in Microsoft Edge. Its "Online (Natural)" voices are among the best free voices and include English, Spanish and Hebrew.';
+  const ua = navigator.userAgent, which = weak.map(w => tx(w)).join(' / ');
+  if (!weak.length && /Android/i.test(ua)) return tx('Android does not tell apps which of its voices are high quality, so press Test for each language. If one sounds robotic (free fix): open Settings and search "Text-to-speech". Set the preferred engine to "Speech Services by Google", tap its gear, choose "Install voice data", and download the voice for that language. Then close and reopen Tutr.');
+  if (!weak.length) return tx('All three languages have a good voice on this device.');
+  if (/Android/i.test(ua)) return tx('To get natural {which} voices on this Android device (free): open Settings and search "Text-to-speech". Set the preferred engine to "Speech Services by Google", tap its gear, choose "Install voice data", and download English (United States), Spanish (United States) and Hebrew. Then close and reopen Tutr. On Samsung, the same setting is under General management → Text-to-speech.', { which });
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return tx('To get natural {which} voices on this iPhone or iPad (free): Settings → Accessibility → Spoken Content → Voices. For each language, download a voice marked Enhanced or Premium. Then close and reopen Tutr.', { which });
+  if (/Macintosh/i.test(ua)) return tx('To get natural {which} voices on this Mac (free): System Settings → Accessibility → Spoken Content → System voice → Manage Voices, and download an Enhanced or Premium voice for each language. Or open Tutr in Microsoft Edge, which has natural voices built in.', { which });
+  if (/Edg\//.test(ua)) return tx('Edge normally has natural {which} voices built in, marked "Online (Natural)". They need the internet. If they are missing: make sure this device is online, update Edge (Settings → About Microsoft Edge), then reopen Tutr.', { which });
+  return tx('For free natural {which} voices, open Tutr in Microsoft Edge. Its "Online (Natural)" voices are among the best free voices and include English, Spanish and Hebrew.', { which });
 }
 async function paintVoices() {
   const V = window.PAPT_VOICE;
-  if (!V || !V.ok) { $('vc-rows').innerHTML = '<p class="muted">This browser cannot read out loud. Try Microsoft Edge, Chrome or Safari.</p>'; $('vc-tip').textContent = ''; return; }
+  if (!V || !V.ok) { $('vc-rows').innerHTML = '<p class="muted">' + esc(tx('This browser cannot read out loud. Try Microsoft Edge, Chrome or Safari.')) + '</p>'; $('vc-tip').textContent = ''; return; }
   await V.ready();
   const box = $('vc-rows'), weak = [], chosen = V.settings();
   box.textContent = '';
   for (const L of VC) {
     const all = V.list(L.lang), cur = V.pick(L.lang);
     const row = document.createElement('div'); row.className = 'vc-row';
-    const name = document.createElement('span'); name.textContent = L.name;
-    const sel = document.createElement('select'); sel.setAttribute('aria-label', L.name + ' voice');
-    const auto = document.createElement('option'); auto.value = ''; auto.textContent = all.length ? 'Automatic: ' + all[0].name : 'No ' + L.name + ' voice on this device';
+    const name = document.createElement('span'); name.textContent = tx(L.name);
+    const sel = document.createElement('select'); sel.setAttribute('aria-label', tx('{lang} voice', { lang: tx(L.name) }));
+    const auto = document.createElement('option'); auto.value = ''; auto.textContent = all.length ? tx('Automatic: {name}', { name: all[0].name }) : tx('No {lang} voice on this device', { lang: tx(L.name) });
     sel.appendChild(auto);
     for (const v of all) { const o = document.createElement('option'); o.value = v.name; o.textContent = v.name + ' (' + QLABEL[v.quality] + ')'; o.selected = chosen[L.lang] === v.name; sel.appendChild(o); }
     sel.disabled = !all.length;
     const q = cur ? cur.quality : 'missing';
     const badge = document.createElement('span'); badge.className = 'vq ' + q; badge.textContent = QLABEL[q];
-    const test = document.createElement('button'); test.type = 'button'; test.className = 'ghost sm'; test.textContent = 'Test'; test.disabled = !all.length;
+    const test = document.createElement('button'); test.type = 'button'; test.className = 'ghost sm'; test.textContent = tx('Test'); test.disabled = !all.length;
     sel.addEventListener('change', () => { V.setChoice(L.lang, sel.value); paintVoices(); });
     test.addEventListener('click', () => { test.textContent = 'Playing...'; V.speak(L.sample, { onend: () => { test.textContent = 'Test'; } }); });
     row.append(name, sel, badge, test);
@@ -1773,12 +1799,13 @@ $('vc-rate').addEventListener('change', () => { if (window.PAPT_VOICE) { window.
 if (window.PAPT_VOICE && window.PAPT_VOICE.ok) { try { speechSynthesis.addEventListener('voiceschanged', () => { if (!$('voiceCard').hidden) paintVoices(); }); } catch (e) { /* older browser */ } }
 
 // Parent messages: the Inbox holds unopened ones. Opening one moves it to the Archive (by month). Nothing is deleted.
-const MSG_TAG = { safety: 'Safety', problem: 'Problem', report: 'Report', milestone: 'Win', credit: 'Account', progress: 'Progress' };
+const MSG_TAG = { safety: 'Safety', problem: 'Problem', report: 'Report', milestone: 'Win', credit: 'Account', progress: 'Progress' };   // shown with tx()
+const MSG_TAG_WORDS = [tx('Safety'), tx('Problem'), tx('Report'), tx('Win'), tx('Account'), tx('Progress')];   // (listed so the translation check sees them)
 let msgView = 'inbox', archiveItems = [], inboxLeft = 0;
 function msgHtml(i, mode) {
   const body = i.kind === 'progress' || i.kind === 'report' ? mdToHtml(i.body) : '<p>' + esc(i.body) + '</p>';
-  const state = mode === 'archive' ? (i.opened ? 'Opened ' + esc(new Date(i.opened).toLocaleString()) : 'Moved here unopened to keep the inbox short') : '';
-  return '<details class="msg-item k-' + esc(i.kind) + (mode === 'inbox' ? ' unread' : '') + '" data-id="' + esc(i.id) + '"><summary><span class="tag">' + esc(MSG_TAG[i.kind] || i.kind) + '</span><b>' + esc(i.title) + '</b><span class="when">' + esc(new Date(i.at).toLocaleString()) + '</span>' + (state ? '<span class="msg-state">' + state + '</span>' : '') + '</summary><div class="msg-body">' + body + '</div></details>';
+  const state = mode === 'archive' ? (i.opened ? esc(tx('Opened {when}', { when: new Date(i.opened).toLocaleString(PAPT_I18N.info().locale) })) : esc(tx('Moved here unopened to keep the inbox short'))) : '';
+  return '<details class="msg-item k-' + esc(i.kind) + (mode === 'inbox' ? ' unread' : '') + '" data-id="' + esc(i.id) + '"><summary><span class="tag">' + esc(MSG_TAG[i.kind] ? tx(MSG_TAG[i.kind]) : i.kind) + '</span><b>' + esc(i.title) + '</b><span class="when">' + esc(new Date(i.at).toLocaleString(PAPT_I18N.info().locale)) + '</span>' + (state ? '<span class="msg-state">' + state + '</span>' : '') + '</summary><div class="msg-body">' + body + '</div></details>';
 }
 function paintCount() {
   $('r-badge').hidden = !inboxLeft;
@@ -1799,13 +1826,13 @@ async function loadInbox() {
   $('r-inboxBox').hidden = false;
   inboxLeft = box.items.length;
   setMsgView('inbox');
-  $('r-inbox').innerHTML = box.items.length ? box.items.map(i => msgHtml(i, 'inbox')).join('') : '<p class="muted">Nothing new. Opened messages are in the Archive.</p>';
+  $('r-inbox').innerHTML = box.items.length ? box.items.map(i => msgHtml(i, 'inbox')).join('') : '<p class="muted">' + esc(tx('Nothing new. Opened messages are in the Archive.')) + '</p>';
   $('r-inbox').querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
     if (!d.open || d.dataset.opened) return;
     d.dataset.opened = '1';
     parentApi('/parent/inbox/open', 'POST', { id: d.dataset.id }).then(() => {
       d.classList.remove('unread');
-      const tag = document.createElement('span'); tag.className = 'msg-state'; tag.textContent = 'Saved to the Archive';
+      const tag = document.createElement('span'); tag.className = 'msg-state'; tag.textContent = tx('Saved to the Archive');
       d.querySelector('summary').appendChild(tag);
       inboxLeft = Math.max(0, inboxLeft - 1); paintCount();
     }).catch(err => { delete d.dataset.opened; $('r-error').textContent = err.message; });
@@ -1814,7 +1841,7 @@ async function loadInbox() {
 function paintArchive() {
   const q = $('r-arFind').value.trim().toLowerCase();
   const list = q ? archiveItems.filter(i => (i.title + ' ' + i.body).toLowerCase().includes(q)) : archiveItems;
-  $('r-inbox').innerHTML = list.length ? list.map(i => msgHtml(i, 'archive')).join('') : '<p class="muted">' + (archiveItems.length ? 'Nothing matches that search in this month.' : 'The archive is empty. Messages you open in the Inbox are kept here.') + '</p>';
+  $('r-inbox').innerHTML = list.length ? list.map(i => msgHtml(i, 'archive')).join('') : '<p class="muted">' + esc(archiveItems.length ? tx('Nothing matches that search in this month.') : tx('The archive is empty. Messages you open in the Inbox are kept here.')) + '</p>';
 }
 async function loadArchive(month) {
   const a = await parentApi('/parent/archive' + (month ? '?month=' + encodeURIComponent(month) : ''));
@@ -1863,17 +1890,17 @@ async function loadAudit() {
       return row;
     };
     const line = (label, text) => { const p = document.createElement('span'); const b = document.createElement('b'); b.textContent = label + ': '; p.append(b, document.createTextNode(text || '—')); return p; };
-    const h1 = document.createElement('h3'); h1.textContent = 'Twins (' + a.twins.length + ')'; box.append(h1);
-    if (!a.twins.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'No rematch questions yet.'; box.append(p); }
+    const h1 = document.createElement('h3'); h1.textContent = tx('Twins ({n})', { n: a.twins.length }); box.append(h1);
+    if (!a.twins.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = tx('No rematch questions yet.'); box.append(p); }
     for (const t of a.twins) {
       const d = document.createElement('div'); d.className = 'audit-item';
-      d.append(line(t.subject, t.skill + ' · ' + (t.source === 'k12_practice' ? 'from the library' : 'written fresh') + ' · ' + t.status), line('Original', t.original), line('His answer', t.wrong), line('Twin', t.twin + (t.choices ? '  [' + t.choices.join(' / ') + ']' : '')), line('Answer key', t.answer), voteRow('twin', t.id, t.vote));
+      d.append(line(tx(t.subject), t.skill + ' · ' + (t.source === 'k12_practice' ? tx('from the library') : tx('written fresh')) + ' · ' + t.status), line(tx('Original'), t.original), line(tx('His answer'), t.wrong), line(tx('Twin'), t.twin + (t.choices ? '  [' + t.choices.join(' / ') + ']' : '')), line(tx('Answer key'), t.answer), voteRow('twin', t.id, t.vote));
       box.append(d);
     }
-    const h2 = document.createElement('h3'); h2.textContent = 'Mistake tags (latest ' + a.events.length + ')'; box.append(h2);
+    const h2 = document.createElement('h3'); h2.textContent = tx('Mistake tags (latest {n})', { n: a.events.length }); box.append(h2);
     for (const e of a.events) {
       const d = document.createElement('div'); d.className = 'audit-item';
-      d.append(line(new Date(e.at).toLocaleDateString() + ' · ' + e.mode.replace(/_/g, ' '), e.subject + ' · ' + e.skill), line('Tag', e.tag.replace(/_/g, ' ')), line('Problem', e.problem), line('His answer', e.wrong), voteRow('tag', e.id, e.vote));
+      d.append(line(new Date(e.at).toLocaleDateString(PAPT_I18N.info().locale) + ' · ' + e.mode.replace(/_/g, ' '), tx(e.subject) + ' · ' + e.skill), line(tx('Tag'), e.tag.replace(/_/g, ' ')), line(tx('Problem'), e.problem), line(tx('His answer'), e.wrong), voteRow('tag', e.id, e.vote));
       box.append(d);
     }
     const s = await parentApi('/parent/mastery/settings');
@@ -1892,7 +1919,7 @@ $('r-msave').addEventListener('click', async () => {
   try { await parentApi('/parent/mastery/settings', 'POST', { settings }); $('r-mmsg').textContent = 'Saved.'; } catch (e) { $('r-mmsg').textContent = e.message; }
 });
 // Children: grade, name, picture and subject Levels, changed only with the parent password (the relay checks it too).
-const GRADE_OPTS = [['0', 'Kindergarten']].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => [String(g), g + (g === 1 ? 'st' : g === 2 ? 'nd' : g === 3 ? 'rd' : 'th') + ' grade']));
+const GRADE_OPTS = [['0', tx('Kindergarten')]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => [String(g), tx(g + (g === 1 ? 'st' : g === 2 ? 'nd' : g === 3 ? 'rd' : 'th') + ' grade')]));
 let kids = { profiles: [], avatars: [], subjects: [] };
 const fillSelect = (sel, opts, cur) => { sel.textContent = ''; for (const [v, t] of opts) { const o = document.createElement('option'); o.value = v; o.textContent = t; o.selected = String(cur) === v; sel.appendChild(o); } };
 async function loadKids() {
@@ -1912,7 +1939,7 @@ async function loadKids() {
       for (const sub of kids.subjects) {
         const l = document.createElement('label'); l.textContent = sub.name + ' ';
         const sel = document.createElement('select'); sel.dataset.subject = sub.key;
-        fillSelect(sel, [['', 'Same as grade']].concat(GRADE_OPTS.map(([v, t]) => [v, t.replace(' grade', '') + ' Level'])), k.levels[sub.key] == null ? '' : k.levels[sub.key]);
+        fillSelect(sel, [['', tx('Same as grade')]].concat(GRADE_OPTS.map(([v, t]) => [v, tx('Level: {grade}', { grade: tx(t) })])), k.levels[sub.key] == null ? '' : k.levels[sub.key]);
         l.appendChild(sel); box.appendChild(l);
       }
     }
@@ -1920,7 +1947,7 @@ async function loadKids() {
     if (!$('r-newAvatar').dataset.touched) fillSelect($('r-newAvatar'), kids.avatars.map(a => [a, a]), kids.avatars[live.length % kids.avatars.length]);
     $('r-archiveKid').disabled = live.length < 2;
     const gone = kids.profiles.filter(p => p.archived);
-    $('r-archived').innerHTML = gone.length ? '<p class="muted" style="font-size:13px;margin:0">Archived: ' + gone.map(p => esc(p.avatar + ' ' + p.name) + ' <button class="ghost" type="button" data-restore="' + esc(p.id) + '">Bring back</button>').join(' ') + '</p>' : '';
+    $('r-archived').innerHTML = gone.length ? '<p class="muted" style="font-size:13px;margin:0">' + esc(tx('Archived:')) + ' ' + gone.map(p => esc(p.avatar + ' ' + p.name) + ' <button class="ghost" type="button" data-restore="' + esc(p.id) + '">' + esc(tx('Bring back')) + '</button>').join(' ') + '</p>' : '';
     $('r-kids').hidden = false;
   } catch (err) { $('r-kids').hidden = true; }
 }
@@ -1934,26 +1961,26 @@ async function kidChange(body, msg) {
 }
 $('r-kidPick').addEventListener('change', e => { parentKid = e.target.value; $('r-gradeMsg').textContent = ''; loadKids(); loadReport(); loadAudit(); });
 $('r-gradeSave').addEventListener('click', () => { delete $('r-grade').dataset.touched; })
-$('r-gradeSave').addEventListener('click', () => kidChange({ action: 'update', id: parentKid, grade: parseInt($('r-grade').value, 10), name: $('r-kidName').value, avatar: $('r-kidAvatar').value }, 'Saved. The tutor uses it from the next message.'));
+$('r-gradeSave').addEventListener('click', () => kidChange({ action: 'update', id: parentKid, grade: parseInt($('r-grade').value, 10), name: $('r-kidName').value, avatar: $('r-kidAvatar').value }, tx('Saved. The tutor uses it from the next message.')));
 $('r-levelsSave').addEventListener('click', () => {
   const levels = {};
   $('r-levels').querySelectorAll('select').forEach(sel => { if (sel.value !== '') levels[sel.dataset.subject] = parseInt(sel.value, 10); });
-  kidChange({ action: 'update', id: parentKid, levels }, 'Levels saved.');
+  kidChange({ action: 'update', id: parentKid, levels }, tx('Levels saved.'));
 });
 ['r-grade', 'r-newGrade', 'r-newAvatar'].forEach(id => $(id).addEventListener('change', () => { $(id).dataset.touched = '1'; }));
 $('r-addKid').addEventListener('click', () => {
   const name = $('r-newName').value.trim();
-  if (!name) { $('r-gradeMsg').textContent = 'Type the new child\'s name.'; return; }
+  if (!name) { $('r-gradeMsg').textContent = tx('Type the new child\'s name.'); return; }
   const grade = parseInt($('r-newGrade').value, 10), avatar = $('r-newAvatar').value;
   $('r-newName').value = '';
   delete $('r-newGrade').dataset.touched; delete $('r-newAvatar').dataset.touched;   // the form starts fresh for the next child
-  kidChange({ action: 'add', name, grade, avatar }, name + ' was added as ' + (grade === 0 ? 'Kindergarten' : $('r-newGrade').selectedOptions[0].textContent) + '. They sign in with their own PIN.');
+  kidChange({ action: 'add', name, grade, avatar }, tx('{name} was added as {grade}. They sign in with their own PIN.', { name, grade: grade === 0 ? tx('Kindergarten') : $('r-newGrade').selectedOptions[0].textContent }));
 });
 $('r-archiveKid').addEventListener('click', () => {
   const k = kids.profiles.find(p => p.id === parentKid);
-  if (k && confirm('Archive ' + k.name + '? Their progress is kept, and you can bring them back.')) kidChange({ action: 'archive', id: parentKid }, k.name + ' was archived.');
+  if (k && confirm(tx('Archive {name}? Their progress is kept, and you can bring them back.', { name: k.name }))) kidChange({ action: 'archive', id: parentKid }, tx('{name} was archived.', { name: k.name }));
 });
-$('r-archived').addEventListener('click', e => { const id = e.target.dataset && e.target.dataset.restore; if (id) kidChange({ action: 'restore', id }, 'Brought back.'); });
+$('r-archived').addEventListener('click', e => { const id = e.target.dataset && e.target.dataset.restore; if (id) kidChange({ action: 'restore', id }, tx('Brought back.')); });
 
 // ---------------------------------------------------------------- who's learning (home chip + picker)
 let whoList = [], whoChoice = '', whoMust = false;
@@ -1974,7 +2001,7 @@ function openWho(must) {
   for (const p of whoList) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'kid'; b.dataset.id = p.id; b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = '<span class="av" aria-hidden="true">' + esc(p.avatar) + '</span>' + esc(p.name) + '<small>' + esc(p.gradeName) + '</small>';
+    b.innerHTML = '<span class="av" aria-hidden="true">' + esc(p.avatar) + '</span>' + esc(p.name) + '<small>' + esc(tx(p.gradeName)) + '</small>';
     grid.appendChild(b);
   }
   $('whoPass').value = ''; $('whoPassBox').hidden = true; $('whoGo').disabled = true;
@@ -2004,8 +2031,8 @@ $('whoForm').addEventListener('submit', async e => {
   }
   try {
     const res = await fetch(store.relay + '/parent/profiles', { headers: { 'x-family-code': store.code, 'x-parent-secret': $('whoPass').value } });
-    if (res.status === 401 || res.status === 429) throw new Error(((await res.json().catch(() => null)) || {}).error || 'Wrong parent password.');
-    if (!res.ok) throw new Error('Could not check the password. Try again.');
+    if (res.status === 401 || res.status === 429) throw new Error(((await res.json().catch(() => null)) || {}).error || tx('Wrong parent password.'));
+    if (!res.ok) throw new Error(tx('Could not check the password. Try again.'));
     PAPT_PROFILE.set(whoChoice);
     // This device's saved copies belong to the child who was here before.
     try { localStorage.removeItem(FOCUS_KEY); } catch (err) { /* nothing saved */ }
@@ -2017,10 +2044,10 @@ $('whoChip').addEventListener('click', () => openWho(false));
 
 $('r-weeks').addEventListener('change', e => loadReport(e.target.value));
 $('r-make').addEventListener('click', async () => {
-  $('r-make').disabled = true; $('r-make').textContent = 'Making the report...';
+  $('r-make').disabled = true; $('r-make').textContent = tx('Making the report...');
   try { await parentApi('/parent/report', 'POST'); await loadReport(); }
   catch (err) { $('r-error').textContent = err.message; }
-  finally { $('r-make').disabled = !parentSecret; $('r-make').textContent = "Make this week's report now"; }
+  finally { $('r-make').disabled = !parentSecret; $('r-make').textContent = tx('Make this week\'s report now'); }
 });
 
 
@@ -2035,7 +2062,7 @@ function openSignin(info) {
     const av = document.createElement('span'); av.className = 'av'; av.setAttribute('aria-hidden', 'true'); av.textContent = p.avatar;
     const nm = document.createElement('span'); nm.textContent = p.name;
     b.append(av, nm);
-    if (siInfo.hasPin && !siInfo.hasPin[p.id]) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = 'New: make your PIN'; b.append(t); }
+    if (siInfo.hasPin && !siInfo.hasPin[p.id]) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = tx('New: make your PIN'); b.append(t); }
     grid.append(b);
   }
   $('si-pick').hidden = false; $('si-pin').hidden = true; $('si-parentForm').hidden = true;
@@ -2045,10 +2072,10 @@ function siPinMode(kid) {
   siKid = kid; siCreate = !(siInfo.hasPin && siInfo.hasPin[kid.id]);
   $('si-av').textContent = kid.avatar;
   $('si-hi').textContent = 'Hi ' + kid.name + '!';
-  $('si-say').textContent = siCreate ? 'Make a secret PIN: 4 to 6 numbers you will remember.' : 'Type your PIN.';
-  $('si-codeLabel').textContent = siCreate ? 'New PIN' : 'Your PIN';
+  $('si-say').textContent = siCreate ? tx('Make a secret PIN: 4 to 6 numbers you will remember.') : tx('Type your PIN.');
+  $('si-codeLabel').textContent = siCreate ? tx('New PIN') : tx('Your PIN');
   $('si-newBox').hidden = !siCreate; $('si-forgot').hidden = siCreate;
-  $('si-go').textContent = siCreate ? 'Save my PIN' : 'Sign in';
+  $('si-go').textContent = siCreate ? tx('Save my PIN') : tx('Sign in');
   for (const f of ['si-code', 'si-code2', 'si-hintIn']) $(f).value = '';
   $('si-error').textContent = ''; $('si-hintText').hidden = true;
   $('si-pick').hidden = true; $('si-pin').hidden = false;
@@ -2086,7 +2113,7 @@ $('si-parentBtn').addEventListener('click', () => { $('si-pick').hidden = true; 
 $('si-forgot').addEventListener('click', async () => {
   try {
     const r = await api('/signin/hint', { method: 'POST', body: { id: siKid.id } });
-    $('si-hintText').textContent = r.hint ? '💡 Your hint: ' + r.hint + '. Still stuck? A parent can look up your PIN or reset it in the Parent Center.' : 'No hint saved. Ask a parent to look up or reset your PIN.';
+    $('si-hintText').textContent = r.hint ? tx('💡 Your hint: {hint}. Still stuck? A parent can look up your PIN or reset it in the Parent Center.', { hint: r.hint }) : tx('No hint saved. Ask a parent to look up or reset your PIN.');
     $('si-hintText').hidden = false;
   } catch (err) { $('si-error').textContent = err.message; }
 });
@@ -2098,7 +2125,7 @@ $('si-pin').addEventListener('submit', async e => {
   $('si-go').disabled = true;
   try {
     if (siCreate) {
-      if (pin !== $('si-code2').value.trim()) throw new Error('The two PINs do not match. Try again.');
+      if (pin !== $('si-code2').value.trim()) throw new Error(tx('The two PINs do not match. Try again.'));
       await siDone(await api('/signin/student/create', { method: 'POST', body: { id: siKid.id, pin, hint: $('si-hintIn').value } }));
     } else {
       const r = await api('/signin/student', { method: 'POST', body: { id: siKid.id, pin } });
@@ -2213,20 +2240,20 @@ async function loadPins() {
       const info = document.createElement('div'); info.className = 'muted'; info.style.fontSize = '14px';
       if (k.hasPin) {
         const pv = document.createElement('span'); pv.className = 'pv'; pv.textContent = '••••';
-        info.append('PIN ', pv, ' · Hint: ', k.hint || '(none)');
+        info.append('PIN ', pv, ' · ' + tx('Hint:') + ' ', k.hint || tx('(none)'));
         mid.append(nm, info);
         const acts = document.createElement('div'); acts.className = 'acts';
-        const showB = document.createElement('button'); showB.type = 'button'; showB.className = 'ghost'; showB.textContent = '👁 Show';
-        showB.addEventListener('click', () => { const on = pv.textContent === '••••'; pv.textContent = on ? k.pin : '••••'; showB.textContent = on ? '🙈 Hide' : '👁 Show'; });
-        const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'ghost'; reset.textContent = '↺ Reset';
+        const showB = document.createElement('button'); showB.type = 'button'; showB.className = 'ghost'; showB.textContent = tx('👁 Show');
+        showB.addEventListener('click', () => { const on = pv.textContent === '••••'; pv.textContent = on ? k.pin : '••••'; showB.textContent = on ? tx('🙈 Hide') : tx('👁 Show'); });
+        const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'ghost'; reset.textContent = tx('↺ Reset');
         reset.addEventListener('click', async () => {
-          if (!confirm('Reset ' + k.name + '\'s PIN? They will make a new one the next time they sign in, and are signed out on every device.')) return;
+          if (!confirm(tx('Reset {name}\'s PIN? They will make a new one the next time they sign in, and are signed out on every device.', { name: k.name }))) return;
           try { await parentApi('/parent/pins', 'POST', { id: k.id, action: 'reset' }); loadPins(); } catch (err) { $('pinsError').textContent = err.message; }
         });
         acts.append(showB, reset);
         row.append(av, mid, acts);
       } else {
-        info.textContent = 'No PIN yet. They make one the first time they sign in.';
+        info.textContent = tx('No PIN yet. They make one the first time they sign in.');
         mid.append(nm, info);
         row.append(av, mid, document.createElement('span'));
       }

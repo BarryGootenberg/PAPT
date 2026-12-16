@@ -247,24 +247,24 @@ const $ = id => document.getElementById(id);
 const E = (window.PAPT_ENCYCLOPEDIA || []).slice();
 const BY_ID = Object.fromEntries(E.map(e => [e.id, e]));
 const CLASSES = [
-  { key: 'all', name: 'All' },
-  { key: 'science', name: 'Science', c: '#5fe3a1' },
-  { key: 'math', name: 'Math', c: '#f5c542' },
-  { key: 'ela', name: 'Language Arts', c: '#ff8fd0' },
-  { key: 'civics', name: 'Civics', c: '#7cb8ff' },
-  { key: 'spanish', name: 'Spanish', c: '#ff9e57' },
-  { key: 'hebrew', name: 'Hebrew', c: '#8fd3ff' },
-  { key: 'law', name: 'Law Studies', c: '#d4b5ff' },
-  { key: 'cs', name: 'Computer Science', c: '#2ee6d6' },
-  { key: 'art', name: 'Art', c: '#ff6b6b' },
-  { key: 'money', name: 'Money Smarts', c: '#9be15d' },
-  { key: 'music', name: 'Music', c: '#ffd36e' },
-  { key: 'health', name: 'Health', c: '#ff7d8c' },
-  { key: 'pe', name: 'PE', c: '#57d1ff' },
-  { key: 'world', name: 'Curious stuff', c: '#b06bff' },
+  { key: 'all', name: tx('All') },
+  { key: 'science', name: tx('Science'), c: '#5fe3a1' },
+  { key: 'math', name: tx('Math'), c: '#f5c542' },
+  { key: 'ela', name: tx('Language Arts'), c: '#ff8fd0' },
+  { key: 'civics', name: tx('Civics'), c: '#7cb8ff' },
+  { key: 'spanish', name: tx('Spanish'), c: '#ff9e57' },
+  { key: 'hebrew', name: tx('Hebrew'), c: '#8fd3ff' },
+  { key: 'law', name: tx('Law Studies'), c: '#d4b5ff' },
+  { key: 'cs', name: tx('Computer Science'), c: '#2ee6d6' },
+  { key: 'art', name: tx('Art'), c: '#ff6b6b' },
+  { key: 'money', name: tx('Money Smarts'), c: '#9be15d' },
+  { key: 'music', name: tx('Music'), c: '#ffd36e' },
+  { key: 'health', name: tx('Health'), c: '#ff7d8c' },
+  { key: 'pe', name: tx('PE'), c: '#57d1ff' },
+  { key: 'world', name: tx('Curious stuff'), c: '#b06bff' },
 ];
 const CLS = Object.fromEntries(CLASSES.map(c => [c.key, c]));
-const FIGHT_NAME = { math: 'Math', science: 'Science', ela: 'Language Arts', civics: 'Civics', spanish: 'Spanish', hebrew: 'Hebrew', law: 'Law Studies', cs: 'Computer Science', art: 'Art', money: 'Money Smarts', music: 'Music', health: 'Health', pe: 'PE', mix: 'Mixed' };
+const FIGHT_NAME = { math: tx('Math'), science: tx('Science'), ela: tx('Language Arts'), civics: tx('Civics'), spanish: tx('Spanish'), hebrew: tx('Hebrew'), law: tx('Law Studies'), cs: tx('Computer Science'), art: tx('Art'), money: tx('Money Smarts'), music: tx('Music'), health: tx('Health'), pe: tx('PE'), mix: tx('Mixed') };
 const RECENT_KEY = 'papt-ency-recent-v1';
 
 // The tutor's name, if this device already has the app set up. Falls back to "your tutor".
@@ -328,7 +328,7 @@ function paintRecent() {
   box.textContent = '';
   box.hidden = !ids.length;
   if (!ids.length) return;
-  const lab = document.createElement('span'); lab.textContent = 'Recently read:';
+  const lab = document.createElement('span'); lab.textContent = tx('Recently read:');
   box.append(lab);
   for (const id of ids.slice(0, 6)) {
     const a = document.createElement('a'); a.href = '#' + id; a.textContent = BY_ID[id].icon + ' ' + BY_ID[id].title.split(':')[0];
@@ -353,7 +353,7 @@ function paintEntry(e) {
   art.style.setProperty('--c', c.c || 'var(--accent)');
   art.textContent = '';
 
-  const back = document.createElement('a'); back.className = 'ghost'; back.href = '#'; back.textContent = '← All entries'; back.style.alignSelf = 'flex-start';
+  const back = document.createElement('a'); back.className = 'ghost'; back.href = '#'; back.textContent = tx('← All entries'); back.style.alignSelf = 'flex-start';
 
   const head = document.createElement('div'); head.className = 'entry-head';
   const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = e.icon; ic.setAttribute('aria-hidden', 'true');
@@ -367,7 +367,7 @@ function paintEntry(e) {
   e.body.forEach(t => body.append(para(t)));
 
   const facts = document.createElement('section'); facts.className = 'facts';
-  const fh = document.createElement('h3'); fh.textContent = 'Did you know?';
+  const fh = document.createElement('h3'); fh.textContent = tx('Did you know?');
   const ul = document.createElement('ul');
   e.facts.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
   facts.append(fh, ul);
@@ -375,23 +375,23 @@ function paintEntry(e) {
   const actions = document.createElement('div'); actions.className = 'actions';
   const ask = document.createElement('a'); ask.className = 'cta';
   ask.href = './?ask=' + encodeURIComponent(e.ask);
-  ask.textContent = '💬 Ask ' + (TUTOR || 'your tutor') + ' about this';
+  ask.textContent = tx('💬 Ask {tutor} about this', { tutor: (TUTOR || tx('your tutor')) });
   const fight = document.createElement('a'); fight.className = 'cta alt';
   fight.href = 'bossfight.html?subject=' + encodeURIComponent(e.fight);
-  fight.textContent = '⚔️ Fight ' + (FIGHT_NAME[e.fight] || 'a') + ' bosses';
+  fight.textContent = FIGHT_NAME[e.fight] ? tx('⚔️ Fight {cls} bosses', { cls: FIGHT_NAME[e.fight] }) : tx('⚔️ Fight a boss');
   actions.append(ask, fight);
   const askNote = document.createElement('p'); askNote.className = 'note';
-  askNote.textContent = 'The question goes in the chat box first. Change it if you want, then press Send.';
+  askNote.textContent = tx('The question goes in the chat box first. Change it if you want, then press Send.');
 
   const rel = document.createElement('section'); rel.className = 'related';
-  const rh = document.createElement('h3'); rh.textContent = 'Keep exploring';
+  const rh = document.createElement('h3'); rh.textContent = tx('Keep exploring');
   const rg = document.createElement('div'); rg.className = 'grid';
   e.related.filter(id => BY_ID[id]).forEach(id => rg.append(tile(BY_ID[id])));
   rel.append(rh, rg);
 
   // previous / next within the same class
   const same = E.filter(x => x.cls === e.cls), i = same.indexOf(e);
-  const pager = document.createElement('nav'); pager.className = 'pager'; pager.setAttribute('aria-label', 'More in this class');
+  const pager = document.createElement('nav'); pager.className = 'pager'; pager.setAttribute('aria-label', tx('More in this class'));
   if (same.length > 1) {
     const prev = same[(i - 1 + same.length) % same.length], next = same[(i + 1) % same.length];
     const pa = document.createElement('a'); pa.className = 'ghost'; pa.href = '#' + prev.id; pa.textContent = '← ' + prev.title.split(':')[0];
@@ -402,11 +402,11 @@ function paintEntry(e) {
   const V = window.PAPT_VOICE;
   let listen = null;
   if (V && V.ok) {
-    listen = document.createElement('button'); listen.type = 'button'; listen.className = 'listen'; listen.textContent = '🔊 Listen';
-    const idle = () => { listen.classList.remove('on'); listen.textContent = '🔊 Listen'; };
+    listen = document.createElement('button'); listen.type = 'button'; listen.className = 'listen'; listen.textContent = tx('🔊 Listen');
+    const idle = () => { listen.classList.remove('on'); listen.textContent = tx('🔊 Listen'); };
     listen.addEventListener('click', () => {
       if (listen.classList.contains('on')) { V.stop(); idle(); return; }
-      listen.classList.add('on'); listen.textContent = '⏹ Stop';
+      listen.classList.add('on'); listen.textContent = tx('⏹ Stop');
       V.speak([e.title + '.', e.hook].concat(e.body, ['Did you know?'], e.facts).join(' '), { prefer: e.cls === 'spanish' ? 'es' : undefined, onend: idle });
     });
   }
@@ -427,13 +427,13 @@ function route() {
     addRecent(e.id);
     paintEntry(e);
     $('browse').hidden = true; $('entry').hidden = false;
-    document.title = e.title.split(':')[0] + ' · Tutr Encyclopedia';
+    document.title = e.title.split(':')[0] + ' · ' + tx('Tutr Encyclopedia');
     window.scrollTo(0, 0);
     $('entry').focus({ preventScroll: true });
   } else {
     document.body.classList.remove('in-entry', 'wide-entry');
     $('entry').hidden = true; $('browse').hidden = false;
-    document.title = 'Tutr Encyclopedia';
+    document.title = tx('Tutr Encyclopedia');
     paintRecent(); paintGrid();
   }
 }
@@ -444,7 +444,7 @@ function route() {
 const LIB = {
   // class chip -> library subject
   subjectFor: { math: 'math', science: 'science', civics: 'civics', cs: 'computer_science', law: 'civics' },
-  names: { math: 'Math', science: 'Science', us_history: 'US History', world_history: 'World History', civics: 'Civics', computer_science: 'Computer Science', general: 'Library' },
+  names: { math: tx('Math'), science: tx('Science'), us_history: tx('US History'), world_history: tx('World History'), civics: tx('Civics'), computer_science: tx('Computer Science'), general: tx('Library') },
   colors: { math: '#f5c542', science: '#5fe3a1', us_history: '#ff9e57', world_history: '#b06bff', civics: '#7cb8ff', computer_science: '#2ee6d6', general: '#2ee6d6' },
   icons: { math: '📐', science: '🔬', us_history: '🗽', world_history: '🏛️', civics: '⚖️', computer_science: '💻', general: '📚' },
   fight: { math: 'math', science: 'science', civics: 'civics', computer_science: 'cs' },
@@ -513,7 +513,7 @@ function libTile(x) {
   a.className = 'tile lib'; a.href = '#lib-' + x.id;
   a.style.setProperty('--c', LIB.colors[x.subject] || 'var(--cyan)');
   const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = LIB.icons[x.subject] || '📚'; ic.setAttribute('aria-hidden', 'true');
-  const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = (LIB.names[x.subject] || 'Library') + (x.source === 'en' ? ' · deep dive' : '');
+  const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = (LIB.names[x.subject] || tx('Library')) + (x.source === 'en' ? ' · ' + tx('deep dive') : '');
   const h = document.createElement('h3'); h.textContent = x.title;
   const p = document.createElement('p'); p.textContent = x.summary.length > 150 ? x.summary.slice(0, 147).replace(/\s+\S*$/, '') + '…' : x.summary;
   a.append(ic, tag, h, p);
@@ -522,14 +522,14 @@ function libTile(x) {
 async function openLibraryEntry(id) {
   const art = $('entry');
   $('browse').hidden = true; art.hidden = false; art.textContent = '';
-  const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = 'Opening the article…';
+  const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = tx('Opening the article…');
   art.append(wait);
   const x = await libGet('/library/article?id=' + encodeURIComponent(id));
   if (decodeURIComponent(location.hash.slice(1)) !== 'lib-' + id) return;
   art.textContent = '';
-  const back = document.createElement('a'); back.className = 'ghost'; back.href = '#'; back.textContent = '← All entries'; back.style.alignSelf = 'flex-start';
+  const back = document.createElement('a'); back.className = 'ghost'; back.href = '#'; back.textContent = tx('← All entries'); back.style.alignSelf = 'flex-start';
   if (!x || !x.found) {
-    const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'This article can’t be opened right now. Try again in a minute, or ask your tutor.';
+    const p = document.createElement('p'); p.className = 'empty'; p.textContent = tx('This article can’t be opened right now. Try again in a minute, or ask your tutor.');
     art.append(back, p); return;
   }
   const color = LIB.colors[x.subject] || 'var(--cyan)';
@@ -537,7 +537,7 @@ async function openLibraryEntry(id) {
   const head = document.createElement('div'); head.className = 'entry-head';
   const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = LIB.icons[x.subject] || '📚'; ic.setAttribute('aria-hidden', 'true');
   const ht = document.createElement('div');
-  const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = (LIB.names[x.subject] || 'Library') + (x.source === 'en' ? ' · deep dive' : '');
+  const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = (LIB.names[x.subject] || tx('Library')) + (x.source === 'en' ? ' · ' + tx('deep dive') : '');
   const h = document.createElement('h2'); h.id = 'entryTitle'; h.textContent = x.title;
   ht.append(tag, h); head.append(ic, ht);
   const hook = document.createElement('p'); hook.className = 'hook'; hook.textContent = x.summary;
@@ -555,34 +555,34 @@ async function openLibraryEntry(id) {
   });
   const actions = document.createElement('div'); actions.className = 'actions';
   const ask = document.createElement('a'); ask.className = 'cta';
-  ask.href = './?ask=' + encodeURIComponent('Teach me about ' + x.title + '. Start with the big idea, then quiz me.');
-  ask.textContent = '💬 Ask ' + (TUTOR || 'your tutor') + ' about this';
+  ask.href = './?ask=' + encodeURIComponent(tx('Teach me about {topic}. Start with the big idea, then quiz me.', { topic: x.title }));
+  ask.textContent = tx('💬 Ask {tutor} about this', { tutor: (TUTOR || tx('your tutor')) });
   actions.append(ask);
   const fightCls = LIB.fight[x.subject];
   if (fightCls) {
     const fight = document.createElement('a'); fight.className = 'cta alt';
     fight.href = 'bossfight.html?subject=' + encodeURIComponent(fightCls);
-    fight.textContent = '⚔️ Fight ' + (FIGHT_NAME[fightCls] || 'a') + ' bosses';
+    fight.textContent = FIGHT_NAME[fightCls] ? tx('⚔️ Fight {cls} bosses', { cls: FIGHT_NAME[fightCls] }) : tx('⚔️ Fight a boss');
     actions.append(fight);
   }
   const src = document.createElement('p'); src.className = 'source';
   const link = document.createElement('a'); link.href = x.url; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Wikipedia';
-  src.append('Source: ', link, '. ' + (x.license || 'CC BY-SA 4.0.'));
+  src.append(tx('Source:') + ' ', link, '. ' + (x.license || 'CC BY-SA 4.0.'));
   const V = window.PAPT_VOICE;
   art.append(back, head, hook);
   if (V && V.ok) {
-    const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'listen'; listen.textContent = '🔊 Listen';
-    const idle = () => { listen.classList.remove('on'); listen.textContent = '🔊 Listen'; };
+    const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'listen'; listen.textContent = tx('🔊 Listen');
+    const idle = () => { listen.classList.remove('on'); listen.textContent = tx('🔊 Listen'); };
     listen.addEventListener('click', () => {
       if (listen.classList.contains('on')) { V.stop(); idle(); return; }
-      listen.classList.add('on'); listen.textContent = '⏹ Stop';
+      listen.classList.add('on'); listen.textContent = tx('⏹ Stop');
       V.speak(spoken.join(' '), { onend: idle });
     });
     art.append(listen);
   }
   art.append(body, actions, src);
   art.setAttribute('aria-labelledby', 'entryTitle');
-  document.title = x.title + ' · Tutr Encyclopedia';
+  document.title = x.title + ' · ' + tx('Tutr Encyclopedia');
   window.scrollTo(0, 0);
   art.focus({ preventScroll: true });
 }
@@ -604,7 +604,7 @@ function seeded(seed) {
 const shuffled = (arr, rnd) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const DAY_SEED = (() => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); })();
 let dRound = 0;
-const TEASERS = ['Tap to find out what makes it amazing.', 'Open it. Bet you learn something new.', 'What do you already know about this?', 'A two-minute adventure.', 'Curious? Dive in.', 'This one has a surprise in it.'];
+const TEASERS = ['Tap to find out what makes it amazing.', 'Open it. Bet you learn something new.', 'What do you already know about this?', 'A two-minute adventure.', 'Curious? Dive in.', 'This one has a surprise in it.'].map(x => tx(x));
 // One topic from each category in turn, so a day's set is always a mix. Topics he already opened wait until the rest are read.
 function dailyPicks(n) {
   const rnd = seeded(DAY_SEED + '#' + dRound), read = new Set(dRead());
@@ -632,8 +632,8 @@ function dTile(x) {
 function paintDiscover() {
   const words = norm(query).split(/\s+/).filter(Boolean);
   const list = words.length ? DTOPICS.filter(x => words.every(w => norm(x.t + ' ' + x.c.name).includes(w))).slice(0, 24) : dailyPicks(12);
-  $('discTitle').textContent = words.length ? '✨ Discoveries' : "✨ Today's discoveries";
-  $('discNote').textContent = words.length ? 'Topics from the discovery list that match your search.' : 'New topics every day. Tap one and see where it takes you.';
+  $('discTitle').textContent = words.length ? tx('✨ Discoveries') : tx('✨ Today\'s discoveries');
+  $('discNote').textContent = words.length ? tx('Topics from the discovery list that match your search.') : tx('New topics every day. Tap one and see where it takes you.');
   $('discMore').hidden = words.length > 0;
   $('discover').hidden = filter !== 'all' || !list.length;
   const g = $('discGrid'); g.textContent = '';
@@ -674,17 +674,17 @@ async function openDiscovery(topic) {
   const x = DTOPICS.find(d => d.t === topic) || { t: topic, c: { icon: '✨', name: 'Discovery', c: 'var(--cyan)', key: 'x' } };
   const art = openShell(x.c.c);
   art.append(headOf(x.c.icon, x.c.name, dLabel(x.t)));
-  const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = 'Opening it up…';
+  const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = tx('Opening it up…');
   art.append(wait);
-  document.title = dLabel(x.t) + ' · Tutr Encyclopedia';
-  const another = document.createElement('a'); another.className = 'cta alt'; another.textContent = '🎲 Another discovery';
+  document.title = dLabel(x.t) + ' · ' + tx('Tutr Encyclopedia');
+  const another = document.createElement('a'); another.className = 'cta alt'; another.textContent = tx('🎲 Another discovery');
   another.href = '#wiki/' + encodeURIComponent(randomDiscovery());
-  if (!relayInfo()) { wait.textContent = 'Open the Tutr app on this device first, then come back. Discoveries load through your tutor\'s connection.'; return; }
+  if (!relayInfo()) { wait.textContent = tx('Open the Tutr app on this device first, then come back. Discoveries load through your tutor\'s connection.'); return; }
   const d = await relayGet('/wiki/more?topic=' + encodeURIComponent(x.t));
   if (decodeURIComponent(location.hash.slice(1)) !== 'wiki/' + topic) return;    // he already went somewhere else
   wait.remove();
   if (!d || !d.found) {
-    const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'This one won\'t open right now. Try another discovery!';
+    const p = document.createElement('p'); p.className = 'empty'; p.textContent = tx('This one won\'t open right now. Try another discovery!');
     const actions = document.createElement('div'); actions.className = 'actions'; actions.append(another);
     art.append(p, actions); return;
   }
@@ -692,7 +692,7 @@ async function openDiscovery(topic) {
   $('entryTitle').textContent = d.title || dLabel(x.t);
   if (d.image) { const img = document.createElement('img'); img.className = 'wiki-img'; img.src = d.image; img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; img.onerror = () => img.remove(); art.append(img); }
   const hook = document.createElement('p'); hook.className = 'hook';
-  hook.textContent = d.description ? d.description.charAt(0).toUpperCase() + d.description.slice(1) : 'Let\'s explore.';
+  hook.textContent = d.description ? d.description.charAt(0).toUpperCase() + d.description.slice(1) : tx('Let\'s explore.');
   art.append(hook);
   const body = document.createElement('div'); body.className = 'body';
   const spoken = [d.title + '.'];
@@ -702,23 +702,23 @@ async function openDiscovery(topic) {
   }
   const V = window.PAPT_VOICE;
   if (V && V.ok) {
-    const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'listen'; listen.textContent = '🔊 Listen';
-    const idle = () => { listen.classList.remove('on'); listen.textContent = '🔊 Listen'; };
+    const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'listen'; listen.textContent = tx('🔊 Listen');
+    const idle = () => { listen.classList.remove('on'); listen.textContent = tx('🔊 Listen'); };
     listen.addEventListener('click', () => {
       if (listen.classList.contains('on')) { V.stop(); idle(); return; }
-      listen.classList.add('on'); listen.textContent = '⏹ Stop';
+      listen.classList.add('on'); listen.textContent = tx('⏹ Stop');
       V.speak(spoken.join(' '), { onend: idle });
     });
     art.append(listen);
   }
   const actions = document.createElement('div'); actions.className = 'actions';
   const ask = document.createElement('a'); ask.className = 'cta';
-  ask.href = './?ask=' + encodeURIComponent('I just read about ' + d.title + '. Tell me the coolest thing about it, then ask me one question.');
-  ask.textContent = '💬 Ask ' + (TUTOR || 'your tutor') + ' about this';
+  ask.href = './?ask=' + encodeURIComponent(tx('I just read about {topic}. Tell me the coolest thing about it, then ask me one question.', { topic: d.title }));
+  ask.textContent = tx('💬 Ask {tutor} about this', { tutor: (TUTOR || tx('your tutor')) });
   actions.append(ask, another);
   const src = document.createElement('p'); src.className = 'source';
   const link = document.createElement('a'); link.href = d.url; link.target = '_blank'; link.rel = 'noopener'; link.textContent = d.simple ? 'Simple English Wikipedia' : 'Wikipedia';
-  src.append('Source: ', link, '. Text: CC BY-SA 4.0.');
+  src.append(tx('Source:') + ' ', link, '. ' + tx('Text: CC BY-SA 4.0.'));
   art.append(body, actions, src);
   art.setAttribute('aria-labelledby', 'entryTitle');
   art.focus({ preventScroll: true });
@@ -742,37 +742,37 @@ function dictCard(entries) {
   return d;
 }
 async function dictWords(art) {
-  document.title = 'Dictionary · Tutr Encyclopedia';
-  const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = 'Checking the dictionary…';
+  document.title = tx('Dictionary') + ' · ' + tx('Tutr Encyclopedia');
+  const wait = document.createElement('p'); wait.className = 'note'; wait.textContent = tx('Checking the dictionary…');
   art.append(wait);
   const probe = await relayGet('/dict?word=water');
   if (decodeURIComponent(location.hash.slice(1)) !== 'dictionary') return;
   wait.remove();
   if (!probe || !probe.available || !(probe.entries || []).length) {
     const soon = document.createElement('div'); soon.className = 'soon';
-    const b = document.createElement('b'); b.textContent = '🚧 Coming soon!';
+    const b = document.createElement('b'); b.textContent = tx('🚧 Coming soon!');
     const p = document.createElement('p'); p.style.margin = '0';
-    p.textContent = 'A giant US English dictionary, with meanings, examples and how to say each word, is being loaded a little every night. This button turns on by itself when it is ready.';
+    p.textContent = tx('A giant US English dictionary, with meanings, examples and how to say each word, is being loaded a little every night. This button turns on by itself when it is ready.');
     const p2 = document.createElement('p'); p2.className = 'note'; p2.style.margin = '0';
-    p2.textContent = 'Need a word right now? Ask ' + (TUTOR || 'your tutor') + ' in the chat.';
+    p2.textContent = tx('Need a word right now? Ask {tutor} in the chat.', { tutor: (TUTOR || tx('your tutor')) });
     soon.append(b, p, p2);
     art.append(soon);
     return;
   }
   const box = document.createElement('form'); box.className = 'dictbox';
-  const input = document.createElement('input'); input.type = 'search'; input.placeholder = 'Type a word'; input.setAttribute('aria-label', 'Word to look up'); input.autocomplete = 'off';
-  const go = document.createElement('button'); go.className = 'cta'; go.type = 'submit'; go.textContent = 'Look it up';
+  const input = document.createElement('input'); input.type = 'search'; input.placeholder = tx('Type a word'); input.setAttribute('aria-label', tx('Word to look up')); input.autocomplete = 'off';
+  const go = document.createElement('button'); go.className = 'cta'; go.type = 'submit'; go.textContent = tx('Look it up');
   const out = document.createElement('div'); out.setAttribute('aria-live', 'polite');
   box.append(input, go);
   box.addEventListener('submit', async e => {
     e.preventDefault();
     const w = input.value.trim();
     if (!w) return;
-    out.textContent = 'Looking…';
+    out.textContent = tx('Looking…');
     const r = await relayGet('/dict?word=' + encodeURIComponent(w));
     out.textContent = '';
     if (r && (r.entries || []).length) out.append(dictCard(r.entries));
-    else { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'No entry for "' + w + '". Check the spelling, or try the base form (run instead of running).'; out.append(p); }
+    else { const p = document.createElement('p'); p.className = 'empty'; p.textContent = tx('No entry for "{word}". Check the spelling, or try the base form (run instead of running).', { word: w }); out.append(p); }
   });
   art.append(box, out);
   input.focus();
@@ -785,9 +785,9 @@ const IS_MAC = /Mac|iPhone|iPad/i.test((navigator.userAgentData && navigator.use
 function openDictionary(tab) {
   tab = tab === 'slang' || tab === 'symbols' ? tab : 'dictionary';
   const art = openShell('var(--cyan)');
-  art.append(headOf('📖', 'Word tools', tab === 'slang' ? 'Slang & Shorthand' : tab === 'symbols' ? 'Symbols & Shortcuts' : 'Dictionary'));
+  art.append(headOf('📖', tx('Word tools'), tab === 'slang' ? tx('Slang & Shorthand') : tab === 'symbols' ? tx('Symbols & Shortcuts') : tx('Dictionary')));
   const bar = document.createElement('div'); bar.className = 'dtabs'; bar.setAttribute('role', 'tablist');
-  [['dictionary', '📖 Words'], ['slang', '💬 Slang & Shorthand'], ['symbols', '⌨️ Symbols & Shortcuts']].forEach(([id, label]) => {
+  [['dictionary', tx('📖 Words')], ['slang', tx('💬 Slang & Shorthand')], ['symbols', tx('⌨️ Symbols & Shortcuts')]].forEach(([id, label]) => {
     const a = document.createElement('a'); a.className = 'tab'; a.href = '#' + id; a.textContent = label;
     a.setAttribute('role', 'tab'); a.setAttribute('aria-selected', String(id === tab));
     bar.append(a);
@@ -807,19 +807,19 @@ function slangCard(e) {
   if (e.note) { const n = document.createElement('span'); n.className = 'note2'; n.textContent = e.note; c.append(n); }
   if (e.example || e.formal) {
     const ex = document.createElement('span'); ex.className = 'ex';
-    if (e.example) { const b = document.createElement('b'); b.textContent = 'Text: '; ex.append(b, '“' + e.example + '”'); }
+    if (e.example) { const b = document.createElement('b'); b.textContent = tx('Text:') + ' '; ex.append(b, '“' + e.example + '”'); }
     if (e.example && e.formal) ex.append('  →  ');
-    if (e.formal) { const b = document.createElement('b'); b.textContent = 'Formal: '; ex.append(b, e.formal); }
+    if (e.formal) { const b = document.createElement('b'); b.textContent = tx('Formal:') + ' '; ex.append(b, e.formal); }
     c.append(ex);
   }
   return c;
 }
 function slangPane(art) {
-  document.title = 'Slang & Shorthand · Tutr Encyclopedia';
+  document.title = tx('Slang & Shorthand') + ' · ' + tx('Tutr Encyclopedia');
   const intro = document.createElement('p'); intro.className = 'note';
-  intro.textContent = SH.SLANG.length + ' texting, gaming and online terms: what they mean, the tone, and whether they are OK for school or work.';
+  intro.textContent = tx('{n} texting, gaming and online terms: what they mean, the tone, and whether they are OK for school or work.', { n: SH.SLANG.length });
   const box = document.createElement('div'); box.className = 'dictbox';
-  const input = document.createElement('input'); input.type = 'search'; input.placeholder = 'Type brb, idk, no cap, /s…'; input.setAttribute('aria-label', 'Search slang and shorthand'); input.autocomplete = 'off';
+  const input = document.createElement('input'); input.type = 'search'; input.placeholder = tx('Type brb, idk, no cap, /s…'); input.setAttribute('aria-label', tx('Search slang and shorthand')); input.autocomplete = 'off';
   box.append(input);
   const chips = document.createElement('div'); chips.className = 'chips';
   let cat = 'all';
@@ -827,10 +827,10 @@ function slangPane(art) {
   const paint = () => {
     const found = SH.search(input.value, cat);
     list.textContent = '';
-    if (!found.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Not in the list yet. Ask ' + (TUTOR || 'your tutor') + ' in the chat.'; list.append(p); return; }
+    if (!found.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = tx('Not in the list yet. Ask {tutor} in the chat.', { tutor: (TUTOR || tx('your tutor')) }); list.append(p); return; }
     found.forEach(e => list.append(slangCard(e)));
   };
-  [['all', '✨ All']].concat(Object.entries(SH.CATS).map(([k, v]) => [k, v.icon + ' ' + v.name])).forEach(([k, label]) => {
+  [['all', tx('✨ All')]].concat(Object.entries(SH.CATS).map(([k, v]) => [k, v.icon + ' ' + v.name])).forEach(([k, label]) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.setAttribute('aria-pressed', String(k === cat));
     b.addEventListener('click', () => { cat = k; chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); paint(); });
     chips.append(b);
@@ -855,7 +855,7 @@ function capsFor(combo, mac) {
   combo.split(' + ').forEach((k, i) => {
     if (i) { const p = document.createElement('span'); p.className = 'plus'; p.textContent = '+'; box.append(p); }
     if (/^\d{3,4}$/.test(k)) {
-      const pad = document.createElement('span'); pad.className = 'pad'; pad.title = 'Number pad';
+      const pad = document.createElement('span'); pad.className = 'pad'; pad.title = tx('Number pad');
       [...k].forEach(d => { const c = document.createElement('kbd'); c.className = 'cap num'; c.textContent = d; pad.append(c); });
       box.append(pad);
       return;
@@ -867,19 +867,19 @@ function capsFor(combo, mac) {
 function keysFor(sy, os) {
   if (os === 'mac') {
     if (sy.mac.keys) return { caps: capsFor(sy.mac.keys, true), then: '' };
-    return { caps: capsFor('Control + Command + Space', true), then: 'then search "' + sy.name.split(' (')[0].toLowerCase() + '"' };
+    return { caps: capsFor('Control + Command + Space', true), then: tx('then search "{name}"', { name: sy.name.split(' (')[0].toLowerCase() }) };
   }
   if (sy.win.alt) return { caps: capsFor(sy.win.alt, false), then: '' };
-  return { caps: capsFor('Win + .', false), then: 'then the Ω Symbols tab' };
+  return { caps: capsFor('Win + .', false), then: tx('then the Ω Symbols tab') };
 }
 function symbolsPane(art) {
-  document.title = 'Symbols & Shortcuts · Tutr Encyclopedia';
+  document.title = tx('Symbols & Shortcuts') + ' · ' + tx('Tutr Encyclopedia');
   document.body.classList.add('wide-entry');
   let os = IS_MAC ? 'mac' : 'win';
   try { os = localStorage.getItem('papt-symbols-os') || os; } catch (e) { /* default */ }
   const bar = document.createElement('div'); bar.className = 'sx-bar';
-  const sw = document.createElement('div'); sw.className = 'os-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Show keys for');
-  const find = document.createElement('input'); find.type = 'search'; find.className = 'sx-find'; find.placeholder = 'Find a symbol…'; find.setAttribute('aria-label', 'Find a symbol'); find.autocomplete = 'off';
+  const sw = document.createElement('div'); sw.className = 'os-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', tx('Show keys for'));
+  const find = document.createElement('input'); find.type = 'search'; find.className = 'sx-find'; find.placeholder = tx('Find a symbol…'); find.setAttribute('aria-label', tx('Find a symbol')); find.autocomplete = 'off';
   bar.append(sw, find);
   const how = document.createElement('details'); how.className = 'sx-how';
   const sum = document.createElement('summary'); const hp = document.createElement('p');
@@ -889,14 +889,14 @@ function symbolsPane(art) {
   const ICON = { Common: '⭐', Money: '💰', Math: '➗', Writing: '✍️' };
   const paint = () => {
     sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.os === os)));
-    sum.textContent = os === 'mac' ? '🍎 How do Mac shortcuts work?' : '🪟 How do Alt codes work?';
-    hp.textContent = (os === 'mac' ? SH.HOW_TO.mac : SH.HOW_TO.win) + ' Tap any tile to copy the symbol, then paste it with ' + (os === 'mac' ? 'Command + V.' : 'Ctrl + V.');
+    sum.textContent = os === 'mac' ? tx('🍎 How do Mac shortcuts work?') : tx('🪟 How do Alt codes work?');
+    hp.textContent = (os === 'mac' ? SH.HOW_TO.mac : SH.HOW_TO.win) + ' ' + tx('Tap any tile to copy the symbol, then paste it with {keys}', { keys: os === 'mac' ? 'Command + V.' : 'Ctrl + V.' });
     const n = find.value.trim().toLowerCase();
     out.textContent = '';
     const grid = document.createElement('div'); grid.className = 'sym-grid'; out.append(grid);
     SH.SYMBOLS.filter(sy => !n || sy.name.toLowerCase().includes(n) || sy.char === n || sy.group.toLowerCase().includes(n)).forEach(sy => {
       const t = document.createElement('button'); t.type = 'button'; t.className = 'sym';
-      t.setAttribute('aria-label', 'Copy ' + sy.name + ' ' + sy.char);
+      t.setAttribute('aria-label', tx('Copy {name} {char}', { name: sy.name, char: sy.char }));
       const well = document.createElement('span'); well.className = 'well';
       const gt = document.createElement('span'); gt.className = 'gtag'; gt.textContent = (ICON[sy.group] || '') + ' ' + sy.group; well.append(gt);
       const gl = document.createElement('span'); gl.className = 'glyph' + ('°™'.includes(sy.char) ? ' sup' : ''); gl.textContent = sy.char; well.append(gl);
@@ -907,19 +907,19 @@ function symbolsPane(art) {
       if (os === 'win' && sy.win.tip) t.title = sy.win.tip;
       const other = os === 'mac' ? (sy.win.alt || 'Win + .') : (sy.mac.keys || 'Ctrl + Cmd + Space');
       const alt = document.createElement('span'); alt.className = 'alt';
-      const ab = document.createElement('b'); ab.textContent = os === 'mac' ? 'Windows: ' : 'Mac: ';
+      const ab = document.createElement('b'); ab.textContent = (os === 'mac' ? 'Windows' : 'Mac') + ': ';
       alt.append(ab, other);
-      const fl = document.createElement('span'); fl.className = 'flash'; fl.textContent = '✓ Copied ' + sy.char;
+      const fl = document.createElement('span'); fl.className = 'flash'; fl.textContent = tx('✓ Copied {char}', { char: sy.char });
       t.append(alt, fl);
       t.addEventListener('click', async () => {
         const ok = await copyText(sy.char);
-        fl.textContent = ok ? '✓ Copied ' + sy.char : 'Press ' + (os === 'mac' ? '⌘' : 'Ctrl') + ' + C';
+        fl.textContent = ok ? tx('✓ Copied {char}', { char: sy.char }) : tx('Press {key} + C', { key: os === 'mac' ? '⌘' : 'Ctrl' });
         if (!ok) { const r = document.createRange(); r.selectNodeContents(gl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
         t.classList.add('copied'); clearTimeout(t._f); t._f = setTimeout(() => t.classList.remove('copied'), 1100);
       });
       grid.append(t);
     });
-    if (!grid.childNodes.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'No symbol by that name yet.'; out.append(p); }
+    if (!grid.childNodes.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = tx('No symbol by that name yet.'); out.append(p); }
   };
   [['win', '🪟 Windows'], ['mac', '🍎 Mac']].forEach(([id, label]) => {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.os = id; b.textContent = label;
@@ -937,7 +937,7 @@ function paintSlangHit(q) {
   const hits = n ? SH.search(n).filter(e => e.term.toLowerCase().split(' / ').includes(n)) : [];
   box.hidden = !hits.length;
   hits.slice(0, 2).forEach(e => box.append(slangCard(e)));
-  if (hits.length) { const a = document.createElement('a'); a.className = 'ghost'; a.href = '#slang'; a.textContent = '💬 All slang & shorthand'; a.style.alignSelf = 'flex-start'; box.append(a); }
+  if (hits.length) { const a = document.createElement('a'); a.className = 'ghost'; a.href = '#slang'; a.textContent = tx('💬 All slang & shorthand'); a.style.alignSelf = 'flex-start'; box.append(a); }
 }
 
 $('q').addEventListener('input', () => { query = $('q').value; paintGrid(); scheduleLibrary(); paintSlangHit(query); });

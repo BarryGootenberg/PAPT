@@ -153,23 +153,23 @@ function show() {
   const iso = $('dob').value, err = $('err');
   const r = window.PAPT_BM.lookup(window.PAPT_BARMITZVAH, iso, $('sunset').checked);
   if (r.error) {
-    err.textContent = r.error === 'range' ? 'Tutr covers birthdays from ' + nice(r.first) + ' to ' + nice(r.last) + '.' : 'Pick your birthday first.';
+    err.textContent = r.error === 'range' ? tx('Tutr covers birthdays from {first} to {last}.', { first: nice(r.first), last: nice(r.last) }) : tx('Pick your birthday first.');
     err.hidden = false; $('out').hidden = true; $('reader').hidden = true; return;
   }
   err.hidden = true;
   const R = r.reading, left = daysUntil(r.shabbat);
-  const when = left > 0 ? left.toLocaleString() + ' days to go' : left === 0 ? 'This Shabbat!' : 'Mazal tov, this already happened';
+  const when = left > 0 ? tx({ one: '{count} day to go', other: '{count} days to go' }, { count: left }) : left === 0 ? tx('This Shabbat!') : tx('Mazal tov, this already happened');
   const cards = [
-    `<div class="stat hero"><h3>Your Torah portion</h3><div class="big">${R.parasha ? 'Parashat ' : ''}${esc(R.en)}</div><div class="he" lang="he">${esc(R.he)}</div><p>${esc(nice(r.shabbat))} · ${esc(when)}</p></div>`,
-    `<div class="stat" style="--c:var(--cyan)"><h3>Hebrew birthday</h3><div class="big">${esc(hd(r.birthHebrew))}</div><div class="he" lang="he">${esc(hdHe(r.birthHebrew))}</div></div>`,
-    `<div class="stat" style="--c:var(--good)"><h3>Bar mitzvah date</h3><div class="big">${esc(hd(r.barMitzvahHebrew))}</div><p>${esc(nice(r.barMitzvahDate))}. It begins at nightfall the evening before.</p></div>`,
-    R.torah ? `<div class="stat" style="--c:var(--boss)"><h3>Torah reading</h3><div class="big" style="font-size:22px">${esc(R.torah)}</div></div>` : '',
-    R.haftara ? `<div class="stat" style="--c:var(--pink)"><h3>Haftarah</h3><div class="big" style="font-size:22px">${esc(R.haftara)}</div></div>` : '',
+    `<div class="stat hero"><h3>${esc(tx('Your Torah portion'))}</h3><div class="big">${R.parasha ? 'Parashat ' : ''}${esc(R.en)}</div><div class="he" lang="he">${esc(R.he)}</div><p>${esc(nice(r.shabbat))} · ${esc(when)}</p></div>`,
+    `<div class="stat" style="--c:var(--cyan)"><h3>${esc(tx('Hebrew birthday'))}</h3><div class="big">${esc(hd(r.birthHebrew))}</div><div class="he" lang="he">${esc(hdHe(r.birthHebrew))}</div></div>`,
+    `<div class="stat" style="--c:var(--good)"><h3>${esc(tx('Bar mitzvah date'))}</h3><div class="big">${esc(hd(r.barMitzvahHebrew))}</div><p>${esc(nice(r.barMitzvahDate))}. ${esc(tx('It begins at nightfall the evening before.'))}</p></div>`,
+    R.torah ? `<div class="stat" style="--c:var(--boss)"><h3>${esc(tx('Torah reading'))}</h3><div class="big" style="font-size:22px">${esc(R.torah)}</div></div>` : '',
+    R.haftara ? `<div class="stat" style="--c:var(--pink)"><h3>${esc(tx('Haftarah'))}</h3><div class="big" style="font-size:22px">${esc(R.haftara)}</div></div>` : '',
   ];
   let note = '';
-  if (!R.parasha) note = 'That Shabbat is a holiday, so there is a special holiday reading instead of the weekly parasha. ';
-  if (R.also) note += 'Also that day: ' + R.also + '. That can change the haftarah or add an extra reading. ';
-  note += 'Always confirm the portion with your rabbi. Chabad sometimes has its own custom for the haftarah.';
+  if (!R.parasha) note = tx('That Shabbat is a holiday, so there is a special holiday reading instead of the weekly parasha.') + ' ';
+  if (R.also) note += tx('Also that day: {day}. That can change the haftarah or add an extra reading.', { day: R.also }) + ' ';
+  note += tx('Always confirm the portion with your rabbi. Chabad sometimes has its own custom for the haftarah.');
   $('res').innerHTML = cards.join('') + `<p class="warn" style="grid-column:1/-1;margin:0">${esc(note)}</p>`;
   $('out').hidden = false;
   // The reading itself: Maftir and Haftarah first, then each aliyah.
@@ -220,7 +220,7 @@ async function loadPart() {
   const p = parts.find(x => x.id === view.part); if (!p) return;
   const mine = ++loadSeq, box = $('rtext');
   $('rref').textContent = p.label + ': ' + p.refs.join('; ');
-  box.innerHTML = '<span class="vn">Loading…</span>';
+  box.innerHTML = '<span class="vn">' + esc(tx('Loading…')) + '</span>';
   verses = []; paintSay();
   try {
     const all = [];
@@ -237,7 +237,7 @@ async function loadPart() {
   } catch (e) {
     if (mine !== loadSeq) return;
     verses = []; paintSay();
-    box.innerHTML = '<span class="vn" style="direction:ltr">Could not load the text. Check the internet connection and tap the part again.</span>';
+    box.innerHTML = '<span class="vn">' + esc(tx('Could not load the text. Check the internet connection and tap the part again.')) + '</span>';
   }
 }
 
@@ -255,7 +255,7 @@ function paintSay() {
 }
 function stopSay() {
   reading = false; if (V) V.stop();
-  $('sayAll').classList.remove('on'); $('sayAll').textContent = '🔊 Listen';
+  $('sayAll').classList.remove('on'); $('sayAll').textContent = tx('🔊 Listen');
   document.querySelectorAll('.rtext .now, .rtext .say').forEach(x => x.classList.remove('now', 'say'));
 }
 function readFrom(i) {
@@ -267,7 +267,7 @@ function readFrom(i) {
 }
 $('sayAll').addEventListener('click', () => {
   if (reading) { stopSay(); return; }
-  stopSay(); reading = true; $('sayAll').classList.add('on'); $('sayAll').textContent = '⏹ Stop';
+  stopSay(); reading = true; $('sayAll').classList.add('on'); $('sayAll').textContent = tx('⏹ Stop');
   readFrom(0);
 });
 $('sayBar').addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (!b || !V) return; stopSay(); V.setHeVoice(b.dataset.who); paintSay(); });

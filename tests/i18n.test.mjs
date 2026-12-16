@@ -102,5 +102,42 @@ ok(blk && /Spanish/.test(blk.text) && /Hebrew class words stay in Hebrew/.test(b
 await chat('en'); ok(!langBlock(calls.at(-1)), 'English adds nothing (old behaviour kept)');
 await chat('<script>'); ok(!langBlock(calls.at(-1)), 'junk uiLang is ignored');
 
+
+// /quiz: hints follow uiLang, questions and keys don't
+const quizCall = async uiLang => {
+  calls.length = 0;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).includes('api.anthropic.com')) {
+      const b = JSON.parse(init.body); calls.push(b);
+      return new Response(JSON.stringify({ stop_reason: 'tool_use', content: [{ type: 'tool_use', id: 'q', name: 'save_quiz', input: { questions: [1, 2, 3].map(i => ({ class_name: 'Math', skill: 'Ratios', question: 'Q' + i + '?', right: 'a' + i, wrong: ['b', 'c', 'd'], hint: '' })) } }] }), { status: 200 });
+    }
+    throw new Error('unexpected ' + url);
+  };
+  const r = await worker.fetch(new Request('https://relay/quiz', { method: 'POST', headers: { Origin: 'https://x.io', 'x-family-code': 'fam', 'content-type': 'application/json' },
+    body: JSON.stringify({ n: 3, uiLang, state: { profile: {}, mistakes: [{ class: 'Math', skill: 'Ratios', kind: 'concept' }] } }) }), env);
+  return { out: await r.json(), prompt: calls[0].messages[0].content[0].text };
+};
+let q = await quizCall('he');
+ok(/APP LANGUAGE: Hebrew\. Write every "hint" in Hebrew/.test(q.prompt) && /Keep the question, the right and wrong answers, class_name and skill/.test(q.prompt), '/quiz: Hebrew UI asks for Hebrew hints, keeps questions and keys');
+ok(q.out.questions && q.out.questions[0].hint === 'תקרא כל תשובה לאט ותפסול את אלה שאתה יודע שהן לא נכונות.', '/quiz: empty hint falls back in Hebrew');
+q = await quizCall('es'); ok(/APP LANGUAGE: Spanish/.test(q.prompt), '/quiz: Spanish UI asks for Spanish hints');
+q = await quizCall('en'); ok(!/APP LANGUAGE/.test(q.prompt) && /Read each choice slowly/.test(q.out.questions[0].hint), '/quiz: English unchanged');
+
+// /wrapup: the summary follows uiLang, skill names stay English
+const wrapCall = async uiLang => {
+  calls.length = 0;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).includes('api.anthropic.com')) { calls.push(JSON.parse(init.body)); return new Response(JSON.stringify({ stop_reason: 'tool_use', content: [{ type: 'tool_use', id: 'w', name: 'save_session', input: { class_name: 'Math', mode: 'learn', topic: 'Ratios', questions: 1, first_try: 1, after_hint: 0, missed: 0, xp: 5, summary: 's', skills: [], mistakes: [] } }] }), { status: 200 }); }
+    throw new Error('unexpected ' + url);
+  };
+  await worker.fetch(new Request('https://relay/wrapup', { method: 'POST', headers: { Origin: 'https://x.io', 'x-family-code': 'fam', 'content-type': 'application/json' },
+    body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }, { role: 'assistant', content: 'hello' }], minutes: 3, uiLang, state: { profile: {} } }) }), env);
+  const last = calls[0].messages.at(-1).content.map(b => b.text || '').join('');
+  return last;
+};
+let w = await wrapCall('he');
+ok(/APP LANGUAGE: Hebrew\. Write "summary" and each "clicked" line in Hebrew\. Keep class_name, topic, mode, every skill name/.test(w), '/wrapup: Hebrew UI writes the summary in Hebrew, skill names English');
+w = await wrapCall('en'); ok(!/APP LANGUAGE/.test(w), '/wrapup: English unchanged');
+
 console.log(fail ? `i18n: ${fail} failed` : `i18n: ${pass} passed`);
 if (fail) process.exit(1);

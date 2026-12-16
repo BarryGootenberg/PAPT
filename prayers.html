@@ -117,7 +117,7 @@ const T = {
   en: { catholic: 'Catholic', christian: 'Christian', listen: '🔊 Listen', stop: '⏹ Stop', groups: { daily: 'Everyday prayers', morning: 'Morning', meals: 'Meals', night: 'Bedtime', rosary: 'The Rosary' }, today: 'Today', how: 'How to pray the Rosary', myst: 'The mysteries' },
   es: { catholic: 'Católico', christian: 'Cristiano', listen: '🔊 Escuchar', stop: '⏹ Parar', groups: { daily: 'Oraciones de cada día', morning: 'Mañana', meals: 'Comidas', night: 'Antes de dormir', rosary: 'El Rosario' }, today: 'Hoy', how: 'Cómo rezar el Rosario', myst: 'Los misterios' },
 };
-const JCATS = { shabbat: 'Shabbat', food: 'Food blessings', holidays: 'Holidays' };
+const JCATS = { shabbat: tx('Shabbat'), food: tx('Food blessings'), holidays: tx('Holidays') };
 
 function listenBtn(text, lang, labels) {
   if (!V) return null;
@@ -168,7 +168,7 @@ function jewish() {
   const tr = 'c';
   $('h1').textContent = 'Prayers';
   const who = V && V.heVoice ? V.heVoice() : 'm';
-  $('opts').innerHTML = `<button class="chip" type="button" data-t="tr" aria-pressed="${st.tr}">Transliteration</button><button class="chip" type="button" data-t="en" aria-pressed="${st.en}">English</button>` +
+  $('opts').innerHTML = `<button class="chip" type="button" data-t="tr" aria-pressed="${st.tr}">${tx('Transliteration')}</button><button class="chip" type="button" data-t="en" aria-pressed="${st.en}">${tx('English')}</button>` +
     (V && V.setHeVoice ? `<span class="note" style="margin-inline-start:8px">Voice:</span><button class="chip" type="button" data-who="m" aria-pressed="${who === 'm'}">👦 Guy</button><button class="chip" type="button" data-who="f" aria-pressed="${who === 'f'}">👧 Girl</button>` : '');
   const list = $('list'); list.innerHTML = '';
   list.className = 'group' + (st.tr ? '' : ' hidden-tr') + (st.en ? '' : ' hidden-en');

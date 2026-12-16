@@ -332,7 +332,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <div class="hero">
     <img class="avatar" id="heroImg" alt="" width="240" height="240">
     <div class="stat">
-      <span class="label" data-tx>Shields</span>
+      <span class="label" data-tx title="Shield: every wrong answer costs one" data-i18n-attr="title:perk.shield">Shields</span>
       <div class="shields" id="shields" role="img" aria-label="3 of 3 shields left" data-tx-attr="aria-label"></div>
     </div>
     <div class="stat right">
@@ -1514,7 +1514,7 @@ const diffOf = () => (st && st.diff) || diffKey;
 async function focusRounds(n, diff) {
   let asked = [];
   try { asked = JSON.parse(localStorage.getItem(ASKED_KEY) || '[]'); } catch (e) { /* start fresh */ }
-  const body = { n: Math.min(n, FOCUS_MAX), difficulty: diff, avoid: asked.slice(-40) };
+  const body = { n: Math.min(n, FOCUS_MAX), difficulty: diff, avoid: asked.slice(-40), uiLang: PAPT_I18N.lang() };
   if (appLink.state) body.state = appLink.state;
   const res = await fetch(appLink.relay + '/quiz', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': appLink.code }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => null);
@@ -1641,7 +1641,7 @@ async function reviewRounds(diff) {
   }
   if (ask.length) {
     try {
-      const body = { n: Math.max(3, ask.length * 2), difficulty: diff, skills: ask.map(x => x.code) };
+      const body = { n: Math.max(3, ask.length * 2), difficulty: diff, skills: ask.map(x => x.code), uiLang: PAPT_I18N.lang() };
       const res = await fetch(appLink.relay + '/quiz', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': appLink.code }, body: JSON.stringify(body) });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data || !Array.isArray(data.questions)) throw new Error((data && data.error) || tx('The review questions could not be loaded.'));
@@ -1899,7 +1899,7 @@ function wrong() {
   if (last) setFeedback('bad', tx('Last shield! Here is a bigger help.'), r.type === 'pick' ? tx('It is one of the two answers left.') : '');
   else setFeedback('bad', tx('Not yet. Shield down.'), '');
   const he = heFor(r);
-  showSticky(/^First step done for you/i.test(hint) ? tx('Example') : (last ? tx('Big hint') : (he ? 'רמז · Hint' : tx('Hint'))), hint.replace(/^First step done for you:\s*/i, tx('First step, done for you:') + ' '), he && he.h.replace(/"/g, ''));
+  showSticky(/^First step done for you/i.test(hint) ? tx('Example') : (last ? tx('Big hint') : (he ? 'רמז · Hint' : PAPT_I18N.t('perk.hint'))), hint.replace(/^First step done for you:\s*/i, tx('First step, done for you:') + ' '), he && he.h.replace(/"/g, ''));
   addVoiceButton(r, hint, last);
 }
 
@@ -1922,7 +1922,7 @@ $('resume').addEventListener('click', () => {
     const r = st.rounds[st.round], hint = r.hints[Math.min(st.tries - 1, r.hints.length - 1)];
     setFeedback('bad', tx('Welcome back.'), tx('You already used a hint on this one.'));
     const he = heFor(r);
-    showSticky(he ? 'רמז · Hint' : tx('Hint'), hint, he && he.h.replace(/"/g, ''));
+    showSticky(he ? 'רמז · Hint' : PAPT_I18N.t('perk.hint'), hint, he && he.h.replace(/"/g, ''));
     addVoiceButton(r, hint, st.shields === 1);
   }
 });

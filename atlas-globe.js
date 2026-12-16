@@ -126,7 +126,7 @@
     $('globe').hidden = !globe;
     $('map').toggleAttribute('hidden', globe);   // the flat map is an <svg>: it has no .hidden property
     const t = $('viewToggle');
-    if (t) { t.hidden = !api.ready; t.textContent = globe ? '🗺️ Flat map' : '🌍 Globe'; t.setAttribute('aria-label', globe ? 'Switch to the flat map' : 'Switch to the 3D globe'); }
+    if (t) { t.hidden = !api.ready; t.textContent = globe ? tx('🗺️ Flat map') : tx('🌍 Globe'); t.setAttribute('aria-label', globe ? tx('Switch to the flat map') : tx('Switch to the 3D globe')); }
     if (globe && map) map.resize();
   }
   function fallback(why) {

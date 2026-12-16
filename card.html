@@ -285,11 +285,11 @@ function paint() {
     $('motto').value = draft.motto;
   }
   draft = PG.cleanCard(draft, a, lv);
-  $('xpTotal').textContent = 'Level ' + lv + ' · ' + xp + ' XP';
+  $('xpTotal').textContent = tx('Level {n} · {xp} XP', { n: lv, xp });
   // the card
   const card = $('card');
   card.className = 'pcard f-' + draft.frame;
-  $('pcTitle').textContent = draft.title;
+  $('pcTitle').textContent = tx(draft.title);
   $('pcLv').textContent = lv;
   $('pcImg').src = 'art/c-' + draft.hero + '.webp';
   $('pcImg').alt = FIGHTER_NAMES[draft.hero];
@@ -303,18 +303,18 @@ function paint() {
   $('sSkills').textContent = Object.values(st.skills || {}).filter(s => s && s.status === 'owned').length;
   $('sStreak').textContent = PG.streak(a.days, localDay());
   $('pcBadges').textContent = got.slice(-8).map(b => BADGE_ICON[b.id] || '★').join(' ');
-  $('pcFrame').textContent = PG.FRAMES.find(f => f.id === draft.frame).name + ' frame';
-  card.setAttribute('aria-label', 'Your player card: ' + draft.title + ', level ' + lv + ', ' + (a.wins || 0) + ' wins, ' + got.length + ' badges');
+  $('pcFrame').textContent = tx('{name} frame', { name: tx(PG.FRAMES.find(f => f.id === draft.frame).name) });
+  card.setAttribute('aria-label', tx('Your player card: {title}, level {lv}, {wins} wins, {badges} badges', { title: tx(draft.title), lv, wins: a.wins || 0, badges: got.length }));
   // editor
   document.querySelectorAll('.hero').forEach(b => b.setAttribute('aria-checked', String(b.dataset.id === draft.hero)));
   const tBox = $('titles'); tBox.textContent = '';
-  for (const t of titles.slice().reverse()) tBox.appendChild(chip(t, t === draft.title, () => { touched = true; draft.title = t; paint(); }));
+  for (const t of titles.slice().reverse()) tBox.appendChild(chip(tx(t), t === draft.title, () => { touched = true; draft.title = t; paint(); }));
   const lockedTitles = PG.BADGES.length + PG.LEVEL_TITLES.length - titles.length;
   if (lockedTitles > 0) { const n = document.createElement('span'); n.className = 'note'; n.style.alignSelf = 'center'; n.textContent = '+' + lockedTitles + ' locked'; tBox.appendChild(n); }
   const fBox = $('frames'); fBox.textContent = '';
   for (const f of PG.FRAMES) {
     const open = frames.includes(f.id);
-    const c = chip((open ? '' : '🔒 ') + f.name + (open ? '' : ' · Lv ' + f.level), f.id === draft.frame, () => { if (open) { touched = true; draft.frame = f.id; paint(); } });
+    const c = chip((open ? '' : '🔒 ') + tx(f.name) + (open ? '' : ' · ' + tx('Lv {n}', { n: f.level })), f.id === draft.frame, () => { if (open) { touched = true; draft.frame = f.id; paint(); } });
     c.disabled = !open; fBox.appendChild(c);
   }
   // badge wall
@@ -323,7 +323,7 @@ function paint() {
     const d = document.createElement('div'); d.className = 'bdg' + (a.badges[b.id] ? ' got' : '');
     const ic = document.createElement('span'); ic.className = 'ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = BADGE_ICON[b.id] || '★';
     const name = document.createElement('b'); name.textContent = b.name;
-    const how = document.createElement('span'); how.textContent = a.badges[b.id] ? 'Earned ' + a.badges[b.id] + ' · title: ' + b.title : b.how;
+    const how = document.createElement('span'); how.textContent = a.badges[b.id] ? tx('Earned {date} · title: {title}', { date: a.badges[b.id], title: tx(b.title) }) : tx(b.how);
     d.append(ic, name, how); wall.appendChild(d);
   }
   $('badgeCount').textContent = got.length + ' of ' + PG.BADGES.length;
@@ -335,7 +335,7 @@ function paint() {
     const img = document.createElement('img'); img.src = 'art/b-' + f + '.webp'; img.alt = ''; img.loading = 'lazy'; img.width = 640; img.height = 953;
     const body = document.createElement('div');
     const nm = document.createElement('b'); nm.textContent = PG.FINAL_NAMES[f];
-    const cls = document.createElement('small'); cls.textContent = PG.CLASS_NAMES[f] + ' · ' + (best ? PG.TIERS[best - 1].name + ' beaten' : 'not beaten yet');
+    const cls = document.createElement('small'); cls.textContent = tx(PG.CLASS_NAMES[f]) + ' · ' + (best ? tx('{form} beaten', { form: tx(PG.TIERS[best - 1].name) }) : tx('not beaten yet'));
     const pips = document.createElement('div'); pips.className = 'pips';
     for (let i = 1; i <= 3; i++) { const p = document.createElement('i'); if (i <= best) p.className = 'on t' + i; pips.appendChild(p); }
     body.append(nm, cls, pips); el.append(img, body); forms.appendChild(el);
@@ -353,8 +353,8 @@ async function save() {
   const card = PG.cleanCard(draft, arenaNow(), PG.levelOf(totalXp()));
   write(CARD_PENDING_KEY, card);
   status.className = 'status';
-  if (!a.relay || !a.code) { status.textContent = 'Saved on this device.'; return; }
-  status.textContent = 'Saving...';
+  if (!a.relay || !a.code) { status.textContent = tx('Saved on this device.'); return; }
+  status.textContent = tx('Saving...');
   const add = parseInt(localStorage.getItem(PENDING_XP_KEY) || '0', 10) || 0, fights = read(ARENA_PENDING_KEY, []);
   try {
     const res = await fetch(a.relay + '/arena', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': a.code }, body: JSON.stringify({ add, fights, card }) });
@@ -365,10 +365,10 @@ async function save() {
     write(ARENA_PENDING_KEY, read(ARENA_PENDING_KEY, []).filter(f => !sent.has(f.id)));
     write(CARD_PENDING_KEY, null);
     if (out.state) { const cur = app(); cur.state = out.state; localStorage.setItem('papt-app-v1', JSON.stringify(cur)); }
-    status.textContent = 'Card saved.';
+    status.textContent = tx('Card saved.');
   } catch (e) {
     status.className = 'status bad';
-    status.textContent = 'Saved on this device. It will be sent the next time you are online.';
+    status.textContent = tx('Saved on this device. It will be sent the next time you are online.');
   }
   touched = false; draft = null; paint();
 }
@@ -395,12 +395,12 @@ async function download() {
   g.restore();
   g.lineWidth = 6; g.strokeStyle = '#000'; round(ax, ay, aw, ah, 16); g.stroke();
   g.fillStyle = '#000'; round(56, 56, 470, 56, 28); g.fill(); g.strokeStyle = '#f5c542'; g.lineWidth = 4; round(56, 56, 470, 56, 28); g.stroke();
-  g.fillStyle = '#f5c542'; g.font = '36px ' + disp; g.textBaseline = 'middle'; g.fillText(draft.title.toUpperCase().slice(0, 22), 78, 86);
+  g.fillStyle = '#f5c542'; g.font = '36px ' + disp; g.textBaseline = 'middle'; g.fillText(tx(draft.title).toUpperCase().slice(0, 22), 78, 86);
   g.fillStyle = '#f5c542'; g.beginPath(); g.arc(W - 100, 84, 46, 0, Math.PI * 2); g.fill(); g.lineWidth = 5; g.strokeStyle = '#000'; g.stroke();
   g.fillStyle = '#231500'; g.textAlign = 'center'; g.font = '22px ' + disp; g.fillText('LV', W - 100, 62); g.font = '44px ' + disp; g.fillText($('pcLv').textContent, W - 100, 96);
   g.textAlign = 'left'; g.font = '64px ' + disp; g.lineWidth = 8; g.strokeStyle = '#000'; g.strokeText($('pcName').textContent, ax + 22, ay + ah - 44); g.fillStyle = '#fff'; g.fillText($('pcName').textContent, ax + 22, ay + ah - 44);
   g.textAlign = 'center'; g.fillStyle = '#f6f1ff'; g.font = 'italic 500 28px ' + body; g.fillText($('pcMotto').textContent, W / 2, 690);
-  const stats = [['sWins', 'WINS'], ['sFirst', 'FIRST TRY'], ['sBosses', 'BOSSES'], ['sBadges', 'BADGES'], ['sSkills', 'SKILLS OWNED'], ['sStreak', 'DAY STREAK']];
+  const stats = [['sWins', tx('WINS')], ['sFirst', tx('FIRST TRY')], ['sBosses', tx('BOSSES')], ['sBadges', tx('BADGES')], ['sSkills', tx('SKILLS OWNED')], ['sStreak', tx('DAY STREAK')]];
   stats.forEach(([id, label], i) => {
     const x = 56 + (i % 3) * 216, y = 730 + Math.floor(i / 3) * 112;
     g.fillStyle = 'rgba(0,0,0,.55)'; round(x, y, 202, 100, 12); g.fill(); g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 3; round(x, y, 202, 100, 12); g.stroke();
@@ -413,7 +413,7 @@ async function download() {
   a.download = 'player-card.png';
   a.href = c.toDataURL('image/png');
   a.click();
-  $('status').className = 'status'; $('status').textContent = 'Card image downloaded.';
+  $('status').className = 'status'; $('status').textContent = tx('Card image downloaded.');
 }
 
 for (const id of Object.keys(FIGHTER_NAMES)) {
@@ -427,14 +427,14 @@ $('motto').addEventListener('input', () => { touched = true; draft.motto = $('mo
 $('save').addEventListener('click', save);
 
 // ---------------------------------------------------------------- About me: interests he adds himself
-const IDEAS = ['Basketball', 'Soccer', 'Football', 'Baseball', 'Swimming', 'Skateboarding', 'Minecraft', 'Roblox', 'Fortnite', 'Pokémon', 'Trading cards', 'Anime', 'Drawing', 'Music', 'Guitar', 'Coding', 'Robots', 'Space', 'Dinosaurs', 'Animals', 'Cars', 'Cooking', 'Lego', 'YouTube', 'Science experiments', 'Reading', 'Chess', 'Fishing', 'Dance', 'Martial arts'];
+const IDEAS = ['Basketball', 'Soccer', 'Football', 'Baseball', 'Swimming', 'Skateboarding', 'Minecraft', 'Roblox', 'Fortnite', 'Pokémon', 'Trading cards', 'Anime', 'Drawing', 'Music', 'Guitar', 'Coding', 'Robots', 'Space', 'Dinosaurs', 'Animals', 'Cars', 'Cooking', 'Lego', 'YouTube', 'Science experiments', 'Reading', 'Chess', 'Fishing', 'Dance', 'Martial arts'].map(x => tx(x));
 let mine = (((app().state || {}).profile || {}).myInterests || []).slice();
 function paintMe() {
   const box = $('meTags'); box.textContent = '';
-  if (!mine.length) { const p = document.createElement('p'); p.className = 'note'; p.style.margin = '0'; p.textContent = 'Nothing yet. Add a few!'; box.append(p); }
+  if (!mine.length) { const p = document.createElement('p'); p.className = 'note'; p.style.margin = '0'; p.textContent = tx('Nothing yet. Add a few!'); box.append(p); }
   mine.forEach((t, i) => {
     const tag = document.createElement('span'); tag.className = 'me-tag';
-    const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Remove ' + t);
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', tx('Remove {item}', { item: t }));
     x.addEventListener('click', () => { mine.splice(i, 1); saveMe(); });
     tag.append(t, x); box.append(tag);
   });
@@ -448,15 +448,15 @@ function paintMe() {
 async function saveMe() {
   paintMe();
   const a = app();
-  if (!a.relay || !a.code) { $('meStatus').textContent = 'Connect to the tutor to save.'; return; }
-  $('meStatus').textContent = 'Saving…';
+  if (!a.relay || !a.code) { $('meStatus').textContent = tx('Connect to the tutor to save.'); return; }
+  $('meStatus').textContent = tx('Saving…');
   try {
     const res = await fetch(a.relay + '/me/interests', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-family-code': a.code }, body: JSON.stringify({ interests: mine }) });
     const out = await res.json().catch(() => null);
-    if (!res.ok) throw new Error((out && out.error) || 'Could not save.');
+    if (!res.ok) throw new Error((out && out.error) || tx('Could not save.'));
     mine = out.interests || mine;
     if (out.state) { const cur = app(); cur.state = out.state; localStorage.setItem('papt-app-v1', JSON.stringify(cur)); }
-    $('meStatus').textContent = '✓ Saved. Your tutor will use these.';
+    $('meStatus').textContent = tx('✓ Saved. Your tutor will use these.');
     paintMe();
   } catch (e) { $('meStatus').textContent = e.message; }
 }
@@ -465,7 +465,7 @@ $('meForm').addEventListener('submit', e => {
   const t = $('meIn').value.replace(/\s+/g, ' ').trim();
   if (!t) return;
   if (mine.some(m => m.toLowerCase() === t.toLowerCase())) { $('meIn').value = ''; return; }
-  if (mine.length >= 24) { $('meStatus').textContent = 'That is the most you can add. Remove one first.'; return; }
+  if (mine.length >= 24) { $('meStatus').textContent = tx('That is the most you can add. Remove one first.'); return; }
   mine.push(t); $('meIn').value = ''; saveMe();
 });
 paintMe();
@@ -485,14 +485,14 @@ $('pinForm').addEventListener('submit', async e => {
   e.preventDefault();
   const a = app(), st = $('pinStatus');
   const pin = $('pinNew').value.trim();
-  if (!/^\d{4,6}$/.test(pin)) { st.textContent = 'A PIN is 4 to 6 numbers.'; return; }
-  if (pin !== $('pinNew2').value.trim()) { st.textContent = 'The new PINs do not match.'; return; }
+  if (!/^\d{4,6}$/.test(pin)) { st.textContent = tx('A PIN is 4 to 6 numbers.'); return; }
+  if (pin !== $('pinNew2').value.trim()) { st.textContent = tx('The new PINs do not match.'); return; }
   try {
     const res = await fetch(a.relay + '/me/pin', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': a.code }, body: JSON.stringify({ old: $('pinOld').value.trim(), pin, hint: $('pinHint').value }) });
     const out = await res.json().catch(() => null);
-    if (!res.ok) throw new Error((out && out.error) || 'Could not change it.');
+    if (!res.ok) throw new Error((out && out.error) || tx('Could not change it.'));
     const s = PAPT_SESSION.get(); s.token = out.token; PAPT_SESSION.set(s);
-    st.textContent = '✓ New PIN saved. Use it next time you sign in.';
+    st.textContent = tx('✓ New PIN saved. Use it next time you sign in.');
     for (const f of ['pinOld', 'pinNew', 'pinNew2', 'pinHint']) $(f).value = '';
   } catch (err) { st.textContent = err.message; }
 });
@@ -510,7 +510,7 @@ import('./relay/progress.js').then(async m => {
       if (out && out.state) { const cur = app(); cur.state = out.state; localStorage.setItem('papt-app-v1', JSON.stringify(cur)); if (!touched) draft = null; paint(); mine = ((out.state.profile || {}).myInterests || mine).slice(); paintMe(); }
     } catch (e) { /* offline: the card shows what this device knows */ }
   }
-}).catch(() => { $('status').className = 'status bad'; $('status').textContent = 'The card needs to load once while online.'; });
+}).catch(() => { $('status').className = 'status bad'; $('status').textContent = tx('The card needs to load once while online.'); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 <script src="nav.js"></script>

@@ -929,6 +929,23 @@ const UI_LANG_NOTES = {
   es: 'Spanish. Use friendly, neutral Latin American Spanish with "tú".',
   he: 'Hebrew. Use everyday modern Israeli Hebrew, full spelling, no nikud (except on a Hebrew word being taught), and talk to the student in the gender the STUDENT PROFILE gives (masculine if it gives none).',
 };
+const UI_LANG_NAMES = { es: 'Spanish', he: 'Hebrew' };
+// /quiz: hints in his app language; questions, answers and the class/skill fields keep their usual language
+// (school subjects in English, the way he is tested; Spanish and Hebrew class content in that language).
+function quizLangLine(v) {
+  const name = UI_LANG_NAMES[String(v || '').toLowerCase()];
+  if (!name) return '';
+  return 'APP LANGUAGE: ' + name + '. Write every "hint" in ' + name + (name === 'Hebrew' ? ' (everyday modern Israeli Hebrew, full spelling, no nikud, said to a boy)' : ' (friendly, neutral Latin American Spanish, "tú")') +
+    '. Keep the question, the right and wrong answers, class_name and skill in their usual language: English for school subjects, Spanish for Spanish class, Hebrew for Hebrew class. Math stays in numbers and symbols.\n';
+}
+const QUIZ_HINT_FALLBACK = { en: 'Read each choice slowly and rule out the ones you know are wrong.', es: 'Lee cada opción despacio y descarta las que sabes que están mal.', he: 'תקרא כל תשובה לאט ותפסול את אלה שאתה יודע שהן לא נכונות.' };
+// Wrap-up: the summary and "what clicked" lines follow the app language. Skill names, class and topic stay English:
+// they are keys for his skill memory, quests and the parent's weekly report.
+function wrapLangLine(v) {
+  const name = UI_LANG_NAMES[String(v || '').toLowerCase()];
+  if (!name) return '';
+  return '\nAPP LANGUAGE: ' + name + '. Write "summary" and each "clicked" line in ' + name + '. Keep class_name, topic, mode, every skill name and every mistake field in English.';
+}
 function uiLangBlock(v) {
   const id = String(v || '').toLowerCase();
   if (!UI_LANG_NOTES[id]) return null;
@@ -1086,7 +1103,7 @@ async function routeWrapup(request, env) {
   const messages = cleanMessages(body.messages, true);
   if (messages[messages.length - 1].role === 'user') messages.push({ role: 'assistant', content: [{ type: 'text', text: 'Okay, wrapping up for today.' }] });
   const tree = await skillTree(env);
-  messages.push({ role: 'user', content: [{ type: 'text', text: 'The session is over. Record it with the save_session tool. Be accurate and brief. Count only questions the student actually answered. For skills, list only what he really practiced, each once, and pick the closest code from this SKILL LIST (use OTHER with a short name for electives or anything not listed):\n' + tree.list }] });
+  messages.push({ role: 'user', content: [{ type: 'text', text: 'The session is over. Record it with the save_session tool. Be accurate and brief. Count only questions the student actually answered. For skills, list only what he really practiced, each once, and pick the closest code from this SKILL LIST (use OTHER with a short name for electives or anything not listed):\n' + tree.list + wrapLangLine(body.uiLang) }] });
   for (const m of messages) m.content = m.content.map(b => (b.type === 'image' ? { type: 'text', text: '[homework photo]' } : b));
   const state = await stateFor(env, body);
   const data = await callClaude(env, { max_tokens: 3000, system: systemBlocks(state, env), messages, tools: [tree.tool], tool_choice: { type: 'tool', name: 'save_session' } });
@@ -1213,7 +1230,7 @@ async function routeQuiz(request, env) {
   if (!plan && !ms.length) throw new Fail(400, 'There are no weak spots saved yet. A parent can add school grades on the Parent screen.');
   await countMessage(env);
   const avoid = (Array.isArray(body.avoid) ? body.avoid : []).slice(-40).map(x => str(x, 110)).filter(Boolean);
-  const ask = 'Write ' + n + ' multiple-choice practice questions for a ' + gradeName(K12.studentGrade(env)) + ' student in Florida and save them with the save_quiz tool.\n' + PF.promptLine(env) +
+  const ask = 'Write ' + n + ' multiple-choice practice questions for a ' + gradeName(K12.studentGrade(env)) + ' student in Florida and save them with the save_quiz tool.\n' + PF.promptLine(env) + quizLangLine(body.uiLang) +
     'Aim them at this student\'s weak spots, weakest first, and at what is coming up. Spread them over the topics; do not ask about the same fact twice.\n' +
     'Difficulty: ' + diff + ' (easy = one idea, plain recall or a simple example; medium = apply the idea to a new example; hard = two steps, compare, or explain why).\n' +
     'Rules: each question tests understanding of the idea, not trivia and not the wording of a school assignment. Exactly one answer is clearly correct; check every fact and every calculation twice. ' +
@@ -1243,7 +1260,7 @@ async function routeQuiz(request, env) {
     const right = str(q && q.right, 160), question = str(q && q.question, 400);
     const wrong = [...new Set((Array.isArray(q && q.wrong) ? q.wrong : []).map(w => str(w, 160)).filter(w => w && w.toLowerCase() !== right.toLowerCase()))].slice(0, 3);
     if (!question || !right || wrong.length !== 3) continue;
-    const item = { cls: str(q.class_name, 30), skill: str(q.skill, 60) || 'Weak spot', q: question, right, wrong, hint: str(q.hint, 300) || 'Read each choice slowly and rule out the ones you know are wrong.' };
+    const item = { cls: str(q.class_name, 30), skill: str(q.skill, 60) || 'Weak spot', q: question, right, wrong, hint: str(q.hint, 300) || QUIZ_HINT_FALLBACK[UI_LANG_NAMES[body.uiLang] ? body.uiLang : 'en'] };
     const qHe = str(q.question_he, 400), hintHe = str(q.hint_he, 300);
     if (qHe && hintHe && /[\u05d0-\u05ea]/.test(qHe + hintHe)) { item.qHe = qHe; item.hintHe = hintHe; }   // Hebrew class: read aloud in Hebrew
     if (targets.length) {               // tie every review question to one of the requested skills
