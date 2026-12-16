@@ -229,9 +229,9 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
       <section class="panel" id="pinPanel" data-pane="pin" hidden>
         <h2 data-tx>🔐 Change my PIN</h2>
         <form class="pin-form" id="pinForm" autocomplete="off">
-          <label class="note"><span data-tx>Current PIN</span> <input id="pinOld" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></label>
-          <label class="note"><span data-tx>New PIN (4–6 numbers)</span> <input id="pinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></label>
-          <label class="note"><span data-tx>New PIN again</span> <input id="pinNew2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></label>
+          <label class="note"><span data-tx>Current PIN</span> <input id="pinOld" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4"></label>
+          <label class="note"><span data-tx>New PIN (4 numbers)</span> <input id="pinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4"></label>
+          <label class="note"><span data-tx>New PIN again</span> <input id="pinNew2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4"></label>
           <label class="note"><span data-tx>New hint</span> <input id="pinHint" maxlength="60" placeholder="A clue only you get" data-tx-attr="placeholder"></label>
           <button class="cta" type="submit" data-tx>Save new PIN</button>
         </form>
@@ -510,7 +510,7 @@ $('pinForm').addEventListener('submit', async e => {
   e.preventDefault();
   const a = app(), st = $('pinStatus');
   const pin = $('pinNew').value.trim();
-  if (!/^\d{4,6}$/.test(pin)) { st.textContent = tx('A PIN is 4 to 6 numbers.'); return; }
+  if (!/^\d{4}$/.test(pin)) { st.textContent = tx('A PIN is 4 numbers.'); return; }
   if (pin !== $('pinNew2').value.trim()) { st.textContent = tx('The new PINs do not match.'); return; }
   try {
     const res = await fetch(a.relay + '/me/pin', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': a.code }, body: JSON.stringify({ old: $('pinOld').value.trim(), pin, hint: $('pinHint').value }) });

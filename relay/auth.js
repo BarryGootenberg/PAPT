@@ -1,4 +1,4 @@
-// Sign-in: each student has their own 4–6 digit PIN (made by the kid on first sign-in, with a hint); a parent signs in
+// Sign-in: each student has their own 4-digit PIN (made by the kid on first sign-in, with a hint); a parent signs in
 // with the master password (PARENT_SECRET). A sign-in returns a signed session token the app keeps on that device until
 // Sign out. Every relay call (except ping, the profile list and sign-in itself) needs a valid session, and a student's
 // session can only ever act as that student. The parent can see each PIN and hint, and reset one (which signs that
@@ -47,7 +47,7 @@ async function getPin(env, id) {
   try { const t = await env.KV.get(pinKey(id)); return t ? JSON.parse(t) : null; } catch (e) { return null; }
 }
 async function putPin(env, id, rec) { await env.KV.put(pinKey(id), JSON.stringify(rec)); }
-export const validPin = pin => /^\d{4,6}$/.test(String(pin || ''));
+export const validPin = pin => /^\d{4}$/.test(String(pin || ''));
 export function cleanHint(h, pin) {
   const s = String(h || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   if (!s) throw new AuthError(400, 'Write a hint that helps you remember (but not the PIN itself).');
@@ -63,9 +63,13 @@ async function tooMany(env, id) {
 }
 async function noteWrong(env, id, n) { await env.KV.put('pinfail:' + id, String(n + 1), { expirationTtl: 300 }); }
 
-// Open sign-in (Oran, Dec 16 2026, for the 9th grader's first test): these profiles sign in with ANY 4-6 digit PIN,
-// and "make a PIN" just signs them in. Remove the id from this list to go back to a normal PIN.
+// Open sign-in (Oran, Dec 16 2026, until further notice): EVERY child signs in with ANY 4-digit PIN, and "make a PIN"
+// just signs them in. To go back to real PINs, set ANY_PIN_FOR_ALL to false (or the relay setting ANY_PIN=off); then
+// only the ids in OPEN_PIN stay open. Their saved PINs and hints are kept, so real PINs work again right away.
+export const ANY_PIN_FOR_ALL = true;
 export const OPEN_PIN = new Set(['k6324c122a9']);
+export const anyPinOn = env => ANY_PIN_FOR_ALL && String((env && env.ANY_PIN) || '').toLowerCase() !== 'off';
+export const isOpen = (env, id) => anyPinOn(env) || OPEN_PIN.has(String(id || ''));
 async function openRecord(env, id) {
   let rec = await getPin(env, id);
   if (!rec) { rec = { pin: 'open', hint: 'Any PIN works for now', v: crypto.randomUUID().slice(0, 8), set: new Date().toISOString() }; await putPin(env, id, rec); }
@@ -82,7 +86,7 @@ export const isUnlocked = async (env, id) => Boolean(await env.KV.get(openKey(id
 export async function pinStatus(env, ids) {
   const out = {};
   // An unlocked PIN counts as "no PIN yet", so the sign-in screen asks him to make a new one.
-  for (const id of ids) out[id] = OPEN_PIN.has(id) || (Boolean(await getPin(env, id)) && !(await isUnlocked(env, id)));
+  for (const id of ids) out[id] = isOpen(env, id) || (Boolean(await getPin(env, id)) && !(await isUnlocked(env, id)));
   return out;
 }
 
@@ -94,9 +98,9 @@ export async function route(env, path, method, body, ctx) {
   const id = String(b.id || '');
   const needKid = async () => { if (!id || !(await ctx.profileExists(id))) throw new AuthError(404, 'Pick your name first.'); };
 
-  if ((path === '/signin/student' || path === '/signin/student/create') && method === 'POST' && OPEN_PIN.has(id)) {
+  if ((path === '/signin/student' || path === '/signin/student/create') && method === 'POST' && isOpen(env, id)) {
     await needKid();
-    if (!validPin(b.pin)) throw new AuthError(400, 'Type any 4 to 6 numbers.');
+    if (!validPin(b.pin)) throw new AuthError(400, 'Type any 4 numbers.');
     const rec = await openRecord(env, id);
     await env.KV.delete('pinfail:' + id);
     return { token: await makeToken(env, { r: 's', p: id, v: rec.v }), role: 'student', profile: ctx.publicProfile(id) };
@@ -114,7 +118,7 @@ export async function route(env, path, method, body, ctx) {
     await needKid();
     const unlocked = await isUnlocked(env, id);
     if ((await getPin(env, id)) && !unlocked) throw new AuthError(409, 'You already have a PIN. Sign in with it.');
-    if (!validPin(b.pin)) throw new AuthError(400, 'Your PIN needs 4 to 6 numbers.');
+    if (!validPin(b.pin)) throw new AuthError(400, 'Your PIN needs 4 numbers.');
     const rec = { pin: String(b.pin), hint: cleanHint(b.hint, b.pin), v: crypto.randomUUID().slice(0, 8), set: new Date().toISOString() };
     await putPin(env, id, rec);
     await env.KV.delete(openKey(id));        // new PIN saved: lock it again
@@ -144,7 +148,7 @@ export async function changeOwnPin(env, session, body) {
   if (!rec) throw new AuthError(404, 'No PIN yet.');
   if (!(await isUnlocked(env, session.p))) throw new AuthError(423, 'Your PIN is locked. Ask a parent to unlock it in the Parent Center first.');
   if (!sameText(String(b.old || ''), rec.pin)) throw new AuthError(401, 'Your current PIN is not right.');
-  if (!validPin(b.pin)) throw new AuthError(400, 'Your new PIN needs 4 to 6 numbers.');
+  if (!validPin(b.pin)) throw new AuthError(400, 'Your new PIN needs 4 numbers.');
   const next = { pin: String(b.pin), hint: cleanHint(b.hint || rec.hint, b.pin), v: crypto.randomUUID().slice(0, 8), set: new Date().toISOString() };
   await putPin(env, session.p, next);
   await env.KV.delete(openKey(session.p));   // changed: lock it again
@@ -155,7 +159,7 @@ export async function changeOwnPin(env, session, body) {
 export async function parentPins(env, method, body, profiles) {
   if (method === 'GET') {
     const out = [];
-    for (const p of profiles) { const rec = await getPin(env, p.id); out.push({ id: p.id, name: p.name, avatar: p.avatar, hasPin: Boolean(rec), pin: rec ? rec.pin : null, hint: rec ? rec.hint : null, set: rec ? rec.set : null, locked: !(await isUnlocked(env, p.id)), anyPin: OPEN_PIN.has(p.id) }); }
+    for (const p of profiles) { const rec = await getPin(env, p.id); out.push({ id: p.id, name: p.name, avatar: p.avatar, hasPin: Boolean(rec), pin: rec ? rec.pin : null, hint: rec ? rec.hint : null, set: rec ? rec.set : null, locked: !(await isUnlocked(env, p.id)), anyPin: isOpen(env, p.id) }); }
     return { pins: out };
   }
   const b = body || {};
@@ -165,7 +169,7 @@ export async function parentPins(env, method, body, profiles) {
   if (b.action === 'lock') { await env.KV.delete(openKey(p.id)); return { ok: true, locked: true }; }
   if (b.action === 'reset') { await env.KV.delete(pinKey(p.id)); await env.KV.delete('pinfail:' + p.id); return { ok: true }; }
   if (b.action === 'set') {
-    if (!validPin(b.pin)) throw new AuthError(400, 'A PIN is 4 to 6 numbers.');
+    if (!validPin(b.pin)) throw new AuthError(400, 'A PIN is 4 numbers.');
     await putPin(env, p.id, { pin: String(b.pin), hint: cleanHint(b.hint || 'Ask a parent', b.pin), v: crypto.randomUUID().slice(0, 8), set: new Date().toISOString() });
     await env.KV.delete('pinfail:' + p.id);
     return { ok: true };

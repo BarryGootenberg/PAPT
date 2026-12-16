@@ -1156,4 +1156,11 @@
  "🔓 Unlocked: the next PIN he types becomes his PIN, then it locks again": "🔓 Desbloqueado: el próximo PIN que escriba será su PIN, y luego se bloquea de nuevo",
  "🔓 Unlock": "🔓 Desbloquear",
  "🔒 Lock": "🔒 Bloquear",
+ "A PIN is 4 numbers.": "Un PIN tiene 4 números.",
+ "Each child signs in with their own 4-digit PIN and a hint they wrote. If one forgets, look it up here, or reset it so they make a new one next time (that signs them out on every device).": "Cada hijo entra con su propio PIN de 4 dígitos y una pista que escribió. Si alguno lo olvida, búscalo aquí o restablécelo para que haga uno nuevo la próxima vez (eso cierra su sesión en todos los dispositivos).",
+ "Make a secret PIN: 4 numbers you will remember.": "Crea un PIN secreto: 4 números que vas a recordar.",
+ "New PIN (4 numbers)": "PIN nuevo (4 números)",
+ "Parent PIN (optional, 4 digits)": "PIN de padres (opcional, 4 dígitos)",
+ "The PIN has to be 4 digits.": "El PIN debe tener 4 dígitos.",
+ "Type any 4 numbers to sign in.": "Escribe 4 números cualquiera para entrar.",
 };

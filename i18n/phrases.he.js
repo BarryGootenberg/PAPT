@@ -1160,4 +1160,11 @@
  "🔓 Unlocked: the next PIN he types becomes his PIN, then it locks again": "🔓 פתוח: הקוד הבא שהוא יקליד יהיה הקוד שלו, ואז זה יינעל שוב",
  "🔓 Unlock": "🔓 לפתוח",
  "🔒 Lock": "🔒 לנעול",
+ "A PIN is 4 numbers.": "קוד הוא 4 מספרים.",
+ "Each child signs in with their own 4-digit PIN and a hint they wrote. If one forgets, look it up here, or reset it so they make a new one next time (that signs them out on every device).": "כל ילד נכנס עם קוד אישי בן 4 ספרות ורמז שכתב. אם מישהו שוכח, אפשר לראות אותו כאן, או לאפס כדי שייצור קוד חדש בפעם הבאה (זה מנתק אותו מכל המכשירים).",
+ "Make a secret PIN: 4 numbers you will remember.": "תיצור קוד סודי: 4 מספרים שתזכור.",
+ "New PIN (4 numbers)": "קוד חדש (4 מספרים)",
+ "Parent PIN (optional, 4 digits)": "קוד הורים (לא חובה, 4 ספרות)",
+ "The PIN has to be 4 digits.": "הקוד צריך להיות 4 ספרות.",
+ "Type any 4 numbers to sign in.": "תקליד כל 4 מספרים כדי להיכנס.",
 };

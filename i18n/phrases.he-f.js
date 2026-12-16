@@ -90,4 +90,6 @@
  "What gets you aggravated or annoyed when you learn? Your tutor will try hard not to do it.": "מה מעצבן או מרגיז אותך כשאת לומדת? המורה שלך ישתדל מאוד לא לעשות את זה.",
  "❤️ I like": "❤️ אוהבת",
  "👎 I don't like": "👎 לא אוהבת",
+ "Make a secret PIN: 4 numbers you will remember.": "תיצרי קוד סודי: 4 מספרים שתזכרי.",
+ "Type any 4 numbers to sign in.": "תקלידי כל 4 מספרים כדי להיכנס.",
 };

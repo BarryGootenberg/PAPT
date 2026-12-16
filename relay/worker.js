@@ -1983,7 +1983,7 @@ async function dispatch(request, env, path, ip, cors, session) {
   else if (path === '/me/interests' && request.method === 'PUT') out = await routeMyInterests(request, env);
   else if (path === '/me/pin' && request.method === 'POST') out = await AU.changeOwnPin(env, session, (await readJson(request)) || {});
   else if (path === '/parent/pins' && (request.method === 'GET' || request.method === 'POST')) { await checkParent(request, env, ip); out = await AU.parentPins(env, request.method, request.method === 'POST' ? (await readJson(request)) || {} : null, env.KV ? PF.active(await PF.load(env)) : []); }
-  else if (path === '/profiles' && request.method === 'GET') { const kids = env.KV ? PF.active(await PF.load(env)) : []; out = { profiles: kids.map(PF.publicView), current: env.PROFILE ? env.PROFILE.id : null, hasPin: env.KV ? await AU.pinStatus(env, kids.map(k => k.id)) : {}, signin: AU.required(env) }; }
+  else if (path === '/profiles' && request.method === 'GET') { const kids = env.KV ? PF.active(await PF.load(env)) : []; out = { profiles: kids.map(PF.publicView), current: env.PROFILE ? env.PROFILE.id : null, hasPin: env.KV ? await AU.pinStatus(env, kids.map(k => k.id)) : {}, signin: AU.required(env), anyPin: AU.anyPinOn(env) }; }
   else if (path === '/tts' && request.method === 'POST') return await routeTts(request, env, cors);
   else if (path === '/atlas/image' && request.method === 'GET') {
     const r = await A.image(env, new URL(request.url).searchParams, { callClaude, notifyParent });

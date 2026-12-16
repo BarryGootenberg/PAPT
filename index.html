@@ -628,9 +628,9 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
   </div>
   <form id="si-pin" hidden autocomplete="off" style="display:flex;flex-direction:column;gap:14px">
     <div class="si-who"><span class="av" id="si-av" aria-hidden="true"></span><div><h1 id="si-hi"></h1><p class="muted" id="si-say"></p></div></div>
-    <label><span id="si-codeLabel" data-tx>Your PIN</span> <input id="si-code" class="si-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
+    <label><span id="si-codeLabel" data-tx>Your PIN</span> <input id="si-code" class="si-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>
     <div class="si-new" id="si-newBox" hidden>
-      <label><span data-tx>Type it again</span> <input id="si-code2" class="si-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
+      <label><span data-tx>Type it again</span> <input id="si-code2" class="si-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>
       <label><span data-tx>A hint to help you remember (not the PIN itself)</span> <input id="si-hintIn" type="text" maxlength="60" autocomplete="off" placeholder="My dog's birthday" data-tx-attr="placeholder"></label>
     </div>
     <div class="si-pad" id="si-pad" aria-hidden="true"></div>
@@ -696,8 +696,8 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <label id="p-notesBox"><span data-tx>Coach notes for the tutor</span> <textarea id="p-notes" maxlength="600" rows="3" placeholder="Lead with a win. Push harder on fractions." data-tx-attr="placeholder"></textarea></label>
       <label class="check"><input type="checkbox" id="p-testArmor"> <span data-tx>Their teacher takes points off on tests for using a different method</span></label>
       <div class="grid2" id="pinFields">
-        <label><span data-tx>Parent PIN (optional, 4 to 8 digits)</span> <input id="pin1" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
-        <label><span data-tx>PIN again</span> <input id="pin2" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label>
+        <label><span data-tx>Parent PIN (optional, 4 digits)</span> <input id="pin1" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="new-password"></label>
+        <label><span data-tx>PIN again</span> <input id="pin2" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="new-password"></label>
       </div>
       <p class="muted" id="pinHelp" data-tx>The PIN opens this parent screen later. It is saved on this device only.</p>
       <p class="error" id="setupError" role="alert"></p>
@@ -812,7 +812,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
   </div>
   <div class="card" id="pinsCard" hidden>
     <h2 data-tx>Student sign-in PINs</h2>
-    <p class="muted" data-tx>Each child signs in with their own 4–6 digit PIN and a hint they wrote. If one forgets, look it up here, or reset it so they make a new one next time (that signs them out on every device).</p>
+    <p class="muted" data-tx>Each child signs in with their own 4-digit PIN and a hint they wrote. If one forgets, look it up here, or reset it so they make a new one next time (that signs them out on every device).</p>
     <div class="pins-list" id="pinsList"></div>
     <p class="error" id="pinsError" role="alert"></p>
   </div>
@@ -1481,7 +1481,7 @@ $('setupForm').addEventListener('submit', async e => {
   $('setupError').textContent = '';
   const a = $('pin1').value, b = $('pin2').value;
   if (a || b) {
-    if (!/^[0-9]{4,8}$/.test(a)) { $('setupError').textContent = tx('The PIN has to be 4 to 8 digits.'); return; }
+    if (!/^[0-9]{4}$/.test(a)) { $('setupError').textContent = tx('The PIN has to be 4 digits.'); return; }
     if (a !== b) { $('setupError').textContent = tx('The two PINs do not match.'); return; }
   }
   const profile = {};
@@ -2717,9 +2717,9 @@ function siPinMode(kid) {
   siKid = kid; siCreate = !(siInfo.hasPin && siInfo.hasPin[kid.id]);
   $('si-av').textContent = kid.avatar;
   $('si-hi').textContent = 'Hi ' + kid.name + '!';
-  $('si-say').textContent = siCreate ? tx('Make a secret PIN: 4 to 6 numbers you will remember.') : tx('Type your PIN.');
+  $('si-say').textContent = siInfo.anyPin ? tx('Type any 4 numbers to sign in.') : siCreate ? tx('Make a secret PIN: 4 numbers you will remember.') : tx('Type your PIN.');
   $('si-codeLabel').textContent = siCreate ? tx('New PIN') : tx('Your PIN');
-  $('si-newBox').hidden = !siCreate; $('si-forgot').hidden = siCreate;
+  $('si-newBox').hidden = !siCreate; $('si-forgot').hidden = siCreate || Boolean(siInfo.anyPin);
   $('si-go').textContent = siCreate ? tx('Save my PIN') : tx('Sign in');
   for (const f of ['si-code', 'si-code2', 'si-hintIn']) $(f).value = '';
   $('si-error').textContent = ''; $('si-hintText').hidden = true;
@@ -2745,8 +2745,8 @@ async function siDone(r) {
     if (k === '✓') b.className = 'go';
     if (k !== '✓') b.addEventListener('click', () => {
       const f = $(last);
-      if (k === '⌫') f.value = f.value.slice(0, -1); else if (f.value.length < 6) f.value += k;
-      if (last === 'si-code' && siCreate && f.value.length >= 6) { last = 'si-code2'; }
+      if (k === '⌫') f.value = f.value.slice(0, -1); else if (f.value.length < 4) f.value += k;
+      if (last === 'si-code' && siCreate && f.value.length >= 4) { last = 'si-code2'; }
     });
     $('si-pad').append(b);
   });
@@ -2766,7 +2766,7 @@ $('si-pin').addEventListener('submit', async e => {
   e.preventDefault();
   const pin = $('si-code').value.trim();
   $('si-error').textContent = '';
-  if (!/^\d{4,6}$/.test(pin)) { $('si-error').textContent = 'A PIN is 4 to 6 numbers.'; return; }
+  if (!/^\d{4}$/.test(pin)) { $('si-error').textContent = tx('A PIN is 4 numbers.'); return; }
   $('si-go').disabled = true;
   try {
     if (siCreate) {
