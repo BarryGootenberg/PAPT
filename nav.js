@@ -26,6 +26,16 @@ html[dir=rtl] .pnav-back .i{display:inline-block;transform:scaleX(-1)}
 .pnav-list a[aria-current="page"]{color:var(--accent,#2f9bff)}
 .pnav-list a[aria-current="page"]::after{content:"•";margin-inline-start:auto}
 .pnav-list hr{border:0;border-top:1px solid var(--line,#1f4f86);margin:4px 6px}
+.pnav-btn .i img{display:block;width:28px;height:28px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.pnav-theme{width:52px;height:52px;padding:0!important;justify-content:center}
+.pnav-home{min-height:52px;padding:6px 18px 6px 10px}
+.pnav-home,.pnav-theme{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),color-mix(in srgb,var(--panel2,#11284a) 70%,transparent)!important;border-color:color-mix(in srgb,var(--line,#1f4f86) 70%,rgba(255,255,255,.18))!important;box-shadow:0 10px 26px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.1)}
+.pnav-list{min-width:268px;padding:8px;gap:3px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 40%),color-mix(in srgb,var(--panel2,#11284a) 78%,transparent)!important;-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border-color:color-mix(in srgb,var(--line,#1f4f86) 70%,rgba(255,255,255,.14))!important;box-shadow:0 30px 60px -20px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.1)}
+.pnav-list a{padding:8px 12px;font-weight:700;font-size:16px;border:1px solid transparent}
+.pnav-list a .i{width:36px;flex:0 0 36px}
+.pnav-list a .i img{display:block;width:34px;height:34px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.pnav-list a[aria-current="page"]{color:var(--ink,#eaf4ff);background:rgba(255,255,255,.07);border-color:color-mix(in srgb,var(--accent,#2f9bff) 45%,transparent);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent,#2f9bff) 60%,transparent)}
+.pnav-list a[aria-current="page"]::after{content:"›";font-size:20px;opacity:.7}
 body.pnav-pad{padding-top:62px}
 body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
 @media (max-width:600px){.pnav-btn{min-height:42px;padding:8px 13px;font-size:15px}}
@@ -42,17 +52,19 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
     const withTheme = document.body.dataset.navTheme !== 'off';
     // Every main place in the app, one tap from anywhere. The current page is marked.
     const PLACES = [
-      ['./', '🏠', 'nav.go.home', 'Home'], null,
-      ['bossfight.html', '⚔️', 'nav.go.arena', 'Boss Fight'],
-      ['encyclopedia.html', '📚', 'nav.go.ency', 'Encyclopedia'],
-      ['encyclopedia.html#dictionary', '📖', 'nav.go.dict', 'Dictionary'],
-      ['atlas.html', '🌍', 'nav.go.atlas', 'World Atlas'],
-      ['hideout.html', '🛋️', 'nav.go.hideout', 'The Hideout'], null,
-      ['prayers.html', '🙏', 'nav.go.prayers', 'Prayers'],
-      ['barmitzvah.html', '📜', 'nav.go.barmitzvah', 'Bar Mitzvah'],
+      ['./', '🏠', 'nav.go.home', 'Home', 'home'],
+      ['bossfight.html', '⚔️', 'nav.go.arena', 'Boss Fight', 'swords'], null,
+      ['encyclopedia.html', '📚', 'nav.go.ency', 'Encyclopedia', 'navbooks'],
+      ['encyclopedia.html#dictionary', '📖', 'nav.go.dict', 'Dictionary', 'navdict'],
+      ['atlas.html', '🌍', 'nav.go.atlas', 'World Atlas', 'navglobe'],
+      ['hideout.html', '🛋️', 'nav.go.hideout', 'The Hideout', 'sofa'], null,
+      ['prayers.html', '🙏', 'nav.go.prayers', 'Prayers', 'hands'],
+      ['barmitzvah.html', '📜', 'nav.go.barmitzvah', 'Bar Mitzvah', 'navscroll'],
     ];
-    right.innerHTML = (withTheme ? '<button type="button" class="pnav-btn pnav-theme" id="pnavTheme"><span class="i" aria-hidden="true">🎨</span></button>' : '') +
-      '<div class="pnav-menu"><button type="button" class="pnav-btn pnav-home" id="pnavGo" aria-haspopup="true" aria-expanded="false" aria-controls="pnavList"><span class="i" aria-hidden="true">🧭</span><span class="t"></span><span class="pnav-caret" aria-hidden="true">▾</span></button>' +
+    // 3D icons (art/ui2). The emoji is the fallback if an image fails to load.
+    const ic3d = (name, emoji) => '<img src="art/ui2/' + name + '.webp" alt="" width="34" height="34" onerror="this.replaceWith(document.createTextNode(\'' + emoji + '\'))">';
+    right.innerHTML = (withTheme ? '<button type="button" class="pnav-btn pnav-theme" id="pnavTheme"><span class="i" aria-hidden="true">' + ic3d('palette', '🎨') + '</span></button>' : '') +
+      '<div class="pnav-menu"><button type="button" class="pnav-btn pnav-home" id="pnavGo" aria-haspopup="true" aria-expanded="false" aria-controls="pnavList"><span class="i" aria-hidden="true">' + ic3d('compass', '🧭') + '</span><span class="t"></span><span class="pnav-caret" aria-hidden="true">▾</span></button>' +
       '<div class="pnav-list" id="pnavList" role="menu" hidden></div></div>';
     const list = right.querySelector('#pnavList'), go = right.querySelector('#pnavGo');
     const here = () => {
@@ -67,7 +79,7 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
       for (const p of PLACES) {
         if (!p) { list.append(document.createElement('hr')); continue; }
         const a = document.createElement('a'); a.href = p[0]; a.setAttribute('role', 'menuitem');
-        const i = document.createElement('span'); i.className = 'i'; i.setAttribute('aria-hidden', 'true'); i.textContent = p[1];
+        const i = document.createElement('span'); i.className = 'i'; i.setAttribute('aria-hidden', 'true'); i.innerHTML = ic3d(p[4], p[1]);
         a.append(i, document.createTextNode(tr(p[2], p[3])));
         if (p[0] === cur) a.setAttribute('aria-current', 'page');
         a.addEventListener('click', () => close());

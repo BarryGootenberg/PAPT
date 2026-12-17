@@ -710,6 +710,46 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
 .arena .seg button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;padding-inline:4px}
 .arena .boss:hover,.arena .boss:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 18px 36px -18px var(--accent)}
 @media (prefers-reduced-motion:reduce){.start .ic3d img,.hideout-home .hh-ic img{animation:none}}
+/* UI v4 (Dec 17 2026): the Gemini mockups. Colored glass mode cards, gradient Hideout pill, icon footer, big-icon Study Tools tiles. */
+#s-home .start{--mc:#34d399;border:1.5px solid color-mix(in srgb,var(--mc) 70%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--mc) 20%,var(--panel)) 0%,color-mix(in srgb,var(--panel) 88%,transparent) 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 22px -12px var(--mc)}
+#s-home .start.m-stuck{--mc:#f0775a}#s-home .start.m-learn{--mc:#9b7bff}
+#s-home .start:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 30px -8px var(--mc)}
+#s-home .start .ic.ic3d{width:64px;height:64px;flex:0 0 64px}
+#s-home .start .ic3d img{filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+#s-home .hideout-home{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  background:linear-gradient(90deg,#8a3ffc 0%,#5b6bf0 45%,#1fb5ae 100%);box-shadow:0 0 26px -6px rgba(120,90,255,.65),inset 0 1px 0 rgba(255,255,255,.3);color:#fff;text-align:center}
+#s-home .hideout-home:hover{box-shadow:0 0 34px -4px rgba(31,181,174,.7),inset 0 1px 0 rgba(255,255,255,.3);filter:brightness(1.08)}
+#s-home .hideout-home .hh-ic,#s-home .hideout-home .hh-go,#s-home .hideout-home .hh-tx>span{display:none}
+#s-home .hideout-home .hh-tx b{font:800 17px/1.1 var(--hd,var(--display));letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+#s-home .hideout-home .hh-st{flex-direction:row;align-items:center;justify-content:center;gap:8px;min-width:0;font-size:11.5px;font-weight:600;opacity:.9}
+#s-home .hideout-home .hh-st:has(#hideoutSub:empty){display:none}
+#s-home .hideout-home #hideoutSub,#s-home .hideout-home.ready #hideoutSub,#s-home .hideout-home.done #hideoutSub{color:rgba(255,255,255,.88)}
+#s-home .hideout-home .ho-bar{width:70px;height:4px;background:rgba(255,255,255,.25)}
+#s-home .hideout-home .ho-bar>i{background:#fff}
+#s-home .side-foot .ghost{--fc:#34d399;display:inline-flex;align-items:center;gap:8px;border:1.5px solid color-mix(in srgb,var(--fc) 55%,transparent);border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--fc) 14%,var(--panel)),color-mix(in srgb,var(--panel) 85%,transparent));color:var(--ink);font-weight:700}
+#s-home .side-foot .ghost::before{content:"";flex:0 0 22px;width:22px;height:22px;background:var(--fi) center/contain no-repeat}
+#doneBtn{--fi:url(art/ui2/done.webp)}#parentBtn{--fc:#4a8dff;--fi:url(art/ui2/parent.webp)}#themeBtn{--fc:#a46bff;--fi:url(art/ui2/palette.webp)}#signOutBtn{--fc:#f0775a;--fi:url(art/ui2/signout.webp)}
+#s-home .side-foot .ghost:hover{box-shadow:0 0 20px -8px var(--fc);border-color:var(--fc)}
+#s-home .side-foot .ghost[hidden]{display:none}
+#s-home .side-foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#s-home .side-foot .ghost{justify-content:flex-start;min-height:44px;padding:9px 12px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-home .side-foot .legal{grid-column:1/-1}
+.m-study-grid .tool b,.arena .pane[data-pane="study"] .tool b{color:var(--ink)}
+.tool.t-tile,.m-study-grid .tool,.arena .pane[data-pane="study"] .tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 10px 14px;text-align:center;border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),transparent 60%),color-mix(in srgb,var(--panel2,var(--panel)) 90%,transparent);border:1px solid color-mix(in srgb,var(--line) 80%,rgba(255,255,255,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.m-study-grid .tool > span:nth-child(2) > span,.arena .pane[data-pane="study"] .tool > span:nth-child(2) > span,.m-study-grid .tool > span:last-child,.arena .pane[data-pane="study"] .tool > span:last-child{display:none}
+.m-study-grid .tool .ic.ic3d,.arena .pane[data-pane="study"] .tool .ic.ic3d{width:auto;height:auto;flex:none}
+.m-study-grid .tool .ic3d img,.arena .pane[data-pane="study"] .tool .ic3d img{width:92px;height:92px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.m-study-grid .tool b,.arena .pane[data-pane="study"] .tool b{font-size:15px;font-weight:700}
+.m-study-grid .tool:hover .ic3d img,.arena .pane[data-pane="study"] .tool:hover .ic3d img{transform:translateY(-3px) scale(1.05)}
+.m-study-grid .tool:hover,.arena .pane[data-pane="study"] .tool:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 0 24px -10px var(--accent),inset 0 1px 0 rgba(255,255,255,.08)}
+.arena .pane[data-pane="study"]:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+@media (min-width:1280px){.arena .pane[data-pane="study"]:not([hidden]){flex:1;grid-auto-rows:1fr}.arena .pane[data-pane="study"] .tool .ic3d img{width:min(104px,11vh);height:min(104px,11vh)}}
+#s-home .hero h2{background:linear-gradient(180deg,var(--ink) 30%,color-mix(in srgb,#b39dff 75%,var(--ink)) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#s-home .composer #send{background:linear-gradient(135deg,#7c5cff,#5a7dff);color:#fff;border:0;box-shadow:0 6px 20px -8px #7c5cff}
+#s-home .composer #snapBtn{margin-inline-start:auto}
+@media (max-width:999px){#hideoutTool{order:4}#starts{order:4}}
+@media (prefers-reduced-motion:reduce){.m-study-grid .tool .ic3d img,.arena .pane[data-pane="study"] .tool .ic3d img{transition:none}}
 </style>
 </head>
 <body>
@@ -1064,9 +1104,9 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
       <a class="ghost perk-note" href="bossfight.html" id="perkNote" hidden data-tx>🎁 You earned a Boss Fight perk! Claim it in Boss Fight.</a>
     </div>
     <div class="starts" id="starts">
-      <button class="start m-check" type="button" data-start="Check my work! I finished my homework and I'm sending a photo." data-i18n-attr="data-start:home.check.msg"><span class="ic ic3d" aria-hidden="true"><img src="art/ui/check.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="home.check.title">Check My Work</b><span data-i18n="home.check.sub">Homework review and feedback</span></span><span class="chev" aria-hidden="true">›</span></button>
-      <button class="start m-stuck" type="button" data-start="I'm stuck on my homework." data-i18n-attr="data-start:home.stuck.msg"><span class="ic ic3d" aria-hidden="true"><img src="art/ui/stuck.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="home.stuck.title">I'm Stuck</b><span data-i18n="home.stuck.sub">Step-by-step hints, never the answer</span></span><span class="chev" aria-hidden="true">›</span></button>
-      <button class="start m-learn" type="button" data-start="I didn't get something from class. Can you teach it to me?" data-i18n-attr="data-start:home.learn.msg"><span class="ic ic3d" aria-hidden="true"><img src="art/ui/learn.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="home.learn.title">Learn It</b><span data-i18n="home.learn.sub">Explore and master new ideas</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="start m-check" type="button" data-start="Check my work! I finished my homework and I'm sending a photo." data-i18n-attr="data-start:home.check.msg"><span class="ic ic3d" aria-hidden="true"><img src="art/ui2/check.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="home.check.title">Check My Work</b><span data-i18n="home.check.sub">Homework review and feedback</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="start m-stuck" type="button" data-start="I'm stuck on my homework." data-i18n-attr="data-start:home.stuck.msg"><span class="ic ic3d" aria-hidden="true"><img src="art/ui2/stuck.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="home.stuck.title">I'm Stuck</b><span data-i18n="home.stuck.sub">Step-by-step hints, never the answer</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="start m-learn" type="button" data-start="I didn't get something from class. Can you teach it to me?" data-i18n-attr="data-start:home.learn.msg"><span class="ic ic3d" aria-hidden="true"><img src="art/ui2/learn.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="home.learn.title">Learn It</b><span data-i18n="home.learn.sub">Explore and master new ideas</span></span><span class="chev" aria-hidden="true">›</span></button>
     </div>
     <a class="hideout-home" href="hideout.html" id="hideoutTool" aria-labelledby="hideoutTitle">
       <span class="hh-ic" aria-hidden="true"><img src="art/ui/couch.webp" alt="" width="64" height="64"></span>
@@ -1077,12 +1117,12 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
     <section class="m-study" id="mStudy" aria-labelledby="mStudyTitle">
       <h2 id="mStudyTitle"><span aria-hidden="true">🧰</span> <span data-i18n="arena.tab.study">Study Tools</span></h2>
       <div class="m-study-grid">
-      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/books.webp" alt="" width="52" height="52"></span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/globe.webp" alt="" width="52" height="52"></span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/dict.webp" alt="" width="52" height="52"></span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="lingo.html" title="Slang, shorthand, symbols and shortcuts" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/lingo.webp" alt="" width="52" height="52"></span><span><b data-tx>Digital Lingo</b><span data-tx>Slang, shorthand, symbols and shortcuts</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/candle.webp" alt="" width="52" height="52"></span><span><b data-tx>Prayers</b><span data-tx>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/scroll.webp" alt="" width="52" height="52"></span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/books.webp" alt="" width="52" height="52"></span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/globe.webp" alt="" width="52" height="52"></span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/dict.webp" alt="" width="52" height="52"></span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="lingo.html" title="Slang, shorthand, symbols and shortcuts" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/lingo.webp" alt="" width="52" height="52"></span><span><b data-tx>Digital Lingo</b><span data-tx>Slang, shorthand, symbols and shortcuts</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/candle.webp" alt="" width="52" height="52"></span><span><b data-tx>Prayers</b><span data-tx>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/scroll.webp" alt="" width="52" height="52"></span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
       </div>
     </section>
     <div class="quests" id="quests" hidden>
@@ -1091,10 +1131,10 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
       <a class="start" href="bossfight.html?subject=focus"><span class="tx"><b data-i18n="home.weak.title">Weak-spot boss fight</b><span data-i18n="home.weak.sub">Fresh questions made for you</span></span><span class="chev" aria-hidden="true">›</span></a>
     </div>
     <div class="side-foot">
-      <button class="ghost" type="button" id="doneBtn" data-i18n="home.done">📝 Done for today</button>
-      <button class="ghost" type="button" id="parentBtn" data-i18n="home.parent">👪 Parent Center</button>
-      <button class="ghost" type="button" id="themeBtn" data-i18n="home.themeBtn">🎨 Theme</button>
-      <button class="ghost" type="button" id="signOutBtn" data-i18n="home.signOut" hidden>🚪 Sign out</button>
+      <button class="ghost" type="button" id="doneBtn" data-i18n="home.done">Done for today</button>
+      <button class="ghost" type="button" id="parentBtn" data-i18n="home.parent">Parent Center</button>
+      <button class="ghost" type="button" id="themeBtn" data-i18n="home.themeBtn">Theme</button>
+      <button class="ghost" type="button" id="signOutBtn" data-i18n="home.signOut" hidden>Sign out</button>
       <p class="legal">© 2026 Tutr. All rights reserved. Tutr™ and the Tutr logo are trademarks of Tutr.</p>
     </div>
   </aside>
@@ -1167,12 +1207,12 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
     </div>
     </div>
     <div class="pane" data-pane="study" hidden>
-      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/books.webp" alt="" width="52" height="52"></span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/globe.webp" alt="" width="52" height="52"></span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/dict.webp" alt="" width="52" height="52"></span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="lingo.html" title="Slang, shorthand, symbols and shortcuts" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/lingo.webp" alt="" width="52" height="52"></span><span><b data-tx>Digital Lingo</b><span data-tx>Slang, shorthand, symbols and shortcuts</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/candle.webp" alt="" width="52" height="52"></span><span><b data-tx>Prayers</b><span data-tx>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/scroll.webp" alt="" width="52" height="52"></span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/books.webp" alt="" width="52" height="52"></span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/globe.webp" alt="" width="52" height="52"></span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/dict.webp" alt="" width="52" height="52"></span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="lingo.html" title="Slang, shorthand, symbols and shortcuts" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/lingo.webp" alt="" width="52" height="52"></span><span><b data-tx>Digital Lingo</b><span data-tx>Slang, shorthand, symbols and shortcuts</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/candle.webp" alt="" width="52" height="52"></span><span><b data-tx>Prayers</b><span data-tx>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/scroll.webp" alt="" width="52" height="52"></span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
     </div>
     <div class="pane" data-pane="quests" hidden>
       <p class="muted" data-tx>Quests come from topics you are still learning. Finish one to hit the Raid Boss.</p>

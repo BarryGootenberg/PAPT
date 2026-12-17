@@ -38,10 +38,10 @@
   'home.weak.title': 'Jefe de puntos débiles',
   'home.weak.sub': 'Preguntas nuevas hechas para ti',
   'home.profile': '🪪 Mi perfil',
-  'home.done': '📝 Listo por hoy',
-  'home.parent': '👪 Centro para padres',
-  'home.themeBtn': '🎨 Tema',
-  'home.signOut': '🚪 Cerrar sesión',
+  'home.done': 'Listo por hoy',
+  'home.parent': 'Centro para padres',
+  'home.themeBtn': 'Tema',
+  'home.signOut': 'Cerrar sesión',
 
   'hero.title': 'El tutor que te conoce.',
   'hero.sub': 'Aprende cómo piensas y te enseña como mejor aprendes. Elige un modo o pregunta lo que sea abajo.',
@@ -81,7 +81,7 @@
   'common.close': 'Cerrar',
   'common.next': 'Siguiente ›',
 
-  'home.signOutParent': '🚪 Cerrar sesión (padre/madre)',
+  'home.signOutParent': 'Cerrar sesión (padre/madre)',
   'rematch.continue': 'Seguir la revancha',
   'rematch.title': '⚔️ Revancha de habilidad',
   'rematch.start': 'Empezar revancha',

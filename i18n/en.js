@@ -42,10 +42,10 @@
   'home.weak.title': 'Weak-spot boss fight',
   'home.weak.sub': 'Fresh questions made for you',
   'home.profile': '🪪 My Profile',
-  'home.done': '📝 Done for today',
-  'home.parent': '👪 Parent Center',
-  'home.themeBtn': '🎨 Theme',
-  'home.signOut': '🚪 Sign out',
+  'home.done': 'Done for today',
+  'home.parent': 'Parent Center',
+  'home.themeBtn': 'Theme',
+  'home.signOut': 'Sign out',
 
   // home: hero + suggestions
   'hero.title': 'The tutor that learns you.',
@@ -89,7 +89,7 @@
   'common.next': 'Next ›',
 
   // rematch
-  'home.signOutParent': '🚪 Sign out (parent)',
+  'home.signOutParent': 'Sign out (parent)',
   'rematch.continue': 'Continue Rematch',
   'rematch.title': '⚔️ Skill Rematch',
   'rematch.start': 'Start Rematch',

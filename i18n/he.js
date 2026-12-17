@@ -39,10 +39,10 @@
   'home.weak.title': 'קרב בוס על נקודות חלשות',
   'home.weak.sub': 'שאלות חדשות שנבנו בשבילך',
   'home.profile': '🪪 הפרופיל שלי',
-  'home.done': '📝 סיימתי להיום',
-  'home.parent': '👪 מרכז ההורים',
-  'home.themeBtn': '🎨 עיצוב',
-  'home.signOut': '🚪 יציאה',
+  'home.done': 'סיימתי להיום',
+  'home.parent': 'מרכז ההורים',
+  'home.themeBtn': 'עיצוב',
+  'home.signOut': 'יציאה',
 
   'hero.title': 'המורה שלומד אותך.',
   'hero.sub': 'הוא לומד איך אתה חושב, ומלמד בדרך שהכי מתאימה לך. בחר מצב או תשאל כל דבר למטה.',
@@ -82,7 +82,7 @@
   'common.close': 'סגירה',
   'common.next': 'הבא ‹',
 
-  'home.signOutParent': '🚪 יציאה (הורה)',
+  'home.signOutParent': 'יציאה (הורה)',
   'rematch.continue': 'ממשיכים בקרב החוזר',
   'rematch.title': '⚔️ קרב חוזר',
   'rematch.start': 'מתחילים קרב חוזר',

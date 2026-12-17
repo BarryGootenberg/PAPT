@@ -23,8 +23,19 @@ ok(home.includes('<h1>Tutr<sup>™</sup></h1>'), 'the connect screen shows Tutr�
 for (const f of readdirSync(new URL('.', root)).filter(f => f.endsWith('.html'))) ok(!/Tutr\s*(®|<sup>®)/.test(read(f)), f + ': no ® next to the Tutr name');
 
 // 3D icons: every one used exists, emoji icons gone from the home modes and Study Tools
-const used = [...new Set([...home.matchAll(/art\/ui\/([a-z]+)\.webp/g)].map(m => m[1]))];
-ok(used.length >= 9 && used.every(n => has('art/ui/' + n + '.webp')), 'every 3D icon the home page uses exists (' + used.join(', ') + ')');
+const used = [...new Set([...home.matchAll(/art\/(ui2?)\/([a-z]+)\.webp/g)].map(m => m[1] + '/' + m[2]))];
+ok(used.length >= 9 && used.every(n => has('art/' + n + '.webp')), 'every 3D icon the home page uses exists (' + used.join(', ') + ')');
+
+// UI v4 (Gemini mockups)
+const nav = read('nav.js');
+for (const n of ['check', 'stuck', 'learn', 'books', 'globe', 'dict', 'lingo', 'candle', 'scroll', 'done', 'parent', 'palette', 'signout', 'compass', 'home', 'swords', 'navbooks', 'navdict', 'navglobe', 'sofa', 'hands', 'navscroll'])
+  ok(has('art/ui2/' + n + '.webp') && read('sw.js').includes("'art/ui2/" + n + ".webp'"), 'mockup icon ' + n + ' exists and is kept offline');
+ok(/src="art\/ui2\/check\.webp"/.test(home) && /src="art\/ui2\/stuck\.webp"/.test(home) && /src="art\/ui2\/learn\.webp"/.test(home), 'home modes use the mockup icons');
+ok(home.includes('UI v4') && /#s-home \.hideout-home\{[^}]*border-radius:999px/.test(home), 'the Hideout is a gradient pill on Home');
+ok(/#doneBtn\{--fi:url\(art\/ui2\/done\.webp\)\}/.test(home) && home.includes('#signOutBtn{--fc:#f0775a;--fi:url(art/ui2/signout.webp)}'), 'footer buttons carry 3D icons');
+for (const l of ['en', 'es', 'he']) ok(!/'home\.(done|parent|themeBtn|signOut|signOutParent)': '(📝|👪|🎨|🚪)/.test(read('i18n/' + l + '.js')), l + ': footer labels have no emoji (the icon comes from CSS)');
+ok(/ic3d\(p\[4\], p\[1\]\)/.test(nav) && nav.includes("ic3d('compass', '🧭')") && nav.includes("ic3d('palette', '🎨')"), 'Go-to menu uses 3D icons with emoji fallback');
+ok(read('card.html').includes('UI v4: colored list chips'), 'profile list chips are colored');
 ok((home.match(/class="ic ic3d"/g) || []).length >= 15, 'modes and Study Tools use 3D icons');
 ok(!/<span class="ic">(📚|🌍|📖|💬|⌨️|🤖|🙏|📜)<\/span>/.test(home), 'no emoji icons left in Study Tools');
 ok(read('theme.css').includes('Space+Grotesk') && read('theme.css').includes('--display:"Space Grotesk"'), 'headings use Space Grotesk on every page');
