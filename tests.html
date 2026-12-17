@@ -41,7 +41,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cal .dow{font:600 11px/1 var(--body);color:var(--muted);text-align:center;padding:4px 0;text-transform:uppercase;letter-spacing:.06em}
 .cal .d{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;border-radius:12px;border:1px solid transparent;background:color-mix(in srgb,var(--panel2) 50%,transparent);font:600 14px/1 var(--body);color:var(--ink);cursor:default}
 .cal .d.out{opacity:.3}
-.cal .d.today{border-color:var(--accent);box-shadow:0 0 14px -6px var(--accent)}
+.cal .d.today{border-color:transparent;box-shadow:none}
+.cal .d.today>span:first-child{display:grid;place-items:center;width:26px;height:26px;margin-top:-3px;border-radius:50%;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2)));color:var(--accent-ink);box-shadow:0 0 12px -3px var(--accent)}
 .cal .d{cursor:pointer}.cal .d.past:not(.has){cursor:default}
 .cal .d.future:not(.has):hover{border-color:var(--glass-line);background:color-mix(in srgb,var(--accent) 12%,var(--panel2))}
 .cal .d.future:not(.has):hover::after{content:"+";position:absolute;bottom:4px;font:700 14px/1 var(--body);color:var(--accent)}
