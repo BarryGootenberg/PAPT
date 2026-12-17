@@ -1,0 +1,177 @@
+{
+  "id": "safety.bike-road",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Ride the Road",
+  "tagline": "Hand signals, driveways, lights at night",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "safety.bike-helmet"
+  ],
+  "hideout_item": {
+    "id": "bike-light",
+    "name": "Bike light"
+  },
+  "card": {
+    "name": "Road Rider",
+    "flavor": "Signal, scan, be seen."
+  },
+  "irl_quest": {
+    "title": "Signal practice",
+    "do": "With a parent, practice all three hand signals on a quiet street."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "signals",
+      "star": 1,
+      "title": "Bike Hand Signals",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Left arm straight out means...",
+          "say": "Left turn.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Left arm straight out:",
+            "options": [
+              "Stopping",
+              "Turning left",
+              "Hi!"
+            ],
+            "answer": "Turning left",
+            "why": "Signal before you turn."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Left arm bent down, palm back, means...",
+          "say": "Stopping or slowing.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Arm bent down:",
+            "options": [
+              "Turning right",
+              "Stopping",
+              "Speeding up"
+            ],
+            "answer": "Stopping",
+            "why": "Right turn: left arm bent up or right arm straight out."
+          }
+        }
+      ]
+    },
+    {
+      "id": "driveways",
+      "star": 2,
+      "title": "Watch for Driveways",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "A car is backing out of a driveway ahead.",
+          "say": "Drivers backing out often can't see bikes. Slow down, make eye contact, be ready to stop.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Car backing out:",
+            "options": [
+              "Speed past behind it",
+              "Slow down, be ready to stop",
+              "Ring the bell and keep going"
+            ],
+            "answer": "Slow down, be ready to stop",
+            "why": "Assume they can't see you."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Ride with traffic or against it?",
+          "say": "With traffic, on the right side, in a straight line.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Ride:",
+            "options": [
+              "Against traffic",
+              "With traffic, on the right",
+              "Weaving"
+            ],
+            "answer": "With traffic, on the right",
+            "why": "Be predictable."
+          }
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "star": 3,
+      "title": "Lights + Reflectors",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Riding at dusk. Bike needs...",
+          "say": "A white front light, a red rear light or reflector, and bright clothes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Bike at dusk needs:",
+            "options": [
+              "Nothing",
+              "Front white light, rear red light",
+              "Sunglasses"
+            ],
+            "answer": "Front white light, rear red light",
+            "why": "Lights make you visible from far."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Best clothes for a night ride?",
+          "say": "Bright or reflective, so headlights bounce off you.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Wear:",
+            "options": [
+              "Dark hoodie",
+              "Camo",
+              "Reflective gear"
+            ],
+            "answer": "Reflective gear",
+            "why": "Shine back at drivers."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NHTSA",
+      "url": "https://www.nhtsa.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "bicycle safety"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "id": "money.credit-score",
+  "branch": "money",
+  "tier": 4,
+  "title": "Credit Score 101",
+  "tagline": "What it measures and how to protect it",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.credit-interest"
+  ],
+  "hideout_item": {
+    "id": "credit-report",
+    "name": "Credit report"
+  },
+  "card": {
+    "name": "Score Keeper",
+    "flavor": "Pay on time. Use little. Check often."
+  },
+  "irl_quest": {
+    "title": "Learn the score",
+    "do": "Ask a parent what helps or hurts a credit score."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "score",
+      "star": 1,
+      "title": "What a Credit Score Is",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Credit scores usually range...",
+          "say": "From 300 to 850. Higher means lenders see you as lower risk.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Range:",
+            "options": [
+              "0 to 100",
+              "300 to 850",
+              "A to F"
+            ],
+            "answer": "300 to 850",
+            "why": "It affects loans, rent and more."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Biggest factor in most scores?",
+          "say": "Payment history: paying on time, every time.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Biggest factor:",
+            "options": [
+              "Your favorite color",
+              "How much you earn",
+              "Paying on time"
+            ],
+            "answer": "Paying on time",
+            "why": "Others: utilization, age, mix, inquiries."
+          }
+        }
+      ]
+    },
+    {
+      "id": "utilization",
+      "star": 2,
+      "title": "Keep Utilization Low",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "$1,000 credit limit. Keep your balance under...",
+          "say": "Under 30%, so under $300. Under 10% is even better.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep balance under:",
+            "options": [
+              "$999",
+              "$1,500",
+              "$300"
+            ],
+            "answer": "$300",
+            "why": "Low use looks responsible."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Maxing out a card hurts because...",
+          "say": "High utilization looks risky to lenders.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Maxing out:",
+            "options": [
+              "Raises your score",
+              "Looks risky",
+              "Doesn't matter"
+            ],
+            "answer": "Looks risky",
+            "why": "Pay down before the statement."
+          }
+        }
+      ]
+    },
+    {
+      "id": "report-freeze",
+      "star": 3,
+      "title": "Free Report + Credit Freeze",
+      "band": "9-12",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Where do you get your free credit reports?",
+          "say": "AnnualCreditReport.com is the official free site.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Official free site:",
+            "options": [
+              "A random ad",
+              "A text link",
+              "AnnualCreditReport.com"
+            ],
+            "answer": "AnnualCreditReport.com",
+            "why": "Check for accounts you didn't open."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "A credit freeze does what?",
+          "say": "Stops new accounts from being opened in your name. Free, and you can lift it any time.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A freeze:",
+            "options": [
+              "Lowers your score",
+              "Costs $500",
+              "Blocks new accounts in your name"
+            ],
+            "answer": "Blocks new accounts in your name",
+            "why": "Great against identity theft."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "credit scores, reports, freezes"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -73,6 +73,51 @@
           }
         }
       ]
+    },
+    {
+      "id": "neighbor-landmarks",
+      "star": 2,
+      "title": "Safe Neighbor + Landmarks",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Locked out, parents not answering. Where do you go?",
+          "say": "A safe neighbor your family picked ahead of time.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Go to:",
+            "options": [
+              "Any house with lights on",
+              "Wander around",
+              "The safe neighbor your family chose"
+            ],
+            "answer": "The safe neighbor your family chose",
+            "why": "Pick one with your parents now."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Calling for help, you need to say where you are.",
+          "say": "Know your street plus the nearest main cross-street and a landmark, like a school or gas station.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best way to describe where you are:",
+            "options": [
+              "Street + nearest cross-street + landmark",
+              "'Near some trees'",
+              "'I don't know'"
+            ],
+            "answer": "Street + nearest cross-street + landmark",
+            "why": "Landmarks help helpers find you."
+          }
+        }
+      ]
     }
   ],
   "sources": [

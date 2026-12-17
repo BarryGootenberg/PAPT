@@ -1,0 +1,132 @@
+{
+  "id": "money.emergency-fund",
+  "branch": "money",
+  "tier": 3,
+  "title": "Emergency Fund",
+  "tagline": "Money for when life happens",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.save-goal"
+  ],
+  "hideout_item": {
+    "id": "safe",
+    "name": "Safe"
+  },
+  "card": {
+    "name": "Rainy Day Ready",
+    "flavor": "Pay yourself first."
+  },
+  "irl_quest": {
+    "title": "Starter fund",
+    "do": "Pick a starter savings goal and how much you'll add each week."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "starter",
+      "star": 1,
+      "title": "Starter Emergency Fund",
+      "band": "9-12",
+      "scene": "jar.svg",
+      "steps": [
+        {
+          "state": [
+            "empty"
+          ],
+          "show": "A common first emergency fund goal?",
+          "say": "$500 to $1,000 covers many surprise costs like a car repair or phone screen.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Starter goal:",
+            "options": [
+              "$500 to $1,000",
+              "$5",
+              "$1 million"
+            ],
+            "answer": "$500 to $1,000",
+            "why": "Start small, build up."
+          }
+        },
+        {
+          "state": [
+            "half"
+          ],
+          "show": "Emergency money should be...",
+          "say": "In a separate savings account you don't touch for wants.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep it:",
+            "options": [
+              "In your wallet",
+              "Spent on sales",
+              "Separate, for emergencies only"
+            ],
+            "answer": "Separate, for emergencies only",
+            "why": "Out of sight, ready to use."
+          }
+        }
+      ]
+    },
+    {
+      "id": "months",
+      "star": 2,
+      "title": "3-6 Months of Expenses",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "As an adult, a full emergency fund covers about...",
+          "say": "3 to 6 months of basic expenses in case of a job loss.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Full fund:",
+            "options": [
+              "One week",
+              "10 years",
+              "3-6 months of expenses"
+            ],
+            "answer": "3-6 months of expenses",
+            "why": "It buys you time."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Sinking funds are...",
+          "say": "Small savings buckets for expected costs, like car repairs, gifts or travel.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Sinking funds:",
+            "options": [
+              "Lost money",
+              "Buckets for expected costs",
+              "A loan"
+            ],
+            "answer": "Buckets for expected costs",
+            "why": "Plan for known surprises."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "emergency savings"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

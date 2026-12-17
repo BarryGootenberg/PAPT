@@ -1,0 +1,132 @@
+{
+  "id": "money.car-costs",
+  "branch": "money",
+  "tier": 4,
+  "title": "Car Money",
+  "tagline": "Loans, loan length, lease vs buy",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.credit-interest"
+  ],
+  "hideout_item": {
+    "id": "car-key",
+    "name": "Car key"
+  },
+  "card": {
+    "name": "Deal Reader",
+    "flavor": "Look at total cost, not monthly."
+  },
+  "irl_quest": {
+    "title": "Car math",
+    "do": "With a parent, look at a car ad and find the price, APR and loan length."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "loan",
+      "star": 1,
+      "title": "Read a Car Loan",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "The most important number on a loan offer?",
+          "say": "Total cost: principal plus all interest. A low monthly payment can hide a huge total.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Most important:",
+            "options": [
+              "The monthly payment only",
+              "Total cost",
+              "The car color"
+            ],
+            "answer": "Total cost",
+            "why": "APR shows the yearly cost of borrowing."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "72-month loan vs 48-month loan, same rate.",
+          "say": "The longer loan has lower monthly payments but more total interest.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Longer loan:",
+            "options": [
+              "Costs less total",
+              "Costs more total interest",
+              "Same total"
+            ],
+            "answer": "Costs more total interest",
+            "why": "Shorter usually costs less overall."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lease-buy",
+      "star": 2,
+      "title": "Lease vs Buy",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Leasing a car means...",
+          "say": "Renting it for a few years, with mileage limits, then giving it back.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Leasing:",
+            "options": [
+              "Renting long-term with mileage limits",
+              "Owning it forever",
+              "Free"
+            ],
+            "answer": "Renting long-term with mileage limits",
+            "why": "You don't own it at the end."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Buying a used reliable car means...",
+          "say": "Higher payments sometimes, but you own it and can keep it for years.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Buying:",
+            "options": [
+              "You give it back",
+              "No costs ever",
+              "You own it"
+            ],
+            "answer": "You own it",
+            "why": "Don't forget insurance and gas."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "auto loans"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

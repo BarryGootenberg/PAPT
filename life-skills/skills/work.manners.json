@@ -1,0 +1,174 @@
+{
+  "id": "work.manners",
+  "branch": "work",
+  "tier": 2,
+  "title": "Manners That Matter",
+  "tagline": "Table manners, being a guest, hosting",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "cloth-napkin",
+    "name": "Cloth napkin"
+  },
+  "card": {
+    "name": "Class Act",
+    "flavor": "Napkin on lap, phone away."
+  },
+  "irl_quest": {
+    "title": "Host night",
+    "do": "Have a friend over and make sure they get a drink, a snack and a say in what you do."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "guest",
+      "star": 1,
+      "title": "Be a Great Guest",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "At a friend's house.",
+          "say": "Greet the adults, follow house rules, help clean up, say thank you when you leave.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the guest moves",
+            "items": [
+              "Follow the house rules",
+              "Say thank you when you leave",
+              "Greet the adults",
+              "Help clean up"
+            ],
+            "answer": [
+              "Greet the adults",
+              "Follow the house rules",
+              "Help clean up",
+              "Say thank you when you leave"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Shoes off at the door?",
+          "say": "If that's their house rule, yes. Watch what others do or ask.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Shoes:",
+            "options": [
+              "Always keep them on",
+              "Put them on the couch",
+              "Follow their house rule"
+            ],
+            "answer": "Follow their house rule",
+            "why": "Their house, their rules."
+          }
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "star": 2,
+      "title": "Nice-Restaurant Manners",
+      "band": "6-8",
+      "scene": "plate.svg",
+      "steps": [
+        {
+          "state": [
+            "set"
+          ],
+          "show": "Fancy table with lots of forks.",
+          "say": "Start with the outside utensil and work in, one per course.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Use forks:",
+            "options": [
+              "Inside out",
+              "Any random one",
+              "Outside in"
+            ],
+            "answer": "Outside in",
+            "why": "Bread plate is on the left."
+          }
+        },
+        {
+          "state": [
+            "fork"
+          ],
+          "show": "Napkin goes...",
+          "say": "On your lap as soon as you sit.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Napkin:",
+            "options": [
+              "On your lap",
+              "Tucked in your collar",
+              "On the floor"
+            ],
+            "answer": "On your lap",
+            "why": "Phone away, chew with your mouth closed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "host",
+      "star": 3,
+      "title": "Host Friends",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Friends arrive. First host move?",
+          "say": "Offer water or a snack and show them where things are.",
+          "interact": {
+            "type": "pick",
+            "prompt": "First:",
+            "options": [
+              "Start gaming alone",
+              "Offer a drink or snack",
+              "Ignore them"
+            ],
+            "answer": "Offer a drink or snack",
+            "why": "Make them comfortable."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "One friend seems left out.",
+          "say": "Ask what they want to do and include them.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Ignore it",
+              "Leave them out",
+              "Include them"
+            ],
+            "answer": "Include them",
+            "why": "Good hosts watch everyone."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

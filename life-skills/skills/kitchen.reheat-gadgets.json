@@ -1,0 +1,130 @@
+{
+  "id": "kitchen.reheat-gadgets",
+  "branch": "kitchen",
+  "tier": 3,
+  "title": "Reheat + Gadgets",
+  "tagline": "Crispy pizza, air fryer, slow cooker",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Ask before using the stove or oven."
+  ],
+  "requires": [
+    "kitchen.food-safety"
+  ],
+  "hideout_item": {
+    "id": "air-fryer",
+    "name": "Air fryer"
+  },
+  "card": {
+    "name": "Gadget Chef",
+    "flavor": "Don't crowd the basket."
+  },
+  "irl_quest": {
+    "title": "Leftover glow-up",
+    "do": "Reheat leftover pizza in a skillet or air fryer with a parent nearby."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "pizza",
+      "star": 1,
+      "title": "Crispy Leftover Pizza",
+      "band": "6-8",
+      "scene": "pan.svg",
+      "steps": [
+        {
+          "state": [
+            "cold"
+          ],
+          "show": "Microwave pizza goes soggy. Better way?",
+          "say": "A skillet on medium crisps the bottom. A lid for a minute melts the cheese.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Crispy reheat:",
+            "options": [
+              "Skillet, then a lid",
+              "Microwave longer",
+              "Wrap it in a wet towel"
+            ],
+            "answer": "Skillet, then a lid",
+            "why": "Or an air fryer for a few minutes."
+          }
+        },
+        {
+          "state": [
+            "warm-butter"
+          ],
+          "show": "Air fryer basket: how full?",
+          "say": "One layer with space. Crowding blocks the hot air and makes food soggy.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Fill the basket:",
+            "options": [
+              "Packed to the top",
+              "One layer, with space",
+              "Stacked three deep"
+            ],
+            "answer": "One layer, with space",
+            "why": "Shake halfway."
+          }
+        }
+      ]
+    },
+    {
+      "id": "slow-cooker",
+      "star": 2,
+      "title": "Slow Cooker Safety",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Frozen chunks of meat straight into a slow cooker?",
+          "say": "Thaw meat first. Frozen meat stays in the germ-growing temperature range too long.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Slow cooker meat should be:",
+            "options": [
+              "Thawed first",
+              "Frozen solid",
+              "Raw and left on the counter first"
+            ],
+            "answer": "Thawed first",
+            "why": "Thaw it in the fridge."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Where does the slow cooker sit?",
+          "say": "On a clear, flat counter away from the edge, cords and anything that can burn.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Place it:",
+            "options": [
+              "On the stove burner",
+              "On the carpet",
+              "Flat counter, away from the edge"
+            ],
+            "answer": "Flat counter, away from the edge",
+            "why": "It stays hot for hours."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

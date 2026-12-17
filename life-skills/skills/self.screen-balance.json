@@ -1,0 +1,181 @@
+{
+  "id": "self.screen-balance",
+  "branch": "self",
+  "tier": 2,
+  "title": "Screen Balance",
+  "tagline": "Limits, better feeds and beating boredom",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "phone-dock",
+    "name": "Phone dock"
+  },
+  "card": {
+    "name": "Feed Boss",
+    "flavor": "You run the feed."
+  },
+  "irl_quest": {
+    "title": "Feed clean",
+    "do": "Mute or unfollow 3 accounts that make you feel worse."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "boredom",
+      "star": 1,
+      "title": "Bored Without Scrolling",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Bored. Instead of scrolling, try...",
+          "say": "Something with your hands or body: draw, build, shoot hoops, call a friend.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Try:",
+            "options": [
+              "Scroll for 3 hours",
+              "Nap all day",
+              "Draw, build or go outside"
+            ],
+            "answer": "Draw, build or go outside",
+            "why": "Boredom sparks ideas."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Make a bored list.",
+          "say": "Write 5 things you like to do without a screen.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "Bored list",
+            "prompt": "Your bored list (stays on this device)",
+            "fields": [
+              {
+                "id": "one",
+                "label": "Idea 1",
+                "placeholder": "Draw a comic"
+              },
+              {
+                "id": "two",
+                "label": "Idea 2",
+                "placeholder": "Ride my bike"
+              },
+              {
+                "id": "three",
+                "label": "Idea 3",
+                "placeholder": "Build with LEGO"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "star": 2,
+      "title": "Set Your Own Limits",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Best way to stick to a screen limit?",
+          "say": "Use your phone's screen-time timer and phone-free zones like meals and bedtime.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Stick to a limit with:",
+            "options": [
+              "Willpower alone at 1 AM",
+              "No plan",
+              "A timer and phone-free zones"
+            ],
+            "answer": "A timer and phone-free zones",
+            "why": "Make it automatic."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Scrolling for an hour and feel worse.",
+          "say": "Notice it, put it down, do something real for 10 minutes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Feel worse after scrolling?",
+            "options": [
+              "Put it down, do something else",
+              "Scroll faster",
+              "Buy something"
+            ],
+            "answer": "Put it down, do something else",
+            "why": "Your mood is the signal."
+          }
+        }
+      ]
+    },
+    {
+      "id": "feed",
+      "star": 3,
+      "title": "Clean Up Your Feed",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "An account always makes you feel bad about yourself.",
+          "say": "Mute or unfollow it. You choose what's in your feed.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Mute or unfollow",
+              "Keep watching more",
+              "Compare harder"
+            ],
+            "answer": "Mute or unfollow",
+            "why": "Your feed, your rules."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Photos online usually show...",
+          "say": "Highlights, filters and edits, not real everyday life.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Online photos usually show:",
+            "options": [
+              "Everyday real life",
+              "The full story",
+              "Edited highlights"
+            ],
+            "answer": "Edited highlights",
+            "why": "Don't compare your inside to their outside."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "safety.fire-pro",
+  "branch": "safety",
+  "tier": 3,
+  "title": "Fire Pro",
+  "tagline": "Alarms, extinguishers and a second-floor plan",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Get out first. Only fight tiny fires.",
+    "Practice escape ladders with a parent."
+  ],
+  "requires": [
+    "safety.fire-escape"
+  ],
+  "hideout_item": {
+    "id": "fire-extinguisher",
+    "name": "Fire extinguisher"
+  },
+  "card": {
+    "name": "Fire Pro",
+    "flavor": "Pull, Aim, Squeeze, Sweep."
+  },
+  "irl_quest": {
+    "title": "Extinguisher hunt",
+    "do": "With a parent, find every fire extinguisher at home and check its gauge."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "co-alarm",
+      "star": 1,
+      "title": "CO Alarm vs Smoke Alarm",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Carbon monoxide (CO) is dangerous because...",
+          "say": "You can't see or smell it. Only a CO alarm can warn you.",
+          "interact": {
+            "type": "pick",
+            "prompt": "CO is dangerous because:",
+            "options": [
+              "It smells like smoke",
+              "You can't see or smell it",
+              "It's bright red"
+            ],
+            "answer": "You can't see or smell it",
+            "why": "Know what your CO alarm sounds like."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "CO alarm goes off.",
+          "say": "Get everyone outside to fresh air and call 911.",
+          "interact": {
+            "type": "pick",
+            "prompt": "CO alarm:",
+            "options": [
+              "Open a window and go back to sleep",
+              "Unplug the alarm",
+              "Everyone outside, call 911"
+            ],
+            "answer": "Everyone outside, call 911",
+            "why": "Get out first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pass",
+      "star": 2,
+      "title": "Use an Extinguisher: PASS",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "PASS.",
+          "say": "Pull the pin, aim at the base of the fire, squeeze the handle, sweep side to side.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order PASS",
+            "items": [
+              "Aim at the base",
+              "Sweep side to side",
+              "Pull the pin",
+              "Squeeze the handle"
+            ],
+            "answer": [
+              "Pull the pin",
+              "Aim at the base",
+              "Squeeze the handle",
+              "Sweep side to side"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "When should you NOT fight a fire?",
+          "say": "If it's bigger than a small trash can, spreading, or your way out is blocked. Get out and call 911.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Don't fight it if:",
+            "options": [
+              "It's tiny and contained",
+              "It's spreading or blocks your exit",
+              "An adult says it's small and safe"
+            ],
+            "answer": "It's spreading or blocks your exit",
+            "why": "Your life beats any stuff."
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-floor",
+      "star": 3,
+      "title": "Second-Floor Escape Plan",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Bedroom upstairs. If the stairs are blocked?",
+          "say": "A tested escape ladder at the window, set up and practiced with your parents.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Upstairs backup exit:",
+            "options": [
+              "Jump without a plan",
+              "A practiced escape ladder",
+              "Hide in the closet"
+            ],
+            "answer": "A practiced escape ladder",
+            "why": "Practice it in daylight with a parent."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Where does the family meet outside?",
+          "say": "One meeting spot everyone knows, like the mailbox or a neighbor's tree.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Meet:",
+            "options": [
+              "Back inside",
+              "One set spot outside",
+              "Anywhere"
+            ],
+            "answer": "One set spot outside",
+            "why": "Then call 911 from outside."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. Fire Administration",
+      "url": "https://www.usfa.fema.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "extinguishers, CO alarms, escape plans"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

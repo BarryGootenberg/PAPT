@@ -1,0 +1,176 @@
+{
+  "id": "work.network",
+  "branch": "work",
+  "tier": 4,
+  "title": "Network + Explore Careers",
+  "tagline": "Profiles, networking, informational interviews",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.pro-email"
+  ],
+  "hideout_item": {
+    "id": "network-map",
+    "name": "Network map"
+  },
+  "card": {
+    "name": "Connector",
+    "flavor": "Ask about them first."
+  },
+  "irl_quest": {
+    "title": "Career chat",
+    "do": "Ask one adult you know about their job: what they do, what they like, how they got there."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "ask-people",
+      "star": 1,
+      "title": "Network by Asking",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Networking really means...",
+          "say": "Getting to know people by asking about their work and staying in touch.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Networking:",
+            "options": [
+              "Begging for jobs",
+              "Handing out flyers",
+              "Asking people about their work"
+            ],
+            "answer": "Asking people about their work",
+            "why": "Curiosity is the key."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Best opening question?",
+          "say": "'What do you like most about your job?'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Open with:",
+            "options": [
+              "'Can you get me hired?'",
+              "'What do you like most about your job?'",
+              "'How much do you make?'"
+            ],
+            "answer": "'What do you like most about your job?'",
+            "why": "Interest first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "info-interview",
+      "star": 2,
+      "title": "Informational Interview",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "15-minute career chat.",
+          "say": "Ask politely, prepare questions, keep to the time, send a thank-you.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the steps",
+            "items": [
+              "Prepare 3-4 questions",
+              "Send a thank-you",
+              "Ask politely for 15 minutes",
+              "Keep to the time"
+            ],
+            "answer": [
+              "Ask politely for 15 minutes",
+              "Prepare 3-4 questions",
+              "Keep to the time",
+              "Send a thank-you"
+            ]
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Good informational interview question?",
+          "say": "'What does a normal day look like in your job?'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Ask:",
+            "options": [
+              "'What does a normal day look like?'",
+              "'Give me a job.'",
+              "Nothing"
+            ],
+            "answer": "'What does a normal day look like?'",
+            "why": "Learn, don't sell."
+          }
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "star": 3,
+      "title": "Clean Profile or Portfolio",
+      "band": "9-12",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "When ready, a professional profile should have...",
+          "say": "A clear photo, a short summary, and your activities and skills.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Include:",
+            "options": [
+              "Clear photo, summary, skills",
+              "Party pics",
+              "Nothing"
+            ],
+            "answer": "Clear photo, summary, skills",
+            "why": "Only with parent okay for teens."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "A portfolio is great for...",
+          "say": "Showing real work: art, code, writing, videos.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Portfolios show:",
+            "options": [
+              "Real work samples",
+              "Your grades only",
+              "Memes"
+            ],
+            "answer": "Real work samples",
+            "why": "Show, don't just tell."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

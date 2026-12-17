@@ -1,0 +1,174 @@
+{
+  "id": "work.focus",
+  "branch": "work",
+  "tier": 2,
+  "title": "Focus Mode",
+  "tagline": "Pomodoro, a distraction-free spot, the 5-minute start",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "focus-timer",
+    "name": "Focus timer"
+  },
+  "card": {
+    "name": "Deep Focus",
+    "flavor": "25 on, 5 off."
+  },
+  "irl_quest": {
+    "title": "Pomodoro try",
+    "do": "Do your homework in 25-minute focus blocks with 5-minute breaks tonight."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "spot",
+      "star": 1,
+      "title": "Distraction-Free Spot",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Best homework spot?",
+          "say": "Same place every day, good light, supplies ready, TV off.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best spot:",
+            "options": [
+              "Same quiet spot, TV off",
+              "In bed with the TV on",
+              "A different spot every day"
+            ],
+            "answer": "Same quiet spot, TV off",
+            "why": "Your brain learns 'this is work time.'"
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Set up before starting.",
+          "say": "Clear the desk, grab supplies, water bottle, phone away.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the setup",
+            "items": [
+              "Grab supplies",
+              "Phone away",
+              "Clear the desk",
+              "Water bottle"
+            ],
+            "answer": [
+              "Clear the desk",
+              "Grab supplies",
+              "Water bottle",
+              "Phone away"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pomodoro",
+      "star": 2,
+      "title": "Pomodoro Technique",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "The Pomodoro technique is...",
+          "say": "25 minutes of focus, then a 5-minute break. After 4 rounds, a longer break.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pomodoro:",
+            "options": [
+              "5 min focus, 25 min break",
+              "25 min focus, 5 min break",
+              "3 hours straight"
+            ],
+            "answer": "25 min focus, 5 min break",
+            "why": "Timers make focus a game."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "During the 25 minutes, your phone...",
+          "say": "Stays in another room or face-down on silent.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Phone:",
+            "options": [
+              "Away and silent",
+              "In your hand",
+              "On full volume"
+            ],
+            "answer": "Away and silent",
+            "why": "One notification breaks focus."
+          }
+        }
+      ]
+    },
+    {
+      "id": "5-min",
+      "star": 3,
+      "title": "The 5-Minute Start",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Can't make yourself start. Try...",
+          "say": "Tell yourself you'll do just 5 minutes. Starting is the hardest part.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Try:",
+            "options": [
+              "Just 5 minutes",
+              "Wait for motivation",
+              "Start tomorrow"
+            ],
+            "answer": "Just 5 minutes",
+            "why": "Most people keep going after 5."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Procrastination usually comes from...",
+          "say": "A task feeling too big or unclear. Make the first step tiny.",
+          "interact": {
+            "type": "pick",
+            "prompt": "It often comes from:",
+            "options": [
+              "Being lazy forever",
+              "Nothing",
+              "The task feeling too big"
+            ],
+            "answer": "The task feeling too big",
+            "why": "Shrink the first step."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

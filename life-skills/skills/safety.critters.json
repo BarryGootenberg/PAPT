@@ -1,0 +1,175 @@
+{
+  "id": "safety.critters",
+  "branch": "safety",
+  "tier": 1,
+  "title": "Critters + Plants",
+  "tagline": "Dogs, bees and itchy plants",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "field-guide",
+    "name": "Field guide"
+  },
+  "card": {
+    "name": "Nature Smart",
+    "flavor": "Freeze, back away, don't swat."
+  },
+  "irl_quest": {
+    "title": "Yard walk",
+    "do": "With a parent, check your yard or park for poison ivy and learn what it looks like."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "dog",
+      "star": 1,
+      "title": "Unknown Dog",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "A loose dog runs toward you.",
+          "say": "Stand still like a tree: arms at your sides, look down, stay quiet. Don't run.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Be a tree: still, quiet, look down",
+              "Run away fast",
+              "Stare and yell"
+            ],
+            "answer": "Be a tree: still, quiet, look down",
+            "why": "Running makes dogs chase."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Want to pet someone's dog?",
+          "say": "Ask the owner first, then let the dog sniff your hand.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Before petting:",
+            "options": [
+              "Just grab it",
+              "Ask the owner",
+              "Hug it right away"
+            ],
+            "answer": "Ask the owner",
+            "why": "Every dog is different."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bees",
+      "star": 2,
+      "title": "Bee or Wasp Nearby",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "A wasp buzzes around you.",
+          "say": "Stay calm and walk away slowly. Swatting makes stings more likely.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Calm, walk away slowly",
+              "Swat it hard",
+              "Scream and flail"
+            ],
+            "answer": "Calm, walk away slowly",
+            "why": "Calm beats swatting."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Stung and your face swells or it's hard to breathe?",
+          "say": "Get an adult and call 911 right away. That can be an allergic reaction.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Swelling or trouble breathing:",
+            "options": [
+              "Adult + 911 now",
+              "Wait it out",
+              "Hide it"
+            ],
+            "answer": "Adult + 911 now",
+            "why": "Allergic reactions need fast help."
+          }
+        }
+      ]
+    },
+    {
+      "id": "poison-ivy",
+      "star": 3,
+      "title": "Leaves of Three",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "'Leaves of three, let it be' warns about...",
+          "say": "Poison ivy, which has leaf clusters of three. Poison oak and sumac also cause itchy rashes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Leaves of three means:",
+            "options": [
+              "Poison ivy: don't touch",
+              "A safe snack",
+              "Four-leaf clover"
+            ],
+            "answer": "Poison ivy: don't touch",
+            "why": "Wash skin soon if you touch it."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Brushed against poison ivy?",
+          "say": "Wash skin and clothes with soap and water soon, and tell an adult.",
+          "interact": {
+            "type": "pick",
+            "prompt": "After touching it:",
+            "options": [
+              "Wash with soap and water",
+              "Scratch it",
+              "Rub it on your face"
+            ],
+            "answer": "Wash with soap and water",
+            "why": "The plant oil spreads."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC",
+      "url": "https://www.cdc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "poisonous plants, insects"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

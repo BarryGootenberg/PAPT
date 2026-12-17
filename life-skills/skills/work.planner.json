@@ -1,0 +1,179 @@
+{
+  "id": "work.planner",
+  "branch": "work",
+  "tier": 2,
+  "title": "Plan Like a Pro",
+  "tagline": "Planner, project chunks, smooth mornings",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "planner",
+    "name": "Planner"
+  },
+  "card": {
+    "name": "Plan Master",
+    "flavor": "Write it down the minute you hear it."
+  },
+  "irl_quest": {
+    "title": "Planner week",
+    "do": "Write every assignment in a planner or calendar for one week."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "planner",
+      "star": 1,
+      "title": "Planner or Calendar",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "When do you write down a homework assignment?",
+          "say": "Right when it's given, before you forget.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Write it down:",
+            "options": [
+              "Right away",
+              "At bedtime",
+              "Never"
+            ],
+            "answer": "Right away",
+            "why": "Your brain is for thinking, not storing."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Test next Friday. Put it in your planner as...",
+          "say": "The test date plus study reminders on the days before.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Add:",
+            "options": [
+              "Just the test day",
+              "Nothing",
+              "The test plus study days before"
+            ],
+            "answer": "The test plus study days before",
+            "why": "Plan the prep, not just the date."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chunks",
+      "star": 2,
+      "title": "Chunk a Big Project",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "4-week project.",
+          "say": "Week 1 research, week 2 outline, week 3 draft, week 4 polish.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the chunks",
+            "items": [
+              "Week 2: Outline",
+              "Week 4: Polish and turn in",
+              "Week 1: Research",
+              "Week 3: Draft"
+            ],
+            "answer": [
+              "Week 1: Research",
+              "Week 2: Outline",
+              "Week 3: Draft",
+              "Week 4: Polish and turn in"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why chunk it?",
+          "say": "Small pieces feel doable and stop the night-before panic.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Chunking:",
+            "options": [
+              "Makes more work",
+              "Is cheating",
+              "Prevents last-minute panic"
+            ],
+            "answer": "Prevents last-minute panic",
+            "why": "Small steps, big results."
+          }
+        }
+      ]
+    },
+    {
+      "id": "morning",
+      "star": 3,
+      "title": "Never-Rushed Mornings",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Best way to avoid a rushed morning?",
+          "say": "Prep the night before: bag packed, clothes out.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Prep:",
+            "options": [
+              "The night before",
+              "Nothing",
+              "At 7:58 AM"
+            ],
+            "answer": "The night before",
+            "why": "Night-you helps morning-you."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Morning routine.",
+          "say": "Wake on the first alarm, get dressed, eat breakfast, grab your ready bag.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the morning",
+            "items": [
+              "Get dressed",
+              "Grab your packed bag",
+              "Up on the first alarm",
+              "Eat breakfast"
+            ],
+            "answer": [
+              "Up on the first alarm",
+              "Get dressed",
+              "Eat breakfast",
+              "Grab your packed bag"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -82,6 +82,56 @@
           }
         }
       ]
+    },
+    {
+      "id": "prep-lunches",
+      "star": 2,
+      "title": "Meal Prep 3 Lunches",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "One cook, three lunches.",
+          "say": "Cook a grain and a protein, chop veggies, then split into three containers.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the prep",
+            "items": [
+              "Cook a protein",
+              "Split into 3 containers and refrigerate",
+              "Cook a big batch of grain",
+              "Chop veggies"
+            ],
+            "answer": [
+              "Cook a big batch of grain",
+              "Cook a protein",
+              "Chop veggies",
+              "Split into 3 containers and refrigerate"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "How long do prepped lunches keep in the fridge?",
+          "say": "About 3 to 4 days. Freeze anything for later in the week.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Prepped lunches keep about:",
+            "options": [
+              "3 weeks",
+              "A whole month",
+              "3 to 4 days"
+            ],
+            "answer": "3 to 4 days",
+            "why": "Freeze extras past day 4."
+          }
+        }
+      ]
     }
   ],
   "sources": [

@@ -1,0 +1,169 @@
+{
+  "id": "money.side-hustle",
+  "branch": "money",
+  "tier": 2,
+  "title": "Earn Your Own Money",
+  "tagline": "Safe side jobs, fair prices, giving back",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "cash-box",
+    "name": "Cash box"
+  },
+  "card": {
+    "name": "Hustler",
+    "flavor": "Show up, do it well, get paid."
+  },
+  "irl_quest": {
+    "title": "First gig",
+    "do": "With a parent's okay, offer one neighbor a small job like dog walking or yard work."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "jobs",
+      "star": 1,
+      "title": "Safe Side Jobs",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Good first side jobs for kids?",
+          "say": "Dog walking, pet sitting, yard work, car washing, tutoring younger kids, with a parent's okay.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Good first job:",
+            "options": [
+              "Meeting strangers from online",
+              "Going alone to unknown houses",
+              "Dog walking for a neighbor"
+            ],
+            "answer": "Dog walking for a neighbor",
+            "why": "Parents know where you are."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Before taking any job, check with...",
+          "say": "A parent, so they know who, where and when.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Check with:",
+            "options": [
+              "Nobody",
+              "A parent",
+              "A random friend"
+            ],
+            "answer": "A parent",
+            "why": "Safety first, money second."
+          }
+        }
+      ]
+    },
+    {
+      "id": "give",
+      "star": 2,
+      "title": "Give on Purpose",
+      "band": "3-5",
+      "scene": "jar.svg",
+      "steps": [
+        {
+          "state": [
+            "half"
+          ],
+          "show": "You earned $20. One smart way to split it?",
+          "say": "Some to spend, some to save, some to give to a cause you care about.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Smart split:",
+            "options": [
+              "Spend it all today",
+              "Hide it forever",
+              "Spend, save and give"
+            ],
+            "answer": "Spend, save and give",
+            "why": "Three jars work great."
+          }
+        },
+        {
+          "state": [
+            "full"
+          ],
+          "show": "Choosing where to donate?",
+          "say": "Pick a cause you care about and check that the group is real.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pick:",
+            "options": [
+              "Whoever texts you first",
+              "Random links",
+              "A real cause you care about"
+            ],
+            "answer": "A real cause you care about",
+            "why": "Check before you give."
+          }
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "star": 3,
+      "title": "Set a Fair Price",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "How do you set a price for mowing a lawn?",
+          "say": "Check what others charge, think about time and supplies, and agree before you start.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Set price by:",
+            "options": [
+              "Charging after, by surprise",
+              "Guessing wildly",
+              "Checking others and agreeing first"
+            ],
+            "answer": "Checking others and agreeing first",
+            "why": "Agree up front."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Customer is unhappy with the job.",
+          "say": "Listen, offer to fix it, and learn for next time.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Argue",
+              "Listen and offer to fix it",
+              "Ghost them"
+            ],
+            "answer": "Listen and offer to fix it",
+            "why": "Good service brings repeat jobs."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

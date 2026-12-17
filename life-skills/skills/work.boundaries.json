@@ -1,0 +1,175 @@
+{
+  "id": "work.boundaries",
+  "branch": "work",
+  "tier": 2,
+  "title": "Stand Your Ground",
+  "tagline": "Boundaries, speaking up, upstander moves",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "shield-badge",
+    "name": "Shield badge"
+  },
+  "card": {
+    "name": "Upstander",
+    "flavor": "Calm voice, clear words."
+  },
+  "irl_quest": {
+    "title": "Practice line",
+    "do": "Practice one calm boundary sentence in the mirror."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "boundary",
+      "star": 1,
+      "title": "Set a Friendly Boundary",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "A friend keeps grabbing your phone.",
+          "say": "Clear and calm: 'Please don't take my phone. Ask first.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Say:",
+            "options": [
+              "Say nothing and stew",
+              "Grab theirs",
+              "'Please don't take my phone. Ask first.'"
+            ],
+            "answer": "'Please don't take my phone. Ask first.'",
+            "why": "Clear beats angry."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "They do it again.",
+          "say": "Repeat it, firmer, and walk away if needed.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Then:",
+            "options": [
+              "Repeat it firmer, walk away if needed",
+              "Give up",
+              "Fight"
+            ],
+            "answer": "Repeat it firmer, walk away if needed",
+            "why": "Boundaries need follow-through."
+          }
+        }
+      ]
+    },
+    {
+      "id": "stand-up",
+      "star": 2,
+      "title": "Stand Up Without Yelling",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Someone cuts in front of you in line.",
+          "say": "Calm and direct: 'Hey, I was next in line.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Say:",
+            "options": [
+              "'Hey, I was next in line.'",
+              "Shove them",
+              "Yell insults"
+            ],
+            "answer": "'Hey, I was next in line.'",
+            "why": "Steady voice works."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Best voice for standing up for yourself?",
+          "say": "Calm, clear, normal volume, standing tall.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Use:",
+            "options": [
+              "Calm, clear voice",
+              "Screaming",
+              "A whisper"
+            ],
+            "answer": "Calm, clear voice",
+            "why": "Confidence isn't loud."
+          }
+        }
+      ]
+    },
+    {
+      "id": "upstander",
+      "star": 3,
+      "title": "Stand Up for Someone Else",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Someone's being teased at lunch.",
+          "say": "Safe options: change the subject, invite them over, or get an adult.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Upstander move:",
+            "options": [
+              "Invite them to sit with you",
+              "Laugh along",
+              "Film it"
+            ],
+            "answer": "Invite them to sit with you",
+            "why": "Small moves matter."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "It looks unsafe to step in.",
+          "say": "Go get an adult right away.",
+          "interact": {
+            "type": "pick",
+            "prompt": "If unsafe:",
+            "options": [
+              "Jump in a fight",
+              "Get an adult",
+              "Walk away and forget it"
+            ],
+            "answer": "Get an adult",
+            "why": "Getting help counts."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "StopBullying.gov",
+      "url": "https://www.stopbullying.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "upstander actions"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

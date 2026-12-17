@@ -1,0 +1,175 @@
+{
+  "id": "money.money-system",
+  "branch": "money",
+  "tier": 3,
+  "title": "Money on Autopilot",
+  "tagline": "Autopay, payment-app scams, organized files",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "file-box",
+    "name": "File box"
+  },
+  "card": {
+    "name": "System Builder",
+    "flavor": "Automate it, check it monthly."
+  },
+  "irl_quest": {
+    "title": "Folder set-up",
+    "do": "Make a folder named by year for receipts and money papers."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "autopay",
+      "star": 1,
+      "title": "Autopay Safely",
+      "band": "9-12",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Autopay helps you...",
+          "say": "Never miss a due date. Just make sure money's in the account first.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Autopay:",
+            "options": [
+              "Means you never check",
+              "Costs extra always",
+              "Prevents missed payments"
+            ],
+            "answer": "Prevents missed payments",
+            "why": "Check your balance before due dates."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Autopay date right before payday?",
+          "say": "Move it to just after payday so you don't overdraw.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Set autopay:",
+            "options": [
+              "Right before payday",
+              "Random days",
+              "Just after payday"
+            ],
+            "answer": "Just after payday",
+            "why": "Timing matters."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2p-scams",
+      "star": 2,
+      "title": "Zelle + Venmo Scams",
+      "band": "9-12",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "A seller online asks you to pay by Zelle before you see the item.",
+          "say": "Payment apps are like cash: once sent, it's hard to get back. Only pay people you know and trust.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pay with these apps:",
+            "options": [
+              "Strangers selling deals",
+              "Only people you know",
+              "Anyone who asks"
+            ],
+            "answer": "Only people you know",
+            "why": "Use protected payment methods for strangers."
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "'Accidentally' sent you $200, please send it back.",
+          "say": "Could be a scam using stolen money. Contact the app's support, not the person.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Contact app support",
+              "Send it back yourself",
+              "Spend it"
+            ],
+            "answer": "Contact app support",
+            "why": "Let the app handle it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "star": 3,
+      "title": "Organize Money Papers",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Best way to name money PDFs?",
+          "say": "Date first: '2026-04 Pay stub.pdf.' They sort in order automatically.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Name files:",
+            "options": [
+              "'scan1.pdf'",
+              "Random emojis",
+              "Date first, then what it is"
+            ],
+            "answer": "Date first, then what it is",
+            "why": "Year folders keep it tidy."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Tax receipts go...",
+          "say": "In a folder for that tax year.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Tax receipts:",
+            "options": [
+              "In the trash",
+              "In that year's folder",
+              "Scattered everywhere"
+            ],
+            "answer": "In that year's folder",
+            "why": "Easy at tax time."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "FTC Consumer Advice",
+      "url": "https://consumer.ftc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "payment app scams"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

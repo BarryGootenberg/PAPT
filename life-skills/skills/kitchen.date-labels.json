@@ -1,0 +1,150 @@
+{
+  "id": "kitchen.date-labels",
+  "branch": "kitchen",
+  "tier": 2,
+  "title": "Is It Still Good?",
+  "tagline": "Best By, Use By and the sniff test, decoded",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "kitchen.food-safety"
+  ],
+  "hideout_item": {
+    "id": "clean-fridge-shelf",
+    "name": "Clean fridge shelf"
+  },
+  "card": {
+    "name": "Date Detective",
+    "flavor": "Best By is quality. Use By is safety."
+  },
+  "irl_quest": {
+    "title": "Fridge check",
+    "do": "With a parent, check dates on 5 things in the fridge and sort them: fine, use soon, toss."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "labels",
+      "star": 1,
+      "title": "Best By vs Use By",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "'Best By' on a cereal box means...",
+          "say": "Best By is about taste and crunch. It's usually still safe for a while after.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best By means:",
+            "options": [
+              "It tastes best before that date",
+              "It's poison after that date",
+              "The store must throw it out"
+            ],
+            "answer": "It tastes best before that date",
+            "why": "Quality, not safety."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "'Use By' on raw chicken means...",
+          "say": "Use By is the one to take seriously on fresh meat and dairy.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Use By on meat means:",
+            "options": [
+              "Use or freeze it by then",
+              "Ignore it",
+              "It tastes better after"
+            ],
+            "answer": "Use or freeze it by then",
+            "why": "Freeze it before the date if you won't cook it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gone-bad",
+      "star": 2,
+      "title": "Spot Food Gone Bad",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Milk smells sour and looks lumpy.",
+          "say": "Sour smell or lumps mean milk has spoiled. Pour it out.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Lumpy sour milk:",
+            "options": [
+              "Stir it and drink",
+              "Heat it up",
+              "Toss it"
+            ],
+            "answer": "Toss it",
+            "why": "Your nose is a good first test."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Fuzzy mold on soft bread or berries.",
+          "say": "Mold on soft foods spreads deeper than you can see. Toss the whole thing.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Mold on soft bread:",
+            "options": [
+              "Cut off the moldy part",
+              "Toast it",
+              "Toss the whole loaf"
+            ],
+            "answer": "Toss the whole loaf",
+            "why": "Soft foods hide mold roots."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Not sure about an egg?",
+          "say": "Put it in a bowl of water. Floating eggs are old. When in doubt, throw it out.",
+          "interact": {
+            "type": "pick",
+            "prompt": "An egg floats in water:",
+            "options": [
+              "It's extra fresh",
+              "It's old: toss it",
+              "It's hard-boiled"
+            ],
+            "answer": "It's old: toss it",
+            "why": "Fresh eggs sink and lie flat."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "USDA FoodSafety.gov",
+      "url": "https://www.foodsafety.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "date labels, spoilage"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

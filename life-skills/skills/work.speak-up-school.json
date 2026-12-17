@@ -1,0 +1,124 @@
+{
+  "id": "work.speak-up-school",
+  "branch": "work",
+  "tier": 2,
+  "title": "Speak Up at School",
+  "tagline": "Ask clear questions and advocate for yourself",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "raised-hand",
+    "name": "Raised hand"
+  },
+  "card": {
+    "name": "Self-Advocate",
+    "flavor": "Ask early, ask clearly."
+  },
+  "irl_quest": {
+    "title": "Ask one",
+    "do": "Ask your teacher one clear question this week about something you're stuck on."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "ask",
+      "star": 1,
+      "title": "Ask a Clear Question",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Stuck on a math problem. Best question?",
+          "say": "Specific: 'I get step 1, but how do you get from step 2 to step 3?'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best question:",
+            "options": [
+              "'I don't get any of it.'",
+              "Say nothing",
+              "'How do you get from step 2 to step 3?'"
+            ],
+            "answer": "'How do you get from step 2 to step 3?'",
+            "why": "Specific questions get specific help."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Afraid it's a dumb question?",
+          "say": "Others probably have the same question. Asking helps everyone.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Truth:",
+            "options": [
+              "Questions are bad",
+              "Teachers hate questions",
+              "Others likely wonder the same thing"
+            ],
+            "answer": "Others likely wonder the same thing",
+            "why": "Ask early."
+          }
+        }
+      ]
+    },
+    {
+      "id": "advocate",
+      "star": 2,
+      "title": "Advocate at Meetings",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Meeting with your counselor about a schedule problem.",
+          "say": "Come with what's wrong, what you've tried, and what you're asking for.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Bring:",
+            "options": [
+              "Nothing",
+              "The problem, what you tried, your ask",
+              "Complaints only"
+            ],
+            "answer": "The problem, what you tried, your ask",
+            "why": "Clear asks get answers."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Teacher-parent meeting. Your role?",
+          "say": "Speak for yourself: what's working, what's hard, what help you need.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Your role:",
+            "options": [
+              "Stay silent",
+              "Blame everyone",
+              "Share what's hard and what help you need"
+            ],
+            "answer": "Share what's hard and what help you need",
+            "why": "You know your learning best."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -80,6 +80,58 @@
           }
         }
       ]
+    },
+    {
+      "id": "backup-contact",
+      "star": 2,
+      "title": "Backup Out-of-Town Contact",
+      "band": "3-5",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Why have a contact who lives out of state?",
+          "say": "After a big storm, local phone lines jam. A far-away relative can pass messages for the family.",
+          "interact": {
+            "type": "pick",
+            "prompt": "An out-of-state contact:",
+            "options": [
+              "Is just for birthdays",
+              "Isn't needed",
+              "Can pass messages when local lines jam"
+            ],
+            "answer": "Can pass messages when local lines jam",
+            "why": "Texts often get through when calls don't."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Memorize a backup number.",
+          "say": "Write it here, then practice it until you know it without looking.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "Backup contact",
+            "prompt": "Backup contact (stays on this device)",
+            "fields": [
+              {
+                "id": "name",
+                "label": "Name",
+                "placeholder": "Aunt / Uncle / Grandparent"
+              },
+              {
+                "id": "phone",
+                "label": "Phone",
+                "placeholder": "(555) 555-0100"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "sources": [

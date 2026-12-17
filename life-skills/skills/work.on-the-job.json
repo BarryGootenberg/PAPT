@@ -1,0 +1,171 @@
+{
+  "id": "work.on-the-job",
+  "branch": "work",
+  "tier": 3,
+  "title": "On the Job",
+  "tagline": "Shift swaps, call-outs, initiative, deadlines",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.first-day"
+  ],
+  "hideout_item": {
+    "id": "name-badge",
+    "name": "Name badge"
+  },
+  "card": {
+    "name": "MVP Employee",
+    "flavor": "Tell early. Step up."
+  },
+  "irl_quest": {
+    "title": "Job talk",
+    "do": "Ask an adult what they wish new employees did more often."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "schedule",
+      "star": 1,
+      "title": "Shift Swaps + Calling Out",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Need a shift off next week.",
+          "say": "Ask your manager early and offer a solution, like a coworker who can swap.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Ask:",
+            "options": [
+              "Just don't show up",
+              "Early, with a swap ready",
+              "Text 5 minutes before"
+            ],
+            "answer": "Early, with a swap ready",
+            "why": "Solutions get yeses."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Sick on a work day.",
+          "say": "Call or message your manager as early as possible, the way your workplace says to.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Sick? Do this:",
+            "options": [
+              "Ghost the shift",
+              "Tell your manager as early as possible",
+              "Tell a coworker only"
+            ],
+            "answer": "Tell your manager as early as possible",
+            "why": "Follow the call-out policy."
+          }
+        }
+      ]
+    },
+    {
+      "id": "initiative",
+      "star": 2,
+      "title": "Show Initiative",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Finished your tasks early.",
+          "say": "Ask your manager, 'What else can I help with?'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Ask what else you can help with",
+              "Scroll your phone",
+              "Hide in the back"
+            ],
+            "answer": "Ask what else you can help with",
+            "why": "Initiative gets noticed."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Boss gives feedback on your work.",
+          "say": "Listen, thank them, apply it. It's about the work, not you.",
+          "interact": {
+            "type": "pick",
+            "prompt": "React:",
+            "options": [
+              "Get defensive",
+              "Quit",
+              "Listen, thank, apply it"
+            ],
+            "answer": "Listen, thank, apply it",
+            "why": "Feedback is how you grow."
+          }
+        }
+      ]
+    },
+    {
+      "id": "deadline",
+      "star": 3,
+      "title": "Running Late on a Deadline",
+      "band": "9-12",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "You're going to miss a deadline.",
+          "say": "Tell your boss early, explain why, and give a new realistic date.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Hope they forget",
+              "Tell early with a new date",
+              "Wait until it's late"
+            ],
+            "answer": "Tell early with a new date",
+            "why": "Early warnings build trust."
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "When should you tell them?",
+          "say": "As soon as you know, not on the due date.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Tell them:",
+            "options": [
+              "After it's due",
+              "Never",
+              "As soon as you know"
+            ],
+            "answer": "As soon as you know",
+            "why": "No surprises."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

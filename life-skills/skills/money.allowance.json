@@ -1,0 +1,91 @@
+{
+  "id": "money.allowance",
+  "branch": "money",
+  "tier": 1,
+  "title": "Track Your Money",
+  "tagline": "Know where every dollar went",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "money-notebook",
+    "name": "Money notebook"
+  },
+  "card": {
+    "name": "Dollar Tracker",
+    "flavor": "Write it down, every time."
+  },
+  "irl_quest": {
+    "title": "Money log",
+    "do": "Track every dollar you get and spend for 2 weeks."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "log",
+      "star": 1,
+      "title": "Money Notebook",
+      "band": "3-5",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Track it.",
+          "say": "Write what came in and what went out. Patterns show up fast.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "Money log",
+            "prompt": "Your money log (stays on this device)",
+            "fields": [
+              {
+                "id": "in",
+                "label": "Money in",
+                "placeholder": "Allowance $10"
+              },
+              {
+                "id": "out",
+                "label": "Money out",
+                "placeholder": "Snack $2"
+              },
+              {
+                "id": "left",
+                "label": "Left over",
+                "placeholder": "$8"
+              }
+            ]
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Why track small spending?",
+          "say": "Small buys add up. $2 a day is about $60 a month.",
+          "interact": {
+            "type": "pick",
+            "prompt": "$2 a day adds up to about:",
+            "options": [
+              "$2 a month",
+              "$60 a month",
+              "$600 a month"
+            ],
+            "answer": "$60 a month",
+            "why": "Little leaks sink ships."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

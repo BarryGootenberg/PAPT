@@ -1,0 +1,174 @@
+{
+  "id": "self.self-talk",
+  "branch": "self",
+  "tier": 2,
+  "title": "Be Your Own Coach",
+  "tagline": "Bounce back from mistakes and bad days",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "trophy-shelf",
+    "name": "Trophy shelf"
+  },
+  "card": {
+    "name": "Comeback Kid",
+    "flavor": "Mistakes mean you're learning."
+  },
+  "irl_quest": {
+    "title": "Win log",
+    "do": "Write down one small win every night for a week."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "self-talk",
+      "star": 1,
+      "title": "Positive Self-Talk",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "You miss a shot. Which thought helps?",
+          "say": "'I'll get the next one. I'm still learning' helps you try again.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Helpful thought:",
+            "options": [
+              "'I'm terrible at everything'",
+              "'I quit'",
+              "'I'm still learning. Next one.'"
+            ],
+            "answer": "'I'm still learning. Next one.'",
+            "why": "Talk to yourself like a friend."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Would you say 'you're so dumb' to a friend who made a mistake?",
+          "say": "No. Talk to yourself the way you'd talk to a friend.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Talk to yourself:",
+            "options": [
+              "Meaner than to anyone",
+              "Not at all",
+              "Like you'd talk to a friend"
+            ],
+            "answer": "Like you'd talk to a friend",
+            "why": "Kind and honest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "small-wins",
+      "star": 2,
+      "title": "Celebrate Small Wins",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "You got a B after a C last time. That's...",
+          "say": "A win. Compare yourself to your old self, not to everyone else.",
+          "interact": {
+            "type": "pick",
+            "prompt": "B after a C is:",
+            "options": [
+              "Not worth noticing",
+              "A real win",
+              "A failure"
+            ],
+            "answer": "A real win",
+            "why": "Progress counts."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Who should you compare yourself to?",
+          "say": "Yesterday's you.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Compare to:",
+            "options": [
+              "The best person online",
+              "Your sibling",
+              "Yesterday's you"
+            ],
+            "answer": "Yesterday's you",
+            "why": "Your own path."
+          }
+        }
+      ]
+    },
+    {
+      "id": "reset",
+      "star": 3,
+      "title": "Reset After a Bad Day",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Bad day? Reset.",
+          "say": "Name what happened, forgive yourself, do one thing that helps, plan one small step for tomorrow.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the reset",
+            "items": [
+              "Forgive yourself",
+              "Plan one small step for tomorrow",
+              "Name what went wrong",
+              "Do one thing that helps you feel better"
+            ],
+            "answer": [
+              "Name what went wrong",
+              "Forgive yourself",
+              "Do one thing that helps you feel better",
+              "Plan one small step for tomorrow"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Tomorrow after a bad day is...",
+          "say": "A fresh start. One bad day doesn't decide who you are.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Tomorrow is:",
+            "options": [
+              "Ruined too",
+              "A fresh start",
+              "Already decided"
+            ],
+            "answer": "A fresh start",
+            "why": "Reset and go."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

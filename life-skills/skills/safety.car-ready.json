@@ -1,0 +1,180 @@
+{
+  "id": "safety.car-ready",
+  "branch": "safety",
+  "tier": 4,
+  "title": "Car Ready",
+  "tagline": "Emergency kit, fender benders, roadside help",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "car-emergency-kit",
+    "name": "Car emergency kit"
+  },
+  "card": {
+    "name": "Road Ready",
+    "flavor": "Safe spot, hazards on, call."
+  },
+  "irl_quest": {
+    "title": "Kit check",
+    "do": "With a parent, check what's in your family car's emergency kit."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "kit",
+      "star": 1,
+      "title": "Car Emergency Kit",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Which belongs in a car emergency kit?",
+          "say": "Water, a blanket, a flashlight, jumper cables, a first-aid kit and a phone charger.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pack:",
+            "options": [
+              "Only snacks",
+              "Water, flashlight, jumper cables",
+              "Nothing"
+            ],
+            "answer": "Water, flashlight, jumper cables",
+            "why": "Check it twice a year."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Florida car kit extra?",
+          "say": "Extra water and sun protection. Cars get dangerously hot.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Florida extra:",
+            "options": [
+              "Snow chains",
+              "Extra water",
+              "Ice scraper"
+            ],
+            "answer": "Extra water",
+            "why": "Heat is the big risk here."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fender-bender",
+      "star": 2,
+      "title": "Minor Fender Bender",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Small crash, nobody hurt.",
+          "say": "Move to a safe spot if you can, hazards on, check for injuries, then call for help.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the steps",
+            "items": [
+              "Hazards on, move to safety if you can",
+              "Photos and swap insurance info",
+              "Check that everyone is okay",
+              "Call 911 if anyone's hurt, or a parent"
+            ],
+            "answer": [
+              "Check that everyone is okay",
+              "Hazards on, move to safety if you can",
+              "Call 911 if anyone's hurt, or a parent",
+              "Photos and swap insurance info"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Busy highway, car won't move. Get out?",
+          "say": "Usually stay buckled inside with hazards on unless there's fire or danger, and call for help.",
+          "interact": {
+            "type": "pick",
+            "prompt": "On a busy highway:",
+            "options": [
+              "Walk along the highway",
+              "Stay buckled with hazards on and call",
+              "Stand behind the car"
+            ],
+            "answer": "Stay buckled with hazards on and call",
+            "why": "Traffic is the danger."
+          }
+        }
+      ]
+    },
+    {
+      "id": "roadside",
+      "star": 3,
+      "title": "Call for Roadside Help",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Flat tire, nobody hurt. Who do you call?",
+          "say": "A parent or a roadside service like AAA. 911 is for injuries or danger.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Call:",
+            "options": [
+              "A parent or roadside service",
+              "Nobody",
+              "911 for a flat with no danger"
+            ],
+            "answer": "A parent or roadside service",
+            "why": "Know your plan before you drive."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "What do they need to know?",
+          "say": "Where you are: road name, direction and nearest exit or mile marker.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Tell them:",
+            "options": [
+              "Road, direction, nearest exit",
+              "'Somewhere on a road'",
+              "Your favorite song"
+            ],
+            "answer": "Road, direction, nearest exit",
+            "why": "Mile markers help."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ready.gov (FEMA)",
+      "url": "https://www.ready.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "car emergency kit"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

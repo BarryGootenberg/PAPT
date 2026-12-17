@@ -1,0 +1,169 @@
+{
+  "id": "self.skin-hair",
+  "branch": "self",
+  "tier": 2,
+  "title": "Skin + Hair Basics",
+  "tagline": "Face, hair and lips that feel good",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "washcloth",
+    "name": "Washcloth"
+  },
+  "card": {
+    "name": "Fresh Face",
+    "flavor": "Gentle wins."
+  },
+  "irl_quest": {
+    "title": "Routine check",
+    "do": "Try a gentle morning and night face wash routine for 5 days."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "face",
+      "star": 1,
+      "title": "Wash Your Face Gently",
+      "band": "3-5",
+      "scene": "sink.svg",
+      "steps": [
+        {
+          "state": [
+            "water"
+          ],
+          "show": "Wash your face with...",
+          "say": "Lukewarm water and a gentle cleanser, then pat dry. Scrubbing hard irritates skin.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Use:",
+            "options": [
+              "Hot water and scrubbing",
+              "Dish soap",
+              "Lukewarm water, gentle cleanser"
+            ],
+            "answer": "Lukewarm water, gentle cleanser",
+            "why": "Pat, don't rub."
+          }
+        },
+        {
+          "state": [
+            "clean-dry"
+          ],
+          "show": "How often?",
+          "say": "Morning and night is plenty, plus after sweating.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Wash your face:",
+            "options": [
+              "Ten times a day",
+              "Once a month",
+              "Morning and night"
+            ],
+            "answer": "Morning and night",
+            "why": "Overwashing dries skin out."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hair",
+      "star": 2,
+      "title": "Wash Hair for Your Type",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Hair gets oily by the next day. Wash it...",
+          "say": "Oily hair may need washing more often. Dry or curly hair often does better with fewer washes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Oily hair:",
+            "options": [
+              "Never needs washing",
+              "May need washing more often",
+              "Needs dish soap"
+            ],
+            "answer": "May need washing more often",
+            "why": "Every head is different."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Where does conditioner go?",
+          "say": "Mostly the middle to the ends, where hair is driest, then rinse.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Conditioner goes:",
+            "options": [
+              "Only on the scalp",
+              "Middle to ends",
+              "On your face"
+            ],
+            "answer": "Middle to ends",
+            "why": "Ends need moisture most."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lips-skin",
+      "star": 3,
+      "title": "Chapped Lips + Dry Skin",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Lips cracked and dry. Lick them?",
+          "say": "Licking dries them more. Use a plain lip balm instead.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Chapped lips:",
+            "options": [
+              "Use lip balm, stop licking",
+              "Lick them often",
+              "Peel the skin"
+            ],
+            "answer": "Use lip balm, stop licking",
+            "why": "Spit evaporates and dries lips."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Dry, itchy skin after showers?",
+          "say": "Short lukewarm showers, then moisturizer on damp skin.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Help dry skin with:",
+            "options": [
+              "Super hot long showers",
+              "Lukewarm showers + moisturizer",
+              "Scratching"
+            ],
+            "answer": "Lukewarm showers + moisturizer",
+            "why": "Lock in moisture right after."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -84,6 +84,96 @@
           }
         }
       ]
+    },
+    {
+      "id": "compound",
+      "star": 2,
+      "title": "Compound Interest: Friend or Foe",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Compound interest means...",
+          "say": "You earn (or owe) interest on past interest too, so it snowballs over time.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Compound interest:",
+            "options": [
+              "Interest that never changes",
+              "Interest on interest, it snowballs",
+              "A bank fee"
+            ],
+            "answer": "Interest on interest, it snowballs",
+            "why": "Saving: helps you. Debt: hurts you."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Fixed rate vs variable rate?",
+          "say": "Fixed stays the same. Variable can go up or down with the market.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A variable rate:",
+            "options": [
+              "Can change over time",
+              "Never changes",
+              "Is always zero"
+            ],
+            "answer": "Can change over time",
+            "why": "Know which you have."
+          }
+        }
+      ]
+    },
+    {
+      "id": "secured",
+      "star": 3,
+      "title": "Secured vs Unsecured Cards",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "A secured credit card...",
+          "say": "Uses a cash deposit as your limit. It's a common way to start building credit.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Secured card:",
+            "options": [
+              "Backed by your own deposit",
+              "Free money",
+              "A debit card"
+            ],
+            "answer": "Backed by your own deposit",
+            "why": "Pay in full each month."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Best habit with any credit card?",
+          "say": "Pay the full statement balance on time every month.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best habit:",
+            "options": [
+              "Pay the full balance on time",
+              "Pay the minimum forever",
+              "Skip months"
+            ],
+            "answer": "Pay the full balance on time",
+            "why": "That avoids interest."
+          }
+        }
+      ]
     }
   ],
   "sources": [

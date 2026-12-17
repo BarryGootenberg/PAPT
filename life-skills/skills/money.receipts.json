@@ -1,0 +1,180 @@
+{
+  "id": "money.receipts",
+  "branch": "money",
+  "tier": 2,
+  "title": "Receipts + Returns",
+  "tagline": "Keep proof, know your rights",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "receipt-folder",
+    "name": "Receipt folder"
+  },
+  "card": {
+    "name": "Return Pro",
+    "flavor": "No receipt, no easy return."
+  },
+  "irl_quest": {
+    "title": "Receipt file",
+    "do": "Start a folder or phone album for receipts from bigger purchases."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "receipts",
+      "star": 1,
+      "title": "Keep Receipts",
+      "band": "6-8",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Which receipts should you keep?",
+          "say": "Bigger purchases and anything with a warranty or return window.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep receipts for:",
+            "options": [
+              "Big buys and warranty items",
+              "Gum",
+              "Nothing"
+            ],
+            "answer": "Big buys and warranty items",
+            "why": "Snap a photo so it never fades."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Store's return window is 30 days. It's day 35.",
+          "say": "Stores can say no after the window. Check the policy before you buy.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Day 35:",
+            "options": [
+              "They must refund",
+              "Double refund",
+              "Store can refuse"
+            ],
+            "answer": "Store can refuse",
+            "why": "Read the policy at checkout."
+          }
+        }
+      ]
+    },
+    {
+      "id": "broken",
+      "star": 2,
+      "title": "It Arrived Broken",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Package arrived broken.",
+          "say": "Take photos, contact the seller quickly, keep packaging, ask for a refund or replacement.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the steps",
+            "items": [
+              "Contact the seller quickly",
+              "Ask for a refund or replacement",
+              "Take photos right away",
+              "Keep the box and packaging"
+            ],
+            "answer": [
+              "Take photos right away",
+              "Contact the seller quickly",
+              "Keep the box and packaging",
+              "Ask for a refund or replacement"
+            ]
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Seller won't help on a card purchase.",
+          "say": "You can dispute the charge with your card company.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Next step:",
+            "options": [
+              "Dispute with the card company",
+              "Give up",
+              "Post angry reviews only"
+            ],
+            "answer": "Dispute with the card company",
+            "why": "Keep your records."
+          }
+        }
+      ]
+    },
+    {
+      "id": "warranty",
+      "star": 3,
+      "title": "Warranty vs Extended Warranty",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "A store pushes a $60 extended warranty on a $100 item.",
+          "say": "Compare the cost to the chance of breakage and what's already covered by the free warranty.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Before buying it:",
+            "options": [
+              "Check what's already covered",
+              "Always buy it",
+              "Never read it"
+            ],
+            "answer": "Check what's already covered",
+            "why": "Many items come with a free warranty."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "A manufacturer warranty usually covers...",
+          "say": "Defects for a set time, not accidents like drops.",
+          "interact": {
+            "type": "pick",
+            "prompt": "It usually covers:",
+            "options": [
+              "Defects, not drops",
+              "Everything forever",
+              "Losing it"
+            ],
+            "answer": "Defects, not drops",
+            "why": "Read the fine print."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "FTC Consumer Advice",
+      "url": "https://consumer.ftc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "returns, warranties, disputes"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

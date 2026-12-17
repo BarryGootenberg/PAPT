@@ -1,0 +1,136 @@
+{
+  "id": "kitchen.potatoes-veg",
+  "branch": "kitchen",
+  "tier": 3,
+  "title": "Roast + Mash",
+  "tagline": "Sheet-pan veggies and creamy mashed potatoes",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Ask before using the stove or oven.",
+    "Use dry oven mitts."
+  ],
+  "requires": [
+    "kitchen.veg-prep"
+  ],
+  "hideout_item": {
+    "id": "sheet-pan",
+    "name": "Sheet pan"
+  },
+  "card": {
+    "name": "Roast Boss",
+    "flavor": "Spread out. Don't crowd."
+  },
+  "irl_quest": {
+    "title": "Side dish",
+    "do": "With a parent, roast one tray of vegetables for dinner."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "sheet-pan",
+      "star": 1,
+      "title": "Sheet-Pan Veggies",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Why spread veggies out on the pan?",
+          "say": "Crowded veggies steam and turn soggy. Space lets them brown and crisp.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Spread veggies so they:",
+            "options": [
+              "Brown instead of steam",
+              "Cook slower",
+              "Fall off"
+            ],
+            "answer": "Brown instead of steam",
+            "why": "Use two pans if needed."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Toss, spread, roast, flip.",
+          "say": "Toss with oil and salt, spread out, roast at around 425°F, and flip halfway.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the roast",
+            "items": [
+              "Spread in one layer",
+              "Flip halfway through",
+              "Toss with oil and salt",
+              "Roast in a hot oven"
+            ],
+            "answer": [
+              "Toss with oil and salt",
+              "Spread in one layer",
+              "Roast in a hot oven",
+              "Flip halfway through"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mash",
+      "star": 2,
+      "title": "Boil + Mash Potatoes",
+      "band": "6-8",
+      "scene": "pot.svg",
+      "steps": [
+        {
+          "state": [
+            "dry"
+          ],
+          "show": "Start potatoes in cold water or boiling?",
+          "say": "Start cubed potatoes in cold salted water so they cook evenly all the way through.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Start potatoes in:",
+            "options": [
+              "Boiling oil",
+              "No water",
+              "Cold salted water"
+            ],
+            "answer": "Cold salted water",
+            "why": "Cold start = even cooking."
+          }
+        },
+        {
+          "state": [
+            "draining"
+          ],
+          "show": "When are they ready to mash?",
+          "say": "When a fork slides in with no push. Drain well, then mash with butter and warm milk.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Ready when:",
+            "options": [
+              "They float",
+              "A fork slides in easily",
+              "They turn brown"
+            ],
+            "answer": "A fork slides in easily",
+            "why": "Drain in a colander in the sink."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

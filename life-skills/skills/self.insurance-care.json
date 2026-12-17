@@ -1,0 +1,126 @@
+{
+  "id": "self.insurance-care",
+  "branch": "self",
+  "tier": 3,
+  "title": "Where to Get Care",
+  "tagline": "Insurance card, urgent care vs ER vs doctor",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "self.doctor-visit"
+  ],
+  "hideout_item": {
+    "id": "insurance-card",
+    "name": "Insurance card"
+  },
+  "card": {
+    "name": "Care Navigator",
+    "flavor": "Life threat? 911. Not urgent? Your doctor."
+  },
+  "irl_quest": {
+    "title": "Card look",
+    "do": "With a parent, look at your family's insurance card and find the member ID."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "card",
+      "star": 1,
+      "title": "Read an Insurance Card",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "The member ID on an insurance card...",
+          "say": "Identifies you to the insurance company. Offices ask for it when you check in.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Member ID:",
+            "options": [
+              "Identifies you to the insurer",
+              "Is your phone number",
+              "Is your school ID"
+            ],
+            "answer": "Identifies you to the insurer",
+            "why": "Keep a photo of the card."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "A copay is...",
+          "say": "A set amount you pay at a visit, like $25, printed on many cards.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A copay:",
+            "options": [
+              "What the doctor pays you",
+              "Free money",
+              "A set amount you pay per visit"
+            ],
+            "answer": "A set amount you pay per visit",
+            "why": "Costs vary by plan."
+          }
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "star": 2,
+      "title": "Urgent Care vs ER vs Doctor",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Chest pain or trouble breathing?",
+          "say": "Call 911 or go to the ER. Those can be life-threatening.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Trouble breathing:",
+            "options": [
+              "Wait a week",
+              "911 or the ER",
+              "Book a checkup next month"
+            ],
+            "answer": "911 or the ER",
+            "why": "Life threats go to the ER."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Ankle sprain on a Saturday, can walk a little.",
+          "say": "Urgent care handles non-life-threatening problems when your doctor is closed.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Saturday sprain:",
+            "options": [
+              "Urgent care",
+              "The ER for sure",
+              "Ignore it"
+            ],
+            "answer": "Urgent care",
+            "why": "Your doctor for checkups and ongoing stuff."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

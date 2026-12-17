@@ -1,0 +1,137 @@
+{
+  "id": "self.small-fixes",
+  "branch": "self",
+  "tier": 2,
+  "title": "Small Body Fixes",
+  "tagline": "Nosebleeds and splinters, handled",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Not sure or it's getting worse? Tell a trusted adult or a doctor."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "tweezers",
+    "name": "Tweezers"
+  },
+  "card": {
+    "name": "Quick Fix",
+    "flavor": "Lean forward, pinch, wait."
+  },
+  "irl_quest": {
+    "title": "First aid shelf",
+    "do": "With a parent, find where the tweezers and bandages are kept at home."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "nosebleed",
+      "star": 1,
+      "title": "Stop a Nosebleed",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Nosebleed! Tilt your head back?",
+          "say": "Lean forward so blood doesn't run down your throat. Pinch the soft part of your nose.",
+          "interact": {
+            "type": "pick",
+            "prompt": "During a nosebleed:",
+            "options": [
+              "Tilt your head way back",
+              "Lean forward, pinch the soft part",
+              "Lie flat"
+            ],
+            "answer": "Lean forward, pinch the soft part",
+            "why": "Forward, not back."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "How long do you pinch?",
+          "say": "About 10 minutes without letting go to peek. Get an adult if it won't stop after 20.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pinch for:",
+            "options": [
+              "5 seconds",
+              "Until bedtime",
+              "About 10 minutes, no peeking"
+            ],
+            "answer": "About 10 minutes, no peeking",
+            "why": "Peeking restarts the bleeding."
+          }
+        }
+      ]
+    },
+    {
+      "id": "splinter",
+      "star": 2,
+      "title": "Remove a Splinter",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Clean, pull, clean.",
+          "say": "Wash hands and the spot, grab the splinter end with clean tweezers, pull the way it went in.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the steps",
+            "items": [
+              "Grab the end with clean tweezers",
+              "Wash again and bandage",
+              "Wash hands and the spot",
+              "Pull out the way it went in"
+            ],
+            "answer": [
+              "Wash hands and the spot",
+              "Grab the end with clean tweezers",
+              "Pull out the way it went in",
+              "Wash again and bandage"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Deep splinter you can't reach?",
+          "say": "Don't dig. Tell an adult. Deep ones may need a doctor.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Deep splinter:",
+            "options": [
+              "Tell an adult",
+              "Dig with a pin",
+              "Ignore it forever"
+            ],
+            "answer": "Tell an adult",
+            "why": "Digging causes infection."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "MedlinePlus (NIH)",
+      "url": "https://medlineplus.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "nosebleeds, splinters"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

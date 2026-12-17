@@ -106,6 +106,51 @@
           }
         }
       ]
+    },
+    {
+      "id": "boats-piers",
+      "star": 3,
+      "title": "Boats, Piers + Jetties",
+      "band": "3-5",
+      "scene": "pool.svg",
+      "steps": [
+        {
+          "state": [
+            "pool-view"
+          ],
+          "show": "Where should swimmers stay at the beach?",
+          "say": "Away from boats, piers and jetties, where currents get strong and boats can't see you.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Swim:",
+            "options": [
+              "Away from piers and boats",
+              "Under the pier",
+              "Next to the jetty rocks"
+            ],
+            "answer": "Away from piers and boats",
+            "why": "Swim near a lifeguard."
+          }
+        },
+        {
+          "state": [
+            "rip-view"
+          ],
+          "show": "Why avoid jetties?",
+          "say": "Strong currents form along them and rocks are slippery and sharp.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Jetties have:",
+            "options": [
+              "Calm safe water",
+              "Lifeguards",
+              "Strong currents and sharp rocks"
+            ],
+            "answer": "Strong currents and sharp rocks",
+            "why": "Stay clear."
+          }
+        }
+      ]
     }
   ],
   "sources": [

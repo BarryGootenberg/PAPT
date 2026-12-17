@@ -1,0 +1,102 @@
+{
+  "id": "work.customer",
+  "branch": "work",
+  "tier": 3,
+  "title": "Handle Upset Customers",
+  "tagline": "Listen, empathize, solve or get help",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "service-bell",
+    "name": "Service bell"
+  },
+  "card": {
+    "name": "Calm Under Fire",
+    "flavor": "Listen first, fix second."
+  },
+  "irl_quest": {
+    "title": "Practice it",
+    "do": "Role-play an upset customer with a parent and use the listen-empathize-solve steps."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "upset",
+      "star": 1,
+      "title": "Calm an Upset Customer",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Upset customer.",
+          "say": "Listen without interrupting, show you understand, offer a fix, or get a manager.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the steps",
+            "items": [
+              "Show you understand",
+              "Get a manager if needed",
+              "Listen without interrupting",
+              "Offer a fix"
+            ],
+            "answer": [
+              "Listen without interrupting",
+              "Show you understand",
+              "Offer a fix",
+              "Get a manager if needed"
+            ]
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Customer is yelling.",
+          "say": "Stay calm, don't yell back: 'I'm sorry this happened. Let's fix it.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Say:",
+            "options": [
+              "'Calm down!'",
+              "Yell back",
+              "'I'm sorry this happened. Let's fix it.'"
+            ],
+            "answer": "'I'm sorry this happened. Let's fix it.'",
+            "why": "Calm spreads."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Customer becomes threatening.",
+          "say": "Step away and get a manager. Your safety comes first.",
+          "interact": {
+            "type": "pick",
+            "prompt": "If threatening:",
+            "options": [
+              "Step away, get a manager",
+              "Argue",
+              "Handle it alone"
+            ],
+            "answer": "Step away, get a manager",
+            "why": "Safety first."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "money.tips-tax",
+  "branch": "money",
+  "tier": 2,
+  "title": "Restaurant Math",
+  "tagline": "Tips, sales tax and splitting the bill",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "receipt",
+    "name": "Receipt"
+  },
+  "card": {
+    "name": "Bill Boss",
+    "flavor": "10%, double it, done."
+  },
+  "irl_quest": {
+    "title": "Tip time",
+    "do": "Next family meal out, calculate a 20% tip in your head before the check comes."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "tip",
+      "star": 1,
+      "title": "Tip in Your Head",
+      "band": "6-8",
+      "scene": "price-tag.svg",
+      "steps": [
+        {
+          "state": [
+            "compare"
+          ],
+          "show": "Bill is $40. A 20% tip is...",
+          "say": "10% is $4 (move the decimal). Double it for 20%: $8.",
+          "interact": {
+            "type": "pick",
+            "prompt": "20% of $40:",
+            "options": [
+              "$4",
+              "$8",
+              "$20"
+            ],
+            "answer": "$8",
+            "why": "10%, then double."
+          }
+        },
+        {
+          "state": [
+            "winner"
+          ],
+          "show": "15% of $40?",
+          "say": "10% is $4, half of that is $2. Add them: $6.",
+          "interact": {
+            "type": "pick",
+            "prompt": "15% of $40:",
+            "options": [
+              "$15",
+              "$6",
+              "$4"
+            ],
+            "answer": "$6",
+            "why": "10% plus half of 10%."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "star": 2,
+      "title": "Sales Tax Before the Register",
+      "band": "6-8",
+      "scene": "price-tag.svg",
+      "steps": [
+        {
+          "state": [
+            "compare"
+          ],
+          "show": "Price tag says $20. With 7% sales tax you pay...",
+          "say": "7% of $20 is $1.40, so $21.40. Tags usually don't include tax.",
+          "interact": {
+            "type": "pick",
+            "prompt": "You pay:",
+            "options": [
+              "$20.00",
+              "$27.00",
+              "$21.40"
+            ],
+            "answer": "$21.40",
+            "why": "Florida's state rate is 6%, plus local taxes."
+          }
+        },
+        {
+          "state": [
+            "winner"
+          ],
+          "show": "You have exactly $20. Can you buy a $20 item?",
+          "say": "Not with tax. Leave room for it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "With exactly $20:",
+            "options": [
+              "Plenty",
+              "Not enough after tax",
+              "You get change"
+            ],
+            "answer": "Not enough after tax",
+            "why": "Always plan for tax."
+          }
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "star": 3,
+      "title": "Split the Bill Fairly",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "You had a $10 burger, friend had a $25 steak. Split evenly?",
+          "say": "Fair is paying for what you ordered, plus your share of tax and tip.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Fair split:",
+            "options": [
+              "Each pays for what they ordered",
+              "Split down the middle always",
+              "Whoever's quietest pays"
+            ],
+            "answer": "Each pays for what they ordered",
+            "why": "Agree before ordering."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Best time to agree on how to split?",
+          "say": "Before ordering, so nobody's surprised.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Agree:",
+            "options": [
+              "Before ordering",
+              "After arguing",
+              "Never"
+            ],
+            "answer": "Before ordering",
+            "why": "Easy talks first."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "work.feedback",
+  "branch": "work",
+  "tier": 3,
+  "title": "Feedback Skills",
+  "tagline": "Give it kindly, take it well, share bad news",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.handle-conflict"
+  ],
+  "hideout_item": {
+    "id": "feedback-form",
+    "name": "Feedback form"
+  },
+  "card": {
+    "name": "Straight Shooter",
+    "flavor": "Kind, specific, helpful."
+  },
+  "irl_quest": {
+    "title": "Feedback swap",
+    "do": "Ask someone for one thing you could do better on a project, and just say thanks."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "give",
+      "star": 1,
+      "title": "Give Constructive Feedback",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Teammate's slides are too wordy.",
+          "say": "Kind and specific: 'The ideas are good. Fewer words per slide would make them pop.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Say:",
+            "options": [
+              "'Great ideas. Fewer words per slide would pop.'",
+              "'Your slides are bad.'",
+              "Say nothing and redo them"
+            ],
+            "answer": "'Great ideas. Fewer words per slide would pop.'",
+            "why": "Good point, then one fix."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Feedback should be about...",
+          "say": "The work, not the person.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Focus on:",
+            "options": [
+              "Their personality",
+              "Their clothes",
+              "The work"
+            ],
+            "answer": "The work",
+            "why": "Work can be fixed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "receive",
+      "star": 2,
+      "title": "Take Criticism Well",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Coach says your form is off. First reaction?",
+          "say": "Listen, say thanks, ask how to fix it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "React by:",
+            "options": [
+              "'Thanks, how should I fix it?'",
+              "Argue",
+              "Quit"
+            ],
+            "answer": "'Thanks, how should I fix it?'",
+            "why": "Feedback is free coaching."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Feedback stings. Why?",
+          "say": "Normal. Take a breath, it's about getting better, not about being bad.",
+          "interact": {
+            "type": "pick",
+            "prompt": "It stings because:",
+            "options": [
+              "You care, and that's normal",
+              "You're terrible",
+              "They hate you"
+            ],
+            "answer": "You care, and that's normal",
+            "why": "Sting fades, skill stays."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bad-news",
+      "star": 3,
+      "title": "Share Bad News Honestly",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "You broke a friend's borrowed controller.",
+          "say": "Tell them fast, honestly, and offer to fix or replace it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Tell them right away and offer to fix it",
+              "Hide it",
+              "Blame the dog"
+            ],
+            "answer": "Tell them right away and offer to fix it",
+            "why": "Honest and early beats discovered."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Bad news formula.",
+          "say": "Say it straight, own your part, offer a fix, listen.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the talk",
+            "items": [
+              "Own your part",
+              "Listen to how they feel",
+              "Say it straight",
+              "Offer a fix"
+            ],
+            "answer": [
+              "Say it straight",
+              "Own your part",
+              "Offer a fix",
+              "Listen to how they feel"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

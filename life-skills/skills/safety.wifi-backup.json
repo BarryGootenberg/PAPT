@@ -1,0 +1,130 @@
+{
+  "id": "safety.wifi-backup",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Wi-Fi + Backups",
+  "tagline": "Public Wi-Fi risks and never losing your files",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "cloud-backup",
+    "name": "Cloud backup"
+  },
+  "card": {
+    "name": "Backup Boss",
+    "flavor": "Two copies, two places."
+  },
+  "irl_quest": {
+    "title": "Backup day",
+    "do": "With a parent, back up your photos and school files to the cloud or a drive."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "public-wifi",
+      "star": 1,
+      "title": "Public Wi-Fi",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Open café Wi-Fi. Log in to a bank account?",
+          "say": "No. Others on open Wi-Fi can sometimes snoop. Save banking for home or cellular data.",
+          "interact": {
+            "type": "pick",
+            "prompt": "On open Wi-Fi:",
+            "options": [
+              "Bank away",
+              "Skip banking and passwords",
+              "Share files with everyone"
+            ],
+            "answer": "Skip banking and passwords",
+            "why": "Use cellular for sensitive stuff."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Two networks: 'CoffeeShop' and 'Free Coffee WiFi!!'",
+          "say": "Ask staff which one is real. Fake hotspots copy real names.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Pick the one with more !!",
+              "Ask staff which is real",
+              "Join both"
+            ],
+            "answer": "Ask staff which is real",
+            "why": "Fakes look friendly."
+          }
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "star": 2,
+      "title": "Back Up Your Stuff",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Best backup plan for photos and school work?",
+          "say": "Two copies in two places, like the cloud plus a drive.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Back up to:",
+            "options": [
+              "Nowhere",
+              "Only the phone",
+              "Cloud plus a drive"
+            ],
+            "answer": "Cloud plus a drive",
+            "why": "Phones break and get lost."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "How often should your phone back up?",
+          "say": "Automatically, at least weekly. Turn on auto-backup.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Back up:",
+            "options": [
+              "Once ever",
+              "Never",
+              "Automatically, at least weekly"
+            ],
+            "answer": "Automatically, at least weekly",
+            "why": "Set it and forget it."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CISA - Secure Our World",
+      "url": "https://www.cisa.gov/secure-our-world",
+      "license": "Public domain (US government work)",
+      "used_for": "public Wi-Fi, backups"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

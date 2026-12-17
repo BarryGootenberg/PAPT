@@ -1,0 +1,130 @@
+{
+  "id": "kitchen.nutrition-label",
+  "branch": "kitchen",
+  "tier": 2,
+  "title": "Read the Label",
+  "tagline": "Serving size, sodium, hidden sugar, allergens",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "label-magnifier",
+    "name": "Label magnifier"
+  },
+  "card": {
+    "name": "Label Reader",
+    "flavor": "Check the serving size first."
+  },
+  "irl_quest": {
+    "title": "Label hunt",
+    "do": "Pick two snacks at home and compare their serving size, sodium and added sugar."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "facts",
+      "star": 1,
+      "title": "Nutrition Facts Basics",
+      "band": "3-5",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "What do you check first on a Nutrition Facts label?",
+          "say": "Serving size. Every other number on the label is for one serving.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Check first:",
+            "options": [
+              "Serving size",
+              "The color of the box",
+              "Calories only"
+            ],
+            "answer": "Serving size",
+            "why": "Eat two servings, double every number."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "5% Daily Value or less means...",
+          "say": "5% or less is low, 20% or more is high. Easy rule for sodium and sugar.",
+          "interact": {
+            "type": "pick",
+            "prompt": "5% DV or less is:",
+            "options": [
+              "High",
+              "Dangerous",
+              "Low"
+            ],
+            "answer": "Low",
+            "why": "5 is low, 20 is high."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sugar-allergens",
+      "star": 2,
+      "title": "Hidden Sugar + Allergens",
+      "band": "6-8",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Which of these is a sugar in disguise?",
+          "say": "Words ending in -ose, plus syrups, are sugars: dextrose, maltose, corn syrup.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A hidden sugar:",
+            "options": [
+              "Salt",
+              "Whole wheat flour",
+              "Dextrose"
+            ],
+            "answer": "Dextrose",
+            "why": "Ingredients are listed most to least."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "A friend has a peanut allergy. Where on the label do you look?",
+          "say": "Check the ingredient list and the 'Contains' line, which names major allergens like peanuts, milk and wheat.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Look for allergens:",
+            "options": [
+              "Ingredients and the 'Contains' line",
+              "Calories",
+              "The price"
+            ],
+            "answer": "Ingredients and the 'Contains' line",
+            "why": "Also watch for 'may contain' warnings."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "FDA - Nutrition Facts Label",
+      "url": "https://www.fda.gov/food/nutrition-facts-label",
+      "license": "Public domain (US government work)",
+      "used_for": "serving size, %DV, allergen labeling"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

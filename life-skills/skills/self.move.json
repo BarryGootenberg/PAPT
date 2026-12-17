@@ -1,0 +1,185 @@
+{
+  "id": "self.move",
+  "branch": "self",
+  "tier": 2,
+  "title": "Move Every Day",
+  "tagline": "Stretch, warm up, quick home workouts",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "workout-mat",
+    "name": "Workout mat"
+  },
+  "card": {
+    "name": "Motion Maker",
+    "flavor": "Ten minutes beats zero."
+  },
+  "irl_quest": {
+    "title": "Ten a day",
+    "do": "Do 10 minutes of movement every day for one week."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "stretch",
+      "star": 1,
+      "title": "Morning Stretch",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "How should a stretch feel?",
+          "say": "A gentle pull, never sharp pain. Breathe and hold about 20 seconds.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A good stretch is:",
+            "options": [
+              "Sharp pain",
+              "A gentle pull",
+              "Bouncing hard"
+            ],
+            "answer": "A gentle pull",
+            "why": "No bouncing."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "5-minute wake-up.",
+          "say": "Reach up, side bends, slow neck rolls, touch toes gently.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order a quick stretch",
+            "items": [
+              "Side bends",
+              "Gentle toe touch",
+              "Reach up tall",
+              "Slow neck rolls"
+            ],
+            "answer": [
+              "Reach up tall",
+              "Side bends",
+              "Slow neck rolls",
+              "Gentle toe touch"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "warm-cool",
+      "star": 2,
+      "title": "Warm Up + Cool Down",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Before a run or game?",
+          "say": "A few minutes of easy movement like jogging or jumping jacks warms muscles up.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Warm up with:",
+            "options": [
+              "Easy jogging or jumping jacks",
+              "Sprinting cold",
+              "Sitting still"
+            ],
+            "answer": "Easy jogging or jumping jacks",
+            "why": "Warm muscles get hurt less."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "After exercise?",
+          "say": "Walk it out and stretch so your heart rate comes down slowly.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Cool down by:",
+            "options": [
+              "Stopping and lying down instantly",
+              "Another sprint",
+              "Walking and stretching"
+            ],
+            "answer": "Walking and stretching",
+            "why": "Ease out of it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "home-workout",
+      "star": 3,
+      "title": "No-Equipment Workout",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Build a 10-minute circuit.",
+          "say": "Squats, push-ups, jumping jacks, plank: 40 seconds each, rest, repeat.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order a simple circuit",
+            "items": [
+              "Push-ups (knees are fine)",
+              "Plank",
+              "Squats",
+              "Jumping jacks"
+            ],
+            "answer": [
+              "Squats",
+              "Push-ups (knees are fine)",
+              "Jumping jacks",
+              "Plank"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Best goal to start a habit?",
+          "say": "Small and daily, like 10 minutes, beats one huge workout a month.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A good starter goal:",
+            "options": [
+              "10 minutes a day",
+              "2 hours once a month",
+              "Nothing until summer"
+            ],
+            "answer": "10 minutes a day",
+            "why": "Habits grow from small starts."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "HHS - Physical Activity Guidelines",
+      "url": "https://health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines",
+      "license": "Public domain (US government work)",
+      "used_for": "daily activity for kids and teens"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

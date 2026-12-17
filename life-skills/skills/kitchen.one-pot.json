@@ -1,0 +1,141 @@
+{
+  "id": "kitchen.one-pot",
+  "branch": "kitchen",
+  "tier": 4,
+  "title": "One-Pot Meals",
+  "tagline": "Chicken soup and a quick stir-fry",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Turn handles in.",
+    "Use a thermometer for chicken."
+  ],
+  "requires": [
+    "kitchen.meat-temp"
+  ],
+  "hideout_item": {
+    "id": "soup-pot",
+    "name": "Soup pot"
+  },
+  "card": {
+    "name": "Head Chef",
+    "flavor": "Prep everything before the heat."
+  },
+  "irl_quest": {
+    "title": "Family dinner",
+    "do": "With a parent, cook soup or a stir-fry for the whole family."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "soup",
+      "star": 1,
+      "title": "Chicken Soup From Scratch",
+      "band": "9-12",
+      "scene": "pot.svg",
+      "steps": [
+        {
+          "state": [
+            "dry"
+          ],
+          "show": "Build the soup.",
+          "say": "Soften veggies, add broth and chicken, simmer until the chicken hits 165°F, season.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the soup",
+            "items": [
+              "Add broth and chicken",
+              "Shred chicken, season, serve",
+              "Soften onion, carrot and celery",
+              "Simmer until chicken reaches 165°F"
+            ],
+            "answer": [
+              "Soften onion, carrot and celery",
+              "Add broth and chicken",
+              "Simmer until chicken reaches 165°F",
+              "Shred chicken, season, serve"
+            ]
+          }
+        },
+        {
+          "state": [
+            "boiling"
+          ],
+          "show": "Simmer means...",
+          "say": "Small gentle bubbles, not a rolling boil. Boiling makes chicken tough.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A simmer is:",
+            "options": [
+              "A wild rolling boil",
+              "No heat",
+              "Small gentle bubbles"
+            ],
+            "answer": "Small gentle bubbles",
+            "why": "Turn it down once it boils."
+          }
+        }
+      ]
+    },
+    {
+      "id": "stir-fry",
+      "star": 2,
+      "title": "Simple Stir-Fry",
+      "band": "9-12",
+      "scene": "pan.svg",
+      "steps": [
+        {
+          "state": [
+            "cold"
+          ],
+          "show": "Why prep everything before turning on the heat?",
+          "say": "Stir-fry cooks in minutes. There's no time to chop once the pan is hot.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Before heating the pan:",
+            "options": [
+              "Start the heat and chop slowly",
+              "Chop and mix everything",
+              "Skip the sauce"
+            ],
+            "answer": "Chop and mix everything",
+            "why": "Chefs call it mise en place."
+          }
+        },
+        {
+          "state": [
+            "warm-butter"
+          ],
+          "show": "Hot pan, fast moves.",
+          "say": "Protein first, then hard veggies, then soft veggies, sauce at the end.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the stir-fry",
+            "items": [
+              "Hard veggies like carrots",
+              "Protein back in with sauce",
+              "Cook the protein, set aside",
+              "Soft veggies like peppers"
+            ],
+            "answer": [
+              "Cook the protein, set aside",
+              "Hard veggies like carrots",
+              "Soft veggies like peppers",
+              "Protein back in with sauce"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

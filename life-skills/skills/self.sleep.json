@@ -1,0 +1,187 @@
+{
+  "id": "self.sleep",
+  "branch": "self",
+  "tier": 2,
+  "title": "Sleep Better",
+  "tagline": "Wind down, wake up, feel good",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "alarm-clock",
+    "name": "Alarm clock"
+  },
+  "card": {
+    "name": "Sleep Champ",
+    "flavor": "Same time, screens off."
+  },
+  "irl_quest": {
+    "title": "Sleep week",
+    "do": "For 5 nights, put screens away 30 minutes before bed and write how you feel each morning."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "wind-down",
+      "star": 1,
+      "title": "Wind-Down Routine",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Best last 30 minutes before bed?",
+          "say": "Calm stuff: shower, read, stretch. Screens and bright light keep your brain awake.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Before bed try:",
+            "options": [
+              "Reading or stretching",
+              "Gaming on your phone",
+              "A big soda"
+            ],
+            "answer": "Reading or stretching",
+            "why": "Screens wake your brain up."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Where does your phone sleep?",
+          "say": "Charging outside your bedroom, or across the room.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Phone at night:",
+            "options": [
+              "Charging away from your bed",
+              "Under your pillow",
+              "In your hand"
+            ],
+            "answer": "Charging away from your bed",
+            "why": "Out of reach, out of mind."
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-alarm",
+      "star": 2,
+      "title": "Wake on the First Alarm",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Snooze button: friend or foe?",
+          "say": "Snoozing breaks sleep into choppy bits that leave you groggier.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Snoozing:",
+            "options": [
+              "Gives you real rest",
+              "Is required",
+              "Usually makes you groggier"
+            ],
+            "answer": "Usually makes you groggier",
+            "why": "Set the real time and get up."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Trick to beat the snooze?",
+          "say": "Put the alarm across the room so you have to get up to turn it off.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Beat snoozing by:",
+            "options": [
+              "Alarm under the pillow",
+              "Five alarms in bed",
+              "Alarm across the room"
+            ],
+            "answer": "Alarm across the room",
+            "why": "Up, light on, water."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sleep-log",
+      "star": 3,
+      "title": "Sleep Log + Schedule Shifts",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Track sleep vs mood for a week.",
+          "say": "Write bedtime, wake time and how you felt. Patterns show up fast.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "Sleep log",
+            "prompt": "Your sleep log (stays on this device)",
+            "fields": [
+              {
+                "id": "bed",
+                "label": "Bedtime",
+                "placeholder": "10:30 PM"
+              },
+              {
+                "id": "wake",
+                "label": "Wake time",
+                "placeholder": "6:45 AM"
+              },
+              {
+                "id": "mood",
+                "label": "Next-day mood",
+                "placeholder": "Focused, tired, cranky..."
+              }
+            ]
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Trip or late night threw off your schedule. Fix?",
+          "say": "Get morning daylight and shift bedtime about 30 minutes a night back to normal.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Reset your clock with:",
+            "options": [
+              "Morning light, small bedtime shifts",
+              "Sleeping until 3 PM",
+              "Energy drinks"
+            ],
+            "answer": "Morning light, small bedtime shifts",
+            "why": "Light resets your body clock."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC",
+      "url": "https://www.cdc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "sleep habits"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

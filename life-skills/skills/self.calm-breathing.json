@@ -1,0 +1,179 @@
+{
+  "id": "self.calm-breathing",
+  "branch": "self",
+  "tier": 1,
+  "title": "Calm Down Fast",
+  "tagline": "Box breathing, grounding, pause before reacting",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "calm-corner-pillow",
+    "name": "Calm corner pillow"
+  },
+  "card": {
+    "name": "Calm Master",
+    "flavor": "Breathe in 4, hold 4, out 4."
+  },
+  "irl_quest": {
+    "title": "Practice run",
+    "do": "Do one round of box breathing tonight before bed."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "box",
+      "star": 1,
+      "title": "Box Breathing",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Breathe in a box.",
+          "say": "In for 4, hold for 4, out for 4, hold for 4. Repeat a few times.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the box",
+            "items": [
+              "Hold for 4",
+              "Hold again for 4",
+              "Breathe in for 4",
+              "Breathe out for 4"
+            ],
+            "answer": [
+              "Breathe in for 4",
+              "Hold for 4",
+              "Breathe out for 4",
+              "Hold again for 4"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "When can you use box breathing?",
+          "say": "Before a test, a game, or any time you feel nervous or mad.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Use it when:",
+            "options": [
+              "Only at the doctor",
+              "Never in public",
+              "You feel nervous or mad"
+            ],
+            "answer": "You feel nervous or mad",
+            "why": "Nobody even notices you doing it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "grounding",
+      "star": 2,
+      "title": "5-4-3-2-1 Grounding",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Use your senses.",
+          "say": "Notice 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the senses",
+            "items": [
+              "4 things you can touch",
+              "2 smells, 1 taste",
+              "5 things you see",
+              "3 things you hear"
+            ],
+            "answer": [
+              "5 things you see",
+              "4 things you can touch",
+              "3 things you hear",
+              "2 smells, 1 taste"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why does grounding help?",
+          "say": "It pulls your attention to right now, which slows racing thoughts.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Grounding works by:",
+            "options": [
+              "Ignoring everything",
+              "Focusing on right now",
+              "Making you sleepy"
+            ],
+            "answer": "Focusing on right now",
+            "why": "Your senses anchor you."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pause",
+      "star": 3,
+      "title": "Pause Before Reacting",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Your brother breaks your project. You're furious. First move?",
+          "say": "Take a 5-minute cool-down before you say or do anything.",
+          "interact": {
+            "type": "pick",
+            "prompt": "First move:",
+            "options": [
+              "Take a cool-down break",
+              "Yell and break his stuff",
+              "Post about it"
+            ],
+            "answer": "Take a cool-down break",
+            "why": "Calm brain, better choices."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "What do you say to leave for a minute?",
+          "say": "Try: 'I'm too mad to talk right now. I'll be back in 5.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Say:",
+            "options": [
+              "Nothing, slam the door",
+              "'I need 5 minutes, then let's talk.'",
+              "'I'm never talking to you'"
+            ],
+            "answer": "'I need 5 minutes, then let's talk.'",
+            "why": "Pausing isn't quitting."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

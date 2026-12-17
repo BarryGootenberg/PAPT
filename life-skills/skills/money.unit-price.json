@@ -65,6 +65,51 @@
           }
         }
       ]
+    },
+    {
+      "id": "cost-per-use",
+      "star": 2,
+      "title": "Cost-Per-Use + Store Brands",
+      "band": "6-8",
+      "scene": "price-tag.svg",
+      "steps": [
+        {
+          "state": [
+            "compare"
+          ],
+          "show": "$80 shoes worn 200 times or $30 shoes worn 20 times?",
+          "say": "Cost per use: $80/200 = $0.40, $30/20 = $1.50. The pricier pair is the better deal.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Better value:",
+            "options": [
+              "$30 shoes worn 20 times",
+              "$80 shoes worn 200 times",
+              "Same value"
+            ],
+            "answer": "$80 shoes worn 200 times",
+            "why": "Divide price by uses."
+          }
+        },
+        {
+          "state": [
+            "winner"
+          ],
+          "show": "Store brand vs name brand cereal, same ingredients.",
+          "say": "Store brands often cost less with nearly the same ingredients. Compare labels.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Store brands:",
+            "options": [
+              "Are always worse",
+              "Often cost less for similar stuff",
+              "Are illegal"
+            ],
+            "answer": "Often cost less for similar stuff",
+            "why": "Check the ingredient list."
+          }
+        }
+      ]
     }
   ],
   "sources": [

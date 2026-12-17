@@ -90,6 +90,96 @@
           }
         }
       ]
+    },
+    {
+      "id": "popups-urls",
+      "star": 2,
+      "title": "Fake Pop-Ups + Look-Alike Links",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "A pop-up says 'Virus found! Call this number now!'",
+          "say": "Real companies don't do that. Close the tab and tell an adult. Never call.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Scary pop-up:",
+            "options": [
+              "Close it, tell an adult",
+              "Call the number",
+              "Pay to fix it"
+            ],
+            "answer": "Close it, tell an adult",
+            "why": "Fake tech support is a scam."
+          }
+        },
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Which link is fake?",
+          "say": "Look for misspellings: 'arnazon' instead of 'amazon' is a trick.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Fake link:",
+            "options": [
+              "arnazon.com/login",
+              "amazon.com",
+              "irs.gov"
+            ],
+            "answer": "arnazon.com/login",
+            "why": "Type addresses yourself."
+          }
+        }
+      ]
+    },
+    {
+      "id": "deepfake",
+      "star": 3,
+      "title": "Fake Voice Calls",
+      "band": "9-12",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "A call sounds like your cousin: 'I'm in trouble, send money, don't tell anyone.'",
+          "say": "Voices can be faked with AI. Hang up and call the person back on their real number.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Send money fast",
+              "Hang up, call them back directly",
+              "Keep it secret"
+            ],
+            "answer": "Hang up, call them back directly",
+            "why": "'Don't tell anyone' is a red flag."
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "Best family defense?",
+          "say": "Agree on a secret family code word for real emergencies.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Family defense:",
+            "options": [
+              "A secret code word",
+              "Answer every unknown call",
+              "Post the code online"
+            ],
+            "answer": "A secret code word",
+            "why": "Scammers won't know it."
+          }
+        }
+      ]
     }
   ],
   "sources": [

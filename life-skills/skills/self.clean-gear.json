@@ -1,0 +1,124 @@
+{
+  "id": "self.clean-gear",
+  "branch": "self",
+  "tier": 1,
+  "title": "Clean Your Gear",
+  "tagline": "Glasses and earbuds, cleaned right",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "lens-cloth",
+    "name": "Lens cloth"
+  },
+  "card": {
+    "name": "Crystal Clear",
+    "flavor": "Microfiber, never your shirt."
+  },
+  "irl_quest": {
+    "title": "Gear clean",
+    "do": "Clean your glasses, sunglasses or earbuds the right way today."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "glasses",
+      "star": 1,
+      "title": "Glasses Without Scratches",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Smudgy glasses. Wipe on your shirt?",
+          "say": "Shirts grind dust into lenses. Rinse, a drop of dish soap, rinse, dry with microfiber.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Clean glasses with:",
+            "options": [
+              "Your T-shirt",
+              "A paper towel",
+              "Water, mild soap, microfiber"
+            ],
+            "answer": "Water, mild soap, microfiber",
+            "why": "Paper towels scratch."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Where do glasses go when off?",
+          "say": "In their case, or folded with lenses facing up.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Store glasses:",
+            "options": [
+              "Lenses down on the table",
+              "In the case",
+              "In your back pocket"
+            ],
+            "answer": "In the case",
+            "why": "Cases save lenses."
+          }
+        }
+      ]
+    },
+    {
+      "id": "earbuds",
+      "star": 2,
+      "title": "Clean Earbuds",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Gunk on earbud mesh. Clean with...",
+          "say": "A dry soft brush or cotton swab. Never run them under water.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Clean earbuds with:",
+            "options": [
+              "Running water",
+              "A sharp pin",
+              "A dry soft brush"
+            ],
+            "answer": "A dry soft brush",
+            "why": "Water ruins electronics."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Share earbuds with friends?",
+          "say": "Better not. Ears share germs. Wipe them if you do.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Sharing earbuds:",
+            "options": [
+              "Totally fine always",
+              "Best avoided",
+              "Required"
+            ],
+            "answer": "Best avoided",
+            "why": "Your ears, your buds."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "kitchen.drinks",
+  "branch": "kitchen",
+  "tier": 3,
+  "title": "Coffee + Tea",
+  "tagline": "Brew a clean pot and the right cup of tea",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Pour hot water slowly, cup on the counter."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "tea-kettle",
+    "name": "Tea kettle"
+  },
+  "card": {
+    "name": "Brew Crew",
+    "flavor": "Right water, right time."
+  },
+  "irl_quest": {
+    "title": "Brew for the house",
+    "do": "With a parent, brew tea or coffee for an adult at home."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "tea",
+      "star": 1,
+      "title": "Steep Tea Right",
+      "band": "9-12",
+      "scene": "pot.svg",
+      "steps": [
+        {
+          "state": [
+            "boiling"
+          ],
+          "show": "Green tea tastes bitter. Likely why?",
+          "say": "Water too hot or steeped too long. Green tea likes water just below boiling for 2 to 3 minutes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Bitter green tea:",
+            "options": [
+              "Water too hot or too long",
+              "Not enough sugar",
+              "The cup is too big"
+            ],
+            "answer": "Water too hot or too long",
+            "why": "Black tea takes hotter water, 3 to 5 minutes."
+          }
+        },
+        {
+          "state": [
+            "boiling"
+          ],
+          "show": "Pouring boiling water from a kettle?",
+          "say": "Pour slowly, cup on the counter, never while holding the cup in your hand.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pour with:",
+            "options": [
+              "The cup in your hand",
+              "Your eyes closed",
+              "The cup on the counter"
+            ],
+            "answer": "The cup on the counter",
+            "why": "Spills burn."
+          }
+        }
+      ]
+    },
+    {
+      "id": "coffee",
+      "star": 2,
+      "title": "Brew Drip Coffee",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Clean pot, good coffee.",
+          "say": "Fresh water, filter, measured grounds, brew, then rinse the pot and toss the grounds.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the brew",
+            "items": [
+              "Add a filter",
+              "Brew, then clean up",
+              "Fill with fresh cold water",
+              "Add measured grounds"
+            ],
+            "answer": [
+              "Fill with fresh cold water",
+              "Add a filter",
+              "Add measured grounds",
+              "Brew, then clean up"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "A common starting amount?",
+          "say": "About 1 to 2 tablespoons of grounds per 6 ounces of water. Adjust to taste.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Start with:",
+            "options": [
+              "A whole bag per cup",
+              "1-2 tbsp per 6 oz water",
+              "1 pinch per pot"
+            ],
+            "answer": "1-2 tbsp per 6 oz water",
+            "why": "Measure, don't guess."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

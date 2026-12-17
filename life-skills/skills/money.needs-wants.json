@@ -66,6 +66,51 @@
           }
         }
       ]
+    },
+    {
+      "id": "wait-rule",
+      "star": 2,
+      "title": "The 24-Hour Rule",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "You see cool sneakers you didn't plan to buy.",
+          "say": "Wait 24 hours, or 72 for bigger stuff. If you still want it, plan for it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Impulse buy? Try:",
+            "options": [
+              "Wait 24 hours first",
+              "Buy it before it's gone",
+              "Buy two"
+            ],
+            "answer": "Wait 24 hours first",
+            "why": "Wanting usually fades."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "'Only 2 left! Sale ends in 10 minutes!' is designed to...",
+          "say": "Rush you so you don't think it through.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Countdown timers:",
+            "options": [
+              "Help you save",
+              "Are always true",
+              "Rush you to buy"
+            ],
+            "answer": "Rush you to buy",
+            "why": "Pressure is a sales trick."
+          }
+        }
+      ]
     }
   ],
   "sources": [

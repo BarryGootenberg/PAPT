@@ -1,0 +1,153 @@
+{
+  "id": "kitchen.produce-care",
+  "branch": "kitchen",
+  "tier": 2,
+  "title": "Fresh Food Lasts Longer",
+  "tagline": "Wash, store and freeze so nothing goes to waste",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "herb-jar",
+    "name": "Herb jar"
+  },
+  "card": {
+    "name": "Waste Warrior",
+    "flavor": "Wash before eating, not before storing."
+  },
+  "irl_quest": {
+    "title": "Save something",
+    "do": "Freeze a ripe banana or store fresh herbs the right way this week."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "wash",
+      "star": 1,
+      "title": "Wash Berries + Greens",
+      "band": "3-5",
+      "scene": "sink.svg",
+      "steps": [
+        {
+          "state": [
+            "water"
+          ],
+          "show": "When do you wash berries?",
+          "say": "Right before eating. Washing early adds moisture that makes them mold faster.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Wash berries:",
+            "options": [
+              "The day you buy them",
+              "Never",
+              "Right before eating"
+            ],
+            "answer": "Right before eating",
+            "why": "Wet berries spoil quickly."
+          }
+        },
+        {
+          "state": [
+            "rinsed"
+          ],
+          "show": "Leafy greens hide sand.",
+          "say": "Swish leaves in a bowl of cold water, lift them out so dirt stays behind, then spin or pat dry.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the wash",
+            "items": [
+              "Swish the leaves",
+              "Spin or pat dry",
+              "Fill a bowl with cold water",
+              "Lift them out, dirt stays"
+            ],
+            "answer": [
+              "Fill a bowl with cold water",
+              "Swish the leaves",
+              "Lift them out, dirt stays",
+              "Spin or pat dry"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "store-freeze",
+      "star": 2,
+      "title": "Store Herbs, Freeze Smart",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Fresh parsley or cilantro: how do you keep it all week?",
+          "say": "Trim the stems and stand them in a jar of water in the fridge, like flowers.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Store soft herbs:",
+            "options": [
+              "Loose in the freezer door",
+              "Stems in a jar of water",
+              "On a sunny windowsill"
+            ],
+            "answer": "Stems in a jar of water",
+            "why": "Water keeps leaves crisp."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Bananas getting spotty. Save them how?",
+          "say": "Peel and freeze them in a bag. Frozen bananas are great for smoothies and baking.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Spotty bananas:",
+            "options": [
+              "Freeze with the peel on",
+              "Throw them out",
+              "Peel and freeze them"
+            ],
+            "answer": "Peel and freeze them",
+            "why": "Peeled first, or they're hard to peel later."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Freezing bread or leftovers: what matters most?",
+          "say": "Squeeze out air and label with the date. Air causes freezer burn.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Freeze food with:",
+            "options": [
+              "The lid off",
+              "Lots of air in the bag",
+              "Air squeezed out and a date label"
+            ],
+            "answer": "Air squeezed out and a date label",
+            "why": "Labels stop mystery bags."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "USDA FoodSafety.gov",
+      "url": "https://www.foodsafety.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "produce washing and storage"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "id": "money.tax-types",
+  "branch": "money",
+  "tier": 4,
+  "title": "Tax Types",
+  "tagline": "Federal vs state, W-2 vs 1099, free filing",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.taxes-basics"
+  ],
+  "hideout_item": {
+    "id": "tax-folder",
+    "name": "Tax folder"
+  },
+  "card": {
+    "name": "Tax Pro",
+    "flavor": "Florida: no state income tax."
+  },
+  "irl_quest": {
+    "title": "Tax talk",
+    "do": "Ask a parent which tax forms come in the mail each year."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "levels",
+      "star": 1,
+      "title": "Federal, State, Local",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Florida state income tax?",
+          "say": "Florida has no state income tax. You still pay federal income tax.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Florida state income tax:",
+            "options": [
+              "10%",
+              "Same as federal",
+              "None"
+            ],
+            "answer": "None",
+            "why": "Sales tax still applies."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Sales tax goes to...",
+          "say": "State and local governments, added at the register.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Sales tax goes to:",
+            "options": [
+              "State and local governments",
+              "The store owner",
+              "Your bank"
+            ],
+            "answer": "State and local governments",
+            "why": "It's separate from income tax."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w2-1099",
+      "star": 2,
+      "title": "W-2 vs 1099 Income",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "A W-2 employee...",
+          "say": "Has taxes taken out of each paycheck by the employer.",
+          "interact": {
+            "type": "pick",
+            "prompt": "W-2 means:",
+            "options": [
+              "Taxes withheld from pay",
+              "No taxes ever",
+              "You're the boss"
+            ],
+            "answer": "Taxes withheld from pay",
+            "why": "You get a W-2 form each year."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Freelance 1099 income has no taxes taken out. A common habit:",
+          "say": "Set aside about 25-30% for taxes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Set aside about:",
+            "options": [
+              "0%",
+              "25-30%",
+              "90%"
+            ],
+            "answer": "25-30%",
+            "why": "Self-employment tax applies too."
+          }
+        }
+      ]
+    },
+    {
+      "id": "forms-free",
+      "star": 3,
+      "title": "Forms + Free Filing",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Form 1099-INT reports...",
+          "say": "Interest you earned, like from a savings account. 1099-NEC reports freelance pay.",
+          "interact": {
+            "type": "pick",
+            "prompt": "1099-INT:",
+            "options": [
+              "Interest earned",
+              "Your grades",
+              "Rent"
+            ],
+            "answer": "Interest earned",
+            "why": "Keep forms in a tax folder."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Simple tax return, low income. Pay to file?",
+          "say": "Many people can file free through IRS Free File. Check IRS.gov.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Filing free:",
+            "options": [
+              "Always costs $200",
+              "Check IRS Free File",
+              "Not allowed"
+            ],
+            "answer": "Check IRS Free File",
+            "why": "Most people take the standard deduction."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "IRS",
+      "url": "https://www.irs.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "W-2 vs 1099, Free File"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

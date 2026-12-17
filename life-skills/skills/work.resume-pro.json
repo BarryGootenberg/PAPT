@@ -1,0 +1,194 @@
+{
+  "id": "work.resume-pro",
+  "branch": "work",
+  "tier": 3,
+  "title": "Resume Level-Up",
+  "tagline": "One page, strong verbs, zero-job experience",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.resume-interview"
+  ],
+  "hideout_item": {
+    "id": "resume-folder",
+    "name": "Resume folder"
+  },
+  "card": {
+    "name": "Resume Pro",
+    "flavor": "Action verb + result."
+  },
+  "irl_quest": {
+    "title": "Resume draft",
+    "do": "Write 3 resume bullets for clubs, sports or volunteering you've done."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "one-page",
+      "star": 1,
+      "title": "One-Page Starter Resume",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Resume sections.",
+          "say": "Contact info, education, experience (clubs, sports, volunteering count), skills.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the sections",
+            "items": [
+              "Education",
+              "Skills",
+              "Name and contact info",
+              "Experience and activities"
+            ],
+            "answer": [
+              "Name and contact info",
+              "Education",
+              "Experience and activities",
+              "Skills"
+            ]
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "No paid jobs yet. What counts as experience?",
+          "say": "Clubs, sports, volunteering, babysitting, school projects.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Counts as experience:",
+            "options": [
+              "Clubs, sports and volunteering",
+              "Nothing",
+              "Video game levels only"
+            ],
+            "answer": "Clubs, sports and volunteering",
+            "why": "Show what you did and learned."
+          }
+        }
+      ]
+    },
+    {
+      "id": "verbs",
+      "star": 2,
+      "title": "Strong Action Verbs",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Which bullet is stronger?",
+          "say": "Start with an action verb and show a result.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Stronger:",
+            "options": [
+              "'Organized a food drive that collected 300 cans'",
+              "'Was in charge of food drive stuff'",
+              "'Did things'"
+            ],
+            "answer": "'Organized a food drive that collected 300 cans'",
+            "why": "Verb + result."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Applying to a pet store. Tailor your bullets to...",
+          "say": "Show skills that job needs: responsibility, animal care, customer help.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Tailor to:",
+            "options": [
+              "Nothing, one resume fits all",
+              "Skills that job needs",
+              "Random hobbies"
+            ],
+            "answer": "Skills that job needs",
+            "why": "Match the job post."
+          }
+        }
+      ]
+    },
+    {
+      "id": "brag-sheet",
+      "star": 3,
+      "title": "Brag Sheet + Folder",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Brag sheet.",
+          "say": "Keep a running list of wins so recommendation letters and resumes are easy.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "Brag sheet",
+            "prompt": "Your brag sheet (stays on this device)",
+            "fields": [
+              {
+                "id": "win",
+                "label": "Win or award",
+                "placeholder": "Honor roll fall 2026"
+              },
+              {
+                "id": "role",
+                "label": "Role or project",
+                "placeholder": "Robotics team captain"
+              },
+              {
+                "id": "impact",
+                "label": "What it showed",
+                "placeholder": "Leadership, teamwork"
+              }
+            ]
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Certificates and awards go...",
+          "say": "In one folder, paper or digital, so you can find them fast.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep them:",
+            "options": [
+              "Scattered",
+              "Thrown out",
+              "In one folder"
+            ],
+            "answer": "In one folder",
+            "why": "You'll need them for applications."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. Department of Labor - Skills to Pay the Bills",
+      "url": "https://www.dol.gov/agencies/odep/program-areas/individuals/youth/transition/soft-skills",
+      "license": "Public domain (US government work)",
+      "used_for": "resume basics"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

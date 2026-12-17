@@ -1,0 +1,85 @@
+{
+  "id": "kitchen.grilled-cheese",
+  "branch": "kitchen",
+  "tier": 2,
+  "title": "Grilled Cheese",
+  "tagline": "Golden outside, melty inside",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Ask before using the stove or oven."
+  ],
+  "requires": [
+    "kitchen.sandwich"
+  ],
+  "hideout_item": {
+    "id": "spatula",
+    "name": "Spatula"
+  },
+  "card": {
+    "name": "Melt Master",
+    "flavor": "Medium-low. Patience wins."
+  },
+  "irl_quest": {
+    "title": "Lunch shift",
+    "do": "Make a grilled cheese for someone at home, with a parent nearby."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "golden",
+      "star": 1,
+      "title": "Golden Grilled Cheese",
+      "band": "6-8",
+      "scene": "pan.svg",
+      "steps": [
+        {
+          "state": [
+            "cold"
+          ],
+          "show": "Where does the butter go?",
+          "say": "Butter the outside of the bread so it turns golden and crisp in the pan.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Butter goes on:",
+            "options": [
+              "The outside of the bread",
+              "Inside with the cheese",
+              "In a cup on the side"
+            ],
+            "answer": "The outside of the bread",
+            "why": "Outside = golden crust."
+          }
+        },
+        {
+          "state": [
+            "warm-butter"
+          ],
+          "show": "Bread browning but the cheese isn't melting?",
+          "say": "The heat's too high. Medium-low and a lid help the cheese melt before the bread burns.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Fix:",
+            "options": [
+              "Turn heat to max",
+              "Lower heat, add a lid",
+              "Flip every 2 seconds"
+            ],
+            "answer": "Lower heat, add a lid",
+            "why": "Low and slow melts the middle."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

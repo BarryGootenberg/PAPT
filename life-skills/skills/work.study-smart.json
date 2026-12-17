@@ -1,0 +1,171 @@
+{
+  "id": "work.study-smart",
+  "branch": "work",
+  "tier": 3,
+  "title": "Study Smarter",
+  "tagline": "Better notes, self-quizzing, energy balance",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.focus"
+  ],
+  "hideout_item": {
+    "id": "flashcards",
+    "name": "Flashcards"
+  },
+  "card": {
+    "name": "Brain Builder",
+    "flavor": "Quiz yourself. Don't just reread."
+  },
+  "irl_quest": {
+    "title": "Flashcard test",
+    "do": "Make 10 flashcards for your next test and quiz yourself twice."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "notes",
+      "star": 1,
+      "title": "Cornell Notes",
+      "band": "6-8",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Cornell notes split the page into...",
+          "say": "Notes on the right, key questions on the left, summary at the bottom.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Cornell layout:",
+            "options": [
+              "One giant paragraph",
+              "Doodles only",
+              "Notes, questions column, summary"
+            ],
+            "answer": "Notes, questions column, summary",
+            "why": "The questions become a quiz."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Copy every word the teacher says?",
+          "say": "No. Write key ideas in your own short words.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Write:",
+            "options": [
+              "Every single word",
+              "Nothing",
+              "Key ideas in your words"
+            ],
+            "answer": "Key ideas in your words",
+            "why": "Short and clear."
+          }
+        }
+      ]
+    },
+    {
+      "id": "self-quiz",
+      "star": 2,
+      "title": "Self-Quiz, Don't Reread",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Which study method works better?",
+          "say": "Quizzing yourself with flashcards beats rereading notes over and over.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Better method:",
+            "options": [
+              "Rereading 5 times",
+              "Quizzing yourself",
+              "Highlighting everything"
+            ],
+            "answer": "Quizzing yourself",
+            "why": "Pulling info out builds memory."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "When should you review?",
+          "say": "A little over several days beats one long cram.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Review:",
+            "options": [
+              "A bit over several days",
+              "All at once the night before",
+              "Never"
+            ],
+            "answer": "A bit over several days",
+            "why": "Spacing it out sticks."
+          }
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "star": 3,
+      "title": "Balance School, Sports, Rest",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Packed week: school, practice, chores, a big test.",
+          "say": "Plan when each happens, protect sleep, and drop or move what you can.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best plan:",
+            "options": [
+              "Skip sleep",
+              "Schedule it all and protect sleep",
+              "Wing it"
+            ],
+            "answer": "Schedule it all and protect sleep",
+            "why": "Rest is part of the plan."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Feeling burnt out?",
+          "say": "Tell a parent or coach and adjust. Pushing through every time backfires.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Burnt out:",
+            "options": [
+              "Push harder alone",
+              "Talk to an adult and adjust",
+              "Quit everything"
+            ],
+            "answer": "Talk to an adult and adjust",
+            "why": "Balance beats burnout."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

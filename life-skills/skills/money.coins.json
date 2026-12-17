@@ -99,6 +99,56 @@
           }
         }
       ]
+    },
+    {
+      "id": "count-20",
+      "star": 3,
+      "title": "Count Mixed Cash to $20",
+      "band": "3-5",
+      "scene": "coins.svg",
+      "steps": [
+        {
+          "state": [
+            "all-four"
+          ],
+          "show": "A $10, a $5, two $1s, and 3 quarters. Total?",
+          "say": "Count bills biggest first: 10, 15, 16, 17. Then coins: 75 cents.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Total:",
+            "options": [
+              "$17.75",
+              "$16.25",
+              "$18.00"
+            ],
+            "answer": "$17.75",
+            "why": "Biggest bills first, then coins."
+          }
+        },
+        {
+          "state": [
+            "making-change"
+          ],
+          "show": "Fast counting habit.",
+          "say": "Sort by type, count bills big to small, then coins big to small.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the count",
+            "items": [
+              "Count bills biggest first",
+              "Add pennies last",
+              "Sort bills and coins",
+              "Add quarters, dimes, nickels"
+            ],
+            "answer": [
+              "Sort bills and coins",
+              "Count bills biggest first",
+              "Add quarters, dimes, nickels",
+              "Add pennies last"
+            ]
+          }
+        }
+      ]
     }
   ],
   "sources": [

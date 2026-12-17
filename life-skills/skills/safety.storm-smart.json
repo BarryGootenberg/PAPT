@@ -1,0 +1,175 @@
+{
+  "id": "safety.storm-smart",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Storm Smart",
+  "tagline": "Tornado alerts, safe rooms, flooded roads",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "weather-radio",
+    "name": "Weather radio"
+  },
+  "card": {
+    "name": "Storm Ready",
+    "flavor": "Turn around, don't drown."
+  },
+  "irl_quest": {
+    "title": "Safe room",
+    "do": "With your family, pick the safest interior room in your home for severe wind."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "tornado",
+      "star": 1,
+      "title": "Tornado Watch vs Warning",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Tornado WATCH means...",
+          "say": "Conditions could make a tornado. Be ready and keep an eye on alerts.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A watch means:",
+            "options": [
+              "A tornado is here now",
+              "All clear",
+              "Be ready, one could form"
+            ],
+            "answer": "Be ready, one could form",
+            "why": "Watch = watch out."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Tornado WARNING means...",
+          "say": "One is spotted or on radar. Go to your safe room now.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A warning means:",
+            "options": [
+              "Go outside to look",
+              "Nothing to worry about",
+              "Take shelter now"
+            ],
+            "answer": "Take shelter now",
+            "why": "Warning = act now."
+          }
+        }
+      ]
+    },
+    {
+      "id": "safe-room",
+      "star": 2,
+      "title": "The Safest Room",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Safest spot in severe wind?",
+          "say": "A small interior room on the lowest floor with no windows, like a closet or bathroom.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Shelter in:",
+            "options": [
+              "An interior room, no windows",
+              "By the big window",
+              "The garage"
+            ],
+            "answer": "An interior room, no windows",
+            "why": "Put walls between you and the storm."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why stay away from windows in big storms?",
+          "say": "Wind can break glass and throw it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Avoid windows because:",
+            "options": [
+              "Glass can break and fly",
+              "The view is boring",
+              "They're cold"
+            ],
+            "answer": "Glass can break and fly",
+            "why": "Interior rooms are safer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "flood",
+      "star": 3,
+      "title": "Turn Around, Don't Drown",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Water covers the road ahead.",
+          "say": "Turn around. Just 6 inches of moving water can knock you down; about a foot can float a car.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Water over the road:",
+            "options": [
+              "Drive or walk through fast",
+              "Turn around",
+              "Test it with your feet"
+            ],
+            "answer": "Turn around",
+            "why": "You can't tell how deep it is."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Flood water may also hide...",
+          "say": "Holes, sharp stuff, and live electrical wires.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Flood water can hide:",
+            "options": [
+              "Nothing",
+              "Treasure",
+              "Holes and live wires"
+            ],
+            "answer": "Holes and live wires",
+            "why": "Stay out of it."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Weather Service",
+      "url": "https://www.weather.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "tornado watch vs warning, Turn Around Don't Drown"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

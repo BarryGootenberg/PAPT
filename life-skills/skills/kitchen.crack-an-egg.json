@@ -94,6 +94,101 @@
           }
         }
       ]
+    },
+    {
+      "id": "separate",
+      "star": 2,
+      "title": "Separate the Egg",
+      "band": "3-5",
+      "scene": "egg-bowl.svg",
+      "steps": [
+        {
+          "state": [
+            "cracked"
+          ],
+          "show": "Yolk in one bowl, white in another.",
+          "say": "Crack the egg over a small bowl and let the white slip through your clean fingers while the yolk stays.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Easiest way to separate:",
+            "options": [
+              "Shake the egg hard",
+              "Let the white slip through clean fingers",
+              "Microwave it first"
+            ],
+            "answer": "Let the white slip through clean fingers",
+            "why": "Your fingers act like a strainer."
+          }
+        },
+        {
+          "state": [
+            "clean-bowl"
+          ],
+          "show": "A bit of yolk fell in the whites. Why care?",
+          "say": "Even a drop of yolk keeps egg whites from whipping up fluffy.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Yolk in the whites:",
+            "options": [
+              "Makes them whip faster",
+              "Stops them from whipping",
+              "Doesn't matter at all"
+            ],
+            "answer": "Stops them from whipping",
+            "why": "Scoop it out with a piece of shell."
+          }
+        }
+      ]
+    },
+    {
+      "id": "peel-boiled",
+      "star": 3,
+      "title": "Peel a Hard-Boiled Egg",
+      "band": "3-5",
+      "scene": "egg-bowl.svg",
+      "steps": [
+        {
+          "state": [
+            "whole"
+          ],
+          "show": "Cooled boiled egg. Where do you crack it?",
+          "say": "Tap the wide end first. That's where the air pocket is, so peeling starts easy.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Start cracking at:",
+            "options": [
+              "The wide end",
+              "The pointy middle",
+              "Nowhere, bite it"
+            ],
+            "answer": "The wide end",
+            "why": "The air pocket gives you a head start."
+          }
+        },
+        {
+          "state": [
+            "cracked"
+          ],
+          "show": "Roll, peel, rinse.",
+          "say": "Roll it on the counter to crack it all over, then peel under a little running water.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the peel",
+            "items": [
+              "Roll it to crack all over",
+              "Rinse off tiny bits",
+              "Tap the wide end",
+              "Peel under running water"
+            ],
+            "answer": [
+              "Tap the wide end",
+              "Roll it to crack all over",
+              "Peel under running water",
+              "Rinse off tiny bits"
+            ]
+          }
+        }
+      ]
     }
   ],
   "sources": [

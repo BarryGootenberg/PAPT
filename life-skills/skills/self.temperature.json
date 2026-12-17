@@ -1,0 +1,137 @@
+{
+  "id": "self.temperature",
+  "branch": "self",
+  "tier": 2,
+  "title": "Sick Day Basics",
+  "tagline": "Take your temp, rest and hydrate",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Not sure or it's getting worse? Tell a trusted adult or a doctor."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "thermometer",
+    "name": "Thermometer"
+  },
+  "card": {
+    "name": "Sick Day Smart",
+    "flavor": "Rest, fluids, tell an adult."
+  },
+  "irl_quest": {
+    "title": "Thermometer check",
+    "do": "With a parent, find the digital thermometer at home and practice taking your temperature."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "thermometer",
+      "star": 1,
+      "title": "Take Your Temperature",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Digital thermometer under the tongue.",
+          "say": "Wait 15 minutes after eating, place under the tongue, lips closed, wait for the beep.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the steps",
+            "items": [
+              "Turn it on",
+              "Wait for the beep, read it",
+              "Wait 15 min after eating or drinking",
+              "Under your tongue, lips closed"
+            ],
+            "answer": [
+              "Wait 15 min after eating or drinking",
+              "Turn it on",
+              "Under your tongue, lips closed",
+              "Wait for the beep, read it"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "About 100.4°F or higher usually means...",
+          "say": "A fever. Tell a parent so they can decide what to do.",
+          "interact": {
+            "type": "pick",
+            "prompt": "100.4°F or higher:",
+            "options": [
+              "Totally normal",
+              "A fever: tell a parent",
+              "Run a mile"
+            ],
+            "answer": "A fever: tell a parent",
+            "why": "Clean the tip after."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cold",
+      "star": 2,
+      "title": "Getting Over a Cold",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Best thing for a common cold?",
+          "say": "Rest, fluids, and staying home so you don't spread it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "For a cold:",
+            "options": [
+              "Sports practice",
+              "Rest, fluids, stay home",
+              "Share your drink"
+            ],
+            "answer": "Rest, fluids, stay home",
+            "why": "Cover coughs with your elbow."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Cold getting worse after a week, or trouble breathing?",
+          "say": "Tell a parent. They may call the doctor.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Getting worse:",
+            "options": [
+              "Tell a parent",
+              "Ignore it",
+              "Hide it"
+            ],
+            "answer": "Tell a parent",
+            "why": "Worse signs need a check."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC",
+      "url": "https://www.cdc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "fever and colds"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -102,6 +102,119 @@
           }
         }
       ]
+    },
+    {
+      "id": "onion-garlic",
+      "star": 2,
+      "title": "Dice an Onion, Mince Garlic",
+      "band": "6-8",
+      "scene": "cutting-board.svg",
+      "steps": [
+        {
+          "state": [
+            "veg-ready"
+          ],
+          "show": "Dice an onion: flat side down first.",
+          "say": "Halve it through the root, peel, lay it flat, then slice, then cut across.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the dice",
+            "items": [
+              "Peel and lay flat",
+              "Cut across into dice",
+              "Cut in half through the root",
+              "Slice toward the root, not through"
+            ],
+            "answer": [
+              "Cut in half through the root",
+              "Peel and lay flat",
+              "Slice toward the root, not through",
+              "Cut across into dice"
+            ]
+          }
+        },
+        {
+          "state": [
+            "claw-grip"
+          ],
+          "show": "Why leave the root end on?",
+          "say": "The root holds the layers together so the onion doesn't fall apart while you dice.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep the root because:",
+            "options": [
+              "It tastes best",
+              "It's poisonous",
+              "It holds the layers together"
+            ],
+            "answer": "It holds the layers together",
+            "why": "Toss the root when you're done."
+          }
+        },
+        {
+          "state": [
+            "sliced"
+          ],
+          "show": "Garlic: how do you get the peel off fast?",
+          "say": "Press the clove with the flat side of the knife. The peel cracks and slides off.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Peel garlic by:",
+            "options": [
+              "Biting it",
+              "Boiling it",
+              "Pressing it with the flat of the knife"
+            ],
+            "answer": "Pressing it with the flat of the knife",
+            "why": "Then rock the knife to mince it small."
+          }
+        }
+      ]
+    },
+    {
+      "id": "knife-care",
+      "star": 3,
+      "title": "Knife Care: Wash, Hone, Sharpen",
+      "band": "9-12",
+      "scene": "cutting-board.svg",
+      "steps": [
+        {
+          "state": [
+            "board-only"
+          ],
+          "show": "Done with the chef's knife. Dishwasher?",
+          "say": "Hand-wash, dry right away, and put it away. Never leave a knife in soapy water where someone can't see it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "After using a chef's knife:",
+            "options": [
+              "Hand-wash, dry, put away",
+              "Toss it in the dishwasher",
+              "Leave it in the sink"
+            ],
+            "answer": "Hand-wash, dry, put away",
+            "why": "Hidden knives in sinks cut hands."
+          }
+        },
+        {
+          "state": [
+            "board-only"
+          ],
+          "show": "Honing vs sharpening?",
+          "say": "Honing straightens the edge often. Sharpening grinds a new edge a few times a year.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A honing steel:",
+            "options": [
+              "Grinds a brand-new edge",
+              "Cleans the knife",
+              "Straightens the edge"
+            ],
+            "answer": "Straightens the edge",
+            "why": "Hone often, sharpen rarely."
+          }
+        }
+      ]
     }
   ],
   "sources": [

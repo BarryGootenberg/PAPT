@@ -1,0 +1,97 @@
+{
+  "id": "work.peer-pressure",
+  "branch": "work",
+  "tier": 2,
+  "title": "Handle Peer Pressure",
+  "tagline": "Three lines that get you out",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "exit-sign",
+    "name": "Exit sign"
+  },
+  "card": {
+    "name": "Unshakeable",
+    "flavor": "No is a full sentence."
+  },
+  "irl_quest": {
+    "title": "Pick your lines",
+    "do": "Choose your 3 go-to lines and tell a parent your family code word for \"come get me.\""
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "lines",
+      "star": 1,
+      "title": "Your 3 Go-To Lines",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Friends dare you to do something dangerous.",
+          "say": "Use a quick line: 'Nah, I'm good.' Then change the subject or leave.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Quick line:",
+            "options": [
+              "'Nah, I'm good.'",
+              "'Okay, fine.'",
+              "Long nervous speech"
+            ],
+            "answer": "'Nah, I'm good.'",
+            "why": "Short and repeatable."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "They keep pushing.",
+          "say": "Blame a parent: 'My mom would ground me forever.' Or just leave.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Backup line:",
+            "options": [
+              "Give in",
+              "'My parents would ground me forever.'",
+              "Cry"
+            ],
+            "answer": "'My parents would ground me forever.'",
+            "why": "Use parents as cover."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Need to leave but feel stuck?",
+          "say": "Text a family code word so a parent calls or picks you up, no questions.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Get out with:",
+            "options": [
+              "A family code word text",
+              "Stay anyway",
+              "Walk home alone at night"
+            ],
+            "answer": "A family code word text",
+            "why": "Set the word up today."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

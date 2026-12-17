@@ -1,0 +1,169 @@
+{
+  "id": "self.feelings",
+  "branch": "self",
+  "tier": 1,
+  "title": "Name Your Feelings",
+  "tagline": "More words than good or bad, and when to ask for help",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "feelings-wheel",
+    "name": "Feelings wheel"
+  },
+  "card": {
+    "name": "Feelings Pro",
+    "flavor": "Name it to tame it."
+  },
+  "irl_quest": {
+    "title": "Check-in",
+    "do": "Tell a family member one feeling word for your day at dinner tonight."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "name-it",
+      "star": 1,
+      "title": "Name the Feeling",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "You worked hard and your team lost. Best feeling word?",
+          "say": "Disappointed is more exact than just 'bad.' Exact words help you know what you need.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best word:",
+            "options": [
+              "Hungry",
+              "Disappointed",
+              "Sleepy"
+            ],
+            "answer": "Disappointed",
+            "why": "Name it to tame it."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Your stomach flips before a speech.",
+          "say": "That's nervous, or anxious. It's normal and it passes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "That feeling is:",
+            "options": [
+              "Bored",
+              "Angry",
+              "Nervous"
+            ],
+            "answer": "Nervous",
+            "why": "Nerves mean you care."
+          }
+        }
+      ]
+    },
+    {
+      "id": "halt",
+      "star": 2,
+      "title": "The HALT Check",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "HALT stands for...",
+          "say": "Hungry, Angry, Lonely, Tired. Any of these can make a bad mood worse.",
+          "interact": {
+            "type": "pick",
+            "prompt": "HALT means:",
+            "options": [
+              "Hungry, Angry, Lonely, Tired",
+              "Hop, Act, Laugh, Talk",
+              "Homework And Lots of Tests"
+            ],
+            "answer": "Hungry, Angry, Lonely, Tired",
+            "why": "Fix the H or T first: snack or rest."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Cranky for no reason and skipped lunch. Try...",
+          "say": "A snack and some water first. Hunger fakes a bad mood.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Try first:",
+            "options": [
+              "A snack and water",
+              "A fight",
+              "More screens"
+            ],
+            "answer": "A snack and water",
+            "why": "Easy fixes first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ask-help",
+      "star": 3,
+      "title": "Ask a Trusted Adult",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "You feel overwhelmed for days. Who do you tell?",
+          "say": "A trusted adult: a parent, teacher, school counselor or coach.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Tell:",
+            "options": [
+              "Nobody ever",
+              "Only strangers online",
+              "A trusted adult"
+            ],
+            "answer": "A trusted adult",
+            "why": "Asking for help is strong."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "How can you start that talk?",
+          "say": "Try: 'Can I talk to you? I've been feeling really stressed lately.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Start with:",
+            "options": [
+              "'Can I talk to you? I've been stressed.'",
+              "Say nothing and hope",
+              "Wait until it's an emergency"
+            ],
+            "answer": "'Can I talk to you? I've been stressed.'",
+            "why": "One sentence opens the door."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

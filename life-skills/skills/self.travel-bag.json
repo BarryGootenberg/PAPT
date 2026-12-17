@@ -1,0 +1,129 @@
+{
+  "id": "self.travel-bag",
+  "branch": "self",
+  "tier": 2,
+  "title": "Pack Your Kit",
+  "tagline": "Toiletry bag and a just-in-case pouch",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "toiletry-bag",
+    "name": "Toiletry bag"
+  },
+  "card": {
+    "name": "Packed + Ready",
+    "flavor": "Pack it before you need it."
+  },
+  "irl_quest": {
+    "title": "Kit build",
+    "do": "Build a small backup pouch for your backpack with things you might need at school."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "toiletry",
+      "star": 1,
+      "title": "Travel Toiletry Bag",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Pack the basics.",
+          "say": "Toothbrush, toothpaste, deodorant, hairbrush, and any travel sizes you use.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the pack",
+            "items": [
+              "Deodorant",
+              "Zip it into one bag",
+              "Toothbrush and toothpaste",
+              "Hairbrush or comb"
+            ],
+            "answer": [
+              "Toothbrush and toothpaste",
+              "Deodorant",
+              "Hairbrush or comb",
+              "Zip it into one bag"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Flying with lotion in your carry-on?",
+          "say": "Liquids in a carry-on must be travel size and fit in one quart bag.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Carry-on liquids:",
+            "options": [
+              "Any size bottle",
+              "Travel size, in one quart bag",
+              "Not allowed at all"
+            ],
+            "answer": "Travel size, in one quart bag",
+            "why": "Pack big bottles in checked bags."
+          }
+        }
+      ]
+    },
+    {
+      "id": "backup-pouch",
+      "star": 2,
+      "title": "Backpack Backup Pouch",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "What belongs in a backpack backup pouch?",
+          "say": "Bandages, tissues, lip balm, a hair tie, and personal hygiene or period supplies if you use them.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A good pouch has:",
+            "options": [
+              "Candy only",
+              "Bandages, tissues, hygiene supplies",
+              "Nothing"
+            ],
+            "answer": "Bandages, tissues, hygiene supplies",
+            "why": "Restock when you use something."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Used the last item in the pouch?",
+          "say": "Restock it that day so it's ready next time.",
+          "interact": {
+            "type": "pick",
+            "prompt": "When you use something:",
+            "options": [
+              "Leave it empty",
+              "Throw the pouch away",
+              "Restock it soon"
+            ],
+            "answer": "Restock it soon",
+            "why": "A backup only helps if it's full."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

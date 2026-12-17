@@ -1,0 +1,130 @@
+{
+  "id": "self.protect",
+  "branch": "self",
+  "tier": 2,
+  "title": "Protect Your Body",
+  "tagline": "Safe storage, eye and ear protection",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "earplugs",
+    "name": "Earplugs"
+  },
+  "card": {
+    "name": "Body Guard",
+    "flavor": "Loud? Earplugs. Flying bits? Goggles."
+  },
+  "irl_quest": {
+    "title": "Protection check",
+    "do": "Find earplugs or safety glasses at home and know where they are."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "ears-eyes",
+      "star": 1,
+      "title": "Eye + Ear Protection",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Loud concert or fireworks. Protect your ears with...",
+          "say": "Earplugs. Loud noise can damage hearing for good.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Use:",
+            "options": [
+              "Earplugs",
+              "Nothing",
+              "Turn it up louder"
+            ],
+            "answer": "Earplugs",
+            "why": "Hearing doesn't grow back."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Watching someone use a leaf blower or mower?",
+          "say": "Stand back and wear safety glasses if you're close. Debris flies.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Wear:",
+            "options": [
+              "Sunglasses only",
+              "Safety glasses and stand back",
+              "Nothing"
+            ],
+            "answer": "Safety glasses and stand back",
+            "why": "Eyes are worth protecting."
+          }
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "star": 2,
+      "title": "Medicine Away From Little Kids",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Where should medicines and vitamins be kept?",
+          "say": "Up high, closed, out of reach and sight of little kids.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Store medicines:",
+            "options": [
+              "On the coffee table",
+              "Up high, out of reach",
+              "In a kid's backpack"
+            ],
+            "answer": "Up high, out of reach",
+            "why": "Some look like candy to toddlers."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Little kid got into medicine?",
+          "say": "Tell an adult right away and call Poison Help: 1-800-222-1222.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Call:",
+            "options": [
+              "Nobody",
+              "Wait and see",
+              "Poison Help, 1-800-222-1222"
+            ],
+            "answer": "Poison Help, 1-800-222-1222",
+            "why": "Fast help matters."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC",
+      "url": "https://www.cdc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "safe medicine storage; Poison Help line"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

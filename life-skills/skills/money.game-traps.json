@@ -1,0 +1,130 @@
+{
+  "id": "money.game-traps",
+  "branch": "money",
+  "tier": 2,
+  "title": "Spending Traps",
+  "tagline": "Loot boxes and buy-now-pay-later",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "game-wallet",
+    "name": "Game wallet"
+  },
+  "card": {
+    "name": "Trap Spotter",
+    "flavor": "Know the real cost."
+  },
+  "irl_quest": {
+    "title": "Spending check",
+    "do": "Add up what you spent on in-game items in the last 3 months."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "loot",
+      "star": 1,
+      "title": "Loot Boxes + Microtransactions",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Loot boxes give random prizes for real money. That's...",
+          "say": "Chance-based spending, a lot like gambling. Many people spend way more than they planned.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Loot boxes are:",
+            "options": [
+              "Chance-based spending",
+              "Guaranteed rare items",
+              "Free"
+            ],
+            "answer": "Chance-based spending",
+            "why": "Set a limit first."
+          }
+        },
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Games use gems or coins instead of dollars because...",
+          "say": "It hides how much real money you're spending.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Gems hide:",
+            "options": [
+              "The real dollar cost",
+              "Nothing",
+              "Free stuff"
+            ],
+            "answer": "The real dollar cost",
+            "why": "Convert gems back to dollars."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bnpl",
+      "star": 2,
+      "title": "Buy Now, Pay Later",
+      "band": "9-12",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "'4 easy payments of $25!'",
+          "say": "It's still $100, and missed payments can bring fees. Several plans at once pile up fast.",
+          "interact": {
+            "type": "pick",
+            "prompt": "4 payments of $25 is:",
+            "options": [
+              "Still $100, with possible fees",
+              "Only $25",
+              "Free"
+            ],
+            "answer": "Still $100, with possible fees",
+            "why": "Count the full price."
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "Three BNPL plans going at once.",
+          "say": "Easy to lose track and miss payments. Only use if you'd buy it with cash today.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Rule of thumb:",
+            "options": [
+              "Stack as many as possible",
+              "Only if you could pay cash today",
+              "Ignore due dates"
+            ],
+            "answer": "Only if you could pay cash today",
+            "why": "Payments add up."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "buy now, pay later"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

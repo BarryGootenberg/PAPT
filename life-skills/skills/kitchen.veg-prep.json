@@ -1,0 +1,181 @@
+{
+  "id": "kitchen.veg-prep",
+  "branch": "kitchen",
+  "tier": 3,
+  "title": "Chop Veggies",
+  "tagline": "Carrots, tomatoes, peppers, potatoes, avocado",
+  "hazards": [
+    "blade"
+  ],
+  "together": false,
+  "safety": [
+    "Keep fingers in the claw grip.",
+    "Put a damp towel under the board so it can't slide."
+  ],
+  "requires": [
+    "kitchen.knife-basics"
+  ],
+  "hideout_item": {
+    "id": "chef-knife-block",
+    "name": "Chef knife block"
+  },
+  "card": {
+    "name": "Prep Cook",
+    "flavor": "Flat side down. Claw grip. Slow."
+  },
+  "irl_quest": {
+    "title": "Prep helper",
+    "do": "With a parent, peel and chop one vegetable for dinner using the claw grip."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "carrot",
+      "star": 1,
+      "title": "Peel + Chop a Carrot",
+      "band": "6-8",
+      "scene": "cutting-board.svg",
+      "steps": [
+        {
+          "state": [
+            "veg-ready"
+          ],
+          "show": "Which way do you push the peeler?",
+          "say": "Peel away from the hand holding the carrot, with the carrot on the board.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Peel:",
+            "options": [
+              "Away from your hand",
+              "Toward your thumb",
+              "Toward your face"
+            ],
+            "answer": "Away from your hand",
+            "why": "Away from you means no slips into skin."
+          }
+        },
+        {
+          "state": [
+            "claw-grip"
+          ],
+          "show": "Round carrot keeps rolling. Fix?",
+          "say": "Cut a thin strip off one side so it sits flat. Flat side down, then chop.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Stop the roll by:",
+            "options": [
+              "Cutting a flat side",
+              "Holding it in the air",
+              "Chopping faster"
+            ],
+            "answer": "Cutting a flat side",
+            "why": "Flat food doesn't roll under the blade."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tomato-pepper",
+      "star": 2,
+      "title": "Tomato + Bell Pepper",
+      "band": "6-8",
+      "scene": "cutting-board.svg",
+      "steps": [
+        {
+          "state": [
+            "veg-ready"
+          ],
+          "show": "Knife keeps squishing the tomato. Why?",
+          "say": "A dull knife squishes. Use a sharp or serrated knife and saw gently.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Slice tomatoes with:",
+            "options": [
+              "A sharp or serrated knife, gentle saw",
+              "A dull knife, pushing hard",
+              "A spoon"
+            ],
+            "answer": "A sharp or serrated knife, gentle saw",
+            "why": "Sawing beats pushing."
+          }
+        },
+        {
+          "state": [
+            "sliced"
+          ],
+          "show": "Bell pepper: cut around the core.",
+          "say": "Stand it up, slice the four sides off the core, then cut strips.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the cut",
+            "items": [
+              "Slice off the 4 sides",
+              "Cut strips skin side down",
+              "Stand the pepper up",
+              "Toss the core and seeds"
+            ],
+            "answer": [
+              "Stand the pepper up",
+              "Slice off the 4 sides",
+              "Toss the core and seeds",
+              "Cut strips skin side down"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "potato-avocado",
+      "star": 3,
+      "title": "Cube a Potato, Pit an Avocado",
+      "band": "6-8",
+      "scene": "cutting-board.svg",
+      "steps": [
+        {
+          "state": [
+            "claw-grip"
+          ],
+          "show": "Why cut potato cubes the same size?",
+          "say": "Same size means they all cook at the same time.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Even cubes because:",
+            "options": [
+              "They look random",
+              "They cook faster raw",
+              "They cook evenly"
+            ],
+            "answer": "They cook evenly",
+            "why": "Big and tiny pieces finish at different times."
+          }
+        },
+        {
+          "state": [
+            "sliced"
+          ],
+          "show": "How do you get the pit out of an avocado safely?",
+          "say": "Scoop it out with a spoon. Whacking the pit with a knife in your hand cuts lots of people.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Remove an avocado pit with:",
+            "options": [
+              "A knife chop toward your palm",
+              "A spoon",
+              "Your teeth"
+            ],
+            "answer": "A spoon",
+            "why": "Avocado hand is a real ER injury."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

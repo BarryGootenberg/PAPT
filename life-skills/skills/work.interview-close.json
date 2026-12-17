@@ -1,0 +1,126 @@
+{
+  "id": "work.interview-close",
+  "branch": "work",
+  "tier": 3,
+  "title": "Close the Interview",
+  "tagline": "Smart questions and the follow-up",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.interview-pro"
+  ],
+  "hideout_item": {
+    "id": "envelope",
+    "name": "Envelope"
+  },
+  "card": {
+    "name": "Closer",
+    "flavor": "Ask two. Follow up once."
+  },
+  "irl_quest": {
+    "title": "Question prep",
+    "do": "Write 2 smart questions you'd ask at the end of an interview."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "questions",
+      "star": 1,
+      "title": "Ask 2 Smart Questions",
+      "band": "9-12",
+      "scene": "interview.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "'Do you have any questions for us?' Best reply?",
+          "say": "Ask something that shows interest: 'What does a great first month look like here?'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Ask:",
+            "options": [
+              "'Nope.'",
+              "'What does a great first month look like?'",
+              "'How soon can I take vacation?'"
+            ],
+            "answer": "'What does a great first month look like?'",
+            "why": "Always have two ready."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Another good question?",
+          "say": "'What do you like most about working here?'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Also good:",
+            "options": [
+              "'What does this company do?'",
+              "'Can I leave early?'",
+              "'What do you like most about working here?'"
+            ],
+            "answer": "'What do you like most about working here?'",
+            "why": "Show curiosity."
+          }
+        }
+      ]
+    },
+    {
+      "id": "follow-up",
+      "star": 2,
+      "title": "Follow Up After a Week",
+      "band": "9-12",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Haven't heard back in a week.",
+          "say": "Send one short, polite follow-up email.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Call 10 times a day",
+              "One polite follow-up email",
+              "Give up instantly"
+            ],
+            "answer": "One polite follow-up email",
+            "why": "Polite persistence."
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "What does the follow-up say?",
+          "say": "Thanks again, still interested, happy to answer questions.",
+          "interact": {
+            "type": "pick",
+            "prompt": "It says:",
+            "options": [
+              "'Why haven't you hired me?'",
+              "Nothing",
+              "Thanks, still interested, happy to help"
+            ],
+            "answer": "Thanks, still interested, happy to help",
+            "why": "Short and warm."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

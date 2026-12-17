@@ -1,0 +1,183 @@
+{
+  "id": "self.doctor-visit",
+  "branch": "self",
+  "tier": 3,
+  "title": "Doctor Visit Pro",
+  "tagline": "Describe symptoms, prep questions, book a visit",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Not sure or it's getting worse? Tell a trusted adult or a doctor."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "clipboard",
+    "name": "Clipboard"
+  },
+  "card": {
+    "name": "Health Captain",
+    "flavor": "Where, how long, how bad."
+  },
+  "irl_quest": {
+    "title": "Checkup prep",
+    "do": "Before your next checkup, write 2 questions with a parent to ask the doctor."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "symptoms",
+      "star": 1,
+      "title": "Describe Symptoms Clearly",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Doctor asks what's wrong. Best answer?",
+          "say": "Say where it hurts, how long, and how bad from 1 to 10.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best answer:",
+            "options": [
+              "'I feel bad.'",
+              "'I don't know.'",
+              "'My throat, 3 days, about a 6 out of 10.'"
+            ],
+            "answer": "'My throat, 3 days, about a 6 out of 10.'",
+            "why": "Where, how long, how bad."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Should you mention allergies?",
+          "say": "Yes. Always tell the doctor any allergies and conditions you have.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Mention allergies?",
+            "options": [
+              "Always",
+              "Never",
+              "Only if asked twice"
+            ],
+            "answer": "Always",
+            "why": "It keeps treatment safe."
+          }
+        }
+      ]
+    },
+    {
+      "id": "checkup",
+      "star": 2,
+      "title": "Prep Checkup Questions",
+      "band": "6-8",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Write your questions.",
+          "say": "Doctors are rushed. A short list makes sure you ask what matters to you.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "Checkup questions",
+            "prompt": "Your checkup questions (stays on this device)",
+            "fields": [
+              {
+                "id": "q1",
+                "label": "Question 1",
+                "placeholder": "Is it normal that..."
+              },
+              {
+                "id": "q2",
+                "label": "Question 2",
+                "placeholder": "How can I..."
+              }
+            ]
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "When do you write the questions?",
+          "say": "Before the visit, so you don't forget once you're there.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Write them:",
+            "options": [
+              "Before the visit",
+              "After you leave",
+              "Never"
+            ],
+            "answer": "Before the visit",
+            "why": "Bring the list."
+          }
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "star": 3,
+      "title": "Book an Appointment by Phone",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Booking call.",
+          "say": "Say who you are, why you're calling, have your insurance card ready, and repeat the time back.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the call",
+            "items": [
+              "Say why you need a visit",
+              "Repeat the date and time back",
+              "Say your name and date of birth",
+              "Have your insurance card ready"
+            ],
+            "answer": [
+              "Say your name and date of birth",
+              "Say why you need a visit",
+              "Have your insurance card ready",
+              "Repeat the date and time back"
+            ]
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "They offer a time that doesn't work.",
+          "say": "Ask: 'Do you have anything after 3 PM this week?'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Say:",
+            "options": [
+              "'Do you have anything after 3 this week?'",
+              "Hang up",
+              "Take it and skip it"
+            ],
+            "answer": "'Do you have anything after 3 this week?'",
+            "why": "Ask for what works."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

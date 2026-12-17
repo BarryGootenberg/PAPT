@@ -1,0 +1,180 @@
+{
+  "id": "money.insurance",
+  "branch": "money",
+  "tier": 4,
+  "title": "Insurance, Decoded",
+  "tagline": "Health, renters and car insurance terms",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "insurance-card",
+    "name": "Insurance card"
+  },
+  "card": {
+    "name": "Covered",
+    "flavor": "Premium, deductible, copay."
+  },
+  "irl_quest": {
+    "title": "Card look",
+    "do": "With a parent, find the deductible on one family insurance plan."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "health",
+      "star": 1,
+      "title": "Health Insurance Terms",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "The premium is...",
+          "say": "What you pay every month to have insurance.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Premium:",
+            "options": [
+              "The monthly cost",
+              "A prize",
+              "What a doctor pays"
+            ],
+            "answer": "The monthly cost",
+            "why": "Even if you never use it."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "The deductible is...",
+          "say": "What you pay before insurance starts paying most bills.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Deductible:",
+            "options": [
+              "What you pay before insurance pays",
+              "A discount",
+              "Your copay"
+            ],
+            "answer": "What you pay before insurance pays",
+            "why": "Out-of-pocket max caps your yearly costs."
+          }
+        }
+      ]
+    },
+    {
+      "id": "renters",
+      "star": 2,
+      "title": "Renters Insurance",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Renters insurance covers...",
+          "say": "Your stuff if it's stolen or damaged, plus liability. The landlord's policy doesn't cover your stuff.",
+          "interact": {
+            "type": "pick",
+            "prompt": "It covers:",
+            "options": [
+              "Your belongings and liability",
+              "The whole building",
+              "Nothing"
+            ],
+            "answer": "Your belongings and liability",
+            "why": "Often costs about the price of a few pizzas a month."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why get it if the landlord has insurance?",
+          "say": "The landlord's insurance covers the building, not your things.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Because the landlord's covers:",
+            "options": [
+              "Everything",
+              "The building, not your stuff",
+              "Your car"
+            ],
+            "answer": "The building, not your stuff",
+            "why": "Cheap peace of mind."
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto",
+      "star": 3,
+      "title": "Car Insurance + Accidents",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Liability coverage pays for...",
+          "say": "Damage you cause to others. Collision covers your car; comprehensive covers theft, storms and more.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Liability pays:",
+            "options": [
+              "Your own car only",
+              "Gas",
+              "Damage you cause to others"
+            ],
+            "answer": "Damage you cause to others",
+            "why": "Florida requires certain coverage."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Minor accident.",
+          "say": "Make sure everyone's safe, call police if needed, take photos, swap insurance info.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the steps",
+            "items": [
+              "Call police if needed",
+              "Swap insurance info",
+              "Check everyone is safe",
+              "Take photos"
+            ],
+            "answer": [
+              "Check everyone is safe",
+              "Call police if needed",
+              "Take photos",
+              "Swap insurance info"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "HealthCare.gov Glossary",
+      "url": "https://www.healthcare.gov/glossary/",
+      "license": "Public domain (US government work)",
+      "used_for": "premium, deductible, copay"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

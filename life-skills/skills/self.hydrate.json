@@ -1,0 +1,132 @@
+{
+  "id": "self.hydrate",
+  "branch": "self",
+  "tier": 1,
+  "title": "Stay Hydrated",
+  "tagline": "Sip all day and spot thirst trouble",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Not sure or it's getting worse? Tell a trusted adult or a doctor."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "water-bottle",
+    "name": "Water bottle"
+  },
+  "card": {
+    "name": "Hydro Hero",
+    "flavor": "Sip before you're thirsty."
+  },
+  "irl_quest": {
+    "title": "Bottle buddy",
+    "do": "Carry a refillable water bottle to school for a week and refill it at lunch."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "sip",
+      "star": 1,
+      "title": "Sip All Day",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Best way to drink water?",
+          "say": "Small sips all day beat chugging a lot at once.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Drink water by:",
+            "options": [
+              "Sipping all day",
+              "One giant chug at night",
+              "Only when dizzy"
+            ],
+            "answer": "Sipping all day",
+            "why": "A bottle with you makes it easy."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Best drink when thirsty?",
+          "say": "Water. Soda and sweet drinks add lots of sugar.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Thirsty? Grab:",
+            "options": [
+              "Soda",
+              "Water",
+              "Energy drink"
+            ],
+            "answer": "Water",
+            "why": "Water first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "signs",
+      "star": 2,
+      "title": "Spot Dehydration",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Which is a sign you need more water?",
+          "say": "Dark yellow pee, headache, tiredness and dry mouth can mean you're low on water.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A dehydration sign:",
+            "options": [
+              "Clear pee",
+              "Dark yellow pee",
+              "Feeling great"
+            ],
+            "answer": "Dark yellow pee",
+            "why": "Pale yellow is the goal."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Dizzy, confused, or can't keep water down?",
+          "say": "That's serious. Get an adult right away.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Dizzy and confused:",
+            "options": [
+              "Keep playing",
+              "Wait until tomorrow",
+              "Get an adult now"
+            ],
+            "answer": "Get an adult now",
+            "why": "Serious signs need help."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC",
+      "url": "https://www.cdc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "water and healthy drinks"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "self.rx-label",
+  "branch": "self",
+  "tier": 3,
+  "title": "Read a Medicine Label",
+  "tagline": "Your name, timing, refills, ask the pharmacist",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Only take medicine with a parent or as your doctor directs."
+  ],
+  "requires": [
+    "self.doctor-visit"
+  ],
+  "hideout_item": {
+    "id": "pill-organizer",
+    "name": "Pill organizer"
+  },
+  "card": {
+    "name": "Label Smart",
+    "flavor": "Right person, right time, ask if unsure."
+  },
+  "irl_quest": {
+    "title": "Pharmacy question",
+    "do": "Next pharmacy visit with a parent, ask the pharmacist one question about a prescription."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "label",
+      "star": 1,
+      "title": "Read the Prescription Label",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "First thing to check on a prescription bottle?",
+          "say": "Your name. Medicine prescribed for someone else is never for you.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Check first:",
+            "options": [
+              "The bottle color",
+              "The price",
+              "That your name is on it"
+            ],
+            "answer": "That your name is on it",
+            "why": "Never take someone else's prescription."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "The label says 'refills: 0.' That means...",
+          "say": "No more refills without asking the doctor for a new prescription.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Refills 0 means:",
+            "options": [
+              "Ask the doctor for more",
+              "Unlimited refills",
+              "Throw it out now"
+            ],
+            "answer": "Ask the doctor for more",
+            "why": "Call before you run out."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pharmacist",
+      "star": 2,
+      "title": "Ask the Pharmacist",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Not sure how or when to take a prescription?",
+          "say": "Ask the pharmacist. Answering those questions is part of their job.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Ask:",
+            "options": [
+              "The pharmacist",
+              "A random website",
+              "A friend"
+            ],
+            "answer": "The pharmacist",
+            "why": "It's free to ask."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Doctor prescribed a full course, and you feel better halfway. Stop?",
+          "say": "Take it exactly as prescribed. Ask the doctor or pharmacist before stopping early.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Feel better early:",
+            "options": [
+              "Stop and save the rest",
+              "Give leftovers to a friend",
+              "Follow the prescription, ask before stopping"
+            ],
+            "answer": "Follow the prescription, ask before stopping",
+            "why": "Stopping early can let the illness come back."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "FDA - Medication Labels",
+      "url": "https://www.fda.gov/drugs",
+      "license": "Public domain (US government work)",
+      "used_for": "reading labels, asking the pharmacist"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

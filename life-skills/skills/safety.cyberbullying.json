@@ -1,0 +1,135 @@
+{
+  "id": "safety.cyberbullying",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Handle Cyberbullying",
+  "tagline": "Screenshot, block, report, tell",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "block-button",
+    "name": "Block button"
+  },
+  "card": {
+    "name": "Shield Up",
+    "flavor": "Don't reply. Screenshot. Tell."
+  },
+  "irl_quest": {
+    "title": "Know the tools",
+    "do": "With a parent, find the block and report buttons on one app you use."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "steps",
+      "star": 1,
+      "title": "Screenshot, Block, Report, Tell",
+      "band": "3-5",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Someone's sending mean messages.",
+          "say": "Don't reply. Screenshot it, block them, report it, and tell a trusted adult.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the steps",
+            "items": [
+              "Screenshot it",
+              "Tell a trusted adult",
+              "Don't reply",
+              "Block and report"
+            ],
+            "answer": [
+              "Don't reply",
+              "Screenshot it",
+              "Block and report",
+              "Tell a trusted adult"
+            ]
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "Why screenshot before blocking?",
+          "say": "It saves proof for adults, the school or the app.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Screenshots:",
+            "options": [
+              "Make it worse",
+              "Save proof",
+              "Are illegal"
+            ],
+            "answer": "Save proof",
+            "why": "Then block."
+          }
+        }
+      ]
+    },
+    {
+      "id": "upstander",
+      "star": 2,
+      "title": "Help Someone Being Bullied",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "A group chat is piling on a classmate.",
+          "say": "Don't join in. Message them something kind privately and report it or tell an adult.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best move:",
+            "options": [
+              "Add a laughing emoji",
+              "Support them privately and report",
+              "Forward it"
+            ],
+            "answer": "Support them privately and report",
+            "why": "Silence helps bullies."
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "Is it 'snitching' to tell an adult?",
+          "say": "No. Getting help when someone's being hurt is the right move.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Telling an adult is:",
+            "options": [
+              "Snitching",
+              "Pointless",
+              "Getting help"
+            ],
+            "answer": "Getting help",
+            "why": "Kindness takes guts."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "StopBullying.gov",
+      "url": "https://www.stopbullying.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "cyberbullying steps"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

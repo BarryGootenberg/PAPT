@@ -1,0 +1,179 @@
+{
+  "id": "money.investing-101",
+  "branch": "money",
+  "tier": 4,
+  "title": "Investing 101",
+  "tagline": "Index funds, 401(k) match, Roth IRA, inflation",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "How it works, not advice on what to buy."
+  ],
+  "requires": [
+    "money.credit-interest"
+  ],
+  "hideout_item": {
+    "id": "growth-chart",
+    "name": "Growth chart"
+  },
+  "card": {
+    "name": "Long Game",
+    "flavor": "Time in beats timing."
+  },
+  "irl_quest": {
+    "title": "Learn more",
+    "do": "Ask a parent if their job offers a 401(k) match and how it works."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "index",
+      "star": 1,
+      "title": "Index Funds vs Single Stocks",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "An index fund is...",
+          "say": "A basket of many companies' stocks, so one company's crash hurts less.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Index fund:",
+            "options": [
+              "One company's stock",
+              "A basket of many stocks",
+              "A savings account"
+            ],
+            "answer": "A basket of many stocks",
+            "why": "Spreading out is called diversification."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Stock prices can...",
+          "say": "Go up and down. Investing has risk; money you need soon usually stays in savings.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Stock prices:",
+            "options": [
+              "Go up and down",
+              "Only go up",
+              "Never change"
+            ],
+            "answer": "Go up and down",
+            "why": "This explains how it works. It's not advice on what to buy or invest in."
+          }
+        }
+      ]
+    },
+    {
+      "id": "401k-roth",
+      "star": 2,
+      "title": "401(k) Match + Roth IRA",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Employer matches 401(k) contributions up to 4%. That means...",
+          "say": "If you put in 4% of pay, they add more, often up to another 4%: free money.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A match is:",
+            "options": [
+              "A fee",
+              "A loan",
+              "Extra money your employer adds"
+            ],
+            "answer": "Extra money your employer adds",
+            "why": "Check your plan's rules."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "A Roth IRA is...",
+          "say": "A retirement account funded with after-tax money that can grow tax-free under IRS rules.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Roth IRA:",
+            "options": [
+              "A credit card",
+              "After-tax retirement account",
+              "A checking account"
+            ],
+            "answer": "After-tax retirement account",
+            "why": "This explains how it works. It's not advice on what to buy or invest in."
+          }
+        }
+      ]
+    },
+    {
+      "id": "inflation",
+      "star": 3,
+      "title": "Inflation",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Inflation means...",
+          "say": "Prices rise over time, so the same cash buys less later.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Inflation:",
+            "options": [
+              "Prices drop every year",
+              "Prices rise over time",
+              "Balloons"
+            ],
+            "answer": "Prices rise over time",
+            "why": "A candy bar cost less 30 years ago."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Cash in a drawer for 20 years...",
+          "say": "Buys less later because of inflation.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Cash in a drawer:",
+            "options": [
+              "Grows",
+              "Stays the same in value",
+              "Loses buying power"
+            ],
+            "answer": "Loses buying power",
+            "why": "That's why people save and invest."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Investor.gov (SEC)",
+      "url": "https://www.investor.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "index funds, compound growth, retirement accounts"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

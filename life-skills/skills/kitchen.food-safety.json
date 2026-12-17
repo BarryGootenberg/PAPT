@@ -91,6 +91,96 @@
           }
         }
       ]
+    },
+    {
+      "id": "fridge-zones",
+      "star": 2,
+      "title": "Fridge Zones",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Raw chicken goes on which shelf?",
+          "say": "Raw meat goes on the bottom shelf so its juices can't drip onto food you eat raw.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Raw meat goes:",
+            "options": [
+              "Top shelf",
+              "Door shelf",
+              "Bottom shelf"
+            ],
+            "answer": "Bottom shelf",
+            "why": "Drips fall down, so raw meat lives lowest."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "The fridge door is the warmest spot. What goes there?",
+          "say": "Condiments and drinks handle the door's swings in temperature. Milk and eggs stay inside.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best for the door:",
+            "options": [
+              "Ketchup and drinks",
+              "Milk and eggs",
+              "Raw fish"
+            ],
+            "answer": "Ketchup and drinks",
+            "why": "Milk and eggs need the colder inside shelves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "thaw-cool",
+      "star": 3,
+      "title": "Thaw + Leftovers",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Frozen chicken for tomorrow's dinner. Thaw it how?",
+          "say": "Thaw it in the fridge overnight on a plate. The counter lets germs grow on the warm outside.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Safest thaw:",
+            "options": [
+              "On the counter all day",
+              "In hot water for hours",
+              "In the fridge overnight"
+            ],
+            "answer": "In the fridge overnight",
+            "why": "The fridge keeps it cold the whole time."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Dinner's done. When do leftovers go in the fridge?",
+          "say": "Within 2 hours. Spread big batches into shallow containers so they cool fast.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Leftovers go in the fridge within:",
+            "options": [
+              "8 hours",
+              "The next morning",
+              "2 hours"
+            ],
+            "answer": "2 hours",
+            "why": "Germs grow fast at room temperature."
+          }
+        }
+      ]
     }
   ],
   "sources": [

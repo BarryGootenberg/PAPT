@@ -1,0 +1,124 @@
+{
+  "id": "self.deodorant",
+  "branch": "self",
+  "tier": 2,
+  "title": "Smell Fresh",
+  "tagline": "Deodorant, sweaty gear and stinky shoes",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "gear-bag",
+    "name": "Gear bag"
+  },
+  "card": {
+    "name": "Fresh Squad",
+    "flavor": "Dry it out, wash it often."
+  },
+  "irl_quest": {
+    "title": "Gear rescue",
+    "do": "Air out your sports bag and shoes after your next practice."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "deo",
+      "star": 1,
+      "title": "Deodorant vs Antiperspirant",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Antiperspirant does what?",
+          "say": "Antiperspirant cuts down sweat. Deodorant covers odor. Many products do both.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Antiperspirant:",
+            "options": [
+              "Only adds perfume",
+              "Reduces sweat",
+              "Is a soap"
+            ],
+            "answer": "Reduces sweat",
+            "why": "Check the label for which you have."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "When does it work best?",
+          "say": "Put it on clean, dry skin. Many antiperspirants work best at night.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Apply to:",
+            "options": [
+              "Clean, dry skin",
+              "Over old sweat",
+              "Wet skin right out of the pool"
+            ],
+            "answer": "Clean, dry skin",
+            "why": "Clean first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gear",
+      "star": 2,
+      "title": "Stink-Free Gear",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Sweaty clothes after practice. Leave them in the bag?",
+          "say": "Take them out right away. Stuff left damp in a bag grows bacteria and smell.",
+          "interact": {
+            "type": "pick",
+            "prompt": "After practice:",
+            "options": [
+              "Take gear out to air dry",
+              "Zip it in the bag for days",
+              "Wear it again tomorrow"
+            ],
+            "answer": "Take gear out to air dry",
+            "why": "Air is the enemy of stink."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Smelly sneakers fix?",
+          "say": "Pull out the insoles, air them out, and sprinkle baking soda overnight.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Deodorize shoes with:",
+            "options": [
+              "Air out + baking soda",
+              "Perfume only",
+              "A hot oven"
+            ],
+            "answer": "Air out + baking soda",
+            "why": "Rotate pairs if you can."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

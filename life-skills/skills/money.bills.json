@@ -1,0 +1,171 @@
+{
+  "id": "money.bills",
+  "branch": "money",
+  "tier": 3,
+  "title": "Monthly Bills",
+  "tagline": "Utilities, phone plans and roommates",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.paycheck-budget"
+  ],
+  "hideout_item": {
+    "id": "bill-organizer",
+    "name": "Bill organizer"
+  },
+  "card": {
+    "name": "Bill Master",
+    "flavor": "Know every bill before move-in."
+  },
+  "irl_quest": {
+    "title": "Bill estimate",
+    "do": "With a parent, look at what your home pays for electricity, water and internet in a month."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "utilities",
+      "star": 1,
+      "title": "Estimate Utilities",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "First apartment. Which bills besides rent?",
+          "say": "Electric, water, internet, phone, maybe gas and trash.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Besides rent:",
+            "options": [
+              "None",
+              "Only Netflix",
+              "Electric, water, internet"
+            ],
+            "answer": "Electric, water, internet",
+            "why": "Ask the landlord what's included."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Florida summer power bills are higher because...",
+          "say": "AC runs a lot. Budget extra for summer months.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Higher because:",
+            "options": [
+              "The sun charges you",
+              "No reason",
+              "The AC runs a lot"
+            ],
+            "answer": "The AC runs a lot",
+            "why": "Thermostat habits matter."
+          }
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "star": 2,
+      "title": "Phone Plans",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Prepaid vs postpaid?",
+          "say": "Prepaid: pay first, no contract. Postpaid: monthly bill, often with a phone payment plan.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Prepaid:",
+            "options": [
+              "Pay first, no contract",
+              "Pay later with fees",
+              "Free forever"
+            ],
+            "answer": "Pay first, no contract",
+            "why": "Financing a phone adds a monthly payment."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "'$0 down for a new phone!' usually means...",
+          "say": "You pay it off monthly for 2-3 years.",
+          "interact": {
+            "type": "pick",
+            "prompt": "$0 down means:",
+            "options": [
+              "Free phone",
+              "Monthly payments for years",
+              "No bill"
+            ],
+            "answer": "Monthly payments for years",
+            "why": "Check the total."
+          }
+        }
+      ]
+    },
+    {
+      "id": "roommates",
+      "star": 3,
+      "title": "Split With Roommates",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Best way to split rent and utilities?",
+          "say": "Agree in writing who pays what and when, before move-in.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best way:",
+            "options": [
+              "Figure it out later",
+              "Agree in writing before move-in",
+              "Whoever has cash"
+            ],
+            "answer": "Agree in writing before move-in",
+            "why": "Clear beats awkward."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Move-in budget includes...",
+          "say": "First month's rent, a security deposit, maybe last month's, plus setup costs.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Move-in costs:",
+            "options": [
+              "Just first month",
+              "Rent, deposit and setup",
+              "Nothing"
+            ],
+            "answer": "Rent, deposit and setup",
+            "why": "Save before you sign."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

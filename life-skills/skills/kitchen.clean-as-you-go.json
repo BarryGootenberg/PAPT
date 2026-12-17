@@ -1,0 +1,85 @@
+{
+  "id": "kitchen.clean-as-you-go",
+  "branch": "kitchen",
+  "tier": 2,
+  "title": "Clean as You Cook",
+  "tagline": "Finish cooking with a clean kitchen",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "dish-rack",
+    "name": "Dish rack"
+  },
+  "card": {
+    "name": "Clean Chef",
+    "flavor": "Wipe, rinse, repeat."
+  },
+  "irl_quest": {
+    "title": "Clean cook",
+    "do": "Next time you help cook, wash tools while things simmer so the sink is empty at the end."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "as-you-go",
+      "star": 1,
+      "title": "Clean as You Go",
+      "band": "3-5",
+      "scene": "sink.svg",
+      "steps": [
+        {
+          "state": [
+            "soapy"
+          ],
+          "show": "Waiting for water to boil. Best use of the time?",
+          "say": "Wash the bowls and tools you're done with.",
+          "interact": {
+            "type": "pick",
+            "prompt": "While waiting:",
+            "options": [
+              "Scroll your phone",
+              "Pile more dishes",
+              "Wash used tools"
+            ],
+            "answer": "Wash used tools",
+            "why": "Small cleanups beat a giant mess."
+          }
+        },
+        {
+          "state": [
+            "scrubbed"
+          ],
+          "show": "Cutting board just held raw meat.",
+          "say": "Wash it with hot soapy water before it touches anything else. Use a different board for veggies.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Raw-meat board:",
+            "options": [
+              "Wipe with a dry towel",
+              "Hot soapy wash right away",
+              "Chop salad on it"
+            ],
+            "answer": "Hot soapy wash right away",
+            "why": "Raw meat germs spread easily."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "USDA FoodSafety.gov",
+      "url": "https://www.foodsafety.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "cutting board cleaning"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

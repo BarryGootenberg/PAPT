@@ -1,0 +1,124 @@
+{
+  "id": "self.desk-setup",
+  "branch": "self",
+  "tier": 2,
+  "title": "Desk Posture",
+  "tagline": "Screen setup that saves your neck and eyes",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "desk-chair",
+    "name": "Desk chair"
+  },
+  "card": {
+    "name": "Posture Pro",
+    "flavor": "Feet flat, screen at eye level."
+  },
+  "irl_quest": {
+    "title": "Desk fix",
+    "do": "Adjust your homework chair and screen height using the checklist."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "20-20-20",
+      "star": 1,
+      "title": "The 20-20-20 Eye Break",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "The 20-20-20 rule means...",
+          "say": "Every 20 minutes, look at something 20 feet away for 20 seconds.",
+          "interact": {
+            "type": "pick",
+            "prompt": "20-20-20:",
+            "options": [
+              "20 hours of screens",
+              "Every 20 min, look 20 ft away for 20 sec",
+              "Blink 20 times a year"
+            ],
+            "answer": "Every 20 min, look 20 ft away for 20 sec",
+            "why": "Eyes relax when they look far."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Eyes dry and tired after screens?",
+          "say": "Take breaks and blink more. Screens make us blink less.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Tired eyes need:",
+            "options": [
+              "Brighter screen in the dark",
+              "Rubbing hard",
+              "Breaks and blinking"
+            ],
+            "answer": "Breaks and blinking",
+            "why": "Rest them often."
+          }
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "star": 2,
+      "title": "Chair + Screen Height",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Top of the screen should be...",
+          "say": "About eye level, an arm's length away, so you don't hunch.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Screen top at:",
+            "options": [
+              "Down at your knees",
+              "Up at the ceiling",
+              "About eye level"
+            ],
+            "answer": "About eye level",
+            "why": "Stack books under a laptop."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Feet while sitting?",
+          "say": "Flat on the floor or a footrest, knees about level with hips.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Feet go:",
+            "options": [
+              "Dangling",
+              "Flat on the floor",
+              "Tucked under you all day"
+            ],
+            "answer": "Flat on the floor",
+            "why": "Stable feet, straight back."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

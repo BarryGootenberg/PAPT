@@ -1,0 +1,130 @@
+{
+  "id": "kitchen.tools",
+  "branch": "kitchen",
+  "tier": 2,
+  "title": "Kitchen Tool Tricks",
+  "tagline": "Lemons, graters and shears like a pro",
+  "hazards": [
+    "blade"
+  ],
+  "together": false,
+  "safety": [
+    "Go slow near the end of the cheese."
+  ],
+  "requires": [
+    "kitchen.knife-basics"
+  ],
+  "hideout_item": {
+    "id": "kitchen-shears",
+    "name": "Kitchen shears"
+  },
+  "card": {
+    "name": "Gadget Pro",
+    "flavor": "Right tool, fingers clear."
+  },
+  "irl_quest": {
+    "title": "Tool time",
+    "do": "Grate cheese or juice a lemon for a family meal with a parent nearby."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "lemon-grater",
+      "star": 1,
+      "title": "Lemon + Box Grater",
+      "band": "6-8",
+      "scene": "cutting-board.svg",
+      "steps": [
+        {
+          "state": [
+            "veg-ready"
+          ],
+          "show": "Juice a lemon without seeds in the food?",
+          "say": "Squeeze it cut side up, or through your fingers or a strainer, to catch the seeds.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Catch lemon seeds by:",
+            "options": [
+              "Squeezing through fingers or a strainer",
+              "Squeezing harder",
+              "Eating them"
+            ],
+            "answer": "Squeezing through fingers or a strainer",
+            "why": "Roll the lemon first for more juice."
+          }
+        },
+        {
+          "state": [
+            "sliced"
+          ],
+          "show": "Cheese is down to a small nub on the grater.",
+          "say": "Stop grating small ends. Knuckles are next. Save the nub for snacking.",
+          "interact": {
+            "type": "pick",
+            "prompt": "When the cheese gets small:",
+            "options": [
+              "Stop and save the end",
+              "Grate faster",
+              "Hold it by the tips"
+            ],
+            "answer": "Stop and save the end",
+            "why": "Graters slice skin easily."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shears",
+      "star": 2,
+      "title": "Kitchen Shears",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Best tool to snip herbs or open tough packaging?",
+          "say": "Kitchen shears cut herbs and plastic safely without a knife.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Use:",
+            "options": [
+              "Kitchen shears",
+              "A big chef knife in the air",
+              "Your teeth"
+            ],
+            "answer": "Kitchen shears",
+            "why": "Shears are steadier than a knife for this."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Passing scissors to someone, which end goes to them?",
+          "say": "Hand them over handle first with the blades closed in your hand.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pass shears:",
+            "options": [
+              "Handle first, blades closed",
+              "Points first",
+              "Tossed across"
+            ],
+            "answer": "Handle first, blades closed",
+            "why": "Closed blades, handle out."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

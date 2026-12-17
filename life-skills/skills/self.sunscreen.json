@@ -1,0 +1,130 @@
+{
+  "id": "self.sunscreen",
+  "branch": "self",
+  "tier": 1,
+  "title": "Sun Smart",
+  "tagline": "SPF 30+, reapply, lips too",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "sunscreen-bottle",
+    "name": "Sunscreen bottle"
+  },
+  "card": {
+    "name": "Sun Shield",
+    "flavor": "Every 2 hours, and after the pool."
+  },
+  "irl_quest": {
+    "title": "Beach ready",
+    "do": "Put sunscreen on 15 minutes before going outside and reapply after 2 hours."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "spf",
+      "star": 1,
+      "title": "Sunscreen Basics",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Which sunscreen is a good pick?",
+          "say": "Broad-spectrum SPF 30 or higher protects against both kinds of sunburn rays.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pick:",
+            "options": [
+              "Broad-spectrum SPF 30+",
+              "SPF 2",
+              "Baby oil"
+            ],
+            "answer": "Broad-spectrum SPF 30+",
+            "why": "Florida sun is strong."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Reapply how often outside?",
+          "say": "Every 2 hours, and right after swimming or heavy sweating.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Reapply:",
+            "options": [
+              "Once a summer",
+              "Every 2 hours and after swimming",
+              "Only on cloudy days"
+            ],
+            "answer": "Every 2 hours and after swimming",
+            "why": "Water washes it off."
+          }
+        }
+      ]
+    },
+    {
+      "id": "spots",
+      "star": 2,
+      "title": "Missed Spots + Lips",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Most-missed sunscreen spots?",
+          "say": "Ears, back of the neck, tops of feet and your part line burn the most.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Often missed:",
+            "options": [
+              "Inside your elbow only",
+              "Your palms",
+              "Ears and back of the neck"
+            ],
+            "answer": "Ears and back of the neck",
+            "why": "Ask someone to get your back."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Lips can sunburn too. Use...",
+          "say": "A lip balm with SPF 15 or higher.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Protect lips with:",
+            "options": [
+              "Nothing",
+              "Regular chapstick only",
+              "Lip balm with SPF"
+            ],
+            "answer": "Lip balm with SPF",
+            "why": "Reapply after eating."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "FDA - Sunscreen",
+      "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun",
+      "license": "Public domain (US government work)",
+      "used_for": "SPF and reapplication"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

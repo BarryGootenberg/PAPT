@@ -1,0 +1,179 @@
+{
+  "id": "kitchen.no-cook",
+  "branch": "kitchen",
+  "tier": 1,
+  "title": "No-Cook Kitchen",
+  "tagline": "Dressing, guac and overnight oats",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "mason-jar",
+    "name": "Mason jar"
+  },
+  "card": {
+    "name": "No-Heat Hero",
+    "flavor": "Zero stove, full flavor."
+  },
+  "irl_quest": {
+    "title": "No-cook chef",
+    "do": "Make vinaigrette, guacamole or overnight oats for the family."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "vinaigrette",
+      "star": 1,
+      "title": "Shake a Vinaigrette",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Classic dressing ratio?",
+          "say": "About 3 parts oil to 1 part vinegar or lemon, plus salt. Shake it in a jar.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Vinaigrette ratio:",
+            "options": [
+              "3 oil to 1 vinegar",
+              "1 oil to 10 vinegar",
+              "All salt"
+            ],
+            "answer": "3 oil to 1 vinegar",
+            "why": "Taste and adjust."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Oil and vinegar separated. Fix?",
+          "say": "Put the lid on and shake it again. A little mustard helps them stay mixed.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Separated dressing:",
+            "options": [
+              "Shake again",
+              "Throw it out",
+              "Add water"
+            ],
+            "answer": "Shake again",
+            "why": "Separating is normal."
+          }
+        }
+      ]
+    },
+    {
+      "id": "guac",
+      "star": 2,
+      "title": "Homemade Guacamole",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Mash, squeeze, season.",
+          "say": "Scoop ripe avocado, mash with a fork, add lime juice and salt, stir in extras.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the guac",
+            "items": [
+              "Mash with a fork",
+              "Stir in extras and taste",
+              "Scoop out ripe avocado",
+              "Add lime juice and salt"
+            ],
+            "answer": [
+              "Scoop out ripe avocado",
+              "Mash with a fork",
+              "Add lime juice and salt",
+              "Stir in extras and taste"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why the lime juice?",
+          "say": "Lime adds flavor and slows the guac from turning brown.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Lime juice:",
+            "options": [
+              "Makes it spicy",
+              "Thickens it",
+              "Adds flavor and slows browning"
+            ],
+            "answer": "Adds flavor and slows browning",
+            "why": "Press plastic wrap on top to store."
+          }
+        }
+      ]
+    },
+    {
+      "id": "oats",
+      "star": 3,
+      "title": "Overnight Oats",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Jar tonight, breakfast tomorrow.",
+          "say": "Oats and milk in equal parts, plus toppings, sealed in the fridge overnight.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the oats",
+            "items": [
+              "Pour in equal milk",
+              "Seal and refrigerate overnight",
+              "Add rolled oats to a jar",
+              "Add fruit or toppings"
+            ],
+            "answer": [
+              "Add rolled oats to a jar",
+              "Pour in equal milk",
+              "Add fruit or toppings",
+              "Seal and refrigerate overnight"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why overnight in the fridge?",
+          "say": "The oats soak up the milk and turn soft, no cooking needed.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The fridge time:",
+            "options": [
+              "Cooks them hot",
+              "Makes them crunchy",
+              "Softens the oats"
+            ],
+            "answer": "Softens the oats",
+            "why": "Eat within a couple of days."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

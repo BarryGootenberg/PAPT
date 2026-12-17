@@ -1,0 +1,129 @@
+{
+  "id": "safety.home-hazards",
+  "branch": "safety",
+  "tier": 1,
+  "title": "Home Hazards",
+  "tagline": "Broken glass and overflowing toilets",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "cardboard-dustpan",
+    "name": "Cardboard dustpan"
+  },
+  "card": {
+    "name": "Mess Handler",
+    "flavor": "Shoes on. Valve off."
+  },
+  "irl_quest": {
+    "title": "Valve find",
+    "do": "With a parent, find the water valve behind each toilet in your home."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "glass",
+      "star": 1,
+      "title": "Broken Glass",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Glass broke on the floor.",
+          "say": "Shoes on, keep pets and little kids away, sweep big pieces, wipe tiny bits with a damp paper towel.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the cleanup",
+            "items": [
+              "Keep pets and kids away",
+              "Wipe tiny bits with a damp paper towel",
+              "Put shoes on",
+              "Sweep big pieces carefully"
+            ],
+            "answer": [
+              "Put shoes on",
+              "Keep pets and kids away",
+              "Sweep big pieces carefully",
+              "Wipe tiny bits with a damp paper towel"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Where does broken glass go?",
+          "say": "Wrapped in newspaper or in a box, taped, so nobody gets cut taking out the trash.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Throw glass away:",
+            "options": [
+              "Wrapped or boxed",
+              "Loose in a bag",
+              "Recycling bin"
+            ],
+            "answer": "Wrapped or boxed",
+            "why": "Tell an adult."
+          }
+        }
+      ]
+    },
+    {
+      "id": "toilet-valve",
+      "star": 2,
+      "title": "Overflowing Toilet",
+      "band": "3-5",
+      "scene": "toilet.svg",
+      "steps": [
+        {
+          "state": [
+            "clogged"
+          ],
+          "show": "Toilet water is rising toward the top!",
+          "say": "Turn the small valve behind the toilet clockwise to shut off the water.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Stop the water:",
+            "options": [
+              "Flush again",
+              "Turn the valve behind it clockwise",
+              "Run out of the room"
+            ],
+            "answer": "Turn the valve behind it clockwise",
+            "why": "Righty-tighty."
+          }
+        },
+        {
+          "state": [
+            "sealed"
+          ],
+          "show": "Water stopped. Now?",
+          "say": "Tell an adult, then plunge or call for help.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Then:",
+            "options": [
+              "Tell an adult",
+              "Hide it",
+              "Flush again"
+            ],
+            "answer": "Tell an adult",
+            "why": "Clean up with gloves."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

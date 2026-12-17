@@ -1,0 +1,85 @@
+{
+  "id": "self.nails",
+  "branch": "self",
+  "tier": 1,
+  "title": "Nail Care",
+  "tagline": "Trim straight, no ouchy corners",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "nail-clippers",
+    "name": "Nail clippers"
+  },
+  "card": {
+    "name": "Neat Hands",
+    "flavor": "Straight across."
+  },
+  "irl_quest": {
+    "title": "Trim day",
+    "do": "Trim your nails after a shower when they're softer."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "trim",
+      "star": 1,
+      "title": "Trim Nails Straight Across",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Toenails: what shape?",
+          "say": "Straight across, not curved deep into the corners. That helps stop ingrown nails.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Trim toenails:",
+            "options": [
+              "Curved deep in the corners",
+              "As short as possible",
+              "Straight across"
+            ],
+            "answer": "Straight across",
+            "why": "Leave a little white edge."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Best time to trim?",
+          "say": "After a bath or shower, when nails are softer.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Trim after:",
+            "options": [
+              "Running a race",
+              "A shower",
+              "Eating"
+            ],
+            "answer": "A shower",
+            "why": "Soft nails cut cleaner."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "MedlinePlus (NIH)",
+      "url": "https://medlineplus.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "nail care, ingrown toenails"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

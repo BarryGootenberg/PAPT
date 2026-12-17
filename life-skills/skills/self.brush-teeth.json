@@ -1,0 +1,135 @@
+{
+  "id": "self.brush-teeth",
+  "branch": "self",
+  "tier": 1,
+  "title": "Teeth Like a Pro",
+  "tagline": "2 minutes, gumline, floss, fresh brush",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "toothbrush-cup",
+    "name": "Toothbrush cup"
+  },
+  "card": {
+    "name": "Bright Smile",
+    "flavor": "Two minutes, twice a day."
+  },
+  "irl_quest": {
+    "title": "Two-minute challenge",
+    "do": "Brush for a full 2 minutes with a timer, morning and night, for 3 days."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "brush",
+      "star": 1,
+      "title": "Brush 2 Full Minutes",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "How long should you brush?",
+          "say": "Two full minutes, twice a day. Most people quit way earlier.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Brush for:",
+            "options": [
+              "10 seconds",
+              "2 minutes",
+              "10 minutes"
+            ],
+            "answer": "2 minutes",
+            "why": "Use a timer or a song."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Every tooth, every side.",
+          "say": "Small circles at the gumline, outsides, insides, chewing tops, then your tongue.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the brush",
+            "items": [
+              "Inside surfaces",
+              "Brush your tongue",
+              "Small circles at the gumline",
+              "Chewing tops"
+            ],
+            "answer": [
+              "Small circles at the gumline",
+              "Inside surfaces",
+              "Chewing tops",
+              "Brush your tongue"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "floss",
+      "star": 2,
+      "title": "Floss With the C-Shape",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "How do you hug a tooth with floss?",
+          "say": "Curve the floss into a C around each tooth and slide it gently under the gumline.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Floss shape:",
+            "options": [
+              "A C around each tooth",
+              "Straight snap down",
+              "Skip the back teeth"
+            ],
+            "answer": "A C around each tooth",
+            "why": "Gentle, not sawing."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "When do you get a new toothbrush?",
+          "say": "About every 3 months, when bristles fray, or after you've been sick.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Replace your brush:",
+            "options": [
+              "Once every 5 years",
+              "Never",
+              "Every 3 months or after being sick"
+            ],
+            "answer": "Every 3 months or after being sick",
+            "why": "Frayed bristles don't clean well."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NIH - National Institute of Dental and Craniofacial Research",
+      "url": "https://www.nidcr.nih.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "brushing and flossing"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

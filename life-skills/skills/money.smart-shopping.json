@@ -1,0 +1,179 @@
+{
+  "id": "money.smart-shopping",
+  "branch": "money",
+  "tier": 3,
+  "title": "Shop Smart",
+  "tagline": "Grocery sales, pet costs, billing errors",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "shopping-list",
+    "name": "Shopping list"
+  },
+  "card": {
+    "name": "Deal Hunter",
+    "flavor": "Plan around the sale."
+  },
+  "irl_quest": {
+    "title": "Sale plan",
+    "do": "With a parent, plan one week of dinners around the grocery store's sale flyer."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "groceries",
+      "star": 1,
+      "title": "Meal Plan Around Sales",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Cheaper groceries.",
+          "say": "Check the weekly ad, plan meals around sales, make a list, stick to it.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the plan",
+            "items": [
+              "Plan meals around sales",
+              "Stick to the list",
+              "Check the weekly sale ad",
+              "Write a list"
+            ],
+            "answer": [
+              "Check the weekly sale ad",
+              "Plan meals around sales",
+              "Write a list",
+              "Stick to the list"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Shopping hungry?",
+          "say": "Hungry shoppers buy more snacks. Eat first.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Shopping hungry:",
+            "options": [
+              "Saves money",
+              "Makes you buy more",
+              "Doesn't matter"
+            ],
+            "answer": "Makes you buy more",
+            "why": "Eat, then shop."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pet",
+      "star": 2,
+      "title": "True Cost of a Pet",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Pet costs include...",
+          "say": "Food, vet visits, vaccines, supplies, grooming, and surprise vet bills.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Real pet costs:",
+            "options": [
+              "Just the adoption fee",
+              "Nothing",
+              "Food, vet and surprises"
+            ],
+            "answer": "Food, vet and surprises",
+            "why": "Budget before you adopt."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why save for surprise vet bills?",
+          "say": "Emergencies can cost hundreds or more.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Because emergencies:",
+            "options": [
+              "Can cost hundreds or more",
+              "Are free",
+              "Never happen"
+            ],
+            "answer": "Can cost hundreds or more",
+            "why": "A pet sinking fund helps."
+          }
+        }
+      ]
+    },
+    {
+      "id": "billing-error",
+      "star": 3,
+      "title": "Fix a Billing Error by Phone",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Wrong charge on a bill.",
+          "say": "Have the bill ready, stay calm, explain the error, ask for a fix, write down who you talked to.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the call",
+            "items": [
+              "Calmly explain the error",
+              "Write down the name and date",
+              "Have the bill and account number ready",
+              "Ask for a refund or fix"
+            ],
+            "answer": [
+              "Have the bill and account number ready",
+              "Calmly explain the error",
+              "Ask for a refund or fix",
+              "Write down the name and date"
+            ]
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Rep says no. Next?",
+          "say": "Politely ask for a supervisor.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Next:",
+            "options": [
+              "Yell",
+              "Politely ask for a supervisor",
+              "Hang up and pay it"
+            ],
+            "answer": "Politely ask for a supervisor",
+            "why": "Calm and persistent wins."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

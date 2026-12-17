@@ -1,0 +1,131 @@
+{
+  "id": "safety.rideshare",
+  "branch": "safety",
+  "tier": 4,
+  "title": "Rideshare + Transit",
+  "tagline": "Check the car, share the trip",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "safety.street-smart"
+  ],
+  "hideout_item": {
+    "id": "transit-card",
+    "name": "Transit card"
+  },
+  "card": {
+    "name": "City Rider",
+    "flavor": "Match the plate before you get in."
+  },
+  "irl_quest": {
+    "title": "Practice run",
+    "do": "Next time a family rideshare arrives, check the plate, car and driver name together."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "rideshare",
+      "star": 1,
+      "title": "Rideshare Safety",
+      "band": "9-12",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Car pulls up.",
+          "say": "Match the plate, the car, and the driver's name and photo, ask 'Who are you here for?', share your trip.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the check",
+            "items": [
+              "Match car make and color",
+              "Share your trip with a parent",
+              "Match the license plate",
+              "Ask 'Who are you here for?'"
+            ],
+            "answer": [
+              "Match the license plate",
+              "Match car make and color",
+              "Ask 'Who are you here for?'",
+              "Share your trip with a parent"
+            ]
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Where do you sit?",
+          "say": "In the back seat, with your seatbelt on.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Sit:",
+            "options": [
+              "Front seat always",
+              "Back seat, buckled",
+              "No seatbelt"
+            ],
+            "answer": "Back seat, buckled",
+            "why": "Exit on the curb side."
+          }
+        }
+      ]
+    },
+    {
+      "id": "transit",
+      "star": 2,
+      "title": "Public Transit",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Reading a transit map. First find...",
+          "say": "Your stop and your direction of travel, shown by the last stop on the line.",
+          "interact": {
+            "type": "pick",
+            "prompt": "First find:",
+            "options": [
+              "The prettiest color",
+              "Your stop and direction",
+              "Random stops"
+            ],
+            "answer": "Your stop and direction",
+            "why": "Check the line's end stop."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Waiting at a stop at night?",
+          "say": "Stay in lit areas near other people, phone charged, aware of who's around.",
+          "interact": {
+            "type": "pick",
+            "prompt": "At night wait:",
+            "options": [
+              "In a lit area near people",
+              "In a dark corner",
+              "With headphones at max"
+            ],
+            "answer": "In a lit area near people",
+            "why": "Trust your gut."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

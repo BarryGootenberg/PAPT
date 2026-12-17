@@ -118,6 +118,56 @@
           }
         }
       ]
+    },
+    {
+      "id": "hot-door",
+      "star": 3,
+      "title": "Hot Door + Stop, Drop, Roll",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Fire alarm at night. Before opening your bedroom door?",
+          "say": "Feel the door with the back of your hand. If it's hot, use your other way out.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Before opening the door:",
+            "options": [
+              "Yank it open",
+              "Feel it with the back of your hand",
+              "Hide under the bed"
+            ],
+            "answer": "Feel it with the back of your hand",
+            "why": "A hot door means fire behind it."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Clothes on fire?",
+          "say": "Stop where you are, drop to the ground, cover your face, roll until it's out.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the moves",
+            "items": [
+              "Drop to the ground",
+              "Roll until it's out",
+              "Stop",
+              "Cover your face"
+            ],
+            "answer": [
+              "Stop",
+              "Drop to the ground",
+              "Cover your face",
+              "Roll until it's out"
+            ]
+          }
+        }
+      ]
     }
   ],
   "sources": [

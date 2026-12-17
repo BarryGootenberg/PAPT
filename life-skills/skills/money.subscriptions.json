@@ -1,0 +1,135 @@
+{
+  "id": "money.subscriptions",
+  "branch": "money",
+  "tier": 2,
+  "title": "Subscription Traps",
+  "tagline": "Free trials, auto-renew, clean cancels",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "calendar-reminder",
+    "name": "Calendar reminder"
+  },
+  "card": {
+    "name": "Trial Slayer",
+    "flavor": "Set a reminder the day you sign up."
+  },
+  "irl_quest": {
+    "title": "Sub audit",
+    "do": "With a parent, list every subscription your family pays for and its cost."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "trials",
+      "star": 1,
+      "title": "Free Trials That Auto-Renew",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "'Free 7-day trial' asks for a card.",
+          "say": "It'll charge automatically after 7 days unless you cancel.",
+          "interact": {
+            "type": "pick",
+            "prompt": "After the trial:",
+            "options": [
+              "It stays free forever",
+              "It deletes itself",
+              "It charges unless you cancel"
+            ],
+            "answer": "It charges unless you cancel",
+            "why": "Set a reminder for day 6."
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "Best trick when starting a trial?",
+          "say": "Set a calendar reminder a day before it ends.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Trick:",
+            "options": [
+              "Hope you remember",
+              "Use a parent's card secretly",
+              "Calendar reminder before it ends"
+            ],
+            "answer": "Calendar reminder before it ends",
+            "why": "Reminders save money."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "star": 2,
+      "title": "Cancel Cleanly",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Cancel a subscription.",
+          "say": "Go to account settings, find subscriptions, cancel, and save the confirmation.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the cancel",
+            "items": [
+              "Find Subscriptions",
+              "Screenshot the confirmation",
+              "Open account settings",
+              "Cancel"
+            ],
+            "answer": [
+              "Open account settings",
+              "Find Subscriptions",
+              "Cancel",
+              "Screenshot the confirmation"
+            ]
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Monthly $10 or yearly $96?",
+          "say": "Yearly saves $24, but only if you'll use it all year.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Yearly is better if:",
+            "options": [
+              "You'll use it all year",
+              "You might quit next month",
+              "Always"
+            ],
+            "answer": "You'll use it all year",
+            "why": "Commitment saves only if you stick."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "FTC Consumer Advice",
+      "url": "https://consumer.ftc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "free trials, negative option"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

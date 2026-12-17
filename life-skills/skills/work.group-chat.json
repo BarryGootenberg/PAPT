@@ -1,0 +1,169 @@
+{
+  "id": "work.group-chat",
+  "branch": "work",
+  "tier": 2,
+  "title": "Group Chat Pro",
+  "tagline": "No drama, disagree respectfully, keep trust",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "group-chat-icon",
+    "name": "Group chat icon"
+  },
+  "card": {
+    "name": "Chat Diplomat",
+    "flavor": "Pause before you send."
+  },
+  "irl_quest": {
+    "title": "Chat pause",
+    "do": "Next time a chat gets heated, wait 10 minutes before replying."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "drama",
+      "star": 1,
+      "title": "Calm Group-Chat Drama",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Group chat is turning into an argument.",
+          "say": "Don't pile on. Take it private, or step out until it calms.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best move:",
+            "options": [
+              "Add fuel with memes",
+              "Screenshot and spread it",
+              "Take it private or step back"
+            ],
+            "answer": "Take it private or step back",
+            "why": "Text loses tone."
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "Before sending an angry message...",
+          "say": "Wait 10 minutes and reread it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "First:",
+            "options": [
+              "Wait and reread",
+              "Send instantly",
+              "Add caps lock"
+            ],
+            "answer": "Wait and reread",
+            "why": "Cooled-off you writes better."
+          }
+        }
+      ]
+    },
+    {
+      "id": "disagree",
+      "star": 2,
+      "title": "Agree to Disagree",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "You and a friend disagree about a game. It's getting heated.",
+          "say": "Say: 'We see it differently, and that's okay.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Say:",
+            "options": [
+              "'You're dumb.'",
+              "Block them",
+              "'We see it differently, that's okay.'"
+            ],
+            "answer": "'We see it differently, that's okay.'",
+            "why": "Friendship beats winning."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Respectful disagreement means...",
+          "say": "Attack the idea, not the person.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Respectful means:",
+            "options": [
+              "Insults allowed",
+              "Disagree with ideas, not attack people",
+              "Never disagree"
+            ],
+            "answer": "Disagree with ideas, not attack people",
+            "why": "Stay curious."
+          }
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "star": 3,
+      "title": "Keep a Friend's Trust",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "A friend tells you a secret.",
+          "say": "Keep it, unless someone could get hurt. Then tell a trusted adult.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep secrets unless:",
+            "options": [
+              "Someone could get hurt",
+              "It's juicy",
+              "Never keep them"
+            ],
+            "answer": "Someone could get hurt",
+            "why": "Safety beats secrets."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Others start gossiping about someone.",
+          "say": "Don't join. Change the subject.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Add details",
+              "Forward screenshots",
+              "Change the subject"
+            ],
+            "answer": "Change the subject",
+            "why": "Gossip breaks trust."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

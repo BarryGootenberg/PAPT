@@ -1,0 +1,175 @@
+{
+  "id": "safety.app-smart",
+  "branch": "safety",
+  "tier": 2,
+  "title": "App Smart",
+  "tagline": "Permissions, location, real stores, random USBs",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "app-shield",
+    "name": "App shield"
+  },
+  "card": {
+    "name": "App Guard",
+    "flavor": "Why does it need that?"
+  },
+  "irl_quest": {
+    "title": "Permission check",
+    "do": "With a parent, check which apps on your phone can see your location."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "permissions",
+      "star": 1,
+      "title": "Check App Permissions",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "A flashlight app wants your contacts.",
+          "say": "It doesn't need them. Deny it and think about deleting the app.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Flashlight wants contacts:",
+            "options": [
+              "Deny it",
+              "Allow everything",
+              "Give it your passwords"
+            ],
+            "answer": "Deny it",
+            "why": "Ask: why does it need that?"
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "Where do you get apps?",
+          "say": "Only from the official app store, never random download links.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Get apps from:",
+            "options": [
+              "The official app store",
+              "A random website",
+              "A link in a text"
+            ],
+            "answer": "The official app store",
+            "why": "Random downloads can carry malware."
+          }
+        }
+      ]
+    },
+    {
+      "id": "location",
+      "star": 2,
+      "title": "Location Sharing",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Which apps should know your location?",
+          "say": "Only ones that need it, like maps, and family-sharing your parents set up.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Share location with:",
+            "options": [
+              "Only apps that need it",
+              "Every app always",
+              "Strangers online"
+            ],
+            "answer": "Only apps that need it",
+            "why": "Turn it off in photo settings too."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Photos can carry hidden location data. Before posting...",
+          "say": "Turn off location in your camera settings.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Fix:",
+            "options": [
+              "Post your address",
+              "Turn off camera location",
+              "Nothing"
+            ],
+            "answer": "Turn off camera location",
+            "why": "Photos can reveal where you live."
+          }
+        }
+      ]
+    },
+    {
+      "id": "usb",
+      "star": 3,
+      "title": "Found a USB Drive?",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "You find a USB drive in the parking lot.",
+          "say": "Never plug it in. Found drives can carry malware. Turn it in to an adult or office.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Found USB:",
+            "options": [
+              "Plug it in to see whose it is",
+              "Plug it into a school computer",
+              "Don't plug it in, turn it in"
+            ],
+            "answer": "Don't plug it in, turn it in",
+            "why": "Curiosity is the trap."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why would someone leave a USB drive around?",
+          "say": "Some attackers drop infected drives hoping someone plugs them in.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Dropped drives can be:",
+            "options": [
+              "Always just lost",
+              "Free gifts",
+              "Traps loaded with malware"
+            ],
+            "answer": "Traps loaded with malware",
+            "why": "Not worth the risk."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CISA - Secure Our World",
+      "url": "https://www.cisa.gov/secure-our-world",
+      "license": "Public domain (US government work)",
+      "used_for": "app permissions, unknown USB drives"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

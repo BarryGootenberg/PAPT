@@ -1,0 +1,131 @@
+{
+  "id": "work.present",
+  "branch": "work",
+  "tier": 3,
+  "title": "Present Like a Pro",
+  "tagline": "3-minute talk, nerves under control",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "mic",
+    "name": "Mic"
+  },
+  "card": {
+    "name": "Mic Drop",
+    "flavor": "Pause, breathe, one friendly face."
+  },
+  "irl_quest": {
+    "title": "Practice run",
+    "do": "Rehearse your next presentation out loud 3 times, once in front of family."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "build",
+      "star": 1,
+      "title": "Build a 3-Minute Talk",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Simple structure.",
+          "say": "Hook, three main points, a wrap-up line.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the talk",
+            "items": [
+              "Point 1",
+              "Point 3",
+              "Hook to grab attention",
+              "Point 2",
+              "Wrap-up line"
+            ],
+            "answer": [
+              "Hook to grab attention",
+              "Point 1",
+              "Point 2",
+              "Point 3",
+              "Wrap-up line"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Slides should have...",
+          "say": "Few words and big visuals. You do the talking.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Slides:",
+            "options": [
+              "Every word you'll say",
+              "Tiny font",
+              "Few words, big visuals"
+            ],
+            "answer": "Few words, big visuals",
+            "why": "Don't read your slides."
+          }
+        }
+      ]
+    },
+    {
+      "id": "nerves",
+      "star": 2,
+      "title": "Handle Speaking Nerves",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Nervous before speaking. Try...",
+          "say": "Slow breaths, then find one friendly face to talk to.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Try:",
+            "options": [
+              "Breathe and find a friendly face",
+              "Talk super fast",
+              "Stare at the floor"
+            ],
+            "answer": "Breathe and find a friendly face",
+            "why": "Nerves mean you care."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "You lose your place mid-talk.",
+          "say": "Pause, breathe, check your notes. A pause feels longer to you than to them.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Lost your place:",
+            "options": [
+              "Run out",
+              "Pause and check notes",
+              "Panic"
+            ],
+            "answer": "Pause and check notes",
+            "why": "Pauses are fine."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

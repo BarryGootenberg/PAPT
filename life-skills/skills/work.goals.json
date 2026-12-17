@@ -1,0 +1,141 @@
+{
+  "id": "work.goals",
+  "branch": "work",
+  "tier": 2,
+  "title": "Set + Crush Goals",
+  "tagline": "90-day goals and monthly reviews",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "goal-board",
+    "name": "Goal board"
+  },
+  "card": {
+    "name": "Goal Getter",
+    "flavor": "Small steps, checked monthly."
+  },
+  "irl_quest": {
+    "title": "Goal set",
+    "do": "Write one 90-day goal and the first small step you'll take this week."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "90-day",
+      "star": 1,
+      "title": "A 90-Day Goal",
+      "band": "6-8",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Which goal is easier to reach?",
+          "say": "Specific and measurable: 'Read 6 books by March' beats 'read more.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Better goal:",
+            "options": [
+              "'Read more someday'",
+              "'Be the best'",
+              "'Read 6 books by March'"
+            ],
+            "answer": "'Read 6 books by March'",
+            "why": "Specific + deadline."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Your 90-day goal.",
+          "say": "Write the goal, why it matters, and the first step.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "90-day goal",
+            "prompt": "Your goal (stays on this device)",
+            "fields": [
+              {
+                "id": "goal",
+                "label": "Goal",
+                "placeholder": "Run a mile without stopping"
+              },
+              {
+                "id": "why",
+                "label": "Why it matters",
+                "placeholder": "Make the team"
+              },
+              {
+                "id": "step",
+                "label": "First step",
+                "placeholder": "Jog 10 minutes 3x this week"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "star": 2,
+      "title": "Monthly Review, No Guilt",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Halfway through, you're behind on your goal.",
+          "say": "Adjust the plan without guilt. Smaller steps still move you forward.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Behind schedule:",
+            "options": [
+              "Quit",
+              "Adjust the plan, keep going",
+              "Beat yourself up"
+            ],
+            "answer": "Adjust the plan, keep going",
+            "why": "Progress beats perfect."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Monthly check.",
+          "say": "What worked, what didn't, what to change, next step.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the review",
+            "items": [
+              "What didn't",
+              "Next small step",
+              "What worked",
+              "What to change"
+            ],
+            "answer": [
+              "What worked",
+              "What didn't",
+              "What to change",
+              "Next small step"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

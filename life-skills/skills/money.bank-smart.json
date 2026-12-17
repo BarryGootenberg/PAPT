@@ -1,0 +1,177 @@
+{
+  "id": "money.bank-smart",
+  "branch": "money",
+  "tier": 3,
+  "title": "Bank Like a Pro",
+  "tagline": "Statements, overdrafts, banks vs credit unions",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.bank-account"
+  ],
+  "hideout_item": {
+    "id": "bank-statement",
+    "name": "Bank statement"
+  },
+  "card": {
+    "name": "Bank Smart",
+    "flavor": "Read it every month."
+  },
+  "irl_quest": {
+    "title": "Statement look",
+    "do": "With a parent, read one bank statement together and find one purchase you recognize."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "statement",
+      "star": 1,
+      "title": "Read a Statement",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "What do you look for on a monthly statement?",
+          "say": "Charges you don't recognize, fees, and that deposits showed up.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Look for:",
+            "options": [
+              "Unknown charges and fees",
+              "Nothing",
+              "Only the logo"
+            ],
+            "answer": "Unknown charges and fees",
+            "why": "Catch problems early."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "An overdraft happens when...",
+          "say": "You spend more than you have and the bank covers it, often with a fee.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Overdraft:",
+            "options": [
+              "Free bonus money",
+              "Spending more than you have",
+              "Interest you earn"
+            ],
+            "answer": "Spending more than you have",
+            "why": "You can often turn overdraft off."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bank-cu",
+      "star": 2,
+      "title": "Bank vs Credit Union",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "A credit union is...",
+          "say": "A member-owned nonprofit bank. Often lower fees, but fewer branches.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Credit union:",
+            "options": [
+              "A government office",
+              "Member-owned, often lower fees",
+              "A type of loan"
+            ],
+            "answer": "Member-owned, often lower fees",
+            "why": "Compare fees either way."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "FDIC or NCUA insurance means...",
+          "say": "Deposits are protected up to $250,000 per depositor, per bank, per ownership type, if the bank fails.",
+          "interact": {
+            "type": "pick",
+            "prompt": "It protects deposits:",
+            "options": [
+              "Without any limit",
+              "Up to $250,000 per depositor",
+              "Only on Sundays"
+            ],
+            "answer": "Up to $250,000 per depositor",
+            "why": "Look for the logo."
+          }
+        }
+      ]
+    },
+    {
+      "id": "apy",
+      "star": 3,
+      "title": "What APY Means",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Savings APY of 4% vs 0.01%?",
+          "say": "APY is what you earn in a year. Higher APY grows your savings faster.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Better for savings:",
+            "options": [
+              "0.01% APY",
+              "4% APY",
+              "Same"
+            ],
+            "answer": "4% APY",
+            "why": "Online banks often pay more."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "$1,000 at 4% APY for a year earns about...",
+          "say": "About $40.",
+          "interact": {
+            "type": "pick",
+            "prompt": "About:",
+            "options": [
+              "$40",
+              "$4",
+              "$400"
+            ],
+            "answer": "$40",
+            "why": "Rates change, check current ones."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "FDIC",
+      "url": "https://www.fdic.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "deposit insurance, overdrafts"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

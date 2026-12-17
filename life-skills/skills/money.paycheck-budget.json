@@ -69,6 +69,56 @@
           }
         }
       ]
+    },
+    {
+      "id": "check-in",
+      "star": 2,
+      "title": "15-Minute Money Check-In",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Once a month, 15 minutes.",
+          "say": "Check balances, look for wrong charges, compare spending to your plan, adjust next month.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the check-in",
+            "items": [
+              "Scan for wrong or forgotten charges",
+              "Adjust next month's plan",
+              "Check account balances",
+              "Compare spending to your plan"
+            ],
+            "answer": [
+              "Check account balances",
+              "Scan for wrong or forgotten charges",
+              "Compare spending to your plan",
+              "Adjust next month's plan"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Found a $9.99 charge you don't recognize.",
+          "say": "Look it up, and if it's not yours, contact your bank right away.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Unknown charge:",
+            "options": [
+              "Look it up, then call the bank",
+              "Ignore it",
+              "Pay it again"
+            ],
+            "answer": "Look it up, then call the bank",
+            "why": "Small charges can be fraud tests."
+          }
+        }
+      ]
     }
   ],
   "sources": [

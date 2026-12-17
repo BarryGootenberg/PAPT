@@ -1,0 +1,171 @@
+{
+  "id": "work.leave-well",
+  "branch": "work",
+  "tier": 4,
+  "title": "Leave a Job Right",
+  "tagline": "Two weeks' notice, recommendations, good impressions",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.first-day"
+  ],
+  "hideout_item": {
+    "id": "recommendation-letter",
+    "name": "Recommendation letter"
+  },
+  "card": {
+    "name": "Gracious Exit",
+    "flavor": "Leave better than you found it."
+  },
+  "irl_quest": {
+    "title": "Rec request",
+    "do": "Draft a polite recommendation request to a teacher or coach."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "notice",
+      "star": 1,
+      "title": "Give 2 Weeks' Notice",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Leaving a job. How much notice?",
+          "say": "Two weeks is standard. Tell your manager in person or by phone first.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Give:",
+            "options": [
+              "2 weeks",
+              "None",
+              "2 hours"
+            ],
+            "answer": "2 weeks",
+            "why": "Then follow up in writing."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Last two weeks at a job?",
+          "say": "Work just as hard, train others if asked, thank people.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Last two weeks:",
+            "options": [
+              "Slack off",
+              "Complain",
+              "Work hard and thank people"
+            ],
+            "answer": "Work hard and thank people",
+            "why": "People remember how you leave."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec-letter",
+      "star": 2,
+      "title": "Ask for a Recommendation",
+      "band": "9-12",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "When should you ask for a recommendation letter?",
+          "say": "At least 2 weeks before it's due. More is better.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Ask:",
+            "options": [
+              "The night before",
+              "After the deadline",
+              "At least 2 weeks early"
+            ],
+            "answer": "At least 2 weeks early",
+            "why": "Give them time to write well."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "What do you include with the request?",
+          "say": "The deadline, what it's for, and your brag sheet.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Include:",
+            "options": [
+              "Nothing",
+              "Deadline, purpose, brag sheet",
+              "Demands"
+            ],
+            "answer": "Deadline, purpose, brag sheet",
+            "why": "Make it easy for them."
+          }
+        }
+      ]
+    },
+    {
+      "id": "impression",
+      "star": 3,
+      "title": "Leave a Lasting Impression",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Best way to be remembered well at any job?",
+          "say": "Show up on time, be kind, do good work, and thank people.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Be remembered by:",
+            "options": [
+              "Being loud",
+              "Doing the minimum",
+              "Reliability and kindness"
+            ],
+            "answer": "Reliability and kindness",
+            "why": "References come from this."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Last day. Do this:",
+          "say": "Thank your manager and coworkers and ask if you can list them as a reference.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Last day:",
+            "options": [
+              "Leave without a word",
+              "Thank people, ask about references",
+              "Take supplies"
+            ],
+            "answer": "Thank people, ask about references",
+            "why": "Bridges stay open."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

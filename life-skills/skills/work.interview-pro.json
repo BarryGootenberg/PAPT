@@ -1,0 +1,190 @@
+{
+  "id": "work.interview-pro",
+  "branch": "work",
+  "tier": 3,
+  "title": "Interview Level-Up",
+  "tagline": "Your pitch, STAR answers, day-of prep",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.resume-interview"
+  ],
+  "hideout_item": {
+    "id": "interview-blazer",
+    "name": "Interview blazer"
+  },
+  "card": {
+    "name": "Interview Ace",
+    "flavor": "Research, rehearse, relax."
+  },
+  "irl_quest": {
+    "title": "Mock interview",
+    "do": "Ask a parent to give you a 10-minute practice interview."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "pitch",
+      "star": 1,
+      "title": "\"Tell Me About Yourself\"",
+      "band": "9-12",
+      "scene": "interview.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "30-second pitch.",
+          "say": "Who you are, what you're good at, why this job.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the pitch",
+            "items": [
+              "A strength with an example",
+              "Who you are (grade, school)",
+              "Why you want this job"
+            ],
+            "answer": [
+              "Who you are (grade, school)",
+              "A strength with an example",
+              "Why you want this job"
+            ]
+          }
+        },
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Should you tell your whole life story?",
+          "say": "No. Keep it about 30 seconds and related to the job.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep it:",
+            "options": [
+              "10 minutes",
+              "About 30 seconds, job-related",
+              "One word"
+            ],
+            "answer": "About 30 seconds, job-related",
+            "why": "Short and on-topic."
+          }
+        }
+      ]
+    },
+    {
+      "id": "star",
+      "star": 2,
+      "title": "STAR Answers",
+      "band": "9-12",
+      "scene": "interview.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "STAR method.",
+          "say": "Situation, Task, Action, Result: a mini story that proves a skill.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order STAR",
+            "items": [
+              "Task",
+              "Result",
+              "Situation",
+              "Action"
+            ],
+            "answer": [
+              "Situation",
+              "Task",
+              "Action",
+              "Result"
+            ]
+          }
+        },
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "'Tell me about a time you solved a problem.' Best answer?",
+          "say": "A real STAR story with a clear result.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best answer:",
+            "options": [
+              "A real story with what you did and the result",
+              "'I never have problems.'",
+              "'Um, I don't know.'"
+            ],
+            "answer": "A real story with what you did and the result",
+            "why": "Prep 3 stories ahead."
+          }
+        }
+      ]
+    },
+    {
+      "id": "day-of",
+      "star": 3,
+      "title": "Interview Day Prep",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Day of.",
+          "say": "Research the company, dress neat, bring 2 resume copies and a pen, phone silent, arrive 10 minutes early.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the prep",
+            "items": [
+              "Dress neat and clean",
+              "Phone silent, arrive 10 min early",
+              "Research the company",
+              "Pack 2 resume copies and a pen"
+            ],
+            "answer": [
+              "Research the company",
+              "Dress neat and clean",
+              "Pack 2 resume copies and a pen",
+              "Phone silent, arrive 10 min early"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "What should you know about the company?",
+          "say": "What they do, who they serve, and why you want to work there.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Know:",
+            "options": [
+              "Nothing",
+              "What they do and why you want in",
+              "The CEO's birthday"
+            ],
+            "answer": "What they do and why you want in",
+            "why": "Their website is a good start."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. Department of Labor - Skills to Pay the Bills",
+      "url": "https://www.dol.gov/agencies/odep/program-areas/individuals/youth/transition/soft-skills",
+      "license": "Public domain (US government work)",
+      "used_for": "interview skills"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

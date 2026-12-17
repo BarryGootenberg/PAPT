@@ -1,0 +1,124 @@
+{
+  "id": "work.digital-files",
+  "branch": "work",
+  "tier": 2,
+  "title": "File Like a Pro",
+  "tagline": "Clean folders, smart names, automatic backups",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "folder-icon",
+    "name": "Folder icon"
+  },
+  "card": {
+    "name": "File Wizard",
+    "flavor": "Class, date, what it is."
+  },
+  "irl_quest": {
+    "title": "Folder clean",
+    "do": "Make a folder for each class and rename 5 files with clear names."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "naming",
+      "star": 1,
+      "title": "Folders + File Names",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Best file name for an essay?",
+          "say": "Class, what it is, version: 'English - Hero Essay - Final.docx.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best name:",
+            "options": [
+              "'doc1'",
+              "'English - Hero Essay - Final'",
+              "'asdfgh'"
+            ],
+            "answer": "'English - Hero Essay - Final'",
+            "why": "Future you will thank you."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Folders for school?",
+          "say": "One per class, with subfolders if needed.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Organize by:",
+            "options": [
+              "Everything on the desktop",
+              "Random",
+              "One folder per class"
+            ],
+            "answer": "One folder per class",
+            "why": "Find anything in seconds."
+          }
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "star": 2,
+      "title": "Auto-Backup Essays",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Laptop died with your essay on it.",
+          "say": "Writing in a cloud doc saves automatically, so it's safe.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Prevent this with:",
+            "options": [
+              "Hoping",
+              "Cloud docs that auto-save",
+              "Saving once at the end"
+            ],
+            "answer": "Cloud docs that auto-save",
+            "why": "Auto-save is your friend."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Working offline?",
+          "say": "Save often and copy the file to cloud or a drive when done.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Offline:",
+            "options": [
+              "Save often, back up after",
+              "Never save",
+              "Save once"
+            ],
+            "answer": "Save often, back up after",
+            "why": "Two copies, two places."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

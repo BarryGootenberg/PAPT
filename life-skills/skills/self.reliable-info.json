@@ -1,0 +1,85 @@
+{
+  "id": "self.reliable-info",
+  "branch": "self",
+  "tier": 2,
+  "title": "Trusted Health Info",
+  "tagline": "Spot real health facts online",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "library-card",
+    "name": "Library card"
+  },
+  "card": {
+    "name": "Fact Finder",
+    "flavor": "Check .gov, not TikTok."
+  },
+  "irl_quest": {
+    "title": "Source check",
+    "do": "Find one health fact on MedlinePlus or CDC and share it with a parent."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "sources",
+      "star": 1,
+      "title": "Find Reliable Health Info",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Which source is most trustworthy for health facts?",
+          "say": "Government and medical sites like CDC, MedlinePlus and NIH are written and checked by experts.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Most trustworthy:",
+            "options": [
+              "A random video",
+              "An ad selling a pill",
+              "MedlinePlus or CDC"
+            ],
+            "answer": "MedlinePlus or CDC",
+            "why": "Check who wrote it."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "A post says one drink cures everything.",
+          "say": "Big promises and 'miracle cures' are red flags. Ask a doctor.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Miracle cure claims:",
+            "options": [
+              "Definitely true",
+              "Red flag",
+              "Share it fast"
+            ],
+            "answer": "Red flag",
+            "why": "If it sounds too good, it isn't true."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "MedlinePlus (NIH)",
+      "url": "https://medlineplus.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "evaluating health information"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "kitchen.recipe-math",
+  "branch": "kitchen",
+  "tier": 3,
+  "title": "Recipe Hacks",
+  "tagline": "Swaps and seasoning that save dinner",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "kitchen.measure"
+  ],
+  "hideout_item": {
+    "id": "spice-rack",
+    "name": "Spice rack"
+  },
+  "card": {
+    "name": "Recipe Hacker",
+    "flavor": "Salt and acid fix bland."
+  },
+  "irl_quest": {
+    "title": "Taste test",
+    "do": "Help season a family meal by tasting and adding salt or lemon a little at a time."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "swaps",
+      "star": 1,
+      "title": "Baking Swaps",
+      "band": "6-8",
+      "scene": "measuring.svg",
+      "steps": [
+        {
+          "state": [
+            "liquid-pour"
+          ],
+          "show": "Out of buttermilk?",
+          "say": "Stir 1 tablespoon of lemon juice or vinegar into 1 cup of milk and wait 5 minutes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Buttermilk swap:",
+            "options": [
+              "Water + sugar",
+              "Orange juice",
+              "Milk + 1 tbsp lemon juice"
+            ],
+            "answer": "Milk + 1 tbsp lemon juice",
+            "why": "The acid thickens the milk."
+          }
+        },
+        {
+          "state": [
+            "setup"
+          ],
+          "show": "Out of eggs for muffins?",
+          "say": "Mashed banana or applesauce can stand in for an egg in many muffins and pancakes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "One egg swap:",
+            "options": [
+              "A cup of flour",
+              "1/4 cup mashed banana",
+              "Nothing at all"
+            ],
+            "answer": "1/4 cup mashed banana",
+            "why": "Works best in sweet bakes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "season",
+      "star": 2,
+      "title": "Salt + Acid",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Soup tastes flat. First fix?",
+          "say": "Add a pinch of salt or a squeeze of lemon, then taste again.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Flat food needs:",
+            "options": [
+              "A pinch of salt or squeeze of lemon",
+              "A cup of sugar",
+              "More water"
+            ],
+            "answer": "A pinch of salt or squeeze of lemon",
+            "why": "Season a little at a time."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "When do you taste while cooking?",
+          "say": "Taste as you go and right before serving.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Taste:",
+            "options": [
+              "As you go",
+              "Never",
+              "Only after serving"
+            ],
+            "answer": "As you go",
+            "why": "Use a clean spoon each time."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

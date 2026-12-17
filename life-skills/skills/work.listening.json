@@ -1,0 +1,135 @@
+{
+  "id": "work.listening",
+  "branch": "work",
+  "tier": 2,
+  "title": "Real Listening",
+  "tagline": "Active listening and body language",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "headset",
+    "name": "Headset"
+  },
+  "card": {
+    "name": "Listener",
+    "flavor": "Listen to understand."
+  },
+  "irl_quest": {
+    "title": "Listening test",
+    "do": "Next time someone tells you something, summarize it back before you reply."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "active",
+      "star": 1,
+      "title": "Active Listening",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Show you're listening.",
+          "say": "Face them, nod, don't interrupt, then sum up what they said.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the moves",
+            "items": [
+              "Nod and make eye contact",
+              "Sum up what you heard",
+              "Face them, phone away",
+              "Wait until they finish"
+            ],
+            "answer": [
+              "Face them, phone away",
+              "Nod and make eye contact",
+              "Wait until they finish",
+              "Sum up what you heard"
+            ]
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Friend explains a problem. Best reply?",
+          "say": "Sum up first: 'So the group left you out of the project?'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best reply:",
+            "options": [
+              "'Anyway, guess what happened to me'",
+              "'That's nothing'",
+              "'So you felt left out of the group?'"
+            ],
+            "answer": "'So you felt left out of the group?'",
+            "why": "Understand before answering."
+          }
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "star": 2,
+      "title": "Body Language + Space",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "They lean back and cross their arms when you step closer.",
+          "say": "You might be too close. Give them more space.",
+          "interact": {
+            "type": "pick",
+            "prompt": "This may mean:",
+            "options": [
+              "You're too close",
+              "They want a hug",
+              "They love it"
+            ],
+            "answer": "You're too close",
+            "why": "About an arm's length is comfy for most."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Arms crossed, looking away, short answers often mean...",
+          "say": "They may be uncomfortable or ready to go.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Often means:",
+            "options": [
+              "Super excited",
+              "Uncomfortable or ready to leave",
+              "Hungry"
+            ],
+            "answer": "Uncomfortable or ready to leave",
+            "why": "Check in or wrap up."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. Department of Labor - Skills to Pay the Bills",
+      "url": "https://www.dol.gov/agencies/odep/program-areas/individuals/youth/transition/soft-skills",
+      "license": "Public domain (US government work)",
+      "used_for": "listening"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

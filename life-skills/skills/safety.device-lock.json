@@ -1,0 +1,175 @@
+{
+  "id": "safety.device-lock",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Lock Your Devices",
+  "tagline": "Passcodes, updates, signing out",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "lock-screen",
+    "name": "Lock screen"
+  },
+  "card": {
+    "name": "Locked Down",
+    "flavor": "Lock it, update it, sign out."
+  },
+  "irl_quest": {
+    "title": "Device check",
+    "do": "Make sure your phone or tablet has a passcode and the latest update."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "passcode",
+      "star": 1,
+      "title": "Passcode + Biometrics",
+      "band": "3-5",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Best lock for your phone?",
+          "say": "A passcode plus face or fingerprint unlock.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best lock:",
+            "options": [
+              "No lock",
+              "Passcode plus face or fingerprint",
+              "1234"
+            ],
+            "answer": "Passcode plus face or fingerprint",
+            "why": "Lock it before you lose it."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Share your passcode with friends?",
+          "say": "Only with your parents.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Share passcodes with:",
+            "options": [
+              "Your whole class",
+              "Online friends",
+              "Only your parents"
+            ],
+            "answer": "Only your parents",
+            "why": "Friends change."
+          }
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "star": 2,
+      "title": "Install Updates",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Why install software updates?",
+          "say": "Updates patch security holes hackers use.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Updates:",
+            "options": [
+              "Slow you down on purpose",
+              "Patch security holes",
+              "Delete your games"
+            ],
+            "answer": "Patch security holes",
+            "why": "Turn on auto-updates."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Update popped up from a random website?",
+          "say": "Only update from your device's real settings or official app store.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Update from:",
+            "options": [
+              "Your device settings or app store",
+              "A pop-up on a website",
+              "A text link"
+            ],
+            "answer": "Your device settings or app store",
+            "why": "Fake updates carry malware."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sign-out",
+      "star": 3,
+      "title": "Sign Out of Shared Computers",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Done on a school library computer.",
+          "say": "Sign out of every account and close the browser.",
+          "interact": {
+            "type": "pick",
+            "prompt": "When done:",
+            "options": [
+              "Just walk away",
+              "Sign out and close the browser",
+              "Leave it logged in for a friend"
+            ],
+            "answer": "Sign out and close the browser",
+            "why": "Next user can't get into your stuff."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Browser asks 'Save password?' on a shared computer.",
+          "say": "Say Never.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Answer:",
+            "options": [
+              "Never",
+              "Save it",
+              "Save it for everyone"
+            ],
+            "answer": "Never",
+            "why": "Shared computers aren't yours."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CISA - Secure Our World",
+      "url": "https://www.cisa.gov/secure-our-world",
+      "license": "Public domain (US government work)",
+      "used_for": "passcodes, updates"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

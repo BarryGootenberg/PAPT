@@ -1,0 +1,91 @@
+{
+  "id": "kitchen.rice",
+  "branch": "kitchen",
+  "tier": 3,
+  "title": "Fluffy Rice",
+  "tagline": "No mush, no crunch, no burnt bottom",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Ask before using the stove or oven.",
+    "Lift lids away from your face."
+  ],
+  "requires": [
+    "kitchen.measure"
+  ],
+  "hideout_item": {
+    "id": "rice-pot",
+    "name": "Rice pot"
+  },
+  "card": {
+    "name": "Rice Master",
+    "flavor": "Rinse, simmer, lid on, rest."
+  },
+  "irl_quest": {
+    "title": "Rice night",
+    "do": "With a parent, cook a pot of white rice for dinner."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "white-rice",
+      "star": 1,
+      "title": "Stovetop White Rice",
+      "band": "6-8",
+      "scene": "pot.svg",
+      "steps": [
+        {
+          "state": [
+            "dry"
+          ],
+          "show": "Why rinse rice first?",
+          "say": "Rinsing washes off extra starch, so the rice cooks fluffy instead of gluey.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Rinse rice to:",
+            "options": [
+              "Make it crunchy",
+              "Add flavor",
+              "Wash off starch so it's fluffy"
+            ],
+            "answer": "Wash off starch so it's fluffy",
+            "why": "Rinse until the water runs mostly clear."
+          }
+        },
+        {
+          "state": [
+            "boiling"
+          ],
+          "show": "Simmer, don't peek.",
+          "say": "Common ratio: 1 cup long-grain rice to about 2 cups water. Follow the bag for your rice.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the cook",
+            "items": [
+              "Bring rice and water to a boil",
+              "Off the heat, rest 5, fluff",
+              "Rinse the rice",
+              "Lid on, lowest heat, about 18 minutes"
+            ],
+            "answer": [
+              "Rinse the rice",
+              "Bring rice and water to a boil",
+              "Lid on, lowest heat, about 18 minutes",
+              "Off the heat, rest 5, fluff"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

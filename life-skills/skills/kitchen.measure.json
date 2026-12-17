@@ -97,6 +97,51 @@
           }
         }
       ]
+    },
+    {
+      "id": "scale-recipe",
+      "star": 2,
+      "title": "Halve or Double a Recipe",
+      "band": "6-8",
+      "scene": "measuring.svg",
+      "steps": [
+        {
+          "state": [
+            "setup"
+          ],
+          "show": "Recipe needs 3/4 cup. You're making half.",
+          "say": "Half of 3/4 is 3/8 cup, which is 6 tablespoons.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Half of 3/4 cup is:",
+            "options": [
+              "1 cup",
+              "2 tablespoons",
+              "6 tablespoons"
+            ],
+            "answer": "6 tablespoons",
+            "why": "3/4 cup = 12 tablespoons, half is 6."
+          }
+        },
+        {
+          "state": [
+            "leveled"
+          ],
+          "show": "Doubling cookies: double the baking time too?",
+          "say": "Double the ingredients, not the time. Bake two trays and check at the original time.",
+          "interact": {
+            "type": "pick",
+            "prompt": "When you double a recipe:",
+            "options": [
+              "Double ingredients, keep the bake time",
+              "Double the time too",
+              "Double the oven heat"
+            ],
+            "answer": "Double ingredients, keep the bake time",
+            "why": "Bigger batches go on more trays."
+          }
+        }
+      ]
     }
   ],
   "sources": [

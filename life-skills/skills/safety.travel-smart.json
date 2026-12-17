@@ -1,0 +1,177 @@
+{
+  "id": "safety.travel-smart",
+  "branch": "safety",
+  "tier": 3,
+  "title": "Travel Smart",
+  "tagline": "Airports, hotels and travel backups",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "safety.street-smart"
+  ],
+  "hideout_item": {
+    "id": "boarding-pass",
+    "name": "Boarding pass"
+  },
+  "card": {
+    "name": "Jet Setter",
+    "flavor": "ID, phone, backup cash."
+  },
+  "irl_quest": {
+    "title": "Trip prep",
+    "do": "Before your next trip, find the fire exit map in your hotel room or plan your airport steps."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "airport",
+      "star": 1,
+      "title": "Airport Basics",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Gate board shows your flight 'Gate change: B14.'",
+          "say": "Go to the new gate. Check the boards again near boarding time.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Gate change:",
+            "options": [
+              "Go to the new gate",
+              "Stay at the old gate",
+              "Leave the airport"
+            ],
+            "answer": "Go to the new gate",
+            "why": "Boards update often."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Where do your boarding pass and ID go?",
+          "say": "One secure, easy pocket so you can show them fast and not lose them.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep them:",
+            "options": [
+              "In one secure pocket",
+              "Loose in your bag",
+              "Handed to strangers"
+            ],
+            "answer": "In one secure pocket",
+            "why": "Security asks for them often."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hotel",
+      "star": 2,
+      "title": "Hotel Safety",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Just checked into a hotel. First safety step?",
+          "say": "Find the fire exit map on the door and count doors to the nearest exit.",
+          "interact": {
+            "type": "pick",
+            "prompt": "First step:",
+            "options": [
+              "Find the fire exit map",
+              "Jump on the bed",
+              "Open the door for anyone"
+            ],
+            "answer": "Find the fire exit map",
+            "why": "Know two ways out."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Someone knocks saying they're staff, and you didn't call.",
+          "say": "Don't open. Call the front desk to check.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Call the front desk first",
+              "Open right away",
+              "Shout your room number"
+            ],
+            "answer": "Call the front desk first",
+            "why": "Always use the door lock."
+          }
+        }
+      ]
+    },
+    {
+      "id": "backups",
+      "star": 3,
+      "title": "Travel Backups + Lost Passport",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Smart travel backups?",
+          "say": "A charged power bank and some emergency cash kept separate from your wallet.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pack:",
+            "options": [
+              "Power bank and separate cash",
+              "All cash in one wallet",
+              "Nothing"
+            ],
+            "answer": "Power bank and separate cash",
+            "why": "Lose one, still have the other."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Passport lost on an international trip.",
+          "say": "Report it to local police and contact the nearest U.S. embassy or consulate.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Lost passport abroad:",
+            "options": [
+              "Fly home without it",
+              "Police report + U.S. embassy",
+              "Ignore it"
+            ],
+            "answer": "Police report + U.S. embassy",
+            "why": "Carry a photo of your passport page."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. Department of State - Travel.State.Gov",
+      "url": "https://travel.state.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "lost passport abroad"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "kitchen.saute",
+  "branch": "kitchen",
+  "tier": 3,
+  "title": "Stovetop Basics",
+  "tagline": "Toast spices, sauté onions, steam broccoli",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Ask before using the stove or oven.",
+    "Lift lids away from your face."
+  ],
+  "requires": [
+    "kitchen.read-recipe"
+  ],
+  "hideout_item": {
+    "id": "saute-pan",
+    "name": "Saute pan"
+  },
+  "card": {
+    "name": "Flavor Builder",
+    "flavor": "Onions first, garlic last."
+  },
+  "irl_quest": {
+    "title": "Help with dinner",
+    "do": "With a parent, sauté onions and garlic for a family meal."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "saute",
+      "star": 1,
+      "title": "Sauté Onions + Garlic",
+      "band": "6-8",
+      "scene": "pan.svg",
+      "steps": [
+        {
+          "state": [
+            "warm-butter"
+          ],
+          "show": "Onions and garlic: which goes in first?",
+          "say": "Onions first, about 5 minutes. Garlic burns fast, so it goes in for the last minute.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Add first:",
+            "options": [
+              "Garlic",
+              "Onions",
+              "Both at once on high heat"
+            ],
+            "answer": "Onions",
+            "why": "Burnt garlic tastes bitter."
+          }
+        },
+        {
+          "state": [
+            "soft-curds"
+          ],
+          "show": "How do you know onions are ready?",
+          "say": "They turn soft and see-through and smell sweet.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Onions are ready when:",
+            "options": [
+              "Soft and see-through",
+              "Black and crispy",
+              "Still white and hard"
+            ],
+            "answer": "Soft and see-through",
+            "why": "Stir often on medium."
+          }
+        }
+      ]
+    },
+    {
+      "id": "spices",
+      "star": 2,
+      "title": "Toast Spices",
+      "band": "6-8",
+      "scene": "pan.svg",
+      "steps": [
+        {
+          "state": [
+            "cold"
+          ],
+          "show": "Toasting whole spices in a dry pan. When are they done?",
+          "say": "When they smell strong and toasty, about a minute. Then off the heat right away.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Spices are toasted when:",
+            "options": [
+              "They smell strong, about 1 minute",
+              "They smoke black",
+              "After 10 minutes"
+            ],
+            "answer": "They smell strong, about 1 minute",
+            "why": "They go from toasty to burnt fast."
+          }
+        },
+        {
+          "state": [
+            "warm-butter"
+          ],
+          "show": "Should you walk away while spices toast?",
+          "say": "Stay and keep them moving. It only takes a minute to burn them.",
+          "interact": {
+            "type": "pick",
+            "prompt": "While toasting:",
+            "options": [
+              "Go check your phone",
+              "Stay and shake the pan",
+              "Turn heat to high"
+            ],
+            "answer": "Stay and shake the pan",
+            "why": "Watch the pan the whole time."
+          }
+        }
+      ]
+    },
+    {
+      "id": "steam",
+      "star": 3,
+      "title": "Steam Broccoli",
+      "band": "6-8",
+      "scene": "pot.svg",
+      "steps": [
+        {
+          "state": [
+            "boiling"
+          ],
+          "show": "Crisp-tender broccoli steams for about...",
+          "say": "About 4 to 5 minutes over boiling water, until bright green and a fork just goes in.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Steam broccoli about:",
+            "options": [
+              "30 minutes",
+              "30 seconds",
+              "4 to 5 minutes"
+            ],
+            "answer": "4 to 5 minutes",
+            "why": "Bright green means done. Gray means overcooked."
+          }
+        },
+        {
+          "state": [
+            "cooked"
+          ],
+          "show": "Lifting the lid off a steamer. Which way?",
+          "say": "Tilt the lid away from you so the steam rolls away from your face.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Open the lid:",
+            "options": [
+              "Tilted away from you",
+              "Toward your face",
+              "Straight up fast"
+            ],
+            "answer": "Tilted away from you",
+            "why": "Steam burns."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

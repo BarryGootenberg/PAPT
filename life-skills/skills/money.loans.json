@@ -1,0 +1,132 @@
+{
+  "id": "money.loans",
+  "branch": "money",
+  "tier": 4,
+  "title": "Borrowing Smart",
+  "tagline": "Student loans and loans to avoid",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.credit-interest"
+  ],
+  "hideout_item": {
+    "id": "loan-papers",
+    "name": "Loan papers"
+  },
+  "card": {
+    "name": "Borrow Wise",
+    "flavor": "Free money first, borrow last."
+  },
+  "irl_quest": {
+    "title": "College money talk",
+    "do": "With a parent, look up the FAFSA on StudentAid.gov together."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "student",
+      "star": 1,
+      "title": "Student Loan Basics",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Federal subsidized loans are different because...",
+          "say": "The government pays the interest while you're in school.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Subsidized:",
+            "options": [
+              "No interest ever",
+              "Interest paid while in school",
+              "Private bank only"
+            ],
+            "answer": "Interest paid while in school",
+            "why": "Unsubsidized grows interest the whole time."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Before any loan, look for...",
+          "say": "Free money first: grants and scholarships, through the FAFSA.",
+          "interact": {
+            "type": "pick",
+            "prompt": "First look for:",
+            "options": [
+              "The biggest loan",
+              "Payday loans",
+              "Grants and scholarships"
+            ],
+            "answer": "Grants and scholarships",
+            "why": "Borrow only what you need."
+          }
+        }
+      ]
+    },
+    {
+      "id": "predatory",
+      "star": 2,
+      "title": "Payday + Title Loans",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Payday loans often have yearly rates around...",
+          "say": "Hundreds of percent. They can trap people in debt cycles.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Payday loan rates:",
+            "options": [
+              "0%",
+              "1%",
+              "Hundreds of percent a year"
+            ],
+            "answer": "Hundreds of percent a year",
+            "why": "Avoid them."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "A title loan uses...",
+          "say": "Your car as collateral. Miss payments and you can lose the car.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Title loans risk:",
+            "options": [
+              "Nothing",
+              "Your phone",
+              "Losing your car"
+            ],
+            "answer": "Losing your car",
+            "why": "Look for safer options."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "StudentAid.gov",
+      "url": "https://studentaid.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "loan types, FAFSA"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

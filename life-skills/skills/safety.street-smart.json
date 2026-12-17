@@ -1,0 +1,180 @@
+{
+  "id": "safety.street-smart",
+  "branch": "safety",
+  "tier": 1,
+  "title": "Street Smart",
+  "tagline": "Crosswalks, eye contact, ears open",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "crosswalk-sign",
+    "name": "Crosswalk sign"
+  },
+  "card": {
+    "name": "Street Pro",
+    "flavor": "See the driver, be seen."
+  },
+  "irl_quest": {
+    "title": "Walk check",
+    "do": "On your next walk with a parent, show them how you cross at the crosswalk."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "cross",
+      "star": 1,
+      "title": "Cross Safely",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Crossing the street.",
+          "say": "Use the crosswalk, stop at the curb, look left, right, left, and make eye contact with drivers.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the crossing",
+            "items": [
+              "Stop at the curb",
+              "Make eye contact, then walk",
+              "Go to the crosswalk",
+              "Look left, right, left"
+            ],
+            "answer": [
+              "Go to the crosswalk",
+              "Stop at the curb",
+              "Look left, right, left",
+              "Make eye contact, then walk"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why make eye contact with a driver?",
+          "say": "So you know they actually see you before you step out.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Eye contact means:",
+            "options": [
+              "You're being rude",
+              "The driver sees you",
+              "You can walk without looking"
+            ],
+            "answer": "The driver sees you",
+            "why": "No eye contact, no step."
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-sidewalk",
+      "star": 2,
+      "title": "No Sidewalk?",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "No sidewalk. Which side of the road?",
+          "say": "Walk facing traffic so you can see cars coming at you.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Walk:",
+            "options": [
+              "With your back to traffic",
+              "Facing traffic",
+              "In the middle"
+            ],
+            "answer": "Facing traffic",
+            "why": "See them, step aside."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Walking at dusk?",
+          "say": "Wear bright colors or a light so drivers spot you.",
+          "interact": {
+            "type": "pick",
+            "prompt": "At dusk wear:",
+            "options": [
+              "All black",
+              "Bright colors or a light",
+              "Nothing special"
+            ],
+            "answer": "Bright colors or a light",
+            "why": "Be seen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ears-open",
+      "star": 3,
+      "title": "Ears Open Near Traffic",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Headphones while crossing?",
+          "say": "Take one out or pause near traffic. You need to hear cars, horns and bikes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Near traffic:",
+            "options": [
+              "Max volume",
+              "Noise canceling on",
+              "One ear free or paused"
+            ],
+            "answer": "One ear free or paused",
+            "why": "Ears are safety gear."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Texting while walking across a street?",
+          "say": "Phone down until you're across.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Crossing:",
+            "options": [
+              "Keep texting",
+              "Phone down",
+              "Video call"
+            ],
+            "answer": "Phone down",
+            "why": "Heads up."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NHTSA",
+      "url": "https://www.nhtsa.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "pedestrian safety"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

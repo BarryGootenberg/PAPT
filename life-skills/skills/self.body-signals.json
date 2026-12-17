@@ -1,0 +1,132 @@
+{
+  "id": "self.body-signals",
+  "branch": "self",
+  "tier": 3,
+  "title": "Listen to Your Body",
+  "tagline": "Soreness vs injury, and head-bump warning signs",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Not sure or it's getting worse? Tell a trusted adult or a doctor."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "ice-pack",
+    "name": "Ice pack"
+  },
+  "card": {
+    "name": "Body Aware",
+    "flavor": "Sharp pain means stop."
+  },
+  "irl_quest": {
+    "title": "Coach talk",
+    "do": "Ask a coach or parent what your team does when someone bumps their head."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "sore-vs-hurt",
+      "star": 1,
+      "title": "Soreness vs Injury",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Dull ache in your legs the day after a new workout.",
+          "say": "That's normal muscle soreness. It fades in a few days.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Dull ache after exercise:",
+            "options": [
+              "A broken bone",
+              "Normal soreness",
+              "A reason to never move again"
+            ],
+            "answer": "Normal soreness",
+            "why": "Gentle movement helps."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Sudden sharp pain, swelling, or you can't put weight on it.",
+          "say": "Stop and tell an adult. That could be an injury that needs a doctor.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Sharp pain and swelling:",
+            "options": [
+              "Play through it",
+              "Stop and tell an adult",
+              "Hide it"
+            ],
+            "answer": "Stop and tell an adult",
+            "why": "Sharp means stop."
+          }
+        }
+      ]
+    },
+    {
+      "id": "concussion",
+      "star": 2,
+      "title": "Head Bump Warning Signs",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Bumped your head in a game. Which is a warning sign?",
+          "say": "Headache, dizziness, confusion, throwing up or feeling foggy after a hit to the head.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A warning sign:",
+            "options": [
+              "Feeling totally normal",
+              "Being hungry",
+              "Dizzy or confused"
+            ],
+            "answer": "Dizzy or confused",
+            "why": "Tell a coach or parent right away."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Teammate hit their head and seems off. They should...",
+          "say": "Sit out and get checked by an adult. When in doubt, sit them out.",
+          "interact": {
+            "type": "pick",
+            "prompt": "They should:",
+            "options": [
+              "Go right back in",
+              "Sit out and tell an adult",
+              "Walk it off alone"
+            ],
+            "answer": "Sit out and tell an adult",
+            "why": "Brains need rest to heal."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC",
+      "url": "https://www.cdc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "HEADS UP concussion signs"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "kitchen.fire-safety",
+  "branch": "kitchen",
+  "tier": 2,
+  "title": "Kitchen Fire Safety",
+  "tagline": "Grease fire? Lid on, never water",
+  "hazards": [
+    "heat"
+  ],
+  "together": true,
+  "safety": [
+    "Never put water on a grease fire.",
+    "If a fire grows, get out and call 911."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "pan-lid",
+    "name": "Pan lid"
+  },
+  "card": {
+    "name": "Fire Smart",
+    "flavor": "Lid on. Burner off. Never water."
+  },
+  "irl_quest": {
+    "title": "Lid check",
+    "do": "With a parent, find which lid fits each pan and where the baking soda is kept."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "stove-habits",
+      "star": 1,
+      "title": "Safe Stove Habits",
+      "band": "3-5",
+      "scene": "pot.svg",
+      "steps": [
+        {
+          "state": [
+            "boiling"
+          ],
+          "show": "Which way do pot handles point?",
+          "say": "Turn handles inward so nobody bumps them and spills something hot.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pot handles point:",
+            "options": [
+              "Out past the edge",
+              "At the door",
+              "In, over the counter"
+            ],
+            "answer": "In, over the counter",
+            "why": "Bumped handles cause bad burns."
+          }
+        },
+        {
+          "state": [
+            "boiling"
+          ],
+          "show": "Grab a hot pan with a damp oven mitt?",
+          "say": "A wet mitt turns heat into steam and burns right through. Mitts must be dry.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Oven mitts must be:",
+            "options": [
+              "Wet",
+              "Dry",
+              "Either is fine"
+            ],
+            "answer": "Dry",
+            "why": "Steam burns fast."
+          }
+        }
+      ]
+    },
+    {
+      "id": "grease-fire",
+      "star": 2,
+      "title": "Grease Fire: What To Do",
+      "band": "6-8",
+      "scene": "pan.svg",
+      "steps": [
+        {
+          "state": [
+            "cold"
+          ],
+          "show": "Oil in the pan catches fire. Do you add water?",
+          "say": "Never. Water makes burning grease explode. Slide a lid on and turn off the burner.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Small grease fire:",
+            "options": [
+              "Lid on, burner off",
+              "Throw water on it",
+              "Carry the pan outside"
+            ],
+            "answer": "Lid on, burner off",
+            "why": "No air, no fire."
+          }
+        },
+        {
+          "state": [
+            "cold"
+          ],
+          "show": "Small fire, your moves.",
+          "say": "If it's small: lid on, burner off, baking soda if needed. If it grows, get out and call 911.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the moves",
+            "items": [
+              "Turn off the burner",
+              "If it grows: get out, call 911",
+              "Slide a lid on",
+              "Leave the lid on to cool"
+            ],
+            "answer": [
+              "Slide a lid on",
+              "Turn off the burner",
+              "Leave the lid on to cool",
+              "If it grows: get out, call 911"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. Fire Administration",
+      "url": "https://www.usfa.fema.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "cooking fire safety"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

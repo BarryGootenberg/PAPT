@@ -1,0 +1,124 @@
+{
+  "id": "work.reliable-friend",
+  "branch": "work",
+  "tier": 1,
+  "title": "Reliable Friend",
+  "tagline": "Make plans, keep them, no ghosting",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "calendar",
+    "name": "Calendar"
+  },
+  "card": {
+    "name": "Ride or Die",
+    "flavor": "Say what you'll do. Do it."
+  },
+  "irl_quest": {
+    "title": "Follow-through",
+    "do": "Make one plan with a friend this week and confirm it the day before."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "plans",
+      "star": 1,
+      "title": "Make Plans + Follow Through",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "'We should hang out sometime' never happens. Fix?",
+          "say": "Make it real: day, time, place.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Make plans with:",
+            "options": [
+              "'Sometime maybe'",
+              "A day, time and place",
+              "Nothing"
+            ],
+            "answer": "A day, time and place",
+            "why": "Specific plans happen."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "You said you'd be there at 3.",
+          "say": "Be there at 3, or text early if something changes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Being reliable means:",
+            "options": [
+              "Show up whenever",
+              "Ghost",
+              "Show up on time or text early"
+            ],
+            "answer": "Show up on time or text early",
+            "why": "Reliable people get trusted."
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-ghost",
+      "star": 2,
+      "title": "Cancel Without Ghosting",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Something came up and you can't make it.",
+          "say": "Text as soon as you know: 'Sorry, can't make it today. Can we do Saturday?'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Send:",
+            "options": [
+              "Nothing, just don't show",
+              "Text an hour after",
+              "'Sorry, can't make it. Saturday?'"
+            ],
+            "answer": "'Sorry, can't make it. Saturday?'",
+            "why": "Early and honest."
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "Ghosting someone usually makes them feel...",
+          "say": "Ignored and confused.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Ghosting makes people feel:",
+            "options": [
+              "Happy",
+              "Ignored",
+              "Nothing"
+            ],
+            "answer": "Ignored",
+            "why": "A short text is kinder."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

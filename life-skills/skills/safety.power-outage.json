@@ -71,6 +71,51 @@
           }
         }
       ]
+    },
+    {
+      "id": "power-line",
+      "star": 2,
+      "title": "Downed Power Line",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "A power line is down on your street.",
+          "say": "Stay far away, at least 35 feet, and keep others away. Call 911.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Downed line:",
+            "options": [
+              "Poke it with a stick",
+              "Step over it",
+              "Stay far away and call 911"
+            ],
+            "answer": "Stay far away and call 911",
+            "why": "Treat every line as live."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "A downed line is touching a puddle near you.",
+          "say": "Water carries electricity. Stay out of the water and back away.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Line in a puddle:",
+            "options": [
+              "Splash through quickly",
+              "Touch to test it",
+              "Stay out of the water"
+            ],
+            "answer": "Stay out of the water",
+            "why": "Electricity travels through water."
+          }
+        }
+      ]
     }
   ],
   "sources": [

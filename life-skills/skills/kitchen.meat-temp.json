@@ -1,0 +1,137 @@
+{
+  "id": "kitchen.meat-temp",
+  "branch": "kitchen",
+  "tier": 4,
+  "title": "Cook Meat Safely",
+  "tagline": "Chicken at 165°F, beef browned and drained",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Use a food thermometer.",
+    "Wash hands after raw meat."
+  ],
+  "requires": [
+    "kitchen.food-safety"
+  ],
+  "hideout_item": {
+    "id": "meat-thermometer",
+    "name": "Meat thermometer"
+  },
+  "card": {
+    "name": "Temp Checker",
+    "flavor": "165°F. Check, don't guess."
+  },
+  "irl_quest": {
+    "title": "Thermometer check",
+    "do": "With a parent, use a food thermometer to check cooked chicken at dinner."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "chicken",
+      "star": 1,
+      "title": "Pan-Seared Chicken Breast",
+      "band": "9-12",
+      "scene": "pan.svg",
+      "steps": [
+        {
+          "state": [
+            "warm-butter"
+          ],
+          "show": "Chicken is safe to eat at what inside temperature?",
+          "say": "Poultry must reach 165°F in the thickest part, checked with a food thermometer.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Chicken is safe at:",
+            "options": [
+              "165°F",
+              "100°F",
+              "130°F"
+            ],
+            "answer": "165°F",
+            "why": "Color alone can fool you."
+          }
+        },
+        {
+          "state": [
+            "cold"
+          ],
+          "show": "After touching raw chicken, then what?",
+          "say": "Wash your hands and anything the raw chicken touched before touching other food.",
+          "interact": {
+            "type": "pick",
+            "prompt": "After raw chicken:",
+            "options": [
+              "Wipe hands on a towel",
+              "Touch the salad",
+              "Wash hands and tools"
+            ],
+            "answer": "Wash hands and tools",
+            "why": "Raw poultry can spread germs."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ground-beef",
+      "star": 2,
+      "title": "Brown + Drain Ground Beef",
+      "band": "9-12",
+      "scene": "pan.svg",
+      "steps": [
+        {
+          "state": [
+            "soft-curds"
+          ],
+          "show": "Ground beef is done when...",
+          "say": "No pink left and it reaches 160°F.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Ground beef is done at:",
+            "options": [
+              "Still red inside",
+              "160°F, no pink",
+              "120°F"
+            ],
+            "answer": "160°F, no pink",
+            "why": "Break it up as it cooks."
+          }
+        },
+        {
+          "state": [
+            "cold"
+          ],
+          "show": "Where does the hot grease go?",
+          "say": "Never down the sink: it clogs pipes. Pour it into a can, let it harden, then toss it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Drain grease into:",
+            "options": [
+              "A can, then the trash",
+              "The sink",
+              "The toilet"
+            ],
+            "answer": "A can, then the trash",
+            "why": "Grease hardens in pipes."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "USDA FoodSafety.gov",
+      "url": "https://www.foodsafety.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "safe minimum temperatures 165°F / 160°F"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

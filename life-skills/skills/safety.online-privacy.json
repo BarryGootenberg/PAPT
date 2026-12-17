@@ -111,6 +111,51 @@
           }
         }
       ]
+    },
+    {
+      "id": "2fa",
+      "star": 3,
+      "title": "2FA + Password Manager",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Two-factor authentication (2FA) means...",
+          "say": "A second step, like a code on your phone, so a stolen password alone can't get in.",
+          "interact": {
+            "type": "pick",
+            "prompt": "2FA adds:",
+            "options": [
+              "A second check, like a code",
+              "A second password that's the same",
+              "Nothing"
+            ],
+            "answer": "A second check, like a code",
+            "why": "Turn it on for email and games."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Same password everywhere?",
+          "say": "One leak unlocks everything. A password manager makes a different strong password for every site.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Better plan:",
+            "options": [
+              "A password manager, unique passwords",
+              "One password for all",
+              "Password on a sticky note on the screen"
+            ],
+            "answer": "A password manager, unique passwords",
+            "why": "Ask a parent to set one up."
+          }
+        }
+      ]
     }
   ],
   "sources": [

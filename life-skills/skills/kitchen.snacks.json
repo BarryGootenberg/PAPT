@@ -1,0 +1,121 @@
+{
+  "id": "kitchen.snacks",
+  "branch": "kitchen",
+  "tier": 1,
+  "title": "Smart Snacks + Smoothies",
+  "tagline": "Snacks that keep you full, not crashed",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "snack-board",
+    "name": "Snack board"
+  },
+  "card": {
+    "name": "Fuel Up",
+    "flavor": "Protein, fiber, healthy fat."
+  },
+  "irl_quest": {
+    "title": "Snack plate",
+    "do": "Build a snack plate for yourself with a protein, a fiber food and a healthy fat."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "snack-plate",
+      "star": 1,
+      "title": "Balanced Snack Plate",
+      "band": "3-5",
+      "scene": "plate.svg",
+      "steps": [
+        {
+          "state": [
+            "empty"
+          ],
+          "show": "Which snack plate keeps you full longest?",
+          "say": "Mix protein, fiber and a healthy fat, like cheese, apple slices and nuts.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The filling plate:",
+            "options": [
+              "Just candy",
+              "Cheese, apple and nuts",
+              "Only chips"
+            ],
+            "answer": "Cheese, apple and nuts",
+            "why": "Protein and fiber digest slowly."
+          }
+        },
+        {
+          "state": [
+            "set"
+          ],
+          "show": "Fill the plate.",
+          "say": "Protein, fiber and fat each take a section of the plate.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-plate",
+            "prompt": "Tap the plate to build it",
+            "done": [
+              "balanced"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "smoothie",
+      "star": 2,
+      "title": "Smoothie, Less Sugar",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Which makes a smoothie sweet without added sugar?",
+          "say": "A frozen banana or berries add natural sweetness and thickness.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Sweeten with:",
+            "options": [
+              "Five spoons of sugar",
+              "Frozen banana or berries",
+              "Soda"
+            ],
+            "answer": "Frozen banana or berries",
+            "why": "Fruit does the job."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Add what for staying power?",
+          "say": "Yogurt, milk or nut butter add protein so you're not hungry in an hour.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Add protein with:",
+            "options": [
+              "More juice",
+              "Yogurt or nut butter",
+              "Ice only"
+            ],
+            "answer": "Yogurt or nut butter",
+            "why": "Protein keeps you full."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

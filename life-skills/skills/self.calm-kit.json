@@ -1,0 +1,200 @@
+{
+  "id": "self.calm-kit",
+  "branch": "self",
+  "tier": 2,
+  "title": "Build a Calm Kit",
+  "tagline": "Playlist, worry list, gratitude log",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "headphones",
+    "name": "Headphones"
+  },
+  "card": {
+    "name": "Calm Builder",
+    "flavor": "Tools ready before you need them."
+  },
+  "irl_quest": {
+    "title": "Kit build",
+    "do": "Make a 5-song calm playlist and save it on a device you use."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "toolkit",
+      "star": 1,
+      "title": "Calm Toolkit",
+      "band": "3-5",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Build your calm kit.",
+          "say": "List what calms you down so it's ready on a tough day.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "Calm kit",
+            "prompt": "Your calm kit (stays on this device)",
+            "fields": [
+              {
+                "id": "songs",
+                "label": "Calm songs",
+                "placeholder": "3 songs that relax you"
+              },
+              {
+                "id": "place",
+                "label": "Calm place",
+                "placeholder": "My room, the backyard"
+              },
+              {
+                "id": "person",
+                "label": "Person to talk to",
+                "placeholder": "Mom, coach, best friend"
+              }
+            ]
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "When do you build a calm kit?",
+          "say": "On a good day, so it's ready when a hard day comes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Build it:",
+            "options": [
+              "Only mid-meltdown",
+              "On a good day",
+              "Never"
+            ],
+            "answer": "On a good day",
+            "why": "Prep beats panic."
+          }
+        }
+      ]
+    },
+    {
+      "id": "worry-list",
+      "star": 2,
+      "title": "Worry List Before Bed",
+      "band": "6-8",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Worries keep you awake. Try...",
+          "say": "Write them down with one next step each. Your brain can let go once it's on paper.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Try:",
+            "options": [
+              "Write worries + one next step",
+              "Keep replaying them",
+              "Check your phone"
+            ],
+            "answer": "Write worries + one next step",
+            "why": "Paper holds it for you."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Tonight's worry list.",
+          "say": "Write a worry and one small thing you can do about it.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "Worry list",
+            "prompt": "Your worry list (stays on this device)",
+            "fields": [
+              {
+                "id": "worry",
+                "label": "Worry",
+                "placeholder": "Science test Friday"
+              },
+              {
+                "id": "step",
+                "label": "One small step",
+                "placeholder": "Study 20 minutes tomorrow"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gratitude",
+      "star": 3,
+      "title": "Gratitude Log",
+      "band": "6-8",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Three good things.",
+          "say": "Write three good things from today, even tiny ones.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "Gratitude log",
+            "prompt": "Your gratitude log (stays on this device)",
+            "fields": [
+              {
+                "id": "one",
+                "label": "Good thing 1",
+                "placeholder": "Pizza for lunch"
+              },
+              {
+                "id": "two",
+                "label": "Good thing 2",
+                "placeholder": "Friend made me laugh"
+              },
+              {
+                "id": "three",
+                "label": "Good thing 3",
+                "placeholder": "Finished my project"
+              }
+            ]
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Why write good things down?",
+          "say": "It trains your brain to notice good stuff, which helps your mood over time.",
+          "interact": {
+            "type": "pick",
+            "prompt": "It helps by:",
+            "options": [
+              "Making you famous",
+              "Training your brain to notice good stuff",
+              "Nothing"
+            ],
+            "answer": "Training your brain to notice good stuff",
+            "why": "Small habit, big payoff."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

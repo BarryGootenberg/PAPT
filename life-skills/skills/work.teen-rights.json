@@ -1,0 +1,130 @@
+{
+  "id": "work.teen-rights",
+  "branch": "work",
+  "tier": 3,
+  "title": "Teen Worker Rights",
+  "tagline": "Labor rules and speaking up safely",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "rights-card",
+    "name": "Rights card"
+  },
+  "card": {
+    "name": "Know Your Rights",
+    "flavor": "Unsafe? Speak up."
+  },
+  "irl_quest": {
+    "title": "Rules check",
+    "do": "Look up teen work hour rules on YouthRules.gov with a parent."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "rules",
+      "star": 1,
+      "title": "Teen Labor Rules",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Federal law limits work hours for 14- and 15-year-olds...",
+          "say": "Yes, especially on school days, and bans some dangerous jobs for teens under 18.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Teen work hours:",
+            "options": [
+              "Have legal limits",
+              "Have no limits",
+              "Are up to the boss only"
+            ],
+            "answer": "Have legal limits",
+            "why": "Florida has its own rules too."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Paid less than minimum wage?",
+          "say": "Most jobs must pay at least minimum wage. Talk to a parent and look it up.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Below minimum wage:",
+            "options": [
+              "Accept it",
+              "Keep quiet",
+              "Talk to a parent and check the law"
+            ],
+            "answer": "Talk to a parent and check the law",
+            "why": "Know your pay rights."
+          }
+        }
+      ]
+    },
+    {
+      "id": "speak-up",
+      "star": 2,
+      "title": "Speak Up if Unsafe",
+      "band": "9-12",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "A coworker or boss harasses you or asks you to do something unsafe.",
+          "say": "Say no, tell a parent and another manager or HR. It's not your fault.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Say no and tell a parent and HR",
+              "Go along with it",
+              "Keep it secret"
+            ],
+            "answer": "Say no and tell a parent and HR",
+            "why": "You have the right to a safe workplace."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Write down what happened?",
+          "say": "Yes: date, time, what was said or done, who saw it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep notes:",
+            "options": [
+              "No notes",
+              "Post it online first",
+              "Date, what happened, witnesses"
+            ],
+            "answer": "Date, what happened, witnesses",
+            "why": "Records help adults help you."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. Department of Labor - YouthRules!",
+      "url": "https://www.dol.gov/agencies/whd/youthrules",
+      "license": "Public domain (US government work)",
+      "used_for": "teen hours, hazardous jobs, minimum wage"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

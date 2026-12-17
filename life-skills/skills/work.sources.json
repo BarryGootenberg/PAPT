@@ -1,0 +1,124 @@
+{
+  "id": "work.sources",
+  "branch": "work",
+  "tier": 3,
+  "title": "Source Smart",
+  "tagline": "Cite right and spot trustworthy sites",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "citation-card",
+    "name": "Citation card"
+  },
+  "card": {
+    "name": "Fact Checker",
+    "flavor": "Who wrote it? When? Why?"
+  },
+  "irl_quest": {
+    "title": "Source check",
+    "do": "For your next report, check one website with the who-when-why test."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "cite",
+      "star": 1,
+      "title": "Avoid Plagiarism + Cite",
+      "band": "6-8",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Copying sentences from a website into your essay without credit is...",
+          "say": "Plagiarism. Quote and cite it, or put the idea in your own words and still cite it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "That's:",
+            "options": [
+              "Research",
+              "Totally fine",
+              "Plagiarism"
+            ],
+            "answer": "Plagiarism",
+            "why": "Credit the source."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Rewording a source's idea?",
+          "say": "Still cite where the idea came from.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Reworded ideas:",
+            "options": [
+              "Still need a citation",
+              "Don't need credit",
+              "Are yours now"
+            ],
+            "answer": "Still need a citation",
+            "why": "Ideas belong to their authors."
+          }
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "star": 2,
+      "title": "Is This Site Trustworthy?",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Which source is more trustworthy for a science report?",
+          "say": "A university, government or expert source with an author and date.",
+          "interact": {
+            "type": "pick",
+            "prompt": "More trustworthy:",
+            "options": [
+              "A .gov or university page with an author",
+              "An anonymous post",
+              "An ad"
+            ],
+            "answer": "A .gov or university page with an author",
+            "why": "Check who, when, why."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "A site has no author, no date, and lots of ads.",
+          "say": "Be careful. Look for a better source that backs it up.",
+          "interact": {
+            "type": "pick",
+            "prompt": "This site:",
+            "options": [
+              "Is perfect",
+              "Is always true",
+              "Needs a better backup source"
+            ],
+            "answer": "Needs a better backup source",
+            "why": "Cross-check facts."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

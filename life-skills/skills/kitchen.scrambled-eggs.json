@@ -143,6 +143,56 @@
           }
         }
       ]
+    },
+    {
+      "id": "over-easy",
+      "star": 3,
+      "title": "Fried Egg, Over-Easy",
+      "band": "6-8",
+      "scene": "pan.svg",
+      "steps": [
+        {
+          "state": [
+            "warm-butter"
+          ],
+          "show": "Pan heat for a fried egg?",
+          "say": "Medium-low with a little butter. Too hot and the bottom burns before the white sets.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Fry an egg on:",
+            "options": [
+              "Medium-low with butter",
+              "Highest heat",
+              "A cold dry pan"
+            ],
+            "answer": "Medium-low with butter",
+            "why": "Gentle heat keeps the yolk runny."
+          }
+        },
+        {
+          "state": [
+            "flat-round"
+          ],
+          "show": "Flip without breaking the yolk.",
+          "say": "Wait until the white is set, slide the spatula all the way under, flip gently, count to 20.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the flip",
+            "items": [
+              "Slide the spatula all the way under",
+              "Cook 20 seconds, slide out",
+              "Wait for the white to set",
+              "Flip low and gentle"
+            ],
+            "answer": [
+              "Wait for the white to set",
+              "Slide the spatula all the way under",
+              "Flip low and gentle",
+              "Cook 20 seconds, slide out"
+            ]
+          }
+        }
+      ]
     }
   ],
   "sources": [

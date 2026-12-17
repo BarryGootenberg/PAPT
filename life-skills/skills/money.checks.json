@@ -1,0 +1,178 @@
+{
+  "id": "money.checks",
+  "branch": "money",
+  "tier": 3,
+  "title": "Checks, Decoded",
+  "tagline": "Routing numbers, writing and depositing checks",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.bank-account"
+  ],
+  "hideout_item": {
+    "id": "checkbook",
+    "name": "Checkbook"
+  },
+  "card": {
+    "name": "Check Writer",
+    "flavor": "Write it in pen. Sign last."
+  },
+  "irl_quest": {
+    "title": "Check practice",
+    "do": "With a parent, look at a voided check and find the routing and account numbers."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "numbers",
+      "star": 1,
+      "title": "Routing vs Account Number",
+      "band": "6-8",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "The 9-digit number at the bottom left of a check is...",
+          "say": "The routing number. It identifies the bank.",
+          "interact": {
+            "type": "pick",
+            "prompt": "9-digit bottom-left number:",
+            "options": [
+              "Your PIN",
+              "Routing number (the bank)",
+              "Your phone number"
+            ],
+            "answer": "Routing number (the bank)",
+            "why": "Next comes your account number."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Who should know your account number?",
+          "say": "Only people and companies you're paying or getting paid by, like an employer for direct deposit.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Share it with:",
+            "options": [
+              "Anyone who asks",
+              "Online strangers",
+              "Only trusted payers and payees"
+            ],
+            "answer": "Only trusted payers and payees",
+            "why": "It's private."
+          }
+        }
+      ]
+    },
+    {
+      "id": "write",
+      "star": 2,
+      "title": "Write a Check",
+      "band": "6-8",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Fill it in, in pen.",
+          "say": "Date, who it's for, the amount in numbers, the amount in words, then sign.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the check",
+            "items": [
+              "Pay to the order of",
+              "Amount in words",
+              "Date",
+              "Amount in numbers",
+              "Signature"
+            ],
+            "answer": [
+              "Date",
+              "Pay to the order of",
+              "Amount in numbers",
+              "Amount in words",
+              "Signature"
+            ]
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Why draw a line after the amount in words?",
+          "say": "So nobody can add extra words to change the amount.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The line stops:",
+            "options": [
+              "Ink from drying",
+              "Nothing",
+              "Anyone changing the amount"
+            ],
+            "answer": "Anyone changing the amount",
+            "why": "Fill empty space."
+          }
+        }
+      ]
+    },
+    {
+      "id": "deposit",
+      "star": 3,
+      "title": "Endorse + Mobile Deposit",
+      "band": "9-12",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Endorsing a check means...",
+          "say": "Signing the back. Many banks want 'For mobile deposit only' written under it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Endorse by:",
+            "options": [
+              "Signing the back",
+              "Signing the front",
+              "Tearing the corner"
+            ],
+            "answer": "Signing the back",
+            "why": "Follow your bank's app."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "After a mobile deposit, the paper check...",
+          "say": "Keep it a couple of weeks until the money clears, then shred it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep the check:",
+            "options": [
+              "Until it clears, then shred",
+              "Throw it away right away",
+              "Deposit it again"
+            ],
+            "answer": "Until it clears, then shred",
+            "why": "Depositing twice is a problem."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

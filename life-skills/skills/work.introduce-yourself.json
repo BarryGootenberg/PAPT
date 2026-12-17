@@ -82,6 +82,51 @@
           }
         }
       ]
+    },
+    {
+      "id": "remember-names",
+      "star": 2,
+      "title": "Remember Their Name",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Just met Maya. Best trick to remember her name?",
+          "say": "Say it back right away: 'Nice to meet you, Maya.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Trick:",
+            "options": [
+              "Hope you remember",
+              "Say it back right away",
+              "Call her 'hey you'"
+            ],
+            "answer": "Say it back right away",
+            "why": "Using it once locks it in."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Forgot someone's name a minute later?",
+          "say": "It happens. Say: 'Sorry, tell me your name one more time?'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Say:",
+            "options": [
+              "Avoid them forever",
+              "Guess a random name",
+              "'Tell me your name one more time?'"
+            ],
+            "answer": "'Tell me your name one more time?'",
+            "why": "Asking is better than avoiding."
+          }
+        }
+      ]
     }
   ],
   "sources": [

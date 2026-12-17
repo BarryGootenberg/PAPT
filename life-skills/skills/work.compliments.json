@@ -1,0 +1,129 @@
+{
+  "id": "work.compliments",
+  "branch": "work",
+  "tier": 1,
+  "title": "Compliments + Thanks",
+  "tagline": "Give, take and write thank-yous",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "thank-you-card",
+    "name": "Thank-you card"
+  },
+  "card": {
+    "name": "Good Vibes",
+    "flavor": "Specific beats generic."
+  },
+  "irl_quest": {
+    "title": "Thank-you note",
+    "do": "Write a short handwritten thank-you to a teacher, coach or relative."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "give-take",
+      "star": 1,
+      "title": "Give + Accept Compliments",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Which compliment means the most?",
+          "say": "Specific ones: 'Your drawing's shading looks so real.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best compliment:",
+            "options": [
+              "'The shading in your drawing looks real.'",
+              "'Nice.'",
+              "'You're okay I guess.'"
+            ],
+            "answer": "'The shading in your drawing looks real.'",
+            "why": "Specific shows you noticed."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Someone compliments you. Best reply?",
+          "say": "Just 'Thank you!' No need to argue or brush it off.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Reply:",
+            "options": [
+              "'Thank you!'",
+              "'No, it's terrible.'",
+              "Ignore it"
+            ],
+            "answer": "'Thank you!'",
+            "why": "Accept it like a gift."
+          }
+        }
+      ]
+    },
+    {
+      "id": "thank-you",
+      "star": 2,
+      "title": "Handwritten Thank-You Note",
+      "band": "3-5",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Three lines is enough.",
+          "say": "Name the gift or help, say how you'll use it or why it mattered, sign off warmly.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the note",
+            "items": [
+              "Thank you for [the specific thing]",
+              "Sign off with your name",
+              "Dear [name],",
+              "How you'll use it or why it mattered"
+            ],
+            "answer": [
+              "Dear [name],",
+              "Thank you for [the specific thing]",
+              "How you'll use it or why it mattered",
+              "Sign off with your name"
+            ]
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "When should you send it?",
+          "say": "Within about a week, while it still feels fresh.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Send within:",
+            "options": [
+              "About a week",
+              "A year",
+              "Never"
+            ],
+            "answer": "About a week",
+            "why": "Sooner feels warmer."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

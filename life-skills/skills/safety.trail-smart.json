@@ -1,0 +1,182 @@
+{
+  "id": "safety.trail-smart",
+  "branch": "safety",
+  "tier": 3,
+  "title": "Trail Skills",
+  "tagline": "Compass, cold-weather trouble, ticks",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "safety.day-hike"
+  ],
+  "hideout_item": {
+    "id": "compass",
+    "name": "Compass"
+  },
+  "card": {
+    "name": "Navigator",
+    "flavor": "Red in the shed."
+  },
+  "irl_quest": {
+    "title": "Compass try",
+    "do": "Use a compass or compass app in your backyard to find north."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "compass",
+      "star": 1,
+      "title": "Find North With a Compass",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "The red needle on a compass points...",
+          "say": "North. 'Red in the shed' means turn the compass until the red needle sits in the north arrow.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Red needle points:",
+            "options": [
+              "South",
+              "Wherever you walk",
+              "North"
+            ],
+            "answer": "North",
+            "why": "On maps, north is usually up."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Lost on a trail. Best first move?",
+          "say": "Stop. Stay put, stay calm, blow your whistle in threes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Lost? First:",
+            "options": [
+              "Run in any direction",
+              "Hide",
+              "Stop and stay put"
+            ],
+            "answer": "Stop and stay put",
+            "why": "Staying put helps searchers."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hypothermia",
+      "star": 2,
+      "title": "Too Cold: Early Signs",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Friend is shivering hard, mumbling and fumbling with zippers.",
+          "say": "Those are early hypothermia signs. Get them dry, warm layers, out of the wind, and get help.",
+          "interact": {
+            "type": "pick",
+            "prompt": "These signs mean:",
+            "options": [
+              "Hypothermia: warm and dry them, get help",
+              "They're just tired",
+              "Keep hiking faster"
+            ],
+            "answer": "Hypothermia: warm and dry them, get help",
+            "why": "Wet plus wind gets dangerous."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Best fix?",
+          "say": "Dry clothes, a hat, shelter from wind, warm drinks if alert.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Help with:",
+            "options": [
+              "A cold swim",
+              "Taking off layers",
+              "Dry layers and shelter"
+            ],
+            "answer": "Dry layers and shelter",
+            "why": "Call for help if it's bad."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tick",
+      "star": 3,
+      "title": "Remove a Tick",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Tick on your skin.",
+          "say": "Fine-tipped tweezers close to the skin, pull straight up steadily, clean the spot.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the removal",
+            "items": [
+              "Pull straight up, steady",
+              "Tell an adult and watch for a rash",
+              "Grab with fine tweezers close to the skin",
+              "Clean the bite and your hands"
+            ],
+            "answer": [
+              "Grab with fine tweezers close to the skin",
+              "Pull straight up, steady",
+              "Clean the bite and your hands",
+              "Tell an adult and watch for a rash"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Should you burn it or smother it with nail polish?",
+          "say": "No. Those old tricks don't work well. Use tweezers.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Old tricks like burning:",
+            "options": [
+              "Work great",
+              "Are required",
+              "Don't use them"
+            ],
+            "answer": "Don't use them",
+            "why": "Tweezers only."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC",
+      "url": "https://www.cdc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "tick removal, hypothermia"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

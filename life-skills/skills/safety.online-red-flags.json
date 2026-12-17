@@ -1,0 +1,132 @@
+{
+  "id": "safety.online-red-flags",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Online Red Flags",
+  "tagline": "When someone online crosses a line: stop and get help",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "It's never your fault. Tell a trusted adult right away."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "alarm-badge",
+    "name": "Alarm badge"
+  },
+  "card": {
+    "name": "Red Flag Radar",
+    "flavor": "Never your fault. Always tell."
+  },
+  "irl_quest": {
+    "title": "Trusted adult",
+    "do": "Tell a parent who you'd go to if something online ever felt wrong."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "red-flags",
+      "star": 1,
+      "title": "Spot the Red Flags",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Someone you met online asks you to keep your chats secret.",
+          "say": "Secrets, gifts, asking to move to a private app, or asking for photos are red flags. Stop and tell an adult.",
+          "interact": {
+            "type": "pick",
+            "prompt": "This is:",
+            "options": [
+              "A red flag: stop and tell an adult",
+              "Normal friendship",
+              "A compliment"
+            ],
+            "answer": "A red flag: stop and tell an adult",
+            "why": "Safe people don't ask you to hide things."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Someone threatens to share a photo unless you send more or pay.",
+          "say": "Don't send anything and don't pay. Stop replying, save the messages, and tell a trusted adult right away. It's never your fault.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Send what they ask",
+              "Stop, save messages, tell an adult now",
+              "Handle it alone"
+            ],
+            "answer": "Stop, save messages, tell an adult now",
+            "why": "Adults and the NCMEC CyberTipline can help."
+          }
+        }
+      ]
+    },
+    {
+      "id": "get-help",
+      "star": 2,
+      "title": "Getting Help",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "You're scared you'll get in trouble for telling.",
+          "say": "You won't be the one in trouble. The person pressuring you is doing something wrong.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Telling an adult:",
+            "options": [
+              "Gets you grounded forever",
+              "Gets you help, not trouble",
+              "Is useless"
+            ],
+            "answer": "Gets you help, not trouble",
+            "why": "You are not to blame."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Who can you tell?",
+          "say": "A parent, school counselor, teacher or another adult you trust.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Tell:",
+            "options": [
+              "Nobody",
+              "The person threatening you",
+              "A parent, counselor or teacher"
+            ],
+            "answer": "A parent, counselor or teacher",
+            "why": "Tell someone today."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "FBI - Sextortion warnings for teens",
+      "url": "https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-scams-and-crimes/sextortion",
+      "license": "Public domain (US government work)",
+      "used_for": "warning signs, get adult help"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

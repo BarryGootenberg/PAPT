@@ -1,0 +1,169 @@
+{
+  "id": "self.tough-moments",
+  "branch": "self",
+  "tier": 2,
+  "title": "Tough Moments",
+  "tagline": "Saying no, losing well, test nerves",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "game-controller",
+    "name": "Game controller"
+  },
+  "card": {
+    "name": "Steady",
+    "flavor": "Win or lose, stay classy."
+  },
+  "irl_quest": {
+    "title": "Good sport",
+    "do": "After your next game or match, shake hands or say \"good game\" whether you win or lose."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "lose-well",
+      "star": 1,
+      "title": "Lose Gracefully",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Your team just lost. What do you do?",
+          "say": "Shake hands, say good game, and save your feelings for later.",
+          "interact": {
+            "type": "pick",
+            "prompt": "After a loss:",
+            "options": [
+              "Shake hands, say good game",
+              "Throw your gear",
+              "Blame the ref loudly"
+            ],
+            "answer": "Shake hands, say good game",
+            "why": "Classy beats salty."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Later, what helps?",
+          "say": "Name what you'll practice for next time.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Later:",
+            "options": [
+              "Quit the team",
+              "Blame teammates",
+              "Pick one thing to practice"
+            ],
+            "answer": "Pick one thing to practice",
+            "why": "Losses teach."
+          }
+        }
+      ]
+    },
+    {
+      "id": "say-no",
+      "star": 2,
+      "title": "Say No Kindly",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Friend asks you to help on a project, but your plate is full.",
+          "say": "Be kind and clear: 'I'd like to, but I can't this week.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Say:",
+            "options": [
+              "Say yes and burn out",
+              "Ignore the text",
+              "'I'd like to, but I can't this week.'"
+            ],
+            "answer": "'I'd like to, but I can't this week.'",
+            "why": "No can be kind."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Do you need a long excuse?",
+          "say": "No. A short, honest no is enough.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Saying no needs:",
+            "options": [
+              "A ten-minute speech",
+              "A lie",
+              "A short, honest answer"
+            ],
+            "answer": "A short, honest answer",
+            "why": "Keep it simple."
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-anxiety",
+      "star": 3,
+      "title": "Test Nerves",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Night before a big test. Best plan?",
+          "say": "Quick review, pack your bag, and get real sleep. All-nighters hurt memory.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The night before:",
+            "options": [
+              "Cram until 3 AM",
+              "Panic scroll",
+              "Quick review and real sleep"
+            ],
+            "answer": "Quick review and real sleep",
+            "why": "Sleep locks in learning."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Morning of, heart racing in your seat?",
+          "say": "Eat breakfast, do box breathing, start with a question you know.",
+          "interact": {
+            "type": "pick",
+            "prompt": "In the seat:",
+            "options": [
+              "Stare at the hardest question",
+              "Breathe and start with an easy one",
+              "Leave"
+            ],
+            "answer": "Breathe and start with an easy one",
+            "why": "Easy win first."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

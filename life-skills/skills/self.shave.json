@@ -1,0 +1,88 @@
+{
+  "id": "self.shave",
+  "branch": "self",
+  "tier": 3,
+  "title": "Shave Safely",
+  "tagline": "Clean blade, with the grain, no nicks",
+  "hazards": [
+    "blade"
+  ],
+  "together": false,
+  "safety": [
+    "Never share razors."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "razor",
+    "name": "Razor"
+  },
+  "card": {
+    "name": "Smooth Move",
+    "flavor": "Wet skin, sharp blade, go slow."
+  },
+  "irl_quest": {
+    "title": "Talk it out",
+    "do": "Ask a parent or trusted adult to walk you through their shaving routine."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "shave",
+      "star": 1,
+      "title": "Shaving Basics",
+      "band": "9-12",
+      "scene": "sink.svg",
+      "steps": [
+        {
+          "state": [
+            "water"
+          ],
+          "show": "Prep, shave, rinse.",
+          "say": "Wet skin with warm water, use shaving cream, shave with the grain, rinse the blade often.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the shave",
+            "items": [
+              "Apply shaving cream or gel",
+              "Rinse blade often, rinse skin",
+              "Wet skin with warm water",
+              "Shave with the grain, light strokes"
+            ],
+            "answer": [
+              "Wet skin with warm water",
+              "Apply shaving cream or gel",
+              "Shave with the grain, light strokes",
+              "Rinse blade often, rinse skin"
+            ]
+          }
+        },
+        {
+          "state": [
+            "soapy"
+          ],
+          "show": "Razor feels like it's tugging.",
+          "say": "A dull blade causes nicks and bumps. Swap in a new blade.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A tugging razor:",
+            "options": [
+              "Needs a new blade",
+              "Needs more pressure",
+              "Is working perfectly"
+            ],
+            "answer": "Needs a new blade",
+            "why": "Never share razors."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

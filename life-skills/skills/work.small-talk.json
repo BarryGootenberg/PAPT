@@ -1,0 +1,177 @@
+{
+  "id": "work.small-talk",
+  "branch": "work",
+  "tier": 2,
+  "title": "Small Talk Skills",
+  "tagline": "Start, join and leave conversations smoothly",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.introduce-yourself"
+  ],
+  "hideout_item": {
+    "id": "chat-bubble",
+    "name": "Chat bubble"
+  },
+  "card": {
+    "name": "Smooth Talker",
+    "flavor": "Ask open questions."
+  },
+  "irl_quest": {
+    "title": "Talk try",
+    "do": "Start a short conversation with someone new this week using an open question."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "open-q",
+      "star": 1,
+      "title": "Open Questions",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Which question keeps a conversation going?",
+          "say": "Open questions need more than yes or no: 'What do you do for fun?'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best question:",
+            "options": [
+              "'Do you like pizza?'",
+              "'Cold today, huh?'",
+              "'What do you like to do for fun?'"
+            ],
+            "answer": "'What do you like to do for fun?'",
+            "why": "What, how, why questions open up."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "They say they play soccer. Next?",
+          "say": "Follow up on what they said: 'What position do you play?'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Follow up with:",
+            "options": [
+              "Change to your topic",
+              "'What position do you play?'",
+              "Check your phone"
+            ],
+            "answer": "'What position do you play?'",
+            "why": "Follow-ups show you're listening."
+          }
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "star": 2,
+      "title": "Join a Group Conversation",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "A group is talking. How do you join?",
+          "say": "Stand nearby, listen, smile, and add to the topic when there's a pause.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Join by:",
+            "options": [
+              "Interrupting loudly",
+              "Changing the topic right away",
+              "Listening, then adding at a pause"
+            ],
+            "answer": "Listening, then adding at a pause",
+            "why": "Join the flow."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Someone new is standing at the edge of your group.",
+          "say": "Turn and include them: 'Hey, we're talking about the game.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Include them by:",
+            "options": [
+              "Ignoring them",
+              "Turning toward them and filling them in",
+              "Whispering"
+            ],
+            "answer": "Turning toward them and filling them in",
+            "why": "Be the includer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "star": 3,
+      "title": "Exit Politely",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Need to leave a conversation politely?",
+          "say": "Wrap up with something warm: 'Great talking to you, I've got to head out.'",
+          "interact": {
+            "type": "pick",
+            "prompt": "Say:",
+            "options": [
+              "Walk away mid-sentence",
+              "'Great talking to you, I've got to go.'",
+              "Stare at your phone until they leave"
+            ],
+            "answer": "'Great talking to you, I've got to go.'",
+            "why": "End on a nice note."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Best timing to exit?",
+          "say": "At a natural pause, not while they're mid-story.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Exit:",
+            "options": [
+              "At a pause",
+              "Mid-story",
+              "While they're upset"
+            ],
+            "answer": "At a pause",
+            "why": "Timing is kindness."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. Department of Labor - Skills to Pay the Bills",
+      "url": "https://www.dol.gov/agencies/odep/program-areas/individuals/youth/transition/soft-skills",
+      "license": "Public domain (US government work)",
+      "used_for": "communication"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

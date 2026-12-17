@@ -1,0 +1,126 @@
+{
+  "id": "work.job-offers",
+  "branch": "work",
+  "tier": 4,
+  "title": "Job Offers + Paychecks",
+  "tagline": "Compare offers and check your hours",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.first-day"
+  ],
+  "hideout_item": {
+    "id": "offer-letter",
+    "name": "Offer letter"
+  },
+  "card": {
+    "name": "Offer Expert",
+    "flavor": "Pay is one part."
+  },
+  "irl_quest": {
+    "title": "Hours log",
+    "do": "Track your work or chore hours for a week and compare to what you were paid."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "compare",
+      "star": 1,
+      "title": "Compare Two Offers",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Job A pays $1 more an hour, but the commute is an hour each way.",
+          "say": "Count the time and gas. Pay, hours, commute, learning and culture all matter.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Think about:",
+            "options": [
+              "Pay plus commute, hours and learning",
+              "Only the hourly pay",
+              "Only the logo"
+            ],
+            "answer": "Pay plus commute, hours and learning",
+            "why": "The best offer isn't always the biggest number."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Which matters for a first job?",
+          "say": "Learning, a good manager, and a schedule that fits school.",
+          "interact": {
+            "type": "pick",
+            "prompt": "For a first job:",
+            "options": [
+              "Only the uniform",
+              "Nothing",
+              "Learning and a schedule that fits school"
+            ],
+            "answer": "Learning and a schedule that fits school",
+            "why": "First jobs build skills."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hours",
+      "star": 2,
+      "title": "Track Hours vs Paycheck",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "You worked 20 hours at $13. Gross pay should be...",
+          "say": "20 × $13 = $260 before taxes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Gross pay:",
+            "options": [
+              "$130",
+              "$2,600",
+              "$260"
+            ],
+            "answer": "$260",
+            "why": "Check every pay stub."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Pay stub shows fewer hours than you worked.",
+          "say": "Bring your own log to your manager or payroll politely.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Do this:",
+            "options": [
+              "Ignore it",
+              "Show your log to your manager",
+              "Quit loudly"
+            ],
+            "answer": "Show your log to your manager",
+            "why": "Keep your own record."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

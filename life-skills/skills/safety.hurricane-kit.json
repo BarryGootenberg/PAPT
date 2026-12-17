@@ -120,6 +120,51 @@
           }
         }
       ]
+    },
+    {
+      "id": "docs-water",
+      "star": 3,
+      "title": "Documents + Boil-Water Notice",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Important papers in a hurricane?",
+          "say": "Copies of IDs, insurance and records go in a waterproof pouch or a phone photo backup.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep documents:",
+            "options": [
+              "In a paper bag",
+              "In a waterproof pouch, plus photos",
+              "Nowhere"
+            ],
+            "answer": "In a waterproof pouch, plus photos",
+            "why": "Floods ruin paper."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "After a storm, a 'boil water' notice is issued.",
+          "say": "Tap water may be unsafe. Use bottled water, or boil water as officials direct before drinking.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Boil-water notice:",
+            "options": [
+              "Use bottled or boiled water",
+              "Drink tap water like normal",
+              "Ignore it"
+            ],
+            "answer": "Use bottled or boiled water",
+            "why": "Brushing teeth counts too."
+          }
+        }
+      ]
     }
   ],
   "sources": [

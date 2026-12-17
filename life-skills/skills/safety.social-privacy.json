@@ -1,0 +1,177 @@
+{
+  "id": "safety.social-privacy",
+  "branch": "safety",
+  "tier": 3,
+  "title": "Social Media Smart",
+  "tagline": "Privacy settings, footprint, fake giveaways",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "safety.online-privacy"
+  ],
+  "hideout_item": {
+    "id": "private-profile",
+    "name": "Private profile"
+  },
+  "card": {
+    "name": "Profile Pro",
+    "flavor": "Private by default."
+  },
+  "irl_quest": {
+    "title": "Privacy check",
+    "do": "With a parent, check the privacy settings on one app you use."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "settings",
+      "star": 1,
+      "title": "Privacy Settings",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Best default for a teen account?",
+          "say": "Private, so only approved friends see your posts.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Set your account to:",
+            "options": [
+              "Private",
+              "Public to everyone",
+              "Share your location"
+            ],
+            "answer": "Private",
+            "why": "You approve who sees you."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Should your profile show your school and town?",
+          "say": "No. It helps strangers find you in real life.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Show your school?",
+            "options": [
+              "Yes, plus your schedule",
+              "No",
+              "Only your address"
+            ],
+            "answer": "No",
+            "why": "Keep it vague."
+          }
+        }
+      ]
+    },
+    {
+      "id": "giveaways",
+      "star": 2,
+      "title": "Fake Giveaways + Clone Accounts",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "A 'famous creator' DMs: 'You won! Pay shipping to claim.'",
+          "say": "That's a scam. Real giveaways don't make you pay. Clone accounts copy real names.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Winner DM asking for money:",
+            "options": [
+              "Pay the fee",
+              "Send your address",
+              "Scam: ignore and report"
+            ],
+            "answer": "Scam: ignore and report",
+            "why": "Check the real verified account."
+          }
+        },
+        {
+          "state": [
+            "message"
+          ],
+          "show": "How do you spot a clone account?",
+          "say": "New account, few posts, slightly misspelled name, asking for money or info.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Clone signs:",
+            "options": [
+              "Long history and verified",
+              "Misspelled name and asks for money",
+              "Never DMs"
+            ],
+            "answer": "Misspelled name and asks for money",
+            "why": "When in doubt, don't."
+          }
+        }
+      ]
+    },
+    {
+      "id": "footprint",
+      "star": 3,
+      "title": "Your Digital Footprint",
+      "band": "9-12",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Can colleges and employers see old public posts?",
+          "say": "Often yes. What you post can stick around for years.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Old public posts:",
+            "options": [
+              "Vanish forever",
+              "Are always private",
+              "Can be found years later"
+            ],
+            "answer": "Can be found years later",
+            "why": "Post like your future boss is watching."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Before you post, ask...",
+          "say": "Would I be okay with a teacher, grandparent or future boss seeing this?",
+          "interact": {
+            "type": "pick",
+            "prompt": "Ask:",
+            "options": [
+              "Would I be okay if anyone saw this?",
+              "Will it go viral?",
+              "Nothing"
+            ],
+            "answer": "Would I be okay if anyone saw this?",
+            "why": "Pause before posting."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "FTC Consumer Advice",
+      "url": "https://consumer.ftc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "social media scams"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

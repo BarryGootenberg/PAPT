@@ -1,0 +1,137 @@
+{
+  "id": "safety.heat",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Beat the Heat",
+  "tagline": "Florida heat: spot trouble, cool down fast",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Tell a trusted adult right away."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "cooling-towel",
+    "name": "Cooling towel"
+  },
+  "card": {
+    "name": "Heat Smart",
+    "flavor": "Shade, water, rest."
+  },
+  "irl_quest": {
+    "title": "Practice plan",
+    "do": "Pack a full water bottle and a towel for your next outdoor practice or game."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "signs",
+      "star": 1,
+      "title": "Heat Exhaustion vs Heat Stroke",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Heavy sweating, dizzy, tired, headache after hours in the sun.",
+          "say": "Those are heat exhaustion signs. Get to shade, cool off, drink water, and tell an adult.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Those signs mean:",
+            "options": [
+              "You need to run more",
+              "Nothing",
+              "Heat exhaustion: cool down now"
+            ],
+            "answer": "Heat exhaustion: cool down now",
+            "why": "Stop before it gets worse."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Very hot skin, confused or passing out.",
+          "say": "That can be heat stroke, an emergency. Call 911 and cool the person right away.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Hot skin and confused:",
+            "options": [
+              "Call 911",
+              "Give them a soda and leave",
+              "Keep playing"
+            ],
+            "answer": "Call 911",
+            "why": "Heat stroke is life-threatening."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cool-down",
+      "star": 2,
+      "title": "Cool Down Fast",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Too hot outside.",
+          "say": "Get to shade or AC, loosen clothes, put cool wet cloths on your neck, sip water.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the cool-down",
+            "items": [
+              "Loosen tight clothes",
+              "Sip cool water",
+              "Get to shade or AC",
+              "Cool wet cloth on neck and wrists"
+            ],
+            "answer": [
+              "Get to shade or AC",
+              "Loosen tight clothes",
+              "Cool wet cloth on neck and wrists",
+              "Sip cool water"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Humid Florida practice. When should you drink?",
+          "say": "Before, during and after: small sips every 15 to 20 minutes, even before you feel thirsty.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Drink:",
+            "options": [
+              "Before, during and after",
+              "Only when dizzy",
+              "Never during practice"
+            ],
+            "answer": "Before, during and after",
+            "why": "Thirst comes late."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC",
+      "url": "https://www.cdc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "heat-related illness"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

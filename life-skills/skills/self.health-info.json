@@ -1,0 +1,193 @@
+{
+  "id": "self.health-info",
+  "branch": "self",
+  "tier": 2,
+  "title": "Your Health File",
+  "tagline": "Allergies, contacts, records in one place",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "health-folder",
+    "name": "Health folder"
+  },
+  "card": {
+    "name": "Record Keeper",
+    "flavor": "Know it before you need it."
+  },
+  "irl_quest": {
+    "title": "Health file",
+    "do": "With a parent, write down your allergies, doctor and emergency contacts."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "my-info",
+      "star": 1,
+      "title": "Know Your Allergies + Conditions",
+      "band": "6-8",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Your health card.",
+          "say": "Write what any doctor or nurse would need to know about you.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "Health card",
+            "prompt": "Your health card (stays on this device)",
+            "fields": [
+              {
+                "id": "allergies",
+                "label": "Allergies",
+                "placeholder": "None, or list them"
+              },
+              {
+                "id": "conditions",
+                "label": "Conditions",
+                "placeholder": "Ask a parent"
+              },
+              {
+                "id": "doctor",
+                "label": "Doctor name + phone",
+                "placeholder": "Dr. ..."
+              }
+            ]
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Why know your own allergies?",
+          "say": "So you can tell a nurse or coach when a parent isn't there.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Know them so you can:",
+            "options": [
+              "Brag",
+              "Tell an adult when parents aren't around",
+              "Skip school"
+            ],
+            "answer": "Tell an adult when parents aren't around",
+            "why": "You're your own first advocate."
+          }
+        }
+      ]
+    },
+    {
+      "id": "contacts",
+      "star": 2,
+      "title": "Emergency Contacts List",
+      "band": "6-8",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Emergency contacts.",
+          "say": "Two adults you can reach, plus your doctor.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "Emergency contacts",
+            "prompt": "Your emergency contacts (stays on this device)",
+            "fields": [
+              {
+                "id": "c1",
+                "label": "Contact 1",
+                "placeholder": "Name + phone"
+              },
+              {
+                "id": "c2",
+                "label": "Contact 2",
+                "placeholder": "Name + phone"
+              },
+              {
+                "id": "doc",
+                "label": "Doctor",
+                "placeholder": "Name + phone"
+              }
+            ]
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Where else should these numbers live?",
+          "say": "Written on paper in your backpack too. Phones die.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Also keep them:",
+            "options": [
+              "Nowhere else",
+              "On paper in your backpack",
+              "Only in your head"
+            ],
+            "answer": "On paper in your backpack",
+            "why": "Paper never runs out of battery."
+          }
+        }
+      ]
+    },
+    {
+      "id": "records",
+      "star": 3,
+      "title": "Keep Records Organized",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Vaccination and health records: who keeps them now?",
+          "say": "Usually your parents. Ask them to show you where, so you know when you're older.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Health records live:",
+            "options": [
+              "With your parents, ask where",
+              "Nowhere",
+              "On social media"
+            ],
+            "answer": "With your parents, ask where",
+            "why": "You'll need them for school, jobs and travel."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Some first-aid supplies and sunscreen expire. Check...",
+          "say": "The dates once a year and replace expired items.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Check dates:",
+            "options": [
+              "Never",
+              "Every hour",
+              "About once a year"
+            ],
+            "answer": "About once a year",
+            "why": "Expired items may not work."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

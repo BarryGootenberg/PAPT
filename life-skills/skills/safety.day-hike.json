@@ -1,0 +1,175 @@
+{
+  "id": "safety.day-hike",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Trail Ready",
+  "tagline": "Pack the 10 essentials, dress smart, tell someone",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "hiking-pack",
+    "name": "Hiking pack"
+  },
+  "card": {
+    "name": "Trail Boss",
+    "flavor": "Tell someone. Pack the 10."
+  },
+  "irl_quest": {
+    "title": "Hike plan",
+    "do": "With a parent, plan a short hike: route, return time and what to pack."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "essentials",
+      "star": 1,
+      "title": "The 10 Essentials",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Which belongs in a day-hike pack?",
+          "say": "Water, snacks, map, light, first-aid kit, sun protection, extra layer, whistle.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pack:",
+            "options": [
+              "Water, map, light, first aid",
+              "Only your phone",
+              "Nothing, it's short"
+            ],
+            "answer": "Water, map, light, first aid",
+            "why": "Short hikes go wrong too."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Before you go, tell someone...",
+          "say": "Your trail and when you'll be back.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Tell someone:",
+            "options": [
+              "Your route and return time",
+              "Nothing",
+              "Only after you're lost"
+            ],
+            "answer": "Your route and return time",
+            "why": "Someone knows where to look."
+          }
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "star": 2,
+      "title": "Dress in Layers",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Weather can change fast. Dress in...",
+          "say": "Layers you can add or take off, plus a rain jacket.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Dress in:",
+            "options": [
+              "Layers",
+              "One heavy coat",
+              "Shorts only, always"
+            ],
+            "answer": "Layers",
+            "why": "Layers adjust to the weather."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Cotton in rain or cold?",
+          "say": "Cotton stays wet and cold. Quick-dry fabrics are better.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Wet cotton:",
+            "options": [
+              "Dries instantly",
+              "Keeps you cold",
+              "Is best for rain"
+            ],
+            "answer": "Keeps you cold",
+            "why": "Pack a dry layer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "camp",
+      "star": 3,
+      "title": "Camp Food + Clean Water",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Camping. Where does food go at night?",
+          "say": "In a locked container or bear box, away from tents. Never in your tent.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Store food:",
+            "options": [
+              "Inside your tent",
+              "Locked up, away from tents",
+              "On the picnic table"
+            ],
+            "answer": "Locked up, away from tents",
+            "why": "Animals smell everything."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Stream water looks clean. Drink it?",
+          "say": "Treat it first with a filter, boiling, or purification tablets used as the package directs.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Stream water:",
+            "options": [
+              "Treat it first",
+              "Drink it straight",
+              "Clear means safe"
+            ],
+            "answer": "Treat it first",
+            "why": "Clear water can still carry germs."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Park Service - Hike Smart",
+      "url": "https://www.nps.gov/articles/hikingsafety.htm",
+      "license": "Public domain (US government work)",
+      "used_for": "10 essentials, trip plans"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

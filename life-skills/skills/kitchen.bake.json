@@ -1,0 +1,181 @@
+{
+  "id": "kitchen.bake",
+  "branch": "kitchen",
+  "tier": 3,
+  "title": "Bake It Right",
+  "tagline": "Pancakes, cookies and a perfect cake test",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Ask before using the stove or oven.",
+    "Use dry oven mitts."
+  ],
+  "requires": [
+    "kitchen.measure"
+  ],
+  "hideout_item": {
+    "id": "mixing-bowl",
+    "name": "Mixing bowl"
+  },
+  "card": {
+    "name": "Bake Boss",
+    "flavor": "Follow the recipe exactly."
+  },
+  "irl_quest": {
+    "title": "Bake day",
+    "do": "With a parent, bake one recipe start to finish and clean as you go."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "pancakes",
+      "star": 1,
+      "title": "Pancakes From Scratch",
+      "band": "6-8",
+      "scene": "pan.svg",
+      "steps": [
+        {
+          "state": [
+            "liquid-eggs"
+          ],
+          "show": "Mix pancake batter until it's...",
+          "say": "Just combined, with small lumps. Overmixing makes pancakes tough.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Stir batter until:",
+            "options": [
+              "Totally smooth, 5 minutes",
+              "Foamy",
+              "Just combined, a few lumps"
+            ],
+            "answer": "Just combined, a few lumps",
+            "why": "Lumps are fine."
+          }
+        },
+        {
+          "state": [
+            "flat-round"
+          ],
+          "show": "When do you flip a pancake?",
+          "say": "When bubbles pop on top and the edges look dry.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Flip when:",
+            "options": [
+              "Right away",
+              "Bubbles pop and edges look dry",
+              "When it smokes"
+            ],
+            "answer": "Bubbles pop and edges look dry",
+            "why": "One flip only."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "star": 2,
+      "title": "Cookies + Greased Pan",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Baking is different from cooking because...",
+          "say": "Baking is chemistry. Measure exactly and follow the recipe order.",
+          "interact": {
+            "type": "pick",
+            "prompt": "In baking you should:",
+            "options": [
+              "Measure exactly",
+              "Guess amounts",
+              "Skip the leavening"
+            ],
+            "answer": "Measure exactly",
+            "why": "Small changes change everything."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Grease and flour a cake pan.",
+          "say": "Rub butter on every surface, add flour, tilt to coat, tap out extra.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the pan prep",
+            "items": [
+              "Add a spoon of flour",
+              "Tap out the extra",
+              "Rub butter on bottom and sides",
+              "Tilt and tap to coat"
+            ],
+            "answer": [
+              "Rub butter on bottom and sides",
+              "Add a spoon of flour",
+              "Tilt and tap to coat",
+              "Tap out the extra"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "toothpick",
+      "star": 3,
+      "title": "Toothpick Test",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Toothpick in the center of the cake comes out wet.",
+          "say": "Wet batter means it needs more time. Clean or a few crumbs means it's done.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Wet toothpick means:",
+            "options": [
+              "It's done",
+              "Bake longer",
+              "It's burnt"
+            ],
+            "answer": "Bake longer",
+            "why": "Check again in a few minutes."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Taking the pan out. What's on your hands?",
+          "say": "Dry oven mitts, and pull the rack out instead of reaching in.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Use:",
+            "options": [
+              "Dry oven mitts",
+              "A wet towel",
+              "Bare hands quickly"
+            ],
+            "answer": "Dry oven mitts",
+            "why": "Ovens burn arms too."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

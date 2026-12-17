@@ -1,0 +1,84 @@
+{
+  "id": "kitchen.lunch-pack",
+  "branch": "kitchen",
+  "tier": 1,
+  "title": "Pack a Lunch",
+  "tagline": "Cold stays cold, lunch stays good",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "lunch-box",
+    "name": "Lunch box"
+  },
+  "card": {
+    "name": "Lunch Legend",
+    "flavor": "Ice pack in, door closed."
+  },
+  "irl_quest": {
+    "title": "Lunch duty",
+    "do": "Pack your own school lunch with an ice pack tomorrow."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "cold-lunch",
+      "star": 1,
+      "title": "Lunch That Stays Cold",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Yogurt and a turkey sandwich in your lunch. What keeps it safe?",
+          "say": "An insulated bag plus an ice pack keeps cold food cold until lunch.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep it cold with:",
+            "options": [
+              "Insulated bag + ice pack",
+              "A paper bag in the sun",
+              "Nothing"
+            ],
+            "answer": "Insulated bag + ice pack",
+            "why": "Cold food needs to stay cold."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Pack smart.",
+          "say": "Main, fruit or veg, drink, ice pack, all in the insulated bag.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the pack",
+            "items": [
+              "A fruit or veggie",
+              "An ice pack on top",
+              "A main like a sandwich",
+              "A drink"
+            ],
+            "answer": [
+              "A main like a sandwich",
+              "A fruit or veggie",
+              "A drink",
+              "An ice pack on top"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}
