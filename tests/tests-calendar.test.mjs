@@ -85,7 +85,8 @@ ok(T.upcomingBlock([], TODAY) === '', 'no tests, no note');
 // ---------------------------------------------------------------- results, delete, parent, report
 await T.setResult(db, 'kid1', r.id, 'A-');
 ok((await T.one(db, 'kid1', r.id, TODAY)).status === 'done', 'a result marks the test done');
-const r4 = await T.save(db, 'kid1', { subject: 'Science', title: 'Cells', date: '2026-12-22' }, TODAY);
+const r4 = await T.save(db, 'kid1', { subject: 'Science', title: 'Cells', date: '2026-12-22', added_by: 'parent' }, TODAY);
+ok((await T.one(db, 'kid1', r4.id, TODAY)).added_by === 'parent', 'a test a parent added says so');
 const pv = await T.parentView(db, [{ id: 'kid1', name: 'Boss', avatar: '🐯' }, { id: 'kid2', name: 'Leo' }], TODAY);
 const boss = pv.kids.find(k => k.id === 'kid1');
 ok(boss.tests.length === 2 && boss.tests[0].log.length >= 2 && boss.tests[0].image_ns.length === 2 && pv.kids.find(k => k.id === 'kid2').tests.length === 0, 'parent view: every child, every test, with photos and the study log');
@@ -99,7 +100,9 @@ ok(!(await T.list(db, 'kid1', TODAY)).tests.some(t => t.id === r4.id), 'a delete
   const w = read('relay/worker.js'), h = read('index.html'), p = read('tests.html'), n = read('nav.js'), sw = read('sw.js');
   ok(w.includes("import * as T from './tests.js'") && w.includes("path === '/tests' || path.startsWith('/tests/')") && w.includes("path === '/parent/tests'"), 'relay routes for students and parents');
   ok(/T\.prepBlock\(t, today, pics\.length\)/.test(w) && /T\.logChat\(/.test(w) && /T\.logSession\(/.test(w) && /T\.upcomingBlock\(/.test(w), 'the tutor chat gets the test and every message/session is logged');
-  ok(/'\/tests\/save'/.test(w) && w.includes('PARENT_TRY_ROUTES') && /PARENT_TRY_ROUTES = new Set\(\['\/tests'/.test(w), 'a parent trying the app never writes tests');
+  ok(!/PARENT_TRY_ROUTES = new Set\(\[[^\]]*'\/tests/.test(w) && w.includes("const by = env.SESSION && env.SESSION.r === 'p' ? 'parent' : 'student'"), 'a parent on the student app can add the picked child\'s tests');
+  ok(w.includes("testsAction(kenv, kid, '/tests/' + action, b, 'parent')") && w.includes("Pick which child this test is for."), 'the Parent Center can add and change a child\'s tests');
+  ok(w.includes("if (r.created && by !== 'parent')"), 'no inbox note to the parent for a test the parent added');
   ok(w.includes("notifyParent(env, 'progress', 'New ' + row.kind + ' on the calendar"), 'the parent gets an inbox note when a test is added');
   ok(h.includes('href="tests.html"') && h.includes('id="nextTest"') && h.includes('if (testHelp) body.test = testHelp;') && /startTestPrep\(tq\)/.test(h), 'Home: My Tests tile, next-test banner and Study now wiring');
   ok(h.includes('data-pc="tests"') && h.includes("'/parent/tests'") && h.includes("PC_ORDER = ['profile', 'activity', 'tests'"), 'Parent Center: Upcoming tests section');

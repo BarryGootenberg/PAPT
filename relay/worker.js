@@ -2142,50 +2142,65 @@ async function makeTestPlan(env, sid, id) {
   await T.setPlan(env.MDB, id, plan);
   return plan;
 }
-async function routeTests(request, env, path) {
-  if (env.GUEST) return { available: false };
-  if (!env.MDB) {
-    if (path === '/tests' && request.method === 'GET') return { available: Boolean(env.PARENT_TRY), sandbox: Boolean(env.PARENT_TRY), tests: [], today: floridaDay() };
-    return { available: false, sandbox: Boolean(env.PARENT_TRY) };
-  }
-  const db = env.MDB, sid = M.studentId(env), today = floridaDay();
-  const q = new URL(request.url).searchParams;
-  if (request.method === 'GET') {
-    if (path === '/tests') return T.list(db, sid, today);
-    if (path === '/tests/one') return { test: await T.one(db, sid, q.get('id'), today) };
-    if (path === '/tests/image') return T.image(db, sid, q.get('id'), q.get('n'));
-    throw new Fail(404, 'Not found.');
-  }
-  const b = (await readJson(request)) || {};
+// The write actions, shared by the student app and the Parent Center (a parent can add tests too: they often know first).
+async function testsAction(env, sid, path, b, by) {
+  const db = env.MDB, today = floridaDay(), id = str(b.id, 30);
   if (path === '/tests/save') {
-    const r = await T.save(db, sid, b, today);
-    if (r.created) {
+    const r = await T.save(db, sid, Object.assign({}, b, { added_by: by }), today);
+    if (r.created && by !== 'parent') {
       const row = await T.getRow(db, sid, r.id);
       await notifyParent(env, 'progress', 'New ' + row.kind + ' on the calendar: ' + row.subject + ' (' + row.test_date + ')', '"' + row.title + '"' + (row.topics ? '\nWhat will be on it: ' + row.topics.slice(0, 300) : '') + '\nYou can follow how the studying goes in the Parent Center under Upcoming tests.');
     }
     return { id: r.id, changed: r.changed, test: await T.one(db, sid, r.id, today) };
   }
-  if (path === '/tests/images') { await T.addImages(db, sid, str(b.id, 30), b.images); return { test: await T.one(db, sid, str(b.id, 30), today) }; }
-  if (path === '/tests/image/delete') { await T.removeImage(db, sid, str(b.id, 30), b.n); return { test: await T.one(db, sid, str(b.id, 30), today) }; }
-  if (path === '/tests/plan') { await makeTestPlan(env, sid, str(b.id, 30)); return { test: await T.one(db, sid, str(b.id, 30), today) }; }
-  if (path === '/tests/delete') { await T.remove(db, sid, str(b.id, 30)); return { ok: true }; }
-  if (path === '/tests/result') { await T.setResult(db, sid, str(b.id, 30), b.result); return { test: await T.one(db, sid, str(b.id, 30), today) }; }
+  if (path === '/tests/images') { await T.addImages(db, sid, id, b.images); return { test: await T.one(db, sid, id, today) }; }
+  if (path === '/tests/image/delete') { await T.removeImage(db, sid, id, b.n); return { test: await T.one(db, sid, id, today) }; }
+  if (path === '/tests/plan') { await makeTestPlan(env, sid, id); return { test: await T.one(db, sid, id, today) }; }
+  if (path === '/tests/delete') { await T.remove(db, sid, id); return { ok: true }; }
+  if (path === '/tests/result') { await T.setResult(db, sid, id, b.result); return { test: await T.one(db, sid, id, today) }; }
   throw new Fail(404, 'Not found.');
 }
-// Parent: every child's tests with everything entered and everything done to study (plus photos on demand).
+async function routeTests(request, env, path) {
+  if (env.GUEST) return { available: false };
+  if (!env.MDB) return path === '/tests' && request.method === 'GET' ? { available: false, tests: [], today: floridaDay() } : { available: false };
+  const db = env.MDB, sid = M.studentId(env), today = floridaDay();
+  const q = new URL(request.url).searchParams;
+  const by = env.SESSION && env.SESSION.r === 'p' ? 'parent' : 'student';   // a parent on the student app writes the picked child's calendar
+  if (request.method === 'GET') {
+    if (path === '/tests') return Object.assign(await T.list(db, sid, today), { by, child: env.PROFILE ? env.PROFILE.name : '' });
+    if (path === '/tests/one') return { test: await T.one(db, sid, q.get('id'), today) };
+    if (path === '/tests/image') return T.image(db, sid, q.get('id'), q.get('n'));
+    throw new Fail(404, 'Not found.');
+  }
+  return testsAction(env, sid, path, (await readJson(request)) || {}, by);
+}
+// Parent: every child's tests with everything entered and everything done to study (plus photos on demand), and adding
+// or changing a child's test from the Parent Center (POST {action: save|images|plan|delete|image/delete|result, kid, ...}).
 async function routeParentTests(request, env, path) {
   if (!env.MDB) throw new Fail(400, 'PARENT: the test calendar needs the MDB D1 binding.');
-  const kids = env.KV ? PF.active(await PF.load(env)) : [{ id: 'main', name: 'Student' }];
+  const store = env.KV ? await PF.load(env) : null;
+  const kids = store ? PF.active(store) : [{ id: 'main', name: 'Student' }];
+  const q = new URL(request.url).searchParams;
   if (path === '/parent/tests/image') {
-    const q = new URL(request.url).searchParams;
     const kid = str(q.get('kid'), 40);
     if (!kids.some(k => k.id === kid)) throw new Fail(404, 'Not found.');
     return T.image(env.MDB, kid, q.get('id'), q.get('n'));
   }
+  if (request.method === 'POST') {
+    const b = (await readJson(request)) || {};
+    const kid = str(b.kid, 40);
+    if (!kids.some(k => k.id === kid)) throw new Fail(400, 'Pick which child this test is for.');
+    const action = str(b.action, 20);
+    if (!['save', 'images', 'plan', 'delete', 'image/delete', 'result'].includes(action)) throw new Fail(400, 'Unknown action.');
+    const kenv = store ? PF.applyTo(env, store, kid) : env;            // the child's grade, for the study plan
+    const out = await testsAction(kenv, kid, '/tests/' + action, b, 'parent');
+    if (b.view === false) return out;
+    return Object.assign(await T.parentView(env.MDB, kids, floridaDay()), { saved: out });
+  }
   return T.parentView(env.MDB, kids, floridaDay());
 }
 
-const PARENT_TRY_ROUTES = new Set(['/tests', '/tests/one', '/tests/image', '/tests/save', '/tests/images', '/tests/image/delete', '/tests/plan', '/tests/delete', '/tests/result', '/hideout/state', '/hideout/break', '/hideout/learn', '/hideout/quest', '/hideout/speedrun', '/profile/loadout', '/chat', '/wrapup', '/xp', '/arena', '/mastery/active', '/mastery/start', '/mastery/answer', '/mastery/skip', '/atlas/check']);
+const PARENT_TRY_ROUTES = new Set(['/hideout/state', '/hideout/break', '/hideout/learn', '/hideout/quest', '/hideout/speedrun', '/profile/loadout', '/chat', '/wrapup', '/xp', '/arena', '/mastery/active', '/mastery/start', '/mastery/answer', '/mastery/skip', '/atlas/check']);
 const SESSION_CRON = '*/15 * * * *';
 
 export default {

@@ -1481,4 +1481,8 @@
  "today": "hoy",
  "tomorrow": "mañana",
  "{n} messages": "{n} mensajes",
+ "Parent: you are adding tests to {name}'s calendar.": "Padre/madre: estás agregando exámenes al calendario de {name}.",
+ "your child": "tu hijo",
+ "Tap a day to add a test on it.": "Toca un día para agregar un examen ese día.",
+ "Added by a parent": "Agregado por un padre",
 };

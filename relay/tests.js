@@ -35,10 +35,12 @@ const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS test_study (id INTEGER PRIMARY KEY AUTOINCREMENT, test_id TEXT NOT NULL, student_id TEXT NOT NULL, day TEXT NOT NULL, kind TEXT NOT NULL, first_at INTEGER NOT NULL, last_at INTEGER NOT NULL, messages INTEGER NOT NULL DEFAULT 0, minutes INTEGER NOT NULL DEFAULT 0, questions INTEGER NOT NULL DEFAULT 0, first_try INTEGER NOT NULL DEFAULT 0, after_hint INTEGER NOT NULL DEFAULT 0, missed INTEGER NOT NULL DEFAULT 0, topic TEXT NOT NULL DEFAULT \'\', summary TEXT NOT NULL DEFAULT \'\')',
   'CREATE INDEX IF NOT EXISTS test_study_test ON test_study (test_id, day)',
 ];
+const LATER = ['ALTER TABLE tests ADD COLUMN added_by TEXT NOT NULL DEFAULT \'student\''];   // added Dec 17 2026 (parents add tests too)
 const ready = new WeakSet();
 export async function ensure(db) {
   if (ready.has(db)) return;
   for (const s of SCHEMA) await db.prepare(s).run();
+  for (const s of LATER) { try { await db.prepare(s).run(); } catch (e) { /* already there */ } }
   ready.add(db);
 }
 
@@ -101,7 +103,7 @@ export function readiness(t, study, today) {
 }
 function view(row, tot, imgs, today) {
   const plan = parsePlan(row.plan);
-  const t = { id: row.id, subject: row.subject, kind: row.kind, title: row.title, topics: row.topics, date: row.test_date, status: row.status, result: row.result, plan, created_at: row.created_at, updated_at: row.updated_at };
+  const t = { id: row.id, added_by: row.added_by || 'student', subject: row.subject, kind: row.kind, title: row.title, topics: row.topics, date: row.test_date, status: row.status, result: row.result, plan, created_at: row.created_at, updated_at: row.updated_at };
   t.days_left = daysLeft(row.test_date, today);
   t.images = imgs || 0;
   t.study = Object.assign({}, EMPTY, tot || {});
@@ -174,7 +176,7 @@ export async function save(db, sid, body, today, now = Date.now()) {
     const { results } = await db.prepare('SELECT COUNT(*) n FROM tests WHERE student_id = ? AND deleted = 0 AND test_date >= ?').bind(sid, today).all();
     if ((results && results[0] && results[0].n) >= 40) throw new TestsError(400, 'That is a lot of tests! Remove some old ones first.', 'too_many');
     id = newId();
-    await db.prepare('INSERT INTO tests (id, student_id, subject, kind, title, topics, test_date, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, \'upcoming\', ?, ?)').bind(id, sid, t.subject, t.kind, t.title, t.topics, t.date, now, now).run();
+    await db.prepare('INSERT INTO tests (id, student_id, subject, kind, title, topics, test_date, status, created_at, updated_at, added_by) VALUES (?, ?, ?, ?, ?, ?, ?, \'upcoming\', ?, ?, ?)').bind(id, sid, t.subject, t.kind, t.title, t.topics, t.date, now, now, body && body.added_by === 'parent' ? 'parent' : 'student').run();
   }
   if (add.length) await addImages(db, sid, id, add, now);
   return { id, changed, created: !s(body && body.id, 30) };

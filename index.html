@@ -844,6 +844,14 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
 .pt-plan li{display:grid;grid-template-columns:110px 1fr auto;gap:8px;font-size:13.5px;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--panel2) 60%,transparent)}
 .pt-plan li.past{opacity:.55}
 .pt-pasth{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.pt-add{margin-inline-start:auto;min-height:36px;padding:6px 14px;font-size:14px}
+.pt-cal .d.fut{cursor:pointer}.pt-cal .d.fut:hover{outline:1px solid var(--accent)}
+.pt-dlg{width:min(640px,calc(100% - 24px));max-width:none}
+.pt-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 12px}
+.pt-form label{display:flex;flex-direction:column;gap:5px;font:600 13px/1.2 var(--body);color:var(--muted)}
+.pt-form .full{grid-column:1/-1}
+@media (max-width:560px){.pt-form{grid-template-columns:1fr}}
+.pt-phx{position:absolute;top:3px;right:3px;width:22px;height:22px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1271,9 +1279,6 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
         <button class="ghost" type="button" id="photoBtn" data-i18n="composer.photo">🖼 Add Photo</button>
         <button class="ghost" type="button" id="snapBtn" data-i18n="composer.snap" hidden>📸 Capture Screen</button>
         <input type="file" id="photoInput" accept="image/*" multiple hidden>
-        <a class="ghost arena-link" href="bossfight.html" data-i18n="tools.boss">⚔️ Boss Fight</a>
-        <a class="ghost arena-link" href="bossfight.html?mode=orbit" data-i18n="tools.orbit">🚀 Orbital Drop</a>
-        <a class="ghost arena-link" href="#mStudy" id="studyLink" data-i18n="tools.learn">🧰 Study Tools</a>
       </div>
     </div>
   </div>
@@ -1325,6 +1330,27 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
   </aside>
 </section>
 
+<dialog id="ptDlg" class="pt-dlg" aria-labelledby="ptDlgTitle">
+  <form id="ptForm" method="dialog" novalidate>
+    <h2 id="ptDlgTitle">Add a test</h2>
+    <p class="muted" id="ptDlgFor" style="margin:0 0 10px"></p>
+    <div class="pt-form">
+      <label>Subject<select id="ptSubject"></select></label>
+      <label>Kind<select id="ptKind"><option value="quiz">Quiz</option><option value="test" selected>Test</option><option value="exam">Exam</option><option value="project">Project</option></select></label>
+      <label>Date<input id="ptDate" type="date"></label>
+      <label class="full">What it's about<input id="ptTitle" maxlength="120" placeholder="e.g. Chapter 5: fractions and decimals"></label>
+      <label class="full">What will be on it<textarea id="ptTopics" rows="3" maxlength="2000" placeholder="Topics, chapters, page numbers, what the teacher said"></textarea></label>
+      <div class="full"><span class="muted" style="font-size:13px">Photos of the material (study guide, notes, textbook pages), up to 6</span>
+        <div class="pt-photos" id="ptPhotos" style="margin-top:6px"></div><input type="file" id="ptFile" accept="image/*" multiple hidden></div>
+    </div>
+    <p class="error" id="ptFormErr" role="alert"></p>
+    <p class="muted" id="ptFormBusy" hidden></p>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+      <button class="ghost" type="button" id="ptCancel">Cancel</button>
+      <button class="cta" type="submit" id="ptSave">Save and make the plan</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="meSheet" class="me-sheet" aria-labelledby="meTitle">
   <div class="me-in">
     <div class="me-head">
@@ -2651,14 +2677,14 @@ function bubble(kind, text, images) {
 }
 
 $('doneBtn2').addEventListener('click', () => $('doneBtn').click());
-$('studyLink2').addEventListener('click', ev => $('studyLink').dispatchEvent(new MouseEvent('click', { cancelable: true })));
 // Phone layout: the message bar is pinned to the bottom, so the page keeps that much room free under the last section.
 (() => {
   const dock = document.querySelector('#s-home .composer'), root = document.documentElement;
   if (!dock || !window.ResizeObserver) return;
   new ResizeObserver(() => root.style.setProperty('--dock-h', Math.ceil(dock.getBoundingClientRect().height) + 'px')).observe(dock);
 })();
-$('studyLink').addEventListener('click', ev => {
+// Phone quick bar: Study Tools jumps to the Study Tools grid on Home.
+$('studyLink2').addEventListener('click', ev => {
   ev.preventDefault();
   const box = $('mStudy'); box.hidden = false;
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3412,7 +3438,7 @@ function ptCalendar(tests, today) {
     const d = new Date(start); d.setDate(start.getDate() + i);
     const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const list = by[key] || [];
-    h += '<span class="d' + (key === today ? ' today' : '') + (key < today ? ' past' : '') + (list.length ? ' has' : '') + '"' + (list.length ? ' title="' + esc(list.map(t => t.subject + ': ' + t.title).join(' · ')) + '"' : '') + '>' + d.getDate() + (list.length ? '<i>' + list.map(t => '<b style="background:' + ptColor(t.subject) + '"></b>').join('') + '</i>' : '') + '</span>';
+    h += '<span class="d' + (key === today ? ' today' : '') + (key < today ? ' past' : ' fut') + (list.length ? ' has' : '') + '" data-day="' + key + '"' + (list.length ? ' title="' + esc(list.map(t => t.subject + ': ' + t.title).join(' · ')) + '"' : '') + '>' + d.getDate() + (list.length ? '<i>' + list.map(t => '<b style="background:' + ptColor(t.subject) + '"></b>').join('') + '</i>' : '') + '</span>';
   }
   return h + '</div>';
 }
@@ -3441,6 +3467,14 @@ function ptTest(kid, t) {
   else h += '<p class="muted">Nothing yet.</p>';
   h += '</div>';
   body.innerHTML = h;
+  const acts = document.createElement('div'); acts.className = 'row';
+  const ed = document.createElement('button'); ed.type = 'button'; ed.className = 'ghost'; ed.textContent = 'Edit'; ed.addEventListener('click', () => ptOpenForm(kid, t));
+  const del = document.createElement('button'); del.type = 'button'; del.className = 'ghost danger'; del.textContent = 'Delete';
+  del.addEventListener('click', async () => { if (!confirm('Delete this test from ' + kid.name + '\'s calendar?')) return; try { paintParentTests(await parentApi('/parent/tests', 'POST', { action: 'delete', kid: kid.id, id: t.id })); } catch (e) { $('pt-error').textContent = e.message; } });
+  acts.append(ed, del);
+  if (up && !t.plan) { const mk = document.createElement('button'); mk.type = 'button'; mk.className = 'ghost'; mk.textContent = 'Make the study plan'; mk.addEventListener('click', async () => { mk.classList.add('is-loading'); try { paintParentTests(await parentApi('/parent/tests', 'POST', { action: 'plan', kid: kid.id, id: t.id })); } catch (e) { $('pt-error').textContent = e.message; mk.classList.remove('is-loading'); } }); acts.append(mk); }
+  body.append(acts);
+  if (t.added_by === 'parent') { const by = document.createElement('p'); by.className = 'muted'; by.style.margin = '0'; by.textContent = 'Added by a parent.'; body.prepend(by); }
   el.append(body);
   let loaded = false;
   el.addEventListener('toggle', () => {
@@ -3466,6 +3500,10 @@ function paintParentTests(d) {
     const up = k.tests.filter(t => t.days_left >= 0 && t.status !== 'done');
     const past = k.tests.filter(t => !(t.days_left >= 0 && t.status !== 'done')).reverse();
     wrap.innerHTML = '<div class="act-head"><span class="av" aria-hidden="true">' + esc(k.avatar || '🙂') + '</span><b>' + esc(k.name) + '</b><span class="muted">' + up.length + ' upcoming</span></div>' + ptCalendar(k.tests, d.today);
+    const addB = document.createElement('button'); addB.type = 'button'; addB.className = 'cta pt-add'; addB.textContent = '+ Add a test for ' + k.name;
+    addB.addEventListener('click', () => ptOpenForm(k, null));
+    wrap.querySelector('.act-head').append(addB);
+    wrap.querySelectorAll('.pt-cal .d.fut').forEach(c => c.addEventListener('click', () => ptOpenForm(k, null, c.dataset.day)));
     for (const t of up) { t.today = d.today; wrap.append(ptTest(k, t)); }
     if (!up.length) { const p = document.createElement('p'); p.className = 'muted'; p.style.margin = '0'; p.textContent = 'No upcoming tests on the calendar.'; wrap.append(p); }
     if (past.length) { const h = document.createElement('h4'); h.className = 'pt-pasth'; h.textContent = 'Recent tests'; wrap.append(h); for (const t of past.slice(0, 6)) { t.today = d.today; wrap.append(ptTest(k, t)); } }
@@ -3473,6 +3511,69 @@ function paintParentTests(d) {
   }
   if (!d.kids.length) box.innerHTML = '<p class="muted">No children yet. Add one under Children.</p>';
 }
+// Parent adds or edits a child's test (parents often know about a test first).
+const PT_SUBJECTS = ['Math', 'Science', 'Language Arts', 'Social Studies', 'Civics', 'History', 'Spanish', 'Hebrew', 'Computer Science', 'Art', 'Music', 'PE', 'Health', 'Other'];
+let ptForm = { kid: null, test: null, photos: [] };
+function ptShrink(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, 1400 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); const d = c.toDataURL('image/jpeg', 0.82); resolve({ media_type: 'image/jpeg', data: d.split(',')[1], preview: d }); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('That photo could not be opened.')); };
+    img.src = url;
+  });
+}
+function ptPaintPhotos() {
+  const box = $('ptPhotos'); box.textContent = '';
+  const have = ptForm.test && ptForm.test.image_ns ? ptForm.test.image_ns.length : 0;
+  ptForm.photos.forEach((p, i) => { const d = document.createElement('span'); d.className = 'pt-ph'; d.style.position = 'relative'; d.innerHTML = '<img alt="" src="' + p.preview + '">'; const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.className = 'pt-phx'; x.addEventListener('click', () => { ptForm.photos.splice(i, 1); ptPaintPhotos(); }); d.append(x); box.append(d); });
+  if (have) { const n = document.createElement('span'); n.className = 'muted'; n.style.alignSelf = 'center'; n.textContent = have + ' photo' + (have === 1 ? '' : 's') + ' already saved'; box.append(n); }
+  if (have + ptForm.photos.length < 6) { const a = document.createElement('button'); a.type = 'button'; a.className = 'ghost'; a.textContent = '+ Add photos'; a.addEventListener('click', () => $('ptFile').click()); box.append(a); }
+}
+$('ptFile').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  const room = 6 - ((ptForm.test && ptForm.test.image_ns ? ptForm.test.image_ns.length : 0) + ptForm.photos.length);
+  for (const f of files.slice(0, room)) { try { ptForm.photos.push(await ptShrink(f)); } catch (err) { $('ptFormErr').textContent = err.message; } }
+  ptPaintPhotos();
+});
+function ptOpenForm(kid, t, day) {
+  ptForm = { kid, test: t, photos: [] };
+  $('ptDlgTitle').textContent = t ? 'Edit test' : 'Add a test';
+  $('ptDlgFor').textContent = 'For ' + kid.name + '. ' + kid.name + ' will see it in My Tests, with a study plan.';
+  $('ptSubject').innerHTML = '<option value="">Pick one</option>' + PT_SUBJECTS.map(x => '<option>' + esc(x) + '</option>').join('') + (t && !PT_SUBJECTS.includes(t.subject) ? '<option>' + esc(t.subject) + '</option>' : '');
+  $('ptSubject').value = t ? t.subject : '';
+  $('ptKind').value = t ? t.kind : 'test';
+  const today = new Date(); const ymdT = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  $('ptDate').min = ymdT; $('ptDate').value = t ? t.date : (day || '');
+  $('ptTitle').value = t ? t.title : ''; $('ptTopics').value = t ? t.topics : '';
+  $('ptFormErr').textContent = ''; $('ptFormBusy').hidden = true; $('ptSave').disabled = false;
+  ptPaintPhotos();
+  $('ptDlg').showModal();
+}
+$('ptCancel').addEventListener('click', () => $('ptDlg').close());
+$('ptForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const k = ptForm.kid, t = ptForm.test;
+  const body = { action: 'save', kid: k.id, view: false, id: t ? t.id : undefined, subject: $('ptSubject').value, kind: $('ptKind').value, date: $('ptDate').value, title: $('ptTitle').value.trim(), topics: $('ptTopics').value.trim() };
+  if (!body.subject) { $('ptFormErr').textContent = 'Pick the subject.'; return; }
+  if (!body.date) { $('ptFormErr').textContent = 'Pick the test date.'; return; }
+  if (!body.title) { $('ptFormErr').textContent = 'Say what the test is about.'; return; }
+  $('ptFormErr').textContent = ''; $('ptSave').disabled = true; $('ptFormBusy').hidden = false; $('ptFormBusy').textContent = 'Saving…';
+  try {
+    const r = await parentApi('/parent/tests', 'POST', body);
+    for (let i = 0; i < ptForm.photos.length; i++) {
+      $('ptFormBusy').textContent = 'Uploading photo ' + (i + 1) + ' of ' + ptForm.photos.length + '…';
+      await parentApi('/parent/tests', 'POST', { action: 'images', kid: k.id, id: r.id, view: false, images: [{ media_type: ptForm.photos[i].media_type, data: ptForm.photos[i].data }] });
+    }
+    let view = null;
+    if (r.changed || ptForm.photos.length) {
+      $('ptFormBusy').textContent = 'Reading the material and making ' + k.name + '\'s study plan…';
+      try { view = await parentApi('/parent/tests', 'POST', { action: 'plan', kid: k.id, id: r.id }); } catch (err) { /* saved; the plan can be made later */ }
+    }
+    $('ptDlg').close();
+    paintParentTests(view || await parentApi('/parent/tests'));
+  } catch (err) { $('ptFormErr').textContent = err.message; }
+  finally { $('ptSave').disabled = false; $('ptFormBusy').hidden = true; }
+});
 async function loadParentTests() {
   $('pt-error').textContent = '';
   try { paintParentTests(await parentApi('/parent/tests')); }

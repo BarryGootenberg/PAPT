@@ -1485,4 +1485,8 @@
  "today": "היום",
  "tomorrow": "מחר",
  "{n} messages": "{n} הודעות",
+ "Parent: you are adding tests to {name}'s calendar.": "הורה: אתה מוסיף מבחנים ללוח של {name}.",
+ "your child": "הילד שלך",
+ "Tap a day to add a test on it.": "תלחץ על יום כדי להוסיף בו מבחן.",
+ "Added by a parent": "נוסף על ידי הורה",
 };

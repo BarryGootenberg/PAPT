@@ -14,7 +14,7 @@ ok(h.includes('data-step="mode"') && h.includes('data-mode="fight"') && h.includ
 ok(h.includes("ORBIT() ? x !== 'hero' && x !== 'rival' : x !== 'pilot'"), 'Orbital Drop skips the fighter and rival steps; Boss Fight skips the pilot step');
 ok(h.includes("const pickedTier = () => (ORBIT() ? ROOKIE"), 'Orbital Drop has one final burn (no boss forms)');
 ok(h.includes("mode: gameMode, used: true") && h.includes("chooseMode(v.mode === 'orbit' ? 'orbit' : 'fight')"), 'the game is remembered and a saved fight resumes in the same game');
-ok(/q === 'orbit' \|\| q === 'fight'/.test(h) && home.includes('href="bossfight.html?mode=orbit"'), 'a ?mode=orbit link opens it; Home has the link');
+ok(/q === 'orbit' \|\| q === 'fight'/.test(h) && h.includes('data-mode="orbit"'), 'a ?mode=orbit link opens it; Boss Fight step 1 offers it (the Home message-bar shortcut was removed Dec 17 2026)');
 ok(h.includes("const jump = ORBIT() && st.won, relaunch = ORBIT() && !st.won;") && /endFight\(\);[^\n]*\n\s*if \(jump\) startDrop\(\);\s*else if \(relaunch\) begin\(\);/.test(h), 'the fight is saved (endFight) before the skydive or the relaunch');
 ok(h.includes("const pilotOpen = p => p.kind === 'boss' || rosterNow().unlocked.includes(p.id.slice(2));"), 'locked fighters stay locked as pilots');
 ok(/<script src="character-animator\.js"><\/script>\s*<script src="orbit-drop\.js"><\/script>/.test(h), 'Boss Fight loads the animator and the skydive');

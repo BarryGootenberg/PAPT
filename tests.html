@@ -42,7 +42,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cal .d{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;border-radius:12px;border:1px solid transparent;background:color-mix(in srgb,var(--panel2) 50%,transparent);font:600 14px/1 var(--body);color:var(--ink);cursor:default}
 .cal .d.out{opacity:.3}
 .cal .d.today{border-color:var(--accent);box-shadow:0 0 14px -6px var(--accent)}
+.cal .d{cursor:pointer}.cal .d.past:not(.has){cursor:default}
+.cal .d.future:not(.has):hover{border-color:var(--glass-line);background:color-mix(in srgb,var(--accent) 12%,var(--panel2))}
+.cal .d.future:not(.has):hover::after{content:"+";position:absolute;bottom:4px;font:700 14px/1 var(--body);color:var(--accent)}
 .cal .d.has{cursor:pointer;background:color-mix(in srgb,var(--panel2) 85%,transparent)}
+.parent-note{padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,#4a8dff 50%,transparent);background:color-mix(in srgb,#4a8dff 12%,transparent);color:var(--ink)!important}
 .cal .d.has:hover{border-color:var(--glass-line)}
 .cal .d.sel{border-color:var(--accent2);background:color-mix(in srgb,var(--accent2) 16%,var(--panel2))}
 .cal .dots{display:flex;gap:3px;margin-top:auto;margin-bottom:6px;flex-wrap:wrap;justify-content:center;max-width:90%}
@@ -124,7 +128,7 @@ dialog h2{margin:0 0 4px;font-size:24px}
     </div>
     <button class="cta" type="button" id="addBtn" data-tx>+ Add a test</button>
   </header>
-  <p class="note" id="sandboxNote" hidden data-tx>Parent try-out: tests are not saved here. Parents see every child's tests in the Parent Center, under Upcoming tests.</p>
+  <p class="note parent-note" id="parentNote" hidden></p>
   <p class="err" id="pageErr" role="alert"></p>
   <div class="grid">
     <section class="box" aria-labelledby="calTitle">
@@ -135,6 +139,7 @@ dialog h2{margin:0 0 4px;font-size:24px}
       </div>
       <div class="cal" id="cal"></div>
       <div class="legend" id="legend"></div>
+      <p class="note" style="margin-top:10px;font-size:13px" data-tx>Tap a day to add a test on it.</p>
     </section>
     <section class="box" aria-labelledby="upTitle">
       <h2 id="upTitle" data-tx>Upcoming tests</h2>
@@ -232,9 +237,10 @@ async function load() {
   try {
     const r = await api('/tests');
     if (r.available === false && !r.sandbox) throw new Error(tx('My Tests is not available on this pass.'));
-    S.sandbox = Boolean(r.sandbox);
-    $('sandboxNote').hidden = !S.sandbox;
-    $('addBtn').disabled = S.sandbox;
+    S.sandbox = false;
+    S.parent = r.by === 'parent';
+    $('parentNote').hidden = !S.parent;
+    if (S.parent) $('parentNote').textContent = tx('Parent: you are adding tests to {name}\'s calendar.', { name: r.child || tx('your child') });
     if (r.today) S.today = r.today;
     S.tests = r.tests || [];
   } catch (e) {
@@ -262,9 +268,15 @@ function paintCal() {
   for (let i = 0; i < 42; i++) {
     const d = new Date(start); d.setDate(start.getDate() + i);
     const key = ymd(d), list = by[key] || [];
-    const c = document.createElement(list.length ? 'button' : 'div');
-    c.className = 'd' + (d.getMonth() !== m.getMonth() ? ' out' : '') + (key === S.today ? ' today' : '') + (list.length ? ' has' : '') + (key === S.sel ? ' sel' : '');
-    if (list.length) { c.type = 'button'; c.setAttribute('aria-label', niceDate(key) + ': ' + list.map(t => subjName(t.subject) + ' ' + kindName(t.kind)).join(', ')); c.addEventListener('click', () => { S.sel = S.sel === key ? null : key; paint(); if (list.length === 1) openDetail(list[0].id); }); }
+    const c = document.createElement('button'); c.type = 'button';
+    const future = key >= S.today;
+    c.className = 'd' + (d.getMonth() !== m.getMonth() ? ' out' : '') + (key === S.today ? ' today' : '') + (list.length ? ' has' : '') + (key === S.sel ? ' sel' : '') + (future ? ' future' : ' past');
+    c.setAttribute('aria-label', niceDate(key) + (list.length ? ': ' + list.map(t => subjName(t.subject) + ' ' + kindName(t.kind)).join(', ') : future ? ': ' + tx('Add a test') : ''));
+    c.addEventListener('click', () => {
+      if (list.length) { S.sel = S.sel === key ? null : key; paint(); if (list.length === 1) openDetail(list[0].id); return; }
+      if (future) { S.sel = key; paint(); openForm(null, key); return; }
+      S.sel = S.sel === key ? null : key; paint();
+    });
     c.innerHTML = '<span>' + d.getDate() + '</span>' + (list.length ? '<span class="dots">' + list.map(t => '<i style="--c:' + colorOf(t.subject) + '"></i>').join('') + '</span>' : '');
     cal.append(c);
   }
@@ -284,7 +296,7 @@ function card(t) {
     + '<div class="tinfo"><div class="row1"><b class="t">' + esc(t.title) + '</b></div>'
     + '<div class="row1"><span class="pill">' + esc(subjName(t.subject)) + ' · ' + esc(kindName(t.kind)) + '</span>'
     + (t.days_left >= 0 && t.status !== 'done' ? '<span class="pill ' + pillCls + '">' + esc(leftText(t.days_left)) + '</span>' : (t.result ? '<span class="pill ok">' + esc(t.result) + '</span>' : ''))
-    + (t.images ? '<span class="pill" style="--c:#94a3b8">📷 ' + t.images + '</span>' : '') + '</div>'
+    + (t.images ? '<span class="pill" style="--c:#94a3b8">📷 ' + t.images + '</span>' : '') + (t.added_by === 'parent' ? '<span class="pill" style="--c:#4a8dff">' + esc(tx('Added by a parent')) + '</span>' : '') + '</div>'
     + '<span class="sub">' + esc(niceDate(t.date)) + ' · ' + esc(studied) + '</span>'
     + (t.days_left >= 0 && t.status !== 'done' ? '<div class="meter" title="' + esc(tx('Ready: {p}%', { p: t.readiness })) + '"><i style="width:' + Math.max(4, t.readiness) + '%"></i></div>' : '') + '</div>';
   const acts = document.createElement('div'); acts.className = 'tact';
@@ -379,14 +391,14 @@ $('fFile').addEventListener('change', async e => {
   for (const f of files.slice(0, room)) { try { S.photos.push(await shrink(f)); } catch (err) { $('formErr').textContent = err.message; } }
   paintPhotos();
 });
-function openForm(t) {
+function openForm(t, day) {
   S.form = t; S.photos = [];
   $('formTitle').textContent = t ? tx('Edit test') : tx('Add a test');
   const sel = $('fSubject');
   sel.innerHTML = '<option value="">' + esc(tx('Pick one')) + '</option>' + SUBJECTS.map(s => '<option value="' + esc(s) + '">' + esc(subjName(s)) + '</option>').join('');
   if (t && !SUBJECTS.includes(t.subject)) sel.insertAdjacentHTML('beforeend', '<option value="' + esc(t.subject) + '">' + esc(t.subject) + '</option>');
   sel.value = t ? t.subject : '';
-  $('fDate').value = t ? t.date : '';
+  $('fDate').value = t ? t.date : (day || '');
   $('fDate').min = S.today;
   $('fTitle').value = t ? t.title : '';
   $('fTopics').value = t ? t.topics : '';
