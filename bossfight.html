@@ -200,6 +200,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     <h2 id="h-pilot" data-tx>Choose your pilot</h2>
     <p class="note" data-tx>Your pilot flies the rocket and makes the jump. Fighters you have not unlocked yet stay locked here too.</p>
     <label class="srow"><input type="checkbox" id="suitsOn"> <span data-tx>Jump in the flight suits (they come off layer by layer on the way down)</span></label>
+    <p class="rival-pick" id="pilotPick" aria-live="polite"></p>
     <div class="pilots" id="pilots" role="radiogroup" aria-labelledby="h-pilot"></div>
   </div>
 
@@ -440,6 +441,97 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .orbit .fx{top:26%}
 .orbit .final-banner{background:#ff7a1a;color:#fff}
 @media (prefers-reduced-motion:reduce){.o-stars,.o-aurora,.o-flame{animation:none}}
+</style>
+
+<style>
+/* Orbital Drop fits on one screen, no scrolling (house rule). body.orbit-mode while it is the picked game.
+   fitOrbit() measures the page after every change and adds od-fit-1..3, which shrink --k (text and spacing). */
+body.orbit-mode{--kb:1;--kf:1;--k:calc(var(--kb) * var(--kf))}
+@media (min-width:600px) and (max-width:999px){body.orbit-mode{--kb:1.35}}   /* portrait tablets start with bigger text */
+body.od-fit-1{--kf:.87}
+body.od-fit-2{--kf:.76}
+body.od-fit-3{--kf:.66}
+body.orbit-mode .step[data-step="ready"] > p.note:not(#enterFinal){display:none}
+body.orbit-mode .pilot-card span{display:none}
+body.orbit-mode .pilot-card img{aspect-ratio:3/4}
+body.orbit-mode .pilots{gap:6px}
+body.od-fit-1 .tagline{display:none}
+body.od-fit-1 h1{font-size:calc(40px * var(--k))!important}
+body.od-fit-1 .lock .note{display:none}
+body.od-fit-2 #s-start .note{font-size:13px}
+body.od-fit-3 .lock{display:none}
+/* Tighter levels free up room before anything gets small: notes, then the profile row, then the header itself. */
+body.od-fit-1 .step[data-step="pilot"] > p.note{display:none}
+body.od-fit-2 .top-right{display:none}
+body.od-fit-2.orbit-mode #raidBox{display:none}
+body.od-fit-2 #s-end .score dt:not(.total),body.od-fit-2 #s-end .score dd:not(.total){display:none}
+body.od-fit-3 .top{display:none}
+body.od-fit-3 #s-end .tile span,body.od-fit-3 #s-end .tile .raidbar{display:none}
+body.od-fit-3 #s-end .extras{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.od-fit-3 #s-end .tile b{font-size:calc(15px * var(--k))}
+body.od-fit-3 #s-end{gap:8px}
+body.od-fit-3 #s-end .endline{font-size:calc(15px * var(--k))}
+body.od-fit-3 #s-end .bar{padding:6px 0 8px}
+/* A short rocket stage (small phone with a hint showing): smaller readouts so the rocket stays visible. */
+body.orbit-mode .orbit{container-type:size}
+body.orbit-mode #s-end .extras > a{grid-column:1 / -1;justify-self:start}
+@container (max-height:170px){ .o-fact{display:none} }   /* a hint is showing on a small phone: the layer name stays in the corner */
+@container (max-height:200px){
+  .o-fact{font-size:12px;padding:4px 8px}
+  .o-alt{padding:3px 8px}
+  .o-alt b{font-size:20px}
+  .o-alt span{font-size:10px}
+}
+body.orbit-mode #s-battle .qcard{padding:calc(14px * var(--k)) calc(16px * var(--k));gap:calc(10px * var(--k))}
+body.orbit-mode #s-battle .round{font-size:calc(12px * var(--k))}
+body.orbit-mode #s-battle .prompt{font-size:calc(18px * var(--k))}
+body.orbit-mode #s-battle .eq{font-size:calc(26px * var(--k))}
+body.orbit-mode #s-battle .opts{gap:calc(8px * var(--k))}
+body.orbit-mode #s-battle .opt{font-size:calc(16px * var(--k));padding:calc(10px * var(--k)) calc(12px * var(--k))}
+body.orbit-mode #s-battle .opt.wrong,body.orbit-mode #s-battle .opt.out{font-size:calc(13px * var(--k));padding:calc(4px * var(--k)) calc(12px * var(--k))}
+body.orbit-mode #s-battle .feedback{font-size:calc(14px * var(--k));padding:calc(6px * var(--k)) 10px}
+body.orbit-mode #s-battle .sticky{font-size:calc(16px * var(--k));padding:calc(12px * var(--k)) 14px calc(10px * var(--k));margin:2px 4px 0}
+body.orbit-mode #s-battle .voice-btn{margin:calc(6px * var(--k)) 0 0;font-size:calc(14px * var(--k))}
+body.orbit-mode #s-battle .numform input,body.orbit-mode #s-battle .numform label{font-size:calc(20px * var(--k))}
+body.orbit-mode #s-battle .cta{font-size:calc(22px * var(--k))}
+body.orbit-mode #s-end .tile{padding:calc(8px * var(--k)) 12px;gap:10px}
+body.orbit-mode #s-end .tile .ic{width:calc(40px * var(--k));height:calc(40px * var(--k));font-size:calc(22px * var(--k))}
+body.orbit-mode #s-end .tile b{font-size:calc(20px * var(--k))}
+body.orbit-mode #s-end .score{padding:calc(10px * var(--k)) 14px;gap:calc(4px * var(--k)) 16px;font-size:calc(15px * var(--k))}
+body.orbit-mode #s-end .banner{font-size:calc(40px * var(--k))}
+body.orbit-mode #s-end .extras{gap:calc(8px * var(--k))}
+@media (min-width:700px){body.orbit-mode #s-end .extras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:999px){
+  body.orbit-mode .wrap:has(#s-battle:not([hidden])){padding-top:10px;padding-bottom:6px;gap:8px;min-height:0}
+  body.orbit-mode .wrap:has(#s-battle:not([hidden])) .top{display:none}
+  body.orbit-mode #s-battle:not([hidden]){height:calc(100dvh - var(--bt,64px) - 6px);gap:8px}
+  body.orbit-mode #s-battle > .orbit{aspect-ratio:auto;flex:1 1 0;min-height:110px}
+  body.orbit-mode #s-battle > .hero{flex:none;padding:6px 10px;gap:10px}
+  body.orbit-mode #s-battle .avatar{width:38px;height:38px}
+  body.orbit-mode #s-battle > .qcard{flex:none}
+  body.orbit-mode .wrap{padding-bottom:10px}
+}
+@media (min-width:1000px){
+  body.orbit-mode .wrap{min-height:0}
+  body.orbit-mode #s-battle{grid-template-columns:min(54%,calc((100dvh - var(--bt,60px)) * 1.05)) minmax(0,1fr)}
+  body.orbit-mode #s-battle > .orbit{grid-column:1;grid-row:1 / span 2;aspect-ratio:auto;height:calc(100dvh - var(--bt,60px) - var(--u) * 1.8);border-width:4px;border-radius:14px}
+  body.orbit-mode #s-battle .qcard{padding:calc(var(--u) * 1.4 * var(--k));gap:calc(var(--u) * .9 * var(--k))}
+  body.orbit-mode #s-battle .round{font-size:calc(var(--u) * .8 * var(--k))}
+  body.orbit-mode #s-battle .prompt{font-size:calc(var(--u) * 1.6 * var(--k))}
+  body.orbit-mode #s-battle .eq{font-size:calc(var(--u) * 2.6 * var(--k))}
+  body.orbit-mode #s-battle .opt{font-size:calc(var(--u) * 1.15 * var(--k));padding:calc(var(--u) * .65 * var(--k)) calc(var(--u) * .85)}
+  body.orbit-mode #s-battle .opt.wrong,body.orbit-mode #s-battle .opt.out{font-size:calc(var(--u) * .9 * var(--k));padding:calc(var(--u) * .3 * var(--k)) calc(var(--u) * .85)}
+  body.orbit-mode #s-battle .feedback{font-size:calc(var(--u) * .95 * var(--k))}
+  body.orbit-mode #s-battle .sticky{font-size:calc(var(--u) * 1.1 * var(--k))}
+  body.orbit-mode #s-battle .cta{font-size:calc(var(--u) * 1.7 * var(--k))}
+  body.orbit-mode #s-battle .numform input,body.orbit-mode #s-battle .numform label{font-size:calc(var(--u) * 1.5 * var(--k))}
+  body.orbit-mode #s-end{min-height:0;align-content:start}
+  body.orbit-mode #s-end .tile b{font-size:calc(var(--u) * 1.5 * var(--k))}
+  body.orbit-mode #s-end .score{font-size:calc(var(--u) * .95 * var(--k))}
+  body.orbit-mode #s-end .banner{font-size:calc(var(--u) * 3.4 * var(--k))}
+  body.orbit-mode #s-end .endline{font-size:calc(var(--u) * 1.05 * var(--k))}
+  body.orbit-mode .step[data-step="ready"] .ready{margin:0}
+}
 </style>
 <section id="s-battle" hidden>
   <div class="orbit" id="orbitStage" hidden>
@@ -2618,12 +2710,50 @@ function paintPilots() {
     const img = document.createElement('img'); img.src = p.src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = p.w; img.height = p.h;
     img.style.objectPosition = (p.face[0] * 100).toFixed(0) + '% ' + Math.max(0, p.face[1] * 100 - 14).toFixed(0) + '%';
     const sp = document.createElement('span'); sp.textContent = p.name;
+    b.setAttribute('aria-label', p.name); b.title = p.name;
     b.append(img, sp);
     b.addEventListener('click', () => { pilotKey = p.id; try { localStorage.setItem(PILOT_KEY, p.id); } catch (e) { /* this visit only */ } paintPilots(); paintPort(); });
     box.append(b);
   }
   $('suitsOn').checked = suitsOn;
+  const pk = $('pilotPick'); pk.textContent = '';
+  if (cur) { const bb = document.createElement('b'); bb.textContent = cur.name; pk.append(bb, document.createTextNode(cur.style ? ' · ' + tx(cur.style) : '')); }
+  fitSoon();
 }
+// The pilot grid fills exactly the room left on the screen: the fewest columns whose rows still fit.
+function fitPilots() {
+  const box = $('pilots'); if (!box || !box.children.length || box.offsetParent === null) return;
+  const nav = document.querySelector('#s-start .stepnav'), gap = 6, n = box.children.length, W = box.clientWidth;
+  const padB = parseFloat(getComputedStyle(document.querySelector('main.wrap')).paddingBottom) || 0;
+  const room = innerHeight - box.getBoundingClientRect().top - (nav ? nav.offsetHeight : 60) - padB - 40;   // leave the page's own bottom padding free
+  let cols = 4;
+  for (; cols < 16; cols++) { const cw = (W - gap * (cols - 1)) / cols, rows = Math.ceil(n / cols); if (rows * (cw * 4 / 3) + gap * (rows - 1) <= room) break; }
+  box.style.gridTemplateColumns = 'repeat(' + cols + ',minmax(0,1fr))';
+  return (W - gap * (cols - 1)) / cols;   // card width in px
+}
+const PILOT_MIN = 46;   // a pilot card narrower than this is too small to tap or recognize
+// After anything on an Orbital Drop screen changes: measure, and step the text down until nothing scrolls.
+let fitQueued = 0;
+function fitSoon() { if (!fitQueued) fitQueued = requestAnimationFrame(() => { fitQueued = 0; fitOrbit(); }); }
+function fitOrbit() {
+  const b = document.body;
+  b.classList.toggle('orbit-mode', ORBIT());
+  b.classList.remove('od-fit-1', 'od-fit-2', 'od-fit-3');
+  if (!ORBIT()) return;
+  const bt = $('s-battle');
+  if (!bt.hidden) b.style.setProperty('--bt', Math.round(bt.getBoundingClientRect().top + scrollY) + 'px');
+  const pilotStep = !$('s-start').hidden && STEPS()[stepAt] === 'pilot';
+  let cw = pilotStep ? fitPilots() : 99;
+  const over = () => document.documentElement.scrollHeight > innerHeight + 1 || (pilotStep && cw < PILOT_MIN);
+  for (let i = 1; i <= 3 && over(); i++) {
+    b.classList.add('od-fit-' + i);
+    if (!bt.hidden) b.style.setProperty('--bt', Math.round(bt.getBoundingClientRect().top + scrollY) + 'px');
+    if (pilotStep) cw = fitPilots();
+  }
+}
+addEventListener('resize', fitSoon);
+new MutationObserver(list => { if (list.some(m => !(m.target.closest && m.target.closest('#orbitStage')) && !(m.target.parentElement && m.target.parentElement.closest('#orbitStage')))) fitSoon(); })
+  .observe(document.querySelector('main.wrap'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
 $('suitsOn').addEventListener('change', e => { suitsOn = e.target.checked; try { localStorage.setItem(SUITS_KEY, suitsOn ? '1' : '0'); } catch (x) { /* this visit only */ } });
 // The pilot's face in the rocket's round window: the picture is scaled up and moved so the face sits in the middle.
 function paintPort() {
@@ -2842,6 +2972,7 @@ function chooseMode(m) {
   gameMode = m === 'orbit' ? 'orbit' : 'fight';
   document.querySelectorAll('.mode-card').forEach(c => c.setAttribute('aria-checked', String(c.dataset.mode === gameMode)));
   $('pageTitle').textContent = ORBIT() ? tx('Orbital Drop') : tx('Boss Fight');
+  fitSoon();
   if (st === null || (st && st.done)) saveLast();
   enterLabel();
 }

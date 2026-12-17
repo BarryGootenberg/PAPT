@@ -54,3 +54,9 @@ ok(['idle', 'skydive', 'boost', 'peel', 'land'].every(s => a.includes(s)), 'the 
   ok(orbit.tierUp === null && P.bestTier(orbit.arena, 'science') === 0 && orbit.arena.wins === 1, 'an Orbital Drop win counts as a win but unlocks no boss form');
   ok(fight.tierUp && P.bestTier(fight.arena, 'science') === 1, 'a Boss Fight win still beats the final boss');
 }
+
+// One screen, no scrolling: the battle fills the screen height, and fitOrbit() steps text down until nothing scrolls.
+ok(h.includes('height:calc(100dvh - var(--bt,64px) - 6px)') && h.includes('body.orbit-mode #s-battle > .orbit{aspect-ratio:auto;flex:1 1 0'), 'on phones the rocket stage takes the room the question leaves');
+ok(h.includes('body.orbit-mode #s-battle > .orbit{grid-column:1;grid-row:1 / span 2'), 'on wide screens the rocket stage sits beside the question');
+ok(/function fitOrbit\(\)[\s\S]*document\.documentElement\.scrollHeight > innerHeight \+ 1[\s\S]*od-fit-/.test(h) && h.includes("b.classList.remove('od-fit-1', 'od-fit-2', 'od-fit-3');\n  if (!ORBIT()) return;"), 'fitOrbit shrinks only Orbital Drop, and only while the page would scroll');
+ok(h.includes('const PILOT_MIN = 46;') && /function fitPilots\(\)/.test(h), 'the 42-pilot grid is sized to the room left, never below a tappable size');
