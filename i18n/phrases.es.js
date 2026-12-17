@@ -1298,6 +1298,7 @@
  "Shows": "Series",
  "Hobbies": "Pasatiempos",
  // Orbital Drop (Dec 2026)
+ "Try again": "Intentar otra vez",
  "Left and right to turn, up to dive faster. Or drag your finger.": "Izquierda y derecha para girar, arriba para caer más rápido. O arrastra el dedo.",
  "Splashdown near {place}!": "¡Amerizaje cerca de {place}!",
  "You came down in the water just off the coast. Want to find out what it is like there?": "Caíste al agua justo frente a la costa. ¿Quieres descubrir cómo es ese lugar?",

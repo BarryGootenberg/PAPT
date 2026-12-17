@@ -144,7 +144,10 @@
     history.replaceState(null, '', '?country=' + q);
     const mine = cur;
     try {
-      const d = await call('/atlas/country?q=' + q + '&lang=' + l);
+      // Coming from an Orbital Drop landing: the skydive already fetched this country, so it opens at once.
+      let d = null;
+      try { const h = JSON.parse(sessionStorage.getItem('papt-atlas-handoff') || 'null'); if (h && h.q === q && h.lang === l && Date.now() - h.at < 30 * 60000 && h.d && h.d.facts) d = h.d; } catch (e) { /* none */ }
+      if (!d) d = await call('/atlas/country?q=' + q + '&lang=' + l);
       if (cur !== mine) return;
       cur.data = d; cur.name = d.name || name;
       drawCountry();

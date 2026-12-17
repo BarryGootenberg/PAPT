@@ -2389,9 +2389,16 @@ function correct() {
   const next = $('next');
   if (st.hp === 0) { st.done = true; st.won = true; next.textContent = tx('Finish the fight'); }
   else next.textContent = tx('Next round');
+  if (ORBIT()) {   // Orbital Drop: a right answer moves on by itself (after the boost plays); the win waits for the launch
+    const mine = st, at = st.round;
+    clearTimeout(autoNext);
+    autoNext = setTimeout(() => { if (st === mine && st.round === at && !$('s-battle').hidden) $('next').click(); }, st.done ? 2600 : 1400);
+    return;
+  }
   next.hidden = false;
   next.focus({ preventScroll: true });
 }
+let autoNext = 0;
 
 function wrong(given) {
   const f = foe();
@@ -2414,7 +2421,7 @@ function wrong(given) {
     if (ORBIT()) setFeedback('bad', tx('Out of fuel.'), tx('The rocket glides back to the pad. Every miss is a relaunch, not a game over.'));
     else setFeedback('bad', tx('Out of shields.'), tx('{boss} gets away this time. Every miss is a respawn, not a game over.', { boss: f.name }));
     const next = $('next');
-    next.textContent = tx('Continue');
+    next.textContent = ORBIT() ? tx('Try again') : tx('Continue');
     next.hidden = false;
     next.focus({ preventScroll: true });
     return;
@@ -2440,7 +2447,14 @@ function wrong(given) {
 }
 
 $('next').addEventListener('click', () => {
-  if (st.done) { const jump = ORBIT() && st.won; endFight(); if (jump) startDrop(); return; }
+  if (st.done) {
+    clearTimeout(autoNext);
+    const jump = ORBIT() && st.won, relaunch = ORBIT() && !st.won;
+    endFight();                    // the fight is always saved first (XP, mistakes, review)
+    if (jump) startDrop();
+    else if (relaunch) begin();    // Try again: straight back to the launch pad
+    return;
+  }
   st.round++;
   saveFight();
   renderRound();
@@ -2830,6 +2844,7 @@ const ORB = (() => {
   return {
     sync(fresh) {
       if (!body && window.PAPT_ANIM) body = window.PAPT_ANIM.attach($('oBody'), { state: 'idle', origin: '50% 70%' });
+      if (window.PAPT_DROP && window.PAPT_DROP.warm) setTimeout(() => window.PAPT_DROP.warm(), 1500);   // map engine ready before the hatch opens
       paintPort(); cls('');
       $('oBanner').hidden = true; $('oFact').hidden = true;
       target = goal(); alt = fresh ? 0 : target;

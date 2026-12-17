@@ -13,7 +13,7 @@
   'use strict';
   const BASE = location.origin + location.pathname.replace(/[^/]*$/, '');   // string join, never new URL(): it would encode {z}
   const TILES = BASE + 'atlas/tiles/bluemarble/{z}/{x}/{y}.webp';
-  const DROP_MS = 12000, CHUTE_KM = 1.8, PITCH = 58;
+  const DROP_MS = 30000, CHUTE_KM = 1.8, PITCH = 58, PREFETCH_MS = 10000;   // a 30-second jump; facts fetched 10 s before touchdown
   let Z_TOP = 1.3, Z_GROUND = 5.4, SPEED = 230;   // set per screen in start(): a bigger screen starts closer so the globe fills it
   const tx = (s, v) => (window.PAPT_I18N ? window.PAPT_I18N.tx(s, v) : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && k in v ? v[k] : m)));
   const SUITS = ['art/od-diver-space.webp', 'art/od-diver-thermal.webp', 'art/od-diver-hoodie.webp', 'art/od-diver-ground.webp'];
@@ -24,7 +24,7 @@
   ];
   let map = null, wrap = null, opts = null, done = null, phase = 'off', target = null, targetQ = '', lastLanding = null;
   let center = null, heading = 0, t0 = 0, lastT = 0, raf = 0, stage = 0, chuted = false, keys = new Set(), drag = null;
-  let anim = null, noteTimer = 0, nextCloud = 0, shapes = null;
+  let anim = null, noteTimer = 0, nextCloud = 0, shapes = null, prefetched = [];
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -77,6 +77,7 @@
 .od-panel h2{margin:0;font:400 clamp(24px,6vw,32px)/1.05 var(--display,system-ui);letter-spacing:.04em}
 .od-panel p{margin:0;font-size:15px;line-height:1.4;color:#cfe0ff}
 .od-row{display:flex;flex-wrap:wrap;gap:10px}
+.od-panel p.od-facts{color:#fff;font-weight:600;font-size:15px}
 .od-btn{padding:12px 18px;border:3px solid #000;border-radius:10px;box-shadow:4px 4px 0 #000;background:#ffd84a;color:#1a1200;font:400 22px/1 var(--display,system-ui);letter-spacing:.05em;text-decoration:none;cursor:pointer}
 .od-btn.alt{background:#2f9bff;color:#fff}
 .od-btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);box-shadow:none}
@@ -105,7 +106,7 @@
       '<div class="od-panel" id="odPick"><h2>' + esc(tx('Pick where to land')) + '</h2><p id="odPickNote">' + esc(tx('Tap a country to aim for it, or jump anywhere.')) + '</p>' +
         '<div class="od-row"><button class="od-btn" type="button" id="odJump">' + esc(tx('🪂 Jump!')) + '</button><button class="od-btn alt" type="button" id="odAny">' + esc(tx('🎲 Jump anywhere')) + '</button></div></div>' +
       '<p class="od-steer" id="odSteer" hidden>' + esc(tx('Left and right to turn, up to dive faster. Or drag your finger.')) + '</p>' +
-      '<div class="od-panel" id="odLand" hidden><h2 id="odLandTitle"></h2><p id="odLandNote"></p>' +
+      '<div class="od-panel" id="odLand" hidden><h2 id="odLandTitle"></h2><p class="od-facts" id="odFacts" hidden></p><p id="odLandNote"></p>' +
         '<div class="od-row"><a class="od-btn" id="odExplore" href="#"></a><button class="od-btn alt" type="button" id="odAgain">' + esc(tx('🚀 Jump again')) + '</button><button class="od-btn ghost" type="button" id="odDone">' + esc(tx('See my results')) + '</button></div></div>' +
       '<div class="od-wait" id="odWait">' + esc(tx('Opening the hatch…')) + '</div>';
     document.body.append(wrap);
@@ -172,7 +173,7 @@
     const result = new Promise(ok => { done = v => { window.PAPT_onBack = prevBack; ok(v); }; });
     if (!shapes) shapes = fetch(BASE + 'atlas/countries.geojson').then(r => r.json()).catch(() => null);   // for the nearest country after a splashdown
     try {
-      if (!window.maplibregl) { loadCss('vendor/maplibre/maplibre-gl.css'); await loadScript('vendor/maplibre/maplibre-gl.js'); }
+      if (!window.maplibregl) { loadCss('vendor/maplibre/maplibre-gl.css'); await (document.querySelector('script[src="vendor/maplibre/maplibre-gl.js"]') ? new Promise((ok, no) => { const w = setInterval(() => { if (window.maplibregl) { clearInterval(w); ok(); } }, 50); setTimeout(() => { clearInterval(w); no(new Error('slow')); }, 9000); }) : loadScript('vendor/maplibre/maplibre-gl.js')); }
       map = new window.maplibregl.Map({ container: 'odMap', style: style(), center: [-30, 22], zoom: Z_TOP, minZoom: 1, maxZoom: 6.5, maxPitch: 70,
         attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false });
       map.touchZoomRotate.disableRotation();
@@ -216,7 +217,7 @@
 
   function jump() {
     if (phase !== 'pick') return;
-    phase = 'drop'; stage = 0; chuted = false; keys.clear(); drag = null; lastT = 0; nextCloud = 0;
+    phase = 'drop'; stage = 0; chuted = false; keys.clear(); drag = null; lastT = 0; nextCloud = 0; prefetched = [];
     ['dragPan', 'scrollZoom', 'touchZoomRotate', 'doubleClickZoom', 'keyboard'].forEach(h => map[h].disable());
     map.stop();
     center = map.getCenter();
@@ -262,8 +263,8 @@
     }
     heading = wrapDeg(heading + turn * 95 * dt);
     // Forward speed in screen px a second: glide, dive faster, brake; the parachute halves it.
-    let v = SPEED * (0.55 + (dive > 0 ? dive * 0.9 : dive * 0.4));
-    if (chuted) v *= 0.45;
+    let v = SPEED * (0.3 + (dive > 0 ? dive * 0.6 : dive * 0.18));
+    if (chuted) v *= 0.5;
     const deg = 360 / (512 * Math.pow(2, zoom)), step = v * dt * deg, h = heading * Math.PI / 180;
     const lat = clamp(center.lat + Math.cos(h) * step, -78, 78);
     let lng = center.lng + Math.sin(h) * step / Math.max(0.25, Math.cos(lat * Math.PI / 180));
@@ -277,13 +278,65 @@
     d.classList.toggle('low', km < 6);
     if (anim) anim.steer(turn, -dive * 0.6);
     // Wind streaks while free-falling fast; clouds rushing past between 14 and 2.5 km.
-    $('odWind').style.opacity = chuted || km > 96 ? 0 : (0.35 + 0.5 * clamp(v / (SPEED * 1.45), 0, 1)).toFixed(2);
+    $('odWind').style.opacity = chuted || km > 96 ? 0 : (0.3 + 0.55 * clamp(v / (SPEED * 0.9), 0, 1)).toFixed(2);
     if (!chuted && km < 14 && km > 2.5 && now > nextCloud) { cloud(p, W, H); nextCloud = now + 260 + Math.random() * 260; }
     $('odKm').textContent = (km < 10 ? km.toFixed(1) : Math.round(km)) + ' km';
+    // 10 s before touchdown: guess where they'll land and get that country's facts ready (again at 4 s if the guess changed).
+    const left = DROP_MS * (1 - t);
+    if ((left < PREFETCH_MS && prefetched.length === 0) || (left < 4000 && prefetched.length === 1)) predictAndFetch(left, v, deg, h);
     while (stage < STAGES.length && km <= STAGES[stage].km) change(++stage);
     if (!chuted && km <= CHUTE_KM) { chuted = true; d.classList.add('open'); if (anim) anim.set('still').play('peel'); if (opts.whoosh) opts.whoosh(); }
     if (t >= 1) { land(p); return; }
     raf = requestAnimationFrame(tick);
+  }
+
+  // Where the diver will be in `ms` at today's speed and heading, the country there (or the nearest), and its facts.
+  async function predictAndFetch(ms, v, deg, h) {
+    const n = prefetched.length; prefetched.push(null);
+    const dist = v * (ms / 1000) * deg * 0.85;   // a little short: the parachute slows the end
+    const lat = clamp(center.lat + Math.cos(h) * dist, -78, 78);
+    const ll = { lng: wrapDeg(center.lng + Math.sin(h) * dist / Math.max(0.25, Math.cos(lat * Math.PI / 180))), lat };
+    const c = countryAt(ll, await shapes);
+    if (!c || prefetched.some(x => x && x.q === c.q)) return;
+    prefetched[n] = { q: c.q, d: null };
+    const d = await facts(c.q);
+    if (d && prefetched[n]) prefetched[n].d = d;
+  }
+  function relayLink() {   // the same relay and family code the Atlas uses
+    try { const a = JSON.parse(localStorage.getItem('papt-app-v1') || '{}') || {}; return a.relay && a.code ? { url: String(a.relay).replace(/\/+$/, ''), code: a.code } : null; } catch (e) { return null; }
+  }
+  const factCache = {};
+  function facts(q) {
+    const r = relayLink(), l = lang(), k = q + ':' + l;
+    if (!r) return Promise.resolve(null);
+    if (!factCache[k]) factCache[k] = fetch(r.url + '/atlas/country?q=' + q + '&lang=' + l, { headers: { 'x-family-code': r.code } })
+      .then(res => res.ok ? res.json() : null).then(d => (d && !d.error ? d : null)).catch(() => null);
+    return factCache[k];
+  }
+  // Ray casting: is the point inside this country's shape? Else the nearest coastline.
+  function inside(ll, ring) {
+    let hit = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if ((yi > ll.lat) !== (yj > ll.lat) && ll.lng < (xj - xi) * (ll.lat - yi) / (yj - yi) + xi) hit = !hit;
+    }
+    return hit;
+  }
+  function countryAt(ll, gj) {
+    if (!gj || !gj.features) return null;
+    for (const f of gj.features) {
+      const g = f.geometry; if (!g) continue;
+      const polys = g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates];
+      for (const poly of polys) if (inside(ll, poly[0]) && !poly.slice(1).some(r => inside(ll, r))) return f.properties;
+    }
+    const n = nearest(ll, gj); return n ? n.p : null;
+  }
+  // A few quick facts for the landing card, from the facts fetched on the way down.
+  function quickFacts(d) {
+    if (!d || !d.facts) return '';
+    const f = d.facts, l = lang();
+    return [f.capital && f.capital[0] ? '🏛️ ' + f.capital[0] : '', f.languages && f.languages[0] ? '🗣️ ' + f.languages.slice(0, 2).join(', ') : '',
+      f.population ? '👥 ' + Number(f.population).toLocaleString(l === 'he' ? 'he-IL' : l === 'es' ? 'es' : 'en-US') : ''].filter(Boolean).join('  ·  ');
   }
 
   function cloud(p, W, H) {
@@ -362,6 +415,14 @@
         : km < 10 ? tx('You came down in the water just off the coast. Want to find out what it is like there?')
         : tx('You came down in the water about {km} km off the coast. Want to find out what it is like there?', { km: Math.round(km) });
       a.hidden = false; a.href = 'atlas.html?country=' + encodeURIComponent(props.q); a.textContent = tx('🌍 Explore {place}', { place: name });
+      const qf = $('odFacts'); qf.textContent = ''; qf.hidden = true;
+      const showFacts = d => {
+        if (!d || phase !== 'land' || !lastLanding || lastLanding.q !== props.q) return;
+        qf.textContent = quickFacts(d); qf.hidden = !qf.textContent;
+        try { sessionStorage.setItem('papt-atlas-handoff', JSON.stringify({ q: props.q, lang: lang(), d, at: Date.now() })); } catch (e) { /* the Atlas fetches it (cached on the relay) */ }
+      };
+      const ready = prefetched.find(x => x && x.q === props.q && x.d);
+      if (ready) showFacts(ready.d); else facts(props.q).then(showFacts);
     } else {
       lastLanding = { ocean: true };
       $('odLandTitle').textContent = tx('Splashdown in the ocean!');
@@ -381,5 +442,11 @@
     const d = done; done = null; if (d) d(lastLanding);
   }
 
-  window.PAPT_DROP = { start, isOpen: () => phase !== 'off', nearest };
+  // Called while the rocket climbs: load the map engine and the country shapes now, so the hatch opens at once.
+  function warm() {
+    if (!shapes) shapes = fetch(BASE + 'atlas/countries.geojson').then(r => r.json()).catch(() => null);
+    if (!window.maplibregl && !warm.busy && canWebGL()) { warm.busy = true; loadCss('vendor/maplibre/maplibre-gl.css'); loadScript('vendor/maplibre/maplibre-gl.js').catch(() => { warm.busy = false; }); }
+  }
+
+  window.PAPT_DROP = { start, warm, isOpen: () => phase !== 'off', nearest, countryAt };
 })();

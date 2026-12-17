@@ -1302,6 +1302,7 @@
  "Shows": "סדרות",
  "Hobbies": "תחביבים",
  // Orbital Drop (Dec 2026)
+ "Try again": "לנסות שוב",
  "Left and right to turn, up to dive faster. Or drag your finger.": "ימינה ושמאלה כדי לפנות, למעלה כדי לצלול מהר יותר. או גרור עם האצבע.",
  "Splashdown near {place}!": "נחיתה במים ליד {place}!",
  "You came down in the water just off the coast. Want to find out what it is like there?": "נחתת במים ממש ליד החוף. רוצה לגלות איך זה שם?",

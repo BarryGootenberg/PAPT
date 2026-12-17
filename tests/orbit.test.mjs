@@ -15,7 +15,7 @@ ok(h.includes("ORBIT() ? x !== 'hero' && x !== 'rival' : x !== 'pilot'"), 'Orbit
 ok(h.includes("const pickedTier = () => (ORBIT() ? ROOKIE"), 'Orbital Drop has one final burn (no boss forms)');
 ok(h.includes("mode: gameMode, used: true") && h.includes("chooseMode(v.mode === 'orbit' ? 'orbit' : 'fight')"), 'the game is remembered and a saved fight resumes in the same game');
 ok(/q === 'orbit' \|\| q === 'fight'/.test(h) && home.includes('href="bossfight.html?mode=orbit"'), 'a ?mode=orbit link opens it; Home has the link');
-ok(h.includes("const jump = ORBIT() && st.won; endFight(); if (jump) startDrop();"), 'the fight is saved (endFight) before the skydive starts');
+ok(h.includes("const jump = ORBIT() && st.won, relaunch = ORBIT() && !st.won;") && /endFight\(\);[^\n]*\n\s*if \(jump\) startDrop\(\);\s*else if \(relaunch\) begin\(\);/.test(h), 'the fight is saved (endFight) before the skydive or the relaunch');
 ok(h.includes("const pilotOpen = p => p.kind === 'boss' || rosterNow().unlocked.includes(p.id.slice(2));"), 'locked fighters stay locked as pilots');
 ok(/<script src="character-animator\.js"><\/script>\s*<script src="orbit-drop\.js"><\/script>/.test(h), 'Boss Fight loads the animator and the skydive');
 
@@ -68,4 +68,15 @@ ok(h.includes('const PILOT_MIN = 46;') && /function fitPilots\(\)/.test(h), 'the
   ok(/map\.jumpTo\(\{ center, zoom, pitch, bearing: heading, padding/.test(d2) && d2.includes('const pitchAt = km =>'), 'the camera tilts toward the horizon and turns with the heading');
   ok(d2.includes("if (!props) { const n = nearest(center, await shapes);") && d2.includes("tx('Splashdown near {place}!'"), 'a water landing names the nearest country');
   ok(!h.includes('id="suitsOn"'), 'no flight-suit checkbox: the outfits are the default skydiver');
+}
+
+// Dec 17: a right answer moves on by itself; out of fuel the same button says Try again and relaunches;
+// a 30-second jump; the landing country's facts are fetched 10 s before touchdown and handed to the Atlas.
+{
+  const d3 = read('orbit-drop.js'), ap = read('atlas-places.js');
+  ok(h.includes("autoNext = setTimeout(() => { if (st === mine && st.round === at && !$('s-battle').hidden) $('next').click(); }"), 'Orbital Drop moves on after a right answer with no click');
+  ok(h.includes("next.textContent = ORBIT() ? tx('Try again') : tx('Continue');"), 'out of fuel: the button says Try again');
+  ok(d3.includes('DROP_MS = 30000') && d3.includes('PREFETCH_MS = 10000'), 'the jump lasts 30 seconds and facts are fetched 10 seconds before touchdown');
+  ok(d3.includes("'/atlas/country?q=' + q + '&lang=' + l") && d3.includes("sessionStorage.setItem('papt-atlas-handoff'") && ap.includes("sessionStorage.getItem('papt-atlas-handoff')"), 'the skydive hands the fetched facts to the Atlas so it opens at once');
+  ok(d3.includes('function warm()') && h.includes('window.PAPT_DROP.warm()'), 'the map engine loads while the rocket climbs');
 }
