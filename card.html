@@ -13,7 +13,9 @@
 <link rel="stylesheet" href="theme.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#120a24">
-<link rel="icon" href="art/icon-192.png" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="art/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="art/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -260,6 +262,27 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
       </section>
     </div>
   </div>
+<style>
+/* ================================================================ UI v3 (Dec 17 2026): glossy frame, foil sheen, glass stats. Sizes untouched. */
+html[data-theme] .pcard{border:0;box-shadow:0 34px 70px -28px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.18) inset,0 18px 50px -20px color-mix(in srgb,var(--accent) 55%,transparent)}
+html[data-theme] .pcard.f-neon{box-shadow:0 34px 70px -28px rgba(0,0,0,.9),0 0 26px 4px rgba(0,240,255,.5),0 0 60px 10px rgba(255,0,229,.3)}
+html[data-theme] .pcard.f-cyber{box-shadow:0 34px 70px -28px rgba(0,0,0,.9),0 0 30px 6px rgba(0,240,255,.45)}
+html[data-theme] .pcard .inner{border:1px solid rgba(255,255,255,.22);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+html[data-theme] .pcard .inner::after{content:"";position:absolute;inset:-60%;z-index:3;pointer-events:none;background:conic-gradient(from 0deg,#ff6bd5,#31d0ff,#7dff8a,#ffd54a,#ff6bd5);opacity:.09;mix-blend-mode:color-dodge;animation:pcfoil 12s linear infinite}
+@keyframes pcfoil{to{transform:rotate(360deg)}}
+html[data-theme] .pc-title{border:1px solid var(--accent);background:rgba(4,8,18,.75);font-family:var(--display);font-weight:700;letter-spacing:.02em}
+html[data-theme] .pc-lv{border:0;box-shadow:0 6px 16px -6px var(--accent),inset 0 1px 0 rgba(255,255,255,.4);font-family:var(--display);font-weight:700}
+html[data-theme] .pc-art{border:1px solid rgba(255,255,255,.2);border-radius:12px}
+html[data-theme] .pc-name{font-family:var(--display);font-weight:700;letter-spacing:-.01em;-webkit-text-stroke:0;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+html[data-theme] .pc-stats div{border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(4,8,18,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme] .pc-stats b{font-family:var(--display);font-weight:700}
+html[data-theme] .pc-review{border:0;border-radius:12px;background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 10px 24px -12px var(--accent),inset 0 1px 0 rgba(255,255,255,.35);font-family:var(--display);font-weight:700}
+html[data-theme] .ptabs{border:1px solid color-mix(in srgb,var(--line) 70%,rgba(255,255,255,.08));background:color-mix(in srgb,var(--panel) 85%,transparent)}
+html[data-theme] .ptabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--accent-ink);box-shadow:0 8px 20px -10px var(--accent)}
+html[data-theme] .panel{border:1px solid color-mix(in srgb,var(--line) 70%,rgba(255,255,255,.08));border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 45%),color-mix(in srgb,var(--panel) 90%,transparent);box-shadow:inset 0 1px 0 var(--hi),0 22px 44px -24px rgba(0,0,0,.75)}
+html[data-theme] .card-col .cta{border:0;border-radius:14px}
+@media (prefers-reduced-motion:reduce){html[data-theme] .pcard .inner::after{animation:none}}
+</style>
 </main>
 
 <script>

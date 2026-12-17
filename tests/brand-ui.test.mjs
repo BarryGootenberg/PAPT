@@ -32,3 +32,23 @@ ok(read('theme.css').includes('Space+Grotesk') && read('theme.css').includes('--
 // offline copy keeps the new files
 const sw = read('sw.js');
 for (const f of ['lingo.html', 'favicon.ico', 'art/brand/tutr-mark.webp', 'art/brand/tutr-logo.webp', 'art/ui/check.webp']) ok(sw.includes("'" + f + "'"), 'offline copy keeps ' + f);
+
+// ---- UI v3 round 2: every page, Boss Fight, Hideout cards, Player Card, Parent Center, Encyclopedia
+for (const f of readdirSync(new URL('.', root)).filter(f => f.endsWith('.html') && f !== '404.html')) {
+  const s = read(f);
+  ok(s.includes('href="favicon.ico"'), f + ' uses the Tutr favicon');
+  ok((s.match(/rel="apple-touch-icon"/g) || []).length <= 1, f + ' links the iPhone icon at most once');
+}
+const bf = read('bossfight.html'), card = read('card.html'), ho = read('hideout.html'), enc = read('encyclopedia.html');
+ok(bf.includes('UI v3 (Dec 17 2026)') && /html\[data-theme\] \.hero-card\[aria-checked="true"\]/.test(bf) && /html\[data-theme\] \.qcard/.test(bf), 'Boss Fight has the v3 layer: full-art cards and the glass question card');
+ok(/html\[data-theme\] \.cta\{border:0/.test(bf) && !/html\[data-theme\][^{]*\{[^}]*box-shadow:4px 4px 0 #000/.test(bf), 'Boss Fight v3 buttons drop the black comic shadow');
+ok(/prefers-reduced-motion:reduce\)\{html\[data-theme\] \.hero-card/.test(bf), 'Boss Fight card motion stops under Reduce Motion');
+const LS = (() => { const w = {}; new Function('window', 'self', read('hideout-engine.js'))(w, w); return w.TUTR_LS || globalThis.TUTR_LS; })();
+const icons = JSON.parse('{' + ho.match(/const STATION_ICON = \{([^}]*)\}/)[1].replace(/(\w+):/g, '"$1":').replace(/'/g, '"') + '}');
+ok(LS && LS.BRANCHES.every(b => icons[b.id] && has('art/ui/' + icons[b.id] + '.webp')), 'every Hideout station (' + (LS ? LS.BRANCHES.length : 0) + ') has a 3D icon file');
+ok(LS && LS.BRANCHES.some(b => b.id === 'ai'), 'the Work Smart with AI station is listed');
+ok(/\.scard\.holo\{--frame:/.test(ho) && /\.scard\.gold\{--frame:/.test(ho) && /\.scard\.legend\{--frame:/.test(ho) && /\.scard::before,\.scard::after\{animation:none\}/.test(ho), 'skill cards have Holo, Gold and Legend frames, and the foil stops under Reduce Motion');
+ok(card.includes('UI v3 (Dec 17 2026)') && /pcfoil/.test(card) && /html\[data-theme\] \.pcard \.inner::after\{animation:none\}/.test(card), 'Player Card has the foil sheen and it stops under Reduce Motion');
+const pc = home.match(/const PC_ICON = \{([^}]*)\}/);
+ok(pc && [...pc[1].matchAll(/'([a-z]+)'/g)].every(m => has('art/ui/' + m[1] + '.webp')), 'every Parent Center menu icon file exists');
+ok(enc.includes('src="art/ui/books.webp"'), 'the Encyclopedia header shows the 3D books icon');

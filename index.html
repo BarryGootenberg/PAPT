@@ -674,6 +674,10 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
 .kid-said{border:1px dashed var(--line,rgba(120,170,255,.35));border-radius:12px;padding:10px 12px;font-size:14px}
 .kid-said p{margin:4px 0 0}.kid-said span{font-weight:700}
 
+.pc-nav{border-color:color-mix(in srgb,var(--line) 70%,rgba(255,255,255,.08));border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 45%),color-mix(in srgb,var(--panel) 90%,transparent);box-shadow:inset 0 1px 0 var(--hi),0 22px 44px -24px rgba(0,0,0,.75)}
+.pc-nav button{min-height:44px;border-radius:12px}
+.pc-nav button[aria-current="page"]{background:linear-gradient(90deg,color-mix(in srgb,var(--accent2) 24%,transparent),transparent)}
+.pc-nav .ic.ic3d{width:30px;flex:0 0 30px}.pc-nav .ic3d img{width:30px;height:30px}
 /* ================================================================ UI v3 (Dec 17 2026): logo, 3D icons, full-art boss cards */
 .brand{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;text-decoration:none;color:var(--ink)}
 .brand img{width:40px;height:40px;border-radius:11px;box-shadow:0 8px 20px -8px rgba(214,51,111,.7)}
@@ -1678,6 +1682,7 @@ $('setupCancel').addEventListener('click', openHome);
 // data-pc-need ids). Picking one hides the rest with a class, so the code that shows and hides cards is unchanged.
 const PC_ORDER = ['profile', 'activity', 'inbox', 'kids', 'grades', 'hideout', 'rematch', 'pins', 'invites', 'voice', 'device'];
 let pcActive = 'profile', pcQueued = false;
+const PC_ICON = { profile: 'card', activity: 'check', inbox: 'lingo', kids: 'parent', grades: 'books', hideout: 'couch', rematch: 'swords', pins: 'shield', invites: 'case', voice: 'candle', device: 'chip' };   // 3D menu icons (UI v3)
 function pcCards() { return [...document.querySelectorAll('#s-setup .pc-main > [data-pc]')]; }
 function pcShows(c) { return !c.hidden && (c.dataset.pcNeed || '').split(/\s+/).filter(Boolean).every(id => $(id) && !$(id).hidden); }
 function paintPcNav() {
@@ -1689,7 +1694,9 @@ function paintPcNav() {
   for (const c of vis) {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.pc = c.dataset.pc;
     if (c.dataset.pc === pcActive) b.setAttribute('aria-current', 'page');
-    const ic = document.createElement('span'); ic.className = 'ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = c.dataset.pcIcon || '•';
+    const ic = document.createElement('span'); ic.className = 'ic'; ic.setAttribute('aria-hidden', 'true');
+    if (PC_ICON[c.dataset.pc]) { const im = document.createElement('img'); im.src = 'art/ui/' + PC_ICON[c.dataset.pc] + '.webp'; im.alt = ''; im.width = 28; im.height = 28; ic.classList.add('ic3d'); ic.append(im); }
+    else ic.textContent = c.dataset.pcIcon || '•';
     const t = document.createElement('span'); t.textContent = tx(c.dataset.pcLabel || c.dataset.pc);
     b.append(ic, t);
     const badge = c.dataset.pc === 'inbox' && !$('r-badge').hidden ? $('r-badge').textContent.trim() : '';

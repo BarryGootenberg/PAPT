@@ -16,7 +16,9 @@
 <link rel="stylesheet" href="theme.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#07111f">
-<link rel="icon" href="art/icon-192.png" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="art/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="art/icon-180.png">
 <style>
 /* The Hideout: a cyberpunk loft. Theme colors + two neon accents that read on all 10 themes. */
 :root{--neon-a:#ff2bd6;--neon-b:#00f0ff;--hh:calc(100dvh - 62px)}
@@ -85,7 +87,7 @@ html[data-theme="blush"] .neon{color:var(--ink);text-shadow:0 0 10px color-mix(i
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));grid-auto-rows:min-content;gap:12px;align-content:start;overflow:auto}
 .sk{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px;text-align:start;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
 .sk:hover{border-color:var(--neon-b)}
-.sk b{font-size:16px}.sk span{font-size:13px;color:var(--muted)}
+.sk b{font-size:16px;padding-inline-end:52px}.sk span{font-size:13px;color:var(--muted)}
 .sk .tier{position:absolute;top:10px;right:12px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.08em}
 .sk.teaser{opacity:.55;cursor:default}
 .stars{color:var(--neon-a);letter-spacing:2px;font-size:15px}
@@ -184,6 +186,25 @@ html[data-theme="blush"] .neon{color:var(--ink);text-shadow:0 0 10px color-mix(i
   #printArea h2{font:700 12pt/1.2 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid #999;margin:16px 0 6px;padding-bottom:3px}
   #printArea ul{margin:0;padding-left:18px}
 }
+
+/* ---- UI v3 (Dec 17 2026): rarity frames, foil and glass skill rows */
+#treeTitle{display:flex;align-items:center;gap:10px}.tt3d{width:44px;height:44px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.sk{border:1px solid color-mix(in srgb,var(--line) 70%,rgba(255,255,255,.08));background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 45%),color-mix(in srgb,var(--panel) 90%,transparent);box-shadow:inset 0 1px 0 var(--hi),0 16px 32px -22px rgba(0,0,0,.7);transition:transform .2s ease,border-color .2s ease}
+.sk:not(:disabled):hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--neon-b) 60%,transparent)}
+.scard{--frame:linear-gradient(145deg,#c9d4e8,#5d6b85 50%,#e6ecf6);border:3px solid transparent;border-radius:18px;
+  background:radial-gradient(ellipse 80% 55% at 50% 32%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%) padding-box,linear-gradient(180deg,#101a2b,#05080f) padding-box,var(--frame) border-box;
+  box-shadow:0 22px 44px -22px color-mix(in srgb,var(--c) 70%,#000),inset 0 1px 0 rgba(255,255,255,.12);color:#eef4ff}
+.scard small{color:#b4c2dc}
+.scard b{font:700 15px/1.1 var(--display);text-transform:none;letter-spacing:0}
+.scard.holo{--frame:linear-gradient(145deg,#8ff6ff,#6b5cff 40%,#ff6bd5 70%,#7dff8a)}
+.scard.gold{--frame:linear-gradient(145deg,#fff1b8,#ffbf3a 30%,#8a5a00 60%,#ffe38a)}
+.scard.legend{--frame:linear-gradient(145deg,#ffffff,#ff3d57 30%,#ffbe46 60%,#a98bff);background:radial-gradient(ellipse 80% 55% at 50% 32%,rgba(255,61,87,.35),transparent 70%) padding-box,linear-gradient(180deg,#1a0612,#05010a) padding-box,var(--frame) border-box}
+.scard.locked{--frame:linear-gradient(145deg,#3a4458,#1c2232)}
+.scard.holo::before,.scard.legend::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,#ff6bd5,#31d0ff,#7dff8a,#ffd54a,#ff6bd5);opacity:.18;mix-blend-mode:color-dodge;animation:foil 9s linear infinite;pointer-events:none}
+.scard.legend::before{background:conic-gradient(from 90deg,#ff3d57,#ffbe46,#a98bff,#31d0ff,#ff3d57);opacity:.22}
+@keyframes foil{to{transform:rotate(360deg)}}
+html[data-theme="blush"] .scard{color:#eef4ff}
+@media (prefers-reduced-motion:reduce){.scard::before,.scard::after{animation:none}.sk{transition:none}}
 </style>
 </head>
 <body class="pnav-pad" data-nav-theme="off">
@@ -420,7 +441,7 @@ const NEXT_BAND = { '1-2': '3rd grade', '3-5': '6th grade', '6-8': '9th grade' }
 function openTree(branch) {
   S.branch = branch;
   const b = LS.BRANCHES.find(x => x.id === branch);
-  $('treeTitle').textContent = b.icon + ' ' + b.name;
+  $('treeTitle').innerHTML = (STATION_ICON[b.id] ? '<img class="tt3d" src="art/ui/' + STATION_ICON[b.id] + '.webp" alt="" width="44" height="44"> ' : '') + esc(b.name);
   const grid = $('treeGrid'); grid.textContent = '';
   const list = visibleSkills(branch).sort((x, y) => x.tier - y.tier || x.title.localeCompare(y.title));
   if (!list.length) { const p = document.createElement('p'); p.className = 'sub'; p.textContent = tx('New skills land here soon.'); grid.append(p); }
