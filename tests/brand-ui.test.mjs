@@ -70,3 +70,15 @@ ok(card.includes('UI v3 (Dec 17 2026)') && /pcfoil/.test(card) && /html\[data-th
 const pc = home.match(/const PC_ICON = \{([^}]*)\}/);
 ok(pc && [...pc[1].matchAll(/'([a-z]+)'/g)].every(m => has('art/ui/' + m[1] + '.webp')), 'every Parent Center menu icon file exists');
 ok(enc.includes('src="art/ui/books.webp"'), 'the Encyclopedia header shows the 3D books icon');
+
+// UI v4 shared kit + centered logo (Dec 17 2026)
+{
+  const t = read('theme.css'), h = read('index.html');
+  ok(t.includes('UI v4 shared kit') && /html\[data-theme\] dialog\{[^}]*backdrop-filter:blur\(24px\)/.test(t), 'dialogs are glass on every page');
+  ok(/html\[data-theme\] :is\(\.cta,\.ghost,\.chip,\.card-cta,button\):disabled/.test(t) && t.includes('.is-loading::after'), 'buttons have disabled and loading states');
+  ok(/html\[data-theme\] select\{appearance:none/.test(t) && t.includes('[aria-invalid="true"]'), 'inputs: glass select with chevron and an error state');
+  ok(t.includes('textarea:not([rows="1"])'), 'the one-line chat box keeps its size');
+  ok(/html\[data-theme\] \.banner\{transform:none/.test(t), 'no tilted comic banner left');
+  ok(/#s-home \.brand\{align-self:center/.test(h) && /#s-home \.brand img\{width:clamp\(48px,6\.4vh,64px\)/.test(h), 'Tutr logo is centered and bigger on the home side panel');
+  ok(h.includes('(min-width:1000px) and (max-height:820px)') && h.includes('(min-width:1000px) and (max-height:740px)'), 'side panel compacts on short screens so it fits without scrolling');
+}
