@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" class="scene sc-chat" data-states="talk end" role="img" aria-label="Two people talking">
+<style>
+.sc-chat .p1{fill:var(--accent,#2f9bff)}.sc-chat .p2{fill:var(--boss,#3b6dff);opacity:.85}.sc-chat .hd{fill:var(--ink,#eaf4ff);opacity:.92}
+.sc-chat .bub{fill:var(--panel,#0d1f36);stroke:var(--accent2,#31d0ff);stroke-width:2}.sc-chat .bub2{fill:var(--panel,#0d1f36);stroke:var(--pink,#ff6b9d);stroke-width:2}
+.sc-chat .dot{fill:var(--accent2,#31d0ff)}.sc-chat.s-talk .dot{animation:sc-chat-d 1.2s infinite}.sc-chat.s-talk .dot:nth-child(3){animation-delay:.2s}.sc-chat.s-talk .dot:nth-child(4){animation-delay:.4s}
+@keyframes sc-chat-d{50%{opacity:.2}}.sc-chat #ok{opacity:0;transition:opacity .4s}.sc-chat.s-end #ok{opacity:1}
+</style>
+<circle class="hd" cx="82" cy="110" r="22"/><path class="p1" d="M42 200 Q42 140 82 138 Q122 140 122 200 Z"/>
+<circle class="hd" cx="238" cy="106" r="22"/><path class="p2" d="M198 200 Q198 136 238 134 Q278 136 278 200 Z"/>
+<g><path class="bub" d="M150 22 h120 a12 12 0 0 1 12 12 v24 a12 12 0 0 1 -12 12 h-30 l-14 14 v-14 h-76 a12 12 0 0 1 -12 -12 v-24 a12 12 0 0 1 12 -12 z"/><circle class="dot" cx="190" cy="46" r="4.5"/><circle class="dot" cx="208" cy="46" r="4.5"/><circle class="dot" cx="226" cy="46" r="4.5"/></g>
+<path class="bub2" d="M40 40 h70 a10 10 0 0 1 10 10 v14 a10 10 0 0 1 -10 10 h-36 l-10 12 v-12 h-24 a10 10 0 0 1 -10 -10 v-14 a10 10 0 0 1 10 -10 z"/>
+<g id="ok"><circle cx="82" cy="60" r="14" fill="var(--good,#2fe0b0)"/><path d="M75 60 l5 5 l9 -10" fill="none" stroke="#00221a" stroke-width="3" stroke-linecap="round"/></g>
+</svg>

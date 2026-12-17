@@ -101,3 +101,16 @@ const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 ok(sw.includes("'hideout.html'") && sw.includes("'hideout-engine.js'"), 'the Hideout works offline (service worker keeps the page and engine)');
 const nav = readFileSync(new URL('../nav.js', import.meta.url), 'utf8');
 ok(nav.includes("'hideout.html'"), 'the Go-to menu has the Hideout');
+
+// ---------------------------------------------------------------- generic scenes + the importer for content replies
+for (const f of ['chat.svg', 'checklist.svg', 'phone-screen.svg', 'paper-form.svg']) ok(scenes[f] && scenes[f].states.size >= 2, 'generic scene ' + f + ' exists with its states');
+const { parseReply } = await import('../scripts/import-life-skills.mjs');
+const fence = '`'.repeat(3);
+const reply = '### FILE: life-skills/skills/kitchen.wash-hands.json\n' + fence + 'json\n{"id":"kitchen.wash-hands","_flag":"check the 20 seconds"}\n' + fence + '\n\n' +
+  '### FILE: life-skills/scenes/sink.brief.json\n' + fence + 'json\n{"scene":"sink.svg"}\n' + fence + '\n\n' +
+  '### FILE: life-skills/skills/kitchen.oops.json\n' + fence + 'json\n{"id":"kitchen.other"}\n' + fence + '\n\n' +
+  '### FILE: ../../etc/passwd\n' + fence + 'json\n{}\n' + fence + '\n\n### FILE: life-skills/skills/kitchen.bad.json\n' + fence + 'json\n{nope}\n' + fence + '\n';
+const pr = parseReply(reply);
+ok(pr.files.length === 2 && pr.files[0].kind === 'skill' && pr.files[0].flag === 'check the 20 seconds' && !('_flag' in pr.files[0].data), 'importer: skill files are split out and _flag goes to the flag list');
+ok(pr.files[1].kind === 'brief' && pr.files[1].id === 'sink', 'importer: scene briefs are kept for drawing');
+ok(pr.errors.length === 3 && pr.errors.some(e => /id inside/.test(e)) && pr.errors.some(e => /skipped/.test(e)) && pr.errors.some(e => /not valid JSON/.test(e)), 'importer: wrong ids, paths outside life-skills and broken JSON are refused');

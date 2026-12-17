@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" class="scene sc-form" data-states="blank filled check" role="img" aria-label="A paper form">
+<style>
+.sc-form .paper{fill:#fff;stroke:var(--line,#1f4f86);stroke-width:2}.sc-form .lab{fill:#c7cfda}.sc-form .field{fill:none;stroke:#9aa8b8;stroke-width:1.5}
+.sc-form .ink{fill:none;stroke:var(--accent,#2f9bff);stroke-width:3;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .5s}
+.sc-form.s-filled .ink,.sc-form.s-check .ink{stroke-dashoffset:0}.sc-form #stamp{opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .3s}
+.sc-form.s-check #stamp{opacity:1;transform:rotate(-12deg)}
+</style>
+<rect class="paper" x="80" y="14" width="160" height="200" rx="6"/><rect class="lab" x="96" y="28" width="80" height="10" rx="3"/>
+<rect class="lab" x="96" y="56" width="40" height="6" rx="2"/><rect class="field" x="96" y="66" width="128" height="18" rx="3"/><path class="ink" d="M102 78 q10 -8 20 0 t20 0 t20 0"/>
+<rect class="lab" x="96" y="96" width="50" height="6" rx="2"/><rect class="field" x="96" y="106" width="128" height="18" rx="3"/><path class="ink" d="M102 118 q10 -8 20 0 t20 0"/>
+<rect class="lab" x="96" y="136" width="36" height="6" rx="2"/><rect class="field" x="96" y="146" width="128" height="18" rx="3"/><path class="ink" d="M102 158 q10 -8 20 0 t20 0 t20 0 t20 0"/>
+<g id="stamp"><rect x="150" y="172" width="74" height="30" rx="6" fill="none" stroke="var(--good,#2fe0b0)" stroke-width="3"/><path d="M168 187 l7 7 l14 -14" fill="none" stroke="var(--good,#2fe0b0)" stroke-width="3.5" stroke-linecap="round"/></g>
+</svg>
