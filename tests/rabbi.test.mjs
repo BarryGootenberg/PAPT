@@ -30,10 +30,13 @@ const lev = RB.torah.Leviticus;
 const keys = Object.keys(lev);
 ok(keys.join(' ') === '6:1 6:2 6:3 6:4 6:5 6:6 6:7 6:8 6:9 6:10 6:11', 'Tzav aliyah 1 (Vayikra 6:1-11) is covered verse by verse');
 ok(keys.every((k, i) => lev[k][1] < lev[k][2] && (i === 0 || lev[keys[i - 1]][2] <= lev[k][1]) && lev[k][2] <= 241.1), 'each verse has its own stretch of the recording, in order, inside the 241 s file');
+const deu = RB.torah.Deuteronomy, dk = Object.keys(deu);
+ok(dk.length === 20 && dk[0] === '29:9' && dk[19] === '29:28' && dk.every((k, i) => deu[k][1] < deu[k][2] && (i === 0 || deu[dk[i - 1]][2] <= deu[k][1])), 'Nitzavim aliyot 1-3 (Devarim 29:9-28) covered verse by verse, in order');
 await import('../barmitzvah-data.js');
 const D = globalThis.PAPT_BARMITZVAH;
 const tzav = JSON.stringify(D).includes('"en":"Tzav"') && JSON.stringify(D).includes('["Aliyah 1","Leviticus 6:1-6:11"]');
 ok(tzav, 'the Bar Mitzvah data names Tzav aliyah 1 as Leviticus 6:1-6:11, the book key used above');
+ok(JSON.stringify(D).includes('["Aliyah 3","Deuteronomy 29:15-29:28"]'), 'the Bar Mitzvah data names Nitzavim with the same book and verse numbers');
 ok(RB.lessons.every(l => R.FILE_RE.test(l.file) && l.parts.every(p => p.from < p.to)) && keys.every(k => R.FILE_RE.test(lev[k][0])), 'every file name is one the relay will serve');
 
 // ---- no audio in the public app repo
