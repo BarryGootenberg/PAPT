@@ -32,7 +32,7 @@ for (const n of ['check', 'stuck', 'learn', 'books', 'globe', 'dict', 'lingo', '
   ok(has('art/ui2/' + n + '.webp') && read('sw.js').includes("'art/ui2/" + n + ".webp'"), 'mockup icon ' + n + ' exists and is kept offline');
 ok(/src="art\/ui2\/check\.webp"/.test(home) && /src="art\/ui2\/stuck\.webp"/.test(home) && /src="art\/ui2\/learn\.webp"/.test(home), 'home modes use the mockup icons');
 ok(home.includes('UI v4') && /#s-home \.hideout-home\{[^}]*border-radius:999px/.test(home), 'the Hideout is a gradient pill on Home');
-ok(/#doneBtn\{--fi:url\(art\/ui2\/done\.webp\)\}/.test(home) && home.includes('#signOutBtn{--fc:#f0775a;--fi:url(art/ui2/signout.webp)}'), 'footer buttons carry 3D icons');
+ok(home.includes('#s-home .side-foot #doneBtn{--fi:url(art/ui2/done.webp)}') && home.includes('#s-home .side-foot #parentBtn{--fc:#4a8dff') && home.includes('#s-home .side-foot #signOutBtn{--fc:#f0775a;--fi:url(art/ui2/signout.webp)}'), 'footer buttons carry 3D icons and their own colors');
 for (const l of ['en', 'es', 'he']) ok(!/'home\.(done|parent|themeBtn|signOut|signOutParent)': '(📝|👪|🎨|🚪)/.test(read('i18n/' + l + '.js')), l + ': footer labels have no emoji (the icon comes from CSS)');
 ok(/ic3d\(p\[4\], p\[1\]\)/.test(nav) && nav.includes("ic3d('compass', '🧭')") && nav.includes("ic3d('palette', '🎨')"), 'Go-to menu uses 3D icons with emoji fallback');
 ok(read('card.html').includes('UI v4: colored list chips'), 'profile list chips are colored');
