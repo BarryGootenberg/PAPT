@@ -750,6 +750,32 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
 #s-home .composer #snapBtn{margin-inline-start:auto}
 @media (max-width:999px){#hideoutTool{order:4}#starts{order:4}}
 @media (prefers-reduced-motion:reduce){.m-study-grid .tool .ic3d img,.arena .pane[data-pane="study"] .tool .ic3d img{transition:none}}
+/* UI v5 (Dec 16 2026): arena bosses as cut-out characters (same sprites as Orbital Drop) on a soft subject glow, name and title UNDER the art so it's always readable. */
+#s-home .arena .boss{--bc:var(--accent);display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px 6px 8px;aspect-ratio:3/4.3;min-height:0;overflow:hidden;text-align:center;border-radius:16px;
+  border:1px solid color-mix(in srgb,var(--bc) 45%,var(--line));
+  background:radial-gradient(85% 60% at 50% 62%,color-mix(in srgb,var(--bc) 34%,transparent),transparent 72%),linear-gradient(180deg,rgba(255,255,255,.05),transparent 50%),color-mix(in srgb,var(--panel2,var(--panel)) 92%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+#s-home .arena .boss::after{content:none}
+#s-home .arena .boss img{position:static;flex:1 1 0;min-height:0;width:100%;height:auto;aspect-ratio:auto;border:0;border-radius:0;object-fit:cover;object-position:50% 0;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.5));-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%);transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}
+#s-home .arena .boss{container-type:inline-size}
+#s-home .arena .boss b{position:static;flex:none;display:block;max-width:100%;color:var(--ink);font:700 13px/1.12 var(--hd,var(--display));white-space:normal;overflow-wrap:normal;hyphens:none;text-shadow:none}
+#s-home .arena .boss b small{display:block;margin-top:2px;color:var(--muted);font:600 11px/1.15 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container (max-width:118px){#s-home .arena .boss b{font-size:11.5px;letter-spacing:-.01em}#s-home .arena .boss b small{display:none}}
+@container (max-width:72px){#s-home .arena .boss b{font-size:10.5px}}
+#s-home .arena .boss:hover,#s-home .arena .boss:focus-visible{border-color:var(--bc);box-shadow:0 14px 30px -16px var(--bc),inset 0 1px 0 rgba(255,255,255,.1)}
+#s-home .arena .boss:hover img{transform:translateY(-3px) scale(1.04)}
+#s-home .arena .boss[href$="=math"]{--bc:#8b5cf6}#s-home .arena .boss[href$="=science"]{--bc:#22d3ee}#s-home .arena .boss[href$="=ela"]{--bc:#e2416b}#s-home .arena .boss[href$="=civics"]{--bc:#3b82f6}
+#s-home .arena .boss[href$="=spanish"]{--bc:#f97316}#s-home .arena .boss[href$="=hebrew"]{--bc:#eab308}#s-home .arena .boss[href$="=pe"]{--bc:#ef4444}#s-home .arena .boss[href$="=law"]{--bc:#d4a017}
+#s-home .arena .boss[href$="=cs"]{--bc:#38bdf8}#s-home .arena .boss[href$="=art"]{--bc:#ec4899}#s-home .arena .boss[href$="=money"]{--bc:#22c55e}#s-home .arena .boss[href$="=dl"]{--bc:#14b8a6}#s-home .arena .boss[href$="=mix"]{--bc:#a855f7}
+#s-home .arena .boss.grand{grid-column:1/-1;flex-direction:row-reverse;align-items:stretch;justify-content:space-between;gap:12px;aspect-ratio:auto;min-height:96px;padding:0 6px 0 18px;text-align:start;border-color:color-mix(in srgb,var(--bc) 70%,transparent);
+  background:radial-gradient(60% 120% at 82% 70%,color-mix(in srgb,var(--bc) 40%,transparent),transparent 70%),linear-gradient(90deg,color-mix(in srgb,var(--bc) 16%,var(--panel2,var(--panel))),color-mix(in srgb,var(--panel2,var(--panel)) 92%,transparent))}
+#s-home .arena .boss.grand img{flex:0 0 auto;width:auto;height:100%;max-height:none;align-self:flex-end;object-fit:contain;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+#s-home .arena .boss.grand b{align-self:center;font-size:18px;white-space:normal}
+#s-home .arena .boss.grand b small{font-size:12px}
+@media (min-width:1280px){#s-home .arena .boss{aspect-ratio:auto;height:auto}#s-home .arena .boss.grand{min-height:0}#s-home .arena .boss.grand img{height:100%}}
+@media (max-width:999px){#s-home .arena .boss{aspect-ratio:3/4.3}#s-home .arena .boss img{width:100%;height:auto;aspect-ratio:auto;object-fit:cover}#s-home .arena .boss.grand{flex:0 0 clamp(220px,70%,320px);aspect-ratio:auto;min-height:0}}
+@media (prefers-reduced-motion:reduce){#s-home .arena .boss img{transition:none}}
 </style>
 </head>
 <body>
@@ -1191,19 +1217,19 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
       </div>
       <h3 data-tx>Interactive Subject Arena</h3>
       <div class="boss-grid">
-      <a class="boss" href="bossfight.html?subject=math" title="Math: Equation Queen" data-tx-attr="title"><img src="art/b-math.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Math</span><small data-tx>Equation Queen</small></b></a>
-      <a class="boss" href="bossfight.html?subject=science" title="Science: Professor Volt" data-tx-attr="title"><img src="art/b-science.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Science</span><small data-tx>Professor Volt</small></b></a>
-      <a class="boss" href="bossfight.html?subject=ela" title="Language Arts: Ink Sorceress" data-tx-attr="title"><img src="art/b-ela.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Language Arts</span><small data-tx>Ink Sorceress</small></b></a>
-      <a class="boss" href="bossfight.html?subject=civics" title="Civics: Judge Titan" data-tx-attr="title"><img src="art/b-civics.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Civics</span><small data-tx>Judge Titan</small></b></a>
-      <a class="boss" href="bossfight.html?subject=spanish" title="Spanish: El Campeón" data-tx-attr="title"><img src="art/b-spanish.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Spanish</span><small data-tx>El Campeón</small></b></a>
-      <a class="boss" href="bossfight.html?subject=hebrew" title="Hebrew: Desert Guardian" data-tx-attr="title"><img src="art/b-hebrew.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Hebrew</span><small data-tx>Desert Guardian</small></b></a>
-      <a class="boss" href="bossfight.html?subject=pe" title="PE: Coach Titan" data-tx-attr="title"><img src="art/b-pe.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>PE</span><small data-tx>Coach Titan</small></b></a>
-      <a class="boss" href="bossfight.html?subject=law" title="Law Studies: Scale Warlord" data-tx-attr="title"><img src="art/b-law.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Law Studies</span><small data-tx>Scale Warlord</small></b></a>
-      <a class="boss" href="bossfight.html?subject=cs" title="Computer Science: Code Inventor" data-tx-attr="title"><img src="art/b-cs.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span class="lg" data-tx>Computer Science</span><span class="sh" data-tx>Comp Sci</span><small data-tx>Code Inventor</small></b></a>
-      <a class="boss" href="bossfight.html?subject=art" title="Art: Paint Titan" data-tx-attr="title"><img src="art/b-art.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Art</span><small data-tx>Paint Titan</small></b></a>
-      <a class="boss" href="bossfight.html?subject=money" title="Money Smarts: Tycoon Dragon" data-tx-attr="title"><img src="art/b-money.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>Money Smarts</span><small data-tx>Tycoon Dragon</small></b></a>
-      <a class="boss" href="bossfight.html?subject=dl" title="Digital Literacy: Code Inventor" data-tx-attr="title"><img src="art/b-cs.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span class="lg" data-tx>Digital Literacy</span><span class="sh" data-tx>Digital</span><small data-tx>Code Inventor</small></b></a>
-      <a class="boss grand" href="bossfight.html?subject=mix" title="All classes: Overlord" data-tx-attr="title"><img src="art/b-overlord.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b><span data-tx>All classes</span><small data-tx>Overlord</small></b></a>
+      <a class="boss" href="bossfight.html?subject=math" title="Math: Equation Queen" data-tx-attr="title"><img src="assets/characters/b-math.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span data-tx>Math</span><small data-tx>Equation Queen</small></b></a>
+      <a class="boss" href="bossfight.html?subject=science" title="Science: Professor Volt" data-tx-attr="title"><img src="assets/characters/b-science.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span data-tx>Science</span><small data-tx>Professor Volt</small></b></a>
+      <a class="boss" href="bossfight.html?subject=ela" title="Language Arts: Ink Sorceress" data-tx-attr="title"><img src="assets/characters/b-ela.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span data-tx>Language Arts</span><small data-tx>Ink Sorceress</small></b></a>
+      <a class="boss" href="bossfight.html?subject=civics" title="Civics: Judge Titan" data-tx-attr="title"><img src="assets/characters/b-civics.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span data-tx>Civics</span><small data-tx>Judge Titan</small></b></a>
+      <a class="boss" href="bossfight.html?subject=spanish" title="Spanish: El Campeón" data-tx-attr="title"><img src="assets/characters/b-spanish.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span data-tx>Spanish</span><small data-tx>El Campeón</small></b></a>
+      <a class="boss" href="bossfight.html?subject=hebrew" title="Hebrew: Desert Guardian" data-tx-attr="title"><img src="assets/characters/b-hebrew.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span data-tx>Hebrew</span><small data-tx>Desert Guardian</small></b></a>
+      <a class="boss" href="bossfight.html?subject=pe" title="PE: Coach Titan" data-tx-attr="title"><img src="assets/characters/b-pe.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span data-tx>PE</span><small data-tx>Coach Titan</small></b></a>
+      <a class="boss" href="bossfight.html?subject=law" title="Law Studies: Scale Warlord" data-tx-attr="title"><img src="assets/characters/b-law.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span data-tx>Law Studies</span><small data-tx>Scale Warlord</small></b></a>
+      <a class="boss" href="bossfight.html?subject=cs" title="Computer Science: Code Inventor" data-tx-attr="title"><img src="assets/characters/b-cs.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span class="lg" data-tx>Computer Science</span><span class="sh" data-tx>Comp Sci</span><small data-tx>Code Inventor</small></b></a>
+      <a class="boss" href="bossfight.html?subject=art" title="Art: Paint Titan" data-tx-attr="title"><img src="assets/characters/b-art.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span data-tx>Art</span><small data-tx>Paint Titan</small></b></a>
+      <a class="boss" href="bossfight.html?subject=money" title="Money Smarts: Tycoon Dragon" data-tx-attr="title"><img src="assets/characters/b-money.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span data-tx>Money Smarts</span><small data-tx>Tycoon Dragon</small></b></a>
+      <a class="boss" href="bossfight.html?subject=dl" title="Digital Literacy: Code Inventor" data-tx-attr="title"><img src="assets/characters/b-cs.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span class="lg" data-tx>Digital Literacy</span><span class="sh" data-tx>Digital</span><small data-tx>Code Inventor</small></b></a>
+      <a class="boss grand" href="bossfight.html?subject=mix" title="All classes: Overlord" data-tx-attr="title"><img src="assets/characters/b-overlord.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span data-tx>All classes</span><small data-tx>Overlord</small></b></a>
     </div>
     </div>
     <div class="pane" data-pane="study" hidden>

@@ -36,6 +36,13 @@ ok(home.includes('#s-home .side-foot #doneBtn{--fi:url(art/ui2/done.webp)}') && 
 for (const l of ['en', 'es', 'he']) ok(!/'home\.(done|parent|themeBtn|signOut|signOutParent)': '(📝|👪|🎨|🚪)/.test(read('i18n/' + l + '.js')), l + ': footer labels have no emoji (the icon comes from CSS)');
 ok(/ic3d\(p\[4\], p\[1\]\)/.test(nav) && nav.includes("ic3d('compass', '🧭')") && nav.includes("ic3d('palette', '🎨')"), 'Go-to menu uses 3D icons with emoji fallback');
 ok(read('card.html').includes('UI v4: colored list chips'), 'profile list chips are colored');
+
+// UI v5: arena bosses are cut-out characters with the name under the art
+const grid = home.slice(home.indexOf('<div class="boss-grid">'), home.indexOf('</div>', home.indexOf('<div class="boss-grid">')));
+const cuts = [...grid.matchAll(/src="assets\/characters\/(b-[a-z]+)\.webp"/g)].map(m => m[1]);
+ok(cuts.length === 13 && !/src="art\/b-/.test(grid), 'all 13 arena tiles use the background-free cutouts');
+ok(cuts.every(n => has('assets/characters/' + n + '.webp') && read('sw.js').includes("'assets/characters/" + n + ".webp'")), 'every arena cutout exists and is kept offline');
+ok(/#s-home \.arena \.boss::after\{content:none\}/.test(home) && /#s-home \.arena \.boss b\{position:static/.test(home), 'boss names sit under the art, not over it');
 ok((home.match(/class="ic ic3d"/g) || []).length >= 15, 'modes and Study Tools use 3D icons');
 ok(!/<span class="ic">(📚|🌍|📖|💬|⌨️|🤖|🙏|📜)<\/span>/.test(home), 'no emoji icons left in Study Tools');
 ok(read('theme.css').includes('Space+Grotesk') && read('theme.css').includes('--display:"Space Grotesk"'), 'headings use Space Grotesk on every page');
