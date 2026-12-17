@@ -15,6 +15,7 @@
   'nav.go.dict': 'Dictionary',
   'nav.go.atlas': 'World Atlas',
   'nav.go.hideout': 'The Hideout',
+  'nav.go.tests': 'My Tests',
   'nav.go.prayers': 'Prayers',
   'nav.go.barmitzvah': 'Bar Mitzvah',
   'nav.rightLabel': 'Go to',

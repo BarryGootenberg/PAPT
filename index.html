@@ -805,6 +805,45 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
   #s-home .side .start .tx > span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
   #s-home .side-foot .legal{font-size:10px}
 }
+/* My Tests: next-test banner on Home (Dec 17 2026) */
+.next-test{display:flex;align-items:center;gap:12px;margin:2px auto 14px;max-width:560px;width:100%;padding:10px 14px;border-radius:16px;cursor:pointer;text-align:start;color:var(--ink);
+  border:1.5px solid color-mix(in srgb,#8b5cf6 55%,transparent);background:linear-gradient(135deg,color-mix(in srgb,#8b5cf6 18%,var(--panel)),color-mix(in srgb,var(--panel) 88%,transparent) 70%);box-shadow:0 0 22px -12px #8b5cf6,inset 0 1px 0 rgba(255,255,255,.08)}
+.next-test[hidden]{display:none}
+.next-test.urgent{border-color:color-mix(in srgb,#f0775a 70%,transparent);background:linear-gradient(135deg,color-mix(in srgb,#f0775a 18%,var(--panel)),color-mix(in srgb,var(--panel) 88%,transparent) 70%);box-shadow:0 0 22px -10px #f0775a}
+.next-test img{flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.next-test .nt-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.next-test b{font:700 15px/1.2 var(--hd,var(--display))}
+.next-test small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next-test .nt-go{flex:none;padding:7px 12px;border-radius:10px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2)));color:var(--accent-ink);font:700 13px/1 var(--body)}
+.next-test:hover{filter:brightness(1.06)}
+/* Parent Center: Upcoming tests */
+.pt-kid{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:16px}
+.pt-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:420px}
+.pt-cal .dow{font-size:11px;color:var(--muted);text-align:center}
+.pt-cal .d{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:8px;background:color-mix(in srgb,var(--panel2) 60%,transparent);font-size:12.5px;font-weight:600}
+.pt-cal .d.past{opacity:.4}.pt-cal .d.today{outline:1.5px solid var(--accent)}
+.pt-cal .d.has{background:color-mix(in srgb,var(--accent) 16%,var(--panel2))}
+.pt-cal .d i{display:flex;gap:2px}.pt-cal .d i b{width:6px;height:6px;border-radius:50%}
+.pt-test{--c:var(--accent);border:1.5px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,var(--panel)),transparent 70%)}
+.pt-test>summary{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none}
+.pt-test>summary::-webkit-details-marker{display:none}
+.pt-when{display:flex;flex-direction:column;align-items:center;width:48px;padding:4px 0;border-radius:10px;background:color-mix(in srgb,var(--c) 22%,var(--panel2))}
+.pt-when b{font:800 18px/1 var(--display)}.pt-when small{font-size:10px;text-transform:uppercase;color:var(--muted)}
+.pt-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pt-main b{font-size:15px}.pt-main small{color:var(--muted);font-size:12.5px}
+.pt-meter{display:block;height:5px;max-width:240px;border-radius:99px;background:color-mix(in srgb,var(--line) 60%,transparent);overflow:hidden}
+.pt-meter i{display:block;height:100%;background:linear-gradient(90deg,#f0775a,#eab308,#34d399);background-size:240px 100%}
+.pt-ready{font:800 18px/1 var(--display);color:color-mix(in srgb,var(--c) 50%,var(--ink))}
+.pt-body{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+.pt-sec h4{margin:4px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.pt-sec p{margin:2px 0;font-size:14px}
+.pt-photos{display:flex;flex-wrap:wrap;gap:8px}
+.pt-ph{display:block;width:88px;height:88px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel2)}
+.pt-ph img{width:100%;height:100%;object-fit:cover}
+.pt-plan{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.pt-plan li{display:grid;grid-template-columns:110px 1fr auto;gap:8px;font-size:13.5px;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--panel2) 60%,transparent)}
+.pt-plan li.past{opacity:.55}
+.pt-pasth{margin:6px 0 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -974,6 +1013,12 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
     <p class="muted">When each child last signed in and was last active, and how long each session lasted. A session ends after 15 minutes with nothing done, or at Sign out, and its report card lands in your inbox below. Using Tutr yourself as a parent never counts here.</p>
     <div id="act-list" style="display:flex;flex-direction:column;gap:12px"></div>
     <p class="error" id="act-error" role="alert"></p>
+  </div>
+  <div class="card" id="testsCard" hidden data-pc="tests" data-pc-icon="📅" data-pc-label="Upcoming tests">
+    <h2>Upcoming tests</h2>
+    <p class="muted">Every test your children put on their calendar: what they typed, the photos of the material, the study plan Tutr made from it, and everything they did to get ready (tutor time, practice questions and what they covered). This comes on top of the report card you get after each session.</p>
+    <div id="pt-list" style="display:flex;flex-direction:column;gap:18px"></div>
+    <p class="error" id="pt-error" role="alert"></p>
   </div>
   <div class="card" id="hideoutCard" hidden data-pc="hideout" data-pc-icon="🏝️" data-pc-label="Hideout">
     <h2>The Hideout (life skills)</h2>
@@ -1172,6 +1217,7 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
     <section class="m-study" id="mStudy" aria-labelledby="mStudyTitle">
       <h2 id="mStudyTitle"><span aria-hidden="true">🧰</span> <span data-i18n="arena.tab.study">Study Tools</span></h2>
       <div class="m-study-grid">
+      <a class="tool" href="tests.html" title="Add your tests and get a study plan" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/calendar.webp" alt="" width="52" height="52"></span><span><b data-tx>My Tests</b><span data-tx>Add your tests and get a study plan</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/books.webp" alt="" width="52" height="52"></span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/globe.webp" alt="" width="52" height="52"></span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/dict.webp" alt="" width="52" height="52"></span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
@@ -1199,6 +1245,7 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
     <div class="hero" id="hero">
       <h2 data-i18n="hero.title">The tutor that learns you.</h2>
       <p data-i18n="hero.sub">It learns how you think, then teaches the way you learn best. Pick a mode or ask anything below.</p>
+      <button class="next-test" type="button" id="nextTest" hidden><img src="art/ui2/calendar.webp" alt="" width="44" height="44"><span class="nt-tx"><b id="ntTitle"></b><small id="ntSub"></small></span><span class="nt-go" data-tx>Study now</span></button>
       <div class="sugg" id="sugg">
         <button class="chip" type="button" data-fill="Can you review my math worksheet? I'll send a photo." data-i18n="sugg.review" data-i18n-attr="data-fill:sugg.review.msg">Review my math worksheet</button>
         <button class="chip" type="button" data-fill="Explain photosynthesis to me step by step." data-i18n="sugg.photo" data-i18n-attr="data-fill:sugg.photo.msg">Explain photosynthesis</button>
@@ -1262,6 +1309,7 @@ html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4
     </div>
     </div>
     <div class="pane" data-pane="study" hidden>
+      <a class="tool" href="tests.html" title="Add your tests and get a study plan" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/calendar.webp" alt="" width="52" height="52"></span><span><b data-tx>My Tests</b><span data-tx>Add your tests and get a study plan</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/books.webp" alt="" width="52" height="52"></span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/globe.webp" alt="" width="52" height="52"></span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
       <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/dict.webp" alt="" width="52" height="52"></span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
@@ -1388,7 +1436,8 @@ window.addEventListener('papt:phrases', () => { try { paintQuests(); } catch (e)
 let pending = [];              // photos waiting to be sent
 let startedAt = 0;
 let sessionId = '';            // one id per tutoring session, so the same miss is never logged twice
-let rematchHelp = '';          // the Skill Rematch question he asked for help on (the relay reads it from its own copy)
+let rematchHelp = '';
+let testHelp = '';             // My Tests: the test he opened "Study now" for (the relay reads the test, plan and photos itself)          // the Skill Rematch question he asked for help on (the relay reads it from its own copy)
 let busy = false;
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
@@ -1775,9 +1824,9 @@ $('setupCancel').addEventListener('click', openHome);
 // ---------------------------------------------------------------- Parent Center: side menu, one section at a time
 // Each section is a card with data-pc. The menu lists the ones that are showing (a card's own hidden flag, plus any
 // data-pc-need ids). Picking one hides the rest with a class, so the code that shows and hides cards is unchanged.
-const PC_ORDER = ['profile', 'activity', 'inbox', 'kids', 'grades', 'hideout', 'rematch', 'pins', 'invites', 'voice', 'device'];
+const PC_ORDER = ['profile', 'activity', 'tests', 'inbox', 'kids', 'grades', 'hideout', 'rematch', 'pins', 'invites', 'voice', 'device'];
 let pcActive = 'profile', pcQueued = false;
-const PC_ICON = { profile: 'card', activity: 'check', inbox: 'lingo', kids: 'parent', grades: 'books', hideout: 'couch', rematch: 'swords', pins: 'shield', invites: 'case', voice: 'candle', device: 'chip' };   // 3D menu icons (UI v3)
+const PC_ICON = { tests: 'art/ui2/calendar.webp', profile: 'card', activity: 'check', inbox: 'lingo', kids: 'parent', grades: 'books', hideout: 'couch', rematch: 'swords', pins: 'shield', invites: 'case', voice: 'candle', device: 'chip' };   // 3D menu icons (UI v3)
 function pcCards() { return [...document.querySelectorAll('#s-setup .pc-main > [data-pc]')]; }
 function pcShows(c) { return !c.hidden && (c.dataset.pcNeed || '').split(/\s+/).filter(Boolean).every(id => $(id) && !$(id).hidden); }
 function paintPcNav() {
@@ -1790,7 +1839,7 @@ function paintPcNav() {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.pc = c.dataset.pc;
     if (c.dataset.pc === pcActive) b.setAttribute('aria-current', 'page');
     const ic = document.createElement('span'); ic.className = 'ic'; ic.setAttribute('aria-hidden', 'true');
-    if (PC_ICON[c.dataset.pc]) { const im = document.createElement('img'); im.src = 'art/ui/' + PC_ICON[c.dataset.pc] + '.webp'; im.alt = ''; im.width = 28; im.height = 28; ic.classList.add('ic3d'); ic.append(im); }
+    if (PC_ICON[c.dataset.pc]) { const im = document.createElement('img'); im.src = PC_ICON[c.dataset.pc].includes('/') ? PC_ICON[c.dataset.pc] : 'art/ui/' + PC_ICON[c.dataset.pc] + '.webp'; im.alt = ''; im.width = 28; im.height = 28; ic.classList.add('ic3d'); ic.append(im); }
     else ic.textContent = c.dataset.pcIcon || '•';
     const t = document.createElement('span'); t.textContent = tx(c.dataset.pcLabel || c.dataset.pc);
     b.append(ic, t);
@@ -2520,6 +2569,40 @@ function openHome() {
   renderLog();
   show('home');
   useAskDraft();
+  loadNextTest();
+  const tq = new URLSearchParams(location.search).get('test');
+  if (tq) { history.replaceState(null, '', location.pathname); startTestPrep(tq); }
+}
+
+// ---------------------------------------------------------------- My Tests (tests.html): next-test banner + "Study now"
+const TEST_KIND = () => ({ quiz: tx('quiz'), test: tx('test'), exam: tx('exam'), project: tx('project'), other: tx('test') });
+const testLeft = n => (n <= 0 ? tx('today') : n === 1 ? tx('tomorrow') : tx('in {n} days', { n }));
+let nextTestId = '';
+async function loadNextTest() {
+  const b = $('nextTest'); if (!b) return;
+  try {
+    if (window.TUTR_GUEST && TUTR_GUEST.active) { b.hidden = true; return; }
+    const r = await api('/tests');
+    const t = (r.tests || []).find(x => x.status === 'upcoming' && x.days_left >= 0 && x.days_left <= 14);
+    if (!t) { b.hidden = true; nextTestId = ''; return; }
+    nextTestId = t.id;
+    $('ntTitle').textContent = tx(t.subject) + ' ' + (TEST_KIND()[t.kind] || t.kind) + ' ' + testLeft(t.days_left);
+    $('ntSub').textContent = t.title + (t.study && t.study.days ? ' · ' + tx('Ready: {p}%', { p: t.readiness }) : ' · ' + tx('Not studied yet'));
+    b.classList.toggle('urgent', t.days_left <= 2);
+    b.hidden = Boolean(testHelp);
+  } catch (e) { b.hidden = true; }
+}
+$('nextTest').addEventListener('click', () => { if (nextTestId) startTestPrep(nextTestId); });
+async function startTestPrep(id) {
+  try {
+    const t = (await api('/tests/one?id=' + encodeURIComponent(id))).test;
+    testHelp = t.id;
+    $('nextTest').hidden = true;
+    const kind = TEST_KIND()[t.kind] || t.kind;
+    chat.push({ role: 'note', kind: 'note', text: tx('Test prep: {s} {k} on {d}. Tutr has your plan and your photos.', { s: tx(t.subject), k: kind, d: new Date(t.date + 'T12:00:00').toLocaleDateString() }) });
+    renderLog();
+    send(tx('Help me get ready for my {s} {k}: {t}.', { s: tx(t.subject), k: kind, t: t.title }));
+  } catch (e) { $('chatError').textContent = e.message; }
 }
 
 // The tutor wraps examples in [note]...[/note] (or [note Example]...[/note]). Each one becomes a sticky note.
@@ -2622,6 +2705,7 @@ async function send(textOverride) {
     const body = { messages: payloadMessages(), session: sessionId, uiLang: window.PAPT_I18N ? PAPT_I18N.lang() : 'en' };
     if (document.body.dataset.mode) body.mode = document.body.dataset.mode;   // check | stuck | learn (Learn It is grounded in the library)
     if (rematchHelp) body.rematch = rematchHelp;
+    if (testHelp) body.test = testHelp;
     if (!server.data) body.state = state;
     const out = await api('/chat', { method: 'POST', body });
     chat.push({ role: 'assistant', text: out.reply });
@@ -2735,6 +2819,7 @@ $('doneBtn').addEventListener('click', async () => {
   const note = bubble('note', tx('Saving your session...'));
   try {
     const body = { messages: payloadMessages(), minutes: Math.max(1, Math.round((Date.now() - startedAt) / 60000)), uiLang: PAPT_I18N.lang() };
+    if (testHelp) body.test = testHelp;
     if (!server.data) body.state = state;
     const out = await api('/wrapup', { method: 'POST', body });
     const r = out.record;
@@ -2750,7 +2835,8 @@ $('doneBtn').addEventListener('click', async () => {
       store.state = state; save();
     }
     chat = [{ role: 'note', kind: 'note', text: out.sandbox ? 'Try-out finished. Nothing from this session was saved to the child\'s stats, skills or reports.' + (r.summary ? ' Summary: ' + r.summary : '') : tx('Saved. Nice work today, see you next time!') + (out.rematch ? ' ' + tx('A Skill Rematch is waiting for you next time.') : '') }];
-    startedAt = 0; sessionId = ''; rematchHelp = '';
+    startedAt = 0; sessionId = ''; rematchHelp = ''; testHelp = '';
+    loadNextTest();
     loadRematch();
     paintXp();
   } catch (err) {
@@ -3312,6 +3398,86 @@ function paintActivity(a) {
   }
   if (!a.kids.length) box.innerHTML = '<p class="muted">No children yet. Add one under Children.</p>';
 }
+// ---------------------------------------------------------------- Upcoming tests (My Tests, relay/tests.js)
+const PT_COLORS = { 'Math': '#8b5cf6', 'Science': '#22d3ee', 'Language Arts': '#e2416b', 'Social Studies': '#3b82f6', 'Civics': '#3b82f6', 'History': '#d4a017', 'Spanish': '#f97316', 'Hebrew': '#eab308', 'Computer Science': '#38bdf8', 'Art': '#ec4899', 'Music': '#a855f7', 'PE': '#ef4444', 'Health': '#22c55e' };
+const ptColor = sub => PT_COLORS[sub] || '#94a3b8';
+const ptDate = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+const ptLeft = n => (n < 0 ? 'done' : n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days');
+function ptCalendar(tests, today) {
+  // 5 weeks from this week's Sunday: a quick look at what's coming.
+  const t0 = new Date(today + 'T12:00:00'); const start = new Date(t0); start.setDate(t0.getDate() - t0.getDay());
+  const by = {}; for (const t of tests) (by[t.date] = by[t.date] || []).push(t);
+  let h = '<div class="pt-cal">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => '<span class="dow">' + d + '</span>').join('');
+  for (let i = 0; i < 35; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const list = by[key] || [];
+    h += '<span class="d' + (key === today ? ' today' : '') + (key < today ? ' past' : '') + (list.length ? ' has' : '') + '"' + (list.length ? ' title="' + esc(list.map(t => t.subject + ': ' + t.title).join(' · ')) + '"' : '') + '>' + d.getDate() + (list.length ? '<i>' + list.map(t => '<b style="background:' + ptColor(t.subject) + '"></b>').join('') + '</i>' : '') + '</span>';
+  }
+  return h + '</div>';
+}
+function ptTest(kid, t) {
+  const el = document.createElement('details'); el.className = 'pt-test'; el.style.setProperty('--c', ptColor(t.subject));
+  const up = t.days_left >= 0 && t.status !== 'done';
+  const st = t.study;
+  const right = st.questions ? Math.round(100 * st.first_try / st.questions) + '% right first try' : 'no practice questions yet';
+  el.innerHTML = '<summary><span class="pt-when"><b>' + new Date(t.date + 'T12:00:00').getDate() + '</b><small>' + esc(new Date(t.date + 'T12:00:00').toLocaleDateString(undefined, { month: 'short' })) + '</small></span>'
+    + '<span class="pt-main"><b>' + esc(t.subject) + ' ' + esc(t.kind) + ': ' + esc(t.title) + '</b><small>' + esc(ptDate(t.date)) + ' · ' + esc(ptLeft(t.days_left)) + (t.result ? ' · result: ' + esc(t.result) : '') + ' · studied ' + st.days + ' day' + (st.days === 1 ? '' : 's') + ', ' + st.minutes + ' min · ' + esc(right) + '</small>'
+    + (up ? '<span class="pt-meter" title="Readiness ' + t.readiness + '%"><i style="width:' + Math.max(3, t.readiness) + '%"></i></span>' : '') + '</span>'
+    + (up ? '<span class="pt-ready">' + t.readiness + '%</span>' : '') + '</summary>';
+  const body = document.createElement('div'); body.className = 'pt-body';
+  let h = '';
+  h += '<div class="pt-sec"><h4>What ' + esc(kid.name) + ' entered</h4><p><b>About:</b> ' + esc(t.title) + '</p>' + (t.topics ? '<p style="white-space:pre-wrap"><b>What will be on it:</b> ' + esc(t.topics) + '</p>' : '<p class="muted">No topics typed.</p>') + '<p class="muted">Added ' + esc(new Date(t.created_at).toLocaleString()) + '</p></div>';
+  if (t.image_ns && t.image_ns.length) h += '<div class="pt-sec"><h4>Photos of the material (' + t.image_ns.length + ')</h4><div class="pt-photos"></div></div>';
+  const p = t.plan;
+  if (p) {
+    if (p.material) h += '<div class="pt-sec"><h4>What the material covers</h4><p>' + esc(p.material) + '</p></div>';
+    if (p.key_topics && p.key_topics.length) h += '<div class="pt-sec"><h4>Key topics</h4><p>' + p.key_topics.map(esc).join(' · ') + '</p></div>';
+    if (p.plan && p.plan.length) h += '<div class="pt-sec"><h4>Study plan Tutr made</h4><ol class="pt-plan">' + p.plan.map(x => '<li class="' + (x.date < t.today ? 'past' : '') + '"><span>' + esc(ptDate(x.date)) + '</span><span>' + esc(x.task) + '</span><span>' + x.minutes + ' min</span></li>').join('') + '</ol></div>';
+  } else h += '<div class="pt-sec"><p class="muted">No study plan yet.</p></div>';
+  const log = t.log || [];
+  h += '<div class="pt-sec"><h4>Everything done to get ready</h4>';
+  if (log.length) h += '<table class="act-table"><thead><tr><th>Day</th><th>What</th><th class="num">Min</th><th class="num">✅ / Qs</th><th>Covered</th></tr></thead><tbody>' + log.map(r => '<tr><td>' + esc(ptDate(r.day)) + '</td><td>' + (r.kind === 'session' ? 'Saved session' : 'Tutor chat (' + r.messages + ' msg)') + '</td><td class="num">' + r.minutes + '</td><td class="num">' + (r.kind === 'session' && r.questions ? r.first_try + ' / ' + r.questions : '—') + '</td><td>' + esc(r.kind === 'session' ? [r.topic, r.summary].filter(Boolean).join(': ') : '') + '</td></tr>').join('') + '</tbody></table>';
+  else h += '<p class="muted">Nothing yet.</p>';
+  h += '</div>';
+  body.innerHTML = h;
+  el.append(body);
+  let loaded = false;
+  el.addEventListener('toggle', () => {
+    if (!el.open || loaded || !t.image_ns || !t.image_ns.length) return;
+    loaded = true;
+    const box = body.querySelector('.pt-photos');
+    for (const n of t.image_ns) {
+      const a = document.createElement('a'); a.className = 'pt-ph'; a.target = '_blank'; a.rel = 'noopener';
+      const img = document.createElement('img'); img.alt = 'Photo ' + n; a.append(img); box.append(a);
+      parentApi('/parent/tests/image?kid=' + encodeURIComponent(kid.id) + '&id=' + encodeURIComponent(t.id) + '&n=' + n).then(r => {
+        const src = 'data:' + r.media_type + ';base64,' + r.data; img.src = src;
+        a.addEventListener('click', ev => { ev.preventDefault(); const w = window.open(); if (w) { w.document.title = 'Photo ' + n; w.document.body.style.margin = '0'; w.document.body.style.background = '#000'; const im = w.document.createElement('img'); im.src = src; im.style.maxWidth = '100%'; w.document.body.append(im); } });
+      }).catch(() => { a.textContent = 'Could not load'; });
+    }
+  });
+  return el;
+}
+function paintParentTests(d) {
+  $('testsCard').hidden = false;
+  const box = $('pt-list'); box.textContent = '';
+  for (const k of d.kids) {
+    const wrap = document.createElement('div'); wrap.className = 'pt-kid';
+    const up = k.tests.filter(t => t.days_left >= 0 && t.status !== 'done');
+    const past = k.tests.filter(t => !(t.days_left >= 0 && t.status !== 'done')).reverse();
+    wrap.innerHTML = '<div class="act-head"><span class="av" aria-hidden="true">' + esc(k.avatar || '🙂') + '</span><b>' + esc(k.name) + '</b><span class="muted">' + up.length + ' upcoming</span></div>' + ptCalendar(k.tests, d.today);
+    for (const t of up) { t.today = d.today; wrap.append(ptTest(k, t)); }
+    if (!up.length) { const p = document.createElement('p'); p.className = 'muted'; p.style.margin = '0'; p.textContent = 'No upcoming tests on the calendar.'; wrap.append(p); }
+    if (past.length) { const h = document.createElement('h4'); h.className = 'pt-pasth'; h.textContent = 'Recent tests'; wrap.append(h); for (const t of past.slice(0, 6)) { t.today = d.today; wrap.append(ptTest(k, t)); } }
+    box.append(wrap);
+  }
+  if (!d.kids.length) box.innerHTML = '<p class="muted">No children yet. Add one under Children.</p>';
+}
+async function loadParentTests() {
+  $('pt-error').textContent = '';
+  try { paintParentTests(await parentApi('/parent/tests')); }
+  catch (err) { if (err.status === 401) return; $('testsCard').hidden = false; $('pt-error').textContent = err.message; }
+}
 // ---------------------------------------------------------------- The Hideout: quests to confirm + Earned Break settings
 function paintHideout(h) {
   $('hideoutCard').hidden = false;
@@ -3351,6 +3517,7 @@ $('ho-settings').addEventListener('submit', async e => {
 });
 async function loadActivity() {
   loadHideoutParent();
+  loadParentTests();
   $('act-error').textContent = '';
   try {
     const a = await parentApi('/parent/activity');

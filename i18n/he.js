@@ -14,6 +14,7 @@
   'nav.go.dict': 'מילון',
   'nav.go.atlas': 'אטלס העולם',
   'nav.go.hideout': 'המחבוא',
+  'nav.go.tests': 'המבחנים שלי',
   'nav.go.prayers': 'תפילות',
   'nav.go.barmitzvah': 'בר מצווה',
   'nav.rightLabel': 'מעבר אל',

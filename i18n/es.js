@@ -13,6 +13,7 @@
   'nav.go.dict': 'Diccionario',
   'nav.go.atlas': 'Atlas mundial',
   'nav.go.hideout': 'El Escondite',
+  'nav.go.tests': 'Mis exámenes',
   'nav.go.prayers': 'Oraciones',
   'nav.go.barmitzvah': 'Bar Mitzvá',
   'nav.rightLabel': 'Ir a',

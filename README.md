@@ -17,6 +17,7 @@ A private AI tutor app for one 7th grader. The tutor never does homework: it che
 | `relay/k12.js` | K-12 library search, standards, practice and live Wikipedia summaries for the relay |
 | `discover.js` | The Encyclopedia's Discover list: 480+ hand-picked topics; a fresh set every day, each opened live through `/wiki/more` |
 | `lingo.html` | Digital Lingo: one hub for slang, shorthand, symbols and keyboard shortcuts (Windows / Mac / Chromebook), with search and one-tap copy. Data in `shorthand-data.js` (`SHORTCUTS`) |
+| `tests.html` | My Tests: the student's test calendar. Add a test (subject, kind, date, what's on it, up to 6 photos of the material); Tutr reads the photos and makes a study plan; "Study now" opens the tutor in test-prep mode. Parents see it all under Upcoming tests in the Parent Center. Relay: `relay/tests.js` (D1 binding MDB) |
 | `art/ui/`, `art/brand/` | UI v3 3D icons (WebP) and the Tutr logo. App icons: `art/icon-*.png`, `favicon.ico`. Use Tutr™ (not ®) until the trademark is registered |
 | `stt.js` | Voice input for the chat box: 🎤 next to Send, speech recognized on the device only (Chrome/Edge 139+, EN/ES/HE), fills the box and never sends by itself. No audio leaves the device; hidden where on-device isn't possible. Test: `tests/stt.test.mjs` |
 

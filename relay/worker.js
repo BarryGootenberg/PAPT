@@ -32,7 +32,8 @@ import * as AU from './auth.js';     // Sign-in: student PINs, parent master pas
 import * as G from './guests.js';     // Guest passes: single-claim invite links with a clock and a call cap (D1 binding MDB)
 import * as ACT from './activity.js';  // Parent Center: last sign-in, session lengths, one report card per session (D1 binding MDB)
 import * as H from './health.js';     // Weekly Health + Power + profile frames/crown/badges (D1 binding MDB)
-import * as HO from './hideout.js';   // The Hideout: life skills + Earned Break (D1 binding MDB). No XP/Power/Health.
+import * as HO from './hideout.js';
+import * as T from './tests.js';     // My Tests: test calendar, study plan from photos, test-prep tutoring, parent view (D1 binding MDB)   // The Hideout: life skills + Earned Break (D1 binding MDB). No XP/Power/Health.
 import * as M from './mastery.js';     // Mistake-to-Mastery: mistake log + Skill Rematch (D1 binding MDB)     // Curated K-12 library (OpenStax, ScienceQA, GSM8K, FineWeb-Edu), standards tree, live Wikipedia summaries // Dictionary + big encyclopedia (D1 binding KB, R2 binding ENC), loaded by scripts/ingest_knowledge.py
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
@@ -1084,6 +1085,24 @@ async function routeChat(request, env) {
   const system = systemBlocks(state, env), convo = messages.slice(), sources = [];
   const ui = uiLangBlock(body.uiLang, env.PROFILE && env.PROFILE.gender);
   if (ui) system.push(ui);
+  // My Tests: "Study now" sends the test id. The tutor gets the test, its plan and (on the first message) the photos of the
+  // material; every message is logged against the test for the parent. Other chats just hear which tests are coming up.
+  if (env.MDB && !env.GUEST) {
+    const sid = M.studentId(env), today = floridaDay();
+    const tid = str(body.test, 30);
+    const t = tid ? await T.one(env.MDB, sid, tid, today).catch(() => null) : null;
+    if (t) {
+      const pics = await T.images(env.MDB, tid, 4).catch(() => []);
+      system.push({ type: 'text', text: T.prepBlock(t, today, pics.length) });
+      const first = convo.find(m => m.role === 'user');
+      if (first && pics.length) first.content = pics.map(im => ({ type: 'image', source: { type: 'base64', media_type: im.media_type, data: im.data } })).concat([{ type: 'text', text: '[These are photos of my test material.]' }], first.content);
+      await T.logChat(env.MDB, sid, tid, today).catch(() => {});
+    } else {
+      const l = await T.list(env.MDB, sid, today).catch(() => null);
+      const up = l ? T.upcomingBlock(l.tests, today) : '';
+      if (up) system.push({ type: 'text', text: up });
+    }
+  }
   // Learn It: ground the explanation in the K-12 library at his level. The best two passages for his latest question go in as
   // notes (data, not instructions); the tutor teaches in its own words and can still use look_up for more.
   if (body.mode === 'learn') {
@@ -1213,6 +1232,12 @@ async function routeWrapup(request, env) {
       if (streak === 3 || streak === 5 || streak === 7 || (streak > 7 && streak % 7 === 0)) await notifyParent(env, 'milestone', streak + '-day streak', 'He has used the tutor ' + streak + ' days in a row.');
     } catch (e) { /* streaks are a bonus */ }
     saved = true;
+  }
+  // My Tests: a session started from "Study now" is logged against that test (the parent sees it under Upcoming tests).
+  const testId = str(body.test, 30);
+  if (testId && env.MDB && !env.PARENT_TRY && !env.GUEST) {
+    try { await T.logSession(env.MDB, M.studentId(env), testId, floridaDay(), record); record.test = (await T.getRow(env.MDB, M.studentId(env), testId)).title; }
+    catch (e) { /* the session itself is saved either way */ }
   }
   const rematch = env.PARENT_TRY ? null : await M.sessionEnd(env);          // "Done for today": queued skills become a Skill Rematch (if there are enough)
   return { record, saved, sandbox: Boolean(env.PARENT_TRY), rematch: rematch ? { title: rematch.title, count: rematch.count } : null };
@@ -1888,6 +1913,7 @@ async function buildReport(env, endDay) {
   if (env.MDB) L.push(...(await H.reportLines(env.MDB, M.studentId(env), f.week).catch(() => [])));
   // The Hideout (life skills, just for fun): kept apart from the school numbers above.
   if (env.MDB) L.push(...(await HO.reportLines(env.MDB, M.studentId(env), f.week).catch(() => [])));
+  if (env.MDB) L.push(...(await T.reportLines(env.MDB, M.studentId(env), floridaDay()).catch(() => [])));
   if (f.clicked.length) L.push('', '## What clicked for him', ...f.clicked.map(x => '- ' + x));
   L.push('', '## Dinner-table questions', ...prompts.map(x => '- ' + x));
   if (f.summaries.length) L.push('', '## Session notes', ...f.summaries.map(x => '- ' + x));
@@ -1982,6 +2008,8 @@ async function dispatch(request, env, path, ip, cors, session) {
   if (path === '/ping' && request.method === 'GET') out = { ok: true, data: dataOn(env), limits: Boolean(env.KV), model: env.MODEL || DEFAULT_MODEL, tts: Boolean(env.GOOGLE_TTS_KEY && env.TTS && env.KV), library: Boolean(env.KB && env.ENC), k12: Boolean(env.K12 && env.KR2), grade: K12.studentGrade(env), mastery: M.available(env), profile: env.PROFILE ? PF.publicView(env.PROFILE) : null, children: env.PROFILE_COUNT || 0, guest: Boolean(env.GUEST) };
   else if (path === '/me' && request.method === 'GET') out = { role: session ? (session.r === 'p' ? 'parent' : session.r === 'g' ? 'guest' : 'student') : null, profile: env.PROFILE ? PF.publicView(env.PROFILE) : null };
   else if (path.startsWith('/hideout/')) out = await routeHideout(request, env, path);
+  else if (path === '/tests' || path.startsWith('/tests/')) out = await routeTests(request, env, path);
+  else if (path === '/parent/tests' || path === '/parent/tests/image') { await checkParent(request, env, ip); out = await routeParentTests(request, env, path); }
   else if (path === '/parent/hideout' && (request.method === 'GET' || request.method === 'POST')) { await checkParent(request, env, ip); if (!env.MDB) throw new Fail(400, 'PARENT: the Hideout needs the MDB D1 binding.'); out = await HO.parentRoute(env.MDB, request.method, request.method === 'POST' ? (await readJson(request)) || {} : null, env.KV ? PF.active(await PF.load(env)) : [{ id: 'main', name: 'Student' }]); }
   else if (path === '/profile/card' && request.method === 'GET') out = env.MDB ? await H.card(env.MDB, M.studentId(env), floridaDay()) : { available: false };
   else if (path === '/profile/loadout' && request.method === 'POST') out = env.MDB && !env.PARENT_TRY ? await H.saveLoadout(env.MDB, M.studentId(env), (await readJson(request)) || {}) : { ok: false, sandbox: true };
@@ -2096,7 +2124,68 @@ async function routeHideout(request, env, path) {
   throw new Fail(404, 'Not found.');
 }
 
-const PARENT_TRY_ROUTES = new Set(['/hideout/state', '/hideout/break', '/hideout/learn', '/hideout/quest', '/hideout/speedrun', '/profile/loadout', '/chat', '/wrapup', '/xp', '/arena', '/mastery/active', '/mastery/start', '/mastery/answer', '/mastery/skip', '/atlas/check']);
+// ---------------------------------------------------------------- My Tests (relay/tests.js)
+// Student: the test calendar, photos of the material, a study plan from them, and the log of what he did to get ready.
+// A parent trying the app (MDB removed) and guests can't write: the app shows a note instead.
+async function makeTestPlan(env, sid, id) {
+  const row = await T.getRow(env.MDB, sid, id);
+  const today = floridaDay();
+  const pics = await T.images(env.MDB, id, T.MAX_IMAGES);
+  await countMessage(env);
+  const g = K12.studentGrade(env);
+  const content = pics.map(im => ({ type: 'image', source: { type: 'base64', media_type: im.media_type, data: im.data } }));
+  content.push({ type: 'text', text: 'Student grade: ' + gradeName(g) + '. Today is ' + today + '. The test is on ' + row.test_date + ' (' + T.daysLeft(row.test_date, today) + ' days from today).\nSubject: ' + row.subject + '\nKind: ' + row.kind + '\nWhat it is about: ' + row.title + '\nWhat will be on it (typed by the student): ' + (row.topics || '(nothing typed)') + '\nPhotos of the material: ' + pics.length + '.\nMake the plan and save it with the save_test_plan tool.' });
+  const data = await callClaude(env, { max_tokens: 3000, system: T.PLAN_RULES, messages: [{ role: 'user', content }], tools: [T.PLAN_TOOL], tool_choice: { type: 'tool', name: 'save_test_plan' } });
+  const use = (data.content || []).find(b => b.type === 'tool_use');
+  if (!use || !use.input) throw new Fail(502, 'The study plan could not be made right now. Try again in a minute.');
+  const plan = T.cleanPlan(use.input, today, row.test_date);
+  await T.setPlan(env.MDB, id, plan);
+  return plan;
+}
+async function routeTests(request, env, path) {
+  if (env.GUEST) return { available: false };
+  if (!env.MDB) {
+    if (path === '/tests' && request.method === 'GET') return { available: Boolean(env.PARENT_TRY), sandbox: Boolean(env.PARENT_TRY), tests: [], today: floridaDay() };
+    return { available: false, sandbox: Boolean(env.PARENT_TRY) };
+  }
+  const db = env.MDB, sid = M.studentId(env), today = floridaDay();
+  const q = new URL(request.url).searchParams;
+  if (request.method === 'GET') {
+    if (path === '/tests') return T.list(db, sid, today);
+    if (path === '/tests/one') return { test: await T.one(db, sid, q.get('id'), today) };
+    if (path === '/tests/image') return T.image(db, sid, q.get('id'), q.get('n'));
+    throw new Fail(404, 'Not found.');
+  }
+  const b = (await readJson(request)) || {};
+  if (path === '/tests/save') {
+    const r = await T.save(db, sid, b, today);
+    if (r.created) {
+      const row = await T.getRow(db, sid, r.id);
+      await notifyParent(env, 'progress', 'New ' + row.kind + ' on the calendar: ' + row.subject + ' (' + row.test_date + ')', '"' + row.title + '"' + (row.topics ? '\nWhat will be on it: ' + row.topics.slice(0, 300) : '') + '\nYou can follow how the studying goes in the Parent Center under Upcoming tests.');
+    }
+    return { id: r.id, changed: r.changed, test: await T.one(db, sid, r.id, today) };
+  }
+  if (path === '/tests/images') { await T.addImages(db, sid, str(b.id, 30), b.images); return { test: await T.one(db, sid, str(b.id, 30), today) }; }
+  if (path === '/tests/image/delete') { await T.removeImage(db, sid, str(b.id, 30), b.n); return { test: await T.one(db, sid, str(b.id, 30), today) }; }
+  if (path === '/tests/plan') { await makeTestPlan(env, sid, str(b.id, 30)); return { test: await T.one(db, sid, str(b.id, 30), today) }; }
+  if (path === '/tests/delete') { await T.remove(db, sid, str(b.id, 30)); return { ok: true }; }
+  if (path === '/tests/result') { await T.setResult(db, sid, str(b.id, 30), b.result); return { test: await T.one(db, sid, str(b.id, 30), today) }; }
+  throw new Fail(404, 'Not found.');
+}
+// Parent: every child's tests with everything entered and everything done to study (plus photos on demand).
+async function routeParentTests(request, env, path) {
+  if (!env.MDB) throw new Fail(400, 'PARENT: the test calendar needs the MDB D1 binding.');
+  const kids = env.KV ? PF.active(await PF.load(env)) : [{ id: 'main', name: 'Student' }];
+  if (path === '/parent/tests/image') {
+    const q = new URL(request.url).searchParams;
+    const kid = str(q.get('kid'), 40);
+    if (!kids.some(k => k.id === kid)) throw new Fail(404, 'Not found.');
+    return T.image(env.MDB, kid, q.get('id'), q.get('n'));
+  }
+  return T.parentView(env.MDB, kids, floridaDay());
+}
+
+const PARENT_TRY_ROUTES = new Set(['/tests', '/tests/one', '/tests/image', '/tests/save', '/tests/images', '/tests/image/delete', '/tests/plan', '/tests/delete', '/tests/result', '/hideout/state', '/hideout/break', '/hideout/learn', '/hideout/quest', '/hideout/speedrun', '/profile/loadout', '/chat', '/wrapup', '/xp', '/arena', '/mastery/active', '/mastery/start', '/mastery/answer', '/mastery/skip', '/atlas/check']);
 const SESSION_CRON = '*/15 * * * *';
 
 export default {
@@ -2177,7 +2266,7 @@ export default {
     } catch (e) {
       if (e instanceof AU.AuthError) return json(Object.assign({ error: e.message }, e.extra), e.status, cors);
       // Guest answers carry a fixed code the app acts on (guest_expired locks the screen); parent form mistakes carry the words.
-      if (e instanceof HO.HideoutError) return json({ error: e.message, code: e.code }, e.status, cors);
+      if (e instanceof HO.HideoutError || e instanceof T.TestsError) return json({ error: e.message, code: e.code }, e.status, cors);
       if (e instanceof G.GuestError) return json(Object.assign(/^(guest_|invite_)/.test(e.code) ? { error: e.code, message: e.message } : { error: e.message, code: e.code }, e.extra), e.status, cors);
       if (e && e.guest) return json({ error: e instanceof Fail ? e.message : 'Tutr hit a problem. Try again in a minute.' }, e instanceof Fail ? e.status : 500, cors);
       if (e instanceof Fail) {

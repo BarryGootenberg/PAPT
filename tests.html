@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-tx>Tutr My Tests</title>
+<script src="theme.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n/es.js"></script>
+<script src="i18n/he.js"></script>
+<script src="i18n.js"></script>
+<script src="profile.js"></script>
+<link rel="stylesheet" href="theme.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07111f">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="art/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="art/icon-180.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font:400 16px/1.5 var(--body,Inter,system-ui,sans-serif);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:70px 18px 48px;display:flex;flex-direction:column;gap:22px}
+.lbl{font:700 12px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--accent2)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.top .ttl{display:flex;align-items:center;gap:16px}
+.top .ttl img{width:84px;height:84px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+.top h1{margin:6px 0 6px;font:700 clamp(36px,5vw,56px)/1 var(--display);letter-spacing:-.03em;background:linear-gradient(180deg,var(--ink) 35%,color-mix(in srgb,#b39dff 75%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{margin:0;max-width:560px;color:var(--muted)}
+.cta{border:0;cursor:pointer}
+.ghost{cursor:pointer}
+.grid{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.box{padding:18px;border-radius:20px;background:var(--glass,var(--panel)),var(--glass-bg,var(--panel));border:1px solid var(--glass-line,var(--line));box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.06)}
+.box h2{margin:0 0 12px;font:700 20px/1.2 var(--display)}
+/* calendar */
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cal-head b{font:700 18px/1 var(--display)}
+.cal-head button{min-height:36px;min-width:36px;padding:0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dow{font:600 11px/1 var(--body);color:var(--muted);text-align:center;padding:4px 0;text-transform:uppercase;letter-spacing:.06em}
+.cal .d{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;border-radius:12px;border:1px solid transparent;background:color-mix(in srgb,var(--panel2) 50%,transparent);font:600 14px/1 var(--body);color:var(--ink);cursor:default}
+.cal .d.out{opacity:.3}
+.cal .d.today{border-color:var(--accent);box-shadow:0 0 14px -6px var(--accent)}
+.cal .d.has{cursor:pointer;background:color-mix(in srgb,var(--panel2) 85%,transparent)}
+.cal .d.has:hover{border-color:var(--glass-line)}
+.cal .d.sel{border-color:var(--accent2);background:color-mix(in srgb,var(--accent2) 16%,var(--panel2))}
+.cal .dots{display:flex;gap:3px;margin-top:auto;margin-bottom:6px;flex-wrap:wrap;justify-content:center;max-width:90%}
+.cal .dots i{width:7px;height:7px;border-radius:50%;background:var(--c,var(--accent));box-shadow:0 0 6px var(--c,var(--accent))}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+/* list */
+.list{display:flex;flex-direction:column;gap:12px}
+.tcard{--c:var(--accent);display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,var(--panel)) 0%,color-mix(in srgb,var(--panel) 88%,transparent) 65%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.tcard.done{opacity:.7}
+.when{display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;border-radius:16px;background:color-mix(in srgb,var(--c) 22%,var(--panel2));border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.when b{font:800 24px/1 var(--display)}.when small{font:600 11px/1.1 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+.tinfo{min-width:0;display:flex;flex-direction:column;gap:4px}
+.tinfo .row1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.tinfo b.t{font:700 17px/1.2 var(--display)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font:700 11.5px/1.5 var(--body);border:1px solid color-mix(in srgb,var(--c,var(--accent)) 50%,transparent);background:color-mix(in srgb,var(--c,var(--accent)) 16%,transparent);color:color-mix(in srgb,var(--c,var(--accent)) 50%,var(--ink))}
+.pill.soon{--c:#f0775a}.pill.today{--c:#ef4444}.pill.ok{--c:#34d399}
+.tinfo .sub{font-size:13.5px;color:var(--muted)}
+.meter{height:6px;border-radius:99px;background:color-mix(in srgb,var(--line) 60%,transparent);overflow:hidden;max-width:260px}
+.meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f0775a,#eab308,#34d399);background-size:260px 100%}
+.tact{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.tact .cta,.tact .ghost{min-height:40px;padding:6px 14px;font-size:14px;white-space:nowrap}
+@media (max-width:560px){.tcard{grid-template-columns:auto 1fr}.tact{grid-column:1/-1;flex-direction:row}.tact>*{flex:1}}
+.empty-state{border:1px dashed var(--glass-line,var(--line));border-radius:18px}
+.note{margin:0;font-size:14px;color:var(--muted)}
+.err{color:var(--bad,#ff6b7d);font-size:14px;margin:0}
+.err:empty{display:none}
+/* dialogs */
+dialog{width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto}
+dialog h2{margin:0 0 4px;font-size:24px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:12px}
+.form label{display:flex;flex-direction:column;gap:6px;font:600 13px/1.2 var(--body);color:var(--muted)}
+.form .full{grid-column:1/-1}
+@media (max-width:560px){.form{grid-template-columns:1fr}}
+.kinds{display:flex;flex-wrap:wrap;gap:6px}
+.kinds button{min-height:38px;padding:4px 12px;border-radius:999px;cursor:pointer}
+.photos{display:flex;flex-wrap:wrap;gap:10px}
+.ph{position:relative;width:96px;height:96px;border-radius:12px;overflow:hidden;border:1px solid var(--glass-line,var(--line));background:var(--panel2)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.ph button{position:absolute;top:4px;inset-inline-end:4px;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:1;cursor:pointer}
+.ph.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-style:dashed;cursor:pointer;color:var(--muted);font-size:12px;text-align:center}
+.ph.add b{font-size:26px;line-height:1;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
+/* detail */
+.dhead{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:6px 0 14px}
+.sec{margin-top:18px}
+.sec h3{margin:0 0 8px;font:700 15px/1.2 var(--display);letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{padding:4px 10px;border-radius:999px;font-size:13px;background:color-mix(in srgb,var(--panel2) 85%,transparent);border:1px solid var(--glass-line,var(--line))}
+.plan{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.plan li{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--panel2) 70%,transparent);border:1px solid var(--glass-line,var(--line));font-size:14px}
+.plan li.today{border-color:var(--accent);box-shadow:0 0 14px -6px var(--accent)}
+.plan li.past{opacity:.6}
+.plan li small{color:var(--muted)}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.vocab div{padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--panel2) 70%,transparent);font-size:13.5px}
+.log{width:100%;border-collapse:collapse;font-size:13.5px}
+.log th,.log td{text-align:start;padding:7px 8px;border-bottom:1px solid var(--glass-line,var(--line));vertical-align:top}
+.log th{color:var(--muted);font-weight:600}
+.big-img{display:block;max-width:100%;max-height:75dvh;margin:0 auto;border-radius:12px}
+.loading{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.loading::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--accent);border-right-color:transparent;animation:spin .8s linear infinite}
+.loading[hidden]{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.loading::before{animation-duration:2.4s}}
+.legal{margin:10px 0 0;text-align:center;font-size:11.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="ttl">
+      <img src="art/ui2/calendar.webp" alt="" width="84" height="84">
+      <div>
+        <span class="lbl" data-tx>Study Tools</span>
+        <h1 data-tx>My Tests</h1>
+        <p data-tx>Add your tests, what they cover and photos of the material. Tutr makes a study plan and gets you ready in time.</p>
+      </div>
+    </div>
+    <button class="cta" type="button" id="addBtn" data-tx>+ Add a test</button>
+  </header>
+  <p class="note" id="sandboxNote" hidden data-tx>Parent try-out: tests are not saved here. Parents see every child's tests in the Parent Center, under Upcoming tests.</p>
+  <p class="err" id="pageErr" role="alert"></p>
+  <div class="grid">
+    <section class="box" aria-labelledby="calTitle">
+      <div class="cal-head">
+        <button class="ghost" type="button" id="prevM" aria-label="Previous month" data-tx-attr="aria-label">‹</button>
+        <b id="calTitle"></b>
+        <button class="ghost" type="button" id="nextM" aria-label="Next month" data-tx-attr="aria-label">›</button>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section class="box" aria-labelledby="upTitle">
+      <h2 id="upTitle" data-tx>Upcoming tests</h2>
+      <div class="list" id="list"><p class="loading" data-tx>Loading your tests…</p></div>
+      <div class="sec" id="pastBox" hidden>
+        <h3 data-tx>Recent tests</h3>
+        <div class="list" id="pastList"></div>
+      </div>
+    </section>
+  </div>
+  <p class="legal">© 2026 Tutr. All rights reserved. Tutr™ and the Tutr logo are trademarks of Tutr.</p>
+</main>
+
+<dialog id="formDlg" aria-labelledby="formTitle">
+  <form id="form" method="dialog" novalidate>
+    <h2 id="formTitle" data-tx>Add a test</h2>
+    <p class="note" data-tx>The more you tell Tutr, the better it can help you ace it.</p>
+    <div class="form">
+      <label><span data-tx>Subject</span><select id="fSubject" required></select></label>
+      <label><span data-tx>Test date</span><input id="fDate" type="date" required></label>
+      <div class="full"><span class="note" style="display:block;margin-bottom:6px;font-weight:600;font-size:13px" data-tx>What kind?</span><div class="kinds" id="fKinds" role="radiogroup" aria-label="What kind?" data-tx-attr="aria-label"></div></div>
+      <label class="full"><span data-tx>What's it about?</span><input id="fTitle" maxlength="120" placeholder="e.g. Chapter 5: fractions and decimals" data-tx-attr="placeholder" required></label>
+      <label class="full"><span data-tx>What will be on it?</span><textarea id="fTopics" maxlength="2000" rows="4" placeholder="Topics, chapters, page numbers, what the teacher said will be on it…" data-tx-attr="placeholder"></textarea></label>
+      <div class="full">
+        <span class="note" style="display:block;margin-bottom:6px;font-weight:600;font-size:13px" data-tx>Photos of the material (study guide, notes, textbook pages) · up to 6</span>
+        <div class="photos" id="fPhotos"></div>
+        <input type="file" id="fFile" accept="image/*" multiple hidden>
+      </div>
+    </div>
+    <p class="err" id="formErr" role="alert"></p>
+    <p class="loading" id="formBusy" hidden></p>
+    <div class="acts">
+      <button class="ghost" type="button" id="formCancel" data-tx>Cancel</button>
+      <button class="cta" type="submit" id="formSave" data-tx>Save and make my plan</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="detDlg" aria-labelledby="detTitle">
+  <div id="det"></div>
+  <p class="err" id="detErr" role="alert"></p>
+  <div class="acts" id="detActs"></div>
+</dialog>
+
+<dialog id="imgDlg" aria-label="Photo" data-tx-attr="aria-label">
+  <img class="big-img" id="bigImg" alt="">
+  <div class="acts"><button class="ghost" type="button" id="imgClose" data-tx>Close</button></div>
+</dialog>
+
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const tx = (s, vars) => { let t = window.PAPT_I18N && PAPT_I18N.tx ? PAPT_I18N.tx(s) : s; if (vars) for (const k in vars) t = t.split('{' + k + '}').join(vars[k]); return t; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const lang = () => (window.PAPT_I18N ? PAPT_I18N.lang() : 'en');
+const loc = () => ({ es: 'es-US', he: 'he-IL' })[lang()] || 'en-US';
+
+// ---------------------------------------------------------------- relay
+function app() { try { const a = JSON.parse(localStorage.getItem('papt-app-v1') || '{}') || {}; return a.relay && a.code ? { url: String(a.relay).replace(/\/+$/, ''), code: a.code } : null; } catch (e) { return null; } }
+async function api(path, body) {
+  const a = app(); if (!a) throw Object.assign(new Error(tx('Open Tutr on this device first, then come back to My Tests.')), { offline: true });
+  const res = await fetch(a.url + path, { method: body ? 'POST' : 'GET', headers: Object.assign({ 'x-family-code': a.code }, body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw Object.assign(new Error((data && (data.error || data.message)) || ('Error ' + res.status)), { status: res.status, code: data && data.code });
+  return data;
+}
+
+// ---------------------------------------------------------------- subjects, kinds, colors
+const SUBJECTS = ['Math', 'Science', 'Language Arts', 'Social Studies', 'Civics', 'History', 'Spanish', 'Hebrew', 'Computer Science', 'Art', 'Music', 'PE', 'Health', 'Other'];
+const COLORS = { 'Math': '#8b5cf6', 'Science': '#22d3ee', 'Language Arts': '#e2416b', 'Social Studies': '#3b82f6', 'Civics': '#3b82f6', 'History': '#d4a017', 'Spanish': '#f97316', 'Hebrew': '#eab308', 'Computer Science': '#38bdf8', 'Art': '#ec4899', 'Music': '#a855f7', 'PE': '#ef4444', 'Health': '#22c55e', 'Other': '#94a3b8' };
+const colorOf = s => COLORS[s] || '#94a3b8';
+const KINDS = [['quiz', tx('Quiz')], ['test', tx('Test')], ['exam', tx('Exam')], ['project', tx('Project')]];
+const kindName = k => (KINDS.find(x => x[0] === k) || [0, tx('Test')])[1];
+const SUBJ_TX = () => ({ 'Math': tx('Math'), 'Science': tx('Science'), 'Language Arts': tx('Language Arts'), 'Social Studies': tx('Social Studies'), 'Civics': tx('Civics'), 'History': tx('History'), 'Spanish': tx('Spanish'), 'Hebrew': tx('Hebrew'), 'Computer Science': tx('Computer Science'), 'Art': tx('Art'), 'Music': tx('Music'), 'PE': tx('PE'), 'Health': tx('Health'), 'Other': tx('Other') });
+const subjName = s => SUBJ_TX()[s] || s;
+
+// ---------------------------------------------------------------- dates
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const niceDate = s => parse(s).toLocaleDateString(loc(), { weekday: 'short', month: 'short', day: 'numeric' });
+function leftText(n) {
+  if (n < 0) return tx('Done');
+  if (n === 0) return tx('Today!');
+  if (n === 1) return tx('Tomorrow');
+  return tx('in {n} days', { n });
+}
+
+// ---------------------------------------------------------------- state
+const S = { today: ymd(new Date()), tests: [], month: null, sel: null, sandbox: false, form: null, photos: [] };
+
+async function load() {
+  $('pageErr').textContent = '';
+  try {
+    const r = await api('/tests');
+    if (r.available === false && !r.sandbox) throw new Error(tx('My Tests is not available on this pass.'));
+    S.sandbox = Boolean(r.sandbox);
+    $('sandboxNote').hidden = !S.sandbox;
+    $('addBtn').disabled = S.sandbox;
+    if (r.today) S.today = r.today;
+    S.tests = r.tests || [];
+  } catch (e) {
+    S.tests = [];
+    $('pageErr').textContent = e.message;
+  }
+  if (!S.month) { const t = parse(S.today); S.month = new Date(t.getFullYear(), t.getMonth(), 1); }
+  paint();
+  const open = new URLSearchParams(location.search).get('open');
+  if (open && S.tests.some(t => t.id === open)) { history.replaceState(null, '', location.pathname); openDetail(open); }
+}
+
+// ---------------------------------------------------------------- calendar
+function paintCal() {
+  const m = S.month, first = new Date(m.getFullYear(), m.getMonth(), 1);
+  $('calTitle').textContent = first.toLocaleDateString(loc(), { month: 'long', year: 'numeric' });
+  const cal = $('cal'); cal.textContent = '';
+  const start = new Date(first); start.setDate(1 - first.getDay());
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const h = document.createElement('div'); h.className = 'dow'; h.textContent = d.toLocaleDateString(loc(), { weekday: 'narrow' }); cal.append(h);
+  }
+  const by = {};
+  for (const t of S.tests) (by[t.date] = by[t.date] || []).push(t);
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const key = ymd(d), list = by[key] || [];
+    const c = document.createElement(list.length ? 'button' : 'div');
+    c.className = 'd' + (d.getMonth() !== m.getMonth() ? ' out' : '') + (key === S.today ? ' today' : '') + (list.length ? ' has' : '') + (key === S.sel ? ' sel' : '');
+    if (list.length) { c.type = 'button'; c.setAttribute('aria-label', niceDate(key) + ': ' + list.map(t => subjName(t.subject) + ' ' + kindName(t.kind)).join(', ')); c.addEventListener('click', () => { S.sel = S.sel === key ? null : key; paint(); if (list.length === 1) openDetail(list[0].id); }); }
+    c.innerHTML = '<span>' + d.getDate() + '</span>' + (list.length ? '<span class="dots">' + list.map(t => '<i style="--c:' + colorOf(t.subject) + '"></i>').join('') + '</span>' : '');
+    cal.append(c);
+  }
+  const subs = [...new Set(S.tests.map(t => t.subject))];
+  $('legend').innerHTML = subs.map(s => '<span><i style="--c:' + colorOf(s) + '"></i>' + esc(subjName(s)) + '</span>').join('');
+}
+
+// ---------------------------------------------------------------- list
+function card(t) {
+  const el = document.createElement('article');
+  el.className = 'tcard' + (t.days_left < 0 || t.status === 'done' ? ' done' : '');
+  el.style.setProperty('--c', colorOf(t.subject));
+  const dd = parse(t.date);
+  const studied = t.study.days ? tx('Studied {d} day(s) · {m} min', { d: t.study.days, m: t.study.minutes }) : tx('Not studied yet');
+  const pillCls = t.days_left <= 0 ? 'today' : t.days_left <= 3 ? 'soon' : 'ok';
+  el.innerHTML = '<div class="when"><b>' + dd.getDate() + '</b><small>' + esc(dd.toLocaleDateString(loc(), { month: 'short' })) + '</small></div>'
+    + '<div class="tinfo"><div class="row1"><b class="t">' + esc(t.title) + '</b></div>'
+    + '<div class="row1"><span class="pill">' + esc(subjName(t.subject)) + ' · ' + esc(kindName(t.kind)) + '</span>'
+    + (t.days_left >= 0 && t.status !== 'done' ? '<span class="pill ' + pillCls + '">' + esc(leftText(t.days_left)) + '</span>' : (t.result ? '<span class="pill ok">' + esc(t.result) + '</span>' : ''))
+    + (t.images ? '<span class="pill" style="--c:#94a3b8">📷 ' + t.images + '</span>' : '') + '</div>'
+    + '<span class="sub">' + esc(niceDate(t.date)) + ' · ' + esc(studied) + '</span>'
+    + (t.days_left >= 0 && t.status !== 'done' ? '<div class="meter" title="' + esc(tx('Ready: {p}%', { p: t.readiness })) + '"><i style="width:' + Math.max(4, t.readiness) + '%"></i></div>' : '') + '</div>';
+  const acts = document.createElement('div'); acts.className = 'tact';
+  if (t.days_left >= 0 && t.status !== 'done') {
+    const go = document.createElement('a'); go.className = 'cta'; go.href = 'index.html?test=' + encodeURIComponent(t.id); go.textContent = tx('Study now'); go.style.textDecoration = 'none';
+    acts.append(go);
+  }
+  const more = document.createElement('button'); more.type = 'button'; more.className = 'ghost'; more.textContent = tx('Plan & details');
+  more.addEventListener('click', () => openDetail(t.id));
+  acts.append(more);
+  el.append(acts);
+  return el;
+}
+function paintList() {
+  const up = S.tests.filter(t => t.days_left >= 0 && t.status !== 'done' && (!S.sel || t.date === S.sel));
+  const past = S.tests.filter(t => (t.days_left < 0 || t.status === 'done') && (!S.sel || t.date === S.sel)).reverse();
+  const list = $('list'); list.textContent = '';
+  if (!up.length) {
+    list.innerHTML = '<div class="empty-state"><img src="art/ui2/calendar.webp" alt=""><b>' + esc(S.sel ? tx('No upcoming tests that day') : tx('No tests yet')) + '</b><span>' + esc(tx('Add your next quiz or test and Tutr will help you get ready for it.')) + '</span></div>';
+    if (!S.sandbox) { const b = document.createElement('button'); b.type = 'button'; b.className = 'cta'; b.textContent = tx('+ Add a test'); b.addEventListener('click', () => openForm(null)); list.firstChild.append(b); }
+  }
+  for (const t of up) list.append(card(t));
+  $('pastBox').hidden = !past.length;
+  const pl = $('pastList'); pl.textContent = '';
+  for (const t of past.slice(0, 8)) pl.append(card(t));
+}
+function paint() { paintCal(); paintList(); }
+$('prevM').addEventListener('click', () => { S.month = new Date(S.month.getFullYear(), S.month.getMonth() - 1, 1); paintCal(); });
+$('nextM').addEventListener('click', () => { S.month = new Date(S.month.getFullYear(), S.month.getMonth() + 1, 1); paintCal(); });
+
+// ---------------------------------------------------------------- photos (resized here so uploads stay small)
+function shrink(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 1400, k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      const data = c.toDataURL('image/jpeg', 0.82);
+      resolve({ media_type: 'image/jpeg', data: data.split(',')[1], preview: data });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(tx('That photo could not be opened.'))); };
+    img.src = url;
+  });
+}
+async function thumb(id, n) {
+  const r = await api('/tests/image?id=' + encodeURIComponent(id) + '&n=' + n);
+  return 'data:' + r.media_type + ';base64,' + r.data;
+}
+function showBig(src) { $('bigImg').src = src; $('imgDlg').showModal(); }
+$('imgClose').addEventListener('click', () => $('imgDlg').close());
+
+// ---------------------------------------------------------------- add / edit
+function paintKinds(sel) {
+  const box = $('fKinds'); box.textContent = '';
+  for (const [k, name] of KINDS) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = name;
+    b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(k === sel)); b.dataset.k = k;
+    b.addEventListener('click', () => paintKinds(k));
+    box.append(b);
+  }
+}
+function paintPhotos() {
+  const box = $('fPhotos'); box.textContent = '';
+  const existing = S.form && S.form.image_list ? S.form.image_list : [];
+  for (const im of existing) {
+    const d = document.createElement('div'); d.className = 'ph';
+    const img = document.createElement('img'); img.alt = tx('Photo {n}', { n: im.n });
+    thumb(S.form.id, im.n).then(src => { img.src = src; img.onclick = () => showBig(src); }).catch(() => {});
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', tx('Remove photo'));
+    x.addEventListener('click', async () => { try { const r = await api('/tests/image/delete', { id: S.form.id, n: im.n }); S.form = r.test; paintPhotos(); } catch (e) { $('formErr').textContent = e.message; } });
+    d.append(img, x); box.append(d);
+  }
+  S.photos.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'ph';
+    const img = document.createElement('img'); img.src = p.preview; img.alt = ''; img.onclick = () => showBig(p.preview);
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', tx('Remove photo'));
+    x.addEventListener('click', () => { S.photos.splice(i, 1); paintPhotos(); });
+    d.append(img, x); box.append(d);
+  });
+  if (existing.length + S.photos.length < 6) {
+    const a = document.createElement('button'); a.type = 'button'; a.className = 'ph add';
+    a.innerHTML = '<b>+</b><span>' + esc(tx('Add photo')) + '</span>';
+    a.addEventListener('click', () => $('fFile').click());
+    box.append(a);
+  }
+}
+$('fFile').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  const room = 6 - ((S.form && S.form.image_list ? S.form.image_list.length : 0) + S.photos.length);
+  for (const f of files.slice(0, room)) { try { S.photos.push(await shrink(f)); } catch (err) { $('formErr').textContent = err.message; } }
+  paintPhotos();
+});
+function openForm(t) {
+  S.form = t; S.photos = [];
+  $('formTitle').textContent = t ? tx('Edit test') : tx('Add a test');
+  const sel = $('fSubject');
+  sel.innerHTML = '<option value="">' + esc(tx('Pick one')) + '</option>' + SUBJECTS.map(s => '<option value="' + esc(s) + '">' + esc(subjName(s)) + '</option>').join('');
+  if (t && !SUBJECTS.includes(t.subject)) sel.insertAdjacentHTML('beforeend', '<option value="' + esc(t.subject) + '">' + esc(t.subject) + '</option>');
+  sel.value = t ? t.subject : '';
+  $('fDate').value = t ? t.date : '';
+  $('fDate').min = S.today;
+  $('fTitle').value = t ? t.title : '';
+  $('fTopics').value = t ? t.topics : '';
+  paintKinds(t ? t.kind : 'test');
+  paintPhotos();
+  $('formErr').textContent = ''; $('formBusy').hidden = true; $('formSave').disabled = false;
+  $('formDlg').showModal();
+}
+$('addBtn').addEventListener('click', () => openForm(null));
+$('formCancel').addEventListener('click', () => $('formDlg').close());
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const kindBtn = $('fKinds').querySelector('[aria-checked="true"]');
+  const body = { id: S.form ? S.form.id : undefined, subject: $('fSubject').value, date: $('fDate').value, kind: kindBtn ? kindBtn.dataset.k : 'test', title: $('fTitle').value.trim(), topics: $('fTopics').value.trim() };
+  if (!body.subject) { $('formErr').textContent = tx('Pick the subject.'); return; }
+  if (!body.date) { $('formErr').textContent = tx('Pick the test date.'); return; }
+  if (!body.title) { $('formErr').textContent = tx('Say what the test is about.'); return; }
+  $('formErr').textContent = ''; $('formSave').disabled = true; $('formBusy').hidden = false;
+  try {
+    $('formBusy').textContent = tx('Saving…');
+    const r = await api('/tests/save', body);
+    let test = r.test;
+    for (let i = 0; i < S.photos.length; i++) {
+      $('formBusy').textContent = tx('Uploading photo {n} of {t}…', { n: i + 1, t: S.photos.length });
+      test = (await api('/tests/images', { id: r.id, images: [{ media_type: S.photos[i].media_type, data: S.photos[i].data }] })).test;
+    }
+    if (r.changed || S.photos.length || !test.plan) {
+      $('formBusy').textContent = tx('Reading your material and making your study plan…');
+      try { test = (await api('/tests/plan', { id: r.id })).test; } catch (err) { /* the test is saved; the plan can be made later */ }
+    }
+    $('formDlg').close();
+    await load();
+    openDetail(r.id);
+  } catch (err) {
+    $('formErr').textContent = err.message;
+  } finally {
+    $('formSave').disabled = false; $('formBusy').hidden = true;
+  }
+});
+
+// ---------------------------------------------------------------- detail
+async function openDetail(id) {
+  $('det').innerHTML = '<p class="loading">' + esc(tx('Loading…')) + '</p>'; $('detActs').textContent = ''; $('detErr').textContent = '';
+  if (!$('detDlg').open) $('detDlg').showModal();
+  let t;
+  try { t = (await api('/tests/one?id=' + encodeURIComponent(id))).test; } catch (e) { $('det').innerHTML = ''; $('detErr').textContent = e.message; return; }
+  paintDetail(t);
+}
+function paintDetail(t) {
+  const p = t.plan;
+  const upcoming = t.days_left >= 0 && t.status !== 'done';
+  let h = '<span class="lbl">' + esc(subjName(t.subject)) + ' · ' + esc(kindName(t.kind)) + '</span><h2 id="detTitle">' + esc(t.title) + '</h2>'
+    + '<div class="dhead" style="--c:' + colorOf(t.subject) + '"><span class="pill">' + esc(niceDate(t.date)) + '</span>'
+    + (upcoming ? '<span class="pill ' + (t.days_left <= 0 ? 'today' : t.days_left <= 3 ? 'soon' : 'ok') + '">' + esc(leftText(t.days_left)) + '</span><span class="pill" style="--c:#34d399">' + esc(tx('Ready: {p}%', { p: t.readiness })) + '</span>' : (t.result ? '<span class="pill ok">' + esc(tx('Result: {r}', { r: t.result })) + '</span>' : '')) + '</div>';
+  if (t.topics) h += '<div class="sec"><h3>' + esc(tx('What will be on it')) + '</h3><p class="note" style="color:var(--ink);white-space:pre-wrap">' + esc(t.topics) + '</p></div>';
+  if (t.image_list && t.image_list.length) h += '<div class="sec"><h3>' + esc(tx('Your material')) + '</h3><div class="photos" id="detPhotos"></div></div>';
+  if (p) {
+    if (p.material) h += '<div class="sec"><p class="note">' + esc(p.material) + '</p></div>';
+    if (p.plan && p.plan.length) h += '<div class="sec"><h3>' + esc(tx('Your study plan')) + '</h3><ol class="plan">' + p.plan.map(x => '<li class="' + (x.date === t_today() ? 'today' : x.date < t_today() ? 'past' : '') + '"><small>' + esc(niceDate(x.date)) + '</small><span>' + esc(x.task) + '</span><small>' + x.minutes + ' min</small></li>').join('') + '</ol></div>';
+    if (p.key_topics && p.key_topics.length) h += '<div class="sec"><h3>' + esc(tx('Key topics')) + '</h3><div class="chips">' + p.key_topics.map(k => '<span>' + esc(k) + '</span>').join('') + '</div></div>';
+    if (p.vocab && p.vocab.length) h += '<div class="sec"><h3>' + esc(tx('Words to know')) + '</h3><div class="vocab">' + p.vocab.map(v => '<div><b>' + esc(v.term) + '</b> · ' + esc(v.meaning) + '</div>').join('') + '</div></div>';
+    if (p.question_types && p.question_types.length) h += '<div class="sec"><h3>' + esc(tx('Questions to expect')) + '</h3><div class="chips">' + p.question_types.map(k => '<span>' + esc(k) + '</span>').join('') + '</div></div>';
+    if (p.tips && p.tips.length) h += '<div class="sec"><h3>' + esc(tx('Test-day tips')) + '</h3><ul class="note" style="color:var(--ink);margin:0;padding-inline-start:20px">' + p.tips.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul></div>';
+  } else if (upcoming) {
+    h += '<div class="sec"><p class="note">' + esc(tx('No study plan yet.')) + '</p></div>';
+  }
+  const log = t.log || [];
+  h += '<div class="sec"><h3>' + esc(tx('What you did to get ready')) + '</h3>';
+  if (log.length) {
+    h += '<table class="log"><thead><tr><th>' + esc(tx('Day')) + '</th><th>' + esc(tx('Time')) + '</th><th>' + esc(tx('Practice')) + '</th><th>' + esc(tx('What you worked on')) + '</th></tr></thead><tbody>'
+      + log.map(r => '<tr><td>' + esc(niceDate(r.day)) + '</td><td>' + r.minutes + ' min</td><td>' + (r.kind === 'session' ? (r.questions ? r.first_try + '/' + r.questions : '—') : tx('{n} messages', { n: r.messages })) + '</td><td>' + esc(r.kind === 'session' ? (r.topic || r.summary || '') : tx('Chat with Tutr')) + '</td></tr>').join('') + '</tbody></table>';
+  } else h += '<p class="note">' + esc(tx('Nothing yet. Tap Study now to start.')) + '</p>';
+  h += '</div>';
+  $('det').innerHTML = h;
+  if (t.image_list && t.image_list.length) {
+    const box = $('detPhotos');
+    for (const im of t.image_list) {
+      const d = document.createElement('div'); d.className = 'ph';
+      const img = document.createElement('img'); img.alt = tx('Photo {n}', { n: im.n });
+      thumb(t.id, im.n).then(src => { img.src = src; img.onclick = () => showBig(src); }).catch(() => {});
+      d.append(img); box.append(d);
+    }
+  }
+  const acts = $('detActs'); acts.textContent = '';
+  const btn = (label, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.addEventListener('click', fn); acts.append(b); return b; };
+  if (!S.sandbox) {
+    btn(tx('Delete'), 'ghost danger', async () => { if (!confirm(tx('Delete this test?'))) return; try { await api('/tests/delete', { id: t.id }); $('detDlg').close(); load(); } catch (e) { $('detErr').textContent = e.message; } });
+    if (upcoming && !p) btn(tx('Make my plan'), 'ghost', async ev => { ev.target.classList.add('is-loading'); try { paintDetail((await api('/tests/plan', { id: t.id })).test); } catch (e) { $('detErr').textContent = e.message; ev.target.classList.remove('is-loading'); } });
+    if (t.days_left <= 0 && t.status !== 'done') btn(tx('How did it go?'), 'ghost', async () => { const r = prompt(tx('Your grade or how it went (optional):'), ''); if (r === null) return; try { paintDetail((await api('/tests/result', { id: t.id, result: r })).test); load(); } catch (e) { $('detErr').textContent = e.message; } });
+    btn(tx('Edit'), 'ghost', () => { $('detDlg').close(); openForm(t); });
+  }
+  btn(tx('Close'), 'ghost', () => $('detDlg').close());
+  if (upcoming) { const a = document.createElement('a'); a.className = 'cta'; a.href = 'index.html?test=' + encodeURIComponent(t.id); a.textContent = tx('Study now'); a.style.textDecoration = 'none'; acts.append(a); }
+}
+const t_today = () => S.today;
+
+window.addEventListener('papt:langchange', () => paint());
+load();
+})();
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

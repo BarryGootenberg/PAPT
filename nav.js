@@ -25,6 +25,7 @@ html[dir=rtl] .pnav-back .i{display:inline-block;transform:scaleX(-1)}
 .pnav-list a:hover,.pnav-list a:focus-visible{background:color-mix(in srgb,var(--accent,#2f9bff) 20%,transparent);outline:none}
 .pnav-list a[aria-current="page"]{color:var(--accent,#2f9bff)}
 .pnav-list a[aria-current="page"]::after{content:"•";margin-inline-start:auto}
+.pnav-list[hidden]{display:none!important}
 .pnav-list hr{border:0;border-top:1px solid var(--line,#1f4f86);margin:4px 6px}
 .pnav-btn .i img{display:block;width:28px;height:28px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
 .pnav-theme{width:52px;height:52px;padding:0!important;justify-content:center}
@@ -57,7 +58,8 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
       ['encyclopedia.html', '📚', 'nav.go.ency', 'Encyclopedia', 'navbooks'],
       ['encyclopedia.html#dictionary', '📖', 'nav.go.dict', 'Dictionary', 'navdict'],
       ['atlas.html', '🌍', 'nav.go.atlas', 'World Atlas', 'navglobe'],
-      ['hideout.html', '🛋️', 'nav.go.hideout', 'The Hideout', 'sofa'], null,
+      ['hideout.html', '🛋️', 'nav.go.hideout', 'The Hideout', 'sofa'],
+      ['tests.html', '📅', 'nav.go.tests', 'My Tests', 'calendar'], null,
       ['prayers.html', '🙏', 'nav.go.prayers', 'Prayers', 'hands'],
       ['barmitzvah.html', '📜', 'nav.go.barmitzvah', 'Bar Mitzvah', 'navscroll'],
     ];

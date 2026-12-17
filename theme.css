@@ -175,3 +175,4 @@ html[data-theme] .empty-state b{color:var(--ink);font:700 18px/1.2 var(--display
 /* old comic banner ("Boss defeated!") → gradient headline; Hideout "go" buttons follow the theme's primary */
 html[data-theme] .banner{transform:none;padding:0;border:0;box-shadow:none;background:linear-gradient(180deg,var(--ink) 30%,color-mix(in srgb,#b39dff 75%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent;font-family:var(--display);font-weight:800;letter-spacing:-.03em;text-shadow:none}
 html[data-theme] .btn.go{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2)));color:var(--accent-ink);border-color:transparent;box-shadow:0 10px 24px -10px var(--accent),inset 0 1px 0 rgba(255,255,255,.3)}
+html[data-theme] dialog:focus,html[data-theme] dialog:focus-visible{outline:none}
