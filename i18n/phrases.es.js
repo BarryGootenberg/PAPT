@@ -1526,4 +1526,12 @@
  "Design my card": "Diseña mi tarjeta",
  "Learn traditional prayers, translations and how to say them.": "Aprende oraciones tradicionales, sus traducciones y cómo decirlas.",
  "Your parasha and Haftarah": "Tu parashá y tu haftará",
+ "Reader:": "Lector:",
+ "🤖 Computer voice": "🤖 Voz de computadora",
+ "of these verses are chanted by Rabbi Avraham. Tap a gold verse number to hear just that verse. The other verses use the computer voice.": "de estos versículos los canta el rabino Avraham. Toca un número de versículo dorado para oír solo ese versículo. Los demás usan la voz de computadora.",
+ "Rabbi Avraham's recording could not load (sign in, and check the internet). The computer voice reads instead.": "La grabación del rabino Avraham no se pudo cargar (inicia sesión y revisa el internet). La voz de computadora lee en su lugar.",
+ "Blessings for your aliyah": "Bendiciones para tu aliá",
+ "Before the reading": "Antes de la lectura",
+ "After the reading": "Después de la lectura",
+ "The whole lesson": "La lección completa",
 };

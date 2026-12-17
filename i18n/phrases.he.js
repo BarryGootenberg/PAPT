@@ -1530,4 +1530,12 @@
  "Design my card": "עיצוב הכרטיס שלי",
  "Learn traditional prayers, translations and how to say them.": "לומדים תפילות מסורתיות, תרגומים ואיך אומרים אותן.",
  "Your parasha and Haftarah": "הפרשה וההפטרה שלך",
+ "Reader:": "קורא:",
+ "🤖 Computer voice": "🤖 קול ממוחשב",
+ "of these verses are chanted by Rabbi Avraham. Tap a gold verse number to hear just that verse. The other verses use the computer voice.": "מהפסוקים האלה בקריאה של הרב אברהם. לחץ על מספר פסוק זהוב כדי לשמוע רק אותו. שאר הפסוקים בקול ממוחשב.",
+ "Rabbi Avraham's recording could not load (sign in, and check the internet). The computer voice reads instead.": "ההקלטה של הרב אברהם לא נטענה (צריך להתחבר ולבדוק את האינטרנט). הקול הממוחשב קורא במקום.",
+ "Blessings for your aliyah": "הברכות לעלייה לתורה שלך",
+ "Before the reading": "לפני הקריאה",
+ "After the reading": "אחרי הקריאה",
+ "The whole lesson": "כל השיעור",
 };

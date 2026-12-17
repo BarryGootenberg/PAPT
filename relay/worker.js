@@ -19,7 +19,8 @@
 
 import * as P from './progress.js';   // Boss Fight progression rules, shared with the app
 import * as PR from './practice.js';  // Per-question results and the "is the teaching working" check, for the parent
-import * as TTS from './tts.js';      // Natural read-aloud voice (Google Chirp 3: HD), cached in R2, capped below the free tier
+import * as TTS from './tts.js';
+import * as RABBI from './rabbi.js';   // Rabbi Avraham's recordings, from the private data repo (family only)      // Natural read-aloud voice (Google Chirp 3: HD), cached in R2, capped below the free tier
 import * as KB from './knowledge.js';
 import * as K12 from './k12.js';
 import { EVENTS as ATLAS_EVENTS } from './atlas-data.js';
@@ -1981,6 +1982,14 @@ async function routeParent(request, env, path) {
 
 // ---------------------------------------------------------------- natural voice
 // POST /tts { lang: 'en' | 'es' | 'he', text, voice?: 'm' | 'f' (Hebrew only), redo?: true (skip the saved clip, make it again) } -> audio/mpeg. Any other answer means "use the device voice".
+// POST /rabbi { file: 'tzav-6-1-11.mp3' } -> audio/mpeg. Only reached after the family code and sign-in checks.
+async function routeRabbi(request, env, cors) {
+  const body = await readJson(request);
+  const r = await RABBI.audio(env, body && body.file);
+  if (!r.body) return json({ error: 'not_available' }, r.status || 404, cors);
+  return new Response(r.body, { status: 200, headers: { ...cors, 'content-type': 'audio/mpeg', 'cache-control': 'private, no-store' } });
+}
+
 async function routeTts(request, env, cors) {
   const body = await readJson(request);
   const lang = String((body && body.lang) || ''), text = String((body && body.text) || '');
@@ -2018,6 +2027,7 @@ async function dispatch(request, env, path, ip, cors, session) {
   else if (path === '/parent/pins' && (request.method === 'GET' || request.method === 'POST')) { await checkParent(request, env, ip); out = await AU.parentPins(env, request.method, request.method === 'POST' ? (await readJson(request)) || {} : null, env.KV ? PF.active(await PF.load(env)) : []); }
   else if (path === '/profiles' && request.method === 'GET') { const kids = env.KV ? PF.active(await PF.load(env)) : []; out = { profiles: kids.map(PF.publicView), current: env.PROFILE ? env.PROFILE.id : null, hasPin: env.KV ? await AU.pinStatus(env, kids.map(k => k.id)) : {}, signin: AU.required(env), anyPin: AU.anyPinOn(env) }; }
   else if (path === '/tts' && request.method === 'POST') return await routeTts(request, env, cors);
+  else if (path === '/rabbi' && request.method === 'POST') return await routeRabbi(request, env, cors);
   else if (path === '/atlas/image' && request.method === 'GET') {
     const r = await A.image(env, new URL(request.url).searchParams, { callClaude, notifyParent });
     if (r.status !== 200) return new Response(null, { status: r.status, headers: cors });

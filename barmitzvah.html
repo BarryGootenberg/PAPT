@@ -105,6 +105,11 @@ input[type=date]:focus{border-color:var(--accent);outline:none}
 .result .stat{position:relative;border-radius:16px!important;border:1px solid color-mix(in srgb,var(--c,#4aa8ff) 45%,var(--glass-line,var(--line)))!important;background:linear-gradient(180deg,color-mix(in srgb,var(--c,#4aa8ff) 10%,transparent),transparent),var(--glass-bg,var(--panel))!important;padding-inline-start:84px!important;min-height:92px}
 .result .stat .st-ic{position:absolute;inset-inline-start:16px;top:18px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
 .result .stat.hero{padding-inline-start:18px!important}
+.rabbi-chip[aria-pressed="true"]{background:linear-gradient(180deg,color-mix(in srgb,#f5b942 35%,transparent),color-mix(in srgb,#f5b942 12%,transparent))!important;border-color:#f5b942!important}
+.rtext .vs.rb .vn{cursor:pointer;color:#f5b942;text-decoration:underline dotted}
+.rlesson{margin:14px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,#f5b942 45%,var(--line));background:color-mix(in srgb,#f5b942 8%,transparent)}
+.rlesson h3{margin:0 0 8px;font-size:16px}
+.rlesson .ropts{margin:0}
 .reader{border-radius:18px!important;border:1px solid var(--glass-line,var(--line))!important;background:var(--glass,none),var(--glass-bg,var(--panel))!important}
 .rtab{border-radius:10px!important}
 .rtab[aria-selected="true"]{background:linear-gradient(180deg,color-mix(in srgb,#7c5cff 35%,transparent),color-mix(in srgb,#7c5cff 15%,transparent))!important;border-color:#a98bff!important}
@@ -148,11 +153,16 @@ input[type=date]:focus{border-color:var(--accent);outline:none}
     </div>
     <div class="ropts" id="sayBar" hidden>
       <button class="listen" type="button" id="sayAll" data-tx>🔊 Listen</button>
+      <span class="note" id="srcLbl" hidden data-tx>Reader:</span>
+      <button class="chip rabbi-chip" type="button" id="srcRabbi" data-src="rabbi" aria-pressed="true" hidden>🎙 Rabbi Avraham</button>
+      <button class="chip" type="button" id="srcAi" data-src="ai" aria-pressed="false" hidden data-tx>🤖 Computer voice</button>
       <span class="note" data-tx>Voice:</span>
       <button class="chip" type="button" data-who="m" aria-pressed="true" data-tx>👦 Guy</button>
       <button class="chip" type="button" data-who="f" aria-pressed="false" data-tx>👧 Girl</button>
     </div>
     <p class="note" id="sayNote" hidden data-tx>Tap any word to hear just that word. This is a spoken reading in modern Israeli Hebrew, not the chanted trope melody; ask your rabbi for a chanted recording.</p>
+    <p class="note" id="rabbiNote" hidden></p>
+    <div class="rlesson" id="lessons" hidden></div>
     <p class="rref" id="rref"></p>
     <div class="rtext" id="rtext" lang="he"></div>
     <p class="src" data-tx>Hebrew text: Miqra according to the Masorah (CC BY-SA), loaded from Sefaria. It needs the internet the first time; after that each part is saved on this device.</p>
@@ -160,6 +170,7 @@ input[type=date]:focus{border-color:var(--accent);outline:none}
 </div>
 <script src="barmitzvah-data.js"></script>
 <script src="voice.js"></script>
+<script src="rabbi-audio.js"></script>
 <script src="barmitzvah.js"></script>
 <script>
 'use strict';
@@ -167,7 +178,7 @@ const $ = id => document.getElementById(id);
 const KEY = 'papt-barmitzvah-v1';
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-const view = { trope: saved.trope !== false, vowels: saved.vowels !== false, fs: saved.fs || 30, part: saved.part || '' };
+const view = { trope: saved.trope !== false, vowels: saved.vowels !== false, fs: saved.fs || 30, part: saved.part || '', src: saved.src || 'rabbi' };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Dates in the app language (US English, US Spanish, Israeli Hebrew), always on the US/diaspora calendar data.
 const DATE_LOCALE = { en: 'en-US', es: 'es-US', he: 'he-IL' };
@@ -175,7 +186,7 @@ const nice = iso => new Date(iso + 'T12:00:00').toLocaleDateString(DATE_LOCALE[w
 const daysUntil = iso => Math.round((new Date(iso + 'T12:00:00') - new Date(new Date().toDateString() + ' 12:00:00')) / 86400000);
 const hd = h => h.day + ' ' + h.month + ' ' + h.year;
 const hdHe = h => h.day + ' ' + h.monthHe + ' ' + h.year;
-function save() { try { localStorage.setItem(KEY, JSON.stringify({ dob: $('dob').value, sunset: $('sunset').checked, trope: view.trope, vowels: view.vowels, fs: view.fs, part: view.part })); } catch (e) { /* private mode */ } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ dob: $('dob').value, sunset: $('sunset').checked, trope: view.trope, vowels: view.vowels, fs: view.fs, part: view.part, src: view.src })); } catch (e) { /* private mode */ } }
 
 let parts = [];
 function show() {
@@ -255,12 +266,12 @@ async function loadPart() {
     const all = [];
     for (const ref of p.refs) { const vs = await fetchRef(ref); all.push({ ref, vs }); }
     if (mine !== loadSeq) return;
-    verses = all.flatMap(({ vs }) => vs.map(([n, t]) => ({ n, t })));
+    verses = all.flatMap(({ ref, vs }) => vs.map(([n, t]) => ({ n, t, book: ref.replace(/\s*\d.*$/, '') })));
     let vi = 0;
     box.innerHTML = all.map(({ vs }) => vs.map(([n, t]) => {
       const i = vi++, raw = t.split(/\s+/), shown = shape(t).split(/\s+/);
       const words = shown.map((w, k) => `<span class="w" data-v="${i}" data-k="${k}">${esc(w)}</span>`).join(' ');
-      return `<span class="vs" data-v="${i}"><span class="vn">${esc(n)}</span>${raw.length === shown.length ? words : esc(shape(t))}</span> `;
+      return `<span class="vs${rabbiSeg(verses[i]) ? ' rb' : ''}" data-v="${i}"><span class="vn" data-v="${i}">${esc(n)}</span>${raw.length === shown.length ? words : esc(shape(t))}</span> `;
     }).join('')).join('<br><br>');
     paintSay();
   } catch (e) {
@@ -271,42 +282,132 @@ async function loadPart() {
 }
 
 // ---- hearing it: the whole part verse by verse (the verse being read is highlighted), or one tapped word.
-// Spoken in modern Israeli Hebrew by the young guy or woman voice; voice.js drops the trope marks and says God's name
-// "Adonai". Each verse is its own saved clip, so hearing a part again costs nothing.
+// Where Rabbi Avraham recorded a verse, his real chanting plays (rabbi-audio.js has the times; the audio itself comes
+// from the private data repo through the relay, only for a signed-in family member). Everything else is read by the
+// computer voice in modern Israeli Hebrew (voice.js drops the trope marks and says God's name "Adonai").
 const V = window.PAPT_VOICE;
+const RB = window.PAPT_RABBI || { torah: {}, lessons: [] };
 let verses = [], reading = false;
+const rabbiSeg = v => (v && RB.torah[v.book] && RB.torah[v.book][v.n]) || null;
+const partHasRabbi = () => verses.some(v => rabbiSeg(v));
+const useRabbi = () => view.src !== 'ai';
+const rabbiFiles = new Map();
+let rabbiBroken = false;
+function rabbiAudio(file) {
+  if (!rabbiFiles.has(file)) {
+    let app = {};
+    try { app = JSON.parse(localStorage.getItem('papt-app-v1') || '{}') || {}; } catch (e) { /* no storage */ }
+    const p = !app.relay || !app.code ? Promise.reject(new Error('no relay'))
+      : fetch(String(app.relay).replace(/\/+$/, '') + '/rabbi', { method: 'POST', headers: { 'content-type': 'application/json', 'x-family-code': app.code }, body: JSON.stringify({ file }) })
+        .then(r => { if (!r.ok || !/audio/.test(r.headers.get('content-type') || '')) throw new Error('status ' + r.status); return r.blob(); })
+        .then(b => URL.createObjectURL(b));
+    p.catch(() => rabbiFiles.delete(file));
+    rabbiFiles.set(file, p);
+  }
+  return rabbiFiles.get(file);
+}
+const rp = new Audio();
+let rpSeq = 0;
+function stopRabbi() { rpSeq++; try { rp.pause(); } catch (e) { /* fine */ } }
+// Play seconds [from, to] of one of his files, then call onend. If the file can't load, onfail.
+function playRabbi(file, from, to, onend, onfail) {
+  stopRabbi();
+  const mine = rpSeq;
+  rabbiAudio(file).then(url => {
+    if (mine !== rpSeq) return;
+    const go = () => {
+      if (mine !== rpSeq) return;
+      rp.currentTime = from;
+      const pr = rp.play(); if (pr && pr.catch) pr.catch(() => { if (mine === rpSeq && onfail) onfail(); });
+      const tick = () => {
+        if (mine !== rpSeq) return;
+        if (rp.currentTime >= to || rp.ended) { rp.pause(); if (onend) onend(); return; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    if (rp.src !== url) { rp.src = url; rp.addEventListener('loadedmetadata', go, { once: true }); rp.load(); }
+    else go();
+  }).catch(() => { if (mine !== rpSeq) return; rabbiBroken = true; paintSay(); if (onfail) onfail(); });
+}
 function paintSay() {
-  const can = Boolean(V && V.ok && verses.length);
-  $('sayBar').hidden = $('sayNote').hidden = !can;
-  if (!can) return;
+  const rabbi = partHasRabbi();
+  const can = Boolean(verses.length && ((V && V.ok) || rabbi));
+  $('sayBar').hidden = !can;
+  $('sayNote').hidden = !can || (rabbi && useRabbi());
+  for (const id of ['srcLbl', 'srcRabbi', 'srcAi']) $(id).hidden = !rabbi;
+  $('srcRabbi').setAttribute('aria-pressed', String(useRabbi()));
+  $('srcAi').setAttribute('aria-pressed', String(!useRabbi()));
+  for (const b of $('sayBar').querySelectorAll('[data-who]')) b.hidden = rabbi && useRabbi();
+  const n = verses.filter(v => rabbiSeg(v)).length;
+  $('rabbiNote').hidden = !(can && rabbi && useRabbi());
+  $('rabbiNote').textContent = rabbiBroken
+    ? tx("Rabbi Avraham's recording could not load (sign in, and check the internet). The computer voice reads instead.")
+    : '🎙 ' + n + ' ' + tx('of these verses are chanted by Rabbi Avraham. Tap a gold verse number to hear just that verse. The other verses use the computer voice.');
+  if (!can || !V) return;
   const who = V.heVoice ? V.heVoice() : 'm';
   for (const b of $('sayBar').querySelectorAll('[data-who]')) b.setAttribute('aria-pressed', String(b.dataset.who === who));
 }
 function stopSay() {
-  reading = false; if (V) V.stop();
+  reading = false; if (V) V.stop(); stopRabbi();
   $('sayAll').classList.remove('on'); $('sayAll').textContent = tx('🔊 Listen');
-  document.querySelectorAll('.rtext .now, .rtext .say').forEach(x => x.classList.remove('now', 'say'));
+  document.querySelectorAll('.rtext .now, .rtext .say, .rlesson .on').forEach(x => x.classList.remove('now', 'say', 'on'));
+}
+function speakVerse(i, onend) {
+  const seg = useRabbi() && !rabbiBroken ? rabbiSeg(verses[i]) : null;
+  const ai = () => { if (V && V.ok) V.speak(V.liturgy(verses[i].t), { prefer: 'he', phrases: true, onend }); else onend(); };   // phrase by phrase: long verses made the voice loop
+  if (seg) playRabbi(seg[0], seg[1], seg[2], onend, ai); else ai();
 }
 function readFrom(i) {
   document.querySelectorAll('.rtext .vs.now').forEach(x => x.classList.remove('now'));
   if (!reading || i >= verses.length) { stopSay(); return; }
   const el = document.querySelector('.rtext .vs[data-v="' + i + '"]');
   if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-  V.speak(V.liturgy(verses[i].t), { prefer: 'he', phrases: true, onend: () => { if (reading) readFrom(i + 1); } });   // phrase by phrase: long verses made the voice loop
+  speakVerse(i, () => { if (reading) readFrom(i + 1); });
 }
 $('sayAll').addEventListener('click', () => {
   if (reading) { stopSay(); return; }
   stopSay(); reading = true; $('sayAll').classList.add('on'); $('sayAll').textContent = tx('⏹ Stop');
   readFrom(0);
 });
-$('sayBar').addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (!b || !V) return; stopSay(); V.setHeVoice(b.dataset.who); paintSay(); });
+$('sayBar').addEventListener('click', e => {
+  const src = e.target.closest('[data-src]');
+  if (src) { stopSay(); view.src = src.dataset.src; save(); paintSay(); return; }
+  const b = e.target.closest('[data-who]'); if (!b || !V) return; stopSay(); V.setHeVoice(b.dataset.who); paintSay();
+});
 $('rtext').addEventListener('click', e => {
+  const vn = e.target.closest('.vs.rb .vn');
+  if (vn && useRabbi()) {                       // a gold verse number: that one verse in the rabbi's voice
+    stopSay();
+    const i = +vn.dataset.v, el = vn.parentElement;
+    el.classList.add('now');
+    speakVerse(i, () => el.classList.remove('now'));
+    return;
+  }
   const w = e.target.closest('.w'); if (!w || !V || !V.ok) return;
   stopSay();
   const raw = (verses[+w.dataset.v] || { t: '' }).t.split(/\s+/)[+w.dataset.k] || w.textContent;
   w.classList.add('say');
   V.speak(V.liturgy(raw), { prefer: 'he', onend: () => w.classList.remove('say') });
 });
+// His lessons that are not a Torah verse (the aliyah blessings), shown under every part.
+function paintLessons() {
+  const box = $('lessons');
+  box.hidden = !RB.lessons.length;
+  box.innerHTML = RB.lessons.map(l => `<h3>🎙 ${esc(tx(l.title))} · ${esc(RB.reader)}</h3><div class="ropts">` +
+    l.parts.map((p, k) => `<button class="chip" type="button" data-lesson="${esc(l.id)}" data-k="${k}">▶ ${esc(tx(p.label))}</button>`).join('') + '</div>').join('');
+}
+$('lessons').addEventListener('click', e => {
+  const b = e.target.closest('[data-lesson]'); if (!b) return;
+  const on = b.classList.contains('on');
+  stopSay();
+  if (on) return;                                // second tap stops it
+  const l = RB.lessons.find(x => x.id === b.dataset.lesson), p = l && l.parts[+b.dataset.k];
+  if (!p) return;
+  b.classList.add('on');
+  playRabbi(l.file, p.from, p.to, () => b.classList.remove('on'), () => { b.classList.remove('on'); $('rabbiNote').hidden = false; $('rabbiNote').textContent = tx("Rabbi Avraham's recording could not load (sign in, and check the internet). The computer voice reads instead."); });
+});
+paintLessons();
 
 $('rtabs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; stopSay(); view.part = b.dataset.p; save(); paintTabs(); loadPart(); });
 $('optTrope').addEventListener('click', () => { stopSay(); view.trope = !view.trope; save(); paintTabs(); loadPart(); });
