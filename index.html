@@ -430,6 +430,79 @@ html[data-role="guest"] #parentBtn,html[data-role="guest"] #signOutBtn,html[data
 .g-grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;width:100%}
 .g-grades button{padding:12px 6px;font-size:16px;font-weight:700}
 .inv-msg{width:100%;min-height:92px;resize:vertical;font:inherit;font-size:14px}
+/* ---------------------------------------------------------------- Parent Center: side menu + one section at a time */
+body[data-screen="setup"] .wrap{max-width:1440px}
+#s-setup{display:flex;flex-direction:column;gap:12px}
+.pc-top{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.pc-top h2{font-size:28px}
+.pc-top .kid-bar{margin:0;align-items:center}
+.pc-top .kid-bar label{flex:0 1 auto;flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.pc-top .kid-bar select{width:auto;padding:7px 10px;font-size:14px;color:var(--ink)}
+.pc-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start}
+.pc-layout.solo{grid-template-columns:minmax(0,1fr)}
+.pc-nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:2px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.pc-nav button{display:flex;align-items:center;gap:10px;width:100%;min-height:0;padding:9px 10px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:600 14px/1.2 var(--body);text-align:start;cursor:pointer;box-shadow:none}
+.pc-nav button:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--ink)}
+.pc-nav button[aria-current="page"]{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+.pc-nav .ic{width:22px;flex:0 0 22px;text-align:center;font-size:16px}
+.pc-nav .n{margin-inline-start:auto;min-width:20px;padding:1px 7px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:11px;text-align:center}
+.pc-main{min-width:0;display:flex;flex-direction:column}
+.pc-main > .card.pc-off{display:none}
+.pc-main > .card{animation:pcIn .18s ease-out}
+@keyframes pcIn{from{opacity:0;transform:translateY(4px)}}
+.pc-main > .card > p.muted:first-of-type{font-size:13px;line-height:1.45;max-width:96ch}
+@media(max-width:860px){
+  .pc-layout{grid-template-columns:minmax(0,1fr)}
+  .pc-nav{top:0;z-index:5;flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:6px}
+  .pc-nav::-webkit-scrollbar{display:none}
+  .pc-nav button{width:auto;flex:0 0 auto;white-space:nowrap}
+  .pc-nav button[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--accent)}
+}
+@media (prefers-reduced-motion:reduce){.pc-main > .card{animation:none}}
+/* Profile: three columns, chips instead of long text boxes, one Save bar */
+.pf-card{padding:14px}
+.pf-form{display:flex;flex-direction:column;gap:0}
+.pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:1180px){.pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-grid > .pf-col:nth-child(3){grid-column:1 / -1}}
+@media(max-width:700px){.pf-grid{grid-template-columns:minmax(0,1fr)}}
+.pf-col{min-width:0;margin:0;padding:12px 14px 14px;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb,var(--bg) 40%,transparent)}
+.pf-col legend,.pf-sub{padding:0 6px;margin:0;font:700 11.5px/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.pf-sub{padding:4px 0 0}
+.pf-form label{flex:initial;gap:4px;font-size:13px}
+.pf-form input,.pf-form select,.pf-form textarea{padding:8px 10px;font-size:14px;border-width:1px;border-radius:8px}
+.pf-form textarea{min-height:56px}
+.pf-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.pf-pair label{justify-content:flex-end}
+.pf-hint{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
+.pf-form label.check{flex-direction:row;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted)}
+.pf-form label.check input{width:auto;margin-top:2px}
+.pf-field{display:flex;flex-direction:column;gap:6px}
+.pf-lab{font-size:13px;font-weight:500}
+.pf-bar{position:sticky;bottom:0;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 0 2px;background:var(--panel);border-top:1px solid var(--line)}
+.pf-bar .error{flex:1 1 240px;margin:0}
+.pf-bar .cta{font-size:18px;padding:10px 18px}
+.pf-dirty{color:var(--accent2,var(--accent));font-size:13px;font-weight:600}
+.cx-picked{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;padding:7px;border:1px dashed var(--line);border-radius:10px;align-content:flex-start}
+.cx-empty{color:var(--muted);font-size:13px;align-self:center;padding:0 4px}
+.cx-chip{display:inline-flex;align-items:center;gap:6px;min-height:0;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:500 13px/1.2 var(--body);cursor:pointer;box-shadow:none}
+.cx-chip:hover{border-color:var(--accent)}
+.cx-chip.on{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent)}
+.cx-chip .x{opacity:.65;font-size:15px;line-height:1}
+.cx-chip small{color:var(--muted);font-size:11px}
+.cx-tabs,.seg{display:grid;grid-template-columns:repeat(4,auto);gap:3px;padding:3px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cx-tabs button,.seg button{min-height:0;white-space:nowrap;padding:7px 6px;border:0;border-radius:7px;background:transparent;color:var(--muted);font:600 12.5px/1.15 var(--body);cursor:pointer;box-shadow:none}
+.cx-tabs button.on,.seg button[aria-checked="true"]{background:var(--accent);color:var(--accent-ink)}
+.cx-tabs b{font-weight:700;opacity:.8}
+.cx-sugs{display:flex;flex-wrap:wrap;gap:6px}
+.cx-add{display:flex;gap:6px}
+.cx-add input{flex:1 1 auto;min-width:0}
+.cx-add button{flex:0 0 auto;min-height:0;padding:6px 12px}
+.chipbox{display:flex;flex-direction:column;gap:8px}
+.chipbox.mini .cx-chip{padding:4px 9px;font-size:12.5px}
+.chipbox.mini .cx-plus{border-style:dashed;color:var(--muted)}
+.chipbox.mini .cx-in{width:150px;padding:4px 9px;border-radius:999px;font-size:12.5px}
+.cx-full{color:var(--bad);font-size:12px}
 .parent-chip{display:none}
 html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
 /* Parent Center: children's sign-ins and sessions */
@@ -669,62 +742,80 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
 
 <!-- 2. Parent setup -->
 <section id="s-setup" hidden>
-  <div class="card">
+  <header class="pc-top">
     <h2 id="setupTitle" tabindex="-1" data-tx>Parent setup</h2>
     <div class="kid-bar" id="p-kidBar" hidden>
       <label id="p-kidPickBox"><span data-tx>Setting up</span> <select id="p-kidPick" aria-label="Which child" data-tx-attr="aria-label"></select></label>
       <label class="kb-grade"><span data-tx>Grade</span> <select id="p-grade"></select></label>
       <span class="badge" id="p-kidNew" hidden data-tx>Not set up yet</span>
     </div>
-    <p class="muted" id="p-gradeNote" role="status" hidden></p>
+  </header>
+  <p class="muted" id="p-gradeNote" role="status" hidden></p>
+  <div class="pc-layout">
+  <nav class="pc-nav" id="pcNav" aria-label="Parent Center"></nav>
+  <div class="pc-main">
+  <div class="card pf-card" id="profileCard" data-pc="profile" data-pc-icon="👤" data-pc-label="Profile">
     <p class="kid-intro" id="p-kidIntro" hidden data-tx>Tell your tutor about you so it can teach you your way. You can change this anytime on My Profile.</p>
-    <p class="muted" data-tx>This tells the tutor who it is teaching. Use a nickname only. No full name, school name, address or birthday.</p>
-    <form id="setupForm" class="card" style="padding:0;border:0">
-      <div class="grid2">
-        <label><span data-tx>Nickname</span> <input id="p-nickname" maxlength="30" required></label>
-        <label><span data-tx>Tutor's name (they can change it)</span> <input id="p-tutorName" maxlength="30" value="Genie" required></label>
-        <label><span data-tx>Math class</span>
-          <select id="p-math"><option data-tx value="Grade 7 Math">Grade 7 Math</option><option data-tx value="Grade 7 Math Advanced">Grade 7 Math Advanced</option><option data-tx value="Grade 7 Accelerated">Grade 7 Accelerated</option><option data-tx value="Algebra 1 Honors (GEM)">Algebra 1 Honors (GEM)</option><option data-tx value="Not sure">Not sure</option></select>
-        </label>
-        <label><span data-tx>Science class</span>
-          <select id="p-science"><option data-tx value="Comprehensive Science 2">Comprehensive Science 2</option><option data-tx value="Comprehensive Science 2 Advanced">Comprehensive Science 2 Advanced</option><option data-tx value="Life Science">Life Science</option><option data-tx value="Life Science Advanced">Life Science Advanced</option><option data-tx value="Other or not sure">Other or not sure</option></select>
-        </label>
-        <label><span data-tx>Language arts class</span>
-          <select id="p-ela"><option data-tx value="Language Arts 2">Language Arts 2</option><option data-tx value="Language Arts 2 Advanced">Language Arts 2 Advanced</option><option data-tx value="Other or not sure">Other or not sure</option></select>
-        </label>
-        <label><span data-tx>Social studies class</span>
-          <select id="p-civics"><option data-tx value="Civics">Civics</option><option data-tx value="Civics Advanced">Civics Advanced</option><option data-tx value="Other or not sure">Other or not sure</option></select>
-        </label>
+    <form id="setupForm" class="pf-form" autocomplete="off">
+      <div class="pf-grid">
+        <fieldset class="pf-col">
+          <legend data-tx>Basics</legend>
+          <div class="pf-pair">
+            <label><span data-tx>Nickname</span> <input id="p-nickname" maxlength="30" required></label>
+            <label><span data-tx>Tutor's name</span> <input id="p-tutorName" maxlength="30" value="Genie" required></label>
+          </div>
+          <p class="pf-hint" data-tx>This tells the tutor who it is teaching. Use a nickname only. No full name, school name, address or birthday.</p>
+          <h3 class="pf-sub" data-tx>Classes</h3>
+          <div class="pf-pair">
+            <label><span data-tx>Math</span>
+              <select id="p-math"><option data-tx value="Grade 7 Math">Grade 7 Math</option><option data-tx value="Grade 7 Math Advanced">Grade 7 Math Advanced</option><option data-tx value="Grade 7 Accelerated">Grade 7 Accelerated</option><option data-tx value="Algebra 1 Honors (GEM)">Algebra 1 Honors (GEM)</option><option data-tx value="Not sure">Not sure</option></select>
+            </label>
+            <label><span data-tx>Science</span>
+              <select id="p-science"><option data-tx value="Comprehensive Science 2">Comprehensive Science 2</option><option data-tx value="Comprehensive Science 2 Advanced">Comprehensive Science 2 Advanced</option><option data-tx value="Life Science">Life Science</option><option data-tx value="Life Science Advanced">Life Science Advanced</option><option data-tx value="Other or not sure">Other or not sure</option></select>
+            </label>
+            <label><span data-tx>Language arts</span>
+              <select id="p-ela"><option data-tx value="Language Arts 2">Language Arts 2</option><option data-tx value="Language Arts 2 Advanced">Language Arts 2 Advanced</option><option data-tx value="Other or not sure">Other or not sure</option></select>
+            </label>
+            <label><span data-tx>Social studies</span>
+              <select id="p-civics"><option data-tx value="Civics">Civics</option><option data-tx value="Civics Advanced">Civics Advanced</option><option data-tx value="Other or not sure">Other or not sure</option></select>
+            </label>
+          </div>
+          <label><span data-tx>Electives</span> <input id="p-electives" maxlength="120" placeholder="PE, Spanish" data-tx-attr="placeholder"></label>
+          <label class="check"><input type="checkbox" id="p-testArmor"> <span data-tx>Their teacher takes points off on tests for using a different method</span></label>
+          <label id="p-notesBox"><span data-tx>Coach notes for the tutor</span> <textarea id="p-notes" maxlength="600" rows="2" placeholder="Lead with a win. Push harder on fractions." data-tx-attr="placeholder"></textarea></label>
+          <div class="pf-pair" id="pinFields">
+            <label><span data-tx>Parent PIN (optional, 4 digits)</span> <input id="pin1" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="new-password"></label>
+            <label><span data-tx>PIN again</span> <input id="pin2" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="new-password"></label>
+          </div>
+          <p class="pf-hint" id="pinHelp" data-tx>The PIN opens this parent screen later. It is saved on this device only.</p>
+        </fieldset>
+        <fieldset class="pf-col">
+          <legend data-tx>Favorite games, shows, sports, hobbies</legend>
+          <div class="chipbox" id="cx-interests" data-for="p-interests"></div>
+          <textarea id="p-interests" maxlength="500" rows="2" hidden aria-hidden="true" tabindex="-1"></textarea>
+          <div class="kid-said" id="p-kidSaid" hidden></div>
+        </fieldset>
+        <fieldset class="pf-col">
+          <legend data-tx>How they learn</legend>
+          <div class="pf-field"><span class="pf-lab" data-tx>Likes to work</span>
+            <div class="seg" id="seg-works" role="radiogroup" aria-label="Likes to work" data-tx-attr="aria-label"></div>
+            <select id="p-works" hidden><option data-tx value="Both in his head and on paper">Both in his head and on paper</option><option data-tx value="Mostly in his head">Mostly in his head</option><option data-tx value="Mostly on paper">Mostly on paper</option></select>
+          </div>
+          <div class="pf-field"><span class="pf-lab" data-tx>What bores them</span><div class="chipbox mini" id="cx-bores" data-for="p-bores"></div><input id="p-bores" maxlength="200" hidden></div>
+          <div class="pf-field"><span class="pf-lab" data-tx>What frustrates them or makes them shut down</span><div class="chipbox mini" id="cx-frustrates" data-for="p-frustrates"></div><input id="p-frustrates" maxlength="200" hidden></div>
+          <div class="pf-field"><span class="pf-lab" data-tx>What gets them aggravated or annoyed</span><div class="chipbox mini" id="cx-annoys" data-for="p-annoys"></div><input id="p-annoys" maxlength="300" hidden></div>
+          <div class="pf-field"><span class="pf-lab" data-tx>Keep out of examples</span><div class="chipbox mini" id="cx-dislikes" data-for="p-dislikes"></div><input id="p-dislikes" maxlength="300" hidden></div>
+        </fieldset>
       </div>
-      <label><span data-tx>Electives</span> <input id="p-electives" maxlength="120" placeholder="PE, Spanish" data-tx-attr="placeholder"></label>
-      <label><span data-tx>Favorite games, shows, sports, hobbies</span> <textarea id="p-interests" maxlength="500" rows="2"></textarea></label>
-      <div class="grid2">
-        <label><span data-tx>Likes to work</span>
-          <select id="p-works"><option data-tx value="Both in his head and on paper">Both in his head and on paper</option><option data-tx value="Mostly in his head">Mostly in his head</option><option data-tx value="Mostly on paper">Mostly on paper</option></select>
-        </label>
-        <label><span data-tx>What bores them</span> <input id="p-bores" maxlength="200"></label>
-      </div>
-      <label><span data-tx>What frustrates them or makes them shut down</span> <input id="p-frustrates" maxlength="200"></label>
-      <div class="grid2">
-        <label><span data-tx>Things they don't like (topics, games, foods to keep out of examples)</span> <input id="p-dislikes" maxlength="300"></label>
-        <label><span data-tx>What gets them aggravated or annoyed</span> <input id="p-annoys" maxlength="300" placeholder="Long explanations, being rushed" data-tx-attr="placeholder"></label>
-      </div>
-      <div class="kid-said" id="p-kidSaid" hidden></div>
-      <label id="p-notesBox"><span data-tx>Coach notes for the tutor</span> <textarea id="p-notes" maxlength="600" rows="3" placeholder="Lead with a win. Push harder on fractions." data-tx-attr="placeholder"></textarea></label>
-      <label class="check"><input type="checkbox" id="p-testArmor"> <span data-tx>Their teacher takes points off on tests for using a different method</span></label>
-      <div class="grid2" id="pinFields">
-        <label><span data-tx>Parent PIN (optional, 4 digits)</span> <input id="pin1" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="new-password"></label>
-        <label><span data-tx>PIN again</span> <input id="pin2" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="new-password"></label>
-      </div>
-      <p class="muted" id="pinHelp" data-tx>The PIN opens this parent screen later. It is saved on this device only.</p>
-      <p class="error" id="setupError" role="alert"></p>
-      <div class="row">
-        <button class="cta" type="submit" id="setupBtn" data-tx>Save and unlock the tutor</button>
+      <div class="pf-bar">
+        <p class="error" id="setupError" role="alert"></p>
+        <span class="pf-dirty" id="pf-dirty" hidden data-tx>Unsaved changes</span>
         <button class="ghost" type="button" id="setupCancel" hidden data-tx>Back to the tutor</button>
+        <button class="cta" type="submit" id="setupBtn" data-tx>Save and unlock the tutor</button>
       </div>
     </form>
   </div>
-  <div class="card" id="gradesCard" hidden>
+  <div class="card" id="gradesCard" hidden data-pc="grades" data-pc-icon="📚" data-pc-label="School grades">
     <h2 data-tx>School grades</h2>
     <p class="muted" data-tx>Add screenshots or photos of the gradebook for one class. The tutor reads them once and builds a plan: weak spots, work not turned in, what is coming up, and work habits. The pictures are not saved. The plan is saved with your private results. The student sees quests, never grades.</p>
     <div class="row">
@@ -743,13 +834,13 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <input type="file" id="g-importFile" accept=".json,application/json" hidden>
     </div>
   </div>
-  <div class="card" id="activityCard" hidden>
+  <div class="card" id="activityCard" hidden data-pc="activity" data-pc-icon="📊" data-pc-label="Activity">
     <h2>Children's activity</h2>
     <p class="muted">When each child last signed in and was last active, and how long each session lasted. A session ends after 15 minutes with nothing done, or at Sign out, and its report card lands in your inbox below. Using Tutr yourself as a parent never counts here.</p>
     <div id="act-list" style="display:flex;flex-direction:column;gap:12px"></div>
     <p class="error" id="act-error" role="alert"></p>
   </div>
-  <div class="card" id="hideoutCard" hidden>
+  <div class="card" id="hideoutCard" hidden data-pc="hideout" data-pc-icon="🏝️" data-pc-label="Hideout">
     <h2>The Hideout (life skills)</h2>
     <p class="muted">Real-life skills, open any time. No XP, no Power, no Health: it's just for fun and real life. Tutr counts Hideout minutes next to schoolwork minutes, so you can see if it's taking over; the 2nd day in a week with more Hideout than schoolwork sends you a note. When a child taps "I did it" on a real-world quest, it waits here for your ✅.</p>
     <div id="ho-pending" class="ho-pending"></div>
@@ -765,7 +856,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
     </form>
     <p class="error" id="ho-error" role="alert"></p>
   </div>
-  <div class="card" id="reportCard" hidden>
+  <div class="card" id="reportCard" hidden data-pc="inbox" data-pc-icon="📬" data-pc-label="Inbox &amp; reports">
     <h2><span data-tx>Parent inbox and weekly report</span> <span class="badge" id="r-badge" hidden></span></h2>
     <p class="muted" data-tx>Your inbox collects a daily Progress card (right and wrong answers, how he is improving, and whether the teaching is working), safety flags, problems with the tutor, skills he masters and streaks. Opened messages move to the Archive, and nothing is ever deleted. The weekly report (wins, what is still training, dinner-table questions) is made every Sunday evening from his saved progress, never from chat transcripts. Both are locked with the parent password you set in the relay. It is not saved on this device: you type it each time.</p>
     <form class="row" id="r-form" autocomplete="off">
@@ -775,8 +866,21 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <select id="r-weeks" hidden aria-label="Choose a week" data-tx-attr="aria-label"></select>
     </form>
     <p class="error" id="r-error" role="alert"></p>
+    <div id="r-inboxBox" hidden>
+      <div class="row" style="justify-content:space-between">
+        <div class="tabs" role="tablist" aria-label="Parent messages" data-tx-attr="aria-label"><button class="tab on" type="button" id="r-tabIn" role="tab" aria-selected="true"><span data-tx>Inbox</span> <span id="r-inCount"></span></button><button class="tab" type="button" id="r-tabAr" role="tab" aria-selected="false" data-tx>Archive</button></div>
+        <button class="ghost sm" type="button" id="r-markRead" data-tx>Archive all</button>
+      </div>
+      <div class="row" id="r-arTools" hidden><select id="r-arMonth" aria-label="Archive month" data-tx-attr="aria-label"></select><input id="r-arFind" type="search" placeholder="Search this month" aria-label="Search the archive" data-tx-attr="placeholder|aria-label"></div>
+      <p class="muted" id="r-inNote" style="margin:6px 0 0;font-size:13px" data-tx>Tap a message to read it. Once opened, it moves to the Archive. Nothing is ever deleted.</p>
+      <div id="r-inbox" class="inbox"></div>
+    </div>
+    <div id="r-body" class="report" hidden></div>
+    <details id="r-sessionsBox" hidden><summary data-tx>Recent session notes</summary><div id="r-sessions"></div></details>
+  </div>
+  <div class="card" id="kidsCard" data-pc="kids" data-pc-icon="👨‍👩‍👧" data-pc-label="Children" data-pc-need="reportCard r-kids">
     <div class="kids-panel" id="r-kids" hidden>
-      <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0" data-tx>Children</h3>
+      <div class="row" style="justify-content:space-between;align-items:center"><h2 data-tx>Children</h2>
         <label><span data-tx>Showing</span> <select id="r-kidPick" aria-label="Which child the inbox, report and settings below are for" data-tx-attr="aria-label"></select></label></div>
       <div class="row" id="r-gradeBox">
         <label><span data-tx>Grade</span>
@@ -815,7 +919,9 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <div class="row"><button class="ghost" type="button" id="r-archiveKid" data-tx>Archive this child</button><span class="muted" style="font-size:13px" data-tx>Archiving hides a child from the picker. Nothing is deleted, and you can bring them back.</span></div>
       <div id="r-archived"></div>
     </div>
-    <details id="r-auditBox" hidden>
+  </div>
+  <div class="card" id="auditCard" data-pc="rematch" data-pc-icon="⚔️" data-pc-label="Skill Rematch" data-pc-need="reportCard r-auditBox">
+    <details id="r-auditBox" hidden open>
       <summary data-tx>Skill Rematch check: latest twins and mistake tags</summary>
       <p class="muted" style="font-size:13px" data-tx>👍 or 👎 each twin (same skill, same level, new numbers?) and each tag. Only you can see this.</p>
       <div id="r-audit"></div>
@@ -823,19 +929,8 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <div id="r-msettings" class="grid2"></div>
       <button class="ghost" type="button" id="r-msave" data-tx>Save settings</button> <span class="muted" id="r-mmsg"></span>
     </details>
-    <div id="r-inboxBox" hidden>
-      <div class="row" style="justify-content:space-between">
-        <div class="tabs" role="tablist" aria-label="Parent messages" data-tx-attr="aria-label"><button class="tab on" type="button" id="r-tabIn" role="tab" aria-selected="true"><span data-tx>Inbox</span> <span id="r-inCount"></span></button><button class="tab" type="button" id="r-tabAr" role="tab" aria-selected="false" data-tx>Archive</button></div>
-        <button class="ghost sm" type="button" id="r-markRead" data-tx>Archive all</button>
-      </div>
-      <div class="row" id="r-arTools" hidden><select id="r-arMonth" aria-label="Archive month" data-tx-attr="aria-label"></select><input id="r-arFind" type="search" placeholder="Search this month" aria-label="Search the archive" data-tx-attr="placeholder|aria-label"></div>
-      <p class="muted" id="r-inNote" style="margin:6px 0 0;font-size:13px" data-tx>Tap a message to read it. Once opened, it moves to the Archive. Nothing is ever deleted.</p>
-      <div id="r-inbox" class="inbox"></div>
-    </div>
-    <div id="r-body" class="report" hidden></div>
-    <details id="r-sessionsBox" hidden><summary data-tx>Recent session notes</summary><div id="r-sessions"></div></details>
   </div>
-  <div class="card" id="voiceCard" hidden>
+  <div class="card" id="voiceCard" hidden data-pc="voice" data-pc-icon="🔊" data-pc-label="Voice">
     <h2 data-tx>Voice check</h2>
     <p class="muted" data-tx>"Play hint" in the Boss Fight and "Listen" in the Encyclopedia read out loud with a natural, human-sounding voice from the relay (free: it stops itself before Google's free monthly allowance and never charges). If the device is offline or the month's allowance is used up, this device's own voice reads instead. Below, pick the most natural backup voice for each language. Hebrew (the Hebrew class, prayers and the parasha) is read by a young Israeli voice: pick a guy or a woman. This is saved on this device only.</p>
     <div id="vc-rows"></div>
@@ -843,13 +938,13 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
     <div class="row"><span style="min-width:9em" data-tx>Reading speed:</span> <select id="vc-rate" aria-label="Reading speed" data-tx-attr="aria-label"><option value="0.8" data-tx>Slower</option><option value="0.95" data-tx>Normal</option><option value="1.1" data-tx>Faster</option></select></div>
     <p class="muted" id="vc-tip"></p>
   </div>
-  <div class="card" id="pinsCard" hidden>
+  <div class="card" id="pinsCard" hidden data-pc="pins" data-pc-icon="🔑" data-pc-label="Sign-in PINs">
     <h2 data-tx>Student sign-in PINs</h2>
     <p class="muted" data-tx>Each child signs in with their own 4-digit PIN and a hint they wrote. If one forgets, look it up here, or reset it so they make a new one next time (that signs them out on every device).</p>
     <div class="pins-list" id="pinsList"></div>
     <p class="error" id="pinsError" role="alert"></p>
   </div>
-  <div class="card" id="invitesCard" hidden>
+  <div class="card" id="invitesCard" hidden data-pc="invites" data-pc-icon="🎟️" data-pc-label="Guest passes">
     <h2>Invites &amp; guest passes</h2>
     <p class="muted">Make a one-time link for someone to try Tutr. The clock starts when they first open it, it works on one device only, and it locks by itself when time or the call cap runs out, or when they sign out (the link can't sign them back in). They pick their own grade. Guests never see your kids' progress, and nothing they do is saved to it.</p>
     <form class="inv-form" id="inv-form" autocomplete="off">
@@ -881,7 +976,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
     </table>
     <p class="muted" id="inv-empty" hidden style="margin:0">No passes yet.</p>
   </div>
-  <div class="card" id="parentExtras" hidden>
+  <div class="card" id="parentExtras" hidden data-pc="device" data-pc-icon="💻" data-pc-label="This device">
     <h2 data-tx>This device</h2>
     <p class="muted" id="statusLine"></p>
     <p class="muted" data-tx>The family code and relay address are saved on this device. To open the tutor with one tap, add it as a shortcut: use the button below, or in the browser menu choose "Install Tutr" (computer), "Add to Home screen" (Android), or Share, then "Add to Home Screen" (iPhone and iPad).</p>
@@ -889,6 +984,8 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <button class="cta" type="button" id="installBtn" hidden data-tx>Add Tutr to this device</button>
       <button class="ghost" type="button" id="disconnect" data-tx>Disconnect this device</button>
     </div>
+  </div>
+  </div>
   </div>
 </section>
 
@@ -1512,7 +1609,9 @@ function openSetup(first) {
   paintPlans();
   $('statusLine').textContent = tx('Saving results to your private data repo: {data}. Daily message limit and wrong-code lockout: {limits}. Model: {model}.', { data: server.data ? tx('on') : tx('off (results stay on this device)'), limits: server.limits ? tx('on') : tx('off'), model: server.model || tx('unknown') });
   $('setupError').textContent = '';
+  paintProfileControls();
   show('setup', 'setupTitle');
+  queuePcNav();
 }
 
 $('setupForm').addEventListener('submit', async e => {
@@ -1536,6 +1635,7 @@ $('setupForm').addEventListener('submit', async e => {
     }
     if (a && PAPT_SESSION.role !== 'student') store.pinHash = await sha256(a);
     save();
+    $('pf-dirty').hidden = true;
     openHome();
   } catch (err) {
     $('setupError').textContent = err.message;
@@ -1545,6 +1645,185 @@ $('setupForm').addEventListener('submit', async e => {
 });
 
 $('setupCancel').addEventListener('click', openHome);
+
+// ---------------------------------------------------------------- Parent Center: side menu, one section at a time
+// Each section is a card with data-pc. The menu lists the ones that are showing (a card's own hidden flag, plus any
+// data-pc-need ids). Picking one hides the rest with a class, so the code that shows and hides cards is unchanged.
+const PC_ORDER = ['profile', 'activity', 'inbox', 'kids', 'grades', 'hideout', 'rematch', 'pins', 'invites', 'voice', 'device'];
+let pcActive = 'profile', pcQueued = false;
+function pcCards() { return [...document.querySelectorAll('#s-setup .pc-main > [data-pc]')]; }
+function pcShows(c) { return !c.hidden && (c.dataset.pcNeed || '').split(/\s+/).filter(Boolean).every(id => $(id) && !$(id).hidden); }
+function paintPcNav() {
+  pcQueued = false;
+  const cards = pcCards();
+  const vis = PC_ORDER.map(k => cards.find(c => c.dataset.pc === k)).filter(c => c && pcShows(c));
+  if (!vis.some(c => c.dataset.pc === pcActive)) pcActive = vis.length ? vis[0].dataset.pc : 'profile';
+  const nav = $('pcNav'); nav.textContent = '';
+  for (const c of vis) {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.pc = c.dataset.pc;
+    if (c.dataset.pc === pcActive) b.setAttribute('aria-current', 'page');
+    const ic = document.createElement('span'); ic.className = 'ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = c.dataset.pcIcon || '•';
+    const t = document.createElement('span'); t.textContent = tx(c.dataset.pcLabel || c.dataset.pc);
+    b.append(ic, t);
+    const badge = c.dataset.pc === 'inbox' && !$('r-badge').hidden ? $('r-badge').textContent.trim() : '';
+    if (badge) { const n = document.createElement('span'); n.className = 'n'; n.textContent = badge; b.append(n); }
+    nav.append(b);
+  }
+  for (const c of cards) c.classList.toggle('pc-off', c.dataset.pc !== pcActive);
+  const solo = vis.length < 2;
+  nav.hidden = solo;
+  document.querySelector('#s-setup .pc-layout').classList.toggle('solo', solo);
+}
+function queuePcNav() { if (!pcQueued) { pcQueued = true; requestAnimationFrame(paintPcNav); } }
+function pcGo(key) {
+  pcActive = key; paintPcNav();
+  const top = document.querySelector('#s-setup .pc-layout').getBoundingClientRect().top + window.scrollY - 8;
+  if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+}
+$('pcNav').addEventListener('click', e => { const b = e.target.closest('button[data-pc]'); if (b) pcGo(b.dataset.pc); });
+new MutationObserver(queuePcNav).observe($('s-setup'), { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+new MutationObserver(queuePcNav).observe($('r-badge'), { subtree: true, childList: true, characterData: true });
+
+// ---------------------------------------------------------------- Profile chips: tap to pick, type your own
+// The hidden text fields stay the saved format (plain text the tutor reads), so nothing else changes.
+const CX_GROUPS = [
+  ['Games', '🎮', ['Minecraft', 'Roblox', 'Fortnite', 'Pokémon', 'Mario', 'Zelda', 'Rocket League', 'EA FC / FIFA', 'NBA 2K', 'Chess', 'Board games', 'Trading cards']],
+  ['Shows', '📺', ['Anime', 'Dragon Ball', 'One Piece', 'Naruto', 'Marvel', 'Star Wars', 'Cartoons', 'YouTube creators', 'Nature shows', 'Cooking shows', 'Science shows', 'Comedy']],
+  ['Sports', '⚽', ['Soccer', 'Basketball', 'Football', 'Baseball', 'Hockey', 'Tennis', 'Swimming', 'Martial arts', 'UFC / MMA', 'Skateboarding', 'Track', 'Golf']],
+  ['Hobbies', '🎨', ['Drawing', 'Lego', 'Building things', 'Coding', '3D printing', 'Music', 'Cooking', 'Reading', 'Collecting', 'Science experiments', 'Fishing', 'Bikes']],
+];
+const CX_MINI = {
+  'p-bores': ['Long explanations', 'Worksheets', 'Repeating easy stuff', 'Long reading', 'Memorizing', 'Slow videos'],
+  'p-frustrates': ['Being rushed', 'Too many steps at once', 'Not knowing why', 'Being told it\'s easy', 'Long word problems', 'Getting it wrong twice'],
+  'p-annoys': ['Long explanations', 'Being rushed', 'The same hint again', 'Baby talk', 'Too many questions', 'Lectures'],
+  'p-dislikes': ['Spiders', 'Snakes', 'Blood or injuries', 'Scary stories', 'Clowns', 'Horror'],
+};
+const cx = {};                       // field id -> state
+const cxNorm = t => String(t || '').trim().toLowerCase();
+const cxSplit = v => String(v || '').split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+function cxFire(id) { const el = $(id); el.dispatchEvent(new Event('input', { bubbles: true })); }
+function cxChip(label, on, extra) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'cx-chip' + (on ? ' on' : '');
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  b.append(document.createTextNode(label));
+  if (extra) { const x = document.createElement('span'); x.className = extra === '×' ? 'x' : ''; x.textContent = extra; x.setAttribute('aria-hidden', 'true'); b.append(x); }
+  return b;
+}
+// --- interests: tabs by kind, picked strip on top
+function cxInterestsLoad() {
+  const v = $('p-interests').value, picks = [];
+  const known = t => { for (const [g, , list] of CX_GROUPS) if (list.some(x => cxNorm(x) === cxNorm(t))) return g; return 'Other'; };
+  for (const part of String(v).split(/[;\n]+/)) {
+    const m = part.match(/^\s*(Games|Shows|Sports|Hobbies|Other)\s*:\s*(.*)$/i);
+    if (m) { const g = CX_GROUPS.find(x => cxNorm(x[0]) === cxNorm(m[1])); for (const t of cxSplit(m[2])) picks.push({ g: g ? g[0] : 'Other', t }); }
+    else for (const t of cxSplit(part)) picks.push({ g: known(t), t });
+  }
+  cx['p-interests'] = { picks: picks.filter((p, i) => picks.findIndex(q => cxNorm(q.t) === cxNorm(p.t)) === i), tab: (cx['p-interests'] && cx['p-interests'].tab) || 'Games', full: false };
+  cxInterestsPaint();
+}
+function cxInterestsText(picks) {
+  return CX_GROUPS.map(g => g[0]).concat(['Other']).map(g => [g, picks.filter(p => p.g === g).map(p => p.t)]).filter(([, l]) => l.length).map(([g, l]) => g + ': ' + l.join(', ')).join('; ');
+}
+function cxInterestsSet(picks) {
+  const st = cx['p-interests'], text = cxInterestsText(picks);
+  if (text.length > 500) { st.full = true; cxInterestsPaint(); return false; }
+  st.picks = picks; st.full = false; $('p-interests').value = text; cxFire('p-interests'); cxInterestsPaint(); return true;
+}
+function cxInterestsPaint() {
+  const st = cx['p-interests'], box = $('cx-interests'); box.textContent = '';
+  const picked = document.createElement('div'); picked.className = 'cx-picked';
+  if (!st.picks.length) { const e = document.createElement('span'); e.className = 'cx-empty'; e.textContent = tx('Nothing picked yet. Tap below, or type your own.'); picked.append(e); }
+  for (const p of st.picks) { const b = cxChip(p.t, true, '×'); b.title = tx('Remove'); b.onclick = () => cxInterestsSet(st.picks.filter(q => q !== p)); picked.append(b); }
+  const tabs = document.createElement('div'); tabs.className = 'cx-tabs'; tabs.setAttribute('role', 'tablist');
+  for (const [g, ic] of CX_GROUPS) {
+    const n = st.picks.filter(p => p.g === g).length;
+    const b = document.createElement('button'); b.type = 'button'; b.className = st.tab === g ? 'on' : ''; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', st.tab === g ? 'true' : 'false');
+    b.textContent = ic + ' ' + tx(g); if (n) { const c = document.createElement('b'); c.textContent = ' ' + n; b.append(c); }
+    b.onclick = () => { st.tab = g; cxInterestsPaint(); };
+    tabs.append(b);
+  }
+  const sugs = document.createElement('div'); sugs.className = 'cx-sugs';
+  const grp = CX_GROUPS.find(x => x[0] === st.tab);
+  const extra = st.picks.filter(p => p.g === st.tab && !grp[2].some(x => cxNorm(x) === cxNorm(p.t))).map(p => p.t);
+  for (const t of grp[2].concat(extra)) {
+    const on = st.picks.some(p => cxNorm(p.t) === cxNorm(t));
+    const b = cxChip(t, on, on ? '✓' : '+');
+    b.onclick = () => cxInterestsSet(on ? st.picks.filter(p => cxNorm(p.t) !== cxNorm(t)) : st.picks.concat([{ g: st.tab, t }]));
+    sugs.append(b);
+  }
+  const add = document.createElement('div'); add.className = 'cx-add';
+  const inp = document.createElement('input'); inp.maxLength = 40; inp.placeholder = tx('Add your own and press Enter'); inp.setAttribute('aria-label', tx('Add your own'));
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ghost sm'; btn.textContent = tx('Add');
+  const go = () => {
+    const t = inp.value.trim().replace(/[;:,\n]+/g, ' ').slice(0, 40); if (!t) return;
+    if (st.picks.some(p => cxNorm(p.t) === cxNorm(t))) { inp.value = ''; return; }
+    if (cxInterestsSet(st.picks.concat([{ g: st.tab, t }]))) setTimeout(() => { const i = $('cx-interests').querySelector('.cx-add input'); if (i) i.focus(); }, 0);
+  };
+  inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+  btn.onclick = go;
+  add.append(inp, btn);
+  box.append(picked, tabs, sugs, add);
+  if (st.full) { const f = document.createElement('span'); f.className = 'cx-full'; f.textContent = tx('That\'s the most this list can hold. Remove one to add another.'); box.append(f); }
+}
+// --- the small lists (bores, frustrates, annoys, keep out of examples)
+function cxMiniLoad(id) { cx[id] = { picks: cxSplit($(id).value).filter((t, i, a) => a.findIndex(x => cxNorm(x) === cxNorm(t)) === i), adding: false, full: false }; cxMiniPaint(id); }
+function cxMiniSet(id, picks) {
+  const st = cx[id], text = picks.join(', ');
+  if (text.length > Number($(id).maxLength || 200)) { st.full = true; cxMiniPaint(id); return false; }
+  st.picks = picks; st.full = false; $(id).value = text; cxFire(id); cxMiniPaint(id); return true;
+}
+function cxMiniPaint(id) {
+  const st = cx[id], box = document.querySelector('.chipbox[data-for="' + id + '"]'); box.textContent = '';
+  const row = document.createElement('div'); row.className = 'cx-sugs';
+  const presets = CX_MINI[id] || [];
+  const all = presets.concat(st.picks.filter(t => !presets.some(x => cxNorm(x) === cxNorm(t))));
+  for (const t of all) {
+    const on = st.picks.some(x => cxNorm(x) === cxNorm(t)), custom = !presets.some(x => cxNorm(x) === cxNorm(t));
+    const b = cxChip(t, on, custom ? '×' : '');
+    b.onclick = () => cxMiniSet(id, on ? st.picks.filter(x => cxNorm(x) !== cxNorm(t)) : st.picks.concat([t]));
+    row.append(b);
+  }
+  if (st.adding) {
+    const inp = document.createElement('input'); inp.className = 'cx-in'; inp.maxLength = 50; inp.placeholder = tx('Type, then Enter'); inp.setAttribute('aria-label', tx('Add your own'));
+    const done = save => {
+      const t = inp.value.trim().replace(/[,;\n]+/g, ' ').slice(0, 50);
+      st.adding = false;
+      if (save && t && !st.picks.some(x => cxNorm(x) === cxNorm(t))) { if (!cxMiniSet(id, st.picks.concat([t]))) return; }
+      else cxMiniPaint(id);
+    };
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); done(true); } else if (e.key === 'Escape') { e.preventDefault(); done(false); } };
+    inp.onblur = () => { if (st.adding) done(true); };
+    row.append(inp);
+    setTimeout(() => inp.focus(), 0);
+  } else {
+    const plus = cxChip('+ ' + tx('Other'), false); plus.classList.add('cx-plus');
+    plus.onclick = () => { st.adding = true; cxMiniPaint(id); };
+    row.append(plus);
+  }
+  box.append(row);
+  if (st.full) { const f = document.createElement('span'); f.className = 'cx-full'; f.textContent = tx('That\'s the most this list can hold. Remove one to add another.'); box.append(f); }
+}
+// --- "Likes to work": three buttons instead of a dropdown
+function segPaint() {
+  const sel = $('p-works'), box = $('seg-works'); box.textContent = '';
+  const short = { 'Both in his head and on paper': 'Both', 'Mostly in his head': 'In their head', 'Mostly on paper': 'On paper' };
+  for (const o of sel.options) {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', sel.value === o.value ? 'true' : 'false');
+    b.textContent = tx(short[o.value] || o.textContent); b.title = o.textContent;
+    b.onclick = () => { sel.value = o.value; sel.dispatchEvent(new Event('change', { bubbles: true })); segPaint(); };
+    box.append(b);
+  }
+}
+function paintProfileControls() {
+  cxInterestsLoad();
+  for (const id of Object.keys(CX_MINI)) cxMiniLoad(id);
+  segPaint();
+  $('pf-dirty').hidden = true;
+}
+$('setupForm').addEventListener('input', () => { $('pf-dirty').hidden = false; });
+$('setupForm').addEventListener('change', () => { $('pf-dirty').hidden = false; });
+
 
 // Arena sounds are built into the Boss Fight (sfx/). Remove any custom sound files an older version saved on this device.
 try { const old = JSON.parse(localStorage.getItem('papt-bossfight-sounds-v1') || 'null'); if (old && (old.good || old.bad || old.win)) localStorage.setItem('papt-bossfight-sounds-v1', JSON.stringify({ on: old.on !== false })); } catch (e) {}
