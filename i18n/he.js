@@ -64,6 +64,7 @@
   'composer.snap': '📸 צילום מסך',
   'composer.thinking': 'חושב…',
   'tools.boss': '⚔️ קרב בוס',
+  'tools.orbit': '🚀 צניחה ממסלול',
   'tools.learn': '🧰 כלי לימוד',
   'chat.done': '📝 סיימתי',
   'tools.prayers': '🙏 תפילות',

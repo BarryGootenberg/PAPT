@@ -6,6 +6,10 @@ const CACHE = 'papt-static-v92';
 const CORE = [
   './', 'bossfight.html', 'bank.js', 'card.html', 'encyclopedia.html', 'encyclopedia.js', 'shorthand-data.js', 'discover.js', 'barmitzvah.html', 'barmitzvah.js', 'barmitzvah-data.js', 'prayers.html', 'prayers-data.js', 'voice.js', 'stt.js', 'viz.js', 'hebrew-speech.js', 'nav.js', 'profile.js', 'hideout.html', 'hideout-engine.js', 'atlas.html', 'atlas.js', 'atlas-places.js', 'atlas-globe.js', 'atlas-data.js', 'atlas/world.js', 'home-fx.js', 'theme.js', 'theme.css', 'i18n.js', 'i18n/en.js', 'i18n/es.js', 'i18n/he.js', 'i18n/phrases.es.js', 'i18n/phrases.he.js', 'i18n/phrases.he-f.js', 'relay/progress.js', 'manifest.webmanifest', 'art/icon-192.png',
   'art/b-overlord.webp', 'art/b-math.webp',
+  // Orbital Drop: the game files and its own art (pilot pictures in assets/characters are saved when first shown).
+  'character-animator.js', 'orbit-drop.js', 'assets/characters/manifest.json',
+  'art/od-rocket.webp', 'art/od-flame.webp', 'art/od-cloud.webp', 'art/od-aurora.webp', 'art/od-mode.webp', 'art/od-chute.webp',
+  'art/od-diver-space.webp', 'art/od-diver-thermal.webp', 'art/od-diver-hoodie.webp', 'art/od-diver-ground.webp',
 ];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 

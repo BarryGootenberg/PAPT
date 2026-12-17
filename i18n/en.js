@@ -69,6 +69,7 @@
   'composer.snap': '📸 Capture Screen',
   'composer.thinking': 'Thinking…',
   'tools.boss': '⚔️ Boss Fight',
+  'tools.orbit': '🚀 Orbital Drop',
   'tools.learn': '🧰 Study Tools',
   'chat.done': '📝 Done',
   'tools.prayers': '🙏 Prayers',

@@ -197,6 +197,7 @@ export function cleanFight(raw, today) {
     tier: TIERS.some(t => t.id === raw.tier) ? raw.tier : 'rookie',
     shieldsLeft: int(raw.shieldsLeft, 0, 20),
     won: raw.won === true,
+    orbit: raw.mode === 'orbit',   // Orbital Drop: same rounds, but no final boss was fought
   };
 }
 
@@ -215,7 +216,7 @@ export function applyFight(arenaIn, fight) {
   }
   // Boss tiers: a win beats the final boss at the tier fought, but never more than one tier above what was beaten before.
   let tierUp = null;
-  if (fight.won) {
+  if (fight.won && !fight.orbit) {   // an Orbital Drop launch never unlocks a boss form
     const f = finalFor(fight.subject), before = bestTier(arena, f);
     const beat = Math.min(tierIndex(fight.tier) + 1, before + 1);
     if (beat > before) {

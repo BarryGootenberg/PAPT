@@ -86,7 +86,7 @@ h1{margin:0;font:400 clamp(44px,13vw,64px)/.95 var(--display);letter-spacing:.03
 <header class="top">
   <div>
     <p class="tagline" data-tx>Practice arena. New questions every fight</p>
-    <h1 data-tx>Boss Fight</h1>
+    <h1 id="pageTitle" data-tx>Boss Fight</h1>
   </div>
   <div class="top-right"><a class="card-link" href="card.html" data-tx>My Profile</a><p class="xp-total" id="xpTotal" data-tx>Level 1 · 0 XP</p></div>
 </header>
@@ -112,6 +112,21 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .srow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
 .srow input{width:20px;height:20px}
 .ghost.sm{padding:6px 10px;font-size:14px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px}
+.mode-card{display:flex;flex-direction:column;gap:4px;padding:0 0 12px;background:var(--panel);border:3px solid var(--line);border-radius:12px;overflow:hidden;text-align:start;transition:transform .12s,box-shadow .12s}
+.mode-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;background:#06101d}
+.mode-card b{padding:6px 12px 0;font:400 clamp(20px,5vw,26px)/1.05 var(--display);letter-spacing:.04em}
+.mode-card span{padding:0 12px;font-size:14px;line-height:1.35;color:var(--muted)}
+.pilots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.pilot-card{position:relative;display:flex;flex-direction:column;padding:0;background:radial-gradient(circle at 50% 35%,#24406e,#0b1630);border:3px solid var(--line);border-radius:10px;overflow:hidden}
+.pilot-card img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 8%}
+.pilot-card span{padding:3px 2px 5px;text-align:center;font:400 13px/1.1 var(--display);letter-spacing:.03em;color:#fff;background:rgba(0,0,0,.45)}
+.pilot-card[aria-checked="true"]{border-color:var(--accent);box-shadow:4px 4px 0 var(--accent)}
+.pilot-card.locked{cursor:not-allowed}
+.pilot-card.locked img{filter:grayscale(1) brightness(.4)}
+.pilot-card.locked::after{content:"🔒";position:absolute;inset-block-start:5px;inset-inline-end:5px;font-size:16px}
+.pilot-card.boss{border-color:#b06bff}
+.mode-card[aria-checked="true"]{border-color:var(--accent);box-shadow:5px 5px 0 var(--accent);transform:translate(-2px,-2px)}
 </style>
 <section id="s-start">
   <div class="setup-top">
@@ -148,6 +163,15 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     </div>
   </div>
 
+  <div class="step" data-step="mode" hidden>
+    <h2 id="h-mode" data-tx>Pick your game</h2>
+    <div class="modes" role="radiogroup" aria-labelledby="h-mode">
+      <button class="mode-card" type="button" role="radio" aria-checked="true" data-mode="fight"><img src="art/b-overlord.webp" alt="" width="640" height="953" loading="lazy" decoding="async"><b data-tx>Boss Fight</b><span data-tx>Take down a rival, then the final boss.</span></button>
+      <button class="mode-card" type="button" role="radio" aria-checked="false" data-mode="orbit"><img src="art/od-mode.webp" alt="" width="360" height="438" loading="lazy" decoding="async"><b data-tx>Orbital Drop</b><span data-tx>Launch a rocket into space, then skydive back to Earth.</span></button>
+    </div>
+    <p class="note" data-tx>Same questions, hints and XP either way. Only the game around them changes.</p>
+  </div>
+
   <div class="step" data-step="hero" hidden>
     <h2 id="h-hero" data-tx>Choose your fighter</h2>
     <div class="perk-box" id="perkBox" hidden>
@@ -169,6 +193,13 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     <p class="note" data-tx>Pick who you want to take down. You choose how hard the questions are on the next step.</p>
     <p class="rival-pick" id="rivalPick" aria-live="polite"></p>
     <div class="bosses" id="bosses" role="radiogroup" aria-labelledby="h-boss"></div>
+  </div>
+
+  <div class="step" data-step="pilot" hidden>
+    <h2 id="h-pilot" data-tx>Choose your pilot</h2>
+    <p class="note" data-tx>Your pilot flies the rocket and makes the jump. Fighters you have not unlocked yet stay locked here too.</p>
+    <label class="srow"><input type="checkbox" id="suitsOn"> <span data-tx>Jump in the flight suits (they come off layer by layer on the way down)</span></label>
+    <div class="pilots" id="pilots" role="radiogroup" aria-labelledby="h-pilot"></div>
   </div>
 
   <div class="step" data-step="diff" hidden>
@@ -357,7 +388,72 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .voice-btn{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:10px 0 2px;padding:8px 14px;border:2px solid var(--accent);border-radius:999px;background:rgba(0,0,0,.35);color:var(--accent);font:700 .95em/1.2 var(--body);cursor:pointer}
 .voice-btn:hover,.voice-btn.on{background:var(--accent);color:var(--accent-ink)}
 </style>
+<style>
+/* Orbital Drop: the rocket climbs one step per right answer, through the layers of the atmosphere. Only transform and opacity animate. */
+.orbit{position:relative;border:3px solid #000;border-radius:10px;overflow:hidden;aspect-ratio:10/9;background:linear-gradient(var(--o-top,#2b6fd6),var(--o-bot,#8cc8ff));isolation:isolate}
+.o-stars{position:absolute;inset:0;opacity:0;background:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 27% 64%,#fff 98%,transparent),radial-gradient(2px 2px at 41% 9%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 55% 41%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 68% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 79% 71%,#fff 98%,transparent),
+  radial-gradient(2px 2px at 88% 35%,#fff 98%,transparent),radial-gradient(1px 1px at 8% 82%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 33% 33%,#cfe4ff 98%,transparent),
+  radial-gradient(1px 1px at 61% 88%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 93% 8%,#fff 98%,transparent),radial-gradient(1px 1px at 47% 76%,#ffe9c4 98%,transparent),
+  radial-gradient(1px 1px at 18% 47%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 73% 55%,#fff 98%,transparent),radial-gradient(1px 1px at 3% 30%,#fff 98%,transparent);
+  animation:twinkle 3.2s ease-in-out infinite alternate}
+@keyframes twinkle{to{filter:brightness(.6)}}
+.o-aurora{position:absolute;left:-10%;top:4%;width:120%;height:auto;opacity:0;mix-blend-mode:screen;pointer-events:none;animation:aurora 9s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(3%,-2%,0) scale(1.06)}}
+.o-earth{position:absolute;left:-60%;width:220%;aspect-ratio:1;top:78%;border-radius:50%;opacity:0;
+  background:radial-gradient(closest-side,#1d5fa8 92%,#5fb6ff 97%,rgba(120,200,255,.0) 100%);box-shadow:0 0 60px 18px rgba(110,190,255,.45);will-change:transform,opacity}
+.o-ground{position:absolute;left:0;right:0;top:0;height:40%;background:linear-gradient(#3c8a3e,#265c2a);border-top:4px solid #1b3d1d;will-change:transform}
+.o-ground::before{content:"";position:absolute;left:50%;top:0;width:34%;height:14px;transform:translate(-50%,-50%);background:#5a5f66;border:3px solid #111;border-radius:4px}
+.o-clouds{position:absolute;inset:0;pointer-events:none}
+.o-clouds img{position:absolute;left:0;top:0;width:var(--w,26%);height:auto;will-change:transform;opacity:.95}
+.o-ship{position:absolute;left:50%;top:58%;width:15%;transform:translate3d(-50%,-50%,0);will-change:transform;z-index:1}
+.o-body{position:relative;transform-origin:50% 70%}
+.o-port{position:absolute;left:51%;top:42.7%;width:36%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:#0d3a8c;box-shadow:inset 0 0 0 2px rgba(0,0,0,.5)}
+.o-port img{position:absolute;max-width:none}
+.o-port::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 38%),radial-gradient(circle at 50% 50%,transparent 58%,rgba(10,40,120,.45));pointer-events:none}
+.avatar.pilot{object-fit:cover;background:#0b1630}
+.o-rocket{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.45))}
+.o-flame{position:absolute;left:50%;top:91%;width:62%;height:auto;transform:translateX(-50%) scaleY(var(--f,.75));transform-origin:50% 0;animation:flick .12s steps(2) infinite;will-change:transform}
+@keyframes flick{50%{transform:translateX(-50%) scaleY(calc(var(--f,.75) * .9)) scaleX(.94)}}
+.o-ship.boost{animation:boost .9s cubic-bezier(.2,.9,.3,1)}
+.o-ship.boost .o-flame{--f:1.6}
+@keyframes boost{0%{transform:translate3d(-50%,-50%,0)}25%{transform:translate3d(-50%,-72%,0) scale(1.04)}100%{transform:translate3d(-50%,-50%,0)}}
+.o-ship.sputter{animation:sputter .7s linear}
+.o-ship.sputter .o-flame{--f:.25;animation-duration:.06s}
+@keyframes sputter{0%,100%{transform:translate3d(-50%,-50%,0)}20%{transform:translate3d(-56%,-46%,0) rotate(-6deg)}40%{transform:translate3d(-44%,-48%,0) rotate(5deg)}60%{transform:translate3d(-54%,-45%,0) rotate(-4deg)}80%{transform:translate3d(-47%,-49%,0) rotate(2deg)}}
+.o-ship.scrub{animation:scrub 2.4s ease-in forwards}
+.o-ship.scrub .o-flame{--f:.1}
+@keyframes scrub{to{transform:translate3d(-50%,-10%,0) rotate(14deg)}}
+.o-ship.launch{animation:launch 2.6s cubic-bezier(.6,0,.9,.4) forwards}
+.o-ship.launch .o-flame{--f:2.1}
+@keyframes launch{20%{transform:translate3d(-50%,-56%,0)}100%{transform:translate3d(-50%,-420%,0) scale(.7)}}
+.o-alt{position:absolute;top:10px;left:10px;z-index:2;display:flex;flex-direction:column;padding:6px 12px;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.7);border-radius:10px;color:#fff}
+.o-alt b{font:400 clamp(24px,6vw,34px)/1 var(--display);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.o-alt span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.o-meter{position:absolute;top:12px;bottom:12px;inset-inline-end:12px;z-index:2;width:12px;border:2px solid rgba(255,255,255,.8);border-radius:8px;background:rgba(0,0,0,.4);overflow:hidden}
+.o-meter i{position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(#b06bff,#ff9a3d 60%,#ffd84a);transform-origin:50% 100%;transform:scaleY(0);will-change:transform}
+.o-meter s{position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,.75)}
+.o-fact{position:absolute;left:10px;right:34px;bottom:10px;z-index:2;margin:0;padding:8px 12px;background:rgba(0,0,0,.7);border-inline-start:4px solid #ffd84a;border-radius:8px;color:#fff;font:500 15px/1.35 var(--body);animation:factIn .4s ease-out both}
+@keyframes factIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.orbit .fx{top:26%}
+.orbit .final-banner{background:#ff7a1a;color:#fff}
+@media (prefers-reduced-motion:reduce){.o-stars,.o-aurora,.o-flame{animation:none}}
+</style>
 <section id="s-battle" hidden>
+  <div class="orbit" id="orbitStage" hidden>
+    <div class="o-stars" id="oStars"></div>
+    <img class="o-aurora" id="oAurora" src="art/od-aurora.webp" alt="" width="900" height="600" decoding="async">
+    <div class="o-earth" id="oEarth"></div>
+    <div class="o-ground" id="oGround"></div>
+    <div class="o-clouds" id="oClouds"></div>
+    <div class="o-ship" id="oShip"><div class="o-body" id="oBody"><img class="o-flame" id="oFlame" src="art/od-flame.webp" alt="" width="300" height="423" decoding="async"><img class="o-rocket" src="art/od-rocket.webp" alt="" width="400" height="822" decoding="async"><span class="o-port"><img id="oPilot" alt=""></span></div></div>
+    <p class="fx" id="oFx" aria-hidden="true"></p>
+    <p class="final-banner" id="oBanner" hidden>FINAL BURN!</p>
+    <div class="o-alt" aria-live="polite"><b id="oKm">0 km</b><span id="oLayer"></span></div>
+    <div class="o-meter" aria-hidden="true"><i id="oFill"></i><s style="bottom:12%"></s><s style="bottom:50%"></s><s style="bottom:85%"></s></div>
+    <p class="o-fact" id="oFact" hidden></p>
+  </div>
   <div class="stage" id="stage">
     <div class="floor">
       <figure class="fighter me" id="meFig"><img id="meImg" alt="" width="480" height="714"><span class="tagname" id="meName"></span></figure>
@@ -375,7 +471,7 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <div class="hero">
     <img class="avatar" id="heroImg" alt="" width="240" height="240">
     <div class="stat">
-      <span class="label" data-tx title="Shield: every wrong answer costs one" data-i18n-attr="title:perk.shield">Shields</span>
+      <span class="label" id="shieldLabel" data-tx title="Shield: every wrong answer costs one" data-i18n-attr="title:perk.shield">Shields</span>
       <div class="shields" id="shields" role="img" aria-label="3 of 3 shields left" data-tx-attr="aria-label"></div>
     </div>
     <div class="stat right">
@@ -587,6 +683,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 #readyVs{max-width:460px;width:100%;margin:0 auto}
 #readyVs img{max-height:220px;width:100%;object-fit:cover;object-position:50% 10%}
 </style>
+<script src="character-animator.js"></script>
+<script src="orbit-drop.js"></script>
 <script src="bank.js"></script>
 <script src="shorthand-data.js"></script>
 <script src="voice.js"></script>
@@ -1284,6 +1382,7 @@ let endingSound = false;
 // kind: good | bad | win | lose | start | final. opts: { combo, final, flawless }
 function playSound(kind, opts) {
   opts = opts || {};
+  if (ORBIT()) { orbitSound(kind); return; }
   if (!endingSound) stopSound();
   if (!sounds.on) return;
   if (kind === 'start') sfx('round_start_fight', 0.8);
@@ -1320,7 +1419,11 @@ let bossKey = heroKey === 'pip' ? 'kiko' : 'pip', subject = 'math', fightLen = 5
 const LAST_KEY = 'papt-bossfight-last-v1';
 const lastPicks = (() => { try { return JSON.parse(localStorage.getItem(LAST_KEY) || 'null') || {}; } catch (e) { return {}; } })();
 let diffKey = ['easy', 'medium', 'hard'].includes(lastPicks.diff) ? lastPicks.diff : 'medium';
-function saveLast() { try { localStorage.setItem(LAST_KEY, JSON.stringify({ boss: bossKey, diff: diffKey, len: fightLen, used: true })); } catch (e) { /* remembered until the page closes */ } }
+// Boss Fight or Orbital Drop. Same rounds, hints, logging and XP; only the picture above the question changes.
+// ?mode=orbit (or ?mode=fight) picks it; otherwise last time's choice.
+let gameMode = (() => { const q = new URLSearchParams(location.search).get('mode'); return q === 'orbit' || q === 'fight' ? q : lastPicks.mode === 'orbit' ? 'orbit' : 'fight'; })();
+const ORBIT = () => gameMode === 'orbit';
+function saveLast() { try { localStorage.setItem(LAST_KEY, JSON.stringify({ boss: bossKey, diff: diffKey, len: fightLen, mode: gameMode, used: true })); } catch (e) { /* remembered until the page closes */ } }
 
 
 // ---------------------------------------------------------------- one XP total for the tutor and the arena
@@ -1373,7 +1476,7 @@ function arenaNow() {
 const ROOKIE = { id: 'rookie', name: 'Rookie', hits: 1, bonus: 25, shields: 0 };
 let tierKey = null;   // the final boss form picked for the next fight
 const tierById = id => (PG && PG.TIERS.find(t => t.id === id)) || ROOKIE;
-const pickedTier = () => (PG ? tierById(tierKey || 'rookie') : ROOKIE);
+const pickedTier = () => (ORBIT() ? ROOKIE : PG ? tierById(tierKey || 'rookie') : ROOKIE);   // Orbital Drop has no boss forms: one final burn
 
 let syncing = false;
 async function syncXp() {
@@ -1560,6 +1663,7 @@ function paintRaid() {
 }
 
 function paintTiers() {
+  if (ORBIT()) { $('h-tier').hidden = $('tiers').hidden = $('tierNote').hidden = true; return; }
   if (!PG) return;
   const a = arenaNow(), f = PG.finalFor(subject), best = PG.bestTier(a, f), box = $('tiers');
   if (!tierKey || !PG.tierOpen(a, f, tierKey)) tierKey = PG.TIERS[Math.min(best, PG.TIERS.length - 1)].id;   // default: the strongest form he has unlocked
@@ -1604,6 +1708,11 @@ function pickRadio(group, el) {
   group.querySelectorAll('[role="radio"]').forEach(b => b.setAttribute('aria-checked', String(b === el)));
 }
 function enterLabel() {
+  if (ORBIT()) {
+    $('enter').textContent = tx('Launch · {diff} · {n} questions', { diff: TIERS[diffKey].label, n: effLen() });
+    $('enterFinal').textContent = tx('Last question: the final burn into space.');
+    return;
+  }
   const b = BOSSES[bossKey];
   $('enter').textContent = tx('Fight {boss} · {diff} · {n} questions', { boss: b.name, diff: TIERS[diffKey].label, n: effLen() });
   const fb = finalBoss(), t = pickedTier();
@@ -1676,6 +1785,7 @@ document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () =
 $('soundOn').addEventListener('change', e => { sounds.on = e.target.checked; saveSounds(); if (!sounds.on) stopSound(); });
 
 $('enter').addEventListener('click', () => {
+  if (ORBIT()) { begin(); return; }
   const boss = BOSSES[bossKey];
   $('introTitle').textContent = boss.name + ' appears';
   $('introImg').hidden = true; $('introImg').removeAttribute('src'); paintVs($('introVs'), false);
@@ -1723,7 +1833,7 @@ function pips(el, total, left, noun) {
 
 // A fight in progress is kept on this device so a long one can be continued later.
 const SAVE_KEY = 'papt-bossfight-save-v1';
-function saveFight() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ bossKey, heroKey, subject, fightLen, st })); } catch (e) { /* too big or blocked: the fight still runs */ } }
+function saveFight() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ bossKey, heroKey, subject, fightLen, st, mode: gameMode })); } catch (e) { /* too big or blocked: the fight still runs */ } }
 function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* nothing saved */ } paintResume(); }
 function loadSave() {
   try {
@@ -1989,13 +2099,18 @@ function paintHp() {
   else pips($('hp'), st.total - fh(), Math.max(0, st.hp - fh()), 'hp');
 }
 function paintBattle(resumed) {
+  $('stage').hidden = ORBIT(); $('orbitStage').hidden = !ORBIT();
+  $('shieldLabel').textContent = ORBIT() ? tx('Fuel') : tx('Shields');
+  if (ORBIT()) ORB.sync(!resumed);
   const hero = BOSSES[heroKey];
   $('meImg').src = hero.face;
   $('meImg').alt = hero.name;
   applyTint($('meImg'), heroKey); applyTint($('heroImg'), heroKey);
   $('meName').textContent = hero.name;
   $('meFig').style.animation = '';
-  $('heroImg').src = hero.thumb;
+  $('heroImg').src = ORBIT() && pilotNow() ? pilotNow().src : hero.thumb;
+  $('heroImg').classList.toggle('pilot', ORBIT());
+  if (ORBIT() && pilotNow()) $('heroImg').style.objectPosition = (pilotNow().face[0] * 100).toFixed(0) + '% ' + (pilotNow().face[1] * 100).toFixed(0) + '%'; else $('heroImg').style.objectPosition = '';
   $('finalBanner').hidden = true;
   paintFoe();
   $('taunt').textContent = foe().open;
@@ -2142,7 +2257,8 @@ function wrong(given) {
     stopSpeaking();
     lockAnswers();
     showSticky('', '');
-    setFeedback('bad', tx('Out of shields.'), tx('{boss} gets away this time. Every miss is a respawn, not a game over.', { boss: f.name }));
+    if (ORBIT()) setFeedback('bad', tx('Out of fuel.'), tx('The rocket glides back to the pad. Every miss is a relaunch, not a game over.'));
+    else setFeedback('bad', tx('Out of shields.'), tx('{boss} gets away this time. Every miss is a respawn, not a game over.', { boss: f.name }));
     const next = $('next');
     next.textContent = tx('Continue');
     next.hidden = false;
@@ -2162,15 +2278,15 @@ function wrong(given) {
   }
   saveFight();
   // Short header up top, the help itself on a sticky note. Never the word "wrong".
-  if (last) setFeedback('bad', tx('Last shield! Here is a bigger help.'), r.type === 'pick' ? tx('It is one of the two answers left.') : '');
-  else setFeedback('bad', tx('Not yet. Shield down.'), '');
+  if (last) setFeedback('bad', ORBIT() ? tx('Last fuel cell! Here is a bigger help.') : tx('Last shield! Here is a bigger help.'), r.type === 'pick' ? tx('It is one of the two answers left.') : '');
+  else setFeedback('bad', ORBIT() ? tx('Not yet. One fuel cell used.') : tx('Not yet. Shield down.'), '');
   const he = heFor(r);
   showSticky(/^First step done for you/i.test(hint) ? tx('Example') : (last ? tx('Big hint') : (he ? 'רמז · Hint' : PAPT_I18N.t('perk.hint'))), hint.replace(/^First step done for you:\s*/i, tx('First step, done for you:') + ' '), he && he.h.replace(/"/g, ''));
   addVoiceButton(r, hint, last);
 }
 
 $('next').addEventListener('click', () => {
-  if (st.done) { endFight(); return; }
+  if (st.done) { const jump = ORBIT() && st.won; endFight(); if (jump) startDrop(); return; }
   st.round++;
   saveFight();
   renderRound();
@@ -2179,6 +2295,7 @@ $('resume').addEventListener('click', () => {
   const v = loadSave();
   if (!v) { paintResume(); return; }
   ({ subject, fightLen, st } = v);
+  chooseMode(v.mode === 'orbit' ? 'orbit' : 'fight');
   tierKey = st.tier || 'rookie';
   diffKey = st.diff || (BOSSES[v.bossKey].tier === 'boss' ? 'hard' : BOSSES[v.bossKey].tier);
   chooseHero(v.heroKey); chooseBoss(v.bossKey);
@@ -2265,7 +2382,7 @@ function endFight() {
   const total = st.xp + bonus;
   const xpBefore = sharedXp(appStore().state);
   const before = arenaNow();
-  const rec = { id: 'f-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), date: localDay(), subject, hero: heroKey, boss: bossKey, tier: ftier.id,
+  const rec = { id: 'f-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), date: localDay(), subject, hero: ORBIT() ? null : heroKey, boss: ORBIT() ? null : bossKey, tier: ftier.id, mode: gameMode,
     total: st.total, firsts: st.firsts, clears: st.clears, shieldsLeft: st.shields, won: st.won,
     secs: st.started ? Math.max(0, Math.min(7200, Math.round((Date.now() - st.started) / 1000))) : 0 };
   if (st.log && st.log.length) rec.log = st.log.slice(0, 130);
@@ -2288,12 +2405,26 @@ function endFight() {
   dl.textContent = '';
   row(dl, tx('First-Try Clears:') + ' ' + st.firsts + ' × ' + st.xpFirst, '+' + st.firsts * st.xpFirst);
   row(dl, tx('Clears after a hint:') + ' ' + st.clears + ' × ' + st.xpClear, '+' + st.clears * st.xpClear);
-  if (st.won) row(dl, tx('Final boss defeated') + (ftier.id === 'rookie' ? '' : ' ' + tx('({form} form)', { form: tx(ftier.name) })), '+' + bonus);
+  if (st.won && ORBIT()) row(dl, tx('Reached space'), '+' + bonus);
+  else if (st.won) row(dl, tx('Final boss defeated') + (ftier.id === 'rookie' ? '' : ' ' + tx('({form} form)', { form: tx(ftier.name) })), '+' + bonus);
   row(dl, tx('Fight total'), '+' + total + ' XP', 'total');
   const pct = Math.round((st.firsts + st.clears / 2) / st.total * 100);
   if (st.won) row(dl, tx('Grade: full credit on the first try, half after a hint'), gradeFor(pct) + ' (' + pct + '%)', 'total');
   else row(dl, tx('Rounds cleared before your shields ran out'), tx('{n} of {total}', { n: st.firsts + st.clears, total: st.total }), 'total');   // no letter grade on a fight that ended early
   const img = $('endImg');
+  if (ORBIT()) {
+    img.hidden = true; img.removeAttribute('src'); $('endVs').hidden = true;
+    $('endTitle').textContent = st.won ? tx('Space reached!') : tx('Mission scrubbed');
+    $('endLine').textContent = st.won
+      ? tx('{n} of {total} rounds cleared on the first try.', { n: st.firsts, total: st.total }) + (st.missed.length ? ' ' + tx('Back in your next checkup: {list}.', { list: st.missed.join(', ') }) : '')
+      : tx('Your rocket made it to {km} km.', { km: Math.round(ORB.km()) }) + ' ' + tx('Rematch list: {list}.', { list: st.missed.join(', ') });
+    $('again').textContent = st.won ? tx('Launch again') : tx('Relaunch');
+    $('change').textContent = tx('Change setup');
+    $('s-end').classList.toggle('noimg', true);
+    show('end', 'endTitle');
+    return;
+  }
+  $('change').textContent = tx('Change boss');
   if (st.won) {
     $('endTitle').textContent = BOSSES[heroKey].name + ' wins!';
     $('endLine').textContent = tx('{boss} and the final boss, {final}, are down. {n} of {total} rounds cleared on the first try.', { boss: boss.name, final: finalBoss().name, n: st.firsts, total: st.total }) + (st.missed.length ? ' ' + tx('Back in your next checkup: {list}.', { list: st.missed.join(', ') }) : '');
@@ -2374,6 +2505,7 @@ const comboCall = n => COMBO[Math.min(n, COMBO.length) - 1];
 // good: the student answered right, so their fighter attacks. down: this hit knocks the target out.
 // combo: how many first-try hits in a row this one makes (0 = cleared after a hint).
 function clash(good, down, combo) {
+  if (ORBIT()) { ORB.hit(good, down, combo); return; }
   const me = $('meFig'), them = $('foeFig');
   if (good) { play(me, 'meAttack'); play(them, down ? 'foeKO' : 'foeStruck'); }
   else { play(them, 'foeAttack'); play(me, down ? 'meKO' : 'meStruck'); }
@@ -2386,6 +2518,7 @@ function clash(good, down, combo) {
 }
 let bannerTimer = 0;
 function enterFinal() {
+  if (ORBIT()) { paintFoe(); ORB.final(); playSound('final'); return; }
   $('meFig').style.animation = '';
   paintFoe();
   const fig = $('foeFig');
@@ -2399,6 +2532,175 @@ function enterFinal() {
   bannerTimer = setTimeout(() => { banner.hidden = true; }, SECS * 1000);
   $('taunt').textContent = finalBoss().open;
   playSound('final');
+}
+
+// ---------------------------------------------------------------- Orbital Drop: pilots (from assets/characters) and the rocket ascent
+const PILOT_KEY = 'papt-orbit-pilot-v1', SUITS_KEY = 'papt-orbit-suits-v1';
+let PILOTS = [], pilotKey = (() => { try { return localStorage.getItem(PILOT_KEY) || ''; } catch (e) { return ''; } })();
+let suitsOn = (() => { try { return localStorage.getItem(SUITS_KEY) === '1'; } catch (e) { return false; } })();
+const pilotOpen = p => p.kind === 'boss' || rosterNow().unlocked.includes(p.id.slice(2));   // fighters follow the XP unlocks
+function pilotNow() {
+  const want = PILOTS.find(p => p.id === pilotKey && pilotOpen(p));
+  return want || PILOTS.find(p => p.id === 'c-' + heroKey) || PILOTS.find(pilotOpen) || null;
+}
+fetch('assets/characters/manifest.json').then(r => r.json()).then(m => { PILOTS = m.characters || []; paintPilots(); paintPort(); if (stepAt !== undefined && STEPS()[stepAt] === 'ready') paintReady(); }).catch(() => { /* offline before the first visit: the rocket flies without a pilot */ });
+function paintPilots() {
+  const box = $('pilots'); if (!box || !PILOTS.length) return;
+  const cur = pilotNow();
+  box.textContent = '';
+  for (const p of PILOTS) {
+    const open = pilotOpen(p), b = document.createElement('button');
+    b.type = 'button'; b.className = 'pilot-card' + (p.kind === 'boss' ? ' boss' : '') + (open ? '' : ' locked');
+    b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(!!cur && cur.id === p.id)); b.disabled = !open; b.dataset.pilot = p.id;
+    const img = document.createElement('img'); img.src = p.src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = p.w; img.height = p.h;
+    img.style.objectPosition = (p.face[0] * 100).toFixed(0) + '% ' + Math.max(0, p.face[1] * 100 - 14).toFixed(0) + '%';
+    const sp = document.createElement('span'); sp.textContent = p.name;
+    b.append(img, sp);
+    b.addEventListener('click', () => { pilotKey = p.id; try { localStorage.setItem(PILOT_KEY, p.id); } catch (e) { /* this visit only */ } paintPilots(); paintPort(); });
+    box.append(b);
+  }
+  $('suitsOn').checked = suitsOn;
+}
+$('suitsOn').addEventListener('change', e => { suitsOn = e.target.checked; try { localStorage.setItem(SUITS_KEY, suitsOn ? '1' : '0'); } catch (x) { /* this visit only */ } });
+// The pilot's face in the rocket's round window: the picture is scaled up and moved so the face sits in the middle.
+function paintPort() {
+  const p = pilotNow(), img = $('oPilot');
+  if (!p) { img.removeAttribute('src'); return; }
+  const Z = 3.2;   // picture width = 3.2 window widths, so a bust's face fills the glass
+  img.src = p.src;
+  img.style.width = (Z * 100) + '%';
+  img.style.left = (50 - p.face[0] * Z * 100).toFixed(1) + '%';
+  img.style.top = (50 - p.face[1] * Z * 100 * p.h / p.w).toFixed(1) + '%';
+}
+
+const ORB = (() => {
+  const LAYERS = [
+    { km: 0, name: tx('Troposphere'), fact: tx('Troposphere: all the weather happens down here. The higher you climb, the colder it gets.') },
+    { km: 12, name: tx('Stratosphere'), fact: tx('Stratosphere: the ozone layer up here blocks most of the Sun\'s UV rays.') },
+    { km: 50, name: tx('Mesosphere'), fact: tx('Mesosphere: the coldest layer, around −90 °C at the top. Shooting stars burn up here.') },
+    { km: 85, name: tx('Thermosphere'), fact: tx('Thermosphere: the air is almost gone, and the northern lights glow up here.') },
+    { km: 100, name: tx('Space'), fact: tx('100 km, the Kármán line: you just reached space!') },
+  ];
+  // Sky colors by height: [km, top color, bottom color].
+  const SKY = [[0, [43, 111, 214], [140, 200, 255]], [12, [27, 74, 160], [93, 155, 232]], [50, [11, 29, 85], [42, 79, 154]], [85, [5, 10, 40], [14, 29, 77]], [100, [1, 2, 10], [7, 16, 48]]];
+  const CLOUDS = [[0.8, 8, 30], [1.6, 62, 24], [2.6, 30, 34], [3.8, 74, 22], [5, 12, 26], [6.5, 52, 30], [8, 80, 20], [9.6, 24, 24], [11, 60, 18]];   // km, left %, width %
+  const KM_ON_SCREEN = 7;   // the stage shows about 7 km of sky in the clouds part
+  let alt = 0, target = 0, raf = 0, last = 0, passed = 0, factTimer = 0, body = null;
+  const stage = $('orbitStage'), ship = $('oShip');
+  const clouds = CLOUDS.map(([km, x, w]) => { const im = document.createElement('img'); im.src = 'art/od-cloud.webp'; im.alt = ''; im.decoding = 'async'; im.style.setProperty('--w', w + '%'); im.dataset.km = km; im.dataset.x = x; $('oClouds').append(im); return im; });
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  function skyAt(km) {
+    let i = 0; while (i < SKY.length - 2 && km > SKY[i + 1][0]) i++;
+    const [k0, t0, b0] = SKY[i], [k1, t1, b1] = SKY[i + 1], t = clamp01((km - k0) / (k1 - k0));
+    return [mix(t0, t1, t), mix(b0, b1, t)];
+  }
+  function layerAt(km) { let l = LAYERS[0]; for (const x of LAYERS) if (km >= x.km - 0.01) l = x; return l; }
+  function paint() {
+    const H = stage.clientHeight || 400, W = stage.clientWidth || 440, shipY = H * 0.58, px = H / KM_ON_SCREEN;
+    const [top, bot] = skyAt(alt);
+    stage.style.setProperty('--o-top', 'rgb(' + top + ')');
+    stage.style.setProperty('--o-bot', 'rgb(' + bot + ')');
+    $('oStars').style.opacity = clamp01((alt - 18) / 40).toFixed(3);
+    $('oAurora').style.opacity = (clamp01((alt - 72) / 16) * 0.9).toFixed(3);
+    const e = clamp01((alt - 30) / 40);
+    $('oEarth').style.opacity = e.toFixed(3);
+    $('oEarth').style.transform = 'translate3d(0,' + ((1 - e) * 30).toFixed(1) + '%,0)';
+    $('oGround').style.transform = 'translate3d(0,' + (shipY + H * 0.1 + alt * px).toFixed(1) + 'px,0)';   // the pad sits just under the rocket at 0 km
+    for (const im of clouds) {
+      const y = shipY + (alt - Number(im.dataset.km)) * px;
+      im.style.transform = 'translate3d(' + (Number(im.dataset.x) / 100 * W).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+      im.style.visibility = y < -H * 0.3 || y > H * 1.2 ? 'hidden' : 'visible';
+    }
+    $('oFill').style.transform = 'scaleY(' + clamp01(alt / 100).toFixed(4) + ')';
+    $('oKm').textContent = (alt < 10 ? alt.toFixed(1) : Math.round(alt)) + ' km';
+    $('oLayer').textContent = layerAt(alt).name;
+    // A short fact the first time the rocket climbs into each layer.
+    while (passed < LAYERS.length && alt >= LAYERS[passed].km - 0.01) {
+      const l = LAYERS[passed++];
+      const f = $('oFact'); f.textContent = l.fact; f.hidden = false;
+      f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+      clearTimeout(factTimer); factTimer = setTimeout(() => { f.hidden = true; }, 5200);
+      if (body && l.km > 0) body.play('peel');
+    }
+  }
+  function tick(now) {
+    raf = 0;
+    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now;
+    alt += (target - alt) * Math.min(1, dt * 2.4);
+    if (Math.abs(target - alt) < 0.02) alt = target;
+    paint();
+    if (alt !== target && !stage.hidden) raf = requestAnimationFrame(tick); else last = 0;
+  }
+  const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const goal = () => (st ? 100 * (st.total - st.hp) / st.total : 0);
+  const fx = (text, bad) => { const el = $('oFx'); el.textContent = text; burst(el, (bad ? 'bad' : '') + (text.length > 9 ? ' long' : '')); el.style.left = '50%'; };
+  const cls = name => { ship.classList.remove('boost', 'sputter', 'scrub', 'launch'); void ship.offsetWidth; if (name) ship.classList.add(name); };
+  const BOOST = ['BOOST!', 'THRUST!', 'IGNITION!', 'FULL POWER!'], SPUTTER = ['SPUTTER!', 'FIZZLE!', 'STALL!'];
+  const STREAK = ['NICE BURN!', 'BOOST x2!', 'BOOST x3!', 'AFTERBURNER!', 'HYPERDRIVE!', 'WARP SPEED!'];
+  return {
+    sync(fresh) {
+      if (!body && window.PAPT_ANIM) body = window.PAPT_ANIM.attach($('oBody'), { state: 'idle', origin: '50% 70%' });
+      paintPort(); cls('');
+      $('oBanner').hidden = true; $('oFact').hidden = true;
+      target = goal(); alt = fresh ? 0 : target;
+      passed = 0; if (!fresh) while (passed < LAYERS.length && alt >= LAYERS[passed].km) passed++;
+      requestAnimationFrame(() => { paint(); wake(); });
+    },
+    hit(good, down, combo) {
+      target = goal();
+      if (good) {
+        if (st.hp === 0) { cls('launch'); fx('ORBIT!'); target = 100; }
+        else { cls('boost'); fx(combo > 1 ? STREAK[Math.min(combo, STREAK.length) - 1] : pick(BOOST)); }
+        if (body) body.play('boost');
+      } else if (down) { cls('scrub'); fx('SCRUBBED!', true); target = Math.max(0, alt - 6); }
+      else { cls('sputter'); fx(pick(SPUTTER), true); }
+      wake();
+    },
+    final() {
+      const b = $('oBanner'); b.hidden = false; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
+      clearTimeout(bannerTimer); bannerTimer = setTimeout(() => { b.hidden = true; }, 3000);
+    },
+    km: () => alt,
+  };
+})();
+addEventListener('resize', () => { if (ORBIT() && !$('orbitStage').hidden) ORB.sync(false); });
+
+// Engine sounds: filtered brown noise (a real rumble), never synth beeps.
+let noiseBuf = null;
+function rumble(dur, f0, f1, vol, delay) {
+  const c = ctx(); if (!c) return;
+  if (!noiseBuf) {
+    noiseBuf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
+    const d = noiseBuf.getChannelData(0); let v = 0;
+    for (let i = 0; i < d.length; i++) { v = (v + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = v * 3.5; }
+  }
+  const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + (delay || 0);
+  src.buffer = noiseBuf; src.loop = true; f.type = 'lowpass'; f.Q.value = 0.7;
+  f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.6);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f); f.connect(g); g.connect(c.destination); src.start(t); src.stop(t + dur + 0.05);
+}
+function orbitSound(kind) {
+  if (!sounds.on) return;
+  if (kind === 'good') rumble(0.9, 260, 1500, 0.5);
+  else if (kind === 'bad') { rumble(0.13, 650, 300, 0.32); rumble(0.13, 600, 280, 0.28, 0.19); rumble(0.18, 520, 200, 0.22, 0.38); }
+  else if (kind === 'win') rumble(2.8, 200, 2400, 0.6);
+  else if (kind === 'lose') rumble(1.7, 900, 110, 0.4);
+  else if (kind === 'start' || kind === 'final') rumble(1.4, 120, 720, 0.45);
+  else if (kind === 'whoosh') rumble(0.55, 1900, 380, 0.25);
+}
+
+// After a won ascent: the skydive (orbit-drop.js), then a landing tile on the results screen.
+function startDrop() {
+  if (!window.PAPT_DROP) return;
+  window.PAPT_DROP.start({ pilot: pilotNow(), suits: suitsOn, whoosh: () => orbitSound('whoosh') }).then(land => {
+    if (!land) return;
+    if (land.ocean) { tile('', '🌊', tx('Splashdown in the ocean!'), tx('Launch again to land somewhere new.')); return; }
+    const body = tile('raidkill', '🪂', tx('You landed in {place}!', { place: land.name }), land.bullseye ? tx('Bullseye: right where you aimed.') : tx('Open it in the World Atlas to learn about it.'));
+    const a = document.createElement('a'); a.href = 'atlas.html?country=' + encodeURIComponent(land.q); a.textContent = tx('🌍 Explore {place}', { place: land.name });
+    a.style.display = 'block'; a.style.marginTop = '4px'; body.append(a);
+  });
 }
 
 paintTotal();
@@ -2425,8 +2727,8 @@ paintReviewChip();
 // class (only when it was not picked on the home page) -> fighter -> rival -> difficulty + boss form -> rounds -> ready check
 var classLocked = classLocked || false;
 let stepAt = 0;
-const STEP_NAMES = { class: tx('Class'), hero: tx('Fighter'), rival: tx('Rival'), diff: tx('Difficulty'), len: tx('Rounds'), ready: tx('Ready') };
-const STEPS = () => ['class', 'hero', 'rival', 'diff', 'len', 'ready'].filter(x => x !== 'class' || !classLocked);
+const STEP_NAMES = { class: tx('Class'), mode: tx('Game'), pilot: tx('Pilot'), hero: tx('Fighter'), rival: tx('Rival'), diff: tx('Difficulty'), len: tx('Rounds'), ready: tx('Ready') };
+const STEPS = () => ['class', 'mode', 'hero', 'rival', 'pilot', 'diff', 'len', 'ready'].filter(x => (x !== 'class' || !classLocked) && (ORBIT() ? x !== 'hero' && x !== 'rival' : x !== 'pilot'));
 function paintLock() {
   $('lockBanner').hidden = !classLocked;
   if (!classLocked) return;
@@ -2436,9 +2738,10 @@ function paintLock() {
 }
 function paintReady() {
   paintVs($('readyVs'), false);
+  $('readyVs').hidden = ORBIT();
   const t = pickedTier(), dl = $('readyList');
   dl.textContent = '';
-  const rows = [[tx('Class'), CLASS_NAME(subject)], [tx('You'), BOSSES[heroKey].name], [tx('Rival'), BOSSES[bossKey].name], [tx('Difficulty'), TIERS[diffKey].label],
+  const rows = ORBIT() ? [[tx('Class'), CLASS_NAME(subject)], [tx('Game'), tx('Orbital Drop')], [tx('Pilot'), pilotNow() ? pilotNow().name : '—'], [tx('Difficulty'), TIERS[diffKey].label], [tx('Rounds'), String(effLen())]] : [[tx('Class'), CLASS_NAME(subject)], [tx('You'), BOSSES[heroKey].name], [tx('Rival'), BOSSES[bossKey].name], [tx('Difficulty'), TIERS[diffKey].label],
     [tx('Final boss'), finalBoss().name + (t.id === 'rookie' ? '' : ' ' + tx('({form} form)', { form: tx(t.name) }))], [tx('Rounds'), String(effLen())]];
   for (const [k, v] of rows) { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); }
   enterLabel();
@@ -2457,6 +2760,7 @@ function showStep(i) {
   $('stepNext').textContent = list[stepAt + 1] === 'ready' ? tx('Ready check →') : tx('Next: {step} →', { step: STEP_NAMES[list[stepAt + 1]] });
   $('quickStart').hidden = !(stepAt === 0 && lastPicks.used);
   if (name === 'diff') paintTiers();
+  if (name === 'pilot') paintPilots();
   if (name === 'len') lenNote();
   if (name === 'ready') paintReady();
   paintLock();
@@ -2469,7 +2773,17 @@ $('quickStart').addEventListener('click', () => showStep(STEPS().indexOf('ready'
 if (BOSSES[lastPicks.boss] && lastPicks.boss !== heroKey) chooseBoss(lastPicks.boss);
 document.querySelectorAll('[data-diff]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.diff === diffKey)));
 { const lb = lastPicks.len && document.querySelector('.chip[data-len="' + Number(lastPicks.len) + '"]'); if (lb) { pickRadio(lb.parentElement, lb); fightLen = Number(lastPicks.len); } }
-$('quickStart').textContent = tx('⚡ Same as last time: {hero} vs {rival} · {diff} · {n} rounds', { hero: BOSSES[heroKey].name.split(' ')[0], rival: BOSSES[bossKey].name.split(' ').slice(-1)[0], diff: TIERS[diffKey].label, n: fightLen });
+$('quickStart').textContent = ORBIT() ? tx('⚡ Same as last time: Orbital Drop · {diff} · {n} rounds', { diff: TIERS[diffKey].label, n: fightLen })
+  : tx('⚡ Same as last time: {hero} vs {rival} · {diff} · {n} rounds', { hero: BOSSES[heroKey].name.split(' ')[0], rival: BOSSES[bossKey].name.split(' ').slice(-1)[0], diff: TIERS[diffKey].label, n: fightLen });
+function chooseMode(m) {
+  gameMode = m === 'orbit' ? 'orbit' : 'fight';
+  document.querySelectorAll('.mode-card').forEach(c => c.setAttribute('aria-checked', String(c.dataset.mode === gameMode)));
+  $('pageTitle').textContent = ORBIT() ? tx('Orbital Drop') : tx('Boss Fight');
+  if (st === null || (st && st.done)) saveLast();
+  enterLabel();
+}
+document.querySelectorAll('.mode-card').forEach(c => c.addEventListener('click', () => { chooseMode(c.dataset.mode); showStep(stepAt); }));
+chooseMode(gameMode);
 showStep(0);
 
 // Boss forms, the weekly raid and badges use the same rules file as the relay.

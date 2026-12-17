@@ -131,6 +131,14 @@ python scripts/ingest_knowledge.py upload-d1 --what encyclopedia
 
 Every step can be re-run safely after a crash: downloads resume, finished Wikipedia shards are skipped, and uploaded parts are remembered in `data/state/`.
 
+## Orbital Drop (a second game around the Boss Fight rounds)
+
+Picked on the **Game** step of `bossfight.html` (or opened with `bossfight.html?mode=orbit`; Home has a 🚀 link). Same rounds, hints, sticky notes, mistake logging, review ratings, XP, Health and raid hits as Boss Fight: only the picture above the question changes (`ORBIT()` hooks in `clash`, `playSound`, `enterFinal` and the end screen). Each right answer lifts the rocket through the troposphere, stratosphere, mesosphere and thermosphere to 100 km, with one short fact per layer; shields are shown as fuel cells. A won launch opens the skydive (`orbit-drop.js`): the World Atlas's local Blue Marble tiles on a MapLibre globe (no live tiles), tap a country to aim or jump anywhere, steer with arrow keys / WASD or a finger, outfit change at 60, 15 and 2 km, parachute, then a landing card that opens that country in the Atlas. The fight is saved before the jump. Orbital Drop wins never unlock final boss forms (`fight.orbit` in `relay/progress.js`).
+
+- **Pilots** come from the existing art: `scripts/extract_characters.py` cuts the 30 fighters and 12 final bosses out of `art/c-*` and `art/b-*` (rembg's anime model, CPU) into `assets/characters/*.webp` + `manifest.json` (name, kind, face point, which picture edges the character runs off). `art/` is never written. Locked fighters stay locked as pilots. Check `assets/characters/FLAGS.md`; fix face points in `scripts/character-faces.json` and re-run.
+- **`character-animator.js`**: one rAF loop, transform + `--tilt/--vx/--vy` only; states `idle`, `skydive`, one-shots `boost`, `peel`, `land`; honors reduced motion.
+- **Art**: `art/od-*.webp` (rocket, flame, 4 diver outfits, parachute, cloud, aurora, game card). Test: `tests/orbit.test.mjs`.
+
 ## World Atlas globe (v1.5, Slice A)
 
 `atlas-globe.js` draws a 3D globe with MapLibre GL JS v5 (`vendor/maplibre`, BSD-3). Everything it loads is in this repo: satellite tiles `atlas/tiles/bluemarble/{z}/{x}/{y}.webp` (zoom 0–5, made by `scripts/build-atlas-tiles.py` from a NASA Blue Marble world image, public domain), place names `atlas/labels/ne_places.geojson` (`scripts/build-atlas-labels.py`, Natural Earth, public domain) and Noto Sans letters `atlas/fonts/` (OFL, pre-built by Protomaps). No WebGL, or no tiles within 3 seconds: the flat d3 map stays. The 🗺️ Flat map / 🌍 Globe button is remembered on the device. Spec: the PAPT project doc `papt-atlas-v1.5-spec.md`.
