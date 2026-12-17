@@ -1522,4 +1522,6 @@
  "Easy · warm up": "Fácil · para calentar",
  "Medium · real fight": "Media · pelea de verdad",
  "Hard · hardest questions, most XP": "Difícil · las preguntas más difíciles, más XP",
+ "Boss forms": "Formas de jefe",
+ "Design my card": "Diseña mi tarjeta",
 };

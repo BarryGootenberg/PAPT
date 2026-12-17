@@ -1526,4 +1526,6 @@
  "Easy · warm up": "קל · חימום",
  "Medium · real fight": "בינוני · קרב אמיתי",
  "Hard · hardest questions, most XP": "קשה · השאלות הכי קשות, הכי הרבה XP",
+ "Boss forms": "צורות בוס",
+ "Design my card": "עיצוב הכרטיס שלי",
 };

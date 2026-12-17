@@ -51,8 +51,8 @@ ok(typeof worker.fetch === 'function', 'relay still loads with the data file');
 // ---- app wiring
 const enc = read('encyclopedia.html'), home = read('index.html'), sw = read('sw.js');
 ok(enc.includes('<script src="shorthand-data.js"></script>'), 'Encyclopedia loads the data');
-ok(/id === 'slang' \|\| id === 'symbols'/.test(enc), '#slang and #symbols open the Dictionary tabs');
-ok(enc.includes('💬 Slang & Shorthand') && enc.includes('⌨️ Symbols & Shortcuts') && enc.includes('📖 Words'), 'three Dictionary tabs');
+ok(/id === 'slang' \|\| id === 'symbols'\) \{ location.replace\('lingo.html#' \+ id\)/.test(enc), '#slang and #symbols now open those sections in Digital Lingo (Dec 17 2026)');
+ok(enc.includes('📖 Words') && !enc.includes("['slang', tx('💬 Slang & Shorthand')]"), 'the Dictionary keeps Words; Slang and Symbols moved to Digital Lingo');
 ok(enc.includes('navigator.clipboard.writeText') && enc.includes("execCommand('copy')"), 'one-click copy with a fallback');
 ok(enc.includes('id="slangHit"'), 'a slang match shows on the main search');
 ok(home.includes('href="lingo.html"') && !home.includes('encyclopedia.html#slang'), 'Study Tools has one Digital Lingo tile instead of two links');
