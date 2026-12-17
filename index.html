@@ -1099,6 +1099,16 @@ html[data-theme="blush"] #s-home .log .msg.tutor{background:#faf2ff;border-color
 #parentExtras #disconnect{background:linear-gradient(135deg,#ff5d73,#e0364f)!important;color:#fff!important;border:0!important;border-radius:12px}
 #voiceCard .row select{flex:1 1 200px;width:auto}
 @media (max-width:820px){#r-form,.inv-form{grid-template-columns:1fr!important}.inv-form #inv-make{grid-column:1}#act-list{grid-template-columns:1fr}}
+/* Profile sheet actions (Dec 17 2026): Theme, Parent Center and Sign out moved here from the Home footer and the top bar. */
+#s-home .side-foot #doneBtn{grid-column:1/-1;justify-content:center}
+#meSheet .me-acts{display:flex;flex-direction:column;gap:8px;padding-top:4px;border-top:1px solid var(--glass-line,var(--line))}
+#meSheet .me-act{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 14px;border-radius:14px;border:1px solid var(--glass-line,var(--line));background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));color:var(--ink);font:600 15px/1.2 var(--body);text-align:start;cursor:pointer}
+#meSheet .me-act[hidden]{display:none}
+#meSheet .me-act img{filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+#meSheet .me-act .chev{margin-inline-start:auto;font-size:20px;color:var(--muted)}
+#meSheet .me-act:hover{border-color:color-mix(in srgb,#4aa8ff 60%,transparent);box-shadow:0 0 18px -8px #4aa8ff}
+#meSheet .me-act.out{border-color:color-mix(in srgb,#ff5d73 45%,transparent);color:#ff9aa8}
+html[dir=rtl] #meSheet .me-act .chev{transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -1494,9 +1504,6 @@ html[data-theme="blush"] #s-home .log .msg.tutor{background:#faf2ff;border-color
     </div>
     <div class="side-foot">
       <button class="ghost" type="button" id="doneBtn" data-i18n="home.done">Done for today</button>
-      <button class="ghost" type="button" id="parentBtn" data-i18n="home.parent">Parent Center</button>
-      <button class="ghost" type="button" id="themeBtn" data-i18n="home.themeBtn">Theme</button>
-      <button class="ghost" type="button" id="signOutBtn" data-i18n="home.signOut" hidden>Sign out</button>
       <p class="legal">© 2026 Tutr. All rights reserved. Tutr™ and the Tutr logo are trademarks of Tutr.</p>
     </div>
   </aside>
@@ -1632,6 +1639,11 @@ html[data-theme="blush"] #s-home .log .msg.tutor{background:#faf2ff;border-color
     <div class="me-row2"><div class="me-sec"><h3 data-tx>Crown</h3><div class="me-opts" id="meCrowns"></div></div><div class="me-sec"><h3 data-tx>Arena sounds</h3><div class="me-opts" id="meSounds"></div></div></div>
     <p class="error" id="meErr" role="alert"></p>
     <span class="muted" style="font-size:12px;margin-top:-4px" data-tx>More sound packs coming soon</span>
+    <div class="me-acts">
+      <button class="me-act" type="button" id="themeBtn"><img src="art/ui2/palette.webp" alt="" width="30" height="30"><span data-tx>Theme and language</span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="me-act" type="button" id="parentBtn"><img src="art/ui2/parent.webp" alt="" width="30" height="30"><span data-i18n="home.parent">Parent Center</span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="me-act out" type="button" id="signOutBtn" hidden><img src="art/ui3/lock.webp" alt="" width="30" height="30"><span id="signOutTx" data-i18n="home.signOut">Sign out</span><span class="chev" aria-hidden="true">›</span></button>
+    </div>
     <div class="me-foot">
       <button class="ghost" type="button" id="meClose" data-i18n="common.close">Close</button>
       <a class="cta" href="card.html"><span data-tx>My Profile</span> →</a>
@@ -1950,7 +1962,7 @@ async function start() {
       if (!me || !me.role) { PAPT_SESSION.clear(); openSignin(info); return; }
       document.documentElement.dataset.role = me.role;
       $('signOutBtn').hidden = false;
-      $('signOutBtn').dataset.i18n = me.role === 'parent' ? 'home.signOutParent' : 'home.signOut'; $('signOutBtn').textContent = PAPT_I18N.t($('signOutBtn').dataset.i18n);
+      $('signOutTx').dataset.i18n = me.role === 'parent' ? 'home.signOutParent' : 'home.signOut'; $('signOutTx').textContent = PAPT_I18N.t($('signOutTx').dataset.i18n);
       if (me.role === 'student') PAPT_PROFILE.set(me.profile.id);
       else if (!whoList.find(p => p.id === PAPT_PROFILE.id) && whoList[0]) PAPT_PROFILE.set(whoList[0].id);
     } else {
@@ -3077,6 +3089,8 @@ arenaTabs.forEach(tab => tab.addEventListener('click', () => {
   arenaTabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
   document.querySelectorAll('.arena .pane').forEach(p => { p.hidden = p.dataset.pane !== tab.dataset.tab; });
 }));
+// Theme, Parent Center and Sign out live in the profile sheet now (Dec 17 2026); close the sheet before each one opens its own screen.
+['themeBtn', 'parentBtn', 'signOutBtn'].forEach(id => $(id).addEventListener('click', () => { if ($('meSheet').open) $('meSheet').close(); }, { capture: true }));
 $('themeBtn').addEventListener('click', () => window.PAPT_THEME && PAPT_THEME.open());
 
 // ---------------------------------------------------------------- photos and screen snaps

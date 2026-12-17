@@ -1534,4 +1534,5 @@
  "Before the reading": "Antes de la lectura",
  "After the reading": "Después de la lectura",
  "The whole lesson": "La lección completa",
+ "Theme and language": "Tema e idioma",
 };

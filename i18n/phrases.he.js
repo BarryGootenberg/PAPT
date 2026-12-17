@@ -1538,4 +1538,5 @@
  "Before the reading": "לפני הקריאה",
  "After the reading": "אחרי הקריאה",
  "The whole lesson": "כל השיעור",
+ "Theme and language": "ערכת צבעים ושפה",
 };

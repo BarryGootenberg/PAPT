@@ -50,7 +50,7 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
     left.innerHTML = '<button type="button" class="pnav-btn pnav-back" id="pnavBack"><span class="i" aria-hidden="true">⬅</span> <span class="t"></span></button>';
     const right = document.createElement('nav');
     right.className = 'pnav-fab r';
-    const withTheme = document.body.dataset.navTheme !== 'off';
+    const withTheme = document.body.dataset.navTheme === 'on';   // Theme lives in the profile sheet now (Dec 17 2026)
     // Every main place in the app, one tap from anywhere. The current page is marked.
     const PLACES = [
       ['./', '🏠', 'nav.go.home', 'Home', 'home'],
