@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-shoe" data-states="untied x-knot bunny-ears tied" role="img" aria-label="A sneaker with laces, seen from above">
+<style>.sc-shoe .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-shoe .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-shoe .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}.sc-shoe .lay{opacity:0;transition:opacity .4s,transform .5s}
+.sc-shoe .shoe{fill:var(--accent,#2f9bff);stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-shoe .lace{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.sc-shoe.s-untied #l-untied,.sc-shoe.s-x-knot #l-x,.sc-shoe.s-bunny-ears #l-ears,.sc-shoe.s-tied #l-tied{opacity:1}
+</style>
+<path class="shoe" d="M160 20 q50 0 54 70 q4 60 -6 100 q-12 34 -48 34 q-36 0 -48 -34 q-10 -40 -6 -100 q4 -70 54 -70 z"/>
+<rect x="126" y="70" width="68" height="90" rx="10" fill="color-mix(in srgb,var(--accent,#2f9bff) 70%,#000)"/>
+<g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"><line x1="134" y1="84" x2="186" y2="84"/><line x1="134" y1="104" x2="186" y2="104"/><line x1="134" y1="124" x2="186" y2="124"/><line x1="134" y1="144" x2="186" y2="144"/></g>
+<g id="l-untied" class="lay"><path class="lace" d="M134 78 q-30 10 -60 0 q-20 -6 -34 6"/><path class="lace" d="M186 78 q30 10 60 0 q20 -6 34 6"/></g>
+<g id="l-x" class="lay"><path class="lace" d="M134 78 l26 -14 l26 14"/><path class="lace" d="M140 60 q-40 0 -70 10"/><path class="lace" d="M180 60 q40 0 70 10"/></g>
+<g id="l-ears" class="lay"><path class="lace" d="M160 64 q-44 -8 -40 -36 q8 -18 30 4 z"/><path class="lace" d="M160 64 q44 -8 40 -36 q-8 -18 -30 4 z"/><path class="lace" d="M150 74 q-20 20 -40 26 M170 74 q20 20 40 26"/></g>
+<g id="l-tied" class="lay"><path class="lace" d="M160 66 q-34 -6 -30 -28 q8 -12 24 6 z"/><path class="lace" d="M160 66 q34 -6 30 -28 q-8 -12 -24 6 z"/><circle cx="160" cy="66" r="6" fill="#fff"/><path class="lace" d="M156 70 q-10 20 -20 30 M164 70 q10 20 20 30"/></g>
+<line id="pull-tight" class="guide" x1="160" y1="110" x2="160" y2="30"/>
+<circle id="hot-laces" class="hot" cx="160" cy="70" r="22"/>
+</svg>

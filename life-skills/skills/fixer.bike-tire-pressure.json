@@ -1,0 +1,79 @@
+{
+  "id": "fixer.bike-tire-pressure",
+  "branch": "fixer",
+  "tier": 2,
+  "title": "Pump Up Your Tires",
+  "tagline": "Roll faster and stop pinch flats",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Never pump past the max PSI printed on the tire."
+  ],
+  "requires": [
+    "fixer.toolbox"
+  ],
+  "hideout_item": {
+    "id": "floor-pump",
+    "name": "Bike floor pump"
+  },
+  "card": {
+    "name": "Smooth Roller",
+    "flavor": "Read the sidewall, stop at the line."
+  },
+  "irl_quest": {
+    "title": "Sidewall check",
+    "do": "Go look at a bike tire at home and read the recommended PSI range printed on the rubber side."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "read-psi-pump",
+      "star": 1,
+      "title": "Read the PSI, Pump",
+      "band": "3-5",
+      "scene": "bike-wheel.svg",
+      "steps": [
+        {
+          "state": [
+            "soft"
+          ],
+          "show": "Find the recommended PSI printed right on the rubber sidewall.",
+          "say": "Every tire tells you its exact safe air range. Guessing can pop a tube or leave it squishy.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-psi",
+            "prompt": "Tap the PSI number on the sidewall",
+            "done": [
+              "psi-zoom"
+            ]
+          }
+        },
+        {
+          "state": [
+            "valve-open"
+          ],
+          "show": "Unscrew the valve cap, lock the pump head on, and pump smoothly.",
+          "say": "Stop right inside the printed PSI range—not over the max line.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-pump",
+            "dir": "down",
+            "min": 50,
+            "prompt": "Push down to pump up the tire",
+            "done": [
+              "pumped"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NHTSA - Bicycle Safety",
+      "url": "https://www.nhtsa.gov/road-safety/bicycle-safety",
+      "license": "Public domain (US government)",
+      "used_for": "proper bike tire inflation safety check"
+    }
+  ]
+}

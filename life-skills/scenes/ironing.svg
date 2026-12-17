@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-iron" data-states="wrinkled collar body" role="img" aria-label="A shirt on an ironing board with an iron">
+<style>.sc-iron .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-iron .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-iron .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}.sc-iron .lay{opacity:0;transition:opacity .4s,transform .5s}
+.sc-iron .board{fill:#9fb7d6;stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-iron .fab{fill:#f4f6fa;stroke:var(--line,#1f4f86);stroke-width:2}
+.sc-iron .wr{fill:none;stroke:#9aa8b8;stroke-width:2;stroke-linecap:round;transition:opacity .5s}
+.sc-iron.s-collar #wr-collar,.sc-iron.s-body .wr{opacity:0}
+.sc-iron #crisp{opacity:0;transition:opacity .5s .2s}.sc-iron.s-body #crisp{opacity:1}
+.sc-iron #iron{transition:transform .7s}.sc-iron.s-collar #iron{transform:translate(-120px,-40px)}
+</style>
+<path class="board" d="M20 120 q0 -40 60 -40 h200 q20 0 20 40 q0 40 -20 40 h-200 q-60 0 -60 -40 z"/>
+<line x1="90" y1="160" x2="60" y2="224" class="ln"/><line x1="240" y1="160" x2="270" y2="224" class="ln"/>
+<path class="fab" d="M70 96 h60 l18 -10 l18 10 h70 v48 h-70 l-18 10 l-18 -10 h-60 z"/>
+<path class="fab" d="M130 96 l18 -14 l18 14 l-18 10 z"/><rect id="tag" x="142" y="92" width="12" height="8" rx="2" fill="var(--good,#2fe0b0)"/>
+<g id="wr-collar" class="wr"><path d="M136 100 q6 -4 12 0 t12 0"/></g>
+<g class="wr"><path d="M84 112 q10 -6 20 0 t20 0"/><path d="M190 120 q10 -6 20 0 t20 0"/><path d="M96 132 q8 -5 16 0"/><path d="M206 136 q8 -5 16 0"/></g>
+<g id="crisp" stroke="var(--good,#2fe0b0)" stroke-width="2" fill="none"><path d="M60 80 l4 8 l8 4 l-8 4 l-4 8 l-4 -8 l-8 -4 l8 -4 z"/></g>
+<g id="iron"><path d="M240 40 q-4 24 -36 30 h50 q8 0 8 -10 v-20 z" fill="var(--accent,#2f9bff)" stroke="var(--ink,#eaf4ff)" stroke-width="2.5"/><rect x="240" y="20" width="22" height="22" rx="8" fill="none" stroke="var(--ink,#eaf4ff)" stroke-width="3"/><rect id="heel" x="252" y="62" width="14" height="10" rx="3" fill="var(--pink,#ff6b9d)"/></g>
+<line id="mv-press" class="guide" x1="110" y1="96" x2="190" y2="96"/>
+<rect id="hot-label" class="hot" x="132" y="84" width="32" height="24" rx="6"/>
+<rect id="hot-heel" class="hot" x="196" y="16" width="76" height="62" rx="10"/>
+</svg>

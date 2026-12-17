@@ -1,0 +1,98 @@
+{
+  "id": "home.iron-shirt",
+  "branch": "home",
+  "tier": 3,
+  "title": "Iron a Shirt",
+  "tagline": "Sharp collar, zero scorched fabric",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Always rest a hot iron upright on its heel.",
+    "Check the care tag heat setting before touching fabric."
+  ],
+  "requires": [
+    "home.fold-shirt"
+  ],
+  "hideout_item": {
+    "id": "steam-iron",
+    "name": "Compact steam iron"
+  },
+  "card": {
+    "name": "Crisp Press",
+    "flavor": "Collar, cuffs, front, back."
+  },
+  "irl_quest": {
+    "title": "Press one collar",
+    "do": "With a parent nearby, check a shirt's tag and press only the collar flat."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "collar-cuffs-body",
+      "star": 1,
+      "title": "Collar, Cuffs, Body",
+      "band": "9-12",
+      "scene": "ironing.svg",
+      "steps": [
+        {
+          "state": [
+            "wrinkled"
+          ],
+          "show": "Check the inside care tag before picking a heat setting.",
+          "say": "One dot means low heat for delicate fabrics; two is medium; three is high for cotton or linen.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-label",
+            "prompt": "Tap the care tag to check heat",
+            "done": [
+              "collar"
+            ]
+          }
+        },
+        {
+          "state": [
+            "collar"
+          ],
+          "show": "Iron in order so you don't re-wrinkle finished parts.",
+          "say": "Start with the small stiff pieces—collar and cuffs—then press the shoulders and big body panels.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the ironing sequence",
+            "items": [
+              "Back & front body",
+              "Collar first",
+              "Sleeves & cuffs"
+            ],
+            "answer": [
+              "Collar first",
+              "Sleeves & cuffs",
+              "Back & front body"
+            ]
+          }
+        },
+        {
+          "state": [
+            "body"
+          ],
+          "show": "Glide steadily—never park a hot iron flat on fabric.",
+          "say": "Always stand the iron upright on its heel whenever you pause to move the shirt.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-heel",
+            "prompt": "Tap the heel rest to park the iron"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "care tag dot system and ironing sequence"
+    }
+  ]
+}

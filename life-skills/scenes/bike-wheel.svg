@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-wheel" data-states="soft psi-zoom valve-open pumped" role="img" aria-label="A bike wheel with a floor pump">
+<style>.sc-wheel .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-wheel .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-wheel .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}.sc-wheel .lay{opacity:0;transition:opacity .4s,transform .5s}
+.sc-wheel .tire{fill:none;stroke:#2b2f36;stroke-width:16;transition:all .6s}.sc-wheel .rim{fill:none;stroke:var(--muted,#8fb0d3);stroke-width:3}
+.sc-wheel #tire-soft{opacity:1}.sc-wheel #tire-firm{opacity:0}.sc-wheel.s-pumped #tire-soft{opacity:0}.sc-wheel.s-pumped #tire-firm{opacity:1}
+.sc-wheel #zoom{opacity:0;transition:opacity .4s}.sc-wheel.s-psi-zoom #zoom{opacity:1}
+.sc-wheel #cap{transition:transform .5s,opacity .5s}.sc-wheel.s-valve-open #cap,.sc-wheel.s-pumped #cap{transform:translate(18px,-24px);opacity:0}
+.sc-wheel #hose{opacity:.35;transition:opacity .4s}.sc-wheel.s-valve-open #hose,.sc-wheel.s-pumped #hose{opacity:1}
+.sc-wheel.s-pumped #pump-handle{animation:sc-wheel-p .5s ease-in-out 3}@keyframes sc-wheel-p{50%{transform:translateY(22px)}}
+.sc-wheel #ok{opacity:0;transition:opacity .4s .6s}.sc-wheel.s-pumped #ok{opacity:1}
+</style>
+<rect class="counter" x="10" y="208" width="300" height="22" rx="6"/>
+<g id="wheel"><ellipse id="tire-soft" class="tire" cx="110" cy="134" rx="74" ry="66"/><circle id="tire-firm" class="tire" cx="110" cy="130" r="74"/>
+  <circle class="rim" cx="110" cy="132" r="62"/><g stroke="var(--muted,#8fb0d3)" stroke-width="1.5"><line x1="110" y1="70" x2="110" y2="194"/><line x1="48" y1="132" x2="172" y2="132"/><line x1="66" y1="88" x2="154" y2="176"/><line x1="154" y1="88" x2="66" y2="176"/></g><circle cx="110" cy="132" r="8" fill="var(--panel2,#11284a)" stroke="var(--ink,#eaf4ff)" stroke-width="2"/>
+  <text x="62" y="76" class="lbl" style="fill:#c7cfda;font-size:8px" transform="rotate(-30 62 76)">40–65 PSI</text>
+  <g id="valve"><rect x="106" y="186" width="8" height="16" fill="#c7cfda" stroke="var(--ink,#eaf4ff)" stroke-width="1.5"/><rect id="cap" x="104" y="200" width="12" height="9" rx="2" fill="#3a3f48"/></g></g>
+<g id="pump"><rect x="250" y="190" width="50" height="10" rx="4" fill="var(--panel2,#11284a)" stroke="var(--ink,#eaf4ff)" stroke-width="2"/><rect x="266" y="90" width="18" height="100" rx="6" fill="var(--accent,#2f9bff)" stroke="var(--ink,#eaf4ff)" stroke-width="2"/>
+  <g id="pump-handle"><rect x="272" y="62" width="6" height="30" fill="#c7cfda"/><rect x="246" y="54" width="58" height="12" rx="6" fill="#3a3f48" stroke="var(--ink,#eaf4ff)" stroke-width="2"/></g>
+  <circle cx="275" cy="122" r="9" fill="#fff" stroke="var(--ink,#eaf4ff)" stroke-width="1.5"/></g>
+<path id="hose" d="M268 180 q-40 30 -150 22" fill="none" stroke="#3a3f48" stroke-width="5" stroke-linecap="round"/>
+<g id="zoom"><circle cx="210" cy="56" r="44" fill="var(--bg,#07111f)" stroke="var(--accent2,#31d0ff)" stroke-width="3"/><path d="M172 76 a46 46 0 0 1 76 0" fill="none" stroke="#2b2f36" stroke-width="22"/><text x="182" y="72" style="font:800 15px system-ui;fill:#e9edf3">40–65 PSI</text></g>
+<g id="ok"><circle cx="110" cy="40" r="13" fill="var(--good,#2fe0b0)"/><path d="M103 40 l5 5 l9 -10" fill="none" stroke="#00221a" stroke-width="3" stroke-linecap="round"/></g>
+<line id="mv-pump" class="guide" x1="236" y1="50" x2="236" y2="130"/>
+<rect id="hot-psi" class="hot" x="44" y="56" width="70" height="36" rx="10"/>
+<rect id="hot-valve" class="hot" x="96" y="180" width="28" height="32" rx="6"/>
+</svg>

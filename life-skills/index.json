@@ -21,7 +21,15 @@
     "kitchen.food-safety",
     "kitchen.scrambled-eggs",
     "kitchen.knife-basics",
-    "kitchen.read-recipe"
+    "kitchen.read-recipe",
+    "home.sort-laundry",
+    "home.dishes",
+    "home.room-reset",
+    "home.run-laundry",
+    "home.iron-shirt",
+    "fixer.tie-shoes",
+    "fixer.toolbox",
+    "fixer.bike-tire-pressure"
   ],
   "scenarios": [],
   "talk": []

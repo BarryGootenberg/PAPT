@@ -1,0 +1,72 @@
+{
+  "id": "fixer.toolbox",
+  "branch": "fixer",
+  "tier": 1,
+  "title": "Pick the Right Tool",
+  "tagline": "Never strip a screw with the wrong driver",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Ask before using tools and put every tool back when done."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "mini-toolbox",
+    "name": "Red metal toolbox"
+  },
+  "card": {
+    "name": "Tool Scout",
+    "flavor": "Right tip saves every screw."
+  },
+  "irl_quest": {
+    "title": "Tool match",
+    "do": "With a parent, find a Phillips screwdriver, a flathead screwdriver, and a tape measure in your home toolbox."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "toolbox-basics",
+      "star": 1,
+      "title": "Toolbox Basics",
+      "band": "3-5",
+      "scene": "toolbox.svg",
+      "steps": [
+        {
+          "state": [
+            "phillips"
+          ],
+          "show": "A screw has a plus-sign (+) head. Which tool fits?",
+          "say": "Match the cross shape to a Phillips screwdriver so the tip doesn't slip and chew up the metal.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-phillips",
+            "prompt": "Tap the Phillips screwdriver",
+            "done": [
+              "open"
+            ]
+          }
+        },
+        {
+          "state": [
+            "open"
+          ],
+          "show": "You need to measure if a desk fits through a doorway.",
+          "say": "Grab the tape measure—the hook at the tip slides slightly so inside and outside measurements stay exact.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-tape",
+            "prompt": "Tap the tape measure"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "basic household tool identification"
+    }
+  ]
+}

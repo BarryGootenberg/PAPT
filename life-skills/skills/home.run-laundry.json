@@ -1,0 +1,82 @@
+{
+  "id": "home.run-laundry",
+  "branch": "home",
+  "tier": 2,
+  "title": "Run a Load of Laundry",
+  "tagline": "Clean clothes and zero dryer fires",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Clean the dryer lint trap EVERY single load to prevent fires."
+  ],
+  "requires": [
+    "home.sort-laundry"
+  ],
+  "hideout_item": {
+    "id": "laundry-jug",
+    "name": "Detergent dispenser"
+  },
+  "card": {
+    "name": "Wash Boss",
+    "flavor": "Cold water saves color. Clean the trap."
+  },
+  "irl_quest": {
+    "title": "Run one load",
+    "do": "With a parent's okay, run one cold wash cycle and clear the dryer lint trap before starting the dryer."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "washer-dryer",
+      "star": 1,
+      "title": "Washer, Dryer, Lint Trap",
+      "band": "6-8",
+      "scene": "laundry.svg",
+      "steps": [
+        {
+          "state": [
+            "washer"
+          ],
+          "show": "Pick the safest water temp for everyday mixed colors.",
+          "say": "Cold water cleans modern detergent great, stops shrinking, and saves electricity.",
+          "interact": {
+            "type": "tool",
+            "prompt": "Best temp for everyday colors?",
+            "options": [
+              "Cold water",
+              "Hot water",
+              "Dry cycle"
+            ],
+            "answer": "Cold water",
+            "why": "Cold water keeps colors bright and prevents shirts from shrinking."
+          }
+        },
+        {
+          "state": [
+            "dryer-lint"
+          ],
+          "show": "BEFORE turning on the dryer, clean the lint trap.",
+          "say": "Trapped dryer lint is super flammable and is a top cause of home dryer fires.",
+          "interact": {
+            "type": "fold",
+            "line": "#pull-lint",
+            "dir": "up",
+            "min": 50,
+            "prompt": "Pull the lint screen up to clean it",
+            "done": [
+              "clean-trap"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "USFA - Clothes Dryer Fire Safety",
+      "url": "https://www.usfa.fema.gov",
+      "license": "Public domain (US government)",
+      "used_for": "lint trap cleaning fire-safety rule"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "home.dishes",
+  "branch": "home",
+  "tier": 2,
+  "title": "Dish Duty",
+  "tagline": "Cleanest-to-dirtiest saves half the scrubbing",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Never reach blindly into soapy water if sharp knives might be inside."
+  ],
+  "requires": [
+    "kitchen.wash-hands"
+  ],
+  "hideout_item": {
+    "id": "dish-rack",
+    "name": "Drying rack"
+  },
+  "card": {
+    "name": "Sink Hero",
+    "flavor": "Glasses first, greasy pans last."
+  },
+  "irl_quest": {
+    "title": "After-dinner sink",
+    "do": "Wash 5 cups, plates, or bowls by hand in order from cleanest to dirtiest."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "hand-wash",
+      "star": 1,
+      "title": "Hand-Wash Order",
+      "band": "3-5",
+      "scene": "sink.svg",
+      "steps": [
+        {
+          "state": [
+            "dry"
+          ],
+          "show": "Wash cleanest items first so your dishwater stays fresh.",
+          "say": "Start with water glasses and mugs, then plates, then bowls, and save greasy pans for dead last.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order dishes from first to last",
+            "items": [
+              "Greasy frying pan",
+              "Water glasses",
+              "Silverware & plates",
+              "Food-stuck bowls"
+            ],
+            "answer": [
+              "Water glasses",
+              "Silverware & plates",
+              "Food-stuck bowls",
+              "Greasy frying pan"
+            ]
+          }
+        },
+        {
+          "state": [
+            "soapy"
+          ],
+          "show": "Rinse until the soap feels completely gone.",
+          "say": "No slippery bubbles left behind, then set everything upside down in the rack to air dry.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-faucet",
+            "prompt": "Tap the faucet to rinse",
+            "done": [
+              "rinsed"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "cleanest-to-dirtiest handwashing sequence"
+    }
+  ]
+}

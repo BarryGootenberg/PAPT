@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-laundry" data-states="piles sorted washer dryer-lint clean-trap" role="img" aria-label="Laundry piles, a washer and a dryer">
+<style>.sc-laundry .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-laundry .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-laundry .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}.sc-laundry .lay{opacity:0;transition:opacity .4s,transform .5s}
+.sc-laundry .mach{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-laundry .door{fill:color-mix(in srgb,var(--accent2,#31d0ff) 25%,var(--bg,#07111f));stroke:var(--ink,#eaf4ff);stroke-width:2.5}
+.sc-laundry .dk{fill:#2b2f45;stroke:var(--ink,#eaf4ff);stroke-width:2}.sc-laundry .lt{fill:#ff9e7a;stroke:var(--ink,#eaf4ff);stroke-width:2}.sc-laundry .wt{fill:#f4f6fa;stroke:var(--line,#1f4f86);stroke-width:2}
+.sc-laundry.s-piles #g-piles,.sc-laundry.s-sorted #g-sorted,.sc-laundry.s-washer #g-washer,.sc-laundry.s-dryer-lint #g-dryer,.sc-laundry.s-clean-trap #g-dryer{opacity:1}
+.sc-laundry #lint-screen{transition:transform .6s}.sc-laundry.s-clean-trap #lint-screen{transform:translateY(-46px)}
+.sc-laundry #lint{transition:opacity .4s .4s}.sc-laundry.s-clean-trap #lint{opacity:0}
+.sc-laundry #dial{transform-box:fill-box;transform-origin:center;transition:transform .4s}
+</style>
+<rect class="counter" x="10" y="200" width="300" height="30" rx="6"/>
+<g id="g-piles" class="lay"><path d="M90 200 l-14 -60 h128 l-14 60 z" fill="#c9935a" stroke="var(--ink,#eaf4ff)" stroke-width="2.5"/>
+  <circle class="dk" cx="112" cy="140" r="18"/><circle class="lt" cx="140" cy="132" r="18"/><circle class="wt" cx="168" cy="140" r="18"/><circle class="dk" cx="152" cy="150" r="14"/><circle class="wt" cx="124" cy="152" r="13"/>
+  <g class="ln" style="opacity:.4"><rect x="226" y="160" width="60" height="40" rx="6"/><text class="lbl" x="232" y="184">3 spots</text></g></g>
+<g id="g-sorted" class="lay"><g><ellipse class="dk" cx="70" cy="180" rx="44" ry="22"/><ellipse class="dk" cx="70" cy="164" rx="34" ry="16"/><text class="lbl" x="48" y="222">DARKS</text></g>
+  <g><ellipse class="lt" cx="160" cy="180" rx="44" ry="22"/><ellipse class="lt" cx="160" cy="164" rx="34" ry="16"/><text class="lbl" x="140" y="222">LIGHTS</text></g>
+  <g><ellipse class="wt" cx="250" cy="180" rx="44" ry="22"/><ellipse class="wt" cx="250" cy="164" rx="34" ry="16"/><text class="lbl" x="228" y="222">WHITES</text></g></g>
+<g id="g-washer" class="lay"><rect class="mach" x="90" y="40" width="140" height="160" rx="10"/><rect class="mach" x="90" y="40" width="140" height="34" rx="10"/>
+  <g id="dial"><circle cx="200" cy="57" r="11" fill="var(--accent,#2f9bff)" stroke="var(--ink,#eaf4ff)" stroke-width="2"/><line x1="200" y1="57" x2="200" y2="48" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+  <rect x="104" y="48" width="40" height="16" rx="3" fill="#fff" stroke="var(--line,#1f4f86)" stroke-width="1.5"/><text class="lbl" x="150" y="61" style="font-size:9px">COLD</text>
+  <circle class="door" cx="160" cy="134" r="46"/><circle cx="160" cy="134" r="34" fill="none" stroke="var(--ink,#eaf4ff)" stroke-width="1.5" opacity=".5"/></g>
+<g id="g-dryer" class="lay"><rect class="mach" x="90" y="40" width="140" height="160" rx="10"/><circle class="door" cx="160" cy="134" r="46"/>
+  <rect x="134" y="92" width="52" height="14" rx="3" fill="var(--bg,#07111f)" stroke="var(--ink,#eaf4ff)" stroke-width="2"/>
+  <g id="lint-screen"><rect x="138" y="58" width="44" height="44" rx="4" fill="#d7dde6" stroke="var(--ink,#eaf4ff)" stroke-width="2"/><rect id="lint" x="144" y="64" width="32" height="32" rx="3" fill="#8d939c"/></g>
+  <text class="lbl" x="196" y="76">lint trap</text></g>
+<line id="pull-lint" class="guide" x1="160" y1="100" x2="160" y2="20"/>
+<circle id="hot-darks" class="hot" cx="118" cy="146" r="28"/>
+<circle id="hot-dial" class="hot" cx="200" cy="57" r="18"/>
+<rect id="hot-lint" class="hot" x="130" y="54" width="60" height="56" rx="8"/>
+</svg>

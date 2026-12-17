@@ -1,0 +1,48 @@
+{
+  "scene": "laundry.svg",
+  "object": "Three laundry piles (darks, lights, whites) beside a front-loading washer and dryer with a visible lint trap",
+  "view": "front-angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "piles",
+      "what": "One mixed basket of dark, light, and white clothes beside three empty spots"
+    },
+    {
+      "name": "sorted",
+      "what": "Three neat sorted piles: darks, lights, whites"
+    },
+    {
+      "name": "washer",
+      "what": "Washer control dial, detergent tray, and open drum"
+    },
+    {
+      "name": "dryer-lint",
+      "what": "Dryer door open with the lint screen pulled halfway out showing gray lint"
+    },
+    {
+      "name": "clean-trap",
+      "what": "Lint screen clean and ready to slide back into the dryer"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-darks",
+      "what": "Over the dark clothes pile"
+    },
+    {
+      "id": "hot-dial",
+      "what": "Over the washer temperature dial"
+    },
+    {
+      "id": "hot-lint",
+      "what": "Over the lint screen inside the dryer door"
+    }
+  ],
+  "guides": [
+    {
+      "id": "pull-lint",
+      "dir": "up",
+      "what": "Arrow pulling the lint screen straight up out of its slot"
+    }
+  ]
+}

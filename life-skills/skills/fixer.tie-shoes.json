@@ -1,0 +1,78 @@
+{
+  "id": "fixer.tie-shoes",
+  "branch": "fixer",
+  "tier": 1,
+  "title": "Tie Your Shoes",
+  "tagline": "Locked-in laces that never trip you up",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "sneaker",
+    "name": "Practice sneaker"
+  },
+  "card": {
+    "name": "Lace Master",
+    "flavor": "Cross, tuck, loop, pull snug."
+  },
+  "irl_quest": {
+    "title": "Double knot test",
+    "do": "Tie both of your sneakers and run across the yard or hallway to test if they stay tied."
+  },
+  "speedrun": {
+    "label": "Tie one shoe",
+    "par_seconds": 25
+  },
+  "variants": [
+    {
+      "id": "bunny-ears",
+      "star": 1,
+      "title": "Bunny Ears",
+      "band": "1-2",
+      "scene": "shoe.svg",
+      "steps": [
+        {
+          "state": [
+            "untied"
+          ],
+          "show": "Cross the two laces into an X and pull tight.",
+          "say": "Make an X with both strings, tuck one end under, and pull gently to make the starter knot.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-laces",
+            "prompt": "Tap the crossing point",
+            "done": [
+              "x-knot"
+            ]
+          }
+        },
+        {
+          "state": [
+            "x-knot"
+          ],
+          "show": "Make two bunny-ear loops, cross them, and tuck one through.",
+          "say": "Fold each lace into a loop, wrap one bunny ear around and through the hole, then pull both snug.",
+          "interact": {
+            "type": "fold",
+            "line": "#pull-tight",
+            "dir": "up",
+            "min": 50,
+            "prompt": "Pull up to tighten the bow",
+            "done": [
+              "tied"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "bunny-ears shoelace tying method"
+    }
+  ]
+}

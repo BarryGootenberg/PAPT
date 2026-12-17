@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-tools" data-states="open phillips flat" role="img" aria-label="An open toolbox with basic tools">
+<style>.sc-tools .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-tools .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-tools .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}.sc-tools .lay{opacity:0;transition:opacity .4s,transform .5s}
+.sc-tools .box{fill:#d94848;stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-tools .steel{fill:#c7cfda;stroke:var(--ink,#eaf4ff);stroke-width:2}
+.sc-tools .hand{fill:var(--accent,#2f9bff);stroke:var(--ink,#eaf4ff);stroke-width:2}
+.sc-tools #zoom{opacity:0;transition:opacity .4s}.sc-tools.s-phillips #zoom,.sc-tools.s-flat #zoom{opacity:1}
+.sc-tools #z-flat,.sc-tools #z-ph{display:none}.sc-tools.s-phillips #z-ph,.sc-tools.s-flat #z-flat{display:inline}
+</style>
+<path class="box" d="M20 100 h280 v110 a10 10 0 0 1 -10 10 h-260 a10 10 0 0 1 -10 -10 z"/><rect x="20" y="96" width="280" height="12" rx="4" fill="#b53636"/>
+<g id="hammer"><rect x="40" y="120" width="10" height="80" rx="4" fill="#c9935a" stroke="var(--ink,#eaf4ff)" stroke-width="2"/><path class="steel" d="M28 114 h40 l6 10 h-18 v6 h-24 z"/></g>
+<g id="phillips"><rect class="hand" x="92" y="150" width="16" height="50" rx="6"/><rect class="steel" x="97" y="118" width="6" height="34"/><path class="steel" d="M97 118 l3 -8 l3 8 z"/><text class="lbl" x="88" y="214" style="fill:#fff">+</text></g>
+<g id="flathead"><rect x="132" y="150" width="16" height="50" rx="6" fill="#ffc531" stroke="var(--ink,#eaf4ff)" stroke-width="2"/><rect class="steel" x="137" y="114" width="6" height="38"/><text class="lbl" x="136" y="214" style="fill:#fff">–</text></g>
+<g id="pliers"><path class="steel" d="M178 116 l10 0 l6 36 l-8 2 z"/><path class="steel" d="M198 116 l10 0 l-4 38 l-8 -2 z"/><path d="M186 152 l-6 48 M196 152 l8 48" stroke="#d94848" stroke-width="8" stroke-linecap="round"/></g>
+<g id="tape"><rect x="232" y="130" width="54" height="54" rx="12" fill="#ffd400" stroke="var(--ink,#eaf4ff)" stroke-width="2.5"/><circle cx="259" cy="157" r="12" fill="#3a3f48"/><rect x="232" y="176" width="30" height="8" fill="#ffe97a" stroke="var(--ink,#eaf4ff)" stroke-width="1.5"/></g>
+<g id="zoom"><circle cx="230" cy="54" r="40" fill="var(--bg,#07111f)" stroke="var(--accent2,#31d0ff)" stroke-width="3"/><circle cx="230" cy="54" r="26" fill="#c7cfda" stroke="var(--ink,#eaf4ff)" stroke-width="2"/>
+  <g id="z-ph"><rect x="226" y="38" width="8" height="32" rx="2" fill="#3a3f48"/><rect x="214" y="50" width="32" height="8" rx="2" fill="#3a3f48"/></g>
+  <g id="z-flat"><rect x="214" y="50" width="32" height="8" rx="2" fill="#3a3f48"/></g></g>
+<rect id="hot-phillips" class="hot" x="84" y="104" width="32" height="104" rx="8"/>
+<rect id="hot-tape" class="hot" x="226" y="124" width="66" height="66" rx="12"/>
+</svg>

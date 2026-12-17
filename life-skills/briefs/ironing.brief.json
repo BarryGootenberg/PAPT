@@ -1,0 +1,36 @@
+{
+  "scene": "ironing.svg",
+  "object": "A button-down shirt laid on a padded ironing board with a steam iron resting upright on its heel",
+  "view": "top-down angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "wrinkled",
+      "what": "Wrinkled shirt laid flat on the ironing board, iron resting upright on its heel"
+    },
+    {
+      "name": "collar",
+      "what": "Collar flattened neatly at the top end of the board"
+    },
+    {
+      "name": "body",
+      "what": "Shirt front smoothed neatly with crisp lines"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-label",
+      "what": "Over the fabric care tag inside the collar"
+    },
+    {
+      "id": "hot-heel",
+      "what": "Over the flat heel rest of the upright iron"
+    }
+  ],
+  "guides": [
+    {
+      "id": "mv-press",
+      "dir": "right",
+      "what": "Horizontal glide line along the shirt collar"
+    }
+  ]
+}

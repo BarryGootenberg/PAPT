@@ -1,0 +1,40 @@
+{
+  "scene": "bike-wheel.svg",
+  "object": "Side view of a bicycle wheel showing the rubber tire sidewall with printed PSI numbers, the valve stem, and a floor pump",
+  "view": "side-view, centered, simple bold line art",
+  "states": [
+    {
+      "name": "soft",
+      "what": "Slightly flat bike tire resting low against the floor"
+    },
+    {
+      "name": "psi-zoom",
+      "what": "Magnified view of sidewall reading '40-65 PSI'"
+    },
+    {
+      "name": "valve-open",
+      "what": "Valve stem cap removed, ready for pump nozzle"
+    },
+    {
+      "name": "pumped",
+      "what": "Firm, round bike tire at proper pressure"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-psi",
+      "what": "Over the PSI range stamped on the tire sidewall"
+    },
+    {
+      "id": "hot-valve",
+      "what": "Over the metal air valve stem"
+    }
+  ],
+  "guides": [
+    {
+      "id": "mv-pump",
+      "dir": "down",
+      "what": "Downward arrow on the floor pump handle"
+    }
+  ]
+}

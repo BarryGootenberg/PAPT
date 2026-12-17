@@ -1,0 +1,78 @@
+{
+  "id": "home.sort-laundry",
+  "branch": "home",
+  "tier": 2,
+  "title": "Sort the Laundry",
+  "tagline": "No more pink socks from one sneaky red shirt",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "home.fold-pants"
+  ],
+  "hideout_item": {
+    "id": "hamper-trio",
+    "name": "3-bin laundry sorter"
+  },
+  "card": {
+    "name": "Color Guard",
+    "flavor": "Darks, lights, whites—always."
+  },
+  "irl_quest": {
+    "title": "Sort one basket",
+    "do": "Sort a full basket of dirty laundry into darks, lights, and whites before washing."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "sort-and-labels",
+      "star": 1,
+      "title": "Darks, Lights, Whites",
+      "band": "3-5",
+      "scene": "laundry.svg",
+      "steps": [
+        {
+          "state": [
+            "piles"
+          ],
+          "show": "Keep dark colors away from white shirts.",
+          "say": "Dark dyes can bleed onto light clothes in the wash, especially in warm water.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-darks",
+            "prompt": "Tap the darks pile",
+            "done": [
+              "sorted"
+            ]
+          }
+        },
+        {
+          "state": [
+            "sorted"
+          ],
+          "show": "What do you check on a shirt before washing?",
+          "say": "Check the pockets for tissues or coins, and glance at the care tag inside the neck or side seam.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Smartest quick check before tossing jeans in the washer?",
+            "options": [
+              "Check every pocket for tissues, coins, or chapstick",
+              "Turn the washer to the hottest setting",
+              "Leave zippers wide open"
+            ],
+            "answer": "Check every pocket for tissues, coins, or chapstick",
+            "why": "One forgotten tissue turns into snow all over every dark shirt in the load."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "laundry sorting and pocket check steps"
+    }
+  ]
+}

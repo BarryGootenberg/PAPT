@@ -1,0 +1,30 @@
+{
+  "scene": "toolbox.svg",
+  "object": "An open red household toolbox showing a claw hammer, Phillips screwdriver, flathead screwdriver, pliers, and tape measure",
+  "view": "top-down, centered, simple bold line art",
+  "states": [
+    {
+      "name": "open",
+      "what": "Five basic tools laid out clearly inside an open toolbox"
+    },
+    {
+      "name": "phillips",
+      "what": "Close-up of a cross-shaped (+) screw head"
+    },
+    {
+      "name": "flat",
+      "what": "Close-up of a straight slot (-) screw head"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-phillips",
+      "what": "Over the Phillips (+) screwdriver"
+    },
+    {
+      "id": "hot-tape",
+      "what": "Over the yellow tape measure"
+    }
+  ],
+  "guides": []
+}

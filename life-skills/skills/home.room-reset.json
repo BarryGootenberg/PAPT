@@ -1,0 +1,89 @@
+{
+  "id": "home.room-reset",
+  "branch": "home",
+  "tier": 2,
+  "title": "10-Minute Room Reset",
+  "tagline": "Clear the floor fast without getting overwhelmed",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "home.make-bed"
+  ],
+  "hideout_item": {
+    "id": "desk-timer",
+    "name": "10-min desk timer"
+  },
+  "card": {
+    "name": "Speed Reset",
+    "flavor": "Trash, dishes, clothes, home spots."
+  },
+  "irl_quest": {
+    "title": "Beat the 10-minute timer",
+    "do": "Set a 10-minute timer and do all 4 room-reset passes in order."
+  },
+  "speedrun": {
+    "label": "4-pass room reset",
+    "par_seconds": 600
+  },
+  "variants": [
+    {
+      "id": "fast-clean",
+      "star": 1,
+      "title": "Fast Clean Routine",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Clean by category, not by wandering in circles.",
+          "say": "Doing one kind of item at a time tricks your brain into finishing twice as fast.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the 4 fast passes",
+            "items": [
+              "Put random items back home",
+              "Grab all trash",
+              "Take dishes to the sink",
+              "Toss dirty clothes in hamper"
+            ],
+            "answer": [
+              "Grab all trash",
+              "Take dishes to the sink",
+              "Toss dirty clothes in hamper",
+              "Put random items back home"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Make the bed last so you have a flat spot to sort.",
+          "say": "Clearing the bed makes the entire room immediately look 80% cleaner.",
+          "interact": {
+            "type": "pick",
+            "prompt": "What single spot makes the whole room look cleaner fastest?",
+            "options": [
+              "Clear the floor and make the bed",
+              "Reorganize your sticker box",
+              "Clean out the closet corners"
+            ],
+            "answer": "Clear the floor and make the bed",
+            "why": "Big flat surfaces like your floor and bed control how clean a room feels."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "4-pass room reset routine"
+    }
+  ]
+}
