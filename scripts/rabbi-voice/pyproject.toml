@@ -1,0 +1,31 @@
+# Rabbi voice test for PAPT: Hebrew ChatterBox (MIT, Resemble AI) + Phonikud, run on this PC's NVIDIA GPU.
+# setup.bat installs everything into this folder (.venv). Nothing here is part of the app.
+[project]
+name = "papt-rabbi-voice"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "chatterbox",
+    "phonikud>=0.4.1",
+    "phonikud-onnx>=1.0.6",
+    "torch==2.6.0",
+    "torchaudio==2.6.0",
+    "av>=12",
+    "soundfile>=0.12",
+    "numpy>=1.26",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+# The Phonikud author's ChatterBox fork (the one phonikud-chatterbox uses), pinned to a fixed commit.
+chatterbox = { git = "https://github.com/thewh1teagle/chatterbox.git", rev = "63e9aa909b22ed101ce8722ef21efe07d84c1c2b" }
+# GPU builds of PyTorch (CUDA 12.4) for the RTX card.
+torch = { index = "pytorch-cu124" }
+torchaudio = { index = "pytorch-cu124" }
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true

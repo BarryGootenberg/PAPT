@@ -1,0 +1,6 @@
+input/*
+!input/README.txt
+out/
+.venv/
+*.onnx
+uv.lock
