@@ -146,6 +146,13 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
 
     import torch
+    import perth
+    if getattr(perth, 'PerthImplicitWatermarker', None) is None:
+        # The Perth audio watermark has no Windows build; ChatterBox crashes without it, so pass the audio through as is.
+        class _NoWatermark:
+            def apply_watermark(self, wav, sample_rate=None, **kw):
+                return wav
+        perth.PerthImplicitWatermarker = _NoWatermark
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     from phonikud_onnx import Phonikud
     from phonikud import lexicon
