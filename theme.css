@@ -177,3 +177,21 @@ html[data-theme] .empty-state b{color:var(--ink);font:700 18px/1.2 var(--display
 html[data-theme] .banner{transform:none;padding:0;border:0;box-shadow:none;background:linear-gradient(180deg,var(--ink) 30%,color-mix(in srgb,#b39dff 75%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent;font-family:var(--display);font-weight:800;letter-spacing:-.03em;text-shadow:none}
 html[data-theme] .btn.go{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2)));color:var(--accent-ink);border-color:transparent;box-shadow:0 10px 24px -10px var(--accent),inset 0 1px 0 rgba(255,255,255,.3)}
 html[data-theme] dialog:focus,html[data-theme] dialog:focus-visible{outline:none}
+
+/* Theme sheet v8 (Dec 17 2026): "Make it yours" mockup. Pills with a round color dot and a colored glow, language as a segmented bar. */
+.theme-sheet .theme-panel{border-radius:22px;border:1px solid var(--glass-line,var(--line));background:var(--glass,none),var(--glass-bg,var(--panel));box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+.theme-sheet .theme-head h2{font:800 22px/1.1 var(--hd,var(--display));display:flex;align-items:center;gap:10px}
+.theme-sheet .theme-head h2::before{content:"";width:28px;height:28px;background:url(art/ui2/palette.webp) center/contain no-repeat}
+.theme-sheet .theme-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--glass-line,var(--line));background:transparent;color:var(--ink)}
+.theme-sheet .theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.theme-sheet .theme-opt{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border-radius:12px;text-align:start;font:600 14px/1.2 var(--body);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,transparent),transparent 80%)}
+.theme-sheet .theme-opt .theme-sw{flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8 0 18%,transparent 40%),var(--c)!important;box-shadow:0 0 10px var(--c)}
+.theme-sheet .theme-opt[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 40%,transparent),0 0 22px -6px var(--c)}
+.theme-sheet .theme-opt[aria-pressed="true"]::after{content:"✓";margin-inline-start:auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:12px;font-weight:800}
+.theme-sheet h3{font:700 14px/1.2 var(--body);text-transform:none;letter-spacing:0;color:var(--ink);margin:16px 0 6px}
+.theme-sheet .lang-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:3px;border-radius:12px;border:1px solid var(--glass-line,var(--line));background:color-mix(in srgb,var(--bg2) 60%,transparent)}
+.theme-sheet .lang-opt{border:0;border-radius:9px;min-height:38px;background:transparent;color:var(--muted);font-weight:600}
+.theme-sheet .lang-opt[aria-checked="true"]{background:linear-gradient(180deg,color-mix(in srgb,#4aa8ff 30%,transparent),color-mix(in srgb,#4aa8ff 16%,transparent));color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,#4aa8ff 55%,transparent)}
+.theme-sheet .av-grid{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}
+.theme-sheet .av-opt{border:2px solid var(--glass-line,var(--line))}
+.theme-sheet .av-opt[aria-pressed="true"]{border-color:#4aa8ff;box-shadow:0 0 0 3px color-mix(in srgb,#4aa8ff 35%,transparent),0 0 18px -4px #4aa8ff}

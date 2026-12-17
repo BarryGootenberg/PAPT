@@ -920,6 +920,122 @@ html[dir=rtl] .switch input[type=checkbox]::after{left:auto;right:2px}
 body:not([data-screen="setup"]) .pnav-fab{display:none!important}
 body[data-screen="setup"] .pnav-fab.l{display:none!important}
 body.pnav-pad{padding-top:0}
+/* ===== UI v8 (Dec 17 2026): sign-in, chat, pop-ups, quests from the final mockups ===== */
+.glass8{border:1px solid var(--glass-line,var(--line));background:var(--glass,none),var(--glass-bg,var(--panel));box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.07);border-radius:20px}
+/* Sign-in screens */
+#s-connect,#s-guest,#s-signin{max-width:540px;margin:6vh auto 0;padding:30px 30px 26px;border-radius:22px;border:1px solid var(--glass-line,var(--line));background:var(--glass,none),var(--glass-bg,var(--panel));box-shadow:0 30px 80px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);text-align:center}
+#s-connect .brand-logo{width:88px;height:88px;padding:8px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--glass-line,var(--line));box-shadow:0 0 40px -6px color-mix(in srgb,#8a6bff 70%,transparent);margin:0 auto}
+#s-connect h1{margin:6px 0 0;font:800 24px/1 var(--hd,var(--display));background:linear-gradient(90deg,#b39dff,#7fb2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#s-connect .cx-title{margin:14px 0 4px;font:800 28px/1.1 var(--hd,var(--display));color:var(--ink)}
+#s-connect>p,#s-signin .si-sub{color:var(--muted);font-size:14.5px;margin:0 auto;max-width:44ch}
+#s-connect form{text-align:start;margin-top:18px;display:flex;flex-direction:column;gap:12px}
+#s-connect label>span:first-child{font:700 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.key-in{padding-inline-start:44px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239fb3d1' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='M11 12l9-9M17 6l3 3M15 8l2 2'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:14px center!important}
+#relayBox{border:1px solid var(--glass-line,var(--line));border-radius:12px;padding:10px 14px;background:color-mix(in srgb,var(--bg2) 50%,transparent)}
+#relayBox summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink)}
+#relayBox summary::-webkit-details-marker{display:none}
+#relayBox summary::after{content:"";width:40px;height:22px;border-radius:999px;background:color-mix(in srgb,var(--line) 90%,transparent);box-shadow:inset -18px 0 0 2px color-mix(in srgb,var(--line) 90%,transparent),inset 18px 0 0 -1px rgba(255,255,255,.85)}
+#relayBox[open] summary::after{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:inset 18px 0 0 2px transparent,inset -18px 0 0 -1px #fff}
+#s-connect .cta,#s-signin .cta,#s-guest .cta{min-height:48px;border-radius:12px;background:linear-gradient(135deg,#2f9bff,#7c5cff);color:#fff;border:0;font-weight:700}
+#s-connect>p.muted{font-size:12.5px;margin-top:14px}
+#s-guest .g-mark{width:88px;height:88px;margin:0 auto 6px;display:grid;place-items:center;font-size:42px;border-radius:50%;background:color-mix(in srgb,var(--bg2) 60%,transparent);border:1px solid var(--glass-line,var(--line));position:relative}
+#s-guest .g-mark.spin::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:4px solid transparent;border-top-color:#31d0ff;border-right-color:#7c5cff;animation:g8spin 1s linear infinite}
+@keyframes g8spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#s-guest .g-mark.spin::before{animation:none}}
+#s-signin{max-width:720px}
+#s-signin h1{font:800 32px/1.1 var(--hd,var(--display));margin:4px 0 0}
+#s-signin .brand-logo{width:84px;height:84px;margin:0 auto}
+#si-kids{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:18px;margin:10px 0 4px}
+#s-signin .kid,#whoGrid .kid{--kc:#31d0ff}
+#s-signin .kid{width:128px;min-height:0;padding:0;border:0;background:none;gap:8px}
+#s-signin .kid .av{width:116px;height:116px;display:grid;place-items:center;font-size:60px;border-radius:24px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--kc) 30%,transparent),color-mix(in srgb,var(--bg2) 80%,transparent));border:3px solid var(--kc);box-shadow:0 0 0 6px color-mix(in srgb,var(--kc) 18%,transparent),0 0 30px -6px var(--kc);transition:transform .15s}
+#s-signin .kid:hover .av,#s-signin .kid:focus-visible .av{transform:translateY(-3px)}
+#s-signin .kid .nm{font:800 19px/1.1 var(--hd,var(--display));color:var(--ink)}
+#s-signin .kid small{padding:2px 10px;border-radius:999px;border:1px solid var(--glass-line,var(--line));font-size:12px;color:var(--muted)}
+#s-signin .si-parent{display:flex;align-items:center;gap:14px;max-width:380px;width:100%;margin:12px auto 0;padding:10px 18px;border-radius:14px;font:700 19px/1 var(--hd,var(--display));border-top:1px solid var(--glass-line,var(--line))}
+#s-signin .si-parent img{width:44px;height:44px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+#s-signin .si-parent .chev{margin-inline-start:auto;color:var(--muted);font-size:24px}
+#si-pick hr,#si-pick .kid-grid+p{margin:0}
+/* Pop-ups: one look (who, PIN, done) */
+.dlg-ic{display:block;margin:0 auto -2px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.45))}
+#whoDialog,#pinDialog,#doneDlg{width:min(440px,94vw);padding:24px;border-radius:22px;text-align:center}
+#whoDialog h2,#pinDialog h2,#doneDlg h2{margin:4px 0 0;font:800 26px/1.1 var(--hd,var(--display))}
+#whoGrid{display:flex;flex-direction:column;gap:10px;text-align:start}
+#whoGrid .kid{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;justify-items:start;padding:10px 14px;border-radius:14px;border:1px solid var(--glass-line,var(--line));background:linear-gradient(180deg,rgba(255,255,255,.05),transparent)}
+#whoGrid .kid .av{grid-row:1/3;width:48px;height:48px;display:grid;place-items:center;font-size:28px;border-radius:12px;background:color-mix(in srgb,var(--kc) 25%,transparent);border:2px solid var(--kc)}
+#whoGrid .kid .nm{font:700 17px/1.1 var(--body)}
+#whoGrid .kid[aria-pressed="true"]{border-color:#4aa8ff;box-shadow:0 0 0 2px color-mix(in srgb,#4aa8ff 40%,transparent),0 0 24px -8px #4aa8ff}
+#whoDialog .row,#pinDialog .row,#doneDlg .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#whoDialog .cta,#pinDialog .cta,#doneDlg .cta{background:linear-gradient(135deg,#2f9bff,#7c5cff);color:#fff;border:0;border-radius:999px;min-height:46px}
+#whoDialog .ghost,#pinDialog .ghost,#doneDlg .ghost{border-radius:999px;min-height:46px}
+#pinDialog label{text-align:start}
+.pin-dots{font-size:26px!important;letter-spacing:.6em;text-align:center;padding-inline-start:.6em!important}
+.done-dlg{width:min(460px,94vw)}
+.dd-in{display:flex;flex-direction:column;gap:12px}
+.dd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dd-stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border-radius:14px;border:1px solid var(--glass-line,var(--line));background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01))}
+.dd-stat b{font:800 26px/1.1 var(--hd,var(--display));color:var(--ink)}
+.dd-stat span{font-size:12.5px;color:var(--muted)}
+.dd-note{margin:0;font-size:13.5px}
+/* Me sheet */
+#meSheet .me-in{gap:12px}
+#meSheet .me-av{border-radius:50%;box-shadow:0 0 0 3px #31d0ff,0 0 24px -4px #31d0ff}
+#meSheet .me-bar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+#meSheet .me-bar i{border-radius:999px;background:linear-gradient(90deg,#31d0ff,#3ddc84)}
+#meSheet #mePowBar{background:linear-gradient(90deg,#7c5cff,#c66bff,#ffc24a)!important;box-shadow:0 0 14px #ffc24a}
+#meSheet .me-stat>.muted{display:block;padding:8px 10px;border-radius:10px;border:1px solid var(--glass-line,var(--line));background:color-mix(in srgb,var(--bg2) 50%,transparent)}
+#meSheet .me-sec h3{font:700 13.5px/1 var(--body);text-transform:none;letter-spacing:0;color:var(--ink)}
+#meSheet .me-foot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--glass-line,var(--line));padding-top:12px}
+#meSheet .me-foot .cta{background:linear-gradient(135deg,#2f9bff,#7c5cff);color:#fff;border:0;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:10px 18px}
+/* Chat */
+#s-home .log .msg{border-radius:14px;border:1px solid var(--glass-line,var(--line));position:relative;margin-top:20px;line-height:1.5}
+#s-home .log .msg.kid{background:linear-gradient(180deg,color-mix(in srgb,#2f6dff 30%,transparent),color-mix(in srgb,#2f6dff 16%,transparent));color:var(--ink);border-color:color-mix(in srgb,#4aa8ff 55%,transparent);border-top-right-radius:14px}
+#s-home .log .msg.tutor{margin-inline-start:48px;background:linear-gradient(180deg,color-mix(in srgb,#7c5cff 20%,transparent),color-mix(in srgb,#7c5cff 9%,transparent));border-color:color-mix(in srgb,#a98bff 45%,transparent);border-top-left-radius:14px}
+#s-home .log .msg[data-who]::after{content:attr(data-who);position:absolute;top:-19px;font:600 12px/1 var(--body);color:var(--muted);white-space:nowrap}
+#s-home .log .msg.kid[data-who]::after{inset-inline-end:2px}
+#s-home .log .msg.tutor[data-who]::after{inset-inline-start:2px;color:#b39dff}
+#s-home .log .msg.tutor::before{content:"";position:absolute;inset-inline-start:-48px;top:-4px;width:38px;height:38px;border-radius:50%;background:var(--tav,none) center/cover,color-mix(in srgb,var(--bg2) 80%,transparent);border:2px solid color-mix(in srgb,#a98bff 70%,transparent)}
+#s-home .log .msg.note{margin-top:8px;border-radius:999px;border:1px solid var(--glass-line,var(--line));background:color-mix(in srgb,var(--bg2) 60%,transparent);padding:6px 14px;font-size:13px}
+#s-home .log .msg img{border:1px solid var(--glass-line,var(--line));border-radius:12px;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+html[data-theme="blush"] #s-home .log .msg.kid{background:#fff;border-color:#f0c4c4}
+html[data-theme="blush"] #s-home .log .msg.tutor{background:#faf2ff;border-color:#e2cff5}
+/* Test banner + warm-up */
+#s-home .next-test{display:flex;align-items:center;gap:14px;width:100%;max-width:640px;padding:12px 16px;border-radius:16px;text-align:start;border:1.5px solid color-mix(in srgb,#ff5d73 70%,transparent);background:linear-gradient(90deg,color-mix(in srgb,#ff5d73 22%,transparent),color-mix(in srgb,#ff5d73 8%,transparent));box-shadow:0 0 30px -12px #ff5d73;color:var(--ink);cursor:pointer}
+#s-home .next-test:not(.urgent){border-color:color-mix(in srgb,#4aa8ff 60%,transparent);background:linear-gradient(90deg,color-mix(in srgb,#4aa8ff 18%,transparent),color-mix(in srgb,#4aa8ff 6%,transparent));box-shadow:0 0 30px -14px #4aa8ff}
+#s-home .next-test .nt-tx{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+#s-home .next-test b{font:800 17px/1.15 var(--hd,var(--display))}
+#s-home .next-test small{color:var(--muted);font-size:13px}
+.nt-bar{display:block;height:8px;max-width:240px;border-radius:999px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden;margin-top:3px}
+.nt-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#31d0ff,#ff5d73)}
+#s-home .next-test .nt-go{flex:none;padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,#2f9bff,#7c5cff);color:#fff;font-weight:700;font-size:14px}
+.warmup{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 14px;width:100%;max-width:640px;padding:12px 16px;border-radius:16px;border:1.5px solid color-mix(in srgb,#ffc24a 55%,transparent);background:linear-gradient(90deg,color-mix(in srgb,#ffc24a 14%,transparent),color-mix(in srgb,#ffc24a 4%,transparent));text-align:start}
+.warmup[hidden]{display:none}
+.warmup img{filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.wu-tx{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted)}
+.wu-tx b{font:800 16px/1.1 var(--hd,var(--display));color:var(--ink)}
+.wu-tx strong{color:var(--ink);font-size:15px}
+.wu-row{display:flex;gap:8px}
+.wu-row input{width:110px;min-height:40px!important}
+.wu-row .ghost{min-height:40px;border-radius:12px}
+.wu-fb{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
+.wu-fb:empty{display:none}
+.warmup.ok{border-color:#3ddc84}.warmup.ok .wu-fb{color:#3ddc84}
+@media (max-width:640px){.warmup{grid-template-columns:auto 1fr}.wu-row{grid-column:1/-1}.wu-row input{flex:1}}
+/* Message bar */
+#s-home .composer .send-row #send{border-radius:999px;background:linear-gradient(135deg,#2f9bff,#7c5cff);color:#fff;border:0;padding-inline:20px}
+#s-home .composer .tools .ghost{border-radius:10px;font-size:13.5px}
+.chat-quick .ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.chat-quick .ghost img{filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+.chat-quick #doneBtn2{border-color:color-mix(in srgb,#3ddc84 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,#3ddc84 16%,transparent),transparent)}
+.chat-quick a.ghost{border-color:color-mix(in srgb,#a98bff 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,#a98bff 16%,transparent),transparent)}
+.chat-quick #studyLink2{border-color:color-mix(in srgb,#4aa8ff 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,#4aa8ff 16%,transparent),transparent)}
+/* Weekly quests */
+#questMirror,#questList{display:flex;flex-direction:column;gap:10px}
+#questMirror .start,#quests .start{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--glass-line,var(--line));background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));text-align:start}
+#questMirror .start::before,#quests .start::before{content:"";width:40px;height:40px;background:url(art/ui3/quest.webp) center/contain no-repeat;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+#quests a.start::before{background-image:url(art/ui2/swords.webp)}
+#quests a.start{border:1.5px solid color-mix(in srgb,#ff7a5c 70%,transparent);background:linear-gradient(180deg,color-mix(in srgb,#ff7a5c 14%,transparent),transparent);box-shadow:0 0 24px -12px #ff7a5c}
+#questMirror .chev,#quests .chev{padding:6px 12px;border-radius:999px;border:1px solid var(--glass-line,var(--line));font-size:13px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -930,10 +1046,11 @@ body.pnav-pad{padding-top:0}
 <section id="s-connect" class="card" hidden>
   <img class="brand-logo" src="art/brand/tutr-logo.webp" alt="Tutr" width="160" height="160">
   <h1>Tutr<sup>™</sup></h1>
+  <h2 class="cx-title" data-tx>Connect this device</h2>
   <p data-tx>A parent types the family code once on each device. It is saved on this device, so after that the tutor opens by itself.</p>
   <form id="connectForm" class="card" style="padding:0;border:0">
     <label><span data-tx>Family code</span>
-      <input id="code" type="password" autocomplete="off" required>
+      <input id="code" class="key-in" type="password" autocomplete="off" required>
     </label>
     <details id="relayBox">
       <summary class="muted" data-tx>Relay address (already filled in)</summary>
@@ -949,7 +1066,7 @@ body.pnav-pad{padding-top:0}
 
 <!-- 1a. Guest pass: claiming an invite link, or the pass has ended -->
 <section id="s-guest" class="card" hidden>
-  <div class="g-mark" id="g-mark" aria-hidden="true">🎟️</div>
+  <div class="g-mark spin" id="g-mark" aria-hidden="true"><img src="art/ui3/ticket.webp" alt="" width="48" height="48"></div>
   <h1 id="g-title">Opening your guest pass…</h1>
   <p id="g-text" class="muted"></p>
   <div class="g-grades" id="g-grades" hidden role="group" aria-label="Your grade"></div>
@@ -962,9 +1079,10 @@ body.pnav-pad{padding-top:0}
   <div id="si-pick" style="display:flex;flex-direction:column;gap:14px">
     <img class="brand-logo" src="art/brand/tutr-logo.webp" alt="Tutr" width="120" height="120">
     <h1 data-tx>Who's signing in?</h1>
+    <p class="si-sub" data-tx>Pick your profile to keep learning</p>
     <div class="kid-grid" id="si-kids"></div>
     <p class="si-hint" id="si-note" hidden></p>
-    <button class="ghost si-parent" type="button" id="si-parentBtn" data-tx>👪 I'm a parent</button>
+    <button class="ghost si-parent" type="button" id="si-parentBtn"><img src="art/ui2/parent.webp" alt="" width="44" height="44"><span data-tx>I'm a parent</span><span class="chev" aria-hidden="true">›</span></button>
   </div>
   <form id="si-pin" hidden autocomplete="off" style="display:flex;flex-direction:column;gap:14px">
     <div class="si-who"><span class="av" id="si-av" aria-hidden="true"></span><div><h1 id="si-hi"></h1><p class="muted" id="si-say"></p></div></div>
@@ -1325,7 +1443,13 @@ body.pnav-pad{padding-top:0}
     <div class="hero" id="hero">
       <h2 data-i18n="hero.title">The tutor that learns you.</h2>
       <p data-i18n="hero.sub">It learns how you think, then teaches the way you learn best. Pick a mode or ask anything below.</p>
-      <button class="next-test" type="button" id="nextTest" hidden><img src="art/ui2/calendar.webp" alt="" width="44" height="44"><span class="nt-tx"><b id="ntTitle"></b><small id="ntSub"></small></span><span class="nt-go" data-tx>Study now</span></button>
+      <button class="next-test" type="button" id="nextTest" hidden><img src="art/ui2/calendar.webp" alt="" width="44" height="44"><span class="nt-tx"><b id="ntTitle"></b><small id="ntSub"></small><span class="nt-bar"><i id="ntBar"></i></span></span><span class="nt-go"><span data-tx>Study now</span> →</span></button>
+      <div class="warmup" id="warmup" hidden>
+        <img src="art/ui2/learn.webp" alt="" width="40" height="40">
+        <div class="wu-tx"><b data-tx>Warm-up</b><span data-tx>One quick question to stay sharp:</span><strong id="wuQ" dir="ltr"></strong></div>
+        <form class="wu-row" id="wuForm" autocomplete="off"><input id="wuAns" inputmode="numeric" placeholder="x = ?" aria-label="Your answer" data-tx-attr="aria-label" dir="ltr"><button class="ghost" type="submit" data-tx>Check</button></form>
+        <p class="wu-fb" id="wuFb" role="status"></p>
+      </div>
       <div class="sugg" id="sugg">
         <button class="chip" type="button" data-fill="Can you review my math worksheet? I'll send a photo." data-i18n="sugg.review" data-i18n-attr="data-fill:sugg.review.msg">Review my math worksheet</button>
         <button class="chip" type="button" data-fill="Explain photosynthesis to me step by step." data-i18n="sugg.photo" data-i18n-attr="data-fill:sugg.photo.msg">Explain photosynthesis</button>
@@ -1337,19 +1461,19 @@ body.pnav-pad{padding-top:0}
     <div class="log" id="log" aria-live="polite"></div>
     <div class="composer">
       <div class="chat-quick" id="chatQuick">
-        <button class="ghost" type="button" id="studyLink2"><span aria-hidden="true">🧰</span>&nbsp;<span data-i18n="arena.tab.study">Study Tools</span></button>
-        <a class="ghost" href="bossfight.html" data-i18n="tools.boss">⚔️ Boss Fight</a>
-        <button class="ghost" type="button" id="doneBtn2" data-i18n="chat.done">📝 Done</button>
+        <button class="ghost" type="button" id="studyLink2"><img src="art/ui2/books.webp" alt="" width="26" height="26"><span data-i18n="arena.tab.study">Study Tools</span></button>
+        <a class="ghost" href="bossfight.html"><img src="art/ui2/swords.webp" alt="" width="26" height="26"><span data-tx>Boss Fight</span></a>
+        <button class="ghost" type="button" id="doneBtn2"><img src="art/ui2/check.webp" alt="" width="26" height="26"><span data-tx>Done</span></button>
       </div>
       <div class="thumbs" id="thumbs"></div>
       <p class="error" id="chatError" role="alert"></p>
       <div class="send-row">
         <textarea id="text" rows="1" maxlength="4000" placeholder="Ask anything or upload homework…" aria-label="Message to your tutor" dir="auto" data-stt data-stt-send="send" data-i18n-attr="placeholder:composer.placeholder|aria-label:composer.aria"></textarea>
-        <button class="cta" type="button" id="send" data-i18n="composer.send">➤ Send</button>
+        <button class="cta" type="button" id="send"><span data-tx>Send</span> →</button>
       </div>
       <div class="tools">
-        <button class="ghost" type="button" id="photoBtn" data-i18n="composer.photo">🖼 Add Photo</button>
-        <button class="ghost" type="button" id="snapBtn" data-i18n="composer.snap" hidden>📸 Capture Screen</button>
+        <button class="ghost" type="button" id="photoBtn"><span aria-hidden="true">📷</span> <span data-tx>Add Photo</span></button>
+        <button class="ghost" type="button" id="snapBtn" hidden><span aria-hidden="true">🖥</span> <span data-tx>Capture Screen</span></button>
         <input type="file" id="photoInput" accept="image/*" multiple hidden>
       </div>
     </div>
@@ -1431,12 +1555,12 @@ body.pnav-pad{padding-top:0}
     </div>
     <p class="me-new" id="meNew" hidden></p>
     <div class="me-stat">
-      <span class="lbl"><span data-tx>❤️ Health this week</span><b id="meHpTx"></b></span>
+      <span class="lbl"><span data-tx>Health this week</span><b id="meHpTx"></b></span>
       <div class="me-bar"><i id="meHpBar"></i></div>
       <span class="muted" style="font-size:12px" data-tx>Resets to 100 every Monday. Repeating a mistake costs health. Winning a skill back in Skill Rematch heals it.</span>
     </div>
     <div class="me-stat">
-      <span class="lbl"><span data-tx>⚡ Power</span><b id="mePowTx"></b></span>
+      <span class="lbl"><span data-tx>Power</span><b id="mePowTx"></b></span>
       <div class="me-bar"><i id="mePowBar" style="--hpc:var(--accent)"></i></div>
       <span class="muted" style="font-size:12px" id="mePowNote"></span>
     </div>
@@ -1446,9 +1570,25 @@ body.pnav-pad{padding-top:0}
     <p class="error" id="meErr" role="alert"></p>
     <span class="muted" style="font-size:12px;margin-top:-4px" data-tx>More sound packs coming soon</span>
     <div class="me-foot">
-      <a class="ghost" href="card.html" data-i18n="home.profile">🪪 My Profile</a>
-      <button class="cta" type="button" id="meClose" data-i18n="common.close">Close</button>
+      <button class="ghost" type="button" id="meClose" data-i18n="common.close">Close</button>
+      <a class="cta" href="card.html"><span data-tx>My Profile</span> →</a>
     </div>
+  </div>
+</dialog>
+
+<dialog id="doneDlg" class="done-dlg" aria-labelledby="doneTitle">
+  <div class="dd-in">
+    <img class="dlg-ic" src="art/ui3/moon.webp" alt="" width="84" height="84">
+    <h2 id="doneTitle" data-tx>Done for today?</h2>
+    <p class="muted" id="doneSub" data-tx>Great job! Here is what you did today:</p>
+    <div class="dd-grid">
+      <div class="dd-stat"><img src="art/ui3/tick.webp" alt="" width="40" height="40"><b id="ddQ">0</b><span data-tx>Questions asked</span></div>
+      <div class="dd-stat"><img src="art/ui3/e-today.webp" alt="" width="40" height="40"><b id="ddP">0</b><span data-tx>Photos checked</span></div>
+      <div class="dd-stat"><img src="art/ui3/xp.webp" alt="" width="40" height="40"><b id="ddX">…</b><span data-tx>XP earned today</span></div>
+      <div class="dd-stat"><img src="art/ui3/watch.webp" alt="" width="40" height="40"><b id="ddT">0m</b><span data-tx>Study time</span></div>
+    </div>
+    <p class="muted dd-note" id="ddNote" data-tx>Finish saves your session and your progress.</p>
+    <div class="row dd-foot"><button class="cta" type="button" id="ddFinish" data-tx>Finish</button><button class="ghost" type="button" id="ddKeep" data-tx>Keep going</button></div>
   </div>
 </dialog>
 
@@ -1486,9 +1626,9 @@ body.pnav-pad{padding-top:0}
 
 <dialog id="whoDialog" aria-labelledby="whoTitle">
   <form method="dialog" id="whoForm" style="display:flex;flex-direction:column;gap:12px">
+    <img class="dlg-ic" src="art/ui3/family.webp" alt="" width="64" height="64">
     <h2 id="whoTitle" data-tx>Who's learning?</h2>
     <div class="kid-grid" id="whoGrid"></div>
-    <label id="whoPassBox" hidden>Parent password <input id="whoPass" type="password" autocomplete="off" maxlength="200"></label>
     <label id="whoPassBox" hidden><span data-tx>Parent password</span> <input id="whoPass" type="password" autocomplete="off" maxlength="200"></label>
     <p class="muted" id="whoHelp" style="margin:0" data-tx>Pick who's using Tutr on this device. A parent password is needed to switch.</p>
     <p class="error" id="whoError" role="alert" hidden></p>
@@ -1498,8 +1638,9 @@ body.pnav-pad{padding-top:0}
 
 <dialog id="pinDialog">
   <form method="dialog" id="pinForm" style="display:flex;flex-direction:column;gap:12px">
+    <img class="dlg-ic" src="art/ui3/lock.webp" alt="" width="72" height="72">
     <h2 id="pinTitle" data-tx>Parent PIN</h2>
-    <label><span id="pinLabel" data-tx>PIN</span> <input id="pinEntry" type="password" autocomplete="off"></label>
+    <label><span id="pinLabel" data-tx>PIN</span> <input id="pinEntry" class="pin-dots" type="password" inputmode="numeric" autocomplete="off"></label>
     <p class="error" id="pinError" role="alert"></p>
     <div class="row"><button class="cta" type="submit" value="ok" data-tx>Open</button><button class="ghost" type="button" id="pinCancel" data-i18n="common.cancel">Cancel</button></div>
   </form>
@@ -1584,7 +1725,7 @@ const INVITE_ERRORS = {
   invite_not_found: ['This invite link isn\'t valid.', 'Check that the whole link was copied, or ask for a new one.'],
 };
 function showGuest(mark, title, text, homeBtn) {
-  $('g-mark').textContent = mark; $('g-title').textContent = title; $('g-text').textContent = text || '';
+  $('g-mark').classList.remove('spin'); $('g-mark').textContent = mark; $('g-title').textContent = title; $('g-text').textContent = text || '';
   $('g-grades').hidden = true; $('g-error').hidden = true;
   let stash = null, own = false; try { stash = localStorage.getItem(GUEST_STASH); own = !TUTR_GUEST.active && Boolean(load().code); } catch (e) { /* none */ }
   $('g-home').hidden = !(homeBtn && (stash || own));
@@ -2691,6 +2832,7 @@ async function loadNextTest() {
     if (!t) { b.hidden = true; nextTestId = ''; return; }
     nextTestId = t.id;
     $('ntTitle').textContent = tx(t.subject) + ' ' + (TEST_KIND()[t.kind] || t.kind) + ' ' + testLeft(t.days_left);
+    $('ntBar').style.width = Math.max(4, Math.min(100, t.readiness || 0)) + '%';
     $('ntSub').textContent = t.title + (t.study && t.study.days ? ' · ' + tx('Ready: {p}%', { p: t.readiness }) : ' · ' + tx('Not studied yet'));
     b.classList.toggle('urgent', t.days_left <= 2);
     b.hidden = Boolean(testHelp);
@@ -2744,6 +2886,10 @@ function bubble(kind, text, images) {
   div.className = 'msg ' + kind;
   if (kind === 'tutor') fillTutorText(div, text || '');
   else div.textContent = text || '';
+  // Who said it, and the tutor's picture (the one picked in Theme), like the chat mockup.
+  const prof = (typeof state === 'object' && state && state.profile) || {};
+  if (kind === 'tutor') { div.dataset.who = tx('{name} (Tutor)', { name: prof.tutorName || 'Genie' }); div.style.setProperty('--tav', 'url("art/t-' + (window.PAPT_THEME ? PAPT_THEME.avatar() : 'theo') + '.webp")'); }
+  else if (kind === 'kid') div.dataset.who = (window.PAPT_PROFILE && PAPT_PROFILE.name) || prof.nickname || '';
   for (const im of images || []) {
     const img = document.createElement('img');
     img.src = im.url; img.alt = tx('Photo you sent');
@@ -2769,9 +2915,31 @@ $('studyLink2').addEventListener('click', ev => {
   box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
 });
 
+// Warm-up card on Home: one quick question made on the device (nothing is sent or saved).
+let wuAnswer = null;
+function paintWarmup() {
+  const box = $('warmup'); if (!box) return;
+  const r = n => 1 + Math.floor(Math.random() * n);
+  const g = Number((state && state.profile && state.profile.grade) || (window.PAPT_PROFILE && PAPT_PROFILE.grade) || 6);
+  let q, a;
+  if (g <= 3) { const x = r(9), y = r(9); q = x + ' + ' + y + ' = ?'; a = x + y; }
+  else if (g <= 5) { const x = r(9) + 1, y = r(9) + 1; q = x + ' × ' + y + ' = ?'; a = x * y; }
+  else { const k = r(4) + 1, b = r(6), x = r(9) + b; q = k + '(x − ' + b + ') = ' + (k * (x - b)); a = x; }
+  $('wuQ').textContent = q; wuAnswer = a; $('wuAns').value = ''; $('wuFb').textContent = ''; box.classList.remove('ok');
+  box.hidden = chat.length > 0;
+}
+$('wuForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = Number(String($('wuAns').value).replace(/[^0-9.-]/g, ''));
+  if ($('wuAns').value.trim() === '' || wuAnswer === null) return;
+  if (v === wuAnswer) { $('wuFb').textContent = tx('Nice! That is right.'); $('warmup').classList.add('ok'); setTimeout(paintWarmup, 1600); }
+  else $('wuFb').textContent = tx('Not quite. Try again.');
+});
+
 function renderLog() {
   $('log').textContent = '';
   $('starts').hidden = chat.length > 0;
+  if ($('warmup')) { if (chat.length) $('warmup').hidden = true; else if (wuAnswer === null) paintWarmup(); else $('warmup').hidden = false; }
   $('mStudy').hidden = chat.length > 0;
   $('quests').hidden = chat.length > 0 || !$('quests').dataset.has;
   for (const m of chat) bubble(m.kind || (m.role === 'user' ? 'kid' : 'tutor'), m.text, m.images);
@@ -2915,10 +3083,29 @@ $('snapBtn').addEventListener('click', async () => {
 });
 
 // ---------------------------------------------------------------- done for today
-$('doneBtn').addEventListener('click', async () => {
+$('doneBtn').addEventListener('click', () => {
   if (busy) return;
   if (!chat.some(m => m.role === 'user')) { $('chatError').textContent = tx('Nothing to save yet.'); return; }
   $('chatError').textContent = '';
+  const mine = chat.filter(m => m.role === 'user');
+  $('ddQ').textContent = String(mine.length);
+  $('ddP').textContent = String(mine.reduce((n, m) => n + ((m.images && m.images.length) || 0), 0));
+  $('ddX').textContent = '…';
+  $('ddT').textContent = Math.max(1, Math.round((Date.now() - (startedAt || Date.now())) / 60000)) + 'm';
+  $('doneTitle').textContent = tx('Done for today?'); $('ddNote').textContent = tx('Finish saves your session and your progress.');
+  $('ddFinish').hidden = false; $('ddFinish').disabled = false; $('ddKeep').textContent = tx('Keep going');
+  $('doneDlg').showModal();
+});
+$('ddKeep').addEventListener('click', () => $('doneDlg').close());
+$('ddFinish').addEventListener('click', async () => {
+  $('ddFinish').disabled = true; $('ddNote').textContent = tx('Saving your session...');
+  const xp = await saveDone();
+  if (xp === null) { $('ddNote').textContent = $('chatError').textContent || tx('That did not save. Try again.'); $('ddFinish').disabled = false; return; }
+  $('ddX').textContent = '+' + xp; $('doneTitle').textContent = tx('Saved. Nice work today!');
+  $('ddNote').textContent = tx('Your progress is saved.'); $('ddFinish').hidden = true; $('ddKeep').textContent = tx('Close');
+});
+async function saveDone() {
+  let gained = null;
   busy = true; $('doneBtn').disabled = true; $('send').disabled = true;
   const note = bubble('note', tx('Saving your session...'));
   try {
@@ -2927,6 +3114,7 @@ $('doneBtn').addEventListener('click', async () => {
     if (!server.data) body.state = state;
     const out = await api('/wrapup', { method: 'POST', body });
     const r = out.record;
+    gained = (r && r.xp) || 0;
     if (out.sandbox) {
       // A parent trying the tutor: nothing goes into the child's record, here or on the relay.
     } else if (out.saved) {
@@ -2951,8 +3139,10 @@ $('doneBtn').addEventListener('click', async () => {
     renderLog();
     $('starts').hidden = false; $('mStudy').hidden = false;
     paintQuests(); $('quests').hidden = !$('quests').dataset.has;
+    paintWarmup();
   }
-});
+  return gained;
+}
 
 window.addEventListener('beforeunload', e => {
   if (chat.some(m => m.role === 'user')) { e.preventDefault(); e.returnValue = ''; }
@@ -3306,7 +3496,8 @@ function openWho(must) {
   for (const p of whoList) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'kid'; b.dataset.id = p.id; b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = '<span class="av" aria-hidden="true">' + esc(p.avatar) + '</span>' + esc(p.name) + '<small>' + esc(tx(p.gradeName)) + '</small>';
+    b.innerHTML = '<span class="av" aria-hidden="true">' + esc(p.avatar) + '</span><span class="nm">' + esc(p.name) + '</span><small>' + esc(tx(p.gradeName)) + '</small>';
+    b.style.setProperty('--kc', KID_COLORS[whoList.indexOf(p) % KID_COLORS.length]);
     grid.appendChild(b);
   }
   $('whoPass').value = ''; $('whoPassBox').hidden = true; $('whoGo').disabled = true;
@@ -3358,6 +3549,7 @@ $('r-make').addEventListener('click', async () => {
 
 // ---------------------------------------------------------------- sign in (students: PIN, parents: master password)
 let siKid = null, siCreate = false, siInfo = null;
+const KID_COLORS = ['#ff9a3d', '#31d0ff', '#c66bff', '#3ddc84', '#ff5d8f', '#ffd166'];
 function openSignin(info) {
   siInfo = info || siInfo || {};
   document.documentElement.dataset.role = '';
@@ -3365,8 +3557,10 @@ function openSignin(info) {
   for (const p of whoList) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'kid'; b.dataset.id = p.id;
     const av = document.createElement('span'); av.className = 'av'; av.setAttribute('aria-hidden', 'true'); av.textContent = p.avatar;
-    const nm = document.createElement('span'); nm.textContent = p.name;
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = p.name;
+    b.style.setProperty('--kc', KID_COLORS[whoList.indexOf(p) % KID_COLORS.length]);
     b.append(av, nm);
+    if (p.gradeName) { const g = document.createElement('small'); g.textContent = tx(p.gradeName); b.append(g); }
     if (siInfo.hasPin && !siInfo.hasPin[p.id]) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = tx('New: make your PIN'); b.append(t); }
     grid.append(b);
   }

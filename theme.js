@@ -57,7 +57,7 @@
     const cur = current(), av = avatar();
     wrap.innerHTML = '<div class="theme-panel"><div class="theme-head"><h2></h2><button type="button" class="theme-x">✕</button></div>' +
       '<p class="theme-sub"></p>' +
-      '<div class="theme-grid">' + THEMES.map(t => `<button type="button" class="theme-opt" data-id="${t.id}" aria-pressed="${t.id === cur}"><span class="theme-sw" style="background:linear-gradient(135deg,${t.sw[0]} 0 45%,${t.sw[1]} 45% 75%,${t.sw[2]} 75%)"></span><span>${t.name}</span></button>`).join('') + '</div>' +
+      '<div class="theme-grid">' + THEMES.map(t => `<button type="button" class="theme-opt" data-id="${t.id}" aria-pressed="${t.id === cur}" style="--c:${t.sw[1]}"><span class="theme-sw" style="background:linear-gradient(135deg,${t.sw[0]} 0 45%,${t.sw[1]} 45% 75%,${t.sw[2]} 75%)"></span><span>${t.name}</span></button>`).join('') + '</div>' +
       '<div class="lang-row"></div>' +
       '<h3 class="av-head"></h3><div class="av-grid">' + AVATARS.map(a => `<button type="button" class="av-opt" data-av="${a}" aria-pressed="${a === av}"><img src="art/t-${a}.webp" alt="${a}" loading="lazy"></button>`).join('') + '</div></div>';
     paintSheetText(wrap);
