@@ -96,3 +96,22 @@ ok(enc.includes('src="art/ui/books.webp"'), 'the Encyclopedia header shows the 3
   if (!sw.includes("'art/ui2/trophy.webp'")) { console.error('FAIL sw caches trophy'); process.exitCode = 1; }
   console.log('parent setup v7 checks done');
 }
+
+// UI v8 (Dec 17 2026): the final mockup pass across the app
+{
+  const fs = await import('node:fs');
+  const rd = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  const h = rd('index.html'), b = rd('bossfight.html'), ho = rd('hideout.html'), c = rd('card.html'), e = rd('encyclopedia.html'), sw = rd('sw.js');
+  const chk = (cond, name) => { if (!cond) { console.error('FAIL v8 ' + name); process.exitCode = 1; } };
+  chk(h.includes('id="doneDlg"') && h.includes('async function saveDone()'), 'Done for today summary opens before saving');
+  chk(h.includes('id="warmup"') && h.includes('function paintWarmup()'), 'Warm-up card on Home');
+  chk(!/class="arena-link"/.test(h), 'no Boss Fight / Study Tools shortcuts under the message bar');
+  chk((h.match(/id="whoPass"/g) || []).length === 1, 'one parent password field in the who pop-up');
+  chk(b.includes("dataset.tag = st.won ? tx('Victory') : tx('Battle over')"), 'victory and defeat tags');
+  chk(ho.includes("src=\"art/ui3/h-' + k + '.webp\""), 'Hideout station art');
+  chk(c.includes("'art/ui3/m-'"), '3D badge medals');
+  chk(e.includes("location.replace('lingo.html#' + id)"), 'old Slang/Symbols links open Digital Lingo');
+  for (const f of ['lock', 'moon', 'family', 'm-arena', 'h-home', 'e-math', 'o-math', 'p-en', 'bm-torah']) chk(sw.includes(`'art/ui3/${f}.webp'`), 'sw caches ' + f);
+  for (const f of fs.readdirSync(new URL('../art/ui3/', import.meta.url))) chk(f.endsWith('.webp'), 'ui3 holds only webp art');
+  console.log('UI v8 checks done');
+}
