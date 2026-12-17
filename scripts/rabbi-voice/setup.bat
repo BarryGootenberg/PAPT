@@ -15,5 +15,5 @@ if not exist phonikud-1.0.int8.onnx (
 )
 uv run python -c "import torch; print('GPU ready:', torch.cuda.get_device_name(0)) if torch.cuda.is_available() else print('WARNING: no GPU found, it will run slowly on the CPU')"
 echo.
-echo Setup done. Put the 3 WhatsApp recordings from the rabbi in the input folder, then double-click test.bat.
+echo Setup done. Now double-click test.bat.
 pause

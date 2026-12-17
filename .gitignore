@@ -28,3 +28,6 @@ Theme Options/
 # Big library build output: multi-GB downloads, SQL seeds and R2 bundles. Rebuilt by scripts/ingest_knowledge.py.
 data/
 __pycache__/
+
+# The rabbi's own recordings stay on this computer only (never uploaded to GitHub).
+/Voice - */

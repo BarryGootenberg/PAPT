@@ -15,7 +15,9 @@ import numpy as np
 import soundfile as sf
 
 HERE = Path(__file__).resolve().parent
-INPUT = HERE / 'input'
+# His recordings: the "Voice - Avraham" folder at the top of the PAPT folder (or this folder's input\).
+# Both are git-ignored, so his voice never goes to GitHub.
+INPUT = next((d for d in [HERE.parent.parent / 'Voice - Avraham', HERE / 'input'] if d.exists() and any(d.iterdir())), HERE / 'input')
 OUT = HERE / 'out' / 'test'
 PHONIKUD_MODEL = HERE / 'phonikud-1.0.int8.onnx'
 
@@ -89,7 +91,7 @@ def load_audio(tag):
     files = [p for p in INPUT.iterdir() if p.is_file() and tag in p.name] if INPUT.exists() else []
     if not files:
         sys.exit(f'Could not find his recording with "{tag}" in its name in {INPUT}.\n'
-                 'Put the 3 WhatsApp audio files from the rabbi in that folder (keep their names) and run test.bat again.')
+                 'Put the 3 WhatsApp audio files from the rabbi in the "Voice - Avraham" folder (keep their names) and run test.bat again.')
     import av
     with av.open(str(files[0])) as box:
         stream = box.streams.audio[0]
