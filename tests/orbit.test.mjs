@@ -64,8 +64,9 @@ ok(h.includes('const PILOT_MIN = 46;') && /function fitPilots\(\)/.test(h), 'the
 // Battle-royale style drop: small full-body figure, camera behind and tilting toward the horizon, nearest country after a splashdown.
 {
   const d2 = read('orbit-drop.js');
-  ok(d2.includes("const asPilot = () => !!(opts.pilot && opts.pilot.fullBody);") && d2.includes("else w.src = SUITS[i];"), 'only full-body pilots skydive as themselves; others jump in the full-body flight outfits');
-  ok(/map\.jumpTo\(\{ center, zoom, pitch, bearing: heading, padding/.test(d2) && d2.includes('const pitchAt = km =>'), 'the camera tilts toward the horizon and turns with the heading');
+  ok(/const SUITS = \['art\/od-diver-space\.webp', 'art\/od-diver-hoodie\.webp', 'art\/od-diver-ground\.webp'\]/.test(d2) && !d2.includes('asPilot'), 'the diver always wears the back-view outfits, so they always face the way the camera looks');
+  ok(/map\.jumpTo\(\{ center, zoom, pitch, bearing: camBear, padding/.test(d2) && d2.includes('const pitchAt = km =>') && d2.includes('yawRate += ') && d2.includes('speed += (want - speed)'), 'the camera tilts toward the horizon and follows the heading a beat behind; turning and speed ease in and out');
+  ok(d2.includes('const FREE = 0.8, CHUTE_KM = 1.5;') && d2.includes('.od-fig .chute{position:absolute;left:50%;bottom:90%'), 'the canopy opens for the last 6 seconds and hangs above the shoulders');
   ok(d2.includes("if (!props) { const n = nearest(center, await shapes);") && d2.includes("tx('Splashdown near {place}!'"), 'a water landing names the nearest country');
   ok(!h.includes('id="suitsOn"'), 'no flight-suit checkbox: the outfits are the default skydiver');
 }

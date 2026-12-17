@@ -1302,6 +1302,7 @@
  "Shows": "סדרות",
  "Hobbies": "תחביבים",
  // Orbital Drop (Dec 2026)
+ "60 km: still far below freezing out here. Good thing the spacesuit is warm!": "60 ק״מ: עדיין קר הרבה מתחת לאפס כאן בחוץ. טוב שחליפת החלל מחממת!",
  "Try again": "לנסות שוב",
  "Left and right to turn, up to dive faster. Or drag your finger.": "ימינה ושמאלה כדי לפנות, למעלה כדי לצלול מהר יותר. או גרור עם האצבע.",
  "Splashdown near {place}!": "נחיתה במים ליד {place}!",

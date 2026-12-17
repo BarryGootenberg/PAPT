@@ -1298,6 +1298,7 @@
  "Shows": "Series",
  "Hobbies": "Pasatiempos",
  // Orbital Drop (Dec 2026)
+ "60 km: still far below freezing out here. Good thing the spacesuit is warm!": "60 km: aquí afuera sigue haciendo muchísimo frío. ¡Menos mal que el traje espacial abriga!",
  "Try again": "Intentar otra vez",
  "Left and right to turn, up to dive faster. Or drag your finger.": "Izquierda y derecha para girar, arriba para caer más rápido. O arrastra el dedo.",
  "Splashdown near {place}!": "¡Amerizaje cerca de {place}!",
