@@ -1,0 +1,104 @@
+{
+  "id": "kitchen.food-safety",
+  "branch": "kitchen",
+  "tier": 2,
+  "title": "Keep Food Safe",
+  "tagline": "Four habits that stop sneaky kitchen germs",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "kitchen.wash-hands"
+  ],
+  "hideout_item": {
+    "id": "fridge-therm",
+    "name": "Fridge thermometer"
+  },
+  "card": {
+    "name": "Germ Shield",
+    "flavor": "Clean, separate, cook, chill."
+  },
+  "irl_quest": {
+    "title": "Fridge check",
+    "do": "With a parent, check that raw meat sits on the bottom shelf of the fridge so it can't drip on other food."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "four-steps",
+      "star": 1,
+      "title": "Clean, Separate, Cook, Chill",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Put the four food safety rules in order.",
+          "say": "Think about making dinner from start to finish: wash up, keep raw foods apart, cook hot, chill leftovers.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the 4 core steps",
+            "items": [
+              "Chill",
+              "Cook",
+              "Clean",
+              "Separate"
+            ],
+            "answer": [
+              "Clean",
+              "Separate",
+              "Cook",
+              "Chill"
+            ]
+          }
+        },
+        {
+          "state": [
+            "start"
+          ],
+          "show": "You just cut raw chicken. Can you chop salad on that board?",
+          "say": "Raw meat juices carry bacteria that don't get cooked away on fresh lettuce or tomatoes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "What should you do before chopping veggies?",
+            "options": [
+              "Use a clean separate cutting board",
+              "Just wipe it with a dry towel",
+              "Flip it over on the same spot"
+            ],
+            "answer": "Use a clean separate cutting board",
+            "why": "Always keep raw meat, poultry, and seafood separate from ready-to-eat foods."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "How soon should leftovers go into the fridge?",
+          "say": "Germs multiply fast in the temperature danger zone between 40 and 140 degrees Fahrenheit.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Refrigerate leftovers within:",
+            "options": [
+              "2 hours (1 hour if over 90°F outside)",
+              "Tomorrow morning",
+              "6 hours on the counter"
+            ],
+            "answer": "2 hours (1 hour if over 90°F outside)",
+            "why": "Putting food away within two hours stops harmful bacteria from growing."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "FoodSafety.gov - 4 Steps to Food Safety",
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+      "license": "Public domain (US government)",
+      "used_for": "Clean, Separate, Cook, Chill rules and 2-hour rule"
+    }
+  ]
+}

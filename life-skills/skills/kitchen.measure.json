@@ -1,0 +1,110 @@
+{
+  "id": "kitchen.measure",
+  "branch": "kitchen",
+  "tier": 2,
+  "title": "Measure Like a Pro",
+  "tagline": "No more rock-hard cookies from too much flour",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "kitchen.wash-hands"
+  ],
+  "hideout_item": {
+    "id": "measuring-set",
+    "name": "Nested measuring cups"
+  },
+  "card": {
+    "name": "Exact Measure",
+    "flavor": "Scoop, level, pour at eye level."
+  },
+  "irl_quest": {
+    "title": "Water test",
+    "do": "Pour 1 cup of water into a glass measuring cup on the counter and crouch down to check it at eye level."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "cups-and-spoons",
+      "star": 1,
+      "title": "Cups and Spoons",
+      "band": "3-5",
+      "scene": "measuring.svg",
+      "steps": [
+        {
+          "state": [
+            "setup"
+          ],
+          "show": "You need 1 cup of milk. Which cup do you grab?",
+          "say": "Clear cups with spouts are for liquids so you don't spill while walking to the bowl.",
+          "interact": {
+            "type": "tool",
+            "prompt": "Pick the right cup for milk",
+            "options": [
+              "Clear spouted liquid cup",
+              "Flat-topped dry measuring cup",
+              "Regular soup spoon"
+            ],
+            "answer": "Clear spouted liquid cup",
+            "why": "Liquid cups have extra room above the line so you can measure accurately without sloshing."
+          }
+        },
+        {
+          "state": [
+            "heaping"
+          ],
+          "show": "For flour, level it off flat with a straight edge.",
+          "say": "Spoon flour lightly into the dry cup, then swipe the back of a butter knife straight across the top.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-level",
+            "dir": "right",
+            "min": 50,
+            "prompt": "Swipe right to level the flour",
+            "done": [
+              "leveled"
+            ]
+          }
+        },
+        {
+          "state": [
+            "liquid-pour"
+          ],
+          "show": "Set the liquid cup on the counter and crouch to eye level.",
+          "say": "If you hold it up in the air, the liquid tilts and tricks your eyes.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-line",
+            "prompt": "Tap the 1-cup line at eye level"
+          }
+        },
+        {
+          "state": [
+            "liquid-pour"
+          ],
+          "show": "Which abbreviation means tablespoon?",
+          "say": "Big T means big spoon, little t means little spoon. Remember that forever.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Which short form means tablespoon?",
+            "options": [
+              "tbsp (or big T)",
+              "tsp (or little t)",
+              "oz"
+            ],
+            "answer": "tbsp (or big T)",
+            "why": "A tablespoon (tbsp) holds three times as much as a teaspoon (tsp)."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "dry vs liquid measuring and leveling technique"
+    }
+  ]
+}

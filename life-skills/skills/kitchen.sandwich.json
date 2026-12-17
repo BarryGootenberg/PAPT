@@ -1,0 +1,146 @@
+{
+  "id": "kitchen.sandwich",
+  "branch": "kitchen",
+  "tier": 1,
+  "title": "Build a Sandwich",
+  "tagline": "Stack it smart so nothing slides out",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "lunch-plate",
+    "name": "Favorite lunch plate"
+  },
+  "card": {
+    "name": "Sandwich Architect",
+    "flavor": "Spread to the edges. Always."
+  },
+  "irl_quest": {
+    "title": "Make your own lunch",
+    "do": "Build a sandwich for yourself using the spread-first trick so it holds together."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "classic-sandwich",
+      "star": 1,
+      "title": "Classic Sandwich",
+      "band": "1-2",
+      "scene": "plate.svg",
+      "steps": [
+        {
+          "state": [
+            "empty"
+          ],
+          "show": "Start with two slices of bread flat on a clean plate.",
+          "say": "Lay your bread out first so you have a sturdy base for everything else.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-plate",
+            "prompt": "Tap the plate to lay down the bread",
+            "done": [
+              "bottom-bread"
+            ]
+          }
+        },
+        {
+          "state": [
+            "bottom-bread"
+          ],
+          "show": "Put the layers in an order that won't slip.",
+          "say": "Spread goes on the bread to keep it tasty. Then firm cheese or meat, then crunchy veggies.",
+          "interact": {
+            "type": "order",
+            "prompt": "Stack from bottom to top",
+            "items": [
+              "Veggies",
+              "Bottom bread",
+              "Top bread",
+              "Cheese or protein",
+              "Spread"
+            ],
+            "answer": [
+              "Bottom bread",
+              "Spread",
+              "Cheese or protein",
+              "Veggies",
+              "Top bread"
+            ]
+          }
+        },
+        {
+          "state": [
+            "layered"
+          ],
+          "show": "Close the top slice and press gently.",
+          "say": "Lower the top slice straight down so your sandwich stays neat when you pick it up.",
+          "interact": {
+            "type": "fold",
+            "line": "#fold-top",
+            "dir": "down",
+            "min": 50,
+            "prompt": "Drag down to close the sandwich",
+            "done": [
+              "sandwich-done"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "balanced-plate",
+      "star": 2,
+      "title": "Balanced Plate",
+      "band": "3-5",
+      "scene": "plate.svg",
+      "steps": [
+        {
+          "state": [
+            "sandwich-done"
+          ],
+          "show": "Turn your sandwich lunch into a balanced plate.",
+          "say": "USDA MyPlate says aim to fill half your plate with fruits and vegetables.",
+          "interact": {
+            "type": "pick",
+            "prompt": "How much of your plate should be fruits and veggies?",
+            "options": [
+              "About half",
+              "Just one bite",
+              "The whole plate"
+            ],
+            "answer": "About half",
+            "why": "Half fruits and veggies gives you vitamins, fiber, and steady energy alongside grains and protein."
+          }
+        },
+        {
+          "state": [
+            "balanced"
+          ],
+          "show": "Match each food to its MyPlate group.",
+          "say": "Check every part of your lunch to make sure you covered more than just bread.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Which item belongs in the Protein group?",
+            "options": [
+              "Turkey slices",
+              "Whole-wheat bread",
+              "Apple slices",
+              "Glass of milk"
+            ],
+            "answer": "Turkey slices",
+            "why": "Turkey, beans, eggs, and peanut butter are all protein foods; bread is grains, apples are fruit, and milk is dairy."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "USDA MyPlate",
+      "url": "https://www.myplate.gov",
+      "license": "Public domain (US government)",
+      "used_for": "balanced plate proportions and food groups"
+    }
+  ]
+}

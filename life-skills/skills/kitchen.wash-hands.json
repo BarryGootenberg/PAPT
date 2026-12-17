@@ -1,0 +1,130 @@
+{
+  "id": "kitchen.wash-hands",
+  "branch": "kitchen",
+  "tier": 1,
+  "title": "Wash Like a Chef",
+  "tagline": "Germs hate this 20-second sink routine",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "soap-pump",
+    "name": "Foaming soap pump"
+  },
+  "card": {
+    "name": "Clean Hands Pro",
+    "flavor": "Two songs, zero germs."
+  },
+  "irl_quest": {
+    "title": "20-second wash",
+    "do": "Wash your hands before dinner while humming Happy Birthday twice."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "twenty-second-wash",
+      "star": 1,
+      "title": "20-Second Wash",
+      "band": "1-2",
+      "scene": "sink.svg",
+      "steps": [
+        {
+          "state": [
+            "dry"
+          ],
+          "show": "Wet both hands with clean running water first.",
+          "say": "Turn on the faucet and get both hands wet under clean running water, warm or cold.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-faucet",
+            "prompt": "Tap the faucet to turn it on",
+            "done": [
+              "wet"
+            ]
+          }
+        },
+        {
+          "state": [
+            "wet"
+          ],
+          "show": "Shut the water off and grab soap.",
+          "say": "Tap the soap pump and make big bubbles. Turn off the tap while you scrub to save water.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-soap",
+            "prompt": "Tap the soap pump",
+            "done": [
+              "soapy"
+            ]
+          }
+        },
+        {
+          "state": [
+            "soapy"
+          ],
+          "show": "Scrub backs, thumbs, and between fingers for 20 seconds.",
+          "say": "Get the backs of your hands, between your fingers, and under your nails. Hum Happy Birthday twice.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-scrub",
+            "dir": "right",
+            "min": 50,
+            "prompt": "Slide across to scrub all over",
+            "done": [
+              "scrubbed"
+            ]
+          }
+        },
+        {
+          "state": [
+            "scrubbed"
+          ],
+          "show": "Rinse every bit of soap off.",
+          "say": "Put your hands back under clean running water until the bubbles are completely gone.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-towel",
+            "prompt": "Tap the clean towel to dry off",
+            "done": [
+              "clean-dry"
+            ]
+          }
+        },
+        {
+          "state": [
+            "clean-dry"
+          ],
+          "show": "Put the 5 handwashing steps in order.",
+          "say": "Lock the routine in your brain by tapping the five steps from start to finish.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the 5 steps",
+            "items": [
+              "Scrub 20 seconds",
+              "Wet hands",
+              "Dry with clean towel",
+              "Rinse well",
+              "Lather with soap"
+            ],
+            "answer": [
+              "Wet hands",
+              "Lather with soap",
+              "Scrub 20 seconds",
+              "Rinse well",
+              "Dry with clean towel"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC - About Handwashing",
+      "url": "https://www.cdc.gov/clean-hands/about/index.html",
+      "license": "Public domain (US government)",
+      "used_for": "5-step handwashing sequence and 20-second scrub time"
+    }
+  ]
+}

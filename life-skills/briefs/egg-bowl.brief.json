@@ -1,0 +1,48 @@
+{
+  "scene": "egg-bowl.svg",
+  "object": "One brown egg next to a small clear glass bowl on a flat countertop",
+  "view": "front-angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "whole",
+      "what": "Whole egg sitting beside an empty glass bowl"
+    },
+    {
+      "name": "cracked",
+      "what": "Egg with a neat horizontal crack line across its middle"
+    },
+    {
+      "name": "open-bowl",
+      "what": "Two empty shell halves above a bowl holding a whole yolk and egg white"
+    },
+    {
+      "name": "shell-in",
+      "what": "Same bowl, with one tiny curved shard of eggshell floating near the edge"
+    },
+    {
+      "name": "clean-bowl",
+      "what": "Whole yolk and white sitting cleanly in the bowl with no shell pieces"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-counter",
+      "what": "Flat spot on the countertop next to the bowl"
+    },
+    {
+      "id": "hot-crack",
+      "what": "Along the horizontal crack line on the egg"
+    },
+    {
+      "id": "hot-shard",
+      "what": "Over the tiny eggshell shard inside the bowl"
+    }
+  ],
+  "guides": [
+    {
+      "id": "pull-open",
+      "dir": "up",
+      "what": "Line pointing up from the crack to pull the two shell halves apart"
+    }
+  ]
+}

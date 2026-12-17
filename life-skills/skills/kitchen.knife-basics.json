@@ -1,0 +1,115 @@
+{
+  "id": "kitchen.knife-basics",
+  "branch": "kitchen",
+  "tier": 2,
+  "title": "Knife Skills 101",
+  "tagline": "The claw grip keeps every fingertip safe",
+  "hazards": [
+    "blade"
+  ],
+  "together": true,
+  "safety": [
+    "Always ask a parent to be right beside you.",
+    "Never try to catch a falling knife—step back."
+  ],
+  "requires": [
+    "kitchen.wash-hands"
+  ],
+  "hideout_item": {
+    "id": "wood-board",
+    "name": "Solid cutting board"
+  },
+  "card": {
+    "name": "Claw Grip",
+    "flavor": "Knuckles forward, fingers tucked."
+  },
+  "irl_quest": {
+    "title": "Slice soft veggies",
+    "do": "With a parent watching, slice one cucumber or banana using the damp towel and claw grip."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "claw-grip-soft",
+      "star": 1,
+      "title": "Claw Grip, Soft Foods",
+      "band": "6-8",
+      "scene": "cutting-board.svg",
+      "steps": [
+        {
+          "state": [
+            "board-only"
+          ],
+          "show": "Put a damp paper towel under your cutting board first.",
+          "say": "A damp towel stops the board from sliding while you push down with the knife.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-towel",
+            "prompt": "Tap the damp towel under the board",
+            "done": [
+              "veg-ready"
+            ]
+          }
+        },
+        {
+          "state": [
+            "veg-ready"
+          ],
+          "show": "Curl your helping hand like a bear claw.",
+          "say": "Tuck your fingertips behind your knuckles so the flat side of the blade rests safely on your knuckles.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-claw",
+            "prompt": "Tap the tucked fingertips",
+            "done": [
+              "claw-grip"
+            ]
+          }
+        },
+        {
+          "state": [
+            "claw-grip"
+          ],
+          "show": "Slice straight down in a gentle rocking motion.",
+          "say": "Keep the tip of the knife near the board and glide it smoothly down beside your knuckles.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-slice",
+            "dir": "down",
+            "min": 50,
+            "prompt": "Drag down to make clean slices",
+            "done": [
+              "sliced"
+            ]
+          }
+        },
+        {
+          "state": [
+            "sliced"
+          ],
+          "show": "Where do you wash a sharp knife when you're done?",
+          "say": "Never hide a sharp blade inside soapy sink water where someone could grab it by accident.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best way to clean a sharp knife?",
+            "options": [
+              "Wash carefully right away and dry it",
+              "Drop it in the bottom of a soapy sink",
+              "Leave it on the counter edge"
+            ],
+            "answer": "Wash carefully right away and dry it",
+            "why": "Keeping sharp knives visible and washing them immediately prevents surprise cuts."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "damp-towel stabilization and claw-grip knife safety"
+    }
+  ]
+}

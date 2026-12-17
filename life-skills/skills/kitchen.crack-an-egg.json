@@ -1,0 +1,113 @@
+{
+  "id": "kitchen.crack-an-egg",
+  "branch": "kitchen",
+  "tier": 1,
+  "title": "Crack an Egg Clean",
+  "tagline": "No shell bits, no yolk disasters",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Wash your hands with soap after touching raw egg."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "glass-bowl",
+    "name": "Clear prep bowl"
+  },
+  "card": {
+    "name": "Smooth Cracker",
+    "flavor": "Flat counter wins every time."
+  },
+  "irl_quest": {
+    "title": "Crack one into a bowl",
+    "do": "Crack one egg into a small bowl on a flat counter before asking an adult to cook it."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "one-hand-safe-crack",
+      "star": 1,
+      "title": "Flat-Counter Crack",
+      "band": "1-2",
+      "scene": "egg-bowl.svg",
+      "steps": [
+        {
+          "state": [
+            "whole"
+          ],
+          "show": "Tap the egg on the flat counter, not the bowl rim.",
+          "say": "A sharp bowl rim pushes shell pieces straight inside. A flat counter makes one clean crack.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-counter",
+            "prompt": "Tap the flat counter spot",
+            "done": [
+              "cracked"
+            ]
+          }
+        },
+        {
+          "state": [
+            "cracked"
+          ],
+          "show": "Hold it over the bowl and pull both halves apart.",
+          "say": "Slide both thumbs into the crack and open the shell gently like a little book.",
+          "interact": {
+            "type": "fold",
+            "line": "#pull-open",
+            "dir": "up",
+            "min": 50,
+            "prompt": "Drag up to open the shell",
+            "done": [
+              "open-bowl"
+            ]
+          }
+        },
+        {
+          "state": [
+            "shell-in"
+          ],
+          "show": "Oops—a shell bit fell in! How do you fish it out?",
+          "say": "Wet your finger or use a big piece of empty shell. The sneaky shell piece sticks right to it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best trick for a runaway shell piece?",
+            "options": [
+              "Use the empty eggshell half to scoop it",
+              "Pour the whole egg down the sink",
+              "Leave it in there and cook it"
+            ],
+            "answer": "Use the empty eggshell half to scoop it",
+            "why": "The jagged edge of the empty shell cuts through slippery egg white and grabs the small shard easily."
+          }
+        },
+        {
+          "state": [
+            "clean-bowl"
+          ],
+          "show": "Clean egg ready to go. Go wash your hands.",
+          "say": "Raw eggs can carry germs, so head straight to the sink and scrub up with soap.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-shard",
+            "prompt": "Check the bowl is shell-free"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "flat-counter cracking and shell-scoop technique"
+    },
+    {
+      "title": "FoodSafety.gov - Eggs",
+      "url": "https://www.foodsafety.gov",
+      "license": "Public domain (US government)",
+      "used_for": "handwashing safety after handling raw eggs"
+    }
+  ]
+}

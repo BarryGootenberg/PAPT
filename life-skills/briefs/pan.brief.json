@@ -1,0 +1,53 @@
+{
+  "scene": "pan.svg",
+  "object": "A nonstick frying pan on a stovetop burner with a silicone spatula beside it",
+  "view": "top-down angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "cold",
+      "what": "Empty pan on an off burner"
+    },
+    {
+      "name": "warm-butter",
+      "what": "Small pat of butter melting in the pan on low-medium heat"
+    },
+    {
+      "name": "liquid-eggs",
+      "what": "Smooth yellow whisked eggs poured into the pan"
+    },
+    {
+      "name": "soft-curds",
+      "what": "Soft, glossy yellow egg curds forming as the spatula pushes gently"
+    },
+    {
+      "name": "flat-round",
+      "what": "Thin even layer of cooked egg ready to fold into an omelet"
+    },
+    {
+      "name": "folded",
+      "what": "Half-moon folded omelet sitting neatly in the pan"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-burner",
+      "what": "Over the stove control knob"
+    },
+    {
+      "id": "hot-eggs",
+      "what": "Center of the whisked eggs in the pan"
+    }
+  ],
+  "guides": [
+    {
+      "id": "mv-stir",
+      "dir": "right",
+      "what": "Sweeping line across the bottom of the pan to push curds"
+    },
+    {
+      "id": "fold-omelet",
+      "dir": "left",
+      "what": "Line from the right edge of the egg circle to the center"
+    }
+  ]
+}

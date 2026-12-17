@@ -1,0 +1,56 @@
+{
+  "scene": "sink.svg",
+  "object": "A bathroom or kitchen sink seen from slightly above, with two hands, a faucet, and a soap pump",
+  "view": "top-down angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "dry",
+      "what": "Hands hovering over a dry sink, faucet off"
+    },
+    {
+      "name": "wet",
+      "what": "Water running from the faucet over both hands"
+    },
+    {
+      "name": "soapy",
+      "what": "Hands covered in bubbly white soap lather, faucet off"
+    },
+    {
+      "name": "scrubbed",
+      "what": "Bubbly hands interlaced, scrubbing between fingers and thumbs"
+    },
+    {
+      "name": "rinsed",
+      "what": "Clear running water rinsing soap off clean hands"
+    },
+    {
+      "name": "clean-dry",
+      "what": "Sparkling clean hands next to a folded towel"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-faucet",
+      "what": "Over the faucet handle"
+    },
+    {
+      "id": "hot-soap",
+      "what": "Over the soap pump dispenser"
+    },
+    {
+      "id": "hot-hands",
+      "what": "Over the center of the two hands"
+    },
+    {
+      "id": "hot-towel",
+      "what": "Over the clean hand towel beside the sink"
+    }
+  ],
+  "guides": [
+    {
+      "id": "mv-scrub",
+      "dir": "right",
+      "what": "Horizontal line across the soapy hands for scrubbing motion"
+    }
+  ]
+}

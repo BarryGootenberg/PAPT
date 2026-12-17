@@ -1,0 +1,44 @@
+{
+  "scene": "measuring.svg",
+  "object": "A dry measuring cup, a liquid glass measuring cup with tick marks, and a flat knife for leveling",
+  "view": "front-angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "setup",
+      "what": "Dry cup and liquid cup side by side on a counter"
+    },
+    {
+      "name": "heaping",
+      "what": "Dry measuring cup overflowing with a mound of flour on top"
+    },
+    {
+      "name": "leveled",
+      "what": "Dry cup filled cleanly to the very top rim, flour mound scraped off"
+    },
+    {
+      "name": "liquid-pour",
+      "what": "Glass liquid cup on the counter with liquid level right at the 1-cup line"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-dry-cup",
+      "what": "Over the metal or plastic dry measuring cup"
+    },
+    {
+      "id": "hot-liquid-cup",
+      "what": "Over the clear spouted liquid measuring cup"
+    },
+    {
+      "id": "hot-line",
+      "what": "At the 1-cup tick mark on the glass cup"
+    }
+  ],
+  "guides": [
+    {
+      "id": "mv-level",
+      "dir": "right",
+      "what": "Flat line straight across the top rim of the dry cup"
+    }
+  ]
+}

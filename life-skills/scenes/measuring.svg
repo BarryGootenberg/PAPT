@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-meas" data-states="setup heaping leveled liquid-pour" role="img" aria-label="A dry measuring cup and a liquid measuring cup">
+<style>.sc-meas .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-meas .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-meas .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}
+.sc-meas .cup{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linejoin:round}
+.sc-meas .glass{fill:color-mix(in srgb,var(--ink,#eaf4ff) 12%,transparent);stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linejoin:round}
+.sc-meas .flour{fill:#f5efe2;stroke:var(--line,#1f4f86);stroke-width:1.5}
+.sc-meas #mound,.sc-meas #fill-flat,.sc-meas #milk,.sc-meas #knife{transition:opacity .4s,transform .6s}
+.sc-meas #mound,.sc-meas #fill-flat,.sc-meas #milk{opacity:0}
+.sc-meas.s-heaping #mound,.sc-meas.s-heaping #fill-flat{opacity:1}.sc-meas.s-leveled #fill-flat{opacity:1}
+.sc-meas.s-liquid-pour #milk{opacity:1}
+.sc-meas #knife{opacity:0}.sc-meas.s-heaping #knife{opacity:1}.sc-meas.s-leveled #knife{opacity:1;transform:translateX(70px)}
+.sc-meas .tick{stroke:var(--ink,#eaf4ff);stroke-width:2}
+</style>
+<rect class="counter" x="16" y="176" width="288" height="50" rx="8"/>
+<g id="dry"><path class="cup" d="M50 120 h90 l-8 56 h-74 z"/><rect class="cup" x="140" y="132" width="46" height="12" rx="6"/>
+  <path id="fill-flat" class="flour" d="M52 122 h86 l-1 8 h-84 z"/><path id="mound" class="flour" d="M54 122 q40 -34 82 0 z"/>
+  <g id="knife"><rect x="30" y="112" width="88" height="6" rx="3" fill="var(--muted,#8fb0d3)" stroke="var(--ink,#eaf4ff)" stroke-width="1.5"/><rect x="10" y="110" width="26" height="10" rx="4" fill="var(--accent,#2f9bff)"/></g>
+  <text class="lbl" x="72" y="196">dry cup</text></g>
+<g id="liquid"><path id="milk" d="M212 132 h70 l-4 42 h-62 z" fill="#fff" opacity=".9"/><path class="glass" d="M206 90 h82 l-6 86 h-70 z"/><path class="glass" d="M288 104 q20 4 16 30 q-4 16 -20 14"/><path class="glass" d="M206 90 l-8 -6"/>
+  <line class="tick" x1="210" y1="112" x2="226" y2="112"/><line class="tick" x1="210" y1="132" x2="232" y2="132"/><text class="lbl" x="236" y="136" style="fill:var(--ink,#eaf4ff)">1 cup</text><line class="tick" x1="210" y1="152" x2="226" y2="152"/>
+  <text class="lbl" x="214" y="196">liquid cup</text></g>
+<line id="mv-level" class="guide" x1="40" y1="118" x2="160" y2="118"/>
+<rect id="hot-dry-cup" class="hot" x="44" y="110" width="102" height="70" rx="10"/>
+<rect id="hot-liquid-cup" class="hot" x="198" y="84" width="104" height="96" rx="10"/>
+<rect id="hot-line" class="hot" x="204" y="122" width="76" height="20" rx="6"/>
+</svg>

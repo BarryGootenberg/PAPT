@@ -1,0 +1,104 @@
+{
+  "id": "kitchen.read-recipe",
+  "branch": "kitchen",
+  "tier": 2,
+  "title": "Read a Recipe",
+  "tagline": "Read the whole map before you turn on the heat",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "kitchen.measure"
+  ],
+  "hideout_item": {
+    "id": "recipe-card",
+    "name": "Pinned recipe card"
+  },
+  "card": {
+    "name": "Prep Master",
+    "flavor": "Mise en place saves dinner."
+  },
+  "irl_quest": {
+    "title": "Read before cooking",
+    "do": "Pick any simple recipe at home, read every line, and check if you have all the ingredients."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "plan-before-cook",
+      "star": 1,
+      "title": "Plan Before You Cook",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "What should you do FIRST with any new recipe?",
+          "say": "Don't melt butter first and then discover you're out of eggs. Read top to bottom before starting.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best first move when trying a recipe?",
+            "options": [
+              "Read the entire recipe start to finish",
+              "Turn the oven on immediately",
+              "Start mixing whatever looks right"
+            ],
+            "answer": "Read the entire recipe start to finish",
+            "why": "Reading ahead catches missing ingredients, oven wait times, and tricky steps early."
+          }
+        },
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Order the smart recipe prep workflow.",
+          "say": "Pro chefs call this 'mise en place'—everything in its place before heat goes on.",
+          "interact": {
+            "type": "order",
+            "prompt": "Put the prep moves in order",
+            "items": [
+              "Measure ingredients out",
+              "Start cooking",
+              "Read the full recipe",
+              "Wash hands and clear counter"
+            ],
+            "answer": [
+              "Read the full recipe",
+              "Wash hands and clear counter",
+              "Measure ingredients out",
+              "Start cooking"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "A recipe calls for 2 tsp of vanilla. Which spoon?",
+          "say": "Always double-check big T versus little t before you pour.",
+          "interact": {
+            "type": "pick",
+            "prompt": "What does 'tsp' stand for?",
+            "options": [
+              "Teaspoon",
+              "Tablespoon",
+              "Two spoons"
+            ],
+            "answer": "Teaspoon",
+            "why": "Using a tablespoon instead of a teaspoon would triple the amount of vanilla."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "recipe reading workflow and standard US abbreviations"
+    }
+  ]
+}

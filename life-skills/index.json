@@ -13,7 +13,15 @@
     "home.fold-pants",
     "home.recycling",
     "home.set-table",
-    "home.pack-bag"
+    "home.pack-bag",
+    "kitchen.wash-hands",
+    "kitchen.crack-an-egg",
+    "kitchen.sandwich",
+    "kitchen.measure",
+    "kitchen.food-safety",
+    "kitchen.scrambled-eggs",
+    "kitchen.knife-basics",
+    "kitchen.read-recipe"
   ],
   "scenarios": [],
   "talk": []

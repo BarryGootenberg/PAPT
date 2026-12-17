@@ -1,0 +1,40 @@
+{
+  "scene": "cutting-board.svg",
+  "object": "A wooden cutting board with a damp towel underneath, a cucumber, and a chef's knife",
+  "view": "top-down angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "board-only",
+      "what": "Wooden cutting board sitting on a flat counter with a folded damp towel peeking under it"
+    },
+    {
+      "name": "veg-ready",
+      "what": "Whole cucumber placed flat on the center of the board"
+    },
+    {
+      "name": "claw-grip",
+      "what": "Helping hand curled like a bear claw holding the cucumber, fingertips tucked behind knuckles"
+    },
+    {
+      "name": "sliced",
+      "what": "Neat round slices of cucumber lined up cleanly on the board"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-towel",
+      "what": "Over the damp towel edge beneath the board"
+    },
+    {
+      "id": "hot-claw",
+      "what": "Over the tucked fingertips of the guiding hand"
+    }
+  ],
+  "guides": [
+    {
+      "id": "mv-slice",
+      "dir": "down",
+      "what": "Downward cutting line along the flat side of the curled knuckles"
+    }
+  ]
+}

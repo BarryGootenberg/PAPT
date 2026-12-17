@@ -1,0 +1,44 @@
+{
+  "scene": "plate.svg",
+  "object": "A large round dinner plate centered on a placemat, with sandwich ingredients beside it",
+  "view": "top-down, centered, simple bold line art",
+  "states": [
+    {
+      "name": "empty",
+      "what": "Empty round dinner plate in the center"
+    },
+    {
+      "name": "bottom-bread",
+      "what": "One slice of bread flat in the center of the plate"
+    },
+    {
+      "name": "layered",
+      "what": "Bread topped with spread, cheese, meat/protein, and crisp veggies"
+    },
+    {
+      "name": "sandwich-done",
+      "what": "Finished sandwich sliced diagonally on the plate"
+    },
+    {
+      "name": "balanced",
+      "what": "Plate divided into sections showing veggies, fruit, grain sandwich, and protein with a cup of milk nearby"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-plate",
+      "what": "Center of the empty dinner plate"
+    },
+    {
+      "id": "hot-top-slice",
+      "what": "Over the top slice of bread"
+    }
+  ],
+  "guides": [
+    {
+      "id": "fold-top",
+      "dir": "down",
+      "what": "Line bringing the top slice down to close the sandwich"
+    }
+  ]
+}

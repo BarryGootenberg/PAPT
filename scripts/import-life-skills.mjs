@@ -4,7 +4,8 @@
 // life-skills/briefs/ for Claude to draw. A top-level "_flag" is removed from the skill and listed in
 // life-skills/FLAGS.md for Oran to decide. Nothing outside life-skills/ is ever written.
 //
-// Run: node scripts/import-life-skills.mjs reply.md [more.md ...]
+// Run: node scripts/import-life-skills.mjs reply.md [more.md ...] [--force]
+// Skills already in the app are kept unless --force (they may carry hand fixes).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -12,13 +13,30 @@ import { spawnSync } from 'node:child_process';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const LS = root + 'life-skills/';
 
+// The JSON object that starts at text[i] ('{'), matched brace by brace (strings respected). Null if it never closes.
+function objectAt(text, i) {
+  let depth = 0, inStr = false, esc = false;
+  for (let j = i; j < text.length; j++) {
+    const c = text[j];
+    if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+    if (c === '"') inStr = true;
+    else if (c === '{') depth++;
+    else if (c === '}' && --depth === 0) return text.slice(i, j + 1);
+  }
+  return null;
+}
+// Reads "### FILE: path" + fenced JSON, and also the flattened form a copy-paste can leave ("FILE: path{...}").
 export function parseReply(text) {
   const out = [], errors = [];
-  const re = /^###\s*FILE:\s*(\S+)\s*\n+```(?:json)?\s*\n([\s\S]*?)\n```/gm;
+  const re = /(?:###\s*)?FILE:\s*([^\s{`]+)/g;
   for (const m of text.matchAll(re)) {
     const path = m[1].replace(/^\.?\//, '');
+    const start = text.indexOf('{', m.index + m[0].length);
+    const next = text.slice(m.index + m[0].length).search(/(?:###\s*)?FILE:\s*[^\s{`]+/);
+    if (start < 0 || (next >= 0 && start > m.index + m[0].length + next)) { errors.push(path + ': no JSON found'); continue; }
+    const raw = objectAt(text, start);
     let data;
-    try { data = JSON.parse(m[2]); } catch (e) { errors.push(path + ': not valid JSON (' + e.message + ')'); continue; }
+    try { if (!raw) throw new Error('it never closes'); data = JSON.parse(raw); } catch (e) { errors.push(path + ': not valid JSON (' + e.message + ')'); continue; }
     const skill = /^life-skills\/skills\/([a-z]+\.[a-z0-9-]+)\.json$/.exec(path);
     const brief = /^life-skills\/scenes\/([a-z0-9-]+)\.brief\.json$/.exec(path);
     if (skill) {
@@ -32,7 +50,8 @@ export function parseReply(text) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const inputs = process.argv.slice(2);
+  const force = process.argv.includes('--force');   // replace skills already in the app (default: keep them, they may have fixes)
+  const inputs = process.argv.slice(2).filter(a => a !== '--force');
   if (!inputs.length) { console.log('Usage: node scripts/import-life-skills.mjs reply.md [more.md ...]'); process.exit(1); }
   const index = JSON.parse(readFileSync(LS + 'index.json', 'utf8'));
   mkdirSync(LS + 'briefs', { recursive: true });
@@ -43,6 +62,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     for (const e of errors) { console.log('SKIP  ' + e); problems++; }
     for (const x of files) {
       if (x.kind === 'skill') {
+        if (!force && existsSync(LS + 'skills/' + x.id + '.json')) { console.log('KEEP  ' + x.id + ' is already in the app (use --force to replace it)'); continue; }
         writeFileSync(LS + 'skills/' + x.id + '.json', JSON.stringify(x.data, null, 2) + '\n');
         if (!index.skills.includes(x.id)) index.skills.push(x.id);
         if (x.flag) flags.push('- **' + x.id + '**: ' + x.flag);

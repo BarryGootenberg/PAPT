@@ -1,0 +1,162 @@
+{
+  "id": "kitchen.scrambled-eggs",
+  "branch": "kitchen",
+  "tier": 2,
+  "title": "Scrambled Eggs",
+  "tagline": "Fluffy every time—never dry or rubbery",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Turn pan handles inward so nobody bumps them.",
+    "Never leave a hot stove unattended."
+  ],
+  "requires": [
+    "kitchen.crack-an-egg"
+  ],
+  "hideout_item": {
+    "id": "nonstick-pan",
+    "name": "Shiny frying pan"
+  },
+  "card": {
+    "name": "Breakfast Chef",
+    "flavor": "Low heat, slow stir."
+  },
+  "irl_quest": {
+    "title": "Cook breakfast",
+    "do": "Make scrambled eggs for yourself or your family on low-medium heat, with an adult nearby."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "scrambled",
+      "star": 1,
+      "title": "Fluffy Scrambled",
+      "band": "6-8",
+      "scene": "pan.svg",
+      "steps": [
+        {
+          "state": [
+            "cold"
+          ],
+          "show": "Pick your burner heat for soft, fluffy eggs.",
+          "say": "High heat cooks the outside fast and turns eggs rubbery. Go low and slow instead.",
+          "interact": {
+            "type": "tool",
+            "prompt": "Pick the best stove setting",
+            "options": [
+              "Low to medium-low",
+              "High blast",
+              "Keep the burner off"
+            ],
+            "answer": "Low to medium-low",
+            "why": "Gentle heat lets the eggs set softly without browning or drying out."
+          }
+        },
+        {
+          "state": [
+            "warm-butter"
+          ],
+          "show": "Melt a little butter and pour in the whisked eggs.",
+          "say": "Wait until the butter melts and coats the pan, then pour your eggs right into the middle.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-eggs",
+            "prompt": "Tap the pan to add the eggs",
+            "done": [
+              "liquid-eggs"
+            ]
+          }
+        },
+        {
+          "state": [
+            "liquid-eggs"
+          ],
+          "show": "Push the eggs gently across the pan with a spatula.",
+          "say": "As the bottom sets, sweep the spatula slowly across so the wet egg runs underneath.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-stir",
+            "dir": "right",
+            "min": 50,
+            "prompt": "Slide right to push the curds",
+            "done": [
+              "soft-curds"
+            ]
+          }
+        },
+        {
+          "state": [
+            "soft-curds"
+          ],
+          "show": "Pull the pan off the heat while eggs still look slightly glossy.",
+          "say": "Eggs keep cooking from the leftover heat in the pan, so stop a few seconds early.",
+          "interact": {
+            "type": "pick",
+            "prompt": "If the bottom starts turning brown, what do you do?",
+            "options": [
+              "Lower the heat right away",
+              "Add more salt",
+              "Walk away for two minutes"
+            ],
+            "answer": "Lower the heat right away",
+            "why": "Browning means the pan is too hot; turning it down saves the fluffy texture."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omelet",
+      "star": 2,
+      "title": "Quick Folded Omelet",
+      "band": "6-8",
+      "scene": "pan.svg",
+      "steps": [
+        {
+          "state": [
+            "flat-round"
+          ],
+          "show": "Let the eggs set into a flat circle with cheese on one side.",
+          "say": "Instead of scrambling, tilt the pan gently so raw egg fills the edges into a thin pancake.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-eggs",
+            "prompt": "Tap the set egg circle"
+          }
+        },
+        {
+          "state": [
+            "flat-round"
+          ],
+          "show": "Slide the spatula under the empty half and fold it over.",
+          "say": "Flip the empty side gently over the filling to make a neat half-moon.",
+          "interact": {
+            "type": "fold",
+            "line": "#fold-omelet",
+            "dir": "left",
+            "min": 50,
+            "prompt": "Drag left to fold the omelet",
+            "done": [
+              "folded"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "low-heat scrambled egg and omelet folding steps"
+    },
+    {
+      "title": "FoodSafety.gov - Eggs",
+      "url": "https://www.foodsafety.gov",
+      "license": "Public domain (US government)",
+      "used_for": "cooking eggs thoroughly"
+    }
+  ]
+}

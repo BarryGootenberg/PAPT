@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-pan" data-states="cold warm-butter liquid-eggs soft-curds flat-round folded" role="img" aria-label="A frying pan on the stove">
+<style>.sc-pan .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-pan .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-pan .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}
+.sc-pan .pan{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:3}.sc-pan .handle{fill:#3a3f48;stroke:var(--ink,#eaf4ff);stroke-width:2.5}
+.sc-pan #flame{opacity:0;transition:opacity .4s}.sc-pan:not(.s-cold) #flame{opacity:.85}
+.sc-pan #knob{transform-box:fill-box;transform-origin:center;transition:transform .4s}.sc-pan:not(.s-cold) #knob{transform:rotate(60deg)}
+.sc-pan .layer{opacity:0;transition:opacity .45s}
+.sc-pan.s-warm-butter #butter,.sc-pan.s-liquid-eggs #liquid,.sc-pan.s-soft-curds #curds,.sc-pan.s-flat-round #round,.sc-pan.s-folded #fold{opacity:1}
+.sc-pan.s-warm-butter #butter{animation:sc-pan-m 1.4s ease-in-out infinite alternate}@keyframes sc-pan-m{to{transform:scale(1.15)}}
+.sc-pan #butter{transform-box:fill-box;transform-origin:center}
+.sc-pan .egg{fill:#ffd84d;stroke:#e0a800;stroke-width:1.5}
+</style>
+<rect class="counter" x="16" y="190" width="288" height="40" rx="8"/>
+<g id="knob"><circle cx="270" cy="210" r="11" fill="var(--panel2,#11284a)" stroke="var(--ink,#eaf4ff)" stroke-width="2"/><line x1="270" y1="210" x2="270" y2="200" stroke="var(--ink,#eaf4ff)" stroke-width="3" stroke-linecap="round"/></g>
+<ellipse id="flame" cx="130" cy="186" rx="70" ry="8" fill="var(--bad,#ff6b7f)"/>
+<rect class="handle" x="214" y="112" width="80" height="16" rx="8"/>
+<ellipse class="pan" cx="130" cy="120" rx="90" ry="62"/><ellipse cx="130" cy="120" rx="76" ry="50" fill="color-mix(in srgb,var(--bg,#07111f) 70%,var(--panel2,#11284a))"/>
+<g id="butter" class="layer"><rect x="118" y="110" width="24" height="18" rx="4" fill="#ffe9a3" stroke="#d8b24a" stroke-width="1.5"/><ellipse cx="130" cy="122" rx="30" ry="14" fill="#ffe9a3" opacity=".35"/></g>
+<g id="liquid" class="layer"><ellipse class="egg" cx="130" cy="120" rx="64" ry="40"/></g>
+<g id="curds" class="layer"><g class="egg"><ellipse cx="104" cy="112" rx="18" ry="12"/><ellipse cx="136" cy="104" rx="16" ry="11"/><ellipse cx="156" cy="128" rx="18" ry="12"/><ellipse cx="118" cy="136" rx="17" ry="11"/><ellipse cx="140" cy="122" rx="12" ry="9"/></g></g>
+<g id="round" class="layer"><ellipse class="egg" cx="130" cy="120" rx="66" ry="42"/><g fill="#ffb31a"><circle cx="108" cy="112" r="5"/><circle cx="118" cy="132" r="4"/><circle cx="100" cy="126" r="4"/></g></g>
+<g id="fold" class="layer"><path class="egg" d="M64 120 a66 42 0 0 1 132 0 z"/><path d="M64 120 h132" stroke="#e0a800" stroke-width="2"/></g>
+<rect x="232" y="40" width="10" height="60" rx="4" fill="var(--pink,#ff6b9d)" transform="rotate(30 237 70)"/><rect x="222" y="24" width="30" height="22" rx="6" fill="var(--pink,#ff6b9d)" transform="rotate(30 237 70)"/>
+<line id="mv-stir" class="guide" x1="80" y1="120" x2="180" y2="120"/>
+<line id="fold-omelet" class="guide" x1="190" y1="120" x2="130" y2="120"/>
+<circle id="hot-burner" class="hot" cx="270" cy="210" r="18"/>
+<ellipse id="hot-eggs" class="hot" cx="130" cy="120" rx="66" ry="44"/>
+</svg>
