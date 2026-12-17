@@ -84,14 +84,39 @@ input[type=date]:focus{border-color:var(--accent);outline:none}
 .listen{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:2px solid var(--cyan);border-radius:999px;background:transparent;color:var(--cyan);font:700 15px/1.2 var(--body)}
 .listen.on,.listen:hover{background:var(--cyan);color:#120a24}
 .src{margin:0;font-size:12px;color:var(--muted)}
+
+/* ===== UI v8 (Dec 17 2026): Bar Mitzvah from the final mockup. Torah-scroll hero, one-row glass calculator with a switch,
+   result cards with 3D icons, glass reader. ===== */
+.bm-hero{display:flex;align-items:center;gap:16px}
+.bm-hero img{filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.bm-hero h1{margin:0;font-weight:800;background:linear-gradient(90deg,var(--ink) 30%,#b39dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bm-kick{margin:2px 0 0;font:600 12px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.bm-cal{padding:4px 12px;border-radius:999px;border:1px solid var(--glass-line,var(--line));align-self:center}
+#form{display:grid!important;grid-template-columns:minmax(220px,1.3fr) minmax(220px,1.2fr) auto;gap:16px;align-items:end;border-radius:18px!important;border:1px solid var(--glass-line,var(--line))!important;background:var(--glass,none),var(--glass-bg,var(--panel))!important}
+#form .check{align-self:center;display:flex;align-items:center;gap:12px;flex-direction:row-reverse;justify-content:flex-end}
+#form .check input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:0 0 46px;width:46px;height:26px;margin:0;border-radius:999px;background:color-mix(in srgb,var(--line) 80%,transparent);border:1px solid var(--glass-line,var(--line));position:relative;cursor:pointer}
+#form .check input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .2s}
+#form .check input[type=checkbox]:checked{background:linear-gradient(135deg,#2f9bff,#7c5cff);border-color:transparent}
+#form .check input[type=checkbox]:checked::after{transform:translateX(20px)}
+#form .check .note{font-size:12px}
+#form .row{margin:0}
+#form .cta{border-radius:999px!important;background:linear-gradient(135deg,#2f9bff,#7c5cff)!important;color:#fff!important;border:0!important}
+#form .err{grid-column:1/-1}
+.result .stat{position:relative;border-radius:16px!important;border:1px solid color-mix(in srgb,var(--c,#4aa8ff) 45%,var(--glass-line,var(--line)))!important;background:linear-gradient(180deg,color-mix(in srgb,var(--c,#4aa8ff) 10%,transparent),transparent),var(--glass-bg,var(--panel))!important;padding-inline-start:84px!important;min-height:92px}
+.result .stat .st-ic{position:absolute;inset-inline-start:16px;top:18px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.result .stat.hero{padding-inline-start:18px!important}
+.reader{border-radius:18px!important;border:1px solid var(--glass-line,var(--line))!important;background:var(--glass,none),var(--glass-bg,var(--panel))!important}
+.rtab{border-radius:10px!important}
+.rtab[aria-selected="true"]{background:linear-gradient(180deg,color-mix(in srgb,#7c5cff 35%,transparent),color-mix(in srgb,#7c5cff 15%,transparent))!important;border-color:#a98bff!important}
+@media (max-width:760px){#form{grid-template-columns:1fr}.bm-hero img{width:64px;height:64px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div><h1 data-tx>Bar Mitzvah</h1></div>
-    <p class="note" data-tx>US calendar · Chabad</p>
+    <div class="bm-hero"><img src="art/ui3/bm-torah.webp" alt="" width="96" height="96"><div><h1 data-tx>Bar Mitzvah</h1><p class="bm-kick" data-tx>Your parasha and Haftarah</p></div></div>
+    <p class="note bm-cal" data-tx>US calendar · Chabad</p>
   </header>
 
   <form class="card" id="form" novalidate>
@@ -165,10 +190,10 @@ function show() {
   const when = left > 0 ? tx({ one: '{count} day to go', other: '{count} days to go' }, { count: left }) : left === 0 ? tx('This Shabbat!') : tx('Mazal tov, this already happened');
   const cards = [
     `<div class="stat hero"><h3>${esc(tx('Your Torah portion'))}</h3><div class="big">${R.parasha ? 'Parashat ' : ''}${esc(R.en)}</div><div class="he" lang="he">${esc(R.he)}</div><p>${esc(nice(r.shabbat))} · ${esc(when)}</p></div>`,
-    `<div class="stat" style="--c:var(--cyan)"><h3>${esc(tx('Hebrew birthday'))}</h3><div class="big">${esc(hd(r.birthHebrew))}</div><div class="he" lang="he">${esc(hdHe(r.birthHebrew))}</div></div>`,
-    `<div class="stat" style="--c:var(--good)"><h3>${esc(tx('Bar mitzvah date'))}</h3><div class="big">${esc(hd(r.barMitzvahHebrew))}</div><p>${esc(nice(r.barMitzvahDate))}. ${esc(tx('It begins at nightfall the evening before.'))}</p></div>`,
-    R.torah ? `<div class="stat" style="--c:var(--boss)"><h3>${esc(tx('Torah reading'))}</h3><div class="big" style="font-size:22px">${esc(R.torah)}</div></div>` : '',
-    R.haftara ? `<div class="stat" style="--c:var(--pink)"><h3>${esc(tx('Haftarah'))}</h3><div class="big" style="font-size:22px">${esc(R.haftara)}</div></div>` : '',
+    `<div class="stat" style="--c:var(--cyan)"><img class="st-ic" src="art/ui3/bm-bday.webp" alt="" width="52" height="52"><h3>${esc(tx('Hebrew birthday'))}</h3><div class="big">${esc(hd(r.birthHebrew))}</div><div class="he" lang="he">${esc(hdHe(r.birthHebrew))}</div></div>`,
+    `<div class="stat" style="--c:var(--good)"><img class="st-ic" src="art/ui3/bm-star.webp" alt="" width="52" height="52"><h3>${esc(tx('Bar mitzvah date'))}</h3><div class="big">${esc(hd(r.barMitzvahHebrew))}</div><p>${esc(nice(r.barMitzvahDate))}. ${esc(tx('It begins at nightfall the evening before.'))}</p></div>`,
+    R.torah ? `<div class="stat" style="--c:var(--boss)"><img class="st-ic" src="art/ui3/bm-read.webp" alt="" width="52" height="52"><h3>${esc(tx('Torah reading'))}</h3><div class="big" style="font-size:22px">${esc(R.torah)}</div></div>` : '',
+    R.haftara ? `<div class="stat" style="--c:var(--pink)"><img class="st-ic" src="art/ui3/bm-haft.webp" alt="" width="52" height="52"><h3>${esc(tx('Haftarah'))}</h3><div class="big" style="font-size:22px">${esc(R.haftara)}</div></div>` : '',
   ];
   let note = '';
   if (!R.parasha) note = tx('That Shabbat is a holiday, so there is a special holiday reading instead of the weekly parasha.') + ' ';

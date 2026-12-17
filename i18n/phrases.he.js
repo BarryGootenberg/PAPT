@@ -1528,4 +1528,6 @@
  "Hard · hardest questions, most XP": "קשה · השאלות הכי קשות, הכי הרבה XP",
  "Boss forms": "צורות בוס",
  "Design my card": "עיצוב הכרטיס שלי",
+ "Learn traditional prayers, translations and how to say them.": "לומדים תפילות מסורתיות, תרגומים ואיך אומרים אותן.",
+ "Your parasha and Haftarah": "הפרשה וההפטרה שלך",
 };

@@ -1524,4 +1524,6 @@
  "Hard · hardest questions, most XP": "Difícil · las preguntas más difíciles, más XP",
  "Boss forms": "Formas de jefe",
  "Design my card": "Diseña mi tarjeta",
+ "Learn traditional prayers, translations and how to say them.": "Aprende oraciones tradicionales, sus traducciones y cómo decirlas.",
+ "Your parasha and Haftarah": "Tu parashá y tu haftará",
 };

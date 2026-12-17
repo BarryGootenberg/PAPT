@@ -69,6 +69,19 @@ kbd{display:inline-block;padding:3px 8px;margin:0 2px;border-radius:7px;backgrou
 .how{margin:0;font-size:14px;color:var(--muted)}
 .legal{margin:10px 0 0;text-align:center;font-size:12px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){.dl-ico,.fx-spin,.fx-spin-r,.fx-pulse,.fx-tw,.fx-flash,.fx-dot,.fx-chip,.fx-sheen,.fx-glow{animation:none}.dl-tile,.dl-tile::after,.dl-ico,.fx-key{transition:none}}
+
+/* ===== UI v8 (Dec 17 2026): Lingo entry cards from the final mockup. Glass cards with more room, a big term, labeled lines,
+   use tags as colored outline pills, and the "rude ones" filter in red. ===== */
+.it{padding:16px 18px!important;gap:8px!important;border-radius:16px!important;border:1px solid var(--glass-line,var(--line))!important;background:var(--glass,none),var(--glass-bg,var(--panel2))!important;box-shadow:0 14px 30px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07)}
+.it:hover{border-color:color-mix(in srgb,#4aa8ff 55%,transparent)!important}
+.it b{font:800 21px/1.15 var(--hd,var(--display))!important}
+.it .m,.it .x{line-height:1.45}
+.use{border:1px solid currentColor;background:transparent!important}
+.cats button{border-radius:999px!important;border:1px solid var(--glass-line,var(--line))!important;background:var(--glass,none),var(--glass-bg,var(--panel2))!important}
+.cats button[aria-pressed="true"],.cats button[aria-selected="true"],.cats button.on{border-color:#4aa8ff!important;background:linear-gradient(180deg,color-mix(in srgb,#4aa8ff 28%,transparent),color-mix(in srgb,#4aa8ff 12%,transparent))!important;box-shadow:0 0 18px -6px #4aa8ff}
+.cats button[data-c="rude"],.cats button[data-cat="rude"]{color:#ff8a98;border-color:color-mix(in srgb,#ff5d73 55%,transparent)!important}
+.sym .ch{border-radius:14px!important;border:1px solid var(--glass-line,var(--line))!important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))!important}
+.cp{border-radius:10px!important;border:1px solid var(--glass-line,var(--line))!important}
 </style>
 </head>
 <body>

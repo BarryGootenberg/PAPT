@@ -151,7 +151,7 @@
     box.textContent = '';
     for (const [k, name] of ERAS) {
       const n = EVENTS.filter(ev => inEra(ev, k)).length;
-      box.append(el('button', { type: 'button', class: 'era', 'aria-pressed': String(era === k), onclick: () => {
+      box.append(el('button', { type: 'button', class: 'era', 'data-era': k, 'aria-pressed': String(era === k), onclick: () => {
         era = k; drawEras(); drawPins(); drawList();
         if (window.PAPT_GLOBE && window.PAPT_GLOBE.setEra) window.PAPT_GLOBE.setEra(k);
       } }, name + (k === 'all' ? '' : ' · ' + n)));
@@ -162,7 +162,7 @@
     box.textContent = '';
     const evs = shown();
     if (!evs.length) { box.append(el('p', { class: 'empty' }, tx('No events in this era yet. More are on the way.'))); return; }
-    for (const ev of evs) box.append(el('button', { type: 'button', class: 'ev', onclick: () => { if (window.PAPT_GLOBE && window.PAPT_GLOBE.focus) window.PAPT_GLOBE.focus(ev.id); open(ev.id); } }, el('span', { class: 'tag' }, ERA_NAME[ev.era]), el('b', null, ev.title), el('span', null, ev.date_display + ' · ' + ev.region)));
+    for (const ev of evs) box.append(el('button', { type: 'button', class: 'ev', 'data-era': ev.era, onclick: () => { if (window.PAPT_GLOBE && window.PAPT_GLOBE.focus) window.PAPT_GLOBE.focus(ev.id); open(ev.id); } }, el('span', { class: 'tag' }, ERA_NAME[ev.era]), el('b', null, ev.title), el('span', null, ev.date_display + ' · ' + ev.region)));
   }
 
   // ---------------------------------------------------------------- drawer
