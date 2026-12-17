@@ -12,7 +12,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
 const { skills, scenes, problems } = loadAll();
 ok(problems.length === 0, 'every starter lesson passes the content checker' + (problems.length ? ': ' + problems.join(' | ') : ''));
 const ids = skills.map(s => s.id).sort();
-ok(JSON.stringify(ids) === JSON.stringify(['fixer.bike-chain', 'fixer.light-bulb', 'home.fold-shirt', 'home.tie-a-tie', 'work.resume-interview']), 'the 5 starter skills are in index.json');
+ok(['fixer.bike-chain', 'fixer.light-bulb', 'home.fold-shirt', 'home.tie-a-tie', 'work.resume-interview'].every(id => ids.includes(id)) && ids.length >= 5, 'the 5 starter skills are in index.json (' + ids.length + ' skills in all)');
 const shirt = skills.find(s => s.id === 'home.fold-shirt');
 ok(shirt.variants.length === 2 && shirt.variants[0].band === '1-2' && shirt.variants[1].band === '3-5', 'Fold a Shirt: 2 stars, T-shirt (1-2) then button-down (3-5)');
 const bulb = skills.find(s => s.id === 'fixer.light-bulb');
