@@ -1,0 +1,78 @@
+{
+  "id": "home.recycling",
+  "branch": "home",
+  "tier": 1,
+  "title": "Recycle or Trash?",
+  "tagline": "Keep clean recyclables out of the landfill",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Rules differ by city—check your local bin lid."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "mini-bins",
+    "name": "Color-coded bins"
+  },
+  "card": {
+    "name": "Eco Sorter",
+    "flavor": "Empty, clean, and dry."
+  },
+  "irl_quest": {
+    "title": "Bin audit",
+    "do": "Find 3 empty bottles or boxes at home and sort them into the right bin."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "sort-it",
+      "star": 1,
+      "title": "Sort It",
+      "band": "1-2",
+      "scene": "bins.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Where does an empty, rinsed plastic water bottle go?",
+          "say": "Make sure it's empty and clean first—leftover liquid ruins the whole recycling batch.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-recycle",
+            "prompt": "Tap the right bin for a clean bottle",
+            "done": [
+              "sorted"
+            ]
+          }
+        },
+        {
+          "state": [
+            "start"
+          ],
+          "show": "What about a greasy pizza box covered in cheese?",
+          "say": "Food grease and cheese ruin paper recycling, so greasy cardboard belongs in the trash.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Where does a greasy pizza box go?",
+            "options": [
+              "Trash bin",
+              "Blue recycle bin",
+              "Back in the fridge"
+            ],
+            "answer": "Trash bin",
+            "why": "EPA recommends recycling only clean, dry cardboard free of grease and food."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "EPA - Recycling Basics",
+      "url": "https://www.epa.gov/recycle/recycling-basics-and-benefits",
+      "license": "Public domain (US government)",
+      "used_for": "clean/dry recycling rule and greasy cardboard guidance"
+    }
+  ]
+}

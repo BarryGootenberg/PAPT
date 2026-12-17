@@ -1,0 +1,44 @@
+{
+  "scene": "pot.svg",
+  "object": "A large stainless-steel stockpot on a stove burner with a colander resting in a sink nearby",
+  "view": "front-angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "dry",
+      "what": "Empty stockpot on a cold stove burner"
+    },
+    {
+      "name": "boiling",
+      "what": "Water rolling with big bubbles and steam rising from the pot"
+    },
+    {
+      "name": "pasta-in",
+      "what": "Dry pasta lowered into bubbling water with a wooden spoon beside it"
+    },
+    {
+      "name": "cooked",
+      "what": "Softened pasta ready to test on the wooden spoon"
+    },
+    {
+      "name": "draining",
+      "what": "Pot pouring pasta into a colander with steam directed away from the body"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-salt",
+      "what": "Over the rim of the boiling pot to add salt"
+    },
+    {
+      "id": "hot-handle",
+      "what": "Over the potholder-covered handles of the pot"
+    }
+  ],
+  "guides": [
+    {
+      "id": "mv-pour-away",
+      "dir": "right",
+      "what": "Tilting arrow pouring water away from the person into the colander"
+    }
+  ]
+}

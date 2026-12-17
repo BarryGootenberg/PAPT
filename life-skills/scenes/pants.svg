@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-pants" data-states="flat half-leg thirds socks-side socks-rolled" role="img" aria-label="Pants and socks on a bed">
+<style>.sc-pants .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-pants .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}
+.sc-pants .denim{fill:var(--accent,#2f9bff);stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linejoin:round;transition:fill .3s .35s}
+.sc-pants .sock{fill:var(--pink,#ff6b9d);stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linejoin:round}
+.sc-pants .bg{fill:color-mix(in srgb,var(--panel2,#11284a) 70%,transparent);stroke:var(--line,#1f4f86);stroke-width:1.5}
+.sc-pants #pants,.sc-pants #socks{display:none}
+.sc-pants.s-flat #pants,.sc-pants.s-half-leg #pants,.sc-pants.s-thirds #pants{display:inline}
+.sc-pants.s-socks-side #socks,.sc-pants.s-socks-rolled #socks{display:inline}
+.sc-pants #leg-l{transform-box:view-box;transform-origin:160px 0;transition:transform .7s cubic-bezier(.55,0,.25,1)}
+.sc-pants.s-half-leg #leg-l,.sc-pants.s-thirds #leg-l{transform:scaleX(-1)}
+.sc-pants.s-half-leg #leg-l .denim{fill:color-mix(in srgb,var(--accent,#2f9bff) 75%,#000)}
+.sc-pants #full,.sc-pants #folded{transition:opacity .3s}
+.sc-pants #folded{opacity:0}.sc-pants.s-thirds #full{opacity:0}.sc-pants.s-thirds #folded{opacity:1;animation:sc-pants-up .6s ease-out}
+@keyframes sc-pants-up{from{transform:translateY(40px)}}
+.sc-pants #pair,.sc-pants #ball{transition:opacity .4s}
+.sc-pants #ball{opacity:0}.sc-pants.s-socks-rolled #pair{opacity:0}.sc-pants.s-socks-rolled #ball{opacity:1}
+</style>
+<rect class="bg" x="40" y="14" width="240" height="214" rx="16"/>
+<g id="pants">
+  <g id="full"><rect class="denim" x="160" y="26" width="48" height="20" rx="4"/>
+    <path class="denim" d="M162 46 h46 l4 170 h-40 z"/>
+    <g id="leg-l"><rect class="denim" x="112" y="26" width="48" height="20" rx="4"/><path class="denim" d="M158 46 h-46 l-4 170 h40 z"/></g>
+  </g>
+  <g id="folded"><rect class="denim" x="160" y="26" width="50" height="20" rx="4"/><path class="denim" d="M160 46 h50 v86 h-50 z"/><line class="ln" x1="166" y1="126" x2="204" y2="126" style="opacity:.5"/></g>
+</g>
+<g id="socks">
+  <g id="pair"><path class="sock" d="M110 50 h30 v90 q0 22 22 22 h20 v28 h-34 q-38 0 -38 -40 z"/><path class="sock" d="M180 50 h30 v90 q0 22 22 22 h20 v28 h-34 q-38 0 -38 -40 z" style="opacity:.85"/></g>
+  <g id="ball"><path class="sock" d="M120 90 h70 a26 26 0 0 1 26 26 v20 a26 26 0 0 1 -26 26 h-70 a26 26 0 0 1 -26 -26 v-20 a26 26 0 0 1 26 -26 z"/><path class="ln" d="M120 98 h70" style="opacity:.6"/></g>
+</g>
+<line id="fold-leg" class="guide" x1="160" y1="40" x2="160" y2="222"/>
+<line id="fold-up" class="guide" x1="120" y1="132" x2="220" y2="132"/>
+<rect id="hot-socks" class="hot" x="100" y="44" width="120" height="40" rx="12"/>
+</svg>

@@ -1,0 +1,95 @@
+{
+  "id": "kitchen.meal-plan",
+  "branch": "kitchen",
+  "tier": 3,
+  "title": "Plan a Week of Meals",
+  "tagline": "Eat better and spend less with one smart list",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "kitchen.read-recipe",
+    "kitchen.food-safety"
+  ],
+  "hideout_item": {
+    "id": "meal-board",
+    "name": "Weekly meal board"
+  },
+  "card": {
+    "name": "Menu Strategist",
+    "flavor": "Shop your fridge first."
+  },
+  "irl_quest": {
+    "title": "Plan 3 dinners",
+    "do": "Write down 3 simple dinners using at least 2 things already in your pantry or fridge."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "budget-meal-plan",
+      "star": 1,
+      "title": "Budget Meal Plan",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Before writing a grocery list, where do you look FIRST?",
+          "say": "Shopping your own kitchen first stops you from buying a third bottle of ketchup or letting veggies spoil.",
+          "interact": {
+            "type": "pick",
+            "prompt": "First step in planning a cheap week of meals?",
+            "options": [
+              "Check your fridge, freezer, and pantry first",
+              "Go to the store hungry without a list",
+              "Buy random snacks on sale"
+            ],
+            "answer": "Check your fridge, freezer, and pantry first",
+            "why": "Building meals around what you already own cuts food waste and saves money immediately."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Draft a quick 3-meal grocery list (stays on your device).",
+          "say": "Group items by store aisle—produce, protein, pantry—so you get in and out fast.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "grocery-list",
+            "prompt": "Build a quick grocery list",
+            "fields": [
+              {
+                "id": "meals",
+                "label": "3 easy meals for this week",
+                "placeholder": "Tacos, pasta, stir-fry",
+                "multi": true
+              },
+              {
+                "id": "produce",
+                "label": "Produce needed",
+                "placeholder": "Onions, lettuce, apples"
+              },
+              {
+                "id": "pantry",
+                "label": "Pantry / protein needed",
+                "placeholder": "Rice, beans, chicken"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "USDA MyPlate - Plan Meals",
+      "url": "https://www.myplate.gov",
+      "license": "Public domain (US government)",
+      "used_for": "budget-friendly meal planning and checking pantry first"
+    }
+  ]
+}

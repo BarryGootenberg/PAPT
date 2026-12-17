@@ -1,0 +1,90 @@
+{
+  "id": "home.set-table",
+  "branch": "home",
+  "tier": 1,
+  "title": "Set the Table",
+  "tagline": "Fork left, knife right—restaurant style",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "placemat",
+    "name": "Woven placemat"
+  },
+  "card": {
+    "name": "Dinner Host",
+    "flavor": "Four letters on the left: F-O-R-K."
+  },
+  "irl_quest": {
+    "title": "Set tonight's table",
+    "do": "Set the plates, forks, knives, spoons, and napkins for dinner tonight."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "fork-left-knife-right",
+      "star": 1,
+      "title": "Fork Left, Knife Right",
+      "band": "1-2",
+      "scene": "plate.svg",
+      "steps": [
+        {
+          "state": [
+            "empty"
+          ],
+          "show": "Quick trick: F-O-R-K and L-E-F-T both have 4 letters.",
+          "say": "Put the fork on the left side of the plate. Put the knife and spoon on the right.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Which side of the plate gets the fork?",
+            "options": [
+              "Left side",
+              "Right side",
+              "Inside the cup"
+            ],
+            "answer": "Left side",
+            "why": "Fork goes on the left, while knife and spoon go on the right with the blade facing the plate.",
+            "done": [
+              "fork"
+            ]
+          }
+        },
+        {
+          "state": [
+            "fork"
+          ],
+          "show": "Order the quick table-setting checklist.",
+          "say": "Plate goes in the middle first, then napkin, silverware, and water glass above the knife.",
+          "interact": {
+            "type": "order",
+            "prompt": "Put the steps in order",
+            "items": [
+              "Water glass above knife",
+              "Plate in the center",
+              "Knife and spoon right",
+              "Fork on the left"
+            ],
+            "answer": [
+              "Plate in the center",
+              "Fork on the left",
+              "Knife and spoon right",
+              "Water glass above knife"
+            ],
+            "done": [
+              "set"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "standard US table setting layout"
+    }
+  ]
+}

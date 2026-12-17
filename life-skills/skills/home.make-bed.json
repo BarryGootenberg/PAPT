@@ -1,0 +1,101 @@
+{
+  "id": "home.make-bed",
+  "branch": "home",
+  "tier": 1,
+  "title": "Make Your Bed",
+  "tagline": "One-minute win that cleans your whole room",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "fresh-bed",
+    "name": "Crisp made bed"
+  },
+  "card": {
+    "name": "Morning Win",
+    "flavor": "Pull up, tuck in, fluff pillows."
+  },
+  "irl_quest": {
+    "title": "Beat the clock",
+    "do": "Make your bed tomorrow morning in under 60 seconds."
+  },
+  "speedrun": {
+    "label": "Make your bed",
+    "par_seconds": 60
+  },
+  "variants": [
+    {
+      "id": "sixty-second-bed",
+      "star": 1,
+      "title": "60-Second Bed",
+      "band": "1-2",
+      "scene": "bed.svg",
+      "steps": [
+        {
+          "state": [
+            "messy"
+          ],
+          "show": "Pull the blanket straight up toward the pillows.",
+          "say": "Grab both top corners and shake the blanket up flat until it covers the bed.",
+          "interact": {
+            "type": "fold",
+            "line": "#fold-blanket",
+            "dir": "up",
+            "min": 50,
+            "prompt": "Drag the blanket up",
+            "done": [
+              "blanket-up"
+            ]
+          }
+        },
+        {
+          "state": [
+            "blanket-up"
+          ],
+          "show": "Fluff your pillows and center them at the top.",
+          "say": "Give each pillow a quick pat on the sides so it puffs up nicely.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-pillows",
+            "prompt": "Tap the pillows to fluff them",
+            "done": [
+              "made"
+            ]
+          }
+        },
+        {
+          "state": [
+            "made"
+          ],
+          "show": "Order the fast bed-making routine.",
+          "say": "Straighten sheets, pull blanket up, fold the top edge, then set the pillows.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the 4 steps",
+            "items": [
+              "Place pillows at top",
+              "Straighten sheet",
+              "Fold top edge neat",
+              "Pull blanket up"
+            ],
+            "answer": [
+              "Straighten sheet",
+              "Pull blanket up",
+              "Fold top edge neat",
+              "Place pillows at top"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "60-second bed-making sequence"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-bins" data-states="start sorted" role="img" aria-label="A recycling bin and a trash bin">
+<style>.sc-bins .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-bins .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}
+.sc-bins .rec{fill:#2f7dff;stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-bins .tr{fill:#6b7787;stroke:var(--ink,#eaf4ff);stroke-width:2.5}
+.sc-bins .tag{font:800 13px/1 system-ui,sans-serif;fill:#fff;text-anchor:middle}
+.sc-bins #bottle,.sc-bins #pizza{transition:transform .8s cubic-bezier(.4,0,.2,1)}
+.sc-bins.s-sorted #bottle{transform:translate(-56px,98px) scale(.8)}.sc-bins.s-sorted #pizza{transform:translate(64px,104px) scale(.8)}
+</style>
+<path class="rec" d="M40 120 h100 l-10 100 h-80 z"/><rect class="rec" x="34" y="108" width="112" height="16" rx="4"/><text class="tag" x="90" y="170">RECYCLE</text><path class="ln" d="M76 188 l14 -10 l14 10" style="stroke:#fff"/>
+<path class="tr" d="M180 120 h100 l-10 100 h-80 z"/><rect class="tr" x="174" y="108" width="112" height="16" rx="4"/><text class="tag" x="230" y="170">TRASH</text>
+<g id="bottle"><path d="M140 20 h12 v10 l6 8 v44 a4 4 0 0 1 -4 4 h-16 a4 4 0 0 1 -4 -4 v-44 l6 -8 z" fill="color-mix(in srgb,var(--accent2,#31d0ff) 45%,transparent)" stroke="var(--ink,#eaf4ff)" stroke-width="2.5"/></g>
+<g id="pizza"><rect x="166" y="40" width="64" height="40" rx="4" fill="#d9a65c" stroke="var(--ink,#eaf4ff)" stroke-width="2.5"/><circle cx="184" cy="56" r="6" fill="#b5651d" opacity=".7"/><circle cx="208" cy="64" r="8" fill="#b5651d" opacity=".6"/></g>
+<rect id="hot-recycle" class="hot" x="32" y="104" width="116" height="120" rx="10"/>
+<rect id="hot-trash" class="hot" x="172" y="104" width="116" height="120" rx="10"/>
+</svg>

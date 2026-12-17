@@ -5,7 +5,15 @@
     "fixer.bike-chain",
     "fixer.light-bulb",
     "home.tie-a-tie",
-    "work.resume-interview"
+    "work.resume-interview",
+    "kitchen.pasta",
+    "kitchen.meal-plan",
+    "home.make-bed",
+    "home.brush-teeth",
+    "home.fold-pants",
+    "home.recycling",
+    "home.set-table",
+    "home.pack-bag"
   ],
   "scenarios": [],
   "talk": []

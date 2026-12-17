@@ -1,0 +1,86 @@
+{
+  "id": "home.pack-bag",
+  "branch": "home",
+  "tier": 2,
+  "title": "Pack Your Bag",
+  "tagline": "Zero morning panic at the front door",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "home.make-bed"
+  ],
+  "hideout_item": {
+    "id": "backpack-hook",
+    "name": "Entryway bag hook"
+  },
+  "card": {
+    "name": "Night-Before Pro",
+    "flavor": "Pack it at 8, sleep till late."
+  },
+  "irl_quest": {
+    "title": "Tonight's launch pad",
+    "do": "Pack your school backpack and put your shoes next to the door before bed tonight."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "night-before",
+      "star": 1,
+      "title": "Night-Before Routine",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "When is the smartest time to pack your backpack?",
+          "say": "Packing at night keeps you calm so you don't forget homework or your water bottle in the rush.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best time to pack your bag for school?",
+            "options": [
+              "The night before bed",
+              "Two minutes before the bus",
+              "In the car on the way"
+            ],
+            "answer": "The night before bed",
+            "why": "Night-before prep removes morning stress and catches missing papers early."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Order the heavy-to-light backpack trick.",
+          "say": "Heavy books go flat against your back so the bag feels lighter on your shoulders.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order how to load your bag",
+            "items": [
+              "Small keys/pencils in front pocket",
+              "Flat heavy books against your back",
+              "Lunch/bottle upright on side",
+              "Check tomorrow's schedule"
+            ],
+            "answer": [
+              "Check tomorrow's schedule",
+              "Flat heavy books against your back",
+              "Lunch/bottle upright on side",
+              "Small keys/pencils in front pocket"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "night-before packing and weight distribution"
+    }
+  ]
+}

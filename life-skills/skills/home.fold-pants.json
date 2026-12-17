@@ -1,0 +1,121 @@
+{
+  "id": "home.fold-pants",
+  "branch": "home",
+  "tier": 2,
+  "title": "Fold Pants and Socks",
+  "tagline": "No more single lost socks in the drawer",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "home.fold-shirt"
+  ],
+  "hideout_item": {
+    "id": "sock-bin",
+    "name": "Sorted sock bin"
+  },
+  "card": {
+    "name": "Drawer Ninja",
+    "flavor": "Leg over leg, up to the waist."
+  },
+  "irl_quest": {
+    "title": "Pair 3 socks",
+    "do": "Find 3 matching pairs of socks and tuck each pair into a neat ball."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "pants",
+      "star": 1,
+      "title": "Fold Pants",
+      "band": "1-2",
+      "scene": "pants.svg",
+      "steps": [
+        {
+          "state": [
+            "flat"
+          ],
+          "show": "Fold the left leg straight over the right leg.",
+          "say": "Line up the ankles and the waistband so both legs stack evenly.",
+          "interact": {
+            "type": "fold",
+            "line": "#fold-leg",
+            "dir": "right",
+            "min": 50,
+            "prompt": "Drag left leg onto right leg",
+            "done": [
+              "half-leg"
+            ]
+          }
+        },
+        {
+          "state": [
+            "half-leg"
+          ],
+          "show": "Bring the bottom ankles straight up to the waistband.",
+          "say": "Fold once in half from bottom to top, and your pants are drawer-ready.",
+          "interact": {
+            "type": "fold",
+            "line": "#fold-up",
+            "dir": "up",
+            "min": 50,
+            "prompt": "Drag ankles up to waist",
+            "done": [
+              "thirds"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "socks",
+      "star": 2,
+      "title": "Pair and Roll Socks",
+      "band": "1-2",
+      "scene": "pants.svg",
+      "steps": [
+        {
+          "state": [
+            "socks-side"
+          ],
+          "show": "Stack one matching sock directly on top of the other.",
+          "say": "Flip the top cuff inside-out over both socks so they stay buddies forever.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-socks",
+            "prompt": "Tap the sock cuff to tuck them together",
+            "done": [
+              "socks-rolled"
+            ]
+          }
+        },
+        {
+          "state": [
+            "socks-rolled"
+          ],
+          "show": "Why fold the cuff over both socks?",
+          "say": "Folding the cuff keeps the pair together, so you never dig for a missing sock.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Why tuck the cuff over the pair?",
+            "options": [
+              "It keeps the pair together",
+              "It makes socks warmer",
+              "It cleans them"
+            ],
+            "answer": "It keeps the pair together",
+            "why": "A tucked pair stays matched in the drawer and in the wash basket."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "pants folding and sock pairing steps"
+    }
+  ]
+}

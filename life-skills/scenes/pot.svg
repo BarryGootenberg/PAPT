@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-pot" data-states="dry boiling pasta-in cooked draining" role="img" aria-label="A pot of water on the stove">
+<style>.sc-pot .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-pot .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}
+.sc-pot .steel{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linejoin:round}
+.sc-pot .water{fill:color-mix(in srgb,var(--accent2,#31d0ff) 55%,transparent);opacity:0;transition:opacity .4s}
+.sc-pot.s-boiling .water,.sc-pot.s-pasta-in .water,.sc-pot.s-cooked .water,.sc-pot.s-draining .water{opacity:1}
+.sc-pot #flame{fill:var(--bad,#ff6b7f);opacity:0;transition:opacity .4s}
+.sc-pot.s-boiling #flame,.sc-pot.s-pasta-in #flame,.sc-pot.s-cooked #flame{opacity:.9}
+.sc-pot .bub{fill:#fff;opacity:0}
+.sc-pot.s-boiling .bub,.sc-pot.s-pasta-in .bub{animation:sc-pot-b 1s ease-in infinite}
+.sc-pot .bub:nth-of-type(2){animation-delay:.3s}.sc-pot .bub:nth-of-type(3){animation-delay:.6s}
+@keyframes sc-pot-b{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-10px)}}
+.sc-pot #steam{opacity:0;transition:opacity .4s}
+.sc-pot.s-boiling #steam,.sc-pot.s-pasta-in #steam,.sc-pot.s-cooked #steam{opacity:.7;animation:sc-pot-s 1.6s ease-in-out infinite alternate}
+@keyframes sc-pot-s{to{transform:translateY(-5px)}}
+.sc-pot .noodle{stroke:#ffd27a;stroke-width:4;stroke-linecap:round;fill:none}
+.sc-pot #dry-pasta,.sc-pot #soft-pasta{opacity:0;transition:opacity .3s}
+.sc-pot.s-pasta-in #dry-pasta{opacity:1}.sc-pot.s-cooked #soft-pasta{opacity:1}
+.sc-pot #pot{transform-box:view-box;transform-origin:190px 120px;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.sc-pot.s-draining #pot{transform:translate(40px,-10px) rotate(38deg)}
+.sc-pot #pour{opacity:0;transition:opacity .4s .6s}.sc-pot.s-draining #pour{opacity:1}
+</style>
+<rect class="steel" x="20" y="196" width="190" height="34" rx="6"/><ellipse id="flame" cx="115" cy="194" rx="52" ry="6"/>
+<g id="colander"><path class="steel" d="M232 186 h70 l-8 32 h-54 z"/><g fill="var(--ink,#eaf4ff)"><circle cx="252" cy="200" r="2.4"/><circle cx="266" cy="206" r="2.4"/><circle cx="280" cy="200" r="2.4"/></g><text class="lbl" x="242" y="234">colander</text></g>
+<g id="pot">
+  <path class="steel" d="M60 112 h110 v66 a12 12 0 0 1 -12 12 h-86 a12 12 0 0 1 -12 -12 z"/>
+  <rect class="steel" x="40" y="118" width="22" height="10" rx="5"/><rect class="steel" x="168" y="118" width="22" height="10" rx="5"/>
+  <ellipse class="water" cx="115" cy="122" rx="52" ry="7"/>
+  <g><circle class="bub" cx="92" cy="122" r="3.5"/><circle class="bub" cx="118" cy="122" r="3"/><circle class="bub" cx="140" cy="122" r="3.5"/></g>
+  <g id="dry-pasta"><line class="noodle" x1="88" y1="128" x2="72" y2="84"/><line class="noodle" x1="100" y1="128" x2="92" y2="80"/><line class="noodle" x1="112" y1="128" x2="112" y2="78"/><line class="noodle" x1="124" y1="128" x2="132" y2="80"/></g>
+  <g id="soft-pasta"><path class="noodle" d="M80 124 q10 -6 20 0 t20 0 t20 0"/><path class="noodle" d="M86 130 q10 -6 20 0 t20 0"/></g>
+</g>
+<g id="steam" class="ln" style="stroke:var(--muted,#8fb0d3)"><path d="M90 96 q-6 -10 0 -20 t0 -20"/><path d="M115 94 q-6 -10 0 -20 t0 -20"/><path d="M140 96 q-6 -10 0 -20 t0 -20"/></g>
+<g id="pour"><path d="M238 150 q12 16 26 30" class="ln" style="stroke:var(--accent2,#31d0ff);stroke-width:5"/><path d="M262 140 q14 -14 30 -22" class="ln" style="stroke:var(--muted,#8fb0d3)"/></g>
+<line id="mv-pour-away" class="guide" x1="150" y1="90" x2="250" y2="90"/>
+<rect id="hot-salt" class="hot" x="62" y="98" width="106" height="34" rx="10"/>
+<rect id="hot-handle" class="hot" x="36" y="110" width="158" height="26" rx="10"/>
+</svg>

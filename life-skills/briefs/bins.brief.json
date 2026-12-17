@@ -1,0 +1,26 @@
+{
+  "scene": "bins.svg",
+  "object": "Two side-by-side bins labeled Recycle (blue) and Trash (gray) with simple items above them",
+  "view": "front-angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "start",
+      "what": "Open Recycle and Trash bins waiting for sorting"
+    },
+    {
+      "name": "sorted",
+      "what": "Clean bottle and cardboard in Recycle; greasy pizza box in Trash"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-recycle",
+      "what": "Over the blue Recycle bin"
+    },
+    {
+      "id": "hot-trash",
+      "what": "Over the gray Trash bin"
+    }
+  ],
+  "guides": []
+}

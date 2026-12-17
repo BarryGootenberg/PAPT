@@ -1,0 +1,84 @@
+{
+  "id": "home.brush-teeth",
+  "branch": "home",
+  "tier": 1,
+  "title": "Two-Minute Teeth",
+  "tagline": "Keep your smile sharp twice a day",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "toothbrush-cup",
+    "name": "Toothbrush timer cup"
+  },
+  "card": {
+    "name": "Sparkle Squad",
+    "flavor": "Two minutes, two times a day."
+  },
+  "irl_quest": {
+    "title": "Timed brush",
+    "do": "Brush your teeth tonight for a full 2 minutes—30 seconds on each corner of your mouth."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "brush-floss",
+      "star": 1,
+      "title": "Brush + Floss Routine",
+      "band": "1-2",
+      "scene": "sink.svg",
+      "steps": [
+        {
+          "state": [
+            "dry"
+          ],
+          "show": "How long should you brush every morning and night?",
+          "say": "Thirty seconds on top-left, top-right, bottom-left, and bottom-right equals two full minutes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Target time for brushing teeth?",
+            "options": [
+              "2 full minutes",
+              "20 seconds",
+              "5 seconds"
+            ],
+            "answer": "2 full minutes",
+            "why": "Two minutes gives you time to gently clean every surface and your gumline."
+          }
+        },
+        {
+          "state": [
+            "rinsed"
+          ],
+          "show": "Order the healthy mouth routine.",
+          "say": "Floss pulls out what the brush can't reach, then gentle circles clean every tooth.",
+          "interact": {
+            "type": "order",
+            "prompt": "Put the steps in order",
+            "items": [
+              "Spit out foam",
+              "Pea-sized toothpaste",
+              "Brush gentle circles 2 min",
+              "Floss between teeth"
+            ],
+            "answer": [
+              "Floss between teeth",
+              "Pea-sized toothpaste",
+              "Brush gentle circles 2 min",
+              "Spit out foam"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "2-minute brushing and flossing routine"
+    }
+  ]
+}

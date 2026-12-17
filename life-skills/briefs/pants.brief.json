@@ -1,0 +1,45 @@
+{
+  "scene": "pants.svg",
+  "object": "One pair of folded pants/jeans and one pair of matching socks on a flat bed",
+  "view": "top-down, centered, simple bold line art",
+  "states": [
+    {
+      "name": "flat",
+      "what": "Pants laid flat with both legs spread out"
+    },
+    {
+      "name": "half-leg",
+      "what": "Left leg folded neatly over the right leg"
+    },
+    {
+      "name": "thirds",
+      "what": "Pants folded in half from ankle to waistband"
+    },
+    {
+      "name": "socks-side",
+      "what": "Two matching socks laid flat side by side"
+    },
+    {
+      "name": "socks-rolled",
+      "what": "Socks stacked and tucked into a neat cuff ball"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-socks",
+      "what": "Over the open cuff of the stacked socks"
+    }
+  ],
+  "guides": [
+    {
+      "id": "fold-leg",
+      "dir": "right",
+      "what": "Line from the left pant leg onto the right leg"
+    },
+    {
+      "id": "fold-up",
+      "dir": "up",
+      "what": "Line from the ankles straight up to the waistband"
+    }
+  ]
+}

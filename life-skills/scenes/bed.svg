@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-bed" data-states="messy sheet-flat blanket-up made" role="img" aria-label="A bed seen from above">
+<style>.sc-bed .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-bed .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}
+.sc-bed .frame{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:2.5}
+.sc-bed .sheet{fill:color-mix(in srgb,var(--ink,#eaf4ff) 82%,transparent)}
+.sc-bed .blanket{fill:var(--accent,#2f9bff);stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linejoin:round}
+.sc-bed .pillow{fill:#fff;stroke:var(--line,#1f4f86);stroke-width:2;transform-box:fill-box;transform-origin:center;transition:transform .5s}
+.sc-bed #b-messy,.sc-bed #b-half,.sc-bed #b-up{opacity:0;transition:opacity .45s}
+.sc-bed.s-messy #b-messy{opacity:1}.sc-bed.s-sheet-flat #b-half{opacity:1}.sc-bed.s-blanket-up #b-up,.sc-bed.s-made #b-up{opacity:1}
+.sc-bed.s-messy .pillow.a{transform:rotate(-16deg) translate(-4px,6px)}.sc-bed.s-messy .pillow.b{transform:rotate(12deg) translate(6px,10px)}
+.sc-bed.s-blanket-up .pillow.a{transform:rotate(-8deg)}.sc-bed.s-blanket-up .pillow.b{transform:rotate(6deg)}
+.sc-bed.s-made .pillow{transform:scale(1.06)}
+.sc-bed #sparkle{opacity:0;transition:opacity .4s .3s}.sc-bed.s-made #sparkle{opacity:1}
+</style>
+<rect class="frame" x="84" y="10" width="152" height="18" rx="6"/>
+<rect class="frame" x="90" y="24" width="140" height="200" rx="10"/>
+<rect class="sheet" x="96" y="30" width="128" height="188" rx="8"/>
+<path id="b-messy" class="blanket" d="M100 120 q20 -24 44 -6 q18 -20 40 0 q24 -10 36 14 q-6 30 -30 26 q-20 18 -44 4 q-30 12 -40 -12 q-14 -8 -6 -26 z"/>
+<path id="b-half" class="blanket" d="M96 140 h128 v72 a6 6 0 0 1 -6 6 h-116 a6 6 0 0 1 -6 -6 z"/>
+<g id="b-up"><path class="blanket" d="M96 78 h128 v134 a6 6 0 0 1 -6 6 h-116 a6 6 0 0 1 -6 -6 z"/><rect class="blanket" x="96" y="72" width="128" height="18" rx="4" style="fill:color-mix(in srgb,var(--accent,#2f9bff) 70%,#fff)"/></g>
+<rect class="pillow a" x="102" y="34" width="54" height="30" rx="12"/><rect class="pillow b" x="164" y="34" width="54" height="30" rx="12"/>
+<g id="sparkle" fill="var(--good,#2fe0b0)"><path d="M250 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z"/><path d="M64 150 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z"/></g>
+<line id="fold-blanket" class="guide" x1="160" y1="200" x2="160" y2="80"/>
+<rect id="hot-pillows" class="hot" x="98" y="30" width="124" height="40" rx="12"/>
+</svg>

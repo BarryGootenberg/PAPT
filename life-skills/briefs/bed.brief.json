@@ -1,0 +1,36 @@
+{
+  "scene": "bed.svg",
+  "object": "A twin bed seen from above with a fitted sheet, flat blanket, and two pillows",
+  "view": "top-down angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "messy",
+      "what": "Blanket bunched in the middle, pillows crooked"
+    },
+    {
+      "name": "sheet-flat",
+      "what": "Fitted sheet smoothed tight, blanket pulled up halfway"
+    },
+    {
+      "name": "blanket-up",
+      "what": "Blanket pulled evenly up to the top edge and folded neatly back"
+    },
+    {
+      "name": "made",
+      "what": "Crisp flat blanket with two fluffed pillows centered at the headboard"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-pillows",
+      "what": "Over the crooked pillows at the top of the bed"
+    }
+  ],
+  "guides": [
+    {
+      "id": "fold-blanket",
+      "dir": "up",
+      "what": "Arrow pulling the bunched blanket straight up toward the pillows"
+    }
+  ]
+}

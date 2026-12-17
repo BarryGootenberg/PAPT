@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-plate" data-states="empty fork set" role="img" aria-label="A place setting on a table">
+<style>.sc-plate .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-plate .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}
+.sc-plate .mat{fill:color-mix(in srgb,var(--accent,#2f9bff) 22%,var(--panel,#0d1f36));stroke:var(--line,#1f4f86);stroke-width:2}
+.sc-plate .plate{fill:#f3f6fa;stroke:var(--line,#1f4f86);stroke-width:2.5}
+.sc-plate .ware{fill:var(--muted,#8fb0d3);stroke:var(--ink,#eaf4ff);stroke-width:1.5}
+.sc-plate #fork,.sc-plate #right,.sc-plate #glass{opacity:0;transition:opacity .4s,transform .5s}
+.sc-plate #fork{transform:translateX(-20px)}.sc-plate #right{transform:translateX(20px)}.sc-plate #glass{transform:translateY(-14px)}
+.sc-plate.s-fork #fork,.sc-plate.s-set #fork{opacity:1;transform:none}
+.sc-plate.s-set #right,.sc-plate.s-set #glass{opacity:1;transform:none}
+</style>
+<rect class="mat" x="40" y="40" width="240" height="160" rx="14"/>
+<circle class="plate" cx="160" cy="124" r="52"/><circle class="plate" cx="160" cy="124" r="36" style="stroke-width:1.5"/>
+<g id="fork"><rect class="ware" x="86" y="96" width="6" height="74" rx="3"/><path class="ware" d="M80 76 v18 q0 8 9 8 q9 0 9 -8 v-18 h-3 v16 h-2 v-16 h-2 v16 h-2 v-16 h-2 v16 h-2 v-16 z"/></g>
+<g id="right"><path class="ware" d="M226 76 q8 0 8 30 v64 h-6 v-60 q-6 -2 -6 -10 v-24 z"/><rect class="ware" x="246" y="104" width="6" height="66" rx="3"/><ellipse class="ware" cx="249" cy="90" rx="9" ry="14"/></g>
+<g id="glass"><path d="M222 32 h26 l-4 34 h-18 z" fill="color-mix(in srgb,var(--accent2,#31d0ff) 40%,transparent)" stroke="var(--ink,#eaf4ff)" stroke-width="2"/></g>
+<rect id="hot-left" class="hot" x="70" y="70" width="36" height="104" rx="10"/>
+<rect id="hot-right" class="hot" x="214" y="70" width="48" height="104" rx="10"/>
+</svg>

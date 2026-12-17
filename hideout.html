@@ -662,9 +662,15 @@ function doForm(it, act) {
   }
   act.append(f);
   const pr = document.createElement('button'); pr.type = 'button'; pr.className = 'btn'; pr.textContent = '🖨 ' + tx('Preview & print');
-  pr.addEventListener('click', () => printResume(saved));
+  pr.addEventListener('click', () => (it.output === 'resume' ? printResume(saved) : printForm(it, saved)));
   act.append(pr);
   success(null, tx('Saved on this device only.'));
+}
+// Any other local form (grocery list, email draft, plan): a clean page with each field's label and text.
+function printForm(it, d) {
+  const lines = s => String(s || '').split(/\n+/).map(x => x.trim()).filter(Boolean);
+  $('printArea').innerHTML = '<h1>' + esc(it.prompt || '') + '</h1>' + it.fields.map(f => lines(d[f.id]).length ? '<h2>' + esc(f.label) + '</h2>' + (f.multi ? '<ul>' + lines(d[f.id]).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<div>' + esc(d[f.id]) + '</div>') : '').join('');
+  window.print();
 }
 function printResume(d) {
   const lines = s => String(s || '').split(/\n+/).map(x => x.trim()).filter(Boolean);

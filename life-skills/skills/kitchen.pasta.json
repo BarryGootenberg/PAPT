@@ -1,0 +1,120 @@
+{
+  "id": "kitchen.pasta",
+  "branch": "kitchen",
+  "tier": 3,
+  "title": "Boil Pasta",
+  "tagline": "Al dente every time, zero steam burns",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Always use dry potholders when lifting a hot pot.",
+    "Pour boiling water away from your face and body."
+  ],
+  "requires": [
+    "kitchen.read-recipe"
+  ],
+  "hideout_item": {
+    "id": "colander",
+    "name": "Stainless colander"
+  },
+  "card": {
+    "name": "Pasta Pro",
+    "flavor": "Big pot, salty water, drain away."
+  },
+  "irl_quest": {
+    "title": "Pasta night helper",
+    "do": "With an adult nearby, boil one box of pasta and test a piece 2 minutes before the box time ends."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "pasta-night",
+      "star": 1,
+      "title": "Pasta Night",
+      "band": "9-12",
+      "scene": "pot.svg",
+      "steps": [
+        {
+          "state": [
+            "dry"
+          ],
+          "show": "Order the pasta workflow from empty pot to colander.",
+          "say": "Never drop pasta into cold water—it turns gummy. Always wait for a rolling boil first.",
+          "interact": {
+            "type": "order",
+            "prompt": "Put the steps in order",
+            "items": [
+              "Drain away from you",
+              "Bring water to a rolling boil",
+              "Salt the boiling water",
+              "Drop pasta in and stir"
+            ],
+            "answer": [
+              "Bring water to a rolling boil",
+              "Salt the boiling water",
+              "Drop pasta in and stir",
+              "Drain away from you"
+            ]
+          }
+        },
+        {
+          "state": [
+            "boiling"
+          ],
+          "show": "Salt the water once it boils hard.",
+          "say": "A big pinch of salt seasons the pasta from the inside while it cooks.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-salt",
+            "prompt": "Tap the boiling pot to add salt",
+            "done": [
+              "pasta-in"
+            ]
+          }
+        },
+        {
+          "state": [
+            "cooked"
+          ],
+          "show": "When should you taste a noodle to check doneness?",
+          "say": "Start checking one to two minutes before the box time ends so you don't overcook it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best time to taste-test pasta?",
+            "options": [
+              "1–2 minutes before the box timer ends",
+              "5 minutes after turning off the stove",
+              "Right after dropping it in"
+            ],
+            "answer": "1–2 minutes before the box timer ends",
+            "why": "Al dente pasta should be tender with a tiny firm bite in the center."
+          }
+        },
+        {
+          "state": [
+            "draining"
+          ],
+          "show": "Use dry potholders and pour away from yourself.",
+          "say": "Steam rises fast—tilt the pot so the hot cloud drifts toward the back wall, never your face.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-pour-away",
+            "dir": "right",
+            "min": 55,
+            "prompt": "Slide right to pour away from you"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "pasta boiling sequence and safe draining technique"
+    }
+  ]
+}
