@@ -1,0 +1,79 @@
+{
+  "id": "fixer.cables",
+  "branch": "fixer",
+  "tier": 1,
+  "title": "Tame the Cables",
+  "tagline": "Clean desk, zero tangled cords",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "velcro-ties",
+    "name": "Velcro cable ties"
+  },
+  "card": {
+    "name": "Cord Wrangler",
+    "flavor": "Label, bundle, route."
+  },
+  "irl_quest": {
+    "title": "Desk tidy",
+    "do": "Bundle the cords behind your desk or TV with ties and label each plug."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "tidy",
+      "star": 1,
+      "title": "Bundle + Label",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Best ties for cords you might move later?",
+          "say": "Velcro ties open and close as often as you like. Zip ties have to be cut.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Reusable ties:",
+            "options": [
+              "Velcro ties",
+              "Zip ties",
+              "Duct tape"
+            ],
+            "answer": "Velcro ties",
+            "why": "Save zip ties for cords that never move."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Where should cords never run?",
+          "say": "Cords across walkways trip people and get damaged.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep cords out of:",
+            "options": [
+              "Walkways and under rugs",
+              "Behind the desk",
+              "Cable trays"
+            ],
+            "answer": "Walkways and under rugs",
+            "why": "Cords under rugs can overheat."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

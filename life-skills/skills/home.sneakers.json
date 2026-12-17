@@ -1,0 +1,84 @@
+{
+  "id": "home.sneakers",
+  "branch": "home",
+  "tier": 2,
+  "title": "Fresh White Sneakers",
+  "tagline": "Clean kicks without the yellow stains",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "sneaker-brush",
+    "name": "Sneaker brush"
+  },
+  "card": {
+    "name": "Clean Kicks",
+    "flavor": "Gentle soap, no sun, no bleach."
+  },
+  "irl_quest": {
+    "title": "Shoe spa",
+    "do": "Clean one pair of sneakers: laces out, dry brush, gentle scrub, air dry."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "whites",
+      "star": 1,
+      "title": "Clean White Sneakers",
+      "band": "3-5",
+      "scene": "shoe.svg",
+      "steps": [
+        {
+          "state": [
+            "untied"
+          ],
+          "show": "Prep before you scrub.",
+          "say": "Laces out, then brush off dry dirt so you don't turn it into mud.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the clean",
+            "items": [
+              "Brush off dry dirt",
+              "Air dry with paper stuffed inside",
+              "Take out the laces",
+              "Scrub with mild soapy water"
+            ],
+            "answer": [
+              "Take out the laces",
+              "Brush off dry dirt",
+              "Scrub with mild soapy water",
+              "Air dry with paper stuffed inside"
+            ]
+          }
+        },
+        {
+          "state": [
+            "tied"
+          ],
+          "show": "Where do they dry?",
+          "say": "Strong sun and bleach can turn white rubber yellow. Air dry indoors.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Dry white sneakers:",
+            "options": [
+              "Indoors, out of direct sun",
+              "In bright sun on the porch",
+              "In the oven"
+            ],
+            "answer": "Indoors, out of direct sun",
+            "why": "Sun and heat yellow the soles."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

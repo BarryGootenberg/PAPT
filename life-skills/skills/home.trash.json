@@ -1,0 +1,134 @@
+{
+  "id": "home.trash",
+  "branch": "home",
+  "tier": 1,
+  "title": "Trash Day Pro",
+  "tagline": "No leaks, no drips, boxes flat",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "trash-can",
+    "name": "Lidded trash can"
+  },
+  "card": {
+    "name": "Bin Boss",
+    "flavor": "Tie, lift, reline."
+  },
+  "irl_quest": {
+    "title": "Take it out",
+    "do": "Take out the kitchen trash, put a new bag in, and flatten one cardboard box for recycling."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "take-out",
+      "star": 1,
+      "title": "Take Out + Reline",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Out with the old, in with the new.",
+          "say": "Tie the bag, lift it out instead of dragging, then put in a new bag.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the trash job",
+            "items": [
+              "Lift it out, don't drag",
+              "Put in a fresh bag",
+              "Tie the bag closed",
+              "Carry it to the outside bin"
+            ],
+            "answer": [
+              "Tie the bag closed",
+              "Lift it out, don't drag",
+              "Carry it to the outside bin",
+              "Put in a fresh bag"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why lift the bag instead of dragging it?",
+          "say": "Dragging rips the bottom and leaks garbage juice everywhere.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Lift the bag because:",
+            "options": [
+              "Dragging rips it and leaks",
+              "It's heavier that way",
+              "Bags like it"
+            ],
+            "answer": "Dragging rips it and leaks",
+            "why": "One rip makes a big mess."
+          }
+        }
+      ]
+    },
+    {
+      "id": "boxes",
+      "star": 2,
+      "title": "Break Down Boxes",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Why flatten cardboard boxes?",
+          "say": "Flat boxes take up way less room in the recycling bin.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Flatten boxes so they:",
+            "options": [
+              "Fit in the recycling bin",
+              "Look cooler",
+              "Weigh more"
+            ],
+            "answer": "Fit in the recycling bin",
+            "why": "Whole boxes fill a bin in seconds."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Flat in seconds.",
+          "say": "Pull off the tape, pop open the bottom flaps, and press the box flat.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the flatten",
+            "items": [
+              "Open the bottom flaps",
+              "Keep it dry for recycling",
+              "Pull off the tape",
+              "Press the box flat"
+            ],
+            "answer": [
+              "Pull off the tape",
+              "Open the bottom flaps",
+              "Press the box flat",
+              "Keep it dry for recycling"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "kitchen.cast-iron",
+  "branch": "kitchen",
+  "tier": 3,
+  "title": "Cast-Iron Care",
+  "tagline": "Clean it right and it lasts 100 years",
+  "hazards": [
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Use a pot holder: the handle gets hot too."
+  ],
+  "requires": [
+    "kitchen.scrambled-eggs"
+  ],
+  "hideout_item": {
+    "id": "cast-iron",
+    "name": "Cast-iron skillet"
+  },
+  "card": {
+    "name": "Iron Keeper",
+    "flavor": "No soak, dry hot, thin oil."
+  },
+  "irl_quest": {
+    "title": "Skillet care",
+    "do": "With a parent, clean and dry a cast-iron pan after cooking."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "wash",
+      "star": 1,
+      "title": "Wash + Dry a Skillet",
+      "band": "6-8",
+      "scene": "pan.svg",
+      "steps": [
+        {
+          "state": [
+            "cold"
+          ],
+          "show": "Can cast iron go in the dishwasher or soak overnight?",
+          "say": "Soaking and dishwashers strip the seasoning and make it rust.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Cast iron should:",
+            "options": [
+              "Never soak or go in the dishwasher",
+              "Soak overnight",
+              "Go in the dishwasher daily"
+            ],
+            "answer": "Never soak or go in the dishwasher",
+            "why": "Water left on cast iron causes rust."
+          }
+        },
+        {
+          "state": [
+            "cold"
+          ],
+          "show": "Wash, dry, oil.",
+          "say": "Scrub with hot water and a brush, dry it on low heat, then rub in a thin coat of oil.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the care",
+            "items": [
+              "Dry completely on low heat",
+              "Let it cool before storing",
+              "Scrub with hot water and a brush",
+              "Rub a thin coat of oil inside"
+            ],
+            "answer": [
+              "Scrub with hot water and a brush",
+              "Dry completely on low heat",
+              "Rub a thin coat of oil inside",
+              "Let it cool before storing"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

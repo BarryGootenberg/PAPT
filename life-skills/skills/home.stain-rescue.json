@@ -1,0 +1,178 @@
+{
+  "id": "home.stain-rescue",
+  "branch": "home",
+  "tier": 2,
+  "title": "Stain Rescue",
+  "tagline": "Grass, grease, ink: gone before they set",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Test any treatment on a hidden spot first."
+  ],
+  "requires": [
+    "home.sort-laundry"
+  ],
+  "hideout_item": {
+    "id": "stain-kit",
+    "name": "Stain rescue kit"
+  },
+  "card": {
+    "name": "Stain Slayer",
+    "flavor": "Treat fast, never dry it in."
+  },
+  "irl_quest": {
+    "title": "Pre-treat one stain",
+    "do": "Find one stained shirt and pre-treat it the right way before it goes in the wash."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "grass",
+      "star": 1,
+      "title": "Grass Stain",
+      "band": "3-5",
+      "scene": "laundry.svg",
+      "steps": [
+        {
+          "state": [
+            "piles"
+          ],
+          "show": "Grass on your jeans. What's step one?",
+          "say": "Rub a little laundry detergent into the stain and let it sit for 15 minutes before washing.",
+          "interact": {
+            "type": "pick",
+            "prompt": "First move on a grass stain:",
+            "options": [
+              "Rub in detergent and let it sit",
+              "Throw it in a hot dryer",
+              "Scrub it with dirt"
+            ],
+            "answer": "Rub in detergent and let it sit",
+            "why": "Pre-treating breaks the stain up before the wash."
+          }
+        },
+        {
+          "state": [
+            "washer"
+          ],
+          "show": "The stain is still there after washing. Now what?",
+          "say": "Heat locks stains in forever. Treat and wash again before it ever goes in the dryer.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Stain survived the wash:",
+            "options": [
+              "Treat again, skip the dryer",
+              "Put it in the dryer anyway",
+              "Throw the jeans out"
+            ],
+            "answer": "Treat again, skip the dryer",
+            "why": "The dryer's heat sets stains permanently."
+          }
+        }
+      ]
+    },
+    {
+      "id": "grease",
+      "star": 2,
+      "title": "Grease or Oil Stain",
+      "band": "6-8",
+      "scene": "laundry.svg",
+      "steps": [
+        {
+          "state": [
+            "piles"
+          ],
+          "show": "Oil from pizza dripped on your shirt.",
+          "say": "Blot, soak up the oil with cornstarch or baking soda, then work in dish soap.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the grease rescue",
+            "items": [
+              "Cover with cornstarch, wait 15 min",
+              "Wash in the warmest water the tag allows",
+              "Blot extra oil with a paper towel",
+              "Brush it off, rub in dish soap"
+            ],
+            "answer": [
+              "Blot extra oil with a paper towel",
+              "Cover with cornstarch, wait 15 min",
+              "Brush it off, rub in dish soap",
+              "Wash in the warmest water the tag allows"
+            ]
+          }
+        },
+        {
+          "state": [
+            "washer"
+          ],
+          "show": "Why dish soap on a grease stain?",
+          "say": "Dish soap is made to break up grease on pans, and it does the same on fabric.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Dish soap works because:",
+            "options": [
+              "It breaks up grease",
+              "It makes the shirt smell good",
+              "It bleaches the color"
+            ],
+            "answer": "It breaks up grease",
+            "why": "Grease-cutting soap lifts oil water alone can't."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ink",
+      "star": 3,
+      "title": "Pen Ink Stain",
+      "band": "6-8",
+      "scene": "laundry.svg",
+      "steps": [
+        {
+          "state": [
+            "piles"
+          ],
+          "show": "Pen leaked on your sleeve. Rub or blot?",
+          "say": "Rubbing spreads ink wider. Blot gently with a paper towel underneath.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Fresh ink: you should",
+            "options": [
+              "Blot it, don't rub",
+              "Rub hard with your thumb",
+              "Add water and scrub"
+            ],
+            "answer": "Blot it, don't rub",
+            "why": "Blotting lifts ink. Rubbing pushes it around."
+          }
+        },
+        {
+          "state": [
+            "washer"
+          ],
+          "show": "What lifts ballpoint ink at home?",
+          "say": "A little alcohol-based hand sanitizer dabbed on the spot dissolves ballpoint ink. Blot, then wash.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Dab on a ballpoint ink stain:",
+            "options": [
+              "Hand sanitizer, then blot",
+              "Ketchup",
+              "Hot iron"
+            ],
+            "answer": "Hand sanitizer, then blot",
+            "why": "The alcohol breaks the ink up so it can be blotted out."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

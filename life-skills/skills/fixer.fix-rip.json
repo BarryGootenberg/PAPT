@@ -1,0 +1,142 @@
+{
+  "id": "fixer.fix-rip",
+  "branch": "fixer",
+  "tier": 3,
+  "title": "Fix a Rip",
+  "tagline": "Small tears and fallen hems, fixed fast",
+  "hazards": [
+    "blade",
+    "heat"
+  ],
+  "together": false,
+  "safety": [
+    "Keep needles in a pincushion.",
+    "Rest a hot iron on its heel."
+  ],
+  "requires": [
+    "fixer.sew-button"
+  ],
+  "hideout_item": {
+    "id": "thread-spool",
+    "name": "Thread spool"
+  },
+  "card": {
+    "name": "Patch Up",
+    "flavor": "Small stitches, matching thread."
+  },
+  "irl_quest": {
+    "title": "Find a fix",
+    "do": "Look through your clothes for one small rip or loose hem and show a parent how you would fix it."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "whipstitch",
+      "star": 1,
+      "title": "Whipstitch a Small Rip",
+      "band": "6-8",
+      "scene": "button-sew.svg",
+      "steps": [
+        {
+          "state": [
+            "placed"
+          ],
+          "show": "Which thread color?",
+          "say": "Thread that matches the fabric hides the repair.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pick thread that:",
+            "options": [
+              "Matches the fabric",
+              "Is the brightest color",
+              "Is extra thick"
+            ],
+            "answer": "Matches the fabric",
+            "why": "Matching thread makes the fix nearly invisible."
+          }
+        },
+        {
+          "state": [
+            "x-stitched"
+          ],
+          "show": "Small loops over the edge.",
+          "say": "Knot the thread, work from the inside, and loop small even stitches over the torn edges.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the whipstitch",
+            "items": [
+              "Turn the item inside out",
+              "Knot off on the inside",
+              "Knot the end of the thread",
+              "Loop small stitches over the edges"
+            ],
+            "answer": [
+              "Knot the end of the thread",
+              "Turn the item inside out",
+              "Loop small stitches over the edges",
+              "Knot off on the inside"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hem-tape",
+      "star": 2,
+      "title": "Hem With Fabric Tape",
+      "band": "6-8",
+      "scene": "ironing.svg",
+      "steps": [
+        {
+          "state": [
+            "wrinkled"
+          ],
+          "show": "No-sew hem in minutes.",
+          "say": "Fold the hem, slip the fusing tape inside, and press with an iron as the package says.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the no-sew hem",
+            "items": [
+              "Slip hem tape inside the fold",
+              "Let it cool before wearing",
+              "Fold the hem to the right length",
+              "Press with an iron per the package"
+            ],
+            "answer": [
+              "Fold the hem to the right length",
+              "Slip hem tape inside the fold",
+              "Press with an iron per the package",
+              "Let it cool before wearing"
+            ]
+          }
+        },
+        {
+          "state": [
+            "body"
+          ],
+          "show": "Where does the iron rest between presses?",
+          "say": "Stand it up on its heel so nothing gets scorched.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Between presses, the iron:",
+            "options": [
+              "Stands upright on its heel",
+              "Lies flat on the fabric",
+              "Goes on the carpet"
+            ],
+            "answer": "Stands upright on its heel",
+            "why": "A flat hot iron burns fabric and boards."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

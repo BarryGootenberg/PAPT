@@ -1,0 +1,180 @@
+{
+  "id": "home.floors",
+  "branch": "home",
+  "tier": 2,
+  "title": "Floor Pro",
+  "tagline": "Sweep, vacuum and mop like you mean it",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "broom",
+    "name": "Broom + dustpan"
+  },
+  "card": {
+    "name": "Floor Boss",
+    "flavor": "Short strokes, clean edges."
+  },
+  "irl_quest": {
+    "title": "Sweep the kitchen",
+    "do": "Sweep the kitchen floor into one pile and get every crumb into the dustpan, no line left."
+  },
+  "speedrun": {
+    "label": "Sweep one room",
+    "par_seconds": 120
+  },
+  "variants": [
+    {
+      "id": "sweep",
+      "star": 1,
+      "title": "Sweep With No Line",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Where do you sweep toward?",
+          "say": "Short strokes push everything into one pile in the middle of the room.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Sweep crumbs:",
+            "options": [
+              "Into one pile",
+              "Under the fridge",
+              "Everywhere at once"
+            ],
+            "answer": "Into one pile",
+            "why": "One pile is easy to pick up."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "A dust line stays behind the dustpan. Fix?",
+          "say": "Step back, pull the dustpan back a little, and sweep the line in again. Repeat until it's gone.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Beat the dust line by:",
+            "options": [
+              "Pulling the pan back and sweeping again",
+              "Ignoring it",
+              "Blowing on it"
+            ],
+            "answer": "Pulling the pan back and sweeping again",
+            "why": "A couple of small passes gets every bit."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vacuum",
+      "star": 2,
+      "title": "Vacuum + Edges",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Before you start the vacuum.",
+          "say": "Pick up socks, cords and small toys so the vacuum doesn't eat them.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the vacuum job",
+            "items": [
+              "Vacuum open areas in slow rows",
+              "Pick up small stuff from the floor",
+              "Switch to the crevice tool for edges"
+            ],
+            "answer": [
+              "Pick up small stuff from the floor",
+              "Vacuum open areas in slow rows",
+              "Switch to the crevice tool for edges"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "The skinny attachment is called...",
+          "say": "The crevice tool reaches corners and along walls where the big head can't.",
+          "interact": {
+            "type": "pick",
+            "prompt": "For edges and corners use:",
+            "options": [
+              "The crevice tool",
+              "The power cord",
+              "Your hand"
+            ],
+            "answer": "The crevice tool",
+            "why": "Edges are where dust collects most."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mop",
+      "star": 3,
+      "title": "Mop Wood vs Tile",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Mopping a wood floor. How wet should the mop be?",
+          "say": "Standing water seeps into wood and warps it. Use a damp, well-wrung mop.",
+          "interact": {
+            "type": "pick",
+            "prompt": "On hardwood, the mop should be:",
+            "options": [
+              "Just damp, wrung out well",
+              "Dripping wet",
+              "Totally dry"
+            ],
+            "answer": "Just damp, wrung out well",
+            "why": "Wood swells and stains from too much water."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Mop yourself out of the room, not into a corner.",
+          "say": "Start in the far corner and back toward the door so you don't walk on the wet floor.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the mop job",
+            "items": [
+              "Start in the far corner",
+              "Let it dry before walking",
+              "Sweep or vacuum first",
+              "Work backward to the door"
+            ],
+            "answer": [
+              "Sweep or vacuum first",
+              "Start in the far corner",
+              "Work backward to the door",
+              "Let it dry before walking"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

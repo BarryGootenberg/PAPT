@@ -1,0 +1,82 @@
+{
+  "id": "home.windows",
+  "branch": "home",
+  "tier": 2,
+  "title": "Streak-Free Windows",
+  "tagline": "Crystal-clear glass, no streaks",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "squeegee",
+    "name": "Mini squeegee"
+  },
+  "card": {
+    "name": "Clear View",
+    "flavor": "Shade, microfiber, top down."
+  },
+  "irl_quest": {
+    "title": "One window",
+    "do": "Clean the inside of one window in your home using the top-down method."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "interior",
+      "star": 1,
+      "title": "Inside Windows",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Best time to wash windows?",
+          "say": "Sun dries cleaner too fast and leaves streaks. Clean in the shade.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Clean windows when:",
+            "options": [
+              "They're in the shade",
+              "The sun blasts on them",
+              "They're frozen"
+            ],
+            "answer": "They're in the shade",
+            "why": "Slow drying means fewer streaks."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Top to bottom, then dry.",
+          "say": "Spray, wipe top to bottom with microfiber, then buff dry.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the window wipe",
+            "items": [
+              "Wipe top to bottom",
+              "Spray the glass",
+              "Buff dry with a dry cloth"
+            ],
+            "answer": [
+              "Spray the glass",
+              "Wipe top to bottom",
+              "Buff dry with a dry cloth"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

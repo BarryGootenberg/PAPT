@@ -1,0 +1,84 @@
+{
+  "id": "home.hose",
+  "branch": "home",
+  "tier": 1,
+  "title": "Coil a Garden Hose",
+  "tagline": "No kinks, no tangles, no tripping",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "hose-reel",
+    "name": "Hose reel"
+  },
+  "card": {
+    "name": "Hose Hero",
+    "flavor": "Drain it, loop it, hang it."
+  },
+  "irl_quest": {
+    "title": "Coil it",
+    "do": "Next time the hose is used, drain it and coil it neatly in big loops."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "coil",
+      "star": 1,
+      "title": "Kink-Free Coil",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Off, drain, coil.",
+          "say": "Turn the spigot off, drain the water, then lay the hose in big even loops.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the coil",
+            "items": [
+              "Drain the water out",
+              "Hang it or reel it up",
+              "Turn the spigot off",
+              "Coil in big loops"
+            ],
+            "answer": [
+              "Turn the spigot off",
+              "Drain the water out",
+              "Coil in big loops",
+              "Hang it or reel it up"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why big loops instead of tight wraps?",
+          "say": "Tight wraps twist the hose and make kinks that crack it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Coil in big loops so:",
+            "options": [
+              "It doesn't kink or crack",
+              "It looks shorter",
+              "It's heavier"
+            ],
+            "answer": "It doesn't kink or crack",
+            "why": "A kink-free hose lasts years."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

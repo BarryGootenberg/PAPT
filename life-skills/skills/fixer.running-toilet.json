@@ -1,0 +1,110 @@
+{
+  "id": "fixer.running-toilet",
+  "branch": "fixer",
+  "tier": 3,
+  "title": "Fix a Running Toilet",
+  "tagline": "Stop the endless hiss and save water",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "fixer.unclog-toilet"
+  ],
+  "hideout_item": {
+    "id": "flapper",
+    "name": "New toilet flapper"
+  },
+  "card": {
+    "name": "Leak Stopper",
+    "flavor": "Chain slack, flapper seals."
+  },
+  "irl_quest": {
+    "title": "Tank peek",
+    "do": "With a parent, lift the toilet tank lid and find the flapper and the chain."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "flapper",
+      "star": 1,
+      "title": "Check the Flapper",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "The toilet keeps running after a flush. Usual cause?",
+          "say": "The rubber flapper at the bottom of the tank isn't sealing, so water leaks through.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A running toilet is usually:",
+            "options": [
+              "A flapper not sealing",
+              "A broken seat",
+              "Too much paper"
+            ],
+            "answer": "A flapper not sealing",
+            "why": "Water sneaks past a worn or stuck flapper."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Chain too tight or too loose?",
+          "say": "It needs a little slack. Too tight holds the flapper open. Too loose gets stuck under it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The flapper chain should have:",
+            "options": [
+              "A little slack",
+              "No slack at all",
+              "Knots in it"
+            ],
+            "answer": "A little slack",
+            "why": "Adjust one link at a time."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Replacing the flapper.",
+          "say": "Turn off the valve behind the toilet, flush to drain the tank, swap the flapper, turn water on.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the swap",
+            "items": [
+              "Flush to empty the tank",
+              "Turn the water back on and test",
+              "Turn off the water valve behind it",
+              "Swap the flapper"
+            ],
+            "answer": [
+              "Turn off the water valve behind it",
+              "Flush to empty the tank",
+              "Swap the flapper",
+              "Turn the water back on and test"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "EPA",
+      "url": "https://www.epa.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "leaky toilets waste water"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

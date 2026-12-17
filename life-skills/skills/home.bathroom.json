@@ -1,0 +1,127 @@
+{
+  "id": "home.bathroom",
+  "branch": "home",
+  "tier": 3,
+  "title": "Bathroom Deep Clean",
+  "tagline": "Tub, tile and glass doors that sparkle",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Never mix cleaning products. Some make toxic gas.",
+    "Keep the fan on or a window open."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "scrub-brush",
+    "name": "Shower scrub brush"
+  },
+  "card": {
+    "name": "Sparkle Master",
+    "flavor": "Spray, wait, scrub, rinse."
+  },
+  "irl_quest": {
+    "title": "Glass door",
+    "do": "With a parent okay, clean one glass shower door or tub wall using the spray-wait-scrub method."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "tub",
+      "star": 1,
+      "title": "Tub + Shower Walls",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Spray cleaner on the tub. Scrub right away?",
+          "say": "Let it sit a few minutes so it loosens the grime, then scrub less.",
+          "interact": {
+            "type": "pick",
+            "prompt": "After spraying, you should:",
+            "options": [
+              "Wait a few minutes, then scrub",
+              "Rinse it off instantly",
+              "Leave it for a week"
+            ],
+            "answer": "Wait a few minutes, then scrub",
+            "why": "Cleaner needs time to work."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why turn on the fan or open a window?",
+          "say": "Cleaning sprays need fresh air.",
+          "interact": {
+            "type": "pick",
+            "prompt": "While cleaning a bathroom:",
+            "options": [
+              "Turn on the fan or open a window",
+              "Close every door tight",
+              "Mix two cleaners"
+            ],
+            "answer": "Turn on the fan or open a window",
+            "why": "Fresh air keeps fumes from building up."
+          }
+        }
+      ]
+    },
+    {
+      "id": "glass-doors",
+      "star": 2,
+      "title": "Glass Shower Doors",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "White cloudy film on the glass is...",
+          "say": "Soap scum: soap and hard water stuck together.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The cloudy film is:",
+            "options": [
+              "Soap scum",
+              "Frost",
+              "Paint"
+            ],
+            "answer": "Soap scum",
+            "why": "A vinegar-and-dish-soap spray dissolves it."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Best way to keep it from coming back?",
+          "say": "Squeegee the glass after each shower so water can't dry on it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Keep scum away by:",
+            "options": [
+              "Squeegeeing after showers",
+              "Never showering",
+              "Using hotter water"
+            ],
+            "answer": "Squeegeeing after showers",
+            "why": "Ten seconds a day saves a big scrub later."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

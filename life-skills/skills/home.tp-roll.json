@@ -1,0 +1,82 @@
+{
+  "id": "home.tp-roll",
+  "branch": "home",
+  "tier": 1,
+  "title": "Change the TP Roll",
+  "tagline": "Be the hero who actually replaces it",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "tp-roll",
+    "name": "Fresh TP roll"
+  },
+  "card": {
+    "name": "Roll Hero",
+    "flavor": "Squeeze, slide, pop."
+  },
+  "irl_quest": {
+    "title": "Replace it",
+    "do": "Next time the toilet paper runs out, replace the roll on the holder yourself."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "roll",
+      "star": 1,
+      "title": "Swap the Roll",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Squeeze, slide, pop.",
+          "say": "Squeeze the spring rod, slide the new roll on, and pop the rod back in the holder.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the swap",
+            "items": [
+              "Slide the new roll on",
+              "Squeeze the spring rod out",
+              "Pop the rod back in"
+            ],
+            "answer": [
+              "Squeeze the spring rod out",
+              "Slide the new roll on",
+              "Pop the rod back in"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "The roll runs out. Who replaces it?",
+          "say": "Whoever uses the last square puts on a new roll. That's how a family stays happy.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Last square used?",
+            "options": [
+              "You put a new roll on",
+              "Leave it for someone else",
+              "Hide the empty tube"
+            ],
+            "answer": "You put a new roll on",
+            "why": "Nobody likes finding an empty holder."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

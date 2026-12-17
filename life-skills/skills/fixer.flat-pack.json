@@ -1,0 +1,107 @@
+{
+  "id": "fixer.flat-pack",
+  "branch": "fixer",
+  "tier": 3,
+  "title": "Build Flat-Pack Furniture",
+  "tagline": "Read the picture steps, no leftover screws",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Get a second person for big or heavy pieces."
+  ],
+  "requires": [
+    "fixer.toolbox"
+  ],
+  "hideout_item": {
+    "id": "allen-key",
+    "name": "Allen key set"
+  },
+  "card": {
+    "name": "Builder",
+    "flavor": "Count parts, follow steps, anchor it."
+  },
+  "irl_quest": {
+    "title": "Parts count",
+    "do": "Next time something flat-pack comes home, lay out and count all the parts with a parent first."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "assemble",
+      "star": 1,
+      "title": "Follow the Diagrams",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Box is open. What's first?",
+          "say": "Lay out every part and count them against the list before you start.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Before building:",
+            "options": [
+              "Count all the parts",
+              "Throw away the instructions",
+              "Start screwing random pieces"
+            ],
+            "answer": "Count all the parts",
+            "why": "Finding a missing piece at step 9 hurts."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Tighten every screw all the way right away?",
+          "say": "Keep them a little loose until the frame is together, then tighten all at the end.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Tighten screws:",
+            "options": [
+              "Snug first, fully at the end",
+              "As hard as possible right away",
+              "Never"
+            ],
+            "answer": "Snug first, fully at the end",
+            "why": "Loose screws let pieces line up."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "A tall bookshelf is built. One more step?",
+          "say": "Tall furniture can tip onto kids. Anchor it to the wall with the tip-over kit.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Tall furniture should be:",
+            "options": [
+              "Anchored to the wall",
+              "Climbed to test it",
+              "Left free-standing"
+            ],
+            "answer": "Anchored to the wall",
+            "why": "Tip-overs injure kids every year."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CPSC",
+      "url": "https://www.cpsc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "anchor furniture to prevent tip-overs"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

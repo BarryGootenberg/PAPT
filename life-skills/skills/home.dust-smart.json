@@ -1,0 +1,132 @@
+{
+  "id": "home.dust-smart",
+  "branch": "home",
+  "tier": 2,
+  "title": "Dust Smart",
+  "tagline": "Baseboards and blinds without the sneezes",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "duster",
+    "name": "Microfiber duster"
+  },
+  "card": {
+    "name": "Dust Ninja",
+    "flavor": "Top to bottom, catch, don't spread."
+  },
+  "irl_quest": {
+    "title": "Blind wipe",
+    "do": "Wipe one set of blinds or one wall of baseboards in your room."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "baseboards",
+      "star": 1,
+      "title": "Baseboards",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Dust first, then wipe.",
+          "say": "Vacuum loose dust, then wipe with a damp cloth so you don't make mud.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the baseboard clean",
+            "items": [
+              "Wipe with a damp cloth",
+              "Vacuum loose dust",
+              "Dry with a clean cloth"
+            ],
+            "answer": [
+              "Vacuum loose dust",
+              "Wipe with a damp cloth",
+              "Dry with a clean cloth"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why vacuum before the damp cloth?",
+          "say": "Wet dust turns into streaky mud.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Vacuum first because:",
+            "options": [
+              "Wet dust smears into mud",
+              "It's louder",
+              "Cloths are expensive"
+            ],
+            "answer": "Wet dust smears into mud",
+            "why": "Dry first, damp second."
+          }
+        }
+      ]
+    },
+    {
+      "id": "blinds",
+      "star": 2,
+      "title": "Window Blinds",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "How do you set the blinds before wiping?",
+          "say": "Close the slats flat so they make one smooth surface.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Before wiping blinds:",
+            "options": [
+              "Close the slats flat",
+              "Open them all the way",
+              "Pull them off the window"
+            ],
+            "answer": "Close the slats flat",
+            "why": "Flat slats wipe fast."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Do both sides.",
+          "say": "Wipe top to bottom, flip the slats the other way, and wipe again.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the blinds job",
+            "items": [
+              "Wipe top to bottom",
+              "Wipe the other side",
+              "Close the slats one way",
+              "Flip the slats"
+            ],
+            "answer": [
+              "Close the slats one way",
+              "Wipe top to bottom",
+              "Flip the slats",
+              "Wipe the other side"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

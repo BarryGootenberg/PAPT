@@ -1,0 +1,97 @@
+{
+  "id": "home.mow",
+  "branch": "home",
+  "tier": 4,
+  "title": "Mow the Lawn Safely",
+  "tagline": "Clear the yard, shoes on, adult right there",
+  "hazards": [
+    "blade"
+  ],
+  "together": true,
+  "safety": [
+    "Never mow without an adult right there.",
+    "No passengers, ever."
+  ],
+  "requires": [
+    "home.hose"
+  ],
+  "hideout_item": {
+    "id": "mower",
+    "name": "Lawn mower"
+  },
+  "card": {
+    "name": "Yard Pro",
+    "flavor": "Clear it, shoes on, hands off."
+  },
+  "irl_quest": {
+    "title": "Yard sweep",
+    "do": "Before the next mow, walk the yard with a parent and pick up sticks, toys and rocks."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "mow",
+      "star": 1,
+      "title": "Mowing Basics",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Before the engine starts.",
+          "say": "Clear the yard, put on closed shoes and eye protection, and make sure no kids or pets are near.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the prep",
+            "items": [
+              "Closed-toe shoes and eye protection",
+              "Start the mower with an adult there",
+              "Walk the yard and pick up sticks, toys and rocks",
+              "No kids or pets nearby"
+            ],
+            "answer": [
+              "Walk the yard and pick up sticks, toys and rocks",
+              "Closed-toe shoes and eye protection",
+              "No kids or pets nearby",
+              "Start the mower with an adult there"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Grass is jammed under the mower. What do you do?",
+          "say": "Never reach under a mower that's running. Shut it off and wait for the blade to stop completely.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Clog under the deck:",
+            "options": [
+              "Turn it off, wait for the blade to stop",
+              "Reach in quickly",
+              "Kick it while running"
+            ],
+            "answer": "Turn it off, wait for the blade to stop",
+            "why": "Blades keep spinning after you let go."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CPSC",
+      "url": "https://www.cpsc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "lawn mower safety"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

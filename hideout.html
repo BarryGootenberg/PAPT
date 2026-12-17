@@ -62,7 +62,7 @@ html[data-theme="blush"] .neon{color:var(--ink);text-shadow:0 0 10px color-mix(i
 .room::before{content:"";position:absolute;left:-20%;right:-20%;bottom:0;height:44%;transform:perspective(380px) rotateX(58deg);transform-origin:bottom;
   background:linear-gradient(color-mix(in srgb,var(--neon-b) 35%,transparent) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,color-mix(in srgb,var(--neon-a) 30%,transparent) 1px,transparent 1px) 0 0/48px 100%;opacity:.5;pointer-events:none}
 .room::after{content:"HIDEOUT";position:absolute;top:14px;right:20px;font:900 clamp(18px,3vw,28px)/1 var(--display);letter-spacing:.3em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--neon-b) 70%,transparent);opacity:.55;pointer-events:none}
-.stations{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:12px;padding:16px}
+.stations{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:12px;padding:16px}
 .st{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:18px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:color-mix(in srgb,var(--panel2) 55%,transparent);backdrop-filter:blur(4px);text-align:center;transition:transform .15s,border-color .2s,box-shadow .2s}
 .st:hover{transform:translateY(-2px);border-color:var(--neon-b)}
 .st svg{width:min(96px,60%);height:auto;overflow:visible}
@@ -75,6 +75,8 @@ html[data-theme="blush"] .neon{color:var(--ink);text-shadow:0 0 10px color-mix(i
 .pips i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--line) 80%,transparent)}
 .pips i.on{background:var(--neon-b);box-shadow:0 0 8px var(--neon-b)}
 .st.empty{opacity:.55}
+.pbar{display:block;width:72%;height:7px;border-radius:9px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden}
+.pbar i{display:block;height:100%;min-width:0;background:linear-gradient(90deg,var(--neon-a),var(--neon-b));box-shadow:0 0 8px var(--neon-b)}
 
 /* ---- tree + binder */
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));grid-auto-rows:min-content;gap:12px;align-content:start;overflow:auto}
@@ -163,8 +165,8 @@ html[data-theme="blush"] .neon{color:var(--ink);text-shadow:0 0 10px color-mix(i
 
 /* phone: stack */
 @media (max-width:760px){
-  .stations{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);gap:9px;padding:10px}
-  .st svg{width:min(70px,50%)}
+  .stations{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);gap:8px;padding:10px}
+  .st{gap:4px;padding:6px}.st svg{width:min(54px,40%)}.st b{font-size:13px}.st small{font-size:11px}
   .lesson{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
   .panel{max-height:52vh;padding:12px}
   .detail{grid-template-columns:1fr}#skillCard{display:none}
@@ -393,6 +395,7 @@ const STATION_ART = {
   home: '<svg viewBox="0 0 100 80"><rect class="o" x="22" y="8" width="56" height="66" rx="4"/><path class="o" d="M50 8 V74 M44 40 h-2 M58 40 h-2"/><path class="o a" d="M30 20 h12 M30 28 h12 M58 20 h12"/></svg>',
   money: '<svg viewBox="0 0 100 80"><path class="o" d="M10 70 H90 M20 70 V50 H80 V70"/><rect class="o" x="32" y="16" width="36" height="26" rx="3"/><path class="o a" d="M50 22 v14 M45 26 q5 -4 10 0 q-10 4 0 8 q5 2 0 0"/></svg>',
   work: '<svg viewBox="0 0 100 80"><rect class="o" x="14" y="12" width="72" height="46" rx="6"/><path class="o a" d="M24 36 l8 -10 l8 16 l8 -22 l8 26 l8 -12 l8 4"/><path class="o" d="M40 70 h20 M50 58 v12"/></svg>',
+  self: '<svg viewBox="0 0 100 80"><path class="o" d="M14 70 H86"/><circle class="o a" cx="50" cy="20" r="8"/><path class="o" d="M50 30 V48 M50 36 L32 46 M50 36 L68 46 M50 48 L30 62 H50 M50 48 L70 62 H50"/><path class="o a" d="M20 30 q6 -6 12 0 M68 30 q6 -6 12 0"/></svg>',
   safety: '<svg viewBox="0 0 100 80"><rect class="o" x="26" y="6" width="48" height="70" rx="4"/><path class="o" d="M50 6 V76"/><path class="o a" d="M36 30 h6 M58 30 h6 M38 52 l6 6 l10 -12"/></svg>',
 };
 const visibleSkills = branch => S.skills.filter(s => s.branch === branch && LS.skillAccess(s, S.band) !== 'hidden');
@@ -403,7 +406,9 @@ function openRoom() {
     const list = visibleSkills(b.id), lit = list.filter(s => LS.cardFor(s, S.learned, S.quests).stars > 0).length;
     const el = document.createElement('button'); el.type = 'button';
     el.className = 'st' + (lit ? ' lit' : '') + (list.length ? '' : ' empty');
-    el.innerHTML = STATION_ART[b.id] + '<b>' + esc(b.icon + ' ' + b.name) + '</b><small>' + esc(b.station) + ' · ' + (list.length ? lit + ' / ' + list.length : tx('coming soon')) + '</small><span class="pips">' + list.map(s => '<i class="' + (LS.cardFor(s, S.learned, S.quests).stars ? 'on' : '') + '"></i>').join('') + '</span>';
+    el.innerHTML = STATION_ART[b.id] + '<b>' + esc(b.icon + ' ' + b.name) + '</b><small>' + esc(b.station) + ' · ' + (list.length ? lit + ' / ' + list.length : tx('coming soon')) + '</small>' + (list.length > 14
+      ? '<span class="pbar"><i style="width:' + Math.round(100 * lit / list.length) + '%"></i></span>'
+      : '<span class="pips">' + list.map(s => '<i class="' + (LS.cardFor(s, S.learned, S.quests).stars ? 'on' : '') + '"></i>').join('') + '</span>');
     el.addEventListener('click', () => openTree(b.id));
     box.append(el);
   }

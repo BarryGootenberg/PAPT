@@ -1,0 +1,108 @@
+{
+  "id": "home.pack-suitcase",
+  "branch": "home",
+  "tier": 3,
+  "title": "Pack a Carry-On",
+  "tagline": "One bag, everything you need, no overweight fees",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "home.closet"
+  ],
+  "hideout_item": {
+    "id": "carry-on",
+    "name": "Carry-on suitcase"
+  },
+  "card": {
+    "name": "Light Traveler",
+    "flavor": "Roll it, plan it, 3-1-1."
+  },
+  "irl_quest": {
+    "title": "Packing list",
+    "do": "Make a packing list for a 3-day trip and lay out outfits before packing."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "carry-on",
+      "star": 1,
+      "title": "Carry-On Packing",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Roll or fold T-shirts?",
+          "say": "Rolling saves space and cuts down on wrinkles.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best way to pack T-shirts:",
+            "options": [
+              "Roll them tight",
+              "Leave them flat and loose",
+              "Wad them up"
+            ],
+            "answer": "Roll them tight",
+            "why": "Rolled clothes fit in gaps."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Liquids in a carry-on: the 3-1-1 rule means...",
+          "say": "Containers 3.4 ounces or less, all in one quart-size bag, one bag per person.",
+          "interact": {
+            "type": "pick",
+            "prompt": "TSA's 3-1-1 rule:",
+            "options": [
+              "3.4 oz bottles, 1 quart bag, 1 per person",
+              "3 bags of any size",
+              "1 big bottle of shampoo"
+            ],
+            "answer": "3.4 oz bottles, 1 quart bag, 1 per person",
+            "why": "Put the bag on top so it's easy to pull out at security."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Heavy stuff at the wheels.",
+          "say": "Shoes and heavy items go at the bottom by the wheels so the bag stays balanced.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the packing",
+            "items": [
+              "Rolled clothes in the middle",
+              "Shoes and heavy items by the wheels",
+              "Liquids bag on top"
+            ],
+            "answer": [
+              "Shoes and heavy items by the wheels",
+              "Rolled clothes in the middle",
+              "Liquids bag on top"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "TSA - Liquids Rule",
+      "url": "https://www.tsa.gov/travel/security-screening/liquids-rule",
+      "license": "Public domain (US government work)",
+      "used_for": "3-1-1 liquids rule"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

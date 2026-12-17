@@ -1,0 +1,129 @@
+{
+  "id": "home.kitchen-shine",
+  "branch": "home",
+  "tier": 2,
+  "title": "Kitchen Shine",
+  "tagline": "Sticky cabinets and smudgy steel, sorted",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Never mix cleaning products. Some make toxic gas."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "microfiber",
+    "name": "Microfiber cloth"
+  },
+  "card": {
+    "name": "Shine Crew",
+    "flavor": "Top down, with the grain."
+  },
+  "irl_quest": {
+    "title": "Wipe one cabinet",
+    "do": "Wipe the handles and doors of the kitchen cabinets you use most with warm soapy water."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "cabinets",
+      "star": 1,
+      "title": "Wipe Cabinet Doors",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "What do you wipe sticky cabinet doors with?",
+          "say": "A soft cloth with warm water and a drop of dish soap cuts the grease from cooking.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Wipe cabinets with:",
+            "options": [
+              "Warm water and a drop of dish soap",
+              "A soaking wet sponge",
+              "Scratchy steel wool"
+            ],
+            "answer": "Warm water and a drop of dish soap",
+            "why": "Dripping water and scrubbers damage the finish."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Work top to bottom.",
+          "say": "Dirty drips fall downward, so start high and finish low, then dry.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the wipe-down",
+            "items": [
+              "Dry with a clean towel",
+              "Handles and top doors",
+              "Lower doors"
+            ],
+            "answer": [
+              "Handles and top doors",
+              "Lower doors",
+              "Dry with a clean towel"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stainless",
+      "star": 2,
+      "title": "Polish Stainless Steel",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Stainless steel has tiny lines. How do you wipe?",
+          "say": "Wipe along the lines, called the grain, to avoid streaks.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Wipe stainless steel:",
+            "options": [
+              "Along the grain",
+              "In circles",
+              "Against the grain"
+            ],
+            "answer": "Along the grain",
+            "why": "Going with the grain hides streaks."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Best cloth for stainless?",
+          "say": "Microfiber grabs fingerprints without scratching.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Use:",
+            "options": [
+              "A soft microfiber cloth",
+              "A scouring pad",
+              "Paper towels with sand"
+            ],
+            "answer": "A soft microfiber cloth",
+            "why": "Scratchy pads leave permanent marks."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

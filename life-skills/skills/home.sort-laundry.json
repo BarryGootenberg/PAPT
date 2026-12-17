@@ -65,6 +65,69 @@
           }
         }
       ]
+    },
+    {
+      "id": "care-symbols",
+      "star": 2,
+      "title": "Delicates + Care Symbols",
+      "band": "3-5",
+      "scene": "laundry.svg",
+      "steps": [
+        {
+          "state": [
+            "sorted"
+          ],
+          "show": "The tag shows a tub with one dot. What does it mean?",
+          "say": "A tub means washing. Dots mean temperature: one dot is cold, more dots are warmer.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A washtub with one dot means:",
+            "options": [
+              "Machine wash cold",
+              "Dry clean only",
+              "Do not wash"
+            ],
+            "answer": "Machine wash cold",
+            "why": "Tub = washing, dots = heat."
+          }
+        },
+        {
+          "state": [
+            "sorted"
+          ],
+          "show": "A triangle with an X through it?",
+          "say": "A triangle is about bleach. Crossed out means no bleach at all.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Crossed-out triangle means:",
+            "options": [
+              "Do not bleach",
+              "Iron on high",
+              "Tumble dry"
+            ],
+            "answer": "Do not bleach",
+            "why": "Triangle = bleach. X = don't."
+          }
+        },
+        {
+          "state": [
+            "washer"
+          ],
+          "show": "Where do delicates like lace or thin knits go?",
+          "say": "Delicates get their own pile and a gentle, cold cycle, often in a mesh bag.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Delicates go:",
+            "options": [
+              "In their own pile, gentle cold cycle",
+              "With heavy jeans and towels",
+              "In the hottest wash"
+            ],
+            "answer": "In their own pile, gentle cold cycle",
+            "why": "Heavy items and hot water stretch and snag delicate fabric."
+          }
+        }
+      ]
     }
   ],
   "sources": [

@@ -1,0 +1,105 @@
+{
+  "id": "fixer.hvac-filter",
+  "branch": "fixer",
+  "tier": 2,
+  "title": "Change the AC Filter",
+  "tagline": "Cleaner air and a happier AC in 2 minutes",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Turn the system off at the thermostat first."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "air-filter",
+    "name": "Fresh AC filter"
+  },
+  "card": {
+    "name": "Air Boss",
+    "flavor": "Size on the edge, arrow to the unit."
+  },
+  "irl_quest": {
+    "title": "Filter check",
+    "do": "With a parent, find your AC filter, read its size off the edge, and check how dirty it is."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "swap",
+      "star": 1,
+      "title": "Swap the Filter",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Where do you find the right filter size?",
+          "say": "It's printed on the edge of the old filter, like 20x25x1.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The filter size is:",
+            "options": [
+              "Printed on the old filter's edge",
+              "Always the same in every home",
+              "On the thermostat"
+            ],
+            "answer": "Printed on the old filter's edge",
+            "why": "Take a photo of it before you shop."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Which way does the arrow on the filter point?",
+          "say": "The arrow points the way air flows: toward the AC unit or furnace, away from the room.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The airflow arrow points:",
+            "options": [
+              "Toward the AC unit",
+              "Toward the room",
+              "Up at the ceiling"
+            ],
+            "answer": "Toward the AC unit",
+            "why": "Backward filters don't filter well."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "How often in a Florida home?",
+          "say": "Many filters need changing every 1 to 3 months, more with pets or allergies.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Check or change it about:",
+            "options": [
+              "Every 1 to 3 months",
+              "Once every 10 years",
+              "Never"
+            ],
+            "answer": "Every 1 to 3 months",
+            "why": "A clogged filter makes the AC work harder."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Energy.gov / ENERGY STAR",
+      "url": "https://www.energy.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "filter changes every 1-3 months, airflow direction"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "fixer.squeaky-hinge",
+  "branch": "fixer",
+  "tier": 1,
+  "title": "Silence a Squeaky Door",
+  "tagline": "No more horror-movie creaks",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "hinge",
+    "name": "Quiet door hinge"
+  },
+  "card": {
+    "name": "Hush Hinge",
+    "flavor": "A little lube, swing, wipe."
+  },
+  "irl_quest": {
+    "title": "Squeak hunt",
+    "do": "Find the squeakiest door in your home and quiet it with a parent."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "lube",
+      "star": 1,
+      "title": "Lubricate the Hinge",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "What quiets a squeaky hinge?",
+          "say": "A little petroleum jelly or bar soap rubbed on the hinge pin stops the rub.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Quiet a hinge with:",
+            "options": [
+              "Petroleum jelly on the hinge pin",
+              "Water",
+              "Glue"
+            ],
+            "answer": "Petroleum jelly on the hinge pin",
+            "why": "The squeak is metal rubbing on metal."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Lube, swing, wipe.",
+          "say": "Rub it on the pin, swing the door back and forth, then wipe off extra.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the fix",
+            "items": [
+              "Swing the door back and forth",
+              "Rub lubricant on the hinge pin",
+              "Wipe off the extra"
+            ],
+            "answer": [
+              "Rub lubricant on the hinge pin",
+              "Swing the door back and forth",
+              "Wipe off the extra"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

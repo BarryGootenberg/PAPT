@@ -1,0 +1,84 @@
+{
+  "id": "home.closet",
+  "branch": "home",
+  "tier": 2,
+  "title": "Closet Reset",
+  "tagline": "Find any outfit in 10 seconds",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "hangers",
+    "name": "Matching hangers"
+  },
+  "card": {
+    "name": "Closet Captain",
+    "flavor": "By type, by season."
+  },
+  "irl_quest": {
+    "title": "Closet reset",
+    "do": "Pull out three things that no longer fit and group the rest of your closet by type."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "season-type",
+      "star": 1,
+      "title": "By Season + Type",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Sort it the smart way.",
+          "say": "Pull out what doesn't fit, group by type, then store off-season clothes up high.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the closet reset",
+            "items": [
+              "Group by type: shirts, pants, jackets",
+              "Hang everyday stuff at eye level",
+              "Pull out what doesn't fit",
+              "Put off-season clothes in a bin"
+            ],
+            "answer": [
+              "Pull out what doesn't fit",
+              "Group by type: shirts, pants, jackets",
+              "Put off-season clothes in a bin",
+              "Hang everyday stuff at eye level"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "It's July in Florida. Where do heavy winter coats go?",
+          "say": "Off-season clothes go in a bin or up high, so everyday stuff is easy to reach.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Winter coats in July go:",
+            "options": [
+              "In a bin or on a high shelf",
+              "Front and center",
+              "On the floor"
+            ],
+            "answer": "In a bin or on a high shelf",
+            "why": "Keep the clothes you wear now in easy reach."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

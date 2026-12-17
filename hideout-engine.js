@@ -15,6 +15,7 @@
     { id: 'money', name: 'Money', icon: '💰', station: 'Desk' },
     { id: 'work', name: 'Work & Social', icon: '🗣️', station: 'Comms panel' },
     { id: 'safety', name: 'Survival & Safety', icon: '🛡️', station: 'Gear locker' },
+    { id: 'self', name: 'Self-Care', icon: '🧘', station: 'Chill corner' },
   ];
   const BANDS = ['1-2', '3-5', '6-8', '9-12'];
   const HAZARDS = {

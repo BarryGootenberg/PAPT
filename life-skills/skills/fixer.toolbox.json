@@ -59,6 +59,108 @@
           }
         }
       ]
+    },
+    {
+      "id": "tape-measure",
+      "star": 2,
+      "title": "Read a Tape Measure",
+      "band": "3-5",
+      "scene": "toolbox.svg",
+      "steps": [
+        {
+          "state": [
+            "open"
+          ],
+          "show": "Grab the tape measure.",
+          "say": "Each inch splits into halves, quarters, eighths and sixteenths. Longer lines are bigger fractions.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-tape",
+            "prompt": "Tap the tape measure"
+          }
+        },
+        {
+          "state": [
+            "open"
+          ],
+          "show": "Between 3 and 4 inches, the longest line is...",
+          "say": "The longest line in the middle of an inch is the half mark.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The longest mark between two inches is:",
+            "options": [
+              "1/2 inch",
+              "1/16 inch",
+              "1 foot"
+            ],
+            "answer": "1/2 inch",
+            "why": "Half is longest, then quarters, then eighths, then sixteenths."
+          }
+        },
+        {
+          "state": [
+            "open"
+          ],
+          "show": "Why does the metal hook at the end wiggle?",
+          "say": "It slides exactly its own thickness so pushing or hooking both measure true.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The loose hook is:",
+            "options": [
+              "On purpose, for accurate measuring",
+              "Broken, so tighten it",
+              "Just for decoration"
+            ],
+            "answer": "On purpose, for accurate measuring",
+            "why": "Don't bend or 'fix' it. The wiggle is the design."
+          }
+        }
+      ]
+    },
+    {
+      "id": "starter-kit",
+      "star": 3,
+      "title": "Build a Starter Toolbox",
+      "band": "6-8",
+      "scene": "toolbox.svg",
+      "steps": [
+        {
+          "state": [
+            "open"
+          ],
+          "show": "Which set makes a solid starter toolbox?",
+          "say": "A few good basics fix most things around a home.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pick the best starter set:",
+            "options": [
+              "Hammer, two screwdrivers, pliers, tape measure, level",
+              "Only a hammer",
+              "Ten kinds of glue"
+            ],
+            "answer": "Hammer, two screwdrivers, pliers, tape measure, level",
+            "why": "These handle hanging, tightening, measuring and leveling."
+          }
+        },
+        {
+          "state": [
+            "open"
+          ],
+          "show": "Where do tools go when you're done?",
+          "say": "A tool you can't find is a tool you don't have.",
+          "interact": {
+            "type": "pick",
+            "prompt": "After a job, tools go:",
+            "options": [
+              "Back in the box, same spot",
+              "Wherever you used them",
+              "In your backpack"
+            ],
+            "answer": "Back in the box, same spot",
+            "why": "Same spot every time means you find it fast next time."
+          }
+        }
+      ]
     }
   ],
   "sources": [

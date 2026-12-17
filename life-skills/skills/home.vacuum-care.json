@@ -1,0 +1,81 @@
+{
+  "id": "home.vacuum-care",
+  "branch": "home",
+  "tier": 3,
+  "title": "Vacuum Filter Care",
+  "tagline": "Make the vacuum suck again",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "home.floors"
+  ],
+  "hideout_item": {
+    "id": "filter",
+    "name": "Clean vacuum filter"
+  },
+  "card": {
+    "name": "Suction Saver",
+    "flavor": "Empty, tap, dry fully."
+  },
+  "irl_quest": {
+    "title": "Empty the canister",
+    "do": "With a parent, empty your vacuum canister or bag over the trash and check the filter."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "filter",
+      "star": 1,
+      "title": "Empty + Clean the Filter",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "First thing before touching the filter?",
+          "say": "Always unplug a vacuum before opening it up.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Before cleaning the vacuum:",
+            "options": [
+              "Unplug it",
+              "Turn it on high",
+              "Fill it with water"
+            ],
+            "answer": "Unplug it",
+            "why": "No power means no surprises."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "You rinsed a washable filter. When does it go back in?",
+          "say": "A damp filter grows mold and can damage the motor. Wait until it's completely dry.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Put a rinsed filter back:",
+            "options": [
+              "Only when completely dry",
+              "Right away while wet",
+              "Never"
+            ],
+            "answer": "Only when completely dry",
+            "why": "Most need about a full day to dry."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

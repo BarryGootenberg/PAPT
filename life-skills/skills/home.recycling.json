@@ -65,6 +65,56 @@
           }
         }
       ]
+    },
+    {
+      "id": "compost",
+      "star": 2,
+      "title": "Compost Too",
+      "band": "3-5",
+      "scene": "bins.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Which of these can go in a backyard compost?",
+          "say": "Fruit and veggie scraps, coffee grounds and eggshells break down into rich soil.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Compost-friendly:",
+            "options": [
+              "Banana peels and coffee grounds",
+              "Leftover chicken and cheese",
+              "Plastic forks"
+            ],
+            "answer": "Banana peels and coffee grounds",
+            "why": "Meat and dairy attract pests and smell in a home compost."
+          }
+        },
+        {
+          "state": [
+            "sorted"
+          ],
+          "show": "Three bins, three jobs.",
+          "say": "Clean recyclables, compostable scraps, and everything else to trash.",
+          "interact": {
+            "type": "order",
+            "prompt": "Match the order of a sort",
+            "items": [
+              "Recycle clean bottles and boxes",
+              "Trash the rest",
+              "Empty and rinse containers",
+              "Compost food scraps"
+            ],
+            "answer": [
+              "Empty and rinse containers",
+              "Recycle clean bottles and boxes",
+              "Compost food scraps",
+              "Trash the rest"
+            ]
+          }
+        }
+      ]
     }
   ],
   "sources": [

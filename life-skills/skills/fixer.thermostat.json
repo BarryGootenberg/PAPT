@@ -1,0 +1,90 @@
+{
+  "id": "fixer.thermostat",
+  "branch": "fixer",
+  "tier": 2,
+  "title": "Program the Thermostat",
+  "tagline": "Comfy when home, saving when away",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "thermostat",
+    "name": "Smart thermostat"
+  },
+  "card": {
+    "name": "Temp Tamer",
+    "flavor": "Set it once, save all year."
+  },
+  "irl_quest": {
+    "title": "Schedule look",
+    "do": "With a parent, open your thermostat schedule and find the home, away and sleep temperatures."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "schedule",
+      "star": 1,
+      "title": "Smart Schedule",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Four times a day matter.",
+          "say": "Most schedules have wake, away, home and sleep settings.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order a weekday schedule",
+            "items": [
+              "Home",
+              "Sleep",
+              "Wake",
+              "Away"
+            ],
+            "answer": [
+              "Wake",
+              "Away",
+              "Home",
+              "Sleep"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Summer cooling: a common energy-saving setting when you're home?",
+          "say": "Energy.gov suggests around 78°F when you're home in summer, and warmer when you're away.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Summer, home and awake, try about:",
+            "options": [
+              "78°F",
+              "60°F",
+              "90°F"
+            ],
+            "answer": "78°F",
+            "why": "Each degree warmer in summer saves energy."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Energy.gov / ENERGY STAR",
+      "url": "https://www.energy.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "thermostat settings (78°F home in summer)"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

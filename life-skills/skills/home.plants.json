@@ -1,0 +1,129 @@
+{
+  "id": "home.plants",
+  "branch": "home",
+  "tier": 1,
+  "title": "Plant Parent",
+  "tagline": "Keep houseplants alive (and thriving)",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "plant",
+    "name": "Thriving houseplant"
+  },
+  "card": {
+    "name": "Green Thumb",
+    "flavor": "Finger test before you water."
+  },
+  "irl_quest": {
+    "title": "Finger test",
+    "do": "Do the finger test on one houseplant at home and water it only if the soil is dry."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "water",
+      "star": 1,
+      "title": "Water by Soil Dryness",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "How do you know when a plant needs water?",
+          "say": "Poke a finger in the soil. If the top inch is dry, water it.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Water when:",
+            "options": [
+              "The top inch of soil is dry",
+              "It's Monday",
+              "The leaves are wet"
+            ],
+            "answer": "The top inch of soil is dry",
+            "why": "Too much water kills more plants than too little."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Water pooled in the saucer under the pot. Then what?",
+          "say": "Dump it out so the roots don't sit in water and rot.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Water in the saucer:",
+            "options": [
+              "Empty it",
+              "Leave it there",
+              "Add more"
+            ],
+            "answer": "Empty it",
+            "why": "Soggy roots rot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "repot",
+      "star": 2,
+      "title": "Repot a Root-Bound Plant",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Roots poking out the bottom holes means...",
+          "say": "The plant has outgrown its pot and needs more room.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Roots out of the bottom:",
+            "options": [
+              "It needs a bigger pot",
+              "It's perfectly happy",
+              "It needs less light"
+            ],
+            "answer": "It needs a bigger pot",
+            "why": "Crowded roots can't drink well."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Up one size, not five.",
+          "say": "Pick a pot 1 to 2 inches wider, loosen the roots, add fresh soil, and water.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the repot",
+            "items": [
+              "Gently loosen the roots",
+              "Water well",
+              "Pick a pot 1-2 inches wider",
+              "Plant in fresh potting mix"
+            ],
+            "answer": [
+              "Pick a pot 1-2 inches wider",
+              "Gently loosen the roots",
+              "Plant in fresh potting mix",
+              "Water well"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

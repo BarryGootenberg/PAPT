@@ -1,0 +1,135 @@
+{
+  "id": "fixer.doors-windows",
+  "branch": "fixer",
+  "tier": 3,
+  "title": "Doors + Windows",
+  "tagline": "Unstick windows and stop sneaky drafts",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "weatherstrip",
+    "name": "Weatherstrip roll"
+  },
+  "card": {
+    "name": "Seal Master",
+    "flavor": "Clean the track, test the seal."
+  },
+  "irl_quest": {
+    "title": "Dollar test",
+    "do": "With a parent, close an outside door on a dollar bill and see if it slides out easily."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "stuck-window",
+      "star": 1,
+      "title": "Unstick a Window",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "A window won't slide. Check what first?",
+          "say": "It might just be locked. Check the latch before anything else.",
+          "interact": {
+            "type": "pick",
+            "prompt": "First check:",
+            "options": [
+              "The lock latch",
+              "Hit it with a hammer",
+              "Call the fire department"
+            ],
+            "answer": "The lock latch",
+            "why": "Easy things first."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Clean and glide.",
+          "say": "Vacuum the track, wipe it, then rub a little candle wax or bar soap on it.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the fix",
+            "items": [
+              "Vacuum the track",
+              "Rub wax on the track",
+              "Make sure it's unlocked",
+              "Wipe it clean"
+            ],
+            "answer": [
+              "Make sure it's unlocked",
+              "Vacuum the track",
+              "Wipe it clean",
+              "Rub wax on the track"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "weatherstrip",
+      "star": 2,
+      "title": "Check Weatherstripping",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "The dollar-bill test: close the door on a bill. It slides right out. That means...",
+          "say": "The seal is weak and cool AC air is leaking out.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The bill slides out easily:",
+            "options": [
+              "The seal is weak",
+              "The door is perfect",
+              "The bill is fake"
+            ],
+            "answer": "The seal is weak",
+            "why": "Good weatherstripping grips the bill."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why does a weak seal matter in Florida?",
+          "say": "Leaks let hot, humid air in and cold air out, so the AC runs longer.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A leaky door seal:",
+            "options": [
+              "Makes the AC work harder",
+              "Saves electricity",
+              "Keeps bugs out"
+            ],
+            "answer": "Makes the AC work harder",
+            "why": "Sealing leaks saves energy."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Energy.gov / ENERGY STAR",
+      "url": "https://www.energy.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "weatherstripping and air sealing"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

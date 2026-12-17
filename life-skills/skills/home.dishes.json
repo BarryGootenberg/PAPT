@@ -72,6 +72,87 @@
           }
         }
       ]
+    },
+    {
+      "id": "dishwasher",
+      "star": 2,
+      "title": "Load, Run, Empty a Dishwasher",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Where do cups and bowls go?",
+          "say": "Top rack, upside down, so water sprays inside and drains out.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Cups and bowls go:",
+            "options": [
+              "Top rack, facing down",
+              "Bottom rack, facing up",
+              "Anywhere they fit"
+            ],
+            "answer": "Top rack, facing down",
+            "why": "Facing down lets the jets clean inside and water drain."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Big plates on the bottom rack face which way?",
+          "say": "Plates face the center so the spinning arm sprays their dirty side.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Bottom-rack plates face:",
+            "options": [
+              "Toward the middle",
+              "Toward the door",
+              "Stacked flat on each other"
+            ],
+            "answer": "Toward the middle",
+            "why": "The spray arm is in the middle. Don't block it with a tall pan."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Sharp knives in the basket point which way?",
+          "say": "Knife points go down so nobody grabs a blade when unloading.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Knives in the basket point:",
+            "options": [
+              "Down",
+              "Up",
+              "Sideways"
+            ],
+            "answer": "Down",
+            "why": "Points down keeps fingers safe."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Unloading: which rack first?",
+          "say": "Water pools on top-rack cups. Empty the bottom first so drips don't land on dry plates.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Empty first:",
+            "options": [
+              "The bottom rack",
+              "The top rack",
+              "The silverware basket"
+            ],
+            "answer": "The bottom rack",
+            "why": "Top-rack drips fall on whatever is below."
+          }
+        }
+      ]
     }
   ],
   "sources": [

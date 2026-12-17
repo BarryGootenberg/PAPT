@@ -1,0 +1,91 @@
+{
+  "id": "home.yard-chemicals",
+  "branch": "home",
+  "tier": 4,
+  "title": "Store Pool + Yard Chemicals",
+  "tagline": "Locked up, labeled, never mixed",
+  "hazards": [
+    "chemical"
+  ],
+  "together": true,
+  "safety": [
+    "Only adults handle pool and lawn chemicals."
+  ],
+  "requires": [
+    "home.mow"
+  ],
+  "hideout_item": {
+    "id": "lock-cabinet",
+    "name": "Locked chemical shelf"
+  },
+  "card": {
+    "name": "Safe Storage",
+    "flavor": "Original bottle, locked, never mixed."
+  },
+  "irl_quest": {
+    "title": "Storage check",
+    "do": "With a parent, check where pool or lawn chemicals are kept and that they are high and locked."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "storage",
+      "star": 1,
+      "title": "Safe Storage",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Where should pool and lawn chemicals live?",
+          "say": "In their original containers, up high or locked, away from heat and little kids.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Store chemicals:",
+            "options": [
+              "Original containers, high or locked",
+              "In old drink bottles",
+              "Under the kitchen sink, open"
+            ],
+            "answer": "Original containers, high or locked",
+            "why": "Drink bottles get mistaken for drinks."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Can you mix two pool chemicals to make them stronger?",
+          "say": "Never. Some pool chemicals mixed together make toxic gas or start fires.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Mixing pool chemicals:",
+            "options": [
+              "Never, it can make toxic gas",
+              "Makes them work better",
+              "Is fine outdoors"
+            ],
+            "answer": "Never, it can make toxic gas",
+            "why": "Adults add one chemical at a time, per the label."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CPSC",
+      "url": "https://www.cpsc.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "pool chemical safety"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

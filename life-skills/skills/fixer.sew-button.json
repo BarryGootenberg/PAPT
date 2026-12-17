@@ -27,8 +27,77 @@
   "speedrun": null,
   "variants": [
     {
-      "id": "four-hole",
+      "id": "two-hole",
       "star": 1,
+      "title": "Two-Hole Button",
+      "band": "6-8",
+      "scene": "button-sew.svg",
+      "steps": [
+        {
+          "state": [
+            "placed",
+            "two-hole"
+          ],
+          "show": "Come up from the back through one hole.",
+          "say": "Starting from the back hides the knot on the inside of the shirt.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-hole-1",
+            "prompt": "Tap the hole to come up",
+            "done": [
+              "first-stitch",
+              "two-hole"
+            ]
+          }
+        },
+        {
+          "state": [
+            "first-stitch",
+            "two-hole"
+          ],
+          "show": "Why slip a toothpick under the button while you sew?",
+          "say": "It leaves a little slack so the button sits up and fits through the buttonhole.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The toothpick spacer:",
+            "options": [
+              "Leaves room so the button can close",
+              "Keeps the needle sharp",
+              "Makes the thread stronger"
+            ],
+            "answer": "Leaves room so the button can close",
+            "why": "Sewn too tight, a button won't fit through its hole."
+          }
+        },
+        {
+          "state": [
+            "knotted-back",
+            "two-hole"
+          ],
+          "show": "Finish strong.",
+          "say": "Wrap the thread around the stitches under the button, then knot it on the back.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the finish",
+            "items": [
+              "Remove the toothpick",
+              "Knot on the back",
+              "Stitch up and down 5-6 times",
+              "Wrap thread under the button"
+            ],
+            "answer": [
+              "Stitch up and down 5-6 times",
+              "Remove the toothpick",
+              "Wrap thread under the button",
+              "Knot on the back"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "four-hole",
+      "star": 2,
       "title": "Four-Hole Button",
       "band": "6-8",
       "scene": "button-sew.svg",

@@ -1,0 +1,183 @@
+{
+  "id": "fixer.patch-paint",
+  "branch": "fixer",
+  "tier": 3,
+  "title": "Patch + Paint",
+  "tagline": "Fill holes, crisp edges, clean brushes",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Open a window when painting."
+  ],
+  "requires": [
+    "fixer.hang-picture"
+  ],
+  "hideout_item": {
+    "id": "paint-roller",
+    "name": "Paint roller"
+  },
+  "card": {
+    "name": "Wall Wizard",
+    "flavor": "Fill, sand, tape, peel."
+  },
+  "irl_quest": {
+    "title": "Hole hunt",
+    "do": "With a parent, find one small nail hole in a wall and plan how you would patch it."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "spackle",
+      "star": 1,
+      "title": "Patch a Nail Hole",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Fill, dry, sand, paint.",
+          "say": "Press spackle in with a putty knife, let it dry, sand it smooth, then touch up.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the patch",
+            "items": [
+              "Scrape it flat",
+              "Sand smooth and touch up",
+              "Press spackle into the hole",
+              "Let it dry"
+            ],
+            "answer": [
+              "Press spackle into the hole",
+              "Scrape it flat",
+              "Let it dry",
+              "Sand smooth and touch up"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why overfill the hole a tiny bit?",
+          "say": "Spackle can shrink as it dries. A little extra gets sanded flat.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Overfill slightly because:",
+            "options": [
+              "It shrinks when it dries",
+              "It looks fancy",
+              "It dries faster"
+            ],
+            "answer": "It shrinks when it dries",
+            "why": "Sand it even with the wall."
+          }
+        }
+      ]
+    },
+    {
+      "id": "painters-tape",
+      "star": 2,
+      "title": "Clean Edges With Tape",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Why press the tape edge down hard?",
+          "say": "A sealed edge stops paint from bleeding underneath.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Press tape firmly so:",
+            "options": [
+              "Paint can't seep under",
+              "It's easier to see",
+              "It sticks forever"
+            ],
+            "answer": "Paint can't seep under",
+            "why": "Run a fingernail along the edge."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "When do you pull the tape?",
+          "say": "Peel it while the paint is still a little wet, slowly at an angle.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Peel tape:",
+            "options": [
+              "While paint is slightly wet, at an angle",
+              "A month later",
+              "Before painting"
+            ],
+            "answer": "While paint is slightly wet, at an angle",
+            "why": "Dry paint can peel off with the tape."
+          }
+        }
+      ]
+    },
+    {
+      "id": "clean-brush",
+      "star": 3,
+      "title": "Clean Brushes + Rollers",
+      "band": "6-8",
+      "scene": "sink.svg",
+      "steps": [
+        {
+          "state": [
+            "soapy"
+          ],
+          "show": "Water-based paint washes out with...",
+          "say": "Warm soapy water cleans water-based (latex) paint. Oil paint needs an adult and special solvent.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Clean latex paint with:",
+            "options": [
+              "Warm soapy water",
+              "Gasoline",
+              "Nothing, let it dry"
+            ],
+            "answer": "Warm soapy water",
+            "why": "Clean right away before paint hardens."
+          }
+        },
+        {
+          "state": [
+            "rinsed"
+          ],
+          "show": "Rinse until it runs clear.",
+          "say": "Scrape extra paint, wash, rinse until clear, then dry bristles flat or hanging.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the cleanup",
+            "items": [
+              "Wash in warm soapy water",
+              "Dry the brush flat",
+              "Scrape extra paint back in the can",
+              "Rinse until water runs clear"
+            ],
+            "answer": [
+              "Scrape extra paint back in the can",
+              "Wash in warm soapy water",
+              "Rinse until water runs clear",
+              "Dry the brush flat"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "home.slow-drain",
+  "branch": "home",
+  "tier": 3,
+  "title": "Unclog a Slow Drain",
+  "tagline": "Pull the hair, free the flow",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Don't use chemical drain cleaners unless an adult does it."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "drain-tool",
+    "name": "Drain hair tool"
+  },
+  "card": {
+    "name": "Flow Fixer",
+    "flavor": "Hair out, hot water through."
+  },
+  "irl_quest": {
+    "title": "Drain check",
+    "do": "With a parent, pull the stopper from a slow bathroom sink and check for trapped hair."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "sink",
+      "star": 1,
+      "title": "Bathroom Sink",
+      "band": "6-8",
+      "scene": "sink.svg",
+      "steps": [
+        {
+          "state": [
+            "dry"
+          ],
+          "show": "The bathroom sink drains slowly. Usual cause?",
+          "say": "Hair and soap build up just under the stopper.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Most slow sinks are blocked by:",
+            "options": [
+              "Hair and soap under the stopper",
+              "A fish",
+              "Too much clean water"
+            ],
+            "answer": "Hair and soap under the stopper",
+            "why": "It's usually right at the top, easy to reach."
+          }
+        },
+        {
+          "state": [
+            "rinsed"
+          ],
+          "show": "Clear it without harsh chemicals.",
+          "say": "Pull the stopper, grab the hair with a drain tool, then flush with hot tap water.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the fix",
+            "items": [
+              "Hook out hair with a drain tool",
+              "Run hot tap water",
+              "Pull out the stopper",
+              "Rinse the stopper"
+            ],
+            "answer": [
+              "Pull out the stopper",
+              "Hook out hair with a drain tool",
+              "Rinse the stopper",
+              "Run hot tap water"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

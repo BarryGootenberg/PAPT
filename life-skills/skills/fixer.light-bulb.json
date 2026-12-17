@@ -216,6 +216,53 @@
           }
         }
       ]
+    },
+    {
+      "id": "pick-bulb",
+      "star": 2,
+      "title": "Pick the Right Bulb",
+      "band": "6-8",
+      "scene": "lamp.svg",
+      "steps": [
+        {
+          "state": [
+            "off",
+            "label"
+          ],
+          "show": "The box says 800 lumens. What do lumens measure?",
+          "say": "Lumens tell you brightness. About 800 lumens matches an old 60-watt bulb.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Lumens measure:",
+            "options": [
+              "How bright the bulb is",
+              "How hot it gets",
+              "How long the box is"
+            ],
+            "answer": "How bright the bulb is",
+            "why": "Watts measure power used. Lumens measure light."
+          }
+        },
+        {
+          "state": [
+            "on",
+            "tight"
+          ],
+          "show": "You want a cozy, yellow light. Which number?",
+          "say": "Kelvin is the color. Low numbers look warm and yellow, high numbers look bright white-blue.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Warm, cozy light is around:",
+            "options": [
+              "2700K",
+              "5000K",
+              "9000K"
+            ],
+            "answer": "2700K",
+            "why": "2700K is warm. 5000K looks like daylight."
+          }
+        }
+      ]
     }
   ],
   "sources": [

@@ -1,0 +1,186 @@
+{
+  "id": "fixer.hang-picture",
+  "branch": "fixer",
+  "tier": 3,
+  "title": "Hang a Picture",
+  "tagline": "Straight nails, level frames, solid anchors",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "fixer.toolbox"
+  ],
+  "hideout_item": {
+    "id": "level",
+    "name": "Bubble level"
+  },
+  "card": {
+    "name": "Level Up",
+    "flavor": "Mark, level, then nail."
+  },
+  "irl_quest": {
+    "title": "Level check",
+    "do": "With a parent, use a level or a level app to check if a frame at home hangs straight."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "hammer",
+      "star": 1,
+      "title": "Hammer a Nail Straight",
+      "band": "6-8",
+      "scene": "toolbox.svg",
+      "steps": [
+        {
+          "state": [
+            "open"
+          ],
+          "show": "Trick to keep your fingers safe?",
+          "say": "Hold the nail with a clothespin or comb while you tap it started.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Hold the nail with:",
+            "options": [
+              "A clothespin or comb",
+              "Your fingertips at full swing",
+              "Your teeth"
+            ],
+            "answer": "A clothespin or comb",
+            "why": "Your fingers stay out of the way."
+          }
+        },
+        {
+          "state": [
+            "open"
+          ],
+          "show": "Tap, then swing.",
+          "say": "Light taps to start, then let go and use steady swings, eyes on the nail head.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the hammering",
+            "items": [
+              "Light taps to start the nail",
+              "Steady swings to finish",
+              "Mark the spot",
+              "Move your hand away"
+            ],
+            "answer": [
+              "Mark the spot",
+              "Light taps to start the nail",
+              "Move your hand away",
+              "Steady swings to finish"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "level-frame",
+      "star": 2,
+      "title": "Hang a Frame Level",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Measure twice, nail once.",
+          "say": "Measure, mark lightly, check with a level, then nail or hook.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the frame hang",
+            "items": [
+              "Mark lightly in pencil",
+              "Nail in the hook",
+              "Measure where it goes",
+              "Check level"
+            ],
+            "answer": [
+              "Measure where it goes",
+              "Mark lightly in pencil",
+              "Check level",
+              "Nail in the hook"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Frame center at about what height?",
+          "say": "About 57 inches from the floor puts art at most people's eye level.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A good center height is about:",
+            "options": [
+              "57 inches",
+              "6 inches",
+              "10 feet"
+            ],
+            "answer": "57 inches",
+            "why": "Galleries use roughly eye level."
+          }
+        }
+      ]
+    },
+    {
+      "id": "anchor",
+      "star": 3,
+      "title": "Use a Drywall Anchor",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "No stud behind the wall. What holds the screw?",
+          "say": "A drywall anchor spreads out inside the wall so the screw can't pull out.",
+          "interact": {
+            "type": "pick",
+            "prompt": "With no stud, use:",
+            "options": [
+              "A drywall anchor",
+              "Tape",
+              "A longer nail"
+            ],
+            "answer": "A drywall anchor",
+            "why": "Plain drywall crumbles around a lone screw."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Anchor first, then screw.",
+          "say": "Screw-in anchors twist into the wall with a screwdriver, then the screw goes into the anchor.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the anchor job",
+            "items": [
+              "Twist the anchor in flush",
+              "Hang the frame",
+              "Mark the spot",
+              "Drive the screw into the anchor"
+            ],
+            "answer": [
+              "Mark the spot",
+              "Twist the anchor in flush",
+              "Drive the screw into the anchor",
+              "Hang the frame"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

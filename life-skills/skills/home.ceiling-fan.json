@@ -1,0 +1,81 @@
+{
+  "id": "home.ceiling-fan",
+  "branch": "home",
+  "tier": 3,
+  "title": "Ceiling Fan Dusting",
+  "tagline": "The pillowcase trick: zero dust shower",
+  "hazards": [],
+  "together": true,
+  "safety": [
+    "Use a sturdy step stool with a parent spotting you."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "pillowcase",
+    "name": "Dust-catch pillowcase"
+  },
+  "card": {
+    "name": "Fan Tamer",
+    "flavor": "Off, stopped, pillowcase on."
+  },
+  "irl_quest": {
+    "title": "Pillowcase trick",
+    "do": "With a parent spotting you on a sturdy step stool, dust one ceiling fan with an old pillowcase."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "pillowcase",
+      "star": 1,
+      "title": "The Pillowcase Trick",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Before dusting a ceiling fan, the fan must be...",
+          "say": "Switched off and completely stopped. Spinning blades can hit you.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Dust a fan only when it's:",
+            "options": [
+              "Off and fully stopped",
+              "On low",
+              "On high"
+            ],
+            "answer": "Off and fully stopped",
+            "why": "Switch it off and wait for the blades to stop."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why slide an old pillowcase over each blade?",
+          "say": "Pull it back along the blade and the dust falls inside the case instead of on you.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The pillowcase:",
+            "options": [
+              "Catches the dust inside",
+              "Makes the fan spin faster",
+              "Cools the room"
+            ],
+            "answer": "Catches the dust inside",
+            "why": "No dust raining onto the bed or floor."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

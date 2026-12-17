@@ -65,6 +65,115 @@
           }
         }
       ]
+    },
+    {
+      "id": "loop-swoop",
+      "star": 2,
+      "title": "Loop, Swoop, Pull",
+      "band": "1-2",
+      "scene": "shoe.svg",
+      "steps": [
+        {
+          "state": [
+            "untied"
+          ],
+          "show": "Start with the X knot, pulled snug.",
+          "say": "Cross the laces, tuck one under, and pull both ends tight.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-laces",
+            "prompt": "Tap the crossing point",
+            "done": [
+              "x-knot"
+            ]
+          }
+        },
+        {
+          "state": [
+            "x-knot"
+          ],
+          "show": "One loop this time, not two.",
+          "say": "Make one loop, swoop the other lace around it, push it through the hole, and pull.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the moves",
+            "items": [
+              "Swoop the other lace around",
+              "Pull both loops tight",
+              "Make one loop",
+              "Push it through the hole"
+            ],
+            "answer": [
+              "Make one loop",
+              "Swoop the other lace around",
+              "Push it through the hole",
+              "Pull both loops tight"
+            ]
+          }
+        },
+        {
+          "state": [
+            "bunny-ears"
+          ],
+          "show": "Pull both loops snug.",
+          "say": "Pull the loops out to the sides until the bow is tight.",
+          "interact": {
+            "type": "fold",
+            "line": "#pull-tight",
+            "dir": "up",
+            "min": 50,
+            "prompt": "Pull up to tighten",
+            "done": [
+              "tied"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "double-knot",
+      "star": 3,
+      "title": "Even Laces + Double Knot",
+      "band": "1-2",
+      "scene": "shoe.svg",
+      "steps": [
+        {
+          "state": [
+            "untied"
+          ],
+          "show": "Before you tie, check the lace ends.",
+          "say": "Even ends mean even loops. Pull the lace through until both sides match.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Before tying, make the two lace ends:",
+            "options": [
+              "The same length",
+              "One long, one short",
+              "Tucked in the shoe"
+            ],
+            "answer": "The same length",
+            "why": "Even ends give you even loops that don't come loose."
+          }
+        },
+        {
+          "state": [
+            "tied"
+          ],
+          "show": "How do you make a double knot?",
+          "say": "Tie your bow, then tie the two loops together one more time.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A double knot is:",
+            "options": [
+              "Tie the two loops together once more",
+              "Tie two separate bows",
+              "Tie the laces around your ankle"
+            ],
+            "answer": "Tie the two loops together once more",
+            "why": "The extra knot keeps bows from slipping all day."
+          }
+        }
+      ]
     }
   ],
   "sources": [

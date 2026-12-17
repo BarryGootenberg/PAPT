@@ -88,6 +88,121 @@
           }
         }
       ]
+    },
+    {
+      "id": "fitted-flat",
+      "star": 2,
+      "title": "Fitted + Flat Sheets",
+      "band": "3-5",
+      "scene": "bed.svg",
+      "steps": [
+        {
+          "state": [
+            "messy"
+          ],
+          "show": "Fitted sheet first: the one with stretchy corners.",
+          "say": "Hook one corner, then the opposite corner, so the sheet doesn't keep popping off.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Which corner do you hook second?",
+            "options": [
+              "The corner diagonally across",
+              "The one right next to it",
+              "It doesn't matter"
+            ],
+            "answer": "The corner diagonally across",
+            "why": "Opposite corners pull the sheet tight and keep it on."
+          }
+        },
+        {
+          "state": [
+            "sheet-flat"
+          ],
+          "show": "Flat sheet, blanket, then the fold.",
+          "say": "The flat sheet goes on top, nice side down, so the nice side shows when you fold it back.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the layers",
+            "items": [
+              "Flat sheet, nice side down",
+              "Fold the top edge back",
+              "Fitted sheet on the mattress",
+              "Blanket on top"
+            ],
+            "answer": [
+              "Fitted sheet on the mattress",
+              "Flat sheet, nice side down",
+              "Blanket on top",
+              "Fold the top edge back"
+            ]
+          }
+        },
+        {
+          "state": [
+            "blanket-up"
+          ],
+          "show": "Pillows last, right at the top.",
+          "say": "Fluffed pillows centered at the headboard finish the look.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-pillows",
+            "prompt": "Tap the pillows",
+            "done": [
+              "made"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "duvet",
+      "star": 3,
+      "title": "Duvet Cover, Burrito Style",
+      "band": "6-8",
+      "scene": "bed.svg",
+      "steps": [
+        {
+          "state": [
+            "messy"
+          ],
+          "show": "The burrito trick puts a duvet cover on in a minute.",
+          "say": "Inside-out cover flat, insert on top, roll it all up, then flip the opening around the roll.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the burrito method",
+            "items": [
+              "Lay the insert flat on top",
+              "Flip the opening around the roll and unroll",
+              "Lay the cover inside out on the bed",
+              "Roll both up from the top"
+            ],
+            "answer": [
+              "Lay the cover inside out on the bed",
+              "Lay the insert flat on top",
+              "Roll both up from the top",
+              "Flip the opening around the roll and unroll"
+            ]
+          }
+        },
+        {
+          "state": [
+            "made"
+          ],
+          "show": "Why lay the cover inside out first?",
+          "say": "When you unroll, the cover turns right side out by itself around the insert.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Inside out first because:",
+            "options": [
+              "Unrolling flips it right side out",
+              "It's easier to see stains",
+              "Duvets go on backwards"
+            ],
+            "answer": "Unrolling flips it right side out",
+            "why": "The roll does the hard part for you."
+          }
+        }
+      ]
     }
   ],
   "sources": [

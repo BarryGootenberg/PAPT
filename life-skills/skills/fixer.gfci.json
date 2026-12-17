@@ -1,0 +1,83 @@
+{
+  "id": "fixer.gfci",
+  "branch": "fixer",
+  "tier": 2,
+  "title": "Reset a GFCI Outlet",
+  "tagline": "The outlet with buttons: what to do when it trips",
+  "hazards": [
+    "electric"
+  ],
+  "together": false,
+  "safety": [
+    "Only touch outlets with dry hands."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "gfci",
+    "name": "GFCI outlet"
+  },
+  "card": {
+    "name": "Outlet Smart",
+    "flavor": "Dry hands, press Reset."
+  },
+  "irl_quest": {
+    "title": "Find the GFCIs",
+    "do": "With a parent, find the outlets with Test and Reset buttons in your kitchen and bathrooms."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "reset",
+      "star": 1,
+      "title": "Press Reset",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Bathroom outlet died. It has TEST and RESET buttons. Now?",
+          "say": "Make sure your hands and the area are dry, then press RESET firmly.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Dead GFCI outlet:",
+            "options": [
+              "Dry hands, press RESET",
+              "Stick a fork in it",
+              "Pour water on it"
+            ],
+            "answer": "Dry hands, press RESET",
+            "why": "GFCIs cut power fast to protect you near water."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "It trips again right away. What now?",
+          "say": "Something on that circuit may be faulty. Unplug things and tell an adult.",
+          "interact": {
+            "type": "pick",
+            "prompt": "If it keeps tripping:",
+            "options": [
+              "Unplug things and tell an adult",
+              "Tape the button down",
+              "Keep pressing it"
+            ],
+            "answer": "Unplug things and tell an adult",
+            "why": "Repeated trips mean a problem to check."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

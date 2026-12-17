@@ -1,0 +1,131 @@
+{
+  "id": "home.hand-wash",
+  "branch": "home",
+  "tier": 3,
+  "title": "Sweater Care",
+  "tagline": "Hand-wash delicates and kill the fuzz balls",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "home.sort-laundry"
+  ],
+  "hideout_item": {
+    "id": "sweater-shelf",
+    "name": "Folded sweater stack"
+  },
+  "card": {
+    "name": "Knit Keeper",
+    "flavor": "Cool water. Roll, never wring."
+  },
+  "irl_quest": {
+    "title": "Fuzz patrol",
+    "do": "Find one pilled sweater or hoodie and de-fuzz it on a flat surface."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "hand-wash",
+      "star": 1,
+      "title": "Hand-Wash a Sweater",
+      "band": "6-8",
+      "scene": "sink.svg",
+      "steps": [
+        {
+          "state": [
+            "soapy"
+          ],
+          "show": "Water temperature for a wool or knit sweater?",
+          "say": "Hot water shrinks and felts wool. Cool water with gentle soap is safe.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Hand-wash a sweater in:",
+            "options": [
+              "Cool water with gentle soap",
+              "The hottest water",
+              "Bleach water"
+            ],
+            "answer": "Cool water with gentle soap",
+            "why": "Heat and rubbing shrink knits."
+          }
+        },
+        {
+          "state": [
+            "rinsed"
+          ],
+          "show": "No wringing. Ever.",
+          "say": "Squeeze gently, roll it in a towel to press water out, then dry it flat.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the steps",
+            "items": [
+              "Rinse in cool water",
+              "Dry flat on a towel",
+              "Swish gently, soak 10 minutes",
+              "Roll in a towel to squeeze water out"
+            ],
+            "answer": [
+              "Swish gently, soak 10 minutes",
+              "Rinse in cool water",
+              "Roll in a towel to squeeze water out",
+              "Dry flat on a towel"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "de-pill",
+      "star": 2,
+      "title": "De-Pill a Sweater",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Best tool for fuzz balls?",
+          "say": "A fabric shaver or sweater comb lifts pills without cutting threads.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Remove pills with:",
+            "options": [
+              "A fabric shaver or sweater comb",
+              "Scissors stabbing at it",
+              "Pulling them off by hand"
+            ],
+            "answer": "A fabric shaver or sweater comb",
+            "why": "Pulling pills stretches the yarn and makes more of them."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "How should the sweater lie?",
+          "say": "Flat and smooth on a table so the shaver glides without catching.",
+          "interact": {
+            "type": "pick",
+            "prompt": "While de-pilling, the sweater lies:",
+            "options": [
+              "Flat and smooth on a table",
+              "Balled up in your lap",
+              "On your body"
+            ],
+            "answer": "Flat and smooth on a table",
+            "why": "Flat fabric is easier and safer to shave."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

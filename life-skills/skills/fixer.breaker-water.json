@@ -85,6 +85,101 @@
           }
         }
       ]
+    },
+    {
+      "id": "tripped",
+      "star": 2,
+      "title": "Tripped Breaker: Get an Adult",
+      "band": "9-12",
+      "scene": "utility.svg",
+      "steps": [
+        {
+          "state": [
+            "overview"
+          ],
+          "show": "Lights went out in one room only. What probably happened?",
+          "say": "One dead room usually means its breaker tripped from too many things plugged in.",
+          "interact": {
+            "type": "pick",
+            "prompt": "One room lost power. Likely cause:",
+            "options": [
+              "A tripped breaker on that circuit",
+              "The whole city lost power",
+              "The light bulbs all died at once"
+            ],
+            "answer": "A tripped breaker on that circuit",
+            "why": "One circuit out points to one breaker."
+          }
+        },
+        {
+          "state": [
+            "panel-labeled"
+          ],
+          "show": "Your part: find, unplug, tell.",
+          "say": "Unplug things in that room, then get an adult to reset the breaker. If it trips again, call an electrician.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order what happens",
+            "items": [
+              "Tell an adult which room is out",
+              "If it trips again, call an electrician",
+              "Unplug devices in that room",
+              "The adult resets the breaker"
+            ],
+            "answer": [
+              "Unplug devices in that room",
+              "Tell an adult which room is out",
+              "The adult resets the breaker",
+              "If it trips again, call an electrician"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gas",
+      "star": 3,
+      "title": "Smell Gas? Get Out",
+      "band": "9-12",
+      "scene": "utility.svg",
+      "steps": [
+        {
+          "state": [
+            "overview"
+          ],
+          "show": "You smell rotten eggs in the house. What first?",
+          "say": "Gas companies add that smell so leaks get noticed. Leave right away.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Rotten-egg smell inside:",
+            "options": [
+              "Everyone out now, call 911 or the gas company from outside",
+              "Flip on lights to look for it",
+              "Light a candle to cover the smell"
+            ],
+            "answer": "Everyone out now, call 911 or the gas company from outside",
+            "why": "A spark from a switch or flame can ignite gas."
+          }
+        },
+        {
+          "state": [
+            "overview"
+          ],
+          "show": "Who turns the gas off at the meter?",
+          "say": "Only adults or the gas company handle the gas shutoff. Your job is to know where the meter is.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The gas shutoff is handled by:",
+            "options": [
+              "An adult or the gas company",
+              "Any kid who finds it",
+              "Nobody ever"
+            ],
+            "answer": "An adult or the gas company",
+            "why": "Turning gas back on takes a pro to do safely."
+          }
+        }
+      ]
     }
   ],
   "sources": [

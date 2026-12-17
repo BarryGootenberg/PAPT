@@ -1,0 +1,81 @@
+{
+  "id": "fixer.cabinet-handle",
+  "branch": "fixer",
+  "tier": 2,
+  "title": "Tighten a Handle",
+  "tagline": "Wobbly handle? Two-minute fix",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "fixer.toolbox"
+  ],
+  "hideout_item": {
+    "id": "screwdriver",
+    "name": "Phillips screwdriver"
+  },
+  "card": {
+    "name": "Snug Fix",
+    "flavor": "Inside the door, snug not stripped."
+  },
+  "irl_quest": {
+    "title": "Handle hunt",
+    "do": "Find one loose cabinet or drawer handle at home and tighten it with a parent."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "handle",
+      "star": 1,
+      "title": "Loose Cabinet Handle",
+      "band": "3-5",
+      "scene": "toolbox.svg",
+      "steps": [
+        {
+          "state": [
+            "open"
+          ],
+          "show": "Where's the screw for a cabinet handle?",
+          "say": "Open the door. The screw is on the inside, behind the handle.",
+          "interact": {
+            "type": "pick",
+            "prompt": "The handle screw is:",
+            "options": [
+              "On the inside of the door",
+              "Under the counter",
+              "Inside the handle"
+            ],
+            "answer": "On the inside of the door",
+            "why": "Hold the handle outside, turn the screw inside."
+          }
+        },
+        {
+          "state": [
+            "phillips"
+          ],
+          "show": "How tight?",
+          "say": "Snug is enough. Cranking too hard strips the screw or cracks the wood.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Tighten until:",
+            "options": [
+              "Snug and not wobbly",
+              "It won't turn at all, then more",
+              "The door cracks"
+            ],
+            "answer": "Snug and not wobbly",
+            "why": "Righty-tighty, but stop at snug."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

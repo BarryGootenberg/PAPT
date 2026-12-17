@@ -1,0 +1,88 @@
+{
+  "id": "home.washer-care",
+  "branch": "home",
+  "tier": 3,
+  "title": "Clean the Washer",
+  "tagline": "Kill the funky smell hiding in the door seal",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Never mix cleaning products. Some make toxic gas."
+  ],
+  "requires": [
+    "home.run-laundry"
+  ],
+  "hideout_item": {
+    "id": "fresh-washer",
+    "name": "Fresh washer seal"
+  },
+  "card": {
+    "name": "Fresh Drum",
+    "flavor": "Wipe the seal, leave it open."
+  },
+  "irl_quest": {
+    "title": "Seal check",
+    "do": "With a parent, peel back the rubber door seal on your washer and wipe out any gunk."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "gasket-drum",
+      "star": 1,
+      "title": "Seal + Drum Clean",
+      "band": "6-8",
+      "scene": "laundry.svg",
+      "steps": [
+        {
+          "state": [
+            "washer"
+          ],
+          "show": "Front-loader smells musty. Where's the gunk hiding?",
+          "say": "Water and lint get trapped in the folds of the rubber door seal.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Musty smell usually comes from:",
+            "options": [
+              "The rubber door seal folds",
+              "The power cord",
+              "The detergent box"
+            ],
+            "answer": "The rubber door seal folds",
+            "why": "Wipe inside the folds with warm soapy water."
+          }
+        },
+        {
+          "state": [
+            "washer"
+          ],
+          "show": "Clean it, then keep it fresh.",
+          "say": "Wipe the seal, run the washer's clean cycle as the manual says, then leave the door open to dry.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the clean",
+            "items": [
+              "Pull out lint and stray socks",
+              "Leave the door open to dry",
+              "Wipe the seal folds",
+              "Run the clean cycle per the manual"
+            ],
+            "answer": [
+              "Wipe the seal folds",
+              "Pull out lint and stray socks",
+              "Run the clean cycle per the manual",
+              "Leave the door open to dry"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}

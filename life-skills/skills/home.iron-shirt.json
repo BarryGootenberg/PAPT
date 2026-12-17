@@ -85,6 +85,56 @@
           }
         }
       ]
+    },
+    {
+      "id": "steamer",
+      "star": 2,
+      "title": "Use a Garment Steamer",
+      "band": "9-12",
+      "scene": "ironing.svg",
+      "steps": [
+        {
+          "state": [
+            "wrinkled"
+          ],
+          "show": "How do you hold the steamer head?",
+          "say": "Keep it moving, a little off the fabric, and always pointed away from your hand.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Steaming safely means:",
+            "options": [
+              "Keep it moving, pointed away from skin",
+              "Steam the shirt while wearing it",
+              "Hold it still on one spot"
+            ],
+            "answer": "Keep it moving, pointed away from skin",
+            "why": "Steam burns fast. Never steam clothes someone is wearing."
+          }
+        },
+        {
+          "state": [
+            "body"
+          ],
+          "show": "Steam from the top down.",
+          "say": "Hang the shirt, pull the fabric gently tight, and steam in slow downward strokes.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the steps",
+            "items": [
+              "Hang the shirt",
+              "Steam top to bottom",
+              "Fill and heat the steamer",
+              "Pull fabric gently tight"
+            ],
+            "answer": [
+              "Fill and heat the steamer",
+              "Hang the shirt",
+              "Pull fabric gently tight",
+              "Steam top to bottom"
+            ]
+          }
+        }
+      ]
     }
   ],
   "sources": [

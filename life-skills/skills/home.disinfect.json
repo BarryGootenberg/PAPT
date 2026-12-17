@@ -1,0 +1,87 @@
+{
+  "id": "home.disinfect",
+  "branch": "home",
+  "tier": 2,
+  "title": "Germ Spots",
+  "tagline": "Doorknobs, switches and remotes, cleaned right",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Wash your hands after using cleaning wipes."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "spray",
+    "name": "Spray bottle"
+  },
+  "card": {
+    "name": "Germ Buster",
+    "flavor": "Clean first, then disinfect."
+  },
+  "irl_quest": {
+    "title": "Touch-spot sweep",
+    "do": "With a parent, wipe the doorknobs, light switches and remotes in your home."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "high-touch",
+      "star": 1,
+      "title": "High-Touch Spots",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Which spots get touched the most?",
+          "say": "Doorknobs, light switches, faucet handles and remotes pick up germs fastest.",
+          "interact": {
+            "type": "pick",
+            "prompt": "High-touch spots include:",
+            "options": [
+              "Doorknobs and light switches",
+              "The ceiling",
+              "The inside of a closet"
+            ],
+            "answer": "Doorknobs and light switches",
+            "why": "Everyone touches them every day."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Disinfectant wipe: wipe and dry right away?",
+          "say": "The label says how long the surface must stay wet to kill germs. Leave it wet that long.",
+          "interact": {
+            "type": "pick",
+            "prompt": "After wiping, the spot should:",
+            "options": [
+              "Stay wet as long as the label says",
+              "Be dried right away",
+              "Be wiped with water"
+            ],
+            "answer": "Stay wet as long as the label says",
+            "why": "That wet time is what kills the germs."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "EPA",
+      "url": "https://www.epa.gov",
+      "license": "Public domain (US government work)",
+      "used_for": "disinfecting: clean first, follow the label's wet time"
+    },
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "all steps"
+    }
+  ]
+}
