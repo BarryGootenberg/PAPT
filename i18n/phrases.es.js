@@ -1485,4 +1485,12 @@
  "your child": "tu hijo",
  "Tap a day to add a test on it.": "Toca un día para agregar un examen ese día.",
  "Added by a parent": "Agregado por un padre",
+ "4 digits (optional)": "4 dígitos (opcional)",
+ "Classes (select level)": "Clases (elige el nivel)",
+ "Confirm parent PIN": "Confirma el PIN de padres",
+ "Hide PIN": "Ocultar PIN",
+ "Manage student profiles, preferences, and learning methods": "Administra los perfiles, preferencias y formas de aprender de tus hijos",
+ "Show PIN": "Mostrar PIN",
+ "Special instruction": "Instrucción especial",
+ "Tell your tutor about you so it can teach you your way.": "Cuéntale a tu tutor sobre ti para que te enseñe a tu manera.",
 };

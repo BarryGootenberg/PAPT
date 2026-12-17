@@ -82,3 +82,17 @@ ok(enc.includes('src="art/ui/books.webp"'), 'the Encyclopedia header shows the 3
   ok(/#s-home \.brand\{align-self:center/.test(h) && /#s-home \.brand img\{width:clamp\(48px,6\.4vh,64px\)/.test(h), 'Tutr logo is centered and bigger on the home side panel');
   ok(h.includes('(min-width:1000px) and (max-height:820px)') && h.includes('(min-width:1000px) and (max-height:740px)'), 'side panel compacts on short screens so it fits without scrolling');
 }
+
+// Parent Center v7 (Dec 17 2026): the approved Parent setup mockup
+{
+  const h = (await import('node:fs')).readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const sw = (await import('node:fs')).readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  const need = ['id="pcBack"', 'id="setupSub"', 'class="pb-grid"', 'class="pb-cls"', 'label class="switch"', 'id="p-testArmor" role="switch"', 'id="pinEye"', 'art/ui2/trophy.webp', 'art/ui2/learn.webp', '<script src="nav.js"></script>'];
+  for (const n of need) if (!h.includes(n)) { console.error('FAIL parent setup v7 missing ' + n); process.exitCode = 1; }
+  for (const id of ['p-nickname','p-tutorName','p-math','p-science','p-ela','p-civics','p-electives','p-notes','pin1','pin2','cx-interests','seg-works','cx-bores','cx-frustrates','cx-annoys','cx-dislikes','setupBtn','setupCancel'])
+    if (!h.includes('id="' + id + '"')) { console.error('FAIL parent setup v7 lost #' + id); process.exitCode = 1; }
+  if (!/body:not\(\[data-screen="setup"\]\) \.pnav-fab\{display:none/.test(h)) { console.error('FAIL Go to only shows on Parent setup'); process.exitCode = 1; }
+  if (!/@media \(min-width:821px\)\{\.pc-layout:not\(\.solo\)/.test(h)) { console.error('FAIL phone keeps one column'); process.exitCode = 1; }
+  if (!sw.includes("'art/ui2/trophy.webp'")) { console.error('FAIL sw caches trophy'); process.exitCode = 1; }
+  console.log('parent setup v7 checks done');
+}

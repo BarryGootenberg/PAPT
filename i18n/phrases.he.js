@@ -1489,4 +1489,12 @@
  "your child": "הילד שלך",
  "Tap a day to add a test on it.": "תלחץ על יום כדי להוסיף בו מבחן.",
  "Added by a parent": "נוסף על ידי הורה",
+ "4 digits (optional)": "4 ספרות (לא חובה)",
+ "Classes (select level)": "כיתות (בחירת רמה)",
+ "Confirm parent PIN": "אישור קוד הורה",
+ "Hide PIN": "הסתרת הקוד",
+ "Manage student profiles, preferences, and learning methods": "ניהול הפרופילים, ההעדפות ודרכי הלמידה של הילדים",
+ "Show PIN": "הצגת הקוד",
+ "Special instruction": "הוראה מיוחדת",
+ "Tell your tutor about you so it can teach you your way.": "תספר למורה הפרטי עליך כדי שילמד אותך בדרך שלך.",
 };
