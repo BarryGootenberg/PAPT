@@ -34,7 +34,7 @@ ok(/src="art\/ui2\/check\.webp"/.test(home) && /src="art\/ui2\/stuck\.webp"/.tes
 ok(home.includes('UI v4') && /#s-home \.hideout-home\{[^}]*border-radius:999px/.test(home), 'the Hideout is a gradient pill on Home');
 ok(home.includes('#s-home .side-foot #doneBtn{--fi:url(art/ui2/done.webp)}') && home.includes('#s-home .side-foot #parentBtn{--fc:#4a8dff') && home.includes('#s-home .side-foot #signOutBtn{--fc:#f0775a;--fi:url(art/ui2/signout.webp)}'), 'footer buttons carry 3D icons and their own colors');
 for (const l of ['en', 'es', 'he']) ok(!/'home\.(done|parent|themeBtn|signOut|signOutParent)': '(📝|👪|🎨|🚪)/.test(read('i18n/' + l + '.js')), l + ': footer labels have no emoji (the icon comes from CSS)');
-ok(/ic3d\(p\[4\], p\[1\]\)/.test(nav) && nav.includes("ic3d('compass', '🧭')") && nav.includes("ic3d('palette', '🎨')"), 'Go-to menu uses 3D icons with emoji fallback');
+ok(nav.includes("ic3d('navglobe', '🌐')") && nav.includes('id="pnavLang"') && !nav.includes('pnavGo') && !nav.includes('pnavTheme'), 'top right is the language button (3D globe, emoji fallback); no Go to menu, no palette');
 ok(read('card.html').includes('UI v4: colored list chips'), 'profile list chips are colored');
 
 // UI v5: arena bosses are cut-out characters with the name under the art
@@ -91,7 +91,7 @@ ok(enc.includes('src="art/ui/books.webp"'), 'the Encyclopedia header shows the 3
   for (const n of need) if (!h.includes(n)) { console.error('FAIL parent setup v7 missing ' + n); process.exitCode = 1; }
   for (const id of ['p-nickname','p-tutorName','p-math','p-science','p-ela','p-civics','p-electives','p-notes','pin1','pin2','cx-interests','seg-works','cx-bores','cx-frustrates','cx-annoys','cx-dislikes','setupBtn','setupCancel'])
     if (!h.includes('id="' + id + '"')) { console.error('FAIL parent setup v7 lost #' + id); process.exitCode = 1; }
-  if (!/body:not\(\[data-screen="setup"\]\) \.pnav-fab\{display:none/.test(h)) { console.error('FAIL Go to only shows on Parent setup'); process.exitCode = 1; }
+  if (!/\.pnav-fab\.l\{display:none!important\}/.test(h) || /body:not\(\[data-screen="setup"\]\) \.pnav-fab\{display:none/.test(h)) { console.error('FAIL the language button shows on every Home screen'); process.exitCode = 1; }
   if (!/@media \(min-width:821px\)\{\.pc-layout:not\(\.solo\)/.test(h)) { console.error('FAIL phone keeps one column'); process.exitCode = 1; }
   if (!sw.includes("'art/ui2/trophy.webp'")) { console.error('FAIL sw caches trophy'); process.exitCode = 1; }
   console.log('parent setup v7 checks done');
@@ -114,4 +114,19 @@ ok(enc.includes('src="art/ui/books.webp"'), 'the Encyclopedia header shows the 3
   for (const f of ['lock', 'moon', 'family', 'm-arena', 'h-home', 'e-math', 'o-math', 'p-en', 'bm-torah']) chk(sw.includes(`'art/ui3/${f}.webp'`), 'sw caches ' + f);
   for (const f of fs.readdirSync(new URL('../art/ui3/', import.meta.url))) chk(f.endsWith('.webp'), 'ui3 holds only webp art');
   console.log('UI v8 checks done');
+}
+
+// Language: one switch, top right on every screen (Dec 17 2026)
+{
+  const fs = await import('node:fs');
+  const rd = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  const th = rd('theme.js'), nv = rd('nav.js');
+  const chk = (c, n) => { if (!c) { console.error('FAIL ' + n); process.exitCode = 1; } };
+  chk(!th.includes("'<div class=\"lang-row\"></div>'"), 'the theme picker has no language row');
+  chk(nv.includes("i18n.setLang(l.id)") && nv.includes("role', 'menuitemradio'"), 'the top-right button switches the app language');
+  for (const f of fs.readdirSync(new URL('../', import.meta.url)).filter(f => f.endsWith('.html') && !['404.html'].includes(f))) {
+    const h = rd(f); if (!/<body/.test(h) || /http-equiv="refresh"/.test(h)) continue;
+    chk(h.includes('<script src="nav.js"></script>'), f + ' loads the top bar with the language button');
+  }
+  console.log('language button checks done');
 }

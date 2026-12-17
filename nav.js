@@ -40,6 +40,12 @@ html[dir=rtl] .pnav-back .i{display:inline-block;transform:scaleX(-1)}
 body.pnav-pad{padding-top:62px}
 body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
 @media (max-width:600px){.pnav-btn{min-height:42px;padding:8px 13px;font-size:15px}}
+.pnav-list>button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:transparent;color:inherit;font:600 15px/1.2 var(--body,system-ui);text-align:start;cursor:pointer}
+.pnav-list>button:hover,.pnav-list>button:focus-visible{background:color-mix(in srgb,var(--accent,#4aa8ff) 18%,transparent)}
+.pnav-list>button[aria-checked="true"]{background:color-mix(in srgb,var(--accent,#4aa8ff) 26%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent,#4aa8ff) 55%,transparent)}
+.pnav-list>button[aria-checked="true"]::after{content:"✓";margin-inline-start:auto;font-weight:800}
+.pnav-list .lc{display:inline-grid;place-items:center;min-width:34px;height:26px;border-radius:7px;border:1px solid currentColor;font:700 11px/1 var(--body,system-ui);opacity:.75}
+.pnav-lang .c{font-size:11px;opacity:.7}
 .pnav-fab :focus-visible{outline:3px solid var(--accent2,#31d0ff);outline-offset:2px}`;
   function build() {
     if (document.querySelector('.pnav-fab')) return;
@@ -50,45 +56,25 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
     left.innerHTML = '<button type="button" class="pnav-btn pnav-back" id="pnavBack"><span class="i" aria-hidden="true">⬅</span> <span class="t"></span></button>';
     const right = document.createElement('nav');
     right.className = 'pnav-fab r';
-    const withTheme = document.body.dataset.navTheme === 'on';   // Theme lives in the profile sheet now (Dec 17 2026)
-    // Every main place in the app, one tap from anywhere. The current page is marked.
-    const PLACES = [
-      ['./', '🏠', 'nav.go.home', 'Home', 'home'],
-      ['bossfight.html', '⚔️', 'nav.go.arena', 'Boss Fight', 'swords'], null,
-      ['encyclopedia.html', '📚', 'nav.go.ency', 'Encyclopedia', 'navbooks'],
-      ['encyclopedia.html#dictionary', '📖', 'nav.go.dict', 'Dictionary', 'navdict'],
-      ['atlas.html', '🌍', 'nav.go.atlas', 'World Atlas', 'navglobe'],
-      ['hideout.html', '🛋️', 'nav.go.hideout', 'The Hideout', 'sofa'],
-      ['tests.html', '📅', 'nav.go.tests', 'My Tests', 'calendar'], null,
-      ['prayers.html', '🙏', 'nav.go.prayers', 'Prayers', 'hands'],
-      ['barmitzvah.html', '📜', 'nav.go.barmitzvah', 'Bar Mitzvah', 'navscroll'],
-    ];
-    // 3D icons (art/ui2). The emoji is the fallback if an image fails to load.
+    // The top-right button is the app's ONLY language switch (Dec 17 2026: it replaced the Go to menu; Back and Home cover moving around).
     const ic3d = (name, emoji) => '<img src="art/ui2/' + name + '.webp" alt="" width="34" height="34" onerror="this.replaceWith(document.createTextNode(\'' + emoji + '\'))">';
-    right.innerHTML = (withTheme ? '<button type="button" class="pnav-btn pnav-theme" id="pnavTheme"><span class="i" aria-hidden="true">' + ic3d('palette', '🎨') + '</span></button>' : '') +
-      '<div class="pnav-menu"><button type="button" class="pnav-btn pnav-home" id="pnavGo" aria-haspopup="true" aria-expanded="false" aria-controls="pnavList"><span class="i" aria-hidden="true">' + ic3d('compass', '🧭') + '</span><span class="t"></span><span class="pnav-caret" aria-hidden="true">▾</span></button>' +
+    const I = () => window.PAPT_I18N;
+    right.innerHTML = '<div class="pnav-menu"><button type="button" class="pnav-btn pnav-home pnav-lang" id="pnavLang" aria-haspopup="true" aria-expanded="false" aria-controls="pnavList"><span class="i" aria-hidden="true">' + ic3d('navglobe', '🌐') + '</span> <span class="t"></span> <span class="c" aria-hidden="true">▾</span></button>' +
       '<div class="pnav-list" id="pnavList" role="menu" hidden></div></div>';
-    const list = right.querySelector('#pnavList'), go = right.querySelector('#pnavGo');
-    const here = () => {
-      const file = location.pathname.split('/').pop() || '';
-      const page = file === '' || file === 'index.html' ? './' : file;
-      const dict = page === 'encyclopedia.html' && /^#(dictionary|slang|symbols)$/.test(location.hash);
-      return dict ? 'encyclopedia.html#dictionary' : page;
-    };
+    const list = right.querySelector('#pnavList'), go = right.querySelector('#pnavLang');
     const fill = () => {
       list.textContent = '';
-      const cur = here();
-      for (const p of PLACES) {
-        if (!p) { list.append(document.createElement('hr')); continue; }
-        const a = document.createElement('a'); a.href = p[0]; a.setAttribute('role', 'menuitem');
-        const i = document.createElement('span'); i.className = 'i'; i.setAttribute('aria-hidden', 'true'); i.innerHTML = ic3d(p[4], p[1]);
-        a.append(i, document.createTextNode(tr(p[2], p[3])));
-        if (p[0] === cur) a.setAttribute('aria-current', 'page');
-        a.addEventListener('click', () => close());
+      const i18n = I(); if (!i18n) return;
+      for (const l of i18n.LANGS) {
+        const a = document.createElement('button'); a.type = 'button'; a.setAttribute('role', 'menuitemradio');
+        a.setAttribute('aria-checked', String(l.id === i18n.lang())); a.lang = l.id; a.dir = l.dir;
+        a.innerHTML = '<span class="lc">' + l.id.toUpperCase() + '</span>';
+        a.append(document.createTextNode(l.native));
+        a.addEventListener('click', () => { close(true); if (l.id !== i18n.lang()) i18n.setLang(l.id); });
         list.append(a);
       }
     };
-    const open = () => { fill(); list.hidden = false; go.setAttribute('aria-expanded', 'true'); const f = list.querySelector('a'); if (f) f.focus(); };
+    const open = () => { fill(); list.hidden = false; go.setAttribute('aria-expanded', 'true'); const f = list.querySelector('[aria-checked="true"]') || list.querySelector('button'); if (f) f.focus(); };
     const close = (refocus) => { if (list.hidden) return; list.hidden = true; go.setAttribute('aria-expanded', 'false'); if (refocus) go.focus(); };
     go.addEventListener('click', e => { e.stopPropagation(); if (list.hidden) open(); else close(); });
     document.addEventListener('click', e => { if (!right.contains(e.target)) close(); });
@@ -97,18 +83,18 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
       if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
-        const items = [...list.querySelectorAll('a')], i = items.indexOf(document.activeElement);
+        const items = [...list.querySelectorAll('button')], i = items.indexOf(document.activeElement);
         const n = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
         items[n].focus();
       }
     });
     const paint = () => {
       left.setAttribute('aria-label', tr('nav.backLabel', 'Back'));
-      right.setAttribute('aria-label', tr('nav.rightLabel', 'Go to'));
       left.querySelector('.t').textContent = tr('nav.back', 'Back');
-      go.querySelector('.t').textContent = tr('nav.menu', 'Go to');
-      go.setAttribute('aria-label', tr('nav.menuLabel', 'Go to another page'));
-      if (withTheme) right.querySelector('.pnav-theme').setAttribute('aria-label', tr('nav.theme', 'Change theme'));
+      const i18n = I(), cur = i18n ? i18n.info(i18n.lang()) : { native: 'English' };
+      go.querySelector('.t').textContent = cur.native;
+      const ll = tr('sheet.lang', 'App language');
+      right.setAttribute('aria-label', ll); go.setAttribute('aria-label', ll + ': ' + cur.native);
       if (!list.hidden) fill();
     };
     paint();
@@ -141,7 +127,6 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
       try { fromHere = document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { /* no referrer */ }
       if (fromHere && history.length > 1) history.back(); else location.href = './';
     });
-    if (withTheme) document.getElementById('pnavTheme').addEventListener('click', () => { if (window.PAPT_THEME) window.PAPT_THEME.open(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();

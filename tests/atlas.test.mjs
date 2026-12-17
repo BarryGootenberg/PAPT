@@ -145,7 +145,7 @@ ok(res.status === 404 && res.headers.get('access-control-allow-origin') === 'htt
 const page = read('atlas.html'), js = read('atlas.js'), sw = read('sw.js'), home = read('index.html'), enc = read('encyclopedia.html'), nav = read('nav.js');
 ok(['atlas/world.js', 'atlas-data.js', 'voice.js', 'atlas.js', 'nav.js', 'theme.js'].every(f => page.includes('src="' + f + '"')), 'atlas.html loads its scripts');
 ok(['atlas.html', 'atlas.js', 'atlas-data.js', 'atlas/world.js'].every(f => sw.includes("'" + f + "'")), 'the Atlas works offline (sw.js)');
-ok(home.includes('href="atlas.html"') && nav.includes("'atlas.html'"), 'Home and the Go to menu link to the Atlas');
+ok(home.includes('href="atlas.html"'), 'Home links to the Atlas (the Go to menu became the language button, Dec 17 2026)');
 ok(!nav.includes('pnav-bar') && nav.includes('pnavBack') && nav.includes('pnav-home'), 'no bottom bar: floating Back and Home buttons only');
 ok(!/youtube/i.test(page + js), 'no YouTube anywhere in the Atlas');
 ok(!/\bXP\b/.test(page + js), 'no XP in the Atlas');
