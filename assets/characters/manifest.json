@@ -1,0 +1,971 @@
+{
+ "note": "Made by scripts/extract_characters.py from art/b-*.webp and art/c-*.webp. Do not edit by hand; fix faces in scripts/character-faces.json.",
+ "characters": [
+  {
+   "id": "b-art",
+   "kind": "boss",
+   "name": "Paint Titan",
+   "subject": "art",
+   "level": null,
+   "style": "Paints the arena in your defeat.",
+   "src": "assets/characters/b-art.webp",
+   "w": 349,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.407,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "b-civics",
+   "kind": "boss",
+   "name": "Judge Titan",
+   "subject": "civics",
+   "level": null,
+   "style": "Rules the court of the Constitution.",
+   "src": "assets/characters/b-civics.webp",
+   "w": 353,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.594,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "b-cs",
+   "kind": "boss",
+   "name": "Code Inventor",
+   "subject": "cs",
+   "level": null,
+   "style": "Hacks the arena with endless code.",
+   "src": "assets/characters/b-cs.webp",
+   "w": 345,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.505,
+    0.274
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "b-ela",
+   "kind": "boss",
+   "name": "Ink Sorceress",
+   "subject": "ela",
+   "level": null,
+   "style": "Writes your defeat in permanent ink.",
+   "src": "assets/characters/b-ela.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.558,
+    0.23
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "b-hebrew",
+   "kind": "boss",
+   "name": "Desert Guardian",
+   "subject": "hebrew",
+   "level": null,
+   "style": "Ancient keeper of the desert letters.",
+   "src": "assets/characters/b-hebrew.webp",
+   "w": 357,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.38,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "b-law",
+   "kind": "boss",
+   "name": "Scale Warlord",
+   "subject": "law",
+   "level": null,
+   "style": "Weighs every answer on his iron scales.",
+   "src": "assets/characters/b-law.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.506,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "b-math",
+   "kind": "boss",
+   "name": "Equation Queen",
+   "subject": "math",
+   "level": null,
+   "style": "Every problem bends to her rule. Solve or kneel.",
+   "src": "assets/characters/b-math.webp",
+   "w": 355,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.494,
+    0.229
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "b-money",
+   "kind": "boss",
+   "name": "Tycoon Dragon",
+   "subject": "money",
+   "level": null,
+   "style": "Hoards gold, and every right answer.",
+   "src": "assets/characters/b-money.webp",
+   "w": 346,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.538,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "b-overlord",
+   "kind": "boss",
+   "name": "Overlord",
+   "subject": null,
+   "level": null,
+   "style": "The Grand Boss. Masters every subject.",
+   "src": "assets/characters/b-overlord.webp",
+   "w": 353,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.506,
+    0.293
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "b-pe",
+   "kind": "boss",
+   "name": "Coach Titan",
+   "subject": "pe",
+   "level": null,
+   "style": "Drills you until the whistle blows.",
+   "src": "assets/characters/b-pe.webp",
+   "w": 380,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "left"
+   ],
+   "fullBody": true,
+   "face": [
+    0.582,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "b-science",
+   "kind": "boss",
+   "name": "Professor Volt",
+   "subject": "science",
+   "level": null,
+   "style": "Mad scientist. Turns every fact into a lab explosion.",
+   "src": "assets/characters/b-science.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.5,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "b-spanish",
+   "kind": "boss",
+   "name": "El Campeón",
+   "subject": "spanish",
+   "level": null,
+   "style": "Undefeated champion of the Spanish ring.",
+   "src": "assets/characters/b-spanish.webp",
+   "w": 349,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.499,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "c-ace",
+   "kind": "fighter",
+   "name": "Ace Valerian",
+   "subject": null,
+   "level": "medium",
+   "style": "Gunslinger. Rapid twin-pistol fire and impossible trick shots.",
+   "src": "assets/characters/c-ace.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.529,
+    0.307
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-amethyst",
+   "kind": "fighter",
+   "name": "Amethyst Veyra",
+   "subject": null,
+   "level": "hard",
+   "style": "Arcane mage. Orb bolts and barrier spells from her staff.",
+   "src": "assets/characters/c-amethyst.webp",
+   "w": 353,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.428,
+    0.276
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-aria",
+   "kind": "fighter",
+   "name": "Aria Brushwood",
+   "subject": null,
+   "level": "medium",
+   "style": "Bard-artist. Paint-splash spells and battle songs that power up allies.",
+   "src": "assets/characters/c-aria.webp",
+   "w": 345,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.61,
+    0.32
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-blaze",
+   "kind": "fighter",
+   "name": "Blaze Cogsworth",
+   "subject": null,
+   "level": "medium",
+   "style": "Steam-powered fighter. Piston punches and crushing grapples.",
+   "src": "assets/characters/c-blaze.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.456,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "c-celestine",
+   "kind": "fighter",
+   "name": "Dame Celestine Fleur",
+   "subject": null,
+   "level": "hard",
+   "style": "Shield-wall knight. Unbreakable defense and righteous counterstrikes.",
+   "src": "assets/characters/c-celestine.webp",
+   "w": 352,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.481,
+    0.264
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-crimson",
+   "kind": "fighter",
+   "name": "Admiral Crimson Vale",
+   "subject": null,
+   "level": "hard",
+   "style": "Fleet commander. Rapier mastery and naval battle tactics.",
+   "src": "assets/characters/c-crimson.webp",
+   "w": 348,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.463,
+    0.303
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-dash",
+   "kind": "fighter",
+   "name": "Dash Kimura",
+   "subject": null,
+   "level": "easy",
+   "style": "Speedster. Blitz strikes too fast to block.",
+   "src": "assets/characters/c-dash.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom"
+   ],
+   "fullBody": false,
+   "face": [
+    0.431,
+    0.313
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-ivy",
+   "kind": "fighter",
+   "name": "Dr. Ivy Gearlock",
+   "subject": null,
+   "level": "medium",
+   "style": "Battle chemist. Explosive potions and alchemy smoke bombs.",
+   "src": "assets/characters/c-ivy.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "top",
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.498,
+    0.399
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-jasper",
+   "kind": "fighter",
+   "name": "Jasper Grin",
+   "subject": null,
+   "level": "medium",
+   "style": "Showman trickster. Skull-cane strikes and sleight-of-hand misdirection.",
+   "src": "assets/characters/c-jasper.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "top",
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.517,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "c-juniper",
+   "kind": "fighter",
+   "name": "Juniper Fairwind",
+   "subject": null,
+   "level": "easy",
+   "style": "Treasure hunter. Map-smart tactics, wind gusts and booby traps.",
+   "src": "assets/characters/c-juniper.webp",
+   "w": 348,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.523,
+    0.289
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-kai",
+   "kind": "fighter",
+   "name": "Kai Steelwind",
+   "subject": null,
+   "level": "medium",
+   "style": "Dual-dagger duelist. Fast slashing flurries and counter-parries.",
+   "src": "assets/characters/c-kai.webp",
+   "w": 346,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.506,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "c-kiko",
+   "kind": "fighter",
+   "name": "Kiko Starling",
+   "subject": null,
+   "level": "easy",
+   "style": "Island scrapper. Fast kicks and endless energy.",
+   "src": "assets/characters/c-kiko.webp",
+   "w": 350,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left"
+   ],
+   "fullBody": false,
+   "face": [
+    0.524,
+    0.222
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-nix",
+   "kind": "fighter",
+   "name": "Nix Sprocket",
+   "subject": null,
+   "level": "easy",
+   "style": "Field tinkerer. Gadgets, traps, and fixes anything mid-fight.",
+   "src": "assets/characters/c-nix.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.474,
+    0.344
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-noctis",
+   "kind": "fighter",
+   "name": "Lady Noctis Kuroha",
+   "subject": null,
+   "level": "hard",
+   "style": "Shadow noble. A cold strategist who controls the fight from afar.",
+   "src": "assets/characters/c-noctis.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "top",
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.508,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "c-nova",
+   "kind": "fighter",
+   "name": "Nova Twinkle",
+   "subject": null,
+   "level": "easy",
+   "style": "Pop-star acrobat. Star-burst blasts and dazzling aerial combos.",
+   "src": "assets/characters/c-nova.webp",
+   "w": 353,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "right"
+   ],
+   "fullBody": true,
+   "face": [
+    0.528,
+    0.201
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-pip",
+   "kind": "fighter",
+   "name": "Pip Wilder",
+   "subject": null,
+   "level": "easy",
+   "style": "Ruin runner. Agile, full of traps, spots openings no one else sees.",
+   "src": "assets/characters/c-pip.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "top",
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.546,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "c-rena",
+   "kind": "fighter",
+   "name": "Rena Thunderclap",
+   "subject": null,
+   "level": "medium",
+   "style": "Thunder brawler. Lightning gauntlet punches that shake the ground.",
+   "src": "assets/characters/c-rena.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.46,
+    0.371
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-rio",
+   "kind": "fighter",
+   "name": "Captain Rio Marlowe",
+   "subject": null,
+   "level": "medium",
+   "style": "Navigator tactician. Reads the battlefield and always finds the weak point.",
+   "src": "assets/characters/c-rio.webp",
+   "w": 347,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.491,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "c-rivet",
+   "kind": "fighter",
+   "name": "Rivet Bluebell",
+   "subject": null,
+   "level": "easy",
+   "style": "Mech-fist kid. Rocket-powered punches with huge knockback.",
+   "src": "assets/characters/c-rivet.webp",
+   "w": 348,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.568,
+    0.284
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-rook",
+   "kind": "fighter",
+   "name": "Rook Tidewell",
+   "subject": null,
+   "level": "easy",
+   "style": "Pirate street fighter. Relentless fists and a never-quit grin.",
+   "src": "assets/characters/c-rook.webp",
+   "w": 346,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.507,
+    0.24
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-scarlet",
+   "kind": "fighter",
+   "name": "Scarlet Ironheart",
+   "subject": null,
+   "level": "hard",
+   "style": "Greatsword vanguard. Heavy cleaving blows that break through guards.",
+   "src": "assets/characters/c-scarlet.webp",
+   "w": 348,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.507,
+    0.281
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-seraph",
+   "kind": "fighter",
+   "name": "Seraph Aldric",
+   "subject": null,
+   "level": "hard",
+   "style": "Holy knight commander. Radiant sword strikes and an iron defense.",
+   "src": "assets/characters/c-seraph.webp",
+   "w": 352,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.432,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "c-shade",
+   "kind": "fighter",
+   "name": "Shade Kurogane",
+   "subject": null,
+   "level": "hard",
+   "style": "Dark-storm bruiser. Spiked gauntlets crackle with purple lightning.",
+   "src": "assets/characters/c-shade.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.445,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "c-sunny",
+   "kind": "fighter",
+   "name": "Sunny Marigold",
+   "subject": null,
+   "level": "easy",
+   "style": "Swashbuckling deckhand. Acrobatic kicks and rope-swing ambushes.",
+   "src": "assets/characters/c-sunny.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.522,
+    0.309
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-sylas",
+   "kind": "fighter",
+   "name": "Sylas Verdant",
+   "subject": null,
+   "level": "medium",
+   "style": "Crystal paladin. An emerald staff that heals and throws up light shields.",
+   "src": "assets/characters/c-sylas.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.467,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "c-theo",
+   "kind": "fighter",
+   "name": "Theo Quark",
+   "subject": null,
+   "level": "easy",
+   "style": "Gadget genius. Plasma-core blasts and deployable force fields.",
+   "src": "assets/characters/c-theo.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "top",
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.558,
+    0.352
+   ],
+   "faceGuess": false
+  },
+  {
+   "id": "c-valen",
+   "kind": "fighter",
+   "name": "Count Valen Rosethorn",
+   "subject": null,
+   "level": "hard",
+   "style": "Thorn duelist. Rose-vine whips and disarming charm.",
+   "src": "assets/characters/c-valen.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "top",
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.48,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "c-vesper",
+   "kind": "fighter",
+   "name": "Lord Vesper Nyx",
+   "subject": null,
+   "level": "hard",
+   "style": "Shadow-mist sorcerer. Curses, illusions and swirling violet smoke.",
+   "src": "assets/characters/c-vesper.webp",
+   "w": 347,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.532,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "c-volt",
+   "kind": "fighter",
+   "name": "Volt Raijin",
+   "subject": null,
+   "level": "hard",
+   "style": "Lightning brawler. Chain-shock combos with voltage-charged fists.",
+   "src": "assets/characters/c-volt.webp",
+   "w": 344,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "top",
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.482,
+    0.26
+   ],
+   "faceGuess": true
+  },
+  {
+   "id": "c-zahra",
+   "kind": "fighter",
+   "name": "Zahra Moonveil",
+   "subject": null,
+   "level": "medium",
+   "style": "Desert oracle. Sand storms and foresight that sees attacks coming.",
+   "src": "assets/characters/c-zahra.webp",
+   "w": 346,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [
+    "bottom",
+    "left",
+    "right"
+   ],
+   "fullBody": false,
+   "face": [
+    0.51,
+    0.26
+   ],
+   "faceGuess": true
+  }
+ ]
+}

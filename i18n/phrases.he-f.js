@@ -115,4 +115,16 @@
  "drag": "גררי",
  "Done for today": "סיימת להיום",
  "Time's up for today: finish this step.": "הזמן של היום נגמר: תסיימי את השלב הזה.",
+ // Orbital Drop (Dec 2026)
+ "15 km: hoodie on. You are in the troposphere now, where clouds and weather live.": "15 ק״מ: לובשים קפוצ׳ון. את בטרופוספירה, איפה שיש עננים ומזג אוויר.",
+ "Choose your pilot": "בחרי טייס",
+ "Launch again to land somewhere new.": "שגרי שוב כדי לנחות במקום חדש.",
+ "Most of Earth is ocean, so this happens a lot. Jump again to land on a country.": "רוב כדור הארץ הוא אוקיינוס, אז זה קורה הרבה. קפצי שוב כדי לנחות במדינה.",
+ "Open it in the World Atlas to learn about it.": "פתחי אותה באטלס העולם כדי ללמוד עליה.",
+ "Pick where to land": "בחרי איפה לנחות",
+ "Pick your game": "בחרי משחק",
+ "Steer with the arrow keys, or drag your finger.": "נווטי עם החיצים, או גררי עם האצבע.",
+ "Tap a country to aim for it, or jump anywhere.": "געי במדינה כדי לכוון אליה, או קפצי לאן שבא לך.",
+ "Target: {place}. Steer toward the yellow marker on the way down.": "יעד: {place}. נווטי לסימון הצהוב בדרך למטה.",
+ "Your pilot flies the rocket and makes the jump. Fighters you have not unlocked yet stay locked here too.": "הטייס שלך מטיס את הטיל וקופץ. לוחמים שעוד לא פתחת נשארים נעולים גם כאן.",
 };
