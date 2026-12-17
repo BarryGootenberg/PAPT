@@ -60,3 +60,12 @@ ok(h.includes('height:calc(100dvh - var(--bt,64px) - 6px)') && h.includes('body.
 ok(h.includes('body.orbit-mode #s-battle > .orbit{grid-column:1;grid-row:1 / span 2'), 'on wide screens the rocket stage sits beside the question');
 ok(/function fitOrbit\(\)[\s\S]*document\.documentElement\.scrollHeight > innerHeight \+ 1[\s\S]*od-fit-/.test(h) && h.includes("b.classList.remove('od-fit-1', 'od-fit-2', 'od-fit-3');\n  if (!ORBIT()) return;"), 'fitOrbit shrinks only Orbital Drop, and only while the page would scroll');
 ok(h.includes('const PILOT_MIN = 46;') && /function fitPilots\(\)/.test(h), 'the 42-pilot grid is sized to the room left, never below a tappable size');
+
+// Battle-royale style drop: small full-body figure, camera behind and tilting toward the horizon, nearest country after a splashdown.
+{
+  const d2 = read('orbit-drop.js');
+  ok(d2.includes("const asPilot = () => !!(opts.pilot && opts.pilot.fullBody);") && d2.includes("else w.src = SUITS[i];"), 'only full-body pilots skydive as themselves; others jump in the full-body flight outfits');
+  ok(/map\.jumpTo\(\{ center, zoom, pitch, bearing: heading, padding/.test(d2) && d2.includes('const pitchAt = km =>'), 'the camera tilts toward the horizon and turns with the heading');
+  ok(d2.includes("if (!props) { const n = nearest(center, await shapes);") && d2.includes("tx('Splashdown near {place}!'"), 'a water landing names the nearest country');
+  ok(!h.includes('id="suitsOn"'), 'no flight-suit checkbox: the outfits are the default skydiver');
+}

@@ -1302,6 +1302,10 @@
  "Shows": "סדרות",
  "Hobbies": "תחביבים",
  // Orbital Drop (Dec 2026)
+ "Left and right to turn, up to dive faster. Or drag your finger.": "ימינה ושמאלה כדי לפנות, למעלה כדי לצלול מהר יותר. או גרור עם האצבע.",
+ "Splashdown near {place}!": "נחיתה במים ליד {place}!",
+ "You came down in the water just off the coast. Want to find out what it is like there?": "נחתת במים ממש ליד החוף. רוצה לגלות איך זה שם?",
+ "You came down in the water about {km} km off the coast. Want to find out what it is like there?": "נחתת במים בערך {km} ק״מ מהחוף. רוצה לגלות איך זה שם?",
  "Reached space": "הגעת לחלל",
  "100 km, the Kármán line: you just reached space!": "100 ק״מ, קו קרמן: הגעת לחלל!",
  "15 km: hoodie on. You are in the troposphere now, where clouds and weather live.": "15 ק״מ: לובשים קפוצ׳ון. אתה בטרופוספירה, איפה שיש עננים ומזג אוויר.",

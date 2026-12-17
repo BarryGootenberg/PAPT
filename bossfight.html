@@ -199,7 +199,6 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
   <div class="step" data-step="pilot" hidden>
     <h2 id="h-pilot" data-tx>Choose your pilot</h2>
     <p class="note" data-tx>Your pilot flies the rocket and makes the jump. Fighters you have not unlocked yet stay locked here too.</p>
-    <label class="srow"><input type="checkbox" id="suitsOn"> <span data-tx>Jump in the flight suits (they come off layer by layer on the way down)</span></label>
     <p class="rival-pick" id="pilotPick" aria-live="polite"></p>
     <div class="pilots" id="pilots" role="radiogroup" aria-labelledby="h-pilot"></div>
   </div>
@@ -2690,9 +2689,8 @@ function enterFinal() {
 }
 
 // ---------------------------------------------------------------- Orbital Drop: pilots (from assets/characters) and the rocket ascent
-const PILOT_KEY = 'papt-orbit-pilot-v1', SUITS_KEY = 'papt-orbit-suits-v1';
+const PILOT_KEY = 'papt-orbit-pilot-v1';
 let PILOTS = [], pilotKey = (() => { try { return localStorage.getItem(PILOT_KEY) || ''; } catch (e) { return ''; } })();
-let suitsOn = (() => { try { return localStorage.getItem(SUITS_KEY) === '1'; } catch (e) { return false; } })();
 const pilotOpen = p => p.kind === 'boss' || rosterNow().unlocked.includes(p.id.slice(2));   // fighters follow the XP unlocks
 function pilotNow() {
   const want = PILOTS.find(p => p.id === pilotKey && pilotOpen(p));
@@ -2715,7 +2713,6 @@ function paintPilots() {
     b.addEventListener('click', () => { pilotKey = p.id; try { localStorage.setItem(PILOT_KEY, p.id); } catch (e) { /* this visit only */ } paintPilots(); paintPort(); });
     box.append(b);
   }
-  $('suitsOn').checked = suitsOn;
   const pk = $('pilotPick'); pk.textContent = '';
   if (cur) { const bb = document.createElement('b'); bb.textContent = cur.name; pk.append(bb, document.createTextNode(cur.style ? ' · ' + tx(cur.style) : '')); }
   fitSoon();
@@ -2754,7 +2751,6 @@ function fitOrbit() {
 addEventListener('resize', fitSoon);
 new MutationObserver(list => { if (list.some(m => !(m.target.closest && m.target.closest('#orbitStage')) && !(m.target.parentElement && m.target.parentElement.closest('#orbitStage')))) fitSoon(); })
   .observe(document.querySelector('main.wrap'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
-$('suitsOn').addEventListener('change', e => { suitsOn = e.target.checked; try { localStorage.setItem(SUITS_KEY, suitsOn ? '1' : '0'); } catch (x) { /* this visit only */ } });
 // The pilot's face in the rocket's round window: the picture is scaled up and moved so the face sits in the middle.
 function paintPort() {
   const p = pilotNow(), img = $('oPilot');
@@ -2887,10 +2883,10 @@ function orbitSound(kind) {
 // After a won ascent: the skydive (orbit-drop.js), then a landing tile on the results screen.
 function startDrop() {
   if (!window.PAPT_DROP) return;
-  window.PAPT_DROP.start({ pilot: pilotNow(), suits: suitsOn, whoosh: () => orbitSound('whoosh') }).then(land => {
+  window.PAPT_DROP.start({ pilot: pilotNow(), whoosh: () => orbitSound('whoosh') }).then(land => {
     if (!land) return;
-    if (land.ocean) { tile('', '🌊', tx('Splashdown in the ocean!'), tx('Launch again to land somewhere new.')); return; }
-    const body = tile('raidkill', '🪂', tx('You landed in {place}!', { place: land.name }), tx('Open it in the World Atlas to learn about it.'));
+    if (land.ocean && !land.q) { tile('', '🌊', tx('Splashdown in the ocean!'), tx('Launch again to land somewhere new.')); return; }
+    const body = tile('raidkill', land.ocean ? '🌊' : '🪂', land.ocean ? tx('Splashdown near {place}!', { place: land.name }) : tx('You landed in {place}!', { place: land.name }), tx('Open it in the World Atlas to learn about it.'));
     const a = document.createElement('a'); a.href = 'atlas.html?country=' + encodeURIComponent(land.q); a.textContent = tx('🌍 Explore {place}', { place: land.name });
     a.style.display = 'block'; a.style.marginTop = '4px'; body.append(a);
   });

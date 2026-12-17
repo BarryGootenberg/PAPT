@@ -1298,6 +1298,10 @@
  "Shows": "Series",
  "Hobbies": "Pasatiempos",
  // Orbital Drop (Dec 2026)
+ "Left and right to turn, up to dive faster. Or drag your finger.": "Izquierda y derecha para girar, arriba para caer más rápido. O arrastra el dedo.",
+ "Splashdown near {place}!": "¡Amerizaje cerca de {place}!",
+ "You came down in the water just off the coast. Want to find out what it is like there?": "Caíste al agua justo frente a la costa. ¿Quieres descubrir cómo es ese lugar?",
+ "You came down in the water about {km} km off the coast. Want to find out what it is like there?": "Caíste al agua a unos {km} km de la costa. ¿Quieres descubrir cómo es ese lugar?",
  "Reached space": "Llegaste al espacio",
  "100 km, the Kármán line: you just reached space!": "100 km, la línea de Kármán: ¡acabas de llegar al espacio!",
  "15 km: hoodie on. You are in the troposphere now, where clouds and weather live.": "15 km: ponte la sudadera. Ya estás en la troposfera, donde viven las nubes y el clima.",
