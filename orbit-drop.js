@@ -258,7 +258,7 @@
       const name = nameOf(f.properties);
       lastLanding = { q: f.properties.q, name, bullseye: !!targetQ && targetQ === f.properties.q };
       $('odLandTitle').textContent = tx('You landed in {place}!', { place: name });
-      $('odLandNote').textContent = lastLanding.bullseye ? tx('Bullseye! Right where you aimed.') : targetQ ? tx('Not quite where you aimed, but a great place to explore.') : tx('Want to find out what it is like here?');
+      $('odLandNote').textContent = tx('Want to find out what it is like here?');   // wherever they land is the destination: no "you missed" 
       const a = $('odExplore'); a.hidden = false; a.href = 'atlas.html?country=' + encodeURIComponent(f.properties.q); a.textContent = tx('🌍 Explore {place}', { place: name });
     } else {
       lastLanding = { ocean: true };
