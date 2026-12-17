@@ -1,0 +1,104 @@
+{
+  "id": "fixer.jump-start",
+  "branch": "fixer",
+  "tier": 4,
+  "title": "Jump-Start a Car",
+  "tagline": "Follow your owner's manual and hook clamps in exact order",
+  "hazards": [
+    "car",
+    "electric"
+  ],
+  "together": true,
+  "safety": [
+    "Always follow your car's owner's manual with an adult.",
+    "Never let red and black clamps touch each other."
+  ],
+  "requires": [
+    "fixer.check-oil"
+  ],
+  "hideout_item": {
+    "id": "jumper-bag",
+    "name": "Jumper cable bag"
+  },
+  "card": {
+    "name": "Battery Backup",
+    "flavor": "Red first, bare metal last."
+  },
+  "irl_quest": {
+    "title": "Check your manual",
+    "do": "With a parent, find the jump-starting diagram in your car's owner's manual and note the ground point."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "cables-order",
+      "star": 1,
+      "title": "Cables in Exact Order",
+      "band": "9-12",
+      "scene": "jumper-cables.svg",
+      "steps": [
+        {
+          "state": [
+            "unconnected"
+          ],
+          "show": "First rule before touching any cable: follow your car's owner's manual.",
+          "say": "Some newer cars and hybrids have special jump posts under the hood instead of the battery itself.",
+          "interact": {
+            "type": "pick",
+            "prompt": "What should you always check before jump-starting?",
+            "options": [
+              "Your car's owner's manual with an adult",
+              "A random video comment",
+              "Whether both cars are in Drive"
+            ],
+            "answer": "Your car's owner's manual with an adult",
+            "why": "Exact battery locations and approved ground points vary by make and model."
+          }
+        },
+        {
+          "state": [
+            "cables-set"
+          ],
+          "show": "Put the four clamp connections in safe order.",
+          "say": "Start with red on the dead battery, then red on good, black on good, and finish on bare unpainted metal.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the 4 clamp steps",
+            "items": [
+              "Black (-) to unpainted metal on dead car",
+              "Red (+) to dead battery",
+              "Black (-) to good battery",
+              "Red (+) to good battery"
+            ],
+            "answer": [
+              "Red (+) to dead battery",
+              "Red (+) to good battery",
+              "Black (-) to good battery",
+              "Black (-) to unpainted metal on dead car"
+            ]
+          }
+        },
+        {
+          "state": [
+            "cables-set"
+          ],
+          "show": "Why does the last black clamp go onto bare metal away from the dead battery?",
+          "say": "Connecting away from the battery keeps any tiny spark away from battery gases.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-ground",
+            "prompt": "Tap the bare metal ground point"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "standard 4-step jumper cable order and owner's manual safety reminder"
+    }
+  ]
+}

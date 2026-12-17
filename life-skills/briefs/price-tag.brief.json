@@ -1,0 +1,26 @@
+{
+  "scene": "price-tag.svg",
+  "object": "Two grocery store shelf tags side by side: Brand A (12 oz box, $3.60, Unit Price $0.30/oz) and Brand B (20 oz box, $4.00, Unit Price $0.20/oz)",
+  "view": "front-view, centered, simple bold line art",
+  "states": [
+    {
+      "name": "compare",
+      "what": "Two crisp yellow-and-white store shelf tags showing total price in big print and unit price in a smaller highlighted corner box"
+    },
+    {
+      "name": "winner",
+      "what": "Brand B tag glowing green highlighting '$0.20 / oz' as the better unit price"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-unit-a",
+      "what": "Over the '$0.30 / oz' corner box on Brand A's shelf tag"
+    },
+    {
+      "id": "hot-unit-b",
+      "what": "Over the '$0.20 / oz' corner box on Brand B's shelf tag"
+    }
+  ],
+  "guides": []
+}

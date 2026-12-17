@@ -1,0 +1,102 @@
+{
+  "id": "fixer.sew-button",
+  "branch": "fixer",
+  "tier": 2,
+  "title": "Sew a Button",
+  "tagline": "Save your favorite shirt in five minutes flat",
+  "hazards": [
+    "blade"
+  ],
+  "together": false,
+  "safety": [
+    "Keep sewing needles in a pincushion—never loose on a bed or couch."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "sewing-kit",
+    "name": "Pocket sewing kit"
+  },
+  "card": {
+    "name": "Stitch Saver",
+    "flavor": "Two holes up, diagonal down."
+  },
+  "irl_quest": {
+    "title": "Match a thread",
+    "do": "Find a spare button and match its thread color inside your home sewing kit."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "four-hole",
+      "star": 1,
+      "title": "Four-Hole Button",
+      "band": "6-8",
+      "scene": "button-sew.svg",
+      "steps": [
+        {
+          "state": [
+            "placed"
+          ],
+          "show": "Push the knotted needle up from the back through one hole.",
+          "say": "Hiding the knot on the underside keeps the front of your shirt looking clean and pro.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-hole-1",
+            "prompt": "Tap the top-left hole to come up",
+            "done": [
+              "first-stitch"
+            ]
+          }
+        },
+        {
+          "state": [
+            "first-stitch"
+          ],
+          "show": "Stitch diagonally down through the opposite hole.",
+          "say": "Make an X pattern across all four holes three to four times so the button holds tight.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-stitch-diag",
+            "dir": "right",
+            "min": 50,
+            "prompt": "Drag diagonally to make the X stitch",
+            "done": [
+              "x-stitched"
+            ]
+          }
+        },
+        {
+          "state": [
+            "knotted-back"
+          ],
+          "show": "Order the complete button repair.",
+          "say": "Always finish by wrapping the thread twice around the base under the button before knotting off on the back.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the sewing steps",
+            "items": [
+              "Knot off on the back",
+              "Thread needle & knot end",
+              "Come up from back of fabric",
+              "Stitch X pattern 3–4 times"
+            ],
+            "answer": [
+              "Thread needle & knot end",
+              "Come up from back of fabric",
+              "Stitch X pattern 3–4 times",
+              "Knot off on the back"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "four-hole button sewing sequence"
+    }
+  ]
+}

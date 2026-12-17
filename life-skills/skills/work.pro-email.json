@@ -1,0 +1,101 @@
+{
+  "id": "work.pro-email",
+  "branch": "work",
+  "tier": 3,
+  "title": "Write a Pro Email",
+  "tagline": "Tone, clarity, and proofreading before hitting send",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Draft emails stay on your device—nothing is sent."
+  ],
+  "requires": [
+    "work.email-teacher"
+  ],
+  "hideout_item": {
+    "id": "sent-stamp",
+    "name": "Proofread stamp"
+  },
+  "card": {
+    "name": "Sharp Writer",
+    "flavor": "Clear ask, zero typos, warm close."
+  },
+  "irl_quest": {
+    "title": "Read it out loud",
+    "do": "Before sending your next important email or message, read it out loud once to catch typos or weird tone."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "follow-up-email",
+      "star": 1,
+      "title": "Follow-Up & Thank-You Email",
+      "band": "9-12",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Which subject line gets opened first by a hiring manager?",
+          "say": "Skip vague subjects like 'Hey' or 'Job.' Put your name and the exact role right up front.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best subject line after a job interview:",
+            "options": [
+              "Thank you – Jordan Rivera (Cashier Interview)",
+              "hey",
+              "did i get it??"
+            ],
+            "answer": "Thank you – Jordan Rivera (Cashier Interview)",
+            "why": "A clear subject line reminds the reader who you are and why you're writing immediately."
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "Draft a short post-interview thank-you email (stays local).",
+          "say": "Keep it to 3–4 crisp sentences: thank them, mention one thing you liked, and close politely.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "pro-email-draft",
+            "prompt": "Practice thank-you email (saved only on this device)",
+            "fields": [
+              {
+                "id": "subject",
+                "label": "Subject line",
+                "placeholder": "Thank you – [Your Name] (Crew Member Interview)"
+              },
+              {
+                "id": "greeting",
+                "label": "Greeting",
+                "placeholder": "Dear Mr. Brooks,"
+              },
+              {
+                "id": "body",
+                "label": "Body (2–3 sentences)",
+                "placeholder": "Thank you for taking time to meet with me today. I enjoyed learning about the team and am excited about the role.",
+                "multi": true
+              },
+              {
+                "id": "signoff",
+                "label": "Professional sign-off",
+                "placeholder": "Best regards, [Your Name] | (555) 555-0199"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "DOL ODEP - Skills to Pay the Bills (Communication)",
+      "url": "https://www.dol.gov/agencies/odep/program-areas/individuals/youth/transition/soft-skills",
+      "license": "Public domain (US government)",
+      "used_for": "professional email formatting, tone, and follow-up etiquette"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "safety.water-safety",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Pool and Beach Smart",
+  "tagline": "Swim with a buddy and know how to beat a rip current",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Never swim alone—always have an adult actively watching."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "life-ring",
+    "name": "Rescue float ring"
+  },
+  "card": {
+    "name": "Wave Smart",
+    "flavor": "Flip, float, swim sideways."
+  },
+  "irl_quest": {
+    "title": "Beach flag check",
+    "do": "Look up Florida beach warning flag colors (green, yellow, red, purple) with a parent before your next beach trip."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "pool-buddy",
+      "star": 1,
+      "title": "Buddy + Adult Watching",
+      "band": "3-5",
+      "scene": "pool.svg",
+      "steps": [
+        {
+          "state": [
+            "pool-view"
+          ],
+          "show": "Tap the #1 rule before jumping into any pool.",
+          "say": "Always have both a swim buddy and a designated adult actively watching—not buried in their phone.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-buddy",
+            "prompt": "Tap the buddies & watching adult"
+          }
+        },
+        {
+          "state": [
+            "pool-view"
+          ],
+          "show": "If someone is struggling in deep water, what do YOU do?",
+          "say": "Don't jump in after them—they could pull you down. Reach or throw something that floats and yell for an adult.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best rescue move for a kid seeing someone struggle in a pool?",
+            "options": [
+              "Reach or throw a float and yell for an adult",
+              "Jump right in after them",
+              "Walk away quietly"
+            ],
+            "answer": "Reach or throw a float and yell for an adult",
+            "why": "Reach or throw, don't go—keep yourself safe while getting adult help fast."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rip-currents",
+      "star": 2,
+      "title": "Beat a Rip Current",
+      "band": "3-5",
+      "scene": "pool.svg",
+      "steps": [
+        {
+          "state": [
+            "rip-view"
+          ],
+          "show": "Caught in a rip current pulling you offshore? Which way do you swim?",
+          "say": "Never fight straight back toward the beach—you'll wear out fast. Swim sideways parallel to the shoreline.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-parallel",
+            "dir": "right",
+            "min": 50,
+            "prompt": "Swim sideways parallel to the beach",
+            "done": [
+              "escape-arrow"
+            ]
+          }
+        },
+        {
+          "state": [
+            "escape-arrow"
+          ],
+          "show": "What if you get tired while escaping a rip current?",
+          "say": "Float on your back, wave one arm, and call for help—rip currents pull outward, not underwater.",
+          "interact": {
+            "type": "pick",
+            "prompt": "If tired in a rip current, you should:",
+            "options": [
+              "Flip onto your back, float, and wave for help",
+              "Sprint straight against the current",
+              "Dive deep underwater"
+            ],
+            "answer": "Flip onto your back, float, and wave for help",
+            "why": "NWS recommends staying calm, floating, and swimming parallel to shore once ready."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NWS - Rip Current Safety",
+      "url": "https://www.weather.gov/safety/ripcurrent",
+      "license": "Public domain (US government)",
+      "used_for": "swim parallel to shore and flip/float rip current safety"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "safety.hurricane-kit",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Hurricane Ready",
+  "tagline": "Florida storm kit built before the watch drops",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Never wait until a hurricane warning to check water and flashlights."
+  ],
+  "requires": [
+    "safety.lightning"
+  ],
+  "hideout_item": {
+    "id": "go-bag",
+    "name": "Storm go-bag"
+  },
+  "card": {
+    "name": "Storm Ready",
+    "flavor": "Water, light, food, plan."
+  },
+  "irl_quest": {
+    "title": "Flashlight check",
+    "do": "With a parent, find your home's flashlights and test if the batteries work."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "build-a-kit",
+      "star": 1,
+      "title": "Build a Kit",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "How much drinking water per person per day does Ready.gov recommend?",
+          "say": "Count every person and pet in your house and pack at least three days' worth before storm season.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Water per person, per day in an emergency kit:",
+            "options": [
+              "1 gallon per day",
+              "1 small cup per day",
+              "10 gallons per day"
+            ],
+            "answer": "1 gallon per day",
+            "why": "One gallon per person per day covers both drinking and basic sanitation."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Which item belongs in a hurricane kit?",
+          "say": "Skip anything that needs an outlet or spoils without a fridge—pack flashlights, batteries, and ready-to-eat food.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best light source for a storm kit?",
+            "options": [
+              "Battery-powered flashlight with extra batteries",
+              "A plug-in desk lamp",
+              "Your TV screen"
+            ],
+            "answer": "Battery-powered flashlight with extra batteries",
+            "why": "Flashlights are safer than candles and work even when power is out for days."
+          }
+        }
+      ]
+    },
+    {
+      "id": "family-plan",
+      "star": 2,
+      "title": "Family Storm Plan",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Order the smart 48-hour family hurricane prep plan.",
+          "say": "Set your meeting spot and out-of-town contact early before cell towers get busy.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the storm prep steps",
+            "items": [
+              "Charge phones and backup batteries",
+              "Check local forecast & alerts",
+              "Review kit water, food, and meds with parents",
+              "Confirm family meeting spot & contact"
+            ],
+            "answer": [
+              "Check local forecast & alerts",
+              "Confirm family meeting spot & contact",
+              "Review kit water, food, and meds with parents",
+              "Charge phones and backup batteries"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Why pick a family contact who lives out of town?",
+          "say": "After a storm, local phone lines jam, but long-distance calls and texts often get through.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Why an out-of-town contact?",
+            "options": [
+              "Everyone can check in with one person outside the storm zone",
+              "They can drive over during the hurricane",
+              "It's only needed if you have no phone"
+            ],
+            "answer": "Everyone can check in with one person outside the storm zone",
+            "why": "Ready.gov suggests one out-of-town contact the whole family can reach."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ready.gov - Hurricanes & Build a Kit",
+      "url": "https://www.ready.gov/kit",
+      "license": "Public domain (US government)",
+      "used_for": "1 gallon per person per day water rule and basic kit items"
+    }
+  ]
+}

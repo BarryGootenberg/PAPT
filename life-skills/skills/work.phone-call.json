@@ -1,0 +1,175 @@
+{
+  "id": "work.phone-call",
+  "branch": "work",
+  "tier": 2,
+  "title": "Make a Phone Call",
+  "tagline": "No awkward pauses—sound clear and ready",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.introduce-yourself"
+  ],
+  "hideout_item": {
+    "id": "retro-phone",
+    "name": "Desk handset"
+  },
+  "card": {
+    "name": "Clear Caller",
+    "flavor": "Greet, ask clearly, thank them."
+  },
+  "irl_quest": {
+    "title": "Script first",
+    "do": "Write down the 3 facts you need before calling a store or ordering dinner with a parent nearby."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "order-pizza",
+      "star": 1,
+      "title": "Order a Pizza",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Practice ordering pickup cleanly on the phone.",
+          "say": "Have your order and pick-up name ready BEFORE you tap call.",
+          "interact": {
+            "type": "branch",
+            "prompt": "Order a cheese pizza for pickup",
+            "start": "p1",
+            "nodes": {
+              "p1": {
+                "text": "Thanks for calling Sunny Pizza! How can I help you?",
+                "choices": [
+                  {
+                    "label": "'Hi! I'd like to place a pickup order for one large cheese pizza.'",
+                    "next": "p2",
+                    "good": true,
+                    "why": "Starting with 'pickup' and the exact order makes it fast for the worker."
+                  },
+                  {
+                    "label": "'Um... pizza... please?'",
+                    "next": "p2",
+                    "good": false,
+                    "why": "Being clear about size, topping, and pickup vs delivery saves back-and-forth."
+                  }
+                ]
+              },
+              "p2": {
+                "text": "Got it! Ready in 15 minutes. Can I get a name for the order?",
+                "choices": [
+                  {
+                    "label": "Give my first name, say 'Thank you!', and wait for goodbye",
+                    "next": "done",
+                    "good": true,
+                    "why": "Ending with a clear thank-you is polite and confirms the order is set."
+                  },
+                  {
+                    "label": "Hang up immediately without saying bye",
+                    "next": "done",
+                    "good": false,
+                    "why": "Always confirm the pickup time and say thanks before hanging up."
+                  }
+                ]
+              },
+              "done": {
+                "text": "Smooth call! You sounded totally calm and prepared."
+              }
+            }
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Before you dial, what should you have ready?",
+          "say": "Knowing your order and pickup name ahead of time keeps the call short and calm.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Have this ready before calling:",
+            "options": [
+              "Your order and the name for pickup",
+              "Nothing, just figure it out",
+              "A long story about your day"
+            ],
+            "answer": "Your order and the name for pickup",
+            "why": "Prepared callers sound confident and finish fast."
+          }
+        }
+      ]
+    },
+    {
+      "id": "call-business-info",
+      "star": 2,
+      "title": "Call a Business for Info",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "You're calling a library to check Saturday hours.",
+          "say": "Keep your question short and have a pen ready to jot down the answer.",
+          "interact": {
+            "type": "branch",
+            "prompt": "Ask for business hours",
+            "start": "b1",
+            "nodes": {
+              "b1": {
+                "text": "Good afternoon, City Library. How may I direct your call?",
+                "choices": [
+                  {
+                    "label": "'Hi, I was wondering what time you close this Saturday?'",
+                    "next": "done",
+                    "good": true,
+                    "why": "Short, polite, and right to the point."
+                  },
+                  {
+                    "label": "'Hey, are you guys open or whatever?'",
+                    "next": "done",
+                    "good": false,
+                    "why": "Specific questions (like 'this Saturday') get you the exact answer faster."
+                  }
+                ]
+              },
+              "done": {
+                "text": "Pro move: repeat back the time ('Got it, 5 PM Saturday—thank you!') to be 100% sure."
+              }
+            }
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "They tell you the closing time. How do you make sure you got it?",
+          "say": "Saying it back catches mistakes before you hang up.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best way to confirm what they said:",
+            "options": [
+              "Repeat it back and say thank you",
+              "Hang up and hope you remember",
+              "Ask the same question three times"
+            ],
+            "answer": "Repeat it back and say thank you",
+            "why": "A quick repeat-back proves you heard it right."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "phone ordering and business inquiry etiquette"
+    }
+  ]
+}

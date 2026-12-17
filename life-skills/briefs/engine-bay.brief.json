@@ -1,0 +1,36 @@
+{
+  "scene": "engine-bay.svg",
+  "object": "Top-down view of a cool, parked car engine bay highlighting the yellow oil dipstick handle and translucent coolant reservoir tank",
+  "view": "top-down angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "bay-overview",
+      "what": "Car engine bay with yellow oil dipstick ring and translucent coolant tank clearly marked"
+    },
+    {
+      "name": "dipstick-out",
+      "what": "Close-up of the wiped metal dipstick tip showing MIN and MAX dots with oil sitting between them"
+    },
+    {
+      "name": "coolant-tank",
+      "what": "Closed translucent coolant overflow tank with MIN and MAX lines visible on the outside"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-dipstick",
+      "what": "Over the bright yellow pull ring of the oil dipstick"
+    },
+    {
+      "id": "hot-coolant",
+      "what": "Over the MIN/MAX lines on the closed coolant reservoir side"
+    }
+  ],
+  "guides": [
+    {
+      "id": "pull-dipstick",
+      "dir": "up",
+      "what": "Arrow pulling the oil dipstick straight up out of its tube"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "scene": "pool.svg",
+  "object": "Split scene showing a backyard swimming pool edge on the left and a Florida beach shoreline with a narrow rip current channel on the right",
+  "view": "top-down angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "pool-view",
+      "what": "Swimming pool with two buddies, an adult supervisor chair nearby, and a closed pool gate"
+    },
+    {
+      "name": "rip-view",
+      "what": "Ocean shoreline showing waves breaking on sandbars with a calm darker gap pulling straight out to sea"
+    },
+    {
+      "name": "escape-arrow",
+      "what": "Same rip current view with a bright swimmer path moving sideways parallel to the beach"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-buddy",
+      "what": "Over the pair of swimmers and watching adult at the pool"
+    },
+    {
+      "id": "hot-rip",
+      "what": "Over the calm darker channel pulling away from the beach"
+    }
+  ],
+  "guides": [
+    {
+      "id": "mv-parallel",
+      "dir": "right",
+      "what": "Horizontal arrow moving sideways parallel to the shoreline out of the current"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "work.college-trade-timeline",
+  "branch": "work",
+  "tier": 4,
+  "title": "Next-Step Roadmap",
+  "tagline": "College, trade school, or apprenticeship—map your timeline",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.first-day"
+  ],
+  "hideout_item": {
+    "id": "roadmap-scroll",
+    "name": "Senior year roadmap"
+  },
+  "card": {
+    "name": "Path Finder",
+    "flavor": "Multiple great roads lead forward."
+  },
+  "irl_quest": {
+    "title": "Explore one path",
+    "do": "Look up one career path—either a 4-year degree, community college, or skilled trade—and write down its training time."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "junior-senior-plan",
+      "star": 1,
+      "title": "Junior & Senior Year Timeline",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Order the major post-high-school planning milestones.",
+          "say": "Whether you pick college, trade school, or an apprenticeship, researching options in junior year keeps senior fall stress-free.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the 4 timeline steps",
+            "items": [
+              "Compare offers & finalize choice (Senior Spring)",
+              "Explore careers, colleges, and trades (Junior Year)",
+              "Submit applications & FAFSA/aid forms (Senior Fall)",
+              "Ask teachers/mentors for letters of rec (Late Junior / Early Senior)"
+            ],
+            "answer": [
+              "Explore careers, colleges, and trades (Junior Year)",
+              "Ask teachers/mentors for letters of rec (Late Junior / Early Senior)",
+              "Submit applications & FAFSA/aid forms (Senior Fall)",
+              "Compare offers & finalize choice (Senior Spring)"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Which statement about trade school and apprenticeships is TRUE?",
+          "say": "Skilled trades (like HVAC, electrical, plumbing, or aviation tech) often finish faster with lower debt and strong pay.",
+          "interact": {
+            "type": "pick",
+            "prompt": "What makes apprenticeships unique?",
+            "options": [
+              "You earn pay while learning hands-on skills on the job",
+              "You have to pay tuition for 8 years first",
+              "They never lead to real licenses"
+            ],
+            "answer": "You earn pay while learning hands-on skills on the job",
+            "why": "Apprenticeships combine paid on-the-job training with classroom instruction."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Federal Student Aid - Prepare for College & Career",
+      "url": "https://studentaid.gov",
+      "license": "Public domain (US government)",
+      "used_for": "junior/senior timeline and FAFSA milestones"
+    },
+    {
+      "title": "BLS - Occupational Outlook Handbook",
+      "url": "https://www.bls.gov/ooh/",
+      "license": "Public domain (US government)",
+      "used_for": "college vs trade vs apprenticeship pathways"
+    }
+  ]
+}

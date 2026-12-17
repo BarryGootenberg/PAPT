@@ -1,0 +1,97 @@
+{
+  "id": "work.first-day",
+  "branch": "work",
+  "tier": 3,
+  "title": "Survive Day One",
+  "tagline": "Show up early, listen twice, take notes",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.job-application"
+  ],
+  "hideout_item": {
+    "id": "lanyard",
+    "name": "Day-one lanyard"
+  },
+  "card": {
+    "name": "Quick Learner",
+    "flavor": "Early, curious, phone away."
+  },
+  "irl_quest": {
+    "title": "10-minute rule",
+    "do": "Try arriving 10 minutes early to your next club meeting, practice, or class and notice how much calmer it feels."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "day-one-habits",
+      "star": 1,
+      "title": "First-Day Playbook",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Your shift starts at 4:00 PM. When should you walk in the door?",
+          "say": "Showing up 10 minutes early gives you time to clock in, put your bag away, and be ready to work right at 4:00.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best arrival time for a 4:00 PM first shift:",
+            "options": [
+              "3:50 PM (10 minutes early)",
+              "4:05 PM",
+              "4:20 PM with iced coffee"
+            ],
+            "answer": "3:50 PM (10 minutes early)",
+            "why": "On time is ready to work at the start time—not parking your bike at the start time."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "A manager shows you a tricky closing task and you forget step 3.",
+          "say": "Asking once clearly is way better than guessing wrong and breaking something.",
+          "interact": {
+            "type": "branch",
+            "prompt": "How do you handle forgetting a step on Day 1?",
+            "start": "d1",
+            "nodes": {
+              "d1": {
+                "text": "You're alone at the counter and blank out on step 3 of the checklist.",
+                "choices": [
+                  {
+                    "label": "Ask politely to double-check and jot it down on a small note",
+                    "next": "end",
+                    "good": true,
+                    "why": "Managers expect Day 1 questions—writing it down means you won't have to ask twice."
+                  },
+                  {
+                    "label": "Guess and hope nobody notices",
+                    "next": "end",
+                    "good": false,
+                    "why": "Guessing creates bigger mistakes and breaks trust fast."
+                  }
+                ]
+              },
+              "end": {
+                "text": "Keep your phone tucked away, bring a small pen, and ask smart questions."
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "DOL ODEP - Skills to Pay the Bills (Professionalism)",
+      "url": "https://www.dol.gov/agencies/odep/program-areas/individuals/youth/transition/soft-skills",
+      "license": "Public domain (US government)",
+      "used_for": "punctuality, note-taking, and asking clarifying questions"
+    }
+  ]
+}

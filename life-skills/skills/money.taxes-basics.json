@@ -1,0 +1,86 @@
+{
+  "id": "money.taxes-basics",
+  "branch": "money",
+  "tier": 4,
+  "title": "Taxes, Explained",
+  "tagline": "Where taxes go and how annual filing works",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.w4"
+  ],
+  "hideout_item": {
+    "id": "w2-folder",
+    "name": "Tax document folder"
+  },
+  "card": {
+    "name": "Tax Literate",
+    "flavor": "W-2 arrives, April 15 deadline."
+  },
+  "irl_quest": {
+    "title": "Calendar mark",
+    "do": "Spot Tax Day (usually April 15) on your family calendar and talk with a parent about what taxes fund in your city."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "filing-basics",
+      "star": 1,
+      "title": "Taxes & Filing Basics",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Order the yearly US tax timeline for a job.",
+          "say": "Every January your employer sends a W-2 summarizing last year's pay and taxes withheld.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the annual tax steps",
+            "items": [
+              "File tax return by April 15",
+              "Receive Form W-2 in January",
+              "Work & have taxes withheld",
+              "Get refund or pay difference"
+            ],
+            "answer": [
+              "Work & have taxes withheld",
+              "Receive Form W-2 in January",
+              "File tax return by April 15",
+              "Get refund or pay difference"
+            ]
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "What does a tax refund actually mean?",
+          "say": "A refund isn't free bonus cash—it's the IRS returning extra tax money that was withheld from your paychecks.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A federal tax refund means:",
+            "options": [
+              "Too much tax was withheld, so the extra is returned",
+              "You won a government lottery",
+              "You never pay taxes again"
+            ],
+            "answer": "Too much tax was withheld, so the extra is returned",
+            "why": "Filing reconciles what was withheld during the year against what you actually owed."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "IRS.gov - Tax Basics for Students",
+      "url": "https://www.irs.gov",
+      "license": "Public domain (US government)",
+      "used_for": "W-2 form, annual filing timeline, and refund definition"
+    }
+  ]
+}

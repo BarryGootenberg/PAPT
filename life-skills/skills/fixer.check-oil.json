@@ -1,0 +1,136 @@
+{
+  "id": "fixer.check-oil",
+  "branch": "fixer",
+  "tier": 3,
+  "title": "Check the Oil",
+  "tagline": "Catch low oil early before an engine pays the price",
+  "hazards": [
+    "car"
+  ],
+  "together": true,
+  "safety": [
+    "Park on level ground with the engine off and cooled down.",
+    "NEVER open a hot radiator or coolant cap."
+  ],
+  "requires": [
+    "fixer.car-tire-pressure"
+  ],
+  "hideout_item": {
+    "id": "shop-rag",
+    "name": "Clean shop towel"
+  },
+  "card": {
+    "name": "Hood Pro",
+    "flavor": "Pull, wipe, dip, read."
+  },
+  "irl_quest": {
+    "title": "Spot the yellow ring",
+    "do": "With a parent, pop the hood on a cool parked car and point out the oil dipstick and translucent coolant tank."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "oil-dipstick",
+      "star": 1,
+      "title": "Oil Dipstick Check",
+      "band": "9-12",
+      "scene": "engine-bay.svg",
+      "steps": [
+        {
+          "state": [
+            "bay-overview"
+          ],
+          "show": "Find the yellow pull ring on the oil dipstick.",
+          "say": "Make sure the car is parked on flat ground and has cooled down for at least a few minutes.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-dipstick",
+            "prompt": "Tap the yellow oil dipstick ring"
+          }
+        },
+        {
+          "state": [
+            "bay-overview"
+          ],
+          "show": "Pull the dipstick out straight, wipe it clean, re-insert, and pull again.",
+          "say": "The first pull is just oil splash from driving—wiping it first gives you the real oil level.",
+          "interact": {
+            "type": "fold",
+            "line": "#pull-dipstick",
+            "dir": "up",
+            "min": 50,
+            "prompt": "Pull straight up to check the level",
+            "done": [
+              "dipstick-out"
+            ]
+          }
+        },
+        {
+          "state": [
+            "dipstick-out"
+          ],
+          "show": "Where should the oil film sit on the dipstick?",
+          "say": "Anywhere between the MIN and MAX dots means you're good. Below MIN means tell an adult to top it off.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Healthy oil level sits:",
+            "options": [
+              "Between the MIN and MAX marks",
+              "Completely dry at the bottom",
+              "Halfway up the middle handle"
+            ],
+            "answer": "Between the MIN and MAX marks",
+            "why": "Too little oil can damage the engine; between MIN and MAX is the safe zone."
+          }
+        }
+      ]
+    },
+    {
+      "id": "coolant-level",
+      "star": 2,
+      "title": "Coolant Level (Never Open Hot)",
+      "band": "9-12",
+      "scene": "engine-bay.svg",
+      "steps": [
+        {
+          "state": [
+            "coolant-tank"
+          ],
+          "show": "Look through the OUTSIDE of the clear plastic coolant tank.",
+          "say": "Never twist off the cap when the engine is hot—pressurized steam can cause serious burns.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-coolant",
+            "prompt": "Tap the outside MIN/MAX lines"
+          }
+        },
+        {
+          "state": [
+            "coolant-tank"
+          ],
+          "show": "Coolant is below MIN on a cool engine. Now what?",
+          "say": "Low coolant can make an engine overheat, so it needs the right fluid soon.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Coolant sits below the MIN line:",
+            "options": [
+              "Tell an adult so they can top it up with the right coolant",
+              "Open the cap while the engine is still hot",
+              "Ignore it until the warning light comes on"
+            ],
+            "answer": "Tell an adult so they can top it up with the right coolant",
+            "why": "Topping up the right coolant on a cool engine keeps it from overheating."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "oil dipstick pull-wipe-dip check and closed coolant visual check"
+    }
+  ]
+}

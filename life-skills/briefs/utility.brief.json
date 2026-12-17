@@ -1,0 +1,30 @@
+{
+  "scene": "utility.svg",
+  "object": "Garage wall showing a CLOSED gray electrical breaker panel box (with sticker label) beside a pipe with a red main water shutoff valve",
+  "view": "front-view, centered, simple bold line art",
+  "states": [
+    {
+      "name": "overview",
+      "what": "Closed electrical breaker box on the left, main water pipe and red valve on the right"
+    },
+    {
+      "name": "panel-labeled",
+      "what": "Closed breaker box with a clear sticky label reading 'BREAKER PANEL - ADULTS ONLY'"
+    },
+    {
+      "name": "valve-labeled",
+      "what": "Main water shutoff valve tagged clearly with 'MAIN WATER SHUTOFF'"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-panel",
+      "what": "Over the closed outer door of the electrical breaker box"
+    },
+    {
+      "id": "hot-valve",
+      "what": "Over the red handle on the main water shutoff pipe"
+    }
+  ],
+  "guides": []
+}

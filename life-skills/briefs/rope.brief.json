@@ -1,0 +1,50 @@
+{
+  "scene": "rope.svg",
+  "object": "Two thick braided cotton ropes of different colors (blue left, orange right) lying on a flat mat",
+  "view": "top-down, centered, simple bold line art",
+  "states": [
+    {
+      "name": "two-ends",
+      "what": "Blue and orange rope ends side by side, uncrossed"
+    },
+    {
+      "name": "first-cross",
+      "what": "Right end crossed over left and tucked underneath once"
+    },
+    {
+      "name": "square-knot",
+      "what": "Symmetrical flat square knot with two interlocked loops pulled snug"
+    },
+    {
+      "name": "bowline-loop",
+      "what": "Small fixed loop formed in the standing line with working end coming up through the hole"
+    },
+    {
+      "name": "bowline-done",
+      "what": "Completed bowline knot holding a sturdy fixed loop that won't slip"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-hole",
+      "what": "Over the small loop ('rabbit hole') in the standing rope"
+    }
+  ],
+  "guides": [
+    {
+      "id": "mv-cross-right",
+      "dir": "left",
+      "what": "Line guiding the right rope over the left rope"
+    },
+    {
+      "id": "mv-cross-left",
+      "dir": "right",
+      "what": "Line guiding the left rope over the right rope"
+    },
+    {
+      "id": "pull-snug",
+      "dir": "up",
+      "what": "Line pulling both working ends snug to set the knot"
+    }
+  ]
+}

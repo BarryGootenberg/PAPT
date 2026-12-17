@@ -1,0 +1,100 @@
+{
+  "id": "fixer.flat-tire",
+  "branch": "fixer",
+  "tier": 2,
+  "title": "Fix a Flat Bike Tire",
+  "tagline": "Swap the inner tube without pinching the new one",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Never pump past the max PSI stamped on the tire sidewall."
+  ],
+  "requires": [
+    "fixer.bike-tire-pressure"
+  ],
+  "hideout_item": {
+    "id": "tire-levers",
+    "name": "Pair of tire levers"
+  },
+  "card": {
+    "name": "Pit Crew",
+    "flavor": "Check the inside before the new tube."
+  },
+  "irl_quest": {
+    "title": "Inspect your tire",
+    "do": "Look closely around both bike tires for tiny thorns, glass, or worn rubber spots."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "swap-tube",
+      "star": 1,
+      "title": "Swap the Tube",
+      "band": "6-8",
+      "scene": "bike-wheel.svg",
+      "steps": [
+        {
+          "state": [
+            "soft"
+          ],
+          "show": "Pick the safe tool to pry one tire bead off the rim.",
+          "say": "Always use plastic tire levers—metal screwdrivers will stab and ruin your brand-new inner tube.",
+          "interact": {
+            "type": "tool",
+            "prompt": "Best tool to pop a bike tire off the rim?",
+            "options": [
+              "Plastic tire levers",
+              "Flathead metal screwdriver",
+              "Kitchen butter knife"
+            ],
+            "answer": "Plastic tire levers",
+            "why": "Smooth plastic levers slide the rubber bead off without scratching the rim or puncturing the tube."
+          }
+        },
+        {
+          "state": [
+            "valve-open"
+          ],
+          "show": "Order the inner tube swap sequence.",
+          "say": "Always feel carefully inside the tire for whatever sharp thorn caused the flat before putting a new tube in.",
+          "interact": {
+            "type": "order",
+            "prompt": "Put the tube swap steps in order",
+            "items": [
+              "Pump up to sidewall PSI",
+              "Deflate & pry one side off",
+              "Check inside tire for sharp thorns",
+              "Seat new tube & tuck tire back"
+            ],
+            "answer": [
+              "Deflate & pry one side off",
+              "Check inside tire for sharp thorns",
+              "Seat new tube & tuck tire back",
+              "Pump up to sidewall PSI"
+            ]
+          }
+        },
+        {
+          "state": [
+            "pumped"
+          ],
+          "show": "Finish by inflating to the printed PSI range.",
+          "say": "Check the sidewall number one last time and screw the valve cap back on.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-psi",
+            "prompt": "Tap the sidewall PSI to confirm"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "bike tube replacement workflow and tire lever safety"
+    }
+  ]
+}

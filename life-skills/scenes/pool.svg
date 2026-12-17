@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-pool" data-states="pool-view rip-view escape-arrow" role="img" aria-label="A pool and a beach with a rip current">
+<style>.sc-pool .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-pool .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-pool .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}.sc-pool .lay{opacity:0;transition:opacity .4s,transform .5s}.sc-pool .solid{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-pool .tx{font:700 12px/1 system-ui,sans-serif;fill:#1a2230}
+.sc-pool.s-pool-view #pool,.sc-pool.s-rip-view #beach,.sc-pool.s-escape-arrow #beach,.sc-pool.s-escape-arrow #escape{opacity:1}
+.sc-pool .wave{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;opacity:.85}
+</style>
+<g id="pool" class="lay"><rect x="20" y="20" width="280" height="200" rx="10" fill="#d9c7a3"/><rect x="40" y="40" width="200" height="140" rx="16" fill="#38bdf8" stroke="#fff" stroke-width="5"/>
+  <g><circle cx="110" cy="100" r="10" fill="#f1c9a5"/><circle cx="140" cy="104" r="10" fill="#c58c5e"/><path class="wave" d="M96 114 q14 6 28 0 t28 0"/></g>
+  <g><rect x="254" y="110" width="30" height="40" rx="4" fill="#ff6fb5"/><circle cx="269" cy="98" r="11" fill="#c58c5e"/><text class="lbl" x="246" y="170" style="fill:#1a2230">adult watching</text></g>
+  <rect x="244" y="30" width="46" height="8" fill="#5a6470"/><text class="lbl" x="244" y="54" style="fill:#1a2230">gate shut</text></g>
+<g id="beach" class="lay"><rect x="20" y="20" width="280" height="200" rx="10" fill="#1e6fb8"/><rect x="20" y="180" width="280" height="40" rx="0" fill="#f2d49b"/>
+  <path class="wave" d="M30 150 q15 -8 30 0 t30 0 t30 0 M190 150 q15 -8 30 0 t30 0 t30 0"/><path class="wave" d="M30 120 q15 -8 30 0 t30 0 t30 0 M190 120 q15 -8 30 0 t30 0 t30 0"/>
+  <rect x="140" y="30" width="44" height="150" fill="#14558f"/><path d="M162 170 v-120 M152 70 l10 -16 l10 16" stroke="#ffd400" stroke-width="3" fill="none"/><text class="lbl" x="136" y="200" style="fill:#1a2230">rip current</text>
+  <circle cx="162" cy="110" r="9" fill="#f1c9a5"/></g>
+<g id="escape" class="lay"><path d="M172 110 h90" stroke="var(--good,#2fe0b0)" stroke-width="5" stroke-dasharray="8 5"/><path d="M262 110 l-10 -8 v16 z" fill="var(--good,#2fe0b0)"/><text class="lbl" x="196" y="100" style="fill:#fff">swim sideways</text></g>
+<line id="mv-parallel" class="guide" x1="170" y1="130" x2="270" y2="130"/>
+<rect id="hot-buddy" class="hot" x="90" y="84" width="200" height="72" rx="12"/>
+<rect id="hot-rip" class="hot" x="136" y="30" width="52" height="150" rx="8"/>
+</svg>

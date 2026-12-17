@@ -1,0 +1,124 @@
+{
+  "id": "safety.online-privacy",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Lock Down Your Info",
+  "tagline": "Keep your real life private in games and chats",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "cyber-shield",
+    "name": "Privacy lock badge"
+  },
+  "card": {
+    "name": "Info Guard",
+    "flavor": "Share gamer tags, never real info."
+  },
+  "irl_quest": {
+    "title": "Privacy check",
+    "do": "With a parent, check that your favorite game profile uses a nickname instead of your full name or school."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "never-share",
+      "star": 1,
+      "title": "What Never to Share",
+      "band": "3-5",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "A stranger in a game chat asks what school you go to.",
+          "say": "Personal details like your school, home address, full name, or password always stay private.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Which detail is SAFE to share with strangers online?",
+            "options": [
+              "Your made-up gamer nickname",
+              "Your school name",
+              "Your home address"
+            ],
+            "answer": "Your made-up gamer nickname",
+            "why": "Keep real-world identifiers off public game chats and tell a parent if someone pushes for personal info."
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "They keep asking where you live after you said no.",
+          "say": "Pressure after a no is a big warning sign. You don't owe anyone an answer.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Someone keeps pushing for your personal info:",
+            "options": [
+              "Block, report, and tell a parent",
+              "Give a fake address to make them stop",
+              "Keep chatting to be polite"
+            ],
+            "answer": "Block, report, and tell a parent",
+            "why": "Blocking ends the pressure, and a parent can help report it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "strong-passwords",
+      "star": 2,
+      "title": "Strong Passwords",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Pick the strongest password pattern that hackers hate.",
+          "say": "Skip your birthday or pet's name. Long random passphrases with words, numbers, and symbols are way harder to crack.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Which password is strongest?",
+            "options": [
+              "Green-Taco-Orbit-94!",
+              "12345678",
+              "mybirthday2014"
+            ],
+            "answer": "Green-Taco-Orbit-94!",
+            "why": "Length plus random words, symbols, and numbers beats short predictable passwords every time."
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "Should one password unlock all your accounts?",
+          "say": "If one site leaks a reused password, every account using it is open.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Using the same password everywhere is:",
+            "options": [
+              "Risky: use a different one for each account",
+              "Smart, because it's easy to remember",
+              "Fine if it has a number in it"
+            ],
+            "answer": "Risky: use a different one for each account",
+            "why": "Different passwords keep one leak from unlocking everything."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "FTC - Kids & Online Privacy",
+      "url": "https://consumer.ftc.gov",
+      "license": "Public domain (US government)",
+      "used_for": "personal info protection and strong passphrase habits"
+    }
+  ]
+}

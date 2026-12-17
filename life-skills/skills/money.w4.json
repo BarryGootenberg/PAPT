@@ -1,0 +1,83 @@
+{
+  "id": "money.w4",
+  "branch": "money",
+  "tier": 3,
+  "title": "Fill Out a W-4",
+  "tagline": "The first-day form that tells payroll how much tax to hold",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Never type a real Social Security number into an app or website."
+  ],
+  "requires": [
+    "money.pay-stub"
+  ],
+  "hideout_item": {
+    "id": "w4-guide",
+    "name": "W-4 quick guide"
+  },
+  "card": {
+    "name": "First-Job Ready",
+    "flavor": "Form W-4 sets your withholding."
+  },
+  "irl_quest": {
+    "title": "Look at a blank W-4",
+    "do": "With a parent, glance at the blank PDF of Form W-4 on IRS.gov to see the 5 steps."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "w4-basics",
+      "star": 1,
+      "title": "First-Job W-4 Basics",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "What does Form W-4 tell your new employer?",
+          "say": "When you start a job, your W-4 tells payroll how much federal income tax to withhold from each paycheck.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Main purpose of IRS Form W-4:",
+            "options": [
+              "Tells your employer how much federal tax to withhold",
+              "Applies for a credit card",
+              "Sets your work schedule"
+            ],
+            "answer": "Tells your employer how much federal tax to withhold",
+            "why": "Accurate withholding keeps you from owing a big surprise tax bill at the end of the year."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "On a real W-4, you enter your filing status (like Single) and sign Step 5.",
+          "say": "Your name, address, and Social Security number stay strictly on your employer's secure HR form—never public apps.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Where should you submit your real W-4?",
+            "options": [
+              "Directly to your employer's HR or payroll portal",
+              "In a text message to a coworker",
+              "Posted in a game chat"
+            ],
+            "answer": "Directly to your employer's HR or payroll portal",
+            "why": "A W-4 contains sensitive identity details that must stay between you and your employer."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "IRS.gov - Form W-4 Employee's Withholding Certificate",
+      "url": "https://www.irs.gov/forms-pubs/about-form-w-4",
+      "license": "Public domain (US government)",
+      "used_for": "purpose of Form W-4 and filing status withholding basics"
+    }
+  ]
+}

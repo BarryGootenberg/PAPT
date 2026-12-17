@@ -1,0 +1,106 @@
+{
+  "id": "work.email-teacher",
+  "branch": "work",
+  "tier": 2,
+  "title": "Email a Teacher",
+  "tagline": "Get fast, helpful replies instead of awkward silence",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Draft emails stay on your device—nothing is sent."
+  ],
+  "requires": [
+    "work.introduce-yourself"
+  ],
+  "hideout_item": {
+    "id": "mail-icon",
+    "name": "Inbox pro badge"
+  },
+  "card": {
+    "name": "Polite Inbox",
+    "flavor": "Subject, greeting, ask, thanks."
+  },
+  "irl_quest": {
+    "title": "Draft one",
+    "do": "Write a practice email subject line and greeting for a homework question using all 4 parts."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "ask-teacher-help",
+      "star": 1,
+      "title": "Ask for Help the Pro Way",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "Order the four building blocks of a great teacher email.",
+          "say": "Teachers read dozens of emails a day. A clear subject line with your class period helps them answer you twice as fast.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the 4 parts of an email",
+            "items": [
+              "Sign off ('Thank you, Name + Period')",
+              "Clear subject line",
+              "Polite greeting ('Hi Ms. Rivera,')",
+              "Specific question in 1–2 sentences"
+            ],
+            "answer": [
+              "Clear subject line",
+              "Polite greeting ('Hi Ms. Rivera,')",
+              "Specific question in 1–2 sentences",
+              "Sign off ('Thank you, Name + Period')"
+            ]
+          }
+        },
+        {
+          "state": [
+            "safe"
+          ],
+          "show": "Draft a short practice email to a teacher (stays local).",
+          "say": "Skip all-caps and text slang like 'idk'—keep it polite, short, and clear.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "teacher-email-draft",
+            "prompt": "Practice drafting an email (saved only on this device)",
+            "fields": [
+              {
+                "id": "subject",
+                "label": "Subject line",
+                "placeholder": "Question about Fraction Worksheet #4 (Period 2)"
+              },
+              {
+                "id": "greeting",
+                "label": "Greeting",
+                "placeholder": "Hi Mr. Diaz,"
+              },
+              {
+                "id": "body",
+                "label": "Your question (1–2 sentences)",
+                "placeholder": "I tried problem #4 twice and got stuck. Could we review it tomorrow?",
+                "multi": true
+              },
+              {
+                "id": "signoff",
+                "label": "Sign-off",
+                "placeholder": "Thank you, [Your Name]"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "4-part polite email structure for students"
+    }
+  ]
+}

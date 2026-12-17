@@ -1,0 +1,103 @@
+{
+  "id": "work.handle-conflict",
+  "branch": "work",
+  "tier": 2,
+  "title": "Handle a Disagreement",
+  "tagline": "Cool down, use 'I' statements, solve the real issue",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.teamwork",
+    "work.apologize"
+  ],
+  "hideout_item": {
+    "id": "calm-compass",
+    "name": "Cool-head compass"
+  },
+  "card": {
+    "name": "Peacekeeper",
+    "flavor": "Attack the problem, not the person."
+  },
+  "irl_quest": {
+    "title": "Try an 'I' statement",
+    "do": "Next time something bugs you at home, try saying 'I feel frustrated when...' instead of 'You always...'."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "i-statements",
+      "star": 1,
+      "title": "Calm 'I' Statements",
+      "band": "6-8",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Your teammate keeps interrupting your ideas. Which response cools things down?",
+          "say": "Starting with 'You always...' puts people on defense. Starting with 'I feel...' lets them actually hear you.",
+          "interact": {
+            "type": "branch",
+            "prompt": "Respond calmly to being interrupted",
+            "start": "c1",
+            "nodes": {
+              "c1": {
+                "text": "Your teammate talks over you for the third time while planning the project.",
+                "choices": [
+                  {
+                    "label": "'I feel frustrated when I get cut off. Can I finish my idea, then hear yours?'",
+                    "next": "done",
+                    "good": true,
+                    "why": "An 'I' statement explains the impact calmly without insulting the other person."
+                  },
+                  {
+                    "label": "'You NEVER listen to anyone! Be quiet!'",
+                    "next": "done",
+                    "good": false,
+                    "why": "Shouting 'You never...' turns a small hiccup into a full argument."
+                  }
+                ]
+              },
+              "done": {
+                "text": "Clean move. Staying calm lets you actually solve the problem and keep moving forward."
+              }
+            }
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Order a calm way to fix a disagreement.",
+          "say": "Cooling down first keeps your words from coming out sharper than you mean.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the calm-fix steps",
+            "items": [
+              "Agree on a fix together",
+              "Use an 'I' statement",
+              "Take a breath and cool down",
+              "Listen to their side"
+            ],
+            "answer": [
+              "Take a breath and cool down",
+              "Use an 'I' statement",
+              "Listen to their side",
+              "Agree on a fix together"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "DOL ODEP - Skills to Pay the Bills (Communication)",
+      "url": "https://www.dol.gov/agencies/odep/program-areas/individuals/youth/transition/soft-skills",
+      "license": "Public domain (US government)",
+      "used_for": "calm conflict resolution and 'I' statements"
+    }
+  ]
+}

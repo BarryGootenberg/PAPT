@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-btn2" data-states="placed first-stitch x-stitched knotted-back" role="img" aria-label="A button being sewn onto fabric">
+<style>.sc-btn2 .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-btn2 .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-btn2 .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}.sc-btn2 .lay{opacity:0;transition:opacity .4s,transform .5s}.sc-btn2 .solid{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-btn2 .tx{font:700 12px/1 system-ui,sans-serif;fill:#1a2230}
+.sc-btn2 .fab{fill:#c7d6ea;stroke:var(--line,#1f4f86);stroke-width:2}.sc-btn2 .btn{fill:#f4f6fa;stroke:var(--ink,#eaf4ff);stroke-width:3}.sc-btn2 .hole{fill:#5a6b82}
+.sc-btn2 .thread{fill:none;stroke:#e11d48;stroke-width:4;stroke-linecap:round}
+.sc-btn2.s-first-stitch #needle,.sc-btn2.s-x-stitched #needle,.sc-btn2.s-first-stitch #t1,.sc-btn2.s-x-stitched #tx,.sc-btn2.s-knotted-back #back{opacity:1}
+.sc-btn2.s-knotted-back #front{opacity:0}
+.sc-btn2 #front{transition:opacity .4s}
+</style>
+<rect class="fab" x="30" y="20" width="260" height="200" rx="12"/>
+<g stroke="var(--line,#1f4f86)" stroke-width="1" opacity=".35"><line x1="30" y1="30" x2="290" y2="30"/><line x1="30" y1="42" x2="290" y2="42"/><line x1="30" y1="54" x2="290" y2="54"/><line x1="30" y1="66" x2="290" y2="66"/><line x1="30" y1="78" x2="290" y2="78"/><line x1="30" y1="90" x2="290" y2="90"/><line x1="30" y1="102" x2="290" y2="102"/><line x1="30" y1="114" x2="290" y2="114"/><line x1="30" y1="126" x2="290" y2="126"/><line x1="30" y1="138" x2="290" y2="138"/><line x1="30" y1="150" x2="290" y2="150"/><line x1="30" y1="162" x2="290" y2="162"/><line x1="30" y1="174" x2="290" y2="174"/><line x1="30" y1="186" x2="290" y2="186"/><line x1="30" y1="198" x2="290" y2="198"/><line x1="30" y1="210" x2="290" y2="210"/></g>
+<g id="front"><circle class="btn" cx="160" cy="120" r="46"/><circle class="hole" cx="146" cy="106" r="6"/><circle class="hole" cx="174" cy="106" r="6"/><circle class="hole" cx="146" cy="134" r="6"/><circle class="hole" cx="174" cy="134" r="6"/>
+  <g id="t1" class="lay"><path class="thread" d="M146 106 q-30 -40 -70 -50"/></g>
+  <g id="tx" class="lay"><path class="thread" d="M146 106 L174 134 M174 106 L146 134"/></g>
+  <g id="needle" class="lay"><path d="M70 50 l-30 -24" stroke="#c7cfda" stroke-width="4" stroke-linecap="round"/><circle cx="72" cy="52" r="3" fill="none" stroke="#c7cfda" stroke-width="2"/></g></g>
+<g id="back" class="lay"><circle cx="160" cy="120" r="18" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="4 3"/><circle cx="160" cy="120" r="6" fill="#e11d48"/><path class="thread" d="M166 124 q20 10 30 30"/><text class="lbl" x="118" y="190" style="fill:#1f3550">back of the fabric</text></g>
+<line id="mv-stitch-diag" class="guide" x1="130" y1="90" x2="190" y2="150"/>
+<circle id="hot-hole-1" class="hot" cx="146" cy="106" r="14"/><circle id="hot-hole-2" class="hot" cx="174" cy="134" r="14"/>
+</svg>

@@ -1,0 +1,84 @@
+{
+  "id": "money.pay-stub",
+  "branch": "money",
+  "tier": 2,
+  "title": "Read a Pay Stub",
+  "tagline": "Why your first paycheck looks smaller than hours × pay",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.bank-account"
+  ],
+  "hideout_item": {
+    "id": "sample-stub",
+    "name": "Decoded pay stub"
+  },
+  "card": {
+    "name": "Stub Decoder",
+    "flavor": "Gross is before. Net is yours."
+  },
+  "irl_quest": {
+    "title": "Gross vs net math",
+    "do": "Imagine earning $10/hr for 10 hours ($100 gross). If $15 goes to taxes, write down your net pay."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "gross-and-net",
+      "star": 1,
+      "title": "Gross, Net & Taxes",
+      "band": "6-8",
+      "scene": "paystub.svg",
+      "steps": [
+        {
+          "state": [
+            "overview"
+          ],
+          "show": "Tap the total amount earned BEFORE anything is taken out.",
+          "say": "Gross pay is your hourly rate times your hours worked—before taxes come out.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-gross",
+            "prompt": "Tap the Gross Pay line",
+            "done": [
+              "highlighted"
+            ]
+          }
+        },
+        {
+          "state": [
+            "highlighted"
+          ],
+          "show": "Tap the taxes that help fund retirement and health care later in life.",
+          "say": "Social Security and Medicare deductions come out of almost every US paycheck automatically.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-fica",
+            "prompt": "Tap Social Security & Medicare"
+          }
+        },
+        {
+          "state": [
+            "highlighted"
+          ],
+          "show": "Now tap the actual amount that lands in your bank account.",
+          "say": "Net pay—your take-home pay—is what's left after taxes and deductions. Always budget using net pay.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-net",
+            "prompt": "Tap the Net Pay box"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "IRS.gov - Understanding Your Pay Stub",
+      "url": "https://www.irs.gov",
+      "license": "Public domain (US government)",
+      "used_for": "gross pay, net pay, federal tax, Social Security, and Medicare definitions"
+    }
+  ]
+}

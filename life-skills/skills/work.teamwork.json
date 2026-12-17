@@ -1,0 +1,108 @@
+{
+  "id": "work.teamwork",
+  "branch": "work",
+  "tier": 2,
+  "title": "Team Player",
+  "tagline": "Split the jobs so nobody gets stuck doing it all",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "work.introduce-yourself"
+  ],
+  "hideout_item": {
+    "id": "team-pennant",
+    "name": "Team captain pennant"
+  },
+  "card": {
+    "name": "Squad Builder",
+    "flavor": "Clear roles win every project."
+  },
+  "irl_quest": {
+    "title": "Split a chore",
+    "do": "Team up with a sibling or parent on a small task and agree on who does which part before starting."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "group-project-roles",
+      "star": 1,
+      "title": "Group Project Roles",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Your group has to build a science poster in 20 minutes. First move?",
+          "say": "When everyone jumps on the same marker at once, nothing gets done. Split the jobs right at the start.",
+          "interact": {
+            "type": "branch",
+            "prompt": "How do you kick off the group project?",
+            "start": "s1",
+            "nodes": {
+              "s1": {
+                "text": "Okay, we have 20 minutes to finish this poster. What should we do first?",
+                "choices": [
+                  {
+                    "label": "Pick clear jobs: writer, artist, fact-checker, presenter",
+                    "next": "done",
+                    "good": true,
+                    "why": "Giving each teammate a clear job keeps everyone involved and finishes the work faster."
+                  },
+                  {
+                    "label": "Grab all the supplies and try to do it alone",
+                    "next": "done",
+                    "good": false,
+                    "why": "Doing everything yourself leaves teammates out and wastes the group's strengths."
+                  },
+                  {
+                    "label": "Chat until 5 minutes are left",
+                    "next": "done",
+                    "good": false,
+                    "why": "Starting with a quick 1-minute plan saves stress at the end."
+                  }
+                ]
+              },
+              "done": {
+                "text": "Great teamwork! Check in halfway through to help anyone who gets stuck."
+              }
+            }
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Order a smooth group project.",
+          "say": "Checking in halfway catches problems while there's still time to fix them.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the teamwork steps",
+            "items": [
+              "Put it together and review",
+              "Agree on who does each job",
+              "Check in halfway",
+              "Do your own part"
+            ],
+            "answer": [
+              "Agree on who does each job",
+              "Do your own part",
+              "Check in halfway",
+              "Put it together and review"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "DOL ODEP - Skills to Pay the Bills (Teamwork)",
+      "url": "https://www.dol.gov/agencies/odep/program-areas/individuals/youth/transition/soft-skills",
+      "license": "Public domain (US government)",
+      "used_for": "team role division and collaborative communication"
+    }
+  ]
+}

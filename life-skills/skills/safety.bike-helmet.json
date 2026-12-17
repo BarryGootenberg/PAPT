@@ -1,0 +1,93 @@
+{
+  "id": "safety.bike-helmet",
+  "branch": "safety",
+  "tier": 1,
+  "title": "Helmet Fit Check",
+  "tagline": "Two fingers, V straps, one finger under the chin",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "bike-helmet",
+    "name": "Fitted bike helmet"
+  },
+  "card": {
+    "name": "2-V-1 Fit",
+    "flavor": "Level brow, V ears, snug chin."
+  },
+  "irl_quest": {
+    "title": "Mirror check",
+    "do": "Put on your bike helmet in front of a mirror and test the 2-V-1 fit rule."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "two-v-one",
+      "star": 1,
+      "title": "Two Fingers, V, One Finger",
+      "band": "1-2",
+      "scene": "helmet.svg",
+      "steps": [
+        {
+          "state": [
+            "loose"
+          ],
+          "show": "Pull the helmet level—no more than TWO fingers above your eyebrows.",
+          "say": "A helmet tilted way back leaves your forehead completely unprotected.",
+          "interact": {
+            "type": "fold",
+            "line": "#pull-level",
+            "dir": "down",
+            "min": 50,
+            "prompt": "Pull helmet level over forehead",
+            "done": [
+              "level"
+            ]
+          }
+        },
+        {
+          "state": [
+            "level"
+          ],
+          "show": "Tap the side straps that should form a neat V under each ear.",
+          "say": "Slide the plastic adjuster right underneath your earlobes so the helmet won't rock sideways.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-v-strap",
+            "prompt": "Tap the V strap under the ear",
+            "done": [
+              "v-straps"
+            ]
+          }
+        },
+        {
+          "state": [
+            "v-straps"
+          ],
+          "show": "Open your mouth wide like a big yawn—the helmet should hug your head.",
+          "say": "If it doesn't pull down slightly when you yawn, tighten the chin strap until only one finger fits underneath.",
+          "interact": {
+            "type": "pick",
+            "prompt": "How many fingers should fit under your buckled chin strap?",
+            "options": [
+              "One to two snug fingers",
+              "Your whole fist",
+              "No strap needed"
+            ],
+            "answer": "One to two snug fingers",
+            "why": "NHTSA's eyes-ears-mouth check keeps your helmet locked squarely in place."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NHTSA - Fitting a Bike Helmet",
+      "url": "https://www.nhtsa.gov/road-safety/bicycle-safety",
+      "license": "Public domain (US government)",
+      "used_for": "2-V-1 eyes, ears, and mouth helmet fit test"
+    }
+  ]
+}

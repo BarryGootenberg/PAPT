@@ -1,0 +1,128 @@
+{
+  "id": "fixer.knots",
+  "branch": "fixer",
+  "tier": 2,
+  "title": "Knots That Hold",
+  "tagline": "Two classic knots that never slip when it counts",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Never tie knots around your neck, wrists, or another person."
+  ],
+  "requires": [
+    "fixer.tie-shoes"
+  ],
+  "hideout_item": {
+    "id": "paracord-coil",
+    "name": "Coiled practice rope"
+  },
+  "card": {
+    "name": "Knot Tier",
+    "flavor": "Right over left, left over right."
+  },
+  "irl_quest": {
+    "title": "Tie a square knot",
+    "do": "Use two shoelaces or pieces of string to tie a flat square knot and gently tug to test it."
+  },
+  "speedrun": {
+    "label": "Tie a square knot",
+    "par_seconds": 20
+  },
+  "variants": [
+    {
+      "id": "square-knot",
+      "star": 1,
+      "title": "Square Knot",
+      "band": "3-5",
+      "scene": "rope.svg",
+      "steps": [
+        {
+          "state": [
+            "two-ends"
+          ],
+          "show": "First move: right rope over left, tuck under.",
+          "say": "Hold one end in each hand. Cross the right side over the left and tuck it underneath once.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-cross-right",
+            "dir": "left",
+            "min": 50,
+            "prompt": "Drag right rope over left",
+            "done": [
+              "first-cross"
+            ]
+          }
+        },
+        {
+          "state": [
+            "first-cross"
+          ],
+          "show": "Second move: left over right, tuck under, pull snug.",
+          "say": "Remember the rhyme: right over left, then left over right, makes a knot both tidy and tight.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-cross-left",
+            "dir": "right",
+            "min": 50,
+            "prompt": "Drag left rope over right",
+            "done": [
+              "square-knot"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bowline",
+      "star": 2,
+      "title": "Bowline Loop",
+      "band": "6-8",
+      "scene": "rope.svg",
+      "steps": [
+        {
+          "state": [
+            "bowline-loop"
+          ],
+          "show": "Make a small loop ('the rabbit hole') in the standing line.",
+          "say": "The working end is the rabbit. First, pop the rabbit straight up out of the hole.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-hole",
+            "prompt": "Tap the rabbit hole loop"
+          }
+        },
+        {
+          "state": [
+            "bowline-done"
+          ],
+          "show": "Order the classic bowline story from start to finish.",
+          "say": "Up through the hole, behind the tree, and right back down into the hole.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the bowline steps",
+            "items": [
+              "Back down the hole",
+              "Rabbit comes up out of hole",
+              "Around behind the standing line",
+              "Form the small loop"
+            ],
+            "answer": [
+              "Form the small loop",
+              "Rabbit comes up out of hole",
+              "Around behind the standing line",
+              "Back down the hole"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "square knot and bowline tying steps"
+    }
+  ]
+}

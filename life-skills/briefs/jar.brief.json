@@ -1,0 +1,36 @@
+{
+  "scene": "jar.svg",
+  "object": "A clear glass savings jar with a slotted lid, a goal sticker taped to the front reading '$20 Goal', and dollar bills/coins stacking inside",
+  "view": "front-view, centered, simple bold line art",
+  "states": [
+    {
+      "name": "empty",
+      "what": "Empty clear glass jar with '$20 Goal' sticker"
+    },
+    {
+      "name": "half",
+      "what": "Jar filled halfway with folded bills and coins ($10)"
+    },
+    {
+      "name": "full",
+      "what": "Jar filled to the top line ($20) with a glowing checkmark"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-slot",
+      "what": "Over the coin slot in the jar lid"
+    },
+    {
+      "id": "hot-label",
+      "what": "Over the '$20 Goal' sticker on the jar front"
+    }
+  ],
+  "guides": [
+    {
+      "id": "mv-drop",
+      "dir": "down",
+      "what": "Arrow dropping a $5 bill straight down into the jar slot"
+    }
+  ]
+}

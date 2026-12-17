@@ -1,0 +1,86 @@
+{
+  "id": "safety.safe-adults",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Lost? Find a Safe Adult",
+  "tagline": "Stay calm, stay put, pick the right helper",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "safety.address-phone"
+  ],
+  "hideout_item": {
+    "id": "whistle",
+    "name": "Safety whistle"
+  },
+  "card": {
+    "name": "Stay-Put Scout",
+    "flavor": "Freeze, look, find a worker."
+  },
+  "irl_quest": {
+    "title": "Pick a meet spot",
+    "do": "Next time you visit a store or park with a parent, agree on one meet spot right when you walk in."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "if-you-get-lost",
+      "star": 1,
+      "title": "What to Do If Lost",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "If you look up in a big store and can't see your parent, what's FIRST?",
+          "say": "Stop walking right where you are so you don't drift farther away while your parent is searching for you.",
+          "interact": {
+            "type": "pick",
+            "prompt": "First move when you realize you're separated?",
+            "options": [
+              "Stop right there and look around calmly",
+              "Run outside to the parking lot",
+              "Leave the store to walk home"
+            ],
+            "answer": "Stop right there and look around calmly",
+            "why": "Staying put inside makes it way faster for your parent to retrace their steps and find you."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Order the safe-adult plan.",
+          "say": "Look for a uniformed store worker at a register, a security guard, or a parent with kids—never leave the building.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the 4 steps",
+            "items": [
+              "Stay inside until your parent arrives",
+              "Stop and stay put",
+              "Tell them your name and parent's name",
+              "Find a store worker or police officer"
+            ],
+            "answer": [
+              "Stop and stay put",
+              "Find a store worker or police officer",
+              "Tell them your name and parent's name",
+              "Stay inside until your parent arrives"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "lost child stay-put and safe adult steps"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-toilet" data-states="clogged flange-out sealed clear" role="img" aria-label="A toilet and a plunger">
+<style>.sc-toilet .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-toilet .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-toilet .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}.sc-toilet .lay{opacity:0;transition:opacity .4s,transform .5s}.sc-toilet .solid{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-toilet .tx{font:700 12px/1 system-ui,sans-serif;fill:#1a2230}
+.sc-toilet .porc{fill:#f3f6fa;stroke:var(--line,#1f4f86);stroke-width:2.5}.sc-toilet .water{fill:color-mix(in srgb,var(--accent2,#31d0ff) 55%,transparent);transition:transform .8s}
+.sc-toilet #water{transform-box:view-box;transform-origin:0 150px}.sc-toilet.s-clogged #water,.sc-toilet.s-flange-out #water,.sc-toilet.s-sealed #water{transform:translateY(-22px)}
+.sc-toilet #plunger{transition:transform .6s}.sc-toilet.s-clogged #plunger{transform:translate(110px,-10px)}.sc-toilet.s-flange-out #plunger{transform:translate(110px,-10px)}
+.sc-toilet.s-sealed #plunger{transform:translate(0,0);animation:sc-t-p .5s ease-in-out 3}.sc-toilet.s-clear #plunger{transform:translate(110px,-10px)}
+@keyframes sc-t-p{50%{transform:translateY(10px)}}
+.sc-toilet #lip{opacity:.5;transition:opacity .3s}.sc-toilet.s-flange-out #lip,.sc-toilet.s-sealed #lip{opacity:1}
+.sc-toilet #ok{opacity:0;transition:opacity .4s .5s}.sc-toilet.s-clear #ok{opacity:1}
+</style>
+<rect class="porc" x="40" y="30" width="70" height="90" rx="8"/>
+<path class="porc" d="M40 120 h150 q10 0 10 14 q0 50 -60 56 h-40 v26 h-40 v-30 q-20 -20 -20 -66 z"/>
+<clipPath id="bowl-cl"><path d="M56 130 h128 q-4 44 -54 50 h-20 q-40 -10 -54 -50 z"/></clipPath>
+<g clip-path="url(#bowl-cl)"><rect id="water" class="water" x="50" y="160" width="140" height="60"/></g>
+<ellipse cx="120" cy="182" rx="12" ry="5" fill="#5a6b82"/>
+<g id="plunger"><rect x="114" y="40" width="10" height="110" rx="4" fill="#c9935a" stroke="var(--ink,#eaf4ff)" stroke-width="2"/><path d="M96 170 q23 -30 46 0 z" fill="#1f2530" stroke="var(--ink,#eaf4ff)" stroke-width="2"/><rect id="lip" x="112" y="168" width="14" height="10" rx="3" fill="#3a404d" stroke="var(--ink,#eaf4ff)" stroke-width="1.5"/></g>
+<g id="ok"><circle cx="250" cy="60" r="14" fill="var(--good,#2fe0b0)"/><path d="M243 60 l5 5 l9 -10" fill="none" stroke="#00221a" stroke-width="3" stroke-linecap="round"/></g>
+<line id="mv-plunge" class="guide" x1="160" y1="60" x2="160" y2="170"/>
+<rect id="hot-flange" class="hot" x="200" y="140" width="60" height="44" rx="10"/>
+<ellipse id="hot-drain" class="hot" cx="120" cy="180" rx="26" ry="12"/>
+</svg>

@@ -1,0 +1,137 @@
+{
+  "id": "safety.fire-escape",
+  "branch": "safety",
+  "tier": 1,
+  "title": "Fire Escape Plan",
+  "tagline": "Two ways out, get low, meet at the tree",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Never go back inside a burning building for toys or pets."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "smoke-alarm",
+    "name": "Smoke alarm icon"
+  },
+  "card": {
+    "name": "Safe Escape",
+    "flavor": "Get low and go. Stay out."
+  },
+  "irl_quest": {
+    "title": "Meet spot drill",
+    "do": "With a parent, pick one outside meeting spot (like a mailbox or neighbor's tree) and find two ways out of your bedroom."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "get-low-get-out",
+      "star": 1,
+      "title": "Get Low, Get Out",
+      "band": "1-2",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "If you hear the smoke alarm and see smoke, how do you move?",
+          "say": "Smoke rises to the ceiling. Cooler, cleaner air stays low near the floor.",
+          "interact": {
+            "type": "pick",
+            "prompt": "How should you move through smoky air?",
+            "options": [
+              "Get low and crawl under the smoke",
+              "Stand tall and run slowly",
+              "Hide under your bed"
+            ],
+            "answer": "Get low and crawl under the smoke",
+            "why": "USFA teaches to get low and go straight to the nearest safe exit."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Order the home fire escape steps.",
+          "say": "Get out fast, meet at your family's outside spot, call 911 from outside, and never go back in.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the 4 fire escape steps",
+            "items": [
+              "Call 911 from outside",
+              "Get out fast using nearest safe exit",
+              "Stay out—never go back inside",
+              "Meet at your family spot"
+            ],
+            "answer": [
+              "Get out fast using nearest safe exit",
+              "Meet at your family spot",
+              "Call 911 from outside",
+              "Stay out—never go back inside"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "smoke-alarm-check",
+      "star": 2,
+      "title": "Smoke Alarm Check",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "done"
+          ],
+          "show": "How often should a parent test the home smoke alarms?",
+          "say": "Pressing the test button once a month makes sure every alarm chirps loud and clear.",
+          "interact": {
+            "type": "pick",
+            "prompt": "How often to test smoke alarms?",
+            "options": [
+              "Once a month",
+              "Once every 10 years",
+              "Only after a fire"
+            ],
+            "answer": "Once a month",
+            "why": "Monthly testing and changing batteries as needed keeps alarms ready."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "A smoke alarm chirps once every minute. What does that usually mean?",
+          "say": "A short chirp that repeats is usually the alarm asking for a new battery.",
+          "interact": {
+            "type": "pick",
+            "prompt": "A repeating single chirp usually means:",
+            "options": [
+              "The battery is low, so tell a parent",
+              "There's a fire in the walls",
+              "The alarm is fine, ignore it"
+            ],
+            "answer": "The battery is low, so tell a parent",
+            "why": "A parent can swap the battery so the alarm keeps working."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "USFA - Home Fire Escape Planning",
+      "url": "https://www.usfa.fema.gov",
+      "license": "Public domain (US government)",
+      "used_for": "two ways out, get low and go, stay outside"
+    },
+    {
+      "title": "Ready.gov - Home Fires",
+      "url": "https://www.ready.gov/home-fires",
+      "license": "Public domain (US government)",
+      "used_for": "monthly smoke alarm testing guidance"
+    }
+  ]
+}

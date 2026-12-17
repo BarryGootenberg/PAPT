@@ -1,0 +1,26 @@
+{
+  "scene": "jumper-cables.svg",
+  "object": "Side-by-side view of two car batteries (Dead battery left, Helper battery right) with red (+) and black (-) terminals and an unpainted metal ground bracket",
+  "view": "top-down, centered, simple bold line art",
+  "states": [
+    {
+      "name": "unconnected",
+      "what": "Both car batteries parked with engines off, red (+) and black (-) terminals labeled"
+    },
+    {
+      "name": "cables-set",
+      "what": "Four numbered clamp connection points glowing: 1 Dead+, 2 Good+, 3 Good-, 4 Bare Metal Ground"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-dead-pos",
+      "what": "Red (+) positive terminal on the dead battery"
+    },
+    {
+      "id": "hot-ground",
+      "what": "Unpainted metal engine bracket away from the dead battery"
+    }
+  ],
+  "guides": []
+}

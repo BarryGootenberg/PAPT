@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-coins" data-states="all-four making-change" role="img" aria-label="Four US coins">
+<style>.sc-coins .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-coins .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-coins .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}.sc-coins .lay{opacity:0;transition:opacity .4s,transform .5s}.sc-coins .solid{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-coins .tx{font:700 12px/1 system-ui,sans-serif;fill:#1a2230}
+.sc-coins .cu{fill:#c97b3d;stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-coins .ag{fill:#cfd6df;stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-coins .v{font:800 12px system-ui;fill:#1a2230;text-anchor:middle}
+.sc-coins.s-all-four #row,.sc-coins.s-making-change #change{opacity:1}
+</style>
+<rect class="counter" x="16" y="30" width="288" height="180" rx="14"/>
+<g id="row" class="lay"><circle class="cu" cx="56" cy="120" r="19"/><text class="v" x="56" y="124">1¢</text><text class="lbl" x="38" y="160">penny</text>
+  <circle class="ag" cx="122" cy="120" r="21"/><text class="v" x="122" y="124">5¢</text><text class="lbl" x="104" y="160">nickel</text>
+  <circle class="ag" cx="184" cy="120" r="17" stroke-dasharray="2 1.5"/><text class="v" x="184" y="124">10¢</text><text class="lbl" x="170" y="160">dime</text>
+  <circle class="ag" cx="254" cy="120" r="25" stroke-dasharray="2 1.5"/><text class="v" x="254" y="124">25¢</text><text class="lbl" x="232" y="160">quarter</text></g>
+<g id="change" class="lay"><rect x="40" y="60" width="90" height="50" rx="8" fill="#ffd400" stroke="#1a2230" stroke-width="2"/><text x="85" y="94" class="v" style="font-size:22px">75¢</text>
+  <circle class="ag" cx="190" cy="100" r="25"/><text class="v" x="190" y="104">25¢</text><circle class="ag" cx="236" cy="130" r="17"/><text class="v" x="236" y="134">10¢</text><circle class="ag" cx="196" cy="160" r="21"/><text class="v" x="196" y="164">5¢</text></g>
+<circle id="hot-penny" class="hot" cx="56" cy="120" r="26"/><circle id="hot-nickel" class="hot" cx="122" cy="120" r="28"/>
+<circle id="hot-dime" class="hot" cx="184" cy="120" r="24"/><circle id="hot-quarter" class="hot" cx="254" cy="120" r="32"/>
+</svg>

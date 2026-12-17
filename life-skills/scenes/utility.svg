@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-util" data-states="overview panel-labeled valve-labeled" role="img" aria-label="A closed breaker panel and a main water valve">
+<style>.sc-util .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-util .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-util .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}.sc-util .lay{opacity:0;transition:opacity .4s,transform .5s}.sc-util .solid{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-util .tx{font:700 12px/1 system-ui,sans-serif;fill:#1a2230}
+.sc-util .wall{fill:color-mix(in srgb,var(--panel,#0d1f36) 70%,#555)}.sc-util .box{fill:#9aa3ae;stroke:var(--ink,#eaf4ff);stroke-width:2.5}
+.sc-util .pipe{fill:none;stroke:#b87333;stroke-width:14;stroke-linecap:round}
+.sc-util .tag{opacity:0;transition:opacity .4s}.sc-util.s-panel-labeled #tag-p,.sc-util.s-valve-labeled #tag-p,.sc-util.s-valve-labeled #tag-v{opacity:1}
+</style>
+<rect class="wall" x="0" y="0" width="320" height="240"/>
+<rect class="box" x="40" y="40" width="100" height="150" rx="6"/><rect x="50" y="50" width="80" height="130" rx="4" fill="none" stroke="#5a6470" stroke-width="2"/><circle cx="122" cy="115" r="4" fill="#5a6470"/>
+<text class="lbl" x="56" y="210" style="fill:#e9edf3">CLOSED. Don't open</text>
+<g id="tag-p" class="tag"><rect x="48" y="80" width="84" height="40" rx="4" fill="#ffd400" stroke="#1a2230" stroke-width="1.5"/><text class="tx" x="56" y="97" style="font-size:9px">BREAKER PANEL</text><text class="tx" x="62" y="111" style="font-size:9px">ADULTS ONLY</text></g>
+<path class="pipe" d="M240 20 v200"/><rect x="226" y="110" width="28" height="22" rx="4" fill="#8a5a2b"/><path d="M240 110 v-16 M222 94 h36" stroke="#d62828" stroke-width="8" stroke-linecap="round"/>
+<g id="tag-v" class="tag"><rect x="190" y="146" width="116" height="34" rx="4" fill="#ffd400" stroke="#1a2230" stroke-width="1.5"/><text class="tx" x="196" y="161" style="font-size:9px">MAIN WATER</text><text class="tx" x="196" y="174" style="font-size:9px">SHUTOFF</text></g>
+<rect id="hot-panel" class="hot" x="36" y="36" width="108" height="158" rx="8"/>
+<rect id="hot-valve" class="hot" x="210" y="82" width="60" height="56" rx="10"/>
+</svg>

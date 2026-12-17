@@ -1,0 +1,161 @@
+{
+  "id": "safety.call-911",
+  "branch": "safety",
+  "tier": 2,
+  "title": "When to Call 911",
+  "tagline": "Stay calm, know the difference, give the facts",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Never call 911 as a joke or to test if your phone works."
+  ],
+  "requires": [
+    "safety.address-phone"
+  ],
+  "hideout_item": {
+    "id": "phone-card",
+    "name": "911 cheat sheet"
+  },
+  "card": {
+    "name": "Calm Caller",
+    "flavor": "Where, what, stay on the line."
+  },
+  "irl_quest": {
+    "title": "Fridge number check",
+    "do": "With a parent, post your home address and cross-street near the kitchen fridge."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "real-emergency",
+      "star": 1,
+      "title": "Real Emergency or Not?",
+      "band": "1-2",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Which of these is a REAL 911 emergency?",
+          "say": "Call 911 when someone is badly hurt, can't wake up, there's a fire, or someone is in immediate danger.",
+          "interact": {
+            "type": "pick",
+            "prompt": "When should you dial 911?",
+            "options": [
+              "A fire starts in the kitchen",
+              "You lost your TV remote",
+              "Your Wi-Fi stopped working"
+            ],
+            "answer": "A fire starts in the kitchen",
+            "why": "911 lines are strictly for life-safety emergencies like fires, serious injuries, or danger."
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "If you ever dial 911 by accident, what do you do?",
+          "say": "Don't hang up! Just stay on the line and calmly say it was an accident so they know you're safe.",
+          "interact": {
+            "type": "pick",
+            "prompt": "If you misdial 911:",
+            "options": [
+              "Stay on the line and tell them it was an accident",
+              "Hang up immediately and hide",
+              "Turn off the phone"
+            ],
+            "answer": "Stay on the line and tell them it was an accident",
+            "why": "Hanging up makes dispatchers think something might be wrong and they may send help to check."
+          }
+        }
+      ]
+    },
+    {
+      "id": "what-to-say",
+      "star": 2,
+      "title": "What to Say to 911",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Practice answering the dispatcher calmly.",
+          "say": "The dispatcher asks your location FIRST so help can start rolling right away while you keep talking.",
+          "interact": {
+            "type": "branch",
+            "prompt": "Answer the 911 dispatcher",
+            "start": "q1",
+            "nodes": {
+              "q1": {
+                "text": "911, what is the address of your emergency?",
+                "choices": [
+                  {
+                    "label": "Give my full street address and city clearly",
+                    "next": "q2",
+                    "good": true,
+                    "why": "Giving your exact address first lets help start heading to you immediately."
+                  },
+                  {
+                    "label": "Shout 'Hurry!' without saying where I am",
+                    "next": "q2",
+                    "good": false,
+                    "why": "They can't send help until they know your location."
+                  }
+                ]
+              },
+              "q2": {
+                "text": "Tell me what happened and if anyone is hurt.",
+                "choices": [
+                  {
+                    "label": "Give short clear facts and stay on the line",
+                    "next": "done",
+                    "good": true,
+                    "why": "Short facts help dispatchers send the right team—never hang up until they say so."
+                  },
+                  {
+                    "label": "Hang up right away",
+                    "next": "done",
+                    "good": false,
+                    "why": "Stay on the line until the dispatcher tells you it's okay to hang up."
+                  }
+                ]
+              },
+              "done": {
+                "text": "Great job—help is on the way. Stay on the line until I tell you to hang up."
+              }
+            }
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "Who decides when the 911 call ends?",
+          "say": "Dispatchers may need more details or want you to stay connected until help arrives.",
+          "interact": {
+            "type": "pick",
+            "prompt": "When can you hang up on 911?",
+            "options": [
+              "When the dispatcher says it's okay",
+              "As soon as you give your address",
+              "Whenever you feel nervous"
+            ],
+            "answer": "When the dispatcher says it's okay",
+            "why": "Staying on the line lets them guide you until help gets there."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "911 emergency identification and dispatcher script"
+    }
+  ]
+}

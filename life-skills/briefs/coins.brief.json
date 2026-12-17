@@ -1,0 +1,34 @@
+{
+  "scene": "coins.svg",
+  "object": "Four standard US coins laid out flat in a row on a light tabletop: penny, nickel, dime, and quarter, scaled to realistic relative sizes",
+  "view": "top-down, centered, simple bold line art",
+  "states": [
+    {
+      "name": "all-four",
+      "what": "Penny (1¢), nickel (5¢), dime (10¢), and quarter (25¢) clearly spaced side by side"
+    },
+    {
+      "name": "making-change",
+      "what": "Price tag showing 75¢ beside a small pile of quarters, dimes, and nickels"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-penny",
+      "what": "Over the copper penny (1¢)"
+    },
+    {
+      "id": "hot-nickel",
+      "what": "Over the smooth-edged nickel (5¢)"
+    },
+    {
+      "id": "hot-dime",
+      "what": "Over the smallest ridged dime (10¢)"
+    },
+    {
+      "id": "hot-quarter",
+      "what": "Over the largest quarter (25¢)"
+    }
+  ],
+  "guides": []
+}

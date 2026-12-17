@@ -1,0 +1,97 @@
+{
+  "id": "fixer.unclog-toilet",
+  "branch": "fixer",
+  "tier": 2,
+  "title": "Plunger Hero",
+  "tagline": "Fix a clogged toilet without flooding the floor",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Wash your hands with soap and water immediately after."
+  ],
+  "requires": [
+    "fixer.toolbox"
+  ],
+  "hideout_item": {
+    "id": "flange-plunger",
+    "name": "Flange toilet plunger"
+  },
+  "card": {
+    "name": "Flood Stopper",
+    "flavor": "Stop flushing. Flange plunger seals."
+  },
+  "irl_quest": {
+    "title": "Spot the plunger",
+    "do": "Check which bathroom in your house has a flange plunger (with the extra rubber lip) instead of a flat sink plunger."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "unclog-toilet",
+      "star": 1,
+      "title": "Unclog a Toilet",
+      "band": "6-8",
+      "scene": "toilet.svg",
+      "steps": [
+        {
+          "state": [
+            "clogged"
+          ],
+          "show": "The water is rising high. What is rule #1?",
+          "say": "Never flush a clogged toilet a second time—that's how water spills right over the rim onto the floor.",
+          "interact": {
+            "type": "pick",
+            "prompt": "First move when a toilet won't drain?",
+            "options": [
+              "Stop flushing immediately",
+              "Flush two more times to push it",
+              "Dump hot soapy water in"
+            ],
+            "answer": "Stop flushing immediately",
+            "why": "Adding another tank of water into a blocked bowl causes an overflow."
+          }
+        },
+        {
+          "state": [
+            "flange-out"
+          ],
+          "show": "Pick the plunger built for toilets.",
+          "say": "A flange plunger has an extra fold-out rubber lip that seals tight inside the curved bowl opening.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-flange",
+            "prompt": "Tap the rubber flange lip",
+            "done": [
+              "sealed"
+            ]
+          }
+        },
+        {
+          "state": [
+            "sealed"
+          ],
+          "show": "Push gently first to squeeze air out, then plunge straight up and down.",
+          "say": "Keep the rubber sealed underwater and give 5 or 6 steady pushes until the water drops.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-plunge",
+            "dir": "down",
+            "min": 50,
+            "prompt": "Push down to plunge the drain",
+            "done": [
+              "clear"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "toilet unclogging sequence and flange plunger seal"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "money.unit-price",
+  "branch": "money",
+  "tier": 2,
+  "title": "Spot the Better Deal",
+  "tagline": "Ignore the big sticker—read the tiny unit price",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.needs-wants"
+  ],
+  "hideout_item": {
+    "id": "magnifier",
+    "name": "Deal magnifier"
+  },
+  "card": {
+    "name": "Unit Price Pro",
+    "flavor": "Per ounce tells the truth."
+  },
+  "irl_quest": {
+    "title": "Aisle challenge",
+    "do": "Next time you're at the grocery store, compare the small unit price box on two cereal boxes."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "unit-prices",
+      "star": 1,
+      "title": "Unit Prices",
+      "band": "6-8",
+      "scene": "price-tag.svg",
+      "steps": [
+        {
+          "state": [
+            "compare"
+          ],
+          "show": "Brand A costs $3.60 total. Brand B costs $4.00. Tap the better deal per ounce.",
+          "say": "Don't just grab the smaller total price! Check the tiny unit price box in the corner to see what you pay per ounce.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-unit-b",
+            "prompt": "Tap the lower unit price ($/oz)",
+            "done": [
+              "winner"
+            ]
+          }
+        },
+        {
+          "state": [
+            "winner"
+          ],
+          "show": "Why is Brand B ($0.20/oz) the better value than Brand A ($0.30/oz)?",
+          "say": "You save 10 cents on every single ounce of cereal—even though the box costs 40 cents more upfront.",
+          "interact": {
+            "type": "pick",
+            "prompt": "What does 'unit price' tell you?",
+            "options": [
+              "The cost for one equal measure (like 1 oz)",
+              "The store's birthday",
+              "How many calories are inside"
+            ],
+            "answer": "The cost for one equal measure (like 1 oz)",
+            "why": "Unit price lets you compare different box sizes fairly apples-to-apples."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CFPB - Shopping Smart",
+      "url": "https://www.consumerfinance.gov",
+      "license": "Public domain (US government)",
+      "used_for": "unit price comparison concept"
+    }
+  ]
+}

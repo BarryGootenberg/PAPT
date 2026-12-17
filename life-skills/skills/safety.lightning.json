@@ -1,0 +1,81 @@
+{
+  "id": "safety.lightning",
+  "branch": "safety",
+  "tier": 2,
+  "title": "When Thunder Roars",
+  "tagline": "Florida storm rule: hear thunder, get inside fast",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Wait 30 minutes after the last thunder before going back outside."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "storm-badge",
+    "name": "30-min storm timer"
+  },
+  "card": {
+    "name": "Storm Smart",
+    "flavor": "When thunder roars, go indoors."
+  },
+  "irl_quest": {
+    "title": "Spot safe shelter",
+    "do": "Next time you're at a park or sports field, point out the closest sturdy enclosed building or hard-top car."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "go-indoors",
+      "star": 1,
+      "title": "Go Indoors",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "The sky still looks bright, but you hear distant thunder. What now?",
+          "say": "Lightning can strike miles away from rain—if you're close enough to hear thunder, you're close enough to get struck.",
+          "interact": {
+            "type": "pick",
+            "prompt": "What does 'When thunder roars, go indoors' mean?",
+            "options": [
+              "Head inside a sturdy building or hard-top car right away",
+              "Keep playing until rain starts",
+              "Stand under a tall tree"
+            ],
+            "answer": "Head inside a sturdy building or hard-top car right away",
+            "why": "Open pavilions, dugouts, and trees are NOT safe during lightning storms."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "How long do you wait AFTER the last rumble of thunder?",
+          "say": "Storms double back quickly—set a 30-minute timer from the very last thunderclap.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Safe wait time after the last thunder:",
+            "options": [
+              "30 minutes",
+              "30 seconds",
+              "3 minutes"
+            ],
+            "answer": "30 minutes",
+            "why": "The National Weather Service advises waiting 30 minutes after the last thunder before resuming outdoor play."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NWS - Lightning Safety",
+      "url": "https://www.weather.gov/safety/lightning",
+      "license": "Public domain (US government)",
+      "used_for": "When Thunder Roars Go Indoors and 30-minute rule"
+    }
+  ]
+}

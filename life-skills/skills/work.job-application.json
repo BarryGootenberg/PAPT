@@ -1,0 +1,101 @@
+{
+  "id": "work.job-application",
+  "branch": "work",
+  "tier": 3,
+  "title": "Fill Out a Job Application",
+  "tagline": "Clean details, honest availability, zero blanks",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Practice info stays on your device—never type real SSNs or bank numbers into any app."
+  ],
+  "requires": [
+    "work.email-teacher"
+  ],
+  "hideout_item": {
+    "id": "clipboard",
+    "name": "Application clipboard"
+  },
+  "card": {
+    "name": "Hire-Ready",
+    "flavor": "Accurate, neat, ready to work."
+  },
+  "irl_quest": {
+    "title": "Reference check",
+    "do": "Ask one coach, teacher, or family friend if you can list them as a reference on future job applications."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "first-job-app",
+      "star": 1,
+      "title": "First-Job Application Practice",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "What should you write if an application asks for 'Availability'?",
+          "say": "Managers schedule around honest hours. Don't promise Tuesday afternoons if you have sports practice or tutoring.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Smartest way to list your work availability:",
+            "options": [
+              "Only the days and hours you can reliably show up",
+              "Put 'Anytime 24/7' and ask off later",
+              "Leave it completely blank"
+            ],
+            "answer": "Only the days and hours you can reliably show up",
+            "why": "Honest availability prevents last-minute scheduling conflicts during your first month."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Fill out a quick practice job application card (stays local).",
+          "say": "Use a clean email address, double-check spelling, and write 'N/A' instead of leaving fields empty.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "job-app-draft",
+            "prompt": "Practice job application (saved only on this device)",
+            "fields": [
+              {
+                "id": "role",
+                "label": "Position applying for",
+                "placeholder": "Cashier / Crew Member"
+              },
+              {
+                "id": "availability",
+                "label": "Days & hours available",
+                "placeholder": "Fri 4–8pm, Sat/Sun 10am–5pm"
+              },
+              {
+                "id": "experience",
+                "label": "Volunteer, club, or school experience",
+                "placeholder": "Helped run school book fair; organized sports equipment",
+                "multi": true
+              },
+              {
+                "id": "reference",
+                "label": "Reference name & role (ask permission first!)",
+                "placeholder": "Coach Miller (Varsity Track)"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "DOL ODEP - Skills to Pay the Bills (Job Readiness)",
+      "url": "https://www.dol.gov/agencies/odep/program-areas/individuals/youth/transition/soft-skills",
+      "license": "Public domain (US government)",
+      "used_for": "honest availability, clean formatting, and reference etiquette"
+    }
+  ]
+}

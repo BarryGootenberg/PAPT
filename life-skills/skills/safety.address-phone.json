@@ -1,0 +1,93 @@
+{
+  "id": "safety.address-phone",
+  "branch": "safety",
+  "tier": 1,
+  "title": "Know Your Address",
+  "tagline": "Your home address and a parent's number, locked in",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Practice info stays on your device and is never sent anywhere."
+  ],
+  "requires": [],
+  "hideout_item": {
+    "id": "id-card",
+    "name": "Practice info card"
+  },
+  "card": {
+    "name": "Home Finder",
+    "flavor": "Street, city, and parent's phone."
+  },
+  "irl_quest": {
+    "title": "Say it out loud",
+    "do": "Tell a parent your full street address, city, and one parent's phone number from memory."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "address-and-phone",
+      "star": 1,
+      "title": "Address + Parent's Phone",
+      "band": "1-2",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Why does knowing your exact street address matter?",
+          "say": "If you ever need help or call 911 from a home phone or borrow a phone, helpers need your street number to find you fast.",
+          "interact": {
+            "type": "pick",
+            "prompt": "What part of an address tells helpers your exact house?",
+            "options": [
+              "House number, street name, city, and state",
+              "Just your favorite color",
+              "Just the name of your state"
+            ],
+            "answer": "House number, street name, city, and state",
+            "why": "Every piece narrows the map right down to your front door."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Practice typing your address and a parent's phone (stays local).",
+          "say": "This form stays only on this device so you can practice typing it cleanly from memory.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "my-emergency-info",
+            "prompt": "Practice your info (saved only on this device)",
+            "fields": [
+              {
+                "id": "street",
+                "label": "Street number & name",
+                "placeholder": "123 Oak Lane"
+              },
+              {
+                "id": "city_state",
+                "label": "City and State",
+                "placeholder": "Plantation, FL"
+              },
+              {
+                "id": "parent_phone",
+                "label": "Parent's phone number",
+                "placeholder": "(954) 555-0123"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "local-only address and phone number memory practice"
+    }
+  ]
+}

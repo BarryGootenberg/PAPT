@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-helm" data-states="loose level v-straps snug-chin" role="img" aria-label="A kid wearing a bike helmet">
+<style>.sc-helm .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-helm .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-helm .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}.sc-helm .lay{opacity:0;transition:opacity .4s,transform .5s}.sc-helm .solid{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-helm .tx{font:700 12px/1 system-ui,sans-serif;fill:#1a2230}
+.sc-helm .skin{fill:#f1c9a5;stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-helm .helm{fill:var(--accent,#2f9bff);stroke:var(--ink,#eaf4ff);stroke-width:3}
+.sc-helm #helmet{transform-box:view-box;transform-origin:160px 120px;transition:transform .6s}.sc-helm.s-loose #helmet{transform:rotate(-14deg) translate(10px,-14px)}
+.sc-helm .strap{fill:none;stroke:#1f2530;stroke-width:4;stroke-linecap:round;transition:all .5s}
+.sc-helm #loose-strap{opacity:0}.sc-helm.s-loose #loose-strap{opacity:1}.sc-helm.s-loose #straps{opacity:0}
+.sc-helm #fingers{opacity:0;transition:opacity .4s}.sc-helm.s-level #fingers{opacity:1}
+.sc-helm #vmark{opacity:0;transition:opacity .4s}.sc-helm.s-v-straps #vmark,.sc-helm.s-snug-chin #vmark{opacity:1}
+.sc-helm #chin-ok{opacity:0;transition:opacity .4s}.sc-helm.s-snug-chin #chin-ok{opacity:1}
+</style>
+<path class="skin" d="M110 120 q0 -60 50 -60 q50 0 50 60 v20 q0 50 -50 54 q-50 -4 -50 -54 z"/><circle cx="142" cy="132" r="5" fill="#1a2230"/><circle cx="178" cy="132" r="5" fill="#1a2230"/><path class="ln" d="M132 120 h16 M172 120 h16" style="stroke:#7a4b2a"/><path d="M148 166 q12 8 24 0" fill="none" stroke="#7a4b2a" stroke-width="2.5"/><ellipse class="skin" cx="108" cy="138" rx="8" ry="14"/>
+<g id="helmet"><path class="helm" d="M98 104 q0 -64 62 -64 q62 0 62 64 z"/><path d="M106 102 h108" stroke="#1f2530" stroke-width="5"/><g fill="#fff" opacity=".5"><rect x="140" y="52" width="10" height="26" rx="4"/><rect x="170" y="52" width="10" height="26" rx="4"/></g></g>
+<g id="straps"><path class="strap" d="M112 104 L108 150 L132 186 M104 104 L108 150"/><rect x="104" y="146" width="10" height="8" rx="2" fill="#ffd400"/><path class="strap" d="M132 186 h56"/><rect x="152" y="182" width="16" height="10" rx="2" fill="#1f2530"/></g>
+<path id="loose-strap" class="strap" d="M112 92 q-6 50 -2 90 M208 92 q6 50 2 90"/>
+<g id="fingers"><rect x="146" y="106" width="28" height="7" rx="3" fill="#f1c9a5" stroke="#7a4b2a" stroke-width="1.5"/><rect x="146" y="113" width="28" height="7" rx="3" fill="#f1c9a5" stroke="#7a4b2a" stroke-width="1.5"/><text class="lbl" x="232" y="114" style="fill:var(--good,#2fe0b0)">2 fingers</text></g>
+<text id="vmark" class="lbl" x="62" y="152" style="fill:var(--good,#2fe0b0)">V under ear</text>
+<text id="chin-ok" class="lbl" x="196" y="200" style="fill:var(--good,#2fe0b0)">1 finger snug</text>
+<line id="pull-level" class="guide" x1="250" y1="40" x2="250" y2="110"/>
+<rect id="hot-forehead" class="hot" x="130" y="98" width="60" height="26" rx="6"/>
+<circle id="hot-v-strap" class="hot" cx="108" cy="150" r="18"/>
+<rect id="hot-chin" class="hot" x="128" y="176" width="64" height="24" rx="8"/>
+</svg>

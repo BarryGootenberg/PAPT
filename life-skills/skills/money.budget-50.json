@@ -1,0 +1,82 @@
+{
+  "id": "money.budget-50",
+  "branch": "money",
+  "tier": 2,
+  "title": "Budget $50",
+  "tagline": "Give every dollar a job before the week starts",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.needs-wants",
+    "money.save-goal"
+  ],
+  "hideout_item": {
+    "id": "budget-pad",
+    "name": "Weekly budget pad"
+  },
+  "card": {
+    "name": "Budget Boss",
+    "flavor": "Plan first, spend second."
+  },
+  "irl_quest": {
+    "title": "Mock $50 week",
+    "do": "Write down how you'd split $50 across snacks/needs, fun wants, and savings for one full week."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "one-week-50",
+      "star": 1,
+      "title": "One Week, $50",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "You have $50 for the week. What do you set aside FIRST?",
+          "say": "Paying yourself first—moving savings aside before you start spending—makes hitting goals way easier.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Smartest first move with $50 for the week?",
+            "options": [
+              "Set aside needs and savings first, then plan fun money",
+              "Spend it all Monday and hope for the best",
+              "Forget to track what you spend"
+            ],
+            "answer": "Set aside needs and savings first, then plan fun money",
+            "why": "A simple plan covers essentials and savings before impulse spending eats up the cash."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "If you spend $20 on lunch, $15 on a game, and save $15, how much is left?",
+          "say": "A budget only works when your total plan matches the actual cash you have.",
+          "interact": {
+            "type": "pick",
+            "prompt": "$50 minus ($20 + $15 + $15) equals:",
+            "options": [
+              "$0 left unassigned (every dollar has a job)",
+              "$15 left",
+              "$20 left"
+            ],
+            "answer": "$0 left unassigned (every dollar has a job)",
+            "why": "Assigning every dollar—including savings—prevents surprise shortfalls at the end of the week."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CFPB - Budgeting Basics",
+      "url": "https://www.consumerfinance.gov",
+      "license": "Public domain (US government)",
+      "used_for": "giving every dollar a job and prioritizing needs/savings"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "money.save-goal",
+  "branch": "money",
+  "tier": 2,
+  "title": "Save for Something",
+  "tagline": "Turn a big price tag into tiny weekly wins",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.coins"
+  ],
+  "hideout_item": {
+    "id": "savings-jar",
+    "name": "Goal savings jar"
+  },
+  "card": {
+    "name": "Goal Crusher",
+    "flavor": "Small drops fill the jar."
+  },
+  "irl_quest": {
+    "title": "Pick one goal",
+    "do": "Write down one thing you want to save for, its price, and how many weeks it would take at $5 a week."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "savings-jar-plan",
+      "star": 1,
+      "title": "Savings Jar Plan",
+      "band": "3-5",
+      "scene": "jar.svg",
+      "steps": [
+        {
+          "state": [
+            "empty"
+          ],
+          "show": "Drop $5 into your jar to start your $20 goal.",
+          "say": "Putting a name and price right on the jar reminds you why you're saving instead of spending on random snacks.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-drop",
+            "dir": "down",
+            "min": 50,
+            "prompt": "Drag the $5 bill into the jar",
+            "done": [
+              "half"
+            ]
+          }
+        },
+        {
+          "state": [
+            "half"
+          ],
+          "show": "Your goal is $20. You save $5 every week. How many weeks to hit $20?",
+          "say": "Divide your goal price by how much you save each week to see your finish line.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Weeks to reach $20 saving $5/week:",
+            "options": [
+              "4 weeks",
+              "2 weeks",
+              "10 weeks"
+            ],
+            "answer": "4 weeks",
+            "why": "$5 × 4 weeks = $20—goal reached!"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CFPB - Money As You Grow",
+      "url": "https://www.consumerfinance.gov",
+      "license": "Public domain (US government)",
+      "used_for": "breaking a savings goal into weekly steps"
+    }
+  ]
+}

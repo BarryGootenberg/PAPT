@@ -1,0 +1,34 @@
+{
+  "scene": "paystub.svg",
+  "object": "A clean sample paper pay stub showing employee pay period, Gross Pay ($400.00), Federal Income Tax (-$28.00), Social Security (-$24.80), Medicare (-$5.80), and Net Pay / Take-Home ($341.40)",
+  "view": "top-down, centered, simple bold line art",
+  "states": [
+    {
+      "name": "overview",
+      "what": "Full sample pay stub with every line item clearly readable and unhighlighted"
+    },
+    {
+      "name": "highlighted",
+      "what": "Same pay stub with key deduction rows and the Net Pay box outlined cleanly"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-gross",
+      "what": "Over the Gross Pay line ($400.00)"
+    },
+    {
+      "id": "hot-fed-tax",
+      "what": "Over the Federal Income Tax deduction line"
+    },
+    {
+      "id": "hot-fica",
+      "what": "Over the Social Security and Medicare deduction lines"
+    },
+    {
+      "id": "hot-net",
+      "what": "Over the bold Net Pay / Take-Home Pay box ($341.40)"
+    }
+  ],
+  "guides": []
+}

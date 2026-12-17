@@ -1,0 +1,97 @@
+{
+  "id": "money.lease",
+  "branch": "money",
+  "tier": 4,
+  "title": "Read a Lease",
+  "tagline": "Spot the four numbers that matter before signing",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.paycheck-budget"
+  ],
+  "hideout_item": {
+    "id": "house-key",
+    "name": "Apartment key tag"
+  },
+  "card": {
+    "name": "Contract Reader",
+    "flavor": "Read every line before you sign."
+  },
+  "irl_quest": {
+    "title": "Checklist talk",
+    "do": "Ask a parent what two things they always check first on a rental lease or contract."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "lease-clauses",
+      "star": 1,
+      "title": "Rent, Deposit, Term, Rules",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "What is a security deposit on an apartment lease?",
+          "say": "A security deposit is refundable money held by the landlord in case there's unpaid rent or damage beyond normal wear.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Purpose of a rental security deposit:",
+            "options": [
+              "Refundable money held to cover damages or unpaid rent",
+              "A free pizza coupon",
+              "The landlord's birthday gift"
+            ],
+            "answer": "Refundable money held to cover damages or unpaid rent",
+            "why": "Taking dated move-in photos helps protect your deposit when you move out."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "A landlord promises 'pets are totally free' verbally, but the written lease says 'no pets.'",
+          "say": "Always get verbal promises added in writing before you sign any contract.",
+          "interact": {
+            "type": "branch",
+            "prompt": "How do you handle the mismatch?",
+            "start": "l1",
+            "nodes": {
+              "l1": {
+                "text": "The lease says 'No Pets,' but the agent says, 'Don't worry, we'll overlook it.'",
+                "choices": [
+                  {
+                    "label": "Politely ask to update the written lease before signing",
+                    "next": "done",
+                    "good": true,
+                    "why": "Only what is written and signed on the lease legally counts."
+                  },
+                  {
+                    "label": "Sign it anyway and trust the handshake",
+                    "next": "done",
+                    "good": false,
+                    "why": "Verbal side comments don't override the written contract later."
+                  }
+                ]
+              },
+              "done": {
+                "text": "Always read the full term, monthly rent, deposit rules, and get changes in writing."
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CFPB - Renting & Lease Basics",
+      "url": "https://www.consumerfinance.gov",
+      "license": "Public domain (US government)",
+      "used_for": "security deposit, lease terms, and written-agreement basics"
+    }
+  ]
+}

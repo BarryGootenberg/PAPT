@@ -1,0 +1,98 @@
+{
+  "id": "fixer.breaker-water",
+  "branch": "fixer",
+  "tier": 3,
+  "title": "Find the Shutoffs",
+  "tagline": "Know where power and water turn off in an emergency",
+  "hazards": [
+    "electric"
+  ],
+  "together": true,
+  "safety": [
+    "NEVER open the electrical breaker panel yourself.",
+    "Find and label only—an adult operates the switches."
+  ],
+  "requires": [
+    "fixer.toolbox"
+  ],
+  "hideout_item": {
+    "id": "shutoff-tag",
+    "name": "Emergency shutoff tag"
+  },
+  "card": {
+    "name": "Home Scout",
+    "flavor": "Find it now, never panic later."
+  },
+  "irl_quest": {
+    "title": "Label walk",
+    "do": "Walk with a parent to locate (not open) your home's breaker box and main water shutoff valve."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "find-and-label",
+      "star": 1,
+      "title": "Find & Label Shutoffs",
+      "band": "9-12",
+      "scene": "utility.svg",
+      "steps": [
+        {
+          "state": [
+            "overview"
+          ],
+          "show": "Tap the CLOSED electrical breaker box to mark its location.",
+          "say": "In an electrical emergency, knowing which wall holds the breaker box saves precious seconds. Never open it yourself.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-panel",
+            "prompt": "Tap the closed breaker panel box",
+            "done": [
+              "panel-labeled"
+            ]
+          }
+        },
+        {
+          "state": [
+            "panel-labeled"
+          ],
+          "show": "Now tap the main water shutoff valve.",
+          "say": "If a pipe ever bursts inside the wall, turning off this valve stops flooding fast.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-valve",
+            "prompt": "Tap the main water valve",
+            "done": [
+              "valve-labeled"
+            ]
+          }
+        },
+        {
+          "state": [
+            "valve-labeled"
+          ],
+          "show": "What should you do if you see sparks or smell burning at the panel?",
+          "say": "Never touch a hot or sparking electrical box—leave the area and call for adult or emergency help.",
+          "interact": {
+            "type": "pick",
+            "prompt": "If a breaker box is buzzing, smoking, or hot:",
+            "options": [
+              "Stay back, get everyone out, and call 911",
+              "Open the door and flip every switch",
+              "Spray water on it"
+            ],
+            "answer": "Stay back, get everyone out, and call 911",
+            "why": "Sparks, heat, or smoke indicate a dangerous electrical fault that only trained pros should handle."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ready.gov - Home Safety",
+      "url": "https://www.ready.gov",
+      "license": "Public domain (US government)",
+      "used_for": "knowing utility shutoff locations"
+    }
+  ]
+}

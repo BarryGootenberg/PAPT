@@ -1,0 +1,99 @@
+{
+  "id": "work.personal-statement",
+  "branch": "work",
+  "tier": 4,
+  "title": "Write Your Story",
+  "tagline": "Hook, turning point, growth—your voice on one page",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Your story draft stays strictly on your device—nothing is uploaded."
+  ],
+  "requires": [
+    "work.pro-email",
+    "work.college-trade-timeline"
+  ],
+  "hideout_item": {
+    "id": "fountain-pen",
+    "name": "Storyteller pen"
+  },
+  "card": {
+    "name": "Own Story",
+    "flavor": "Specific beats fancy every time."
+  },
+  "irl_quest": {
+    "title": "Two-minute brainstorm",
+    "do": "Jot down three small moments when you solved a problem, helped someone, or learned something the hard way."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "story-outline",
+      "star": 1,
+      "title": "Hook → Challenge → Growth",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Which opening line grabs a reader's attention fastest?",
+          "say": "Skip cliché openers like 'Since I was a little kid...' Drop the reader right into one real, vivid moment.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Strongest opening hook for a personal statement:",
+            "options": [
+              "The screw stripped three minutes before the robotics match started.",
+              "Hello, my name is Sam and I am a hard worker.",
+              "Dictionaries define success as trying hard."
+            ],
+            "answer": "The screw stripped three minutes before the robotics match started.",
+            "why": "A specific moment pulls the reader straight into your story and proves your traits through action."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Outline your own 3-beat personal statement (stays local).",
+          "say": "Great stories don't need to be dramatic—they just need to be honestly yours and show how you grew.",
+          "interact": {
+            "type": "form",
+            "local": true,
+            "output": "personal-statement-draft",
+            "prompt": "Draft your 3-part story outline (saved only on this device)",
+            "fields": [
+              {
+                "id": "hook",
+                "label": "1. Hook (one specific moment)",
+                "placeholder": "Describe a quick scene where something changed or challenged you",
+                "multi": true
+              },
+              {
+                "id": "action",
+                "label": "2. What you did about it",
+                "placeholder": "What steps did you take to adapt, learn, or help?",
+                "multi": true
+              },
+              {
+                "id": "growth",
+                "label": "3. What you learned / carry forward",
+                "placeholder": "How does that moment shape what you want to do next?",
+                "multi": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "Hook-Action-Growth personal statement outline"
+    }
+  ]
+}

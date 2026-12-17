@@ -1,0 +1,40 @@
+{
+  "scene": "car-tire.svg",
+  "object": "Open driver-side car door frame showing the yellow-and-white tire placard sticker, paired with a close-up of a car tire valve stem and digital/pencil pressure gauge",
+  "view": "front-angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "door-jamb",
+      "what": "Driver-side door jamb displaying the rectangular manufacturer tire pressure sticker"
+    },
+    {
+      "name": "sticker-zoom",
+      "what": "Close-up of sticker reading 'COLD TIRE PRESSURE: 35 PSI'"
+    },
+    {
+      "name": "valve-check",
+      "what": "Tire pressure gauge pressed squarely onto the tire valve stem"
+    },
+    {
+      "name": "done",
+      "what": "Gauge showing exact target PSI and valve cap screwed back on"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-sticker",
+      "what": "Over the tire placard sticker inside the driver door frame"
+    },
+    {
+      "id": "hot-valve",
+      "what": "Over the uncapped valve stem on the car wheel"
+    }
+  ],
+  "guides": [
+    {
+      "id": "mv-press-gauge",
+      "dir": "left",
+      "what": "Arrow pressing the gauge straight and flat onto the valve stem"
+    }
+  ]
+}

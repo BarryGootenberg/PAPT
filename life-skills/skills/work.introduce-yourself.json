@@ -1,0 +1,95 @@
+{
+  "id": "work.introduce-yourself",
+  "branch": "work",
+  "tier": 1,
+  "title": "Say Hi Like a Boss",
+  "tagline": "Name, eye contact, and a confident hello",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "name-badge",
+    "name": "Gold name tag"
+  },
+  "card": {
+    "name": "First Impression",
+    "flavor": "Smile, name, nice to meet you."
+  },
+  "irl_quest": {
+    "title": "Practice the hello",
+    "do": "Introduce yourself to a parent or family friend using eye contact, your name, and a friendly handshake."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "name-eye-handshake",
+      "star": 1,
+      "title": "Name, Eye Contact, Handshake",
+      "band": "1-2",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "A new coach smiles and says hi. How do you answer?",
+          "say": "Look toward their eyes, smile, and say your name clearly so they can hear you the first time.",
+          "interact": {
+            "type": "branch",
+            "prompt": "Meet a new coach or neighbor",
+            "start": "hi",
+            "nodes": {
+              "hi": {
+                "text": "Hi there! Welcome to the team. What's your name?",
+                "choices": [
+                  {
+                    "label": "Look up, smile, and say 'Hi, I'm [name]. Nice to meet you!'",
+                    "next": "end",
+                    "good": true,
+                    "why": "Clear voice, friendly smile, and eye contact make a strong first impression."
+                  },
+                  {
+                    "label": "Stare at the ground and stay silent",
+                    "next": "end",
+                    "good": false,
+                    "why": "It's okay to feel shy, but saying a quick hello helps people feel welcomed too."
+                  }
+                ]
+              },
+              "end": {
+                "text": "Awesome! Now you're ready to shake hands or give a friendly wave."
+              }
+            }
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "How tight should a friendly handshake be?",
+          "say": "Not a limp noodle and not a bone-crusher—just a firm, brief shake for one or two seconds.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best handshake strength:",
+            "options": [
+              "Firm and gentle (1–2 seconds)",
+              "Squeeze as hard as you can",
+              "Hold on for 10 seconds"
+            ],
+            "answer": "Firm and gentle (1–2 seconds)",
+            "why": "A brief, firm handshake shows confidence and respect."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "age-appropriate self-introduction and handshake basics"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "money.paycheck-budget",
+  "branch": "money",
+  "tier": 3,
+  "title": "Budget a Paycheck",
+  "tagline": "One common framework: needs, wants, and savings",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.budget-50",
+    "money.pay-stub"
+  ],
+  "hideout_item": {
+    "id": "pay-pie",
+    "name": "50/30/20 wheel"
+  },
+  "card": {
+    "name": "Paycheck Planner",
+    "flavor": "Budget from net, never gross."
+  },
+  "irl_quest": {
+    "title": "Try the split",
+    "do": "Take a sample $200 net paycheck and calculate a 50% needs / 30% wants / 20% savings split on paper."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "needs-wants-savings",
+      "star": 1,
+      "title": "One Common Plan",
+      "band": "9-12",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "When budgeting a paycheck, which number do you start with?",
+          "say": "Always build your plan from net (take-home) pay—money that actually hits your account—not gross pay.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Build your paycheck budget using:",
+            "options": [
+              "Net (take-home) pay after taxes",
+              "Gross pay before taxes",
+              "Next year's guessed pay"
+            ],
+            "answer": "Net (take-home) pay after taxes",
+            "why": "Budgeting with gross pay leads to overspending because taxes already took a slice."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "One common rule-of-thumb split is 50/30/20.",
+          "say": "50% toward needs, 30% toward wants, and 20% toward savings—you can adjust those percentages to fit real life.",
+          "interact": {
+            "type": "pick",
+            "prompt": "In the 50/30/20 framework, what does the 20% stand for?",
+            "options": [
+              "Savings (and future goals)",
+              "Fast food",
+              "Movie tickets"
+            ],
+            "answer": "Savings (and future goals)",
+            "why": "Setting aside a slice for savings helps build an emergency cushion over time."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CFPB - Managing Your Paycheck",
+      "url": "https://www.consumerfinance.gov",
+      "license": "Public domain (US government)",
+      "used_for": "net-pay budgeting and needs/wants/savings framework"
+    }
+  ]
+}

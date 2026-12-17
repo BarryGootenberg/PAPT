@@ -1,0 +1,44 @@
+{
+  "scene": "helmet.svg",
+  "object": "Side and front view of a kid's head wearing a bicycle helmet showing the front brim, side V-straps, and chin buckle",
+  "view": "side-angled, centered, simple bold line art",
+  "states": [
+    {
+      "name": "loose",
+      "what": "Helmet tilted slightly back on head with loose dangling chin straps"
+    },
+    {
+      "name": "level",
+      "what": "Helmet sitting level and low, two finger-widths above the eyebrows"
+    },
+    {
+      "name": "v-straps",
+      "what": "Close-up of the side strap sliders forming a neat V shape right under the ear"
+    },
+    {
+      "name": "snug-chin",
+      "what": "Chin buckle clipped snug with one finger fitting under the strap when mouth opens wide"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-forehead",
+      "what": "Space between the eyebrows and front helmet brim"
+    },
+    {
+      "id": "hot-v-strap",
+      "what": "Side strap slider meeting just under the ear"
+    },
+    {
+      "id": "hot-chin",
+      "what": "Buckled chin strap under the jaw"
+    }
+  ],
+  "guides": [
+    {
+      "id": "pull-level",
+      "dir": "down",
+      "what": "Arrow pulling the front of the helmet down level over the forehead"
+    }
+  ]
+}

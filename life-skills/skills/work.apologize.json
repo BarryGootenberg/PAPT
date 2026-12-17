@@ -1,0 +1,100 @@
+{
+  "id": "work.apologize",
+  "branch": "work",
+  "tier": 1,
+  "title": "Say Sorry Right",
+  "tagline": "A real apology owns it and fixes it",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "peace-branch",
+    "name": "Reset token"
+  },
+  "card": {
+    "name": "Real One",
+    "flavor": "Own it, skip excuses, make it right."
+  },
+  "irl_quest": {
+    "title": "Spot the 'but'",
+    "do": "Catch yourself if you ever say 'I'm sorry, BUT...' today—and try a clean apology with no excuses."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "real-apology",
+      "star": 1,
+      "title": "A Real Apology",
+      "band": "3-5",
+      "scene": "chat.svg",
+      "steps": [
+        {
+          "state": [
+            "talk"
+          ],
+          "show": "Order the four parts of a real apology.",
+          "say": "Adding 'but' erases the apology. Own what happened, say how you'll fix it, and mean it.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the 4 apology steps",
+            "items": [
+              "Offer to fix it or do better next time",
+              "Say 'I'm sorry' clearly",
+              "Name what you did wrong",
+              "Listen to the other person"
+            ],
+            "answer": [
+              "Say 'I'm sorry' clearly",
+              "Name what you did wrong",
+              "Offer to fix it or do better next time",
+              "Listen to the other person"
+            ]
+          }
+        },
+        {
+          "state": [
+            "end"
+          ],
+          "show": "You accidentally spilled water on your friend's drawing.",
+          "say": "Pick the apology that takes real responsibility.",
+          "interact": {
+            "type": "branch",
+            "prompt": "Choose your apology",
+            "start": "a1",
+            "nodes": {
+              "a1": {
+                "text": "Oh no! My drawing got soaked!",
+                "choices": [
+                  {
+                    "label": "'I'm sorry I knocked my cup over. Let me grab towels and help redraw it.'",
+                    "next": "done",
+                    "good": true,
+                    "why": "Direct, honest, and offers a real fix right away."
+                  },
+                  {
+                    "label": "'I'm sorry, but you put your paper too close to my cup.'",
+                    "next": "done",
+                    "good": false,
+                    "why": "Blaming the other person with 'but' cancels out the apology."
+                  }
+                ]
+              },
+              "done": {
+                "text": "Owning mistakes fast builds trust faster than pretending they didn't happen."
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "4-part accountability apology structure"
+    }
+  ]
+}

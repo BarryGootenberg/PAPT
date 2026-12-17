@@ -1,0 +1,89 @@
+{
+  "id": "safety.first-aid",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Small Cuts and Burns",
+  "tagline": "Clean, cool, cover—and know when to get help",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "For big cuts, bad burns, or bleeding that won't stop, get an adult or call 911.",
+    "No medicine names or doses—stick to basic first aid only."
+  ],
+  "requires": [
+    "safety.call-911"
+  ],
+  "hideout_item": {
+    "id": "first-aid-box",
+    "name": "Compact first-aid kit"
+  },
+  "card": {
+    "name": "Cool Head",
+    "flavor": "Clean water, gentle cover, get help."
+  },
+  "irl_quest": {
+    "title": "Kit tour",
+    "do": "With a parent, find your home first-aid kit and spot where the clean bandages and adhesive strips are kept."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "minor-cuts-burns",
+      "star": 1,
+      "title": "Minor Cuts & Burns",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Order the steps for a small scraped knee or paper cut.",
+          "say": "Always wash your hands first so you don't push new germs into the scrape.",
+          "interact": {
+            "type": "order",
+            "prompt": "Order the minor cut steps",
+            "items": [
+              "Cover with a clean bandage",
+              "Wash your own hands first",
+              "Rinse cut gently with clean running water",
+              "Press gently with clean cloth to stop bleeding"
+            ],
+            "answer": [
+              "Wash your own hands first",
+              "Press gently with clean cloth to stop bleeding",
+              "Rinse cut gently with clean running water",
+              "Cover with a clean bandage"
+            ]
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "You bumped a warm pan and got a tiny red minor burn. What goes on it?",
+          "say": "Use cool (not ice-cold) running water for about 10 minutes. Skip butter, ice, or toothpaste—they trap heat.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best first step for a small minor burn?",
+            "options": [
+              "Run cool (not icy) water over it for ~10 minutes",
+              "Rub butter or oil on it",
+              "Press ice cubes straight onto the skin"
+            ],
+            "answer": "Run cool (not icy) water over it for ~10 minutes",
+            "why": "Cool running water pulls heat out gently without freezing or trapping heat in the skin."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "minor cut cleaning/covering and cool-water minor burn care without medication"
+    }
+  ]
+}

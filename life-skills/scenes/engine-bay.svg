@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" class="scene sc-engine" data-states="bay-overview dipstick-out coolant-tank" role="img" aria-label="A car engine bay">
+<style>.sc-engine .ln{fill:none;stroke:var(--ink,#eaf4ff);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.sc-engine .counter{fill:color-mix(in srgb,var(--panel2,#11284a) 80%,transparent);stroke:var(--line,#1f4f86);stroke-width:2}.sc-engine .lbl{font:700 11px/1 system-ui,sans-serif;fill:var(--muted,#8fb0d3)}.sc-engine .lay{opacity:0;transition:opacity .4s,transform .5s}.sc-engine .solid{fill:var(--panel2,#11284a);stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-engine .tx{font:700 12px/1 system-ui,sans-serif;fill:#1a2230}
+.sc-engine .eng{fill:#3a404d;stroke:var(--ink,#eaf4ff);stroke-width:2.5}.sc-engine .tank{fill:color-mix(in srgb,#fff 25%,transparent);stroke:var(--ink,#eaf4ff);stroke-width:2.5}
+.sc-engine.s-dipstick-out #stick-zoom,.sc-engine.s-coolant-tank #cool-zoom{opacity:1}
+.sc-engine #dip{transition:transform .6s}.sc-engine.s-dipstick-out #dip{transform:translateY(-40px)}
+</style>
+<path d="M20 40 h280 l-20 180 h-240 z" fill="var(--panel2,#11284a)" stroke="var(--line,#1f4f86)" stroke-width="2"/>
+<rect class="eng" x="80" y="80" width="140" height="100" rx="12"/><g stroke="#5a6470" stroke-width="3"><line x1="96" y1="90" x2="96" y2="170"/><line x1="114" y1="90" x2="114" y2="170"/><line x1="132" y1="90" x2="132" y2="170"/><line x1="150" y1="90" x2="150" y2="170"/><line x1="168" y1="90" x2="168" y2="170"/><line x1="186" y1="90" x2="186" y2="170"/><line x1="204" y1="90" x2="204" y2="170"/></g>
+<g id="dip"><rect x="146" y="40" width="6" height="60" fill="#c7cfda"/><circle cx="149" cy="40" r="11" fill="none" stroke="#ffd400" stroke-width="6"/></g>
+<g><rect class="tank" x="238" y="70" width="44" height="60" rx="8"/><rect x="242" y="98" width="36" height="28" rx="4" fill="#ff6fb5" opacity=".7"/><line x1="236" y1="88" x2="248" y2="88" stroke="#fff" stroke-width="2"/><line x1="236" y1="116" x2="248" y2="116" stroke="#fff" stroke-width="2"/><rect x="250" y="62" width="20" height="10" rx="3" fill="#ffd400"/></g>
+<g id="stick-zoom" class="lay"><rect x="20" y="186" width="280" height="42" rx="8" fill="var(--bg,#07111f)" stroke="var(--accent2,#31d0ff)" stroke-width="2"/><rect x="40" y="203" width="220" height="8" rx="4" fill="#c7cfda"/><rect x="40" y="203" width="150" height="8" rx="4" fill="#b98b2e"/><circle cx="130" cy="207" r="5" fill="#fff"/><circle cx="200" cy="207" r="5" fill="#fff"/><text class="lbl" x="118" y="198" style="fill:#fff">MIN</text><text class="lbl" x="186" y="198" style="fill:#fff">MAX</text></g>
+<g id="cool-zoom" class="lay"><rect x="20" y="186" width="280" height="42" rx="8" fill="var(--bg,#07111f)" stroke="var(--accent2,#31d0ff)" stroke-width="2"/><text class="lbl" x="34" y="212" style="fill:#fff">Coolant: check the lines from OUTSIDE. Never open hot.</text></g>
+<line id="pull-dipstick" class="guide" x1="170" y1="110" x2="170" y2="30"/>
+<circle id="hot-dipstick" class="hot" cx="149" cy="40" r="20"/>
+<rect id="hot-coolant" class="hot" x="230" y="60" width="60" height="76" rx="10"/>
+</svg>

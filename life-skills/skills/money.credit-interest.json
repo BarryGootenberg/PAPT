@@ -1,0 +1,97 @@
+{
+  "id": "money.credit-interest",
+  "branch": "money",
+  "tier": 3,
+  "title": "Credit Cards, Decoded",
+  "tagline": "How interest works and the minimum-payment trap",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.bank-account"
+  ],
+  "hideout_item": {
+    "id": "apr-card",
+    "name": "Interest meter"
+  },
+  "card": {
+    "name": "Interest Wise",
+    "flavor": "Full statement avoids interest."
+  },
+  "irl_quest": {
+    "title": "Spot APR",
+    "do": "With a parent, look at a sample credit card statement box and find the Annual Percentage Rate (APR)."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "interest-min-trap",
+      "star": 1,
+      "title": "Interest & Minimum Payments",
+      "band": "9-12",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "How does a credit card differ from a debit card?",
+          "say": "A debit card pulls your own money right out of checking; a credit card borrows money you have to pay back.",
+          "interact": {
+            "type": "pick",
+            "prompt": "When you pay only the 'minimum payment' on a balance:",
+            "options": [
+              "Interest keeps adding onto what's left",
+              "The rest of the bill disappears free",
+              "The bank pays you a bonus"
+            ],
+            "answer": "Interest keeps adding onto what's left",
+            "why": "Carrying a balance means interest charges grow each month, making the original item cost much more."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "What happens when you pay the full statement balance by the due date?",
+          "say": "Paying the full statement balance on time lets you avoid interest charges on everyday purchases.",
+          "interact": {
+            "type": "branch",
+            "prompt": "Your monthly statement is $100 due Friday.",
+            "start": "s1",
+            "nodes": {
+              "s1": {
+                "text": "Statement balance: $100. Minimum payment: $25. How does the balance behave?",
+                "choices": [
+                  {
+                    "label": "Pay the full $100 on time to avoid interest",
+                    "next": "end",
+                    "good": true,
+                    "why": "Paying the full statement balance each month avoids interest charges."
+                  },
+                  {
+                    "label": "Pay only $25 and leave $75 rolling",
+                    "next": "end",
+                    "good": false,
+                    "why": "The remaining $75 starts racking up interest charges at the card's APR."
+                  }
+                ]
+              },
+              "end": {
+                "text": "Knowing how APR and minimum payments work keeps you in control of borrowed money."
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CFPB - Credit Cards & Interest",
+      "url": "https://www.consumerfinance.gov",
+      "license": "Public domain (US government)",
+      "used_for": "credit vs debit, APR, and minimum payment mechanics"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "safety.scam-spotting",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Scam Detector",
+  "tagline": "Spot fake texts and 'free V-Bucks' traps instantly",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "safety.online-privacy"
+  ],
+  "hideout_item": {
+    "id": "scam-radar",
+    "name": "Scam radar badge"
+  },
+  "card": {
+    "name": "Trap Spotter",
+    "flavor": "Too good to be true = scam."
+  },
+  "irl_quest": {
+    "title": "Scam quiz",
+    "do": "Show a parent one example of a fake 'you won a prize' text and explain two red flags you look for."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "fake-texts",
+      "star": 1,
+      "title": "Fake Texts & Free Robux",
+      "band": "6-8",
+      "scene": "phone-screen.svg",
+      "steps": [
+        {
+          "state": [
+            "message"
+          ],
+          "show": "A DM says: 'FREE 10,000 V-Bucks! Log in at this link in 5 min!'",
+          "say": "Scammers use fake giveaways and urgent countdown timers to rush you into handing over your password.",
+          "interact": {
+            "type": "branch",
+            "prompt": "How do you handle the DM?",
+            "start": "dm",
+            "nodes": {
+              "dm": {
+                "text": "URGENT! You won 10,000 free V-Bucks! Click bit.ly/free-vbux and enter your login before it expires!",
+                "choices": [
+                  {
+                    "label": "Ignore the link, block/report, and tell a parent",
+                    "next": "safe",
+                    "good": true,
+                    "why": "Fake links steal accounts—official games never ask for your password through random DMs."
+                  },
+                  {
+                    "label": "Click the link quickly before the timer ends",
+                    "next": "safe",
+                    "good": false,
+                    "why": "Urgent timers are a classic scam trick to stop you from thinking."
+                  },
+                  {
+                    "label": "Reply asking if it's real",
+                    "next": "safe",
+                    "good": false,
+                    "why": "Replying confirms your account is active and invites more spam."
+                  }
+                ]
+              },
+              "safe": {
+                "text": "Nice catch! You kept your account and password completely locked down."
+              }
+            }
+          }
+        },
+        {
+          "state": [
+            "warning"
+          ],
+          "show": "Which clue is a HUGE red flag in a text message?",
+          "say": "Real companies don't threaten to delete your account unless you tap a weird link right now.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Biggest warning sign of a phishing text?",
+            "options": [
+              "Urgent pressure + weird shortened link asking for passwords",
+              "A normal message from a saved family contact",
+              "A reminder from your school app"
+            ],
+            "answer": "Urgent pressure + weird shortened link asking for passwords",
+            "why": "FTC notes that scammers create false urgency and use lookalike links to steal logins."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "FTC - How to Recognize and Avoid Phishing Scams",
+      "url": "https://consumer.ftc.gov",
+      "license": "Public domain (US government)",
+      "used_for": "phishing urgency red flags and link safety"
+    }
+  ]
+}

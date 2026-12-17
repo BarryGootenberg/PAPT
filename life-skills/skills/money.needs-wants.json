@@ -1,0 +1,79 @@
+{
+  "id": "money.needs-wants",
+  "branch": "money",
+  "tier": 1,
+  "title": "Needs vs Wants",
+  "tagline": "Cover the must-haves before the fun-haves",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "balance-scale",
+    "name": "Choice scale"
+  },
+  "card": {
+    "name": "Smart Spender",
+    "flavor": "Needs first, wants second."
+  },
+  "irl_quest": {
+    "title": "Receipt spy",
+    "do": "With a parent, pick 2 items on a grocery receipt and label one a need and one a want."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "sort-it",
+      "star": 1,
+      "title": "Sort It",
+      "band": "3-5",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "Which of these is a true NEED to stay healthy and safe?",
+          "say": "Needs are things you must have to live, like water, food, shelter, and basic clothes.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pick the true NEED:",
+            "options": [
+              "Clean drinking water",
+              "A glowing gaming mouse",
+              "New limited-edition sneakers"
+            ],
+            "answer": "Clean drinking water",
+            "why": "Wants are fun and nice to have, but needs always come first in any budget."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Which of these is a WANT?",
+          "say": "You can enjoy wants guilt-free—just save for them after needs are covered.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Pick the WANT:",
+            "options": [
+              "Extra video game skins",
+              "Winter jacket",
+              "Basic lunch food"
+            ],
+            "answer": "Extra video game skins",
+            "why": "Game skins are fun extras, not essentials for daily life."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CFPB - Money As You Grow",
+      "url": "https://www.consumerfinance.gov",
+      "license": "Public domain (US government)",
+      "used_for": "distinguishing needs from wants"
+    }
+  ]
+}

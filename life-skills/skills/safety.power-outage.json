@@ -1,0 +1,84 @@
+{
+  "id": "safety.power-outage",
+  "branch": "safety",
+  "tier": 2,
+  "title": "Lights Out Plan",
+  "tagline": "Keep food cold, stay bright, and stay safe",
+  "hazards": [],
+  "together": false,
+  "safety": [
+    "Generators must ALWAYS run outdoors, at least 20 feet from windows and doors.",
+    "Use flashlights instead of candles."
+  ],
+  "requires": [
+    "safety.hurricane-kit"
+  ],
+  "hideout_item": {
+    "id": "lantern",
+    "name": "LED storm lantern"
+  },
+  "card": {
+    "name": "Blackout Pro",
+    "flavor": "Fridge shut. Generator outside."
+  },
+  "irl_quest": {
+    "title": "Fridge check",
+    "do": "Point out where your family keeps extra batteries and flashlights in case the lights go out tonight."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "power-outage-plan",
+      "star": 1,
+      "title": "Blackout Survival Basics",
+      "band": "6-8",
+      "scene": "checklist.svg",
+      "steps": [
+        {
+          "state": [
+            "start"
+          ],
+          "show": "The power just went out. What should you do with the fridge door?",
+          "say": "A closed fridge keeps food safely cold for about 4 hours. Every peek lets cold air rush right out.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Smartest fridge move during a blackout?",
+            "options": [
+              "Keep the door closed as much as possible",
+              "Prop it open to see what's inside",
+              "Open it every 10 minutes to check"
+            ],
+            "answer": "Keep the door closed as much as possible",
+            "why": "Keeping doors closed holds cold air inside—about 4 hours for a fridge and up to 48 hours for a full freezer."
+          }
+        },
+        {
+          "state": [
+            "done"
+          ],
+          "show": "Where must a gas generator ALWAYS stay when running?",
+          "say": "Generators make invisible, odorless carbon monoxide gas that can be deadly indoors or even in a garage.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Safe place for a running generator?",
+            "options": [
+              "Outdoors, at least 20 feet from doors and windows",
+              "Inside the garage with the door cracked",
+              "Right on the kitchen porch"
+            ],
+            "answer": "Outdoors, at least 20 feet from doors and windows",
+            "why": "Ready.gov warns to never run generators indoors, in basements, or inside garages."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ready.gov - Power Outages",
+      "url": "https://www.ready.gov/power-outages",
+      "license": "Public domain (US government)",
+      "used_for": "fridge/freezer cold times and 20-foot outdoor generator rule"
+    }
+  ]
+}

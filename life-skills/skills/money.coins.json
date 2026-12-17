@@ -1,0 +1,112 @@
+{
+  "id": "money.coins",
+  "branch": "money",
+  "tier": 1,
+  "title": "Know Your Coins",
+  "tagline": "Spot every coin fast and count change like a cashier",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [],
+  "hideout_item": {
+    "id": "coin-tray",
+    "name": "Sorted coin tray"
+  },
+  "card": {
+    "name": "Coin Counter",
+    "flavor": "Start with quarters, finish with pennies."
+  },
+  "irl_quest": {
+    "title": "Handful count",
+    "do": "Grab 5 random coins at home, sort them from biggest value to smallest value, and add up the total."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "coin-names-values",
+      "star": 1,
+      "title": "Coin Names and Values",
+      "band": "1-2",
+      "scene": "coins.svg",
+      "steps": [
+        {
+          "state": [
+            "all-four"
+          ],
+          "show": "Don't get fooled by size! Tap the coin worth 10 cents.",
+          "say": "The dime is actually the smallest coin in the bunch, even though it's worth ten pennies.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-dime",
+            "prompt": "Tap the 10-cent dime"
+          }
+        },
+        {
+          "state": [
+            "all-four"
+          ],
+          "show": "Tap the largest coin worth 25 cents.",
+          "say": "Four quarters always make one full dollar—100 cents.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-quarter",
+            "prompt": "Tap the 25-cent quarter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "make-change",
+      "star": 2,
+      "title": "Make Change",
+      "band": "3-5",
+      "scene": "coins.svg",
+      "steps": [
+        {
+          "state": [
+            "making-change"
+          ],
+          "show": "A sticker costs 75¢. You hand over $1.00. What's your change?",
+          "say": "Count up from 75 cents to 100 cents: just one quarter gets you right to a dollar.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Change from $1.00 when something costs 75¢?",
+            "options": [
+              "25¢ (1 quarter)",
+              "50¢ (2 quarters)",
+              "10¢ (1 dime)"
+            ],
+            "answer": "25¢ (1 quarter)",
+            "why": "75¢ + 25¢ = 100¢ ($1.00)."
+          }
+        },
+        {
+          "state": [
+            "making-change"
+          ],
+          "show": "A pencil costs 60¢. You pay $1.00. What's your change?",
+          "say": "Count up from 60: a nickel makes 65, a dime makes 75, a quarter makes a dollar.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Change from $1.00 for a 60¢ pencil:",
+            "options": [
+              "40¢ (1 quarter, 1 dime, 1 nickel)",
+              "50¢ (2 quarters)",
+              "30¢ (3 dimes)"
+            ],
+            "answer": "40¢ (1 quarter, 1 dime, 1 nickel)",
+            "why": "60¢ + 40¢ = 100¢ ($1.00)."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Written for Tutr (original steps)",
+      "url": "",
+      "license": "Original",
+      "used_for": "US coin values and counting-up change method"
+    }
+  ]
+}

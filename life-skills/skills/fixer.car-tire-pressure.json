@@ -1,0 +1,100 @@
+{
+  "id": "fixer.car-tire-pressure",
+  "branch": "fixer",
+  "tier": 3,
+  "title": "Check Car Tire Pressure",
+  "tagline": "Door sticker number, cold tires—every single time",
+  "hazards": [
+    "car"
+  ],
+  "together": true,
+  "safety": [
+    "Always do car checks with an adult while parked with engine off.",
+    "Check tires when cold—before driving far."
+  ],
+  "requires": [
+    "fixer.bike-tire-pressure"
+  ],
+  "hideout_item": {
+    "id": "tire-gauge",
+    "name": "Digital tire gauge"
+  },
+  "card": {
+    "name": "Road Ready",
+    "flavor": "Door sticker, not the rubber wall."
+  },
+  "irl_quest": {
+    "title": "Find the door sticker",
+    "do": "With a parent, open the driver's door of the parked car and read the cold PSI number on the frame sticker."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "gauge-door-sticker",
+      "star": 1,
+      "title": "Gauge + Door Sticker",
+      "band": "9-12",
+      "scene": "car-tire.svg",
+      "steps": [
+        {
+          "state": [
+            "door-jamb"
+          ],
+          "show": "Where do you find the RIGHT PSI for your car?",
+          "say": "Ignore the max number stamped on the tire rubber—always use the sticker inside the driver's door jamb.",
+          "interact": {
+            "type": "hotspot",
+            "target": "#hot-sticker",
+            "prompt": "Tap the door jamb sticker",
+            "done": [
+              "sticker-zoom"
+            ]
+          }
+        },
+        {
+          "state": [
+            "sticker-zoom"
+          ],
+          "show": "When is the best time to check tire pressure?",
+          "say": "Driving heats up tires and pushes the air pressure up artificially, so check them cold in the morning.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Best time to measure accurate tire PSI?",
+            "options": [
+              "When tires are cold (before driving)",
+              "Right after a 2-hour highway drive",
+              "While the car is moving"
+            ],
+            "answer": "When tires are cold (before driving)",
+            "why": "NHTSA recommends checking pressure when tires are cold for an accurate reading."
+          }
+        },
+        {
+          "state": [
+            "valve-check"
+          ],
+          "show": "Press the gauge straight and flat onto the valve stem.",
+          "say": "If you hear a hiss while holding it, tilt slightly until the air sound stops and read the number.",
+          "interact": {
+            "type": "fold",
+            "line": "#mv-press-gauge",
+            "dir": "left",
+            "min": 50,
+            "prompt": "Slide left to press gauge onto valve",
+            "done": [
+              "done"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NHTSA - Tires Safety",
+      "url": "https://www.nhtsa.gov/equipment/tires",
+      "license": "Public domain (US government)",
+      "used_for": "door jamb placard PSI and cold tire check guidance"
+    }
+  ]
+}

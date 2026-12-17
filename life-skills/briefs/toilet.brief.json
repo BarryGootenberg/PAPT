@@ -1,0 +1,40 @@
+{
+  "scene": "toilet.svg",
+  "object": "Side cutaway view of a standard household toilet, tank, bowl water line, and a black flange plunger",
+  "view": "side-angled cutaway, centered, simple bold line art",
+  "states": [
+    {
+      "name": "clogged",
+      "what": "Toilet bowl with water filled higher than normal"
+    },
+    {
+      "name": "flange-out",
+      "what": "Black flange plunger with the extended inner rubber lip clearly visible"
+    },
+    {
+      "name": "sealed",
+      "what": "Plunger pushed firmly straight down into the bottom bowl opening"
+    },
+    {
+      "name": "clear",
+      "what": "Normal low water level sitting cleanly in the toilet bowl"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-flange",
+      "what": "Over the extended rubber flange rim at the bottom of the plunger"
+    },
+    {
+      "id": "hot-drain",
+      "what": "Over the bottom opening inside the toilet bowl"
+    }
+  ],
+  "guides": [
+    {
+      "id": "mv-plunge",
+      "dir": "down",
+      "what": "Straight vertical plunging arrow down and up inside the bowl"
+    }
+  ]
+}

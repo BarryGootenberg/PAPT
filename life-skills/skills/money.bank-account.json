@@ -1,0 +1,97 @@
+{
+  "id": "money.bank-account",
+  "branch": "money",
+  "tier": 2,
+  "title": "Your First Bank Account",
+  "tagline": "Checking vs savings and keeping your PIN locked down",
+  "hazards": [],
+  "together": false,
+  "safety": [],
+  "requires": [
+    "money.budget-50"
+  ],
+  "hideout_item": {
+    "id": "debit-card",
+    "name": "Practice bank card"
+  },
+  "card": {
+    "name": "Account Smart",
+    "flavor": "Checking spends, savings grows."
+  },
+  "irl_quest": {
+    "title": "Bank talk",
+    "do": "Ask a parent to explain the difference between their checking account and savings account."
+  },
+  "speedrun": null,
+  "variants": [
+    {
+      "id": "checking-savings-pin",
+      "star": 1,
+      "title": "Checking, Savings & PIN Safety",
+      "band": "6-8",
+      "scene": "paper-form.svg",
+      "steps": [
+        {
+          "state": [
+            "blank"
+          ],
+          "show": "Which account is meant for everyday spending like a debit card?",
+          "say": "Checking accounts handle daily buys and bills; savings accounts park cash you want to keep safe for later.",
+          "interact": {
+            "type": "pick",
+            "prompt": "Everyday spending comes from which account?",
+            "options": [
+              "Checking account",
+              "Savings account",
+              "Someone else's account"
+            ],
+            "answer": "Checking account",
+            "why": "Checking is built for frequent deposits and debit purchases, while savings is for holding goals."
+          }
+        },
+        {
+          "state": [
+            "filled"
+          ],
+          "show": "Someone texts asking for your debit card PIN to 'verify your account.'",
+          "say": "Banks never text or call asking for your secret 4-digit PIN. Treat it like a house key.",
+          "interact": {
+            "type": "branch",
+            "prompt": "How do you reply?",
+            "start": "q1",
+            "nodes": {
+              "q1": {
+                "text": "BANK ALERT: Reply with your 4-digit debit card PIN right now to stop your card from freezing.",
+                "choices": [
+                  {
+                    "label": "Ignore the text, never share my PIN, and tell a parent",
+                    "next": "end",
+                    "good": true,
+                    "why": "Real banks never ask for your PIN by text or email."
+                  },
+                  {
+                    "label": "Text back my PIN so the card won't freeze",
+                    "next": "end",
+                    "good": false,
+                    "why": "Sharing your PIN lets scammers drain your checking account."
+                  }
+                ]
+              },
+              "end": {
+                "text": "Smart move. Your PIN stays secret—only for you at a real ATM or card reader."
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CFPB - Choosing a Bank Account",
+      "url": "https://www.consumerfinance.gov",
+      "license": "Public domain (US government)",
+      "used_for": "checking vs savings basics and debit PIN security"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "scene": "button-sew.svg",
+  "object": "Close-up of a four-hole plastic shirt button resting on woven cotton fabric with a threaded needle",
+  "view": "top-down, centered, simple bold line art",
+  "states": [
+    {
+      "name": "placed",
+      "what": "Loose four-hole button centered over a faint pencil X mark on fabric"
+    },
+    {
+      "name": "first-stitch",
+      "what": "Needle and thread coming up through the top-left hole"
+    },
+    {
+      "name": "x-stitched",
+      "what": "Thread criss-crossed securely through all four holes in an X pattern"
+    },
+    {
+      "name": "knotted-back",
+      "what": "Fabric flipped showing neat knotted thread end tied off securely on the reverse side"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hot-hole-1",
+      "what": "Over the top-left hole of the button"
+    },
+    {
+      "id": "hot-hole-2",
+      "what": "Over the bottom-right hole of the button"
+    }
+  ],
+  "guides": [
+    {
+      "id": "mv-stitch-diag",
+      "dir": "right",
+      "what": "Diagonal stitch arrow from top-left hole to bottom-right hole"
+    }
+  ]
+}
