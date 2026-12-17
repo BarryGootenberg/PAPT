@@ -1517,4 +1517,9 @@
  "XP earned today": "XP ganados hoy",
  "Your progress is saved.": "Tu progreso está guardado.",
  "{name} (Tutor)": "{name} (Tutor)",
+ "Victory": "Victoria",
+ "Battle over": "Fin de la batalla",
+ "Easy · warm up": "Fácil · para calentar",
+ "Medium · real fight": "Media · pelea de verdad",
+ "Hard · hardest questions, most XP": "Difícil · las preguntas más difíciles, más XP",
 };

@@ -1521,4 +1521,9 @@
  "XP earned today": "XP שהרווחת היום",
  "Your progress is saved.": "ההתקדמות שלך נשמרה.",
  "{name} (Tutor)": "{name} (מורה)",
+ "Victory": "ניצחון",
+ "Battle over": "הקרב נגמר",
+ "Easy · warm up": "קל · חימום",
+ "Medium · real fight": "בינוני · קרב אמיתי",
+ "Hard · hardest questions, most XP": "קשה · השאלות הכי קשות, הכי הרבה XP",
 };
