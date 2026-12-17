@@ -7,13 +7,14 @@
 <title>Tutr</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#07111f">
-<link rel="icon" href="art/icon-192.png" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="art/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="art/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tutr">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <script src="theme.js"></script>
 <script src="i18n/en.js"></script>
 <script src="i18n/es.js"></script>
@@ -281,7 +282,7 @@ details.msg-item[open] > summary::after{content:"▾"}
    A living sky behind frosted-glass panels. The sky takes the color of the mode he picks
    (Check My Work, I'm Stuck, Learn It), and every press sends out a ring of light (home-fx.js).
    All colors come from the theme's own variables, so it works in all 10 themes. */
-body{--m-check:var(--good);--m-stuck:#f6b94c;--m-learn:#9c8bff;--mode:var(--accent);--hd:"Bricolage Grotesque",var(--display)}
+body{--m-check:var(--good);--m-stuck:#f6b94c;--m-learn:#9c8bff;--mode:var(--accent);--hd:var(--display)}
 html[data-theme="blush"] body{--m-stuck:#c98a1c;--m-learn:#7b5bd1}
 body[data-mode="check"]{--mode:var(--m-check)} body[data-mode="stuck"]{--mode:var(--m-stuck)} body[data-mode="learn"]{--mode:var(--m-learn)}
 html[data-theme] body:has(> .sky)::before{content:none}
@@ -672,6 +673,39 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
 .kid-intro{margin:4px 0 10px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:600}
 .kid-said{border:1px dashed var(--line,rgba(120,170,255,.35));border-radius:12px;padding:10px 12px;font-size:14px}
 .kid-said p{margin:4px 0 0}.kid-said span{font-weight:700}
+
+/* ================================================================ UI v3 (Dec 17 2026): logo, 3D icons, full-art boss cards */
+.brand{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;text-decoration:none;color:var(--ink)}
+.brand img{width:40px;height:40px;border-radius:11px;box-shadow:0 8px 20px -8px rgba(214,51,111,.7)}
+.brand b{font:700 26px/1 var(--display);letter-spacing:-.02em;background:linear-gradient(180deg,#ffe6d8,#f0a78a 55%,#c97a62);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand sup{font-size:11px;color:#f4b49a;margin-inline-start:-6px;align-self:flex-start}
+html[data-theme="blush"] .brand b{background:linear-gradient(180deg,#c97a62,#8a4a36);-webkit-background-clip:text;background-clip:text}
+.brand-logo{display:block;margin:0 auto;border-radius:22%;box-shadow:0 24px 50px -20px rgba(214,51,111,.6)}
+#s-connect h1 sup{font-size:.4em;vertical-align:super}
+.legal{flex-basis:100%;margin:6px 0 0;font-size:11.5px;line-height:1.4;color:var(--muted);text-align:center}
+.ic3d img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.start .ic.ic3d{width:60px;height:60px;background:none;border:0;border-radius:0}
+.start:hover .ic3d img{transform:translateY(-2px) scale(1.06);transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.tool .ic.ic3d{display:block;width:48px;height:48px;font-size:0}
+.m-study-grid .tool .ic.ic3d{width:52px;height:52px}
+.hideout-home .hh-ic{filter:none}.hideout-home .hh-ic img{display:block;width:52px;height:52px;filter:drop-shadow(0 6px 12px rgba(169,139,255,.5))}
+.hideout-home{grid-template-columns:auto 1fr auto}.hideout-home .hh-st{grid-column:1/-1;align-items:stretch;min-width:0}.hideout-home .hh-go{grid-row:1;grid-column:3}
+@keyframes ic3d-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.start .ic3d img,.hideout-home .hh-ic img{animation:ic3d-float 6s ease-in-out infinite}
+.start.m-stuck .ic3d img{animation-delay:-2s}.start.m-learn .ic3d img{animation-delay:-4s}
+.arena .boss{display:block;padding:0;overflow:hidden;aspect-ratio:3/4;border-radius:16px;text-align:start;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
+.arena .boss img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;object-fit:cover;object-position:50% 15%}
+.arena .boss::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(4,8,18,.55) 66%,rgba(4,8,18,.95));pointer-events:none}
+.arena .boss b{position:absolute;inset-inline:8px;bottom:7px;z-index:1;color:#fff;font:700 14px/1.15 var(--display);white-space:normal;overflow:visible}
+.arena .boss b small{color:#d6e2f5}
+.arena .boss.grand{grid-column:1 / -1;aspect-ratio:auto;min-height:90px}
+.arena .boss.grand img{object-position:50% 12%}
+.arena .boss.grand b{font-size:18px}
+@media (min-width:1280px){.arena .boss,.arena .boss.grand{aspect-ratio:auto;height:auto;min-height:0}.arena .boss.grand img,.arena .boss img{height:100%;width:100%}}
+@media (max-width:999px){#s-home .arena .boss{aspect-ratio:640/953}#s-home .side .top{flex-wrap:wrap}#s-home .brand{flex-basis:100%}#s-home .side-foot .legal{grid-column:1/-1}}
+.arena .seg button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;padding-inline:4px}
+.arena .boss:hover,.arena .boss:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 18px 36px -18px var(--accent)}
+@media (prefers-reduced-motion:reduce){.start .ic3d img,.hideout-home .hh-ic img{animation:none}}
 </style>
 </head>
 <body>
@@ -680,7 +714,8 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
 
 <!-- 1. Connect: the parent links this device to the relay -->
 <section id="s-connect" class="card" hidden>
-  <h1>Tutr</h1>
+  <img class="brand-logo" src="art/brand/tutr-logo.webp" alt="Tutr" width="160" height="160">
+  <h1>Tutr<sup>™</sup></h1>
   <p data-tx>A parent types the family code once on each device. It is saved on this device, so after that the tutor opens by itself.</p>
   <form id="connectForm" class="card" style="padding:0;border:0">
     <label><span data-tx>Family code</span>
@@ -711,6 +746,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
 <!-- 1b. Sign in: each student with their own PIN, a parent with the master password -->
 <section id="s-signin" class="card" hidden>
   <div id="si-pick" style="display:flex;flex-direction:column;gap:14px">
+    <img class="brand-logo" src="art/brand/tutr-logo.webp" alt="Tutr" width="120" height="120">
     <h1 data-tx>Who's signing in?</h1>
     <div class="kid-grid" id="si-kids"></div>
     <p class="si-hint" id="si-note" hidden></p>
@@ -993,6 +1029,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
 <section id="s-home" hidden>
   <aside class="side">
     <header class="top">
+      <a class="brand" href="./" aria-label="Tutr home"><img src="art/brand/tutr-mark.webp" alt="" width="40" height="40"><b>Tutr</b><sup>™</sup></a>
       <div class="who-row">
         <button class="me-av" type="button" id="meBtn" aria-label="My Profile" data-tx-attr="aria-label"><svg class="me-crown" viewBox="0 0 26 18" aria-hidden="true" hidden><defs><linearGradient id="crG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f5c542"/><stop offset="1" stop-color="#a8740f"/></linearGradient></defs><path d="M2 16 1 4l6.5 5L13 1l5.5 8L25 4l-1 12z" fill="url(#crG)" stroke="#5a3d06" stroke-width="1.2" stroke-linejoin="round"/><circle cx="13" cy="10.5" r="1.8" fill="#ff3d6e"/><circle cx="6.5" cy="12" r="1.2" fill="#3de0ff"/><circle cx="19.5" cy="12" r="1.2" fill="#3de0ff"/></svg><img class="avatar" id="meImg" data-tutor-avatar src="art/t-theo.webp" alt="" width="64" height="64"><span class="me-badges" id="meBadges" aria-hidden="true"></span><span class="me-hp" id="meHp" hidden></span></button>
         <div class="who">
@@ -1023,12 +1060,12 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <a class="ghost perk-note" href="bossfight.html" id="perkNote" hidden data-tx>🎁 You earned a Boss Fight perk! Claim it in Boss Fight.</a>
     </div>
     <div class="starts" id="starts">
-      <button class="start m-check" type="button" data-start="Check my work! I finished my homework and I'm sending a photo." data-i18n-attr="data-start:home.check.msg"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4 12 14l-3-3"/></svg></span><span class="tx"><b data-i18n="home.check.title">Check My Work</b><span data-i18n="home.check.sub">Homework review and feedback</span></span><span class="chev" aria-hidden="true">›</span></button>
-      <button class="start m-stuck" type="button" data-start="I'm stuck on my homework." data-i18n-attr="data-start:home.stuck.msg"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span><span class="tx"><b data-i18n="home.stuck.title">I'm Stuck</b><span data-i18n="home.stuck.sub">Step-by-step hints, never the answer</span></span><span class="chev" aria-hidden="true">›</span></button>
-      <button class="start m-learn" type="button" data-start="I didn't get something from class. Can you teach it to me?" data-i18n-attr="data-start:home.learn.msg"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span><span class="tx"><b data-i18n="home.learn.title">Learn It</b><span data-i18n="home.learn.sub">Explore and master new ideas</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="start m-check" type="button" data-start="Check my work! I finished my homework and I'm sending a photo." data-i18n-attr="data-start:home.check.msg"><span class="ic ic3d" aria-hidden="true"><img src="art/ui/check.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="home.check.title">Check My Work</b><span data-i18n="home.check.sub">Homework review and feedback</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="start m-stuck" type="button" data-start="I'm stuck on my homework." data-i18n-attr="data-start:home.stuck.msg"><span class="ic ic3d" aria-hidden="true"><img src="art/ui/stuck.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="home.stuck.title">I'm Stuck</b><span data-i18n="home.stuck.sub">Step-by-step hints, never the answer</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="start m-learn" type="button" data-start="I didn't get something from class. Can you teach it to me?" data-i18n-attr="data-start:home.learn.msg"><span class="ic ic3d" aria-hidden="true"><img src="art/ui/learn.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="home.learn.title">Learn It</b><span data-i18n="home.learn.sub">Explore and master new ideas</span></span><span class="chev" aria-hidden="true">›</span></button>
     </div>
     <a class="hideout-home" href="hideout.html" id="hideoutTool" aria-labelledby="hideoutTitle">
-      <span class="hh-ic" aria-hidden="true">🛋️</span>
+      <span class="hh-ic" aria-hidden="true"><img src="art/ui/couch.webp" alt="" width="64" height="64"></span>
       <span class="hh-tx"><b id="hideoutTitle" data-tx>The Hideout</b><span data-tx>Real-life skills: cook, fix, fold, get hired</span></span>
       <span class="hh-st"><span id="hideoutSub" data-tx>Open any time</span><i class="ho-bar" aria-hidden="true"><i id="hideoutBar"></i></i></span>
       <span class="hh-go" aria-hidden="true">›</span>
@@ -1036,14 +1073,12 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
     <section class="m-study" id="mStudy" aria-labelledby="mStudyTitle">
       <h2 id="mStudyTitle"><span aria-hidden="true">🧰</span> <span data-i18n="arena.tab.study">Study Tools</span></h2>
       <div class="m-study-grid">
-      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic">📚</span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic">🌍</span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic">📖</span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#slang" title="What brb, ngl, no cap and /s mean, and if they're OK for school" data-tx-attr="title"><span class="ic">💬</span><span><b data-tx>Slang &amp; Shorthand</b><span data-tx>What brb, ngl, no cap and /s mean, and if they're OK for school</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#symbols" title="Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy" data-tx-attr="title"><span class="ic">⌨️</span><span><b data-tx>Symbols &amp; Shortcuts</b><span data-tx>Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy</span></span><span aria-hidden="true">›</span></a>
-      <button class="tool" type="button" data-soon="ai" title="Coming soon" data-tx-attr="title"><span class="ic">🤖</span><span><b data-tx>Learn how to build with AI</b><span data-tx>Coming soon</span></span><span aria-hidden="true">›</span></button>
-      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew" data-tx-attr="title"><span class="ic">🙏</span><span><b data-tx>Prayers</b><span data-tx>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic">📜</span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/books.webp" alt="" width="52" height="52"></span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/globe.webp" alt="" width="52" height="52"></span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/dict.webp" alt="" width="52" height="52"></span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="lingo.html" title="Slang, shorthand, symbols and shortcuts" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/lingo.webp" alt="" width="52" height="52"></span><span><b data-tx>Digital Lingo</b><span data-tx>Slang, shorthand, symbols and shortcuts</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/candle.webp" alt="" width="52" height="52"></span><span><b data-tx>Prayers</b><span data-tx>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/scroll.webp" alt="" width="52" height="52"></span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
       </div>
     </section>
     <div class="quests" id="quests" hidden>
@@ -1056,6 +1091,7 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
       <button class="ghost" type="button" id="parentBtn" data-i18n="home.parent">👪 Parent Center</button>
       <button class="ghost" type="button" id="themeBtn" data-i18n="home.themeBtn">🎨 Theme</button>
       <button class="ghost" type="button" id="signOutBtn" data-i18n="home.signOut" hidden>🚪 Sign out</button>
+      <p class="legal">© 2026 Tutr. All rights reserved. Tutr™ and the Tutr logo are trademarks of Tutr.</p>
     </div>
   </aside>
 
@@ -1127,14 +1163,12 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
     </div>
     </div>
     <div class="pane" data-pane="study" hidden>
-      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic">📚</span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic">🌍</span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic">📖</span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#slang" title="What brb, ngl, no cap and /s mean, and if they're OK for school" data-tx-attr="title"><span class="ic">💬</span><span><b data-tx>Slang &amp; Shorthand</b><span data-tx>What brb, ngl, no cap and /s mean, and if they're OK for school</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#symbols" title="Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy" data-tx-attr="title"><span class="ic">⌨️</span><span><b data-tx>Symbols &amp; Shortcuts</b><span data-tx>Type ° © ™ ÷ ≠ — on Windows and Mac, or tap to copy</span></span><span aria-hidden="true">›</span></a>
-      <button class="tool" type="button" data-soon="ai" title="Coming soon" data-tx-attr="title"><span class="ic">🤖</span><span><b data-tx>Learn how to build with AI</b><span data-tx>Coming soon</span></span><span aria-hidden="true">›</span></button>
-      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew" data-tx-attr="title"><span class="ic">🙏</span><span><b data-tx>Prayers</b><span data-tx>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic">📜</span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/books.webp" alt="" width="52" height="52"></span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/globe.webp" alt="" width="52" height="52"></span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/dict.webp" alt="" width="52" height="52"></span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="lingo.html" title="Slang, shorthand, symbols and shortcuts" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/lingo.webp" alt="" width="52" height="52"></span><span><b data-tx>Digital Lingo</b><span data-tx>Slang, shorthand, symbols and shortcuts</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/candle.webp" alt="" width="52" height="52"></span><span><b data-tx>Prayers</b><span data-tx>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
+      <a class="tool" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui/scroll.webp" alt="" width="52" height="52"></span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
     </div>
     <div class="pane" data-pane="quests" hidden>
       <p class="muted" data-tx>Quests come from topics you are still learning. Finish one to hit the Raid Boss.</p>
@@ -1204,14 +1238,6 @@ html[data-role="parent"] .parent-chip{display:inline-block;line-height:1.4}
   </div>
 </dialog>
 
-<dialog id="soonDialog" aria-labelledby="soonTitle">
-  <form method="dialog" style="display:flex;flex-direction:column;gap:12px">
-    <h2 id="soonTitle" data-tx>🤖 Learn how to build with AI</h2>
-    <p style="margin:0"><b data-tx>Coming soon!</b> <span data-tx>Learn how to make your own games, apps, art and tools with AI, step by step, the way real builders do it.</span></p>
-    <p class="muted" style="margin:0" data-tx>Stay tuned. This button lights up when it's ready.</p>
-    <div class="row"><button class="cta" type="submit" value="ok" data-tx>Can't wait</button></div>
-  </form>
-</dialog>
 
 <dialog id="whoDialog" aria-labelledby="whoTitle">
   <form method="dialog" id="whoForm" style="display:flex;flex-direction:column;gap:12px">
@@ -2531,7 +2557,6 @@ arenaTabs.forEach(tab => tab.addEventListener('click', () => {
   document.querySelectorAll('.arena .pane').forEach(p => { p.hidden = p.dataset.pane !== tab.dataset.tab; });
 }));
 $('themeBtn').addEventListener('click', () => window.PAPT_THEME && PAPT_THEME.open());
-document.querySelectorAll('[data-soon]').forEach(b => b.addEventListener('click', () => { const d = $('soonDialog'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }));
 
 // ---------------------------------------------------------------- photos and screen snaps
 function paintThumbs() {

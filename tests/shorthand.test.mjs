@@ -55,5 +55,15 @@ ok(/id === 'slang' \|\| id === 'symbols'/.test(enc), '#slang and #symbols open t
 ok(enc.includes('💬 Slang & Shorthand') && enc.includes('⌨️ Symbols & Shortcuts') && enc.includes('📖 Words'), 'three Dictionary tabs');
 ok(enc.includes('navigator.clipboard.writeText') && enc.includes("execCommand('copy')"), 'one-click copy with a fallback');
 ok(enc.includes('id="slangHit"'), 'a slang match shows on the main search');
-ok(home.includes('encyclopedia.html#slang') && home.includes('encyclopedia.html#symbols'), 'Study Tools links to both');
+ok(home.includes('href="lingo.html"') && !home.includes('encyclopedia.html#slang'), 'Study Tools has one Digital Lingo tile instead of two links');
+{
+  const lingo = read('lingo.html');
+  ok(['slang', 'shorthand', 'symbols', 'shortcuts'].every(k => lingo.includes('data-open="' + k + '"')), 'Digital Lingo has the 4 cards: slang, shorthand, symbols, shortcuts');
+  ok(lingo.includes('src="shorthand-data.js"') && lingo.includes('navigator.clipboard.writeText') && lingo.includes("execCommand('copy')"), 'Digital Lingo reads the shared data and copies symbols with a fallback');
+  ok(lingo.includes('prefers-reduced-motion: reduce'), 'Digital Lingo animations stop when Reduce Motion is on');
+  ok(SH.SHORTCUTS.length >= 25 && SH.SHORTCUTS.every(r => r.action && r.group && r.win && r.mac && r.cros), 'every shortcut has Windows, Mac and Chromebook keys');
+  ok(new Set(SH.SHORTCUTS.map(r => r.id)).size === SH.SHORTCUTS.length, 'shortcut ids are unique');
+  const sc = id => SH.SHORTCUTS.find(r => r.id === id);
+  ok(sc('copy').mac === 'Command + C' && sc('redo').mac === 'Command + Shift + Z' && sc('snip').win === 'Win + Shift + S' && sc('snip').mac === 'Command + Shift + 4', 'spot check: copy, redo and screenshot keys');
+}
 ok(sw.includes("'shorthand-data.js'"), 'works offline (in the app cache)');

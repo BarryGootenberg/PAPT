@@ -33,6 +33,40 @@
     mac: { keys: mac || '', viewer: 'Control + Command + Space → search "' + name.split(' (')[0].toLowerCase() + '"' },
   }));
 
+  // Keyboard shortcuts for everyday work (Digital Lingo → Shortcuts). [id, action, group, Windows, Mac, Chromebook]
+  const SHORTCUTS = [
+    ['copy', 'Copy', 'Basics', 'Ctrl + C', 'Command + C', 'Ctrl + C'],
+    ['paste', 'Paste', 'Basics', 'Ctrl + V', 'Command + V', 'Ctrl + V'],
+    ['cut', 'Cut', 'Basics', 'Ctrl + X', 'Command + X', 'Ctrl + X'],
+    ['undo', 'Undo', 'Basics', 'Ctrl + Z', 'Command + Z', 'Ctrl + Z'],
+    ['redo', 'Redo', 'Basics', 'Ctrl + Y', 'Command + Shift + Z', 'Ctrl + Shift + Z'],
+    ['selectall', 'Select everything', 'Basics', 'Ctrl + A', 'Command + A', 'Ctrl + A'],
+    ['find', 'Find a word on the page', 'Basics', 'Ctrl + F', 'Command + F', 'Ctrl + F'],
+    ['save', 'Save', 'Basics', 'Ctrl + S', 'Command + S', 'Ctrl + S'],
+    ['print', 'Print', 'Basics', 'Ctrl + P', 'Command + P', 'Ctrl + P'],
+    ['bold', 'Bold', 'Typing', 'Ctrl + B', 'Command + B', 'Ctrl + B'],
+    ['italic', 'Italic', 'Typing', 'Ctrl + I', 'Command + I', 'Ctrl + I'],
+    ['underline', 'Underline', 'Typing', 'Ctrl + U', 'Command + U', 'Ctrl + U'],
+    ['delword', 'Delete a whole word', 'Typing', 'Ctrl + Backspace', 'Option + Delete', 'Ctrl + Backspace'],
+    ['wordjump', 'Jump one word left', 'Typing', 'Ctrl + Left arrow', 'Option + Left arrow', 'Ctrl + Left arrow'],
+    ['emoji', 'Emoji and symbol picker', 'Typing', 'Win + .', 'Control + Command + Space', 'Search + Shift + Space'],
+    ['newtab', 'New tab', 'Browser', 'Ctrl + T', 'Command + T', 'Ctrl + T'],
+    ['closetab', 'Close tab', 'Browser', 'Ctrl + W', 'Command + W', 'Ctrl + W'],
+    ['reopentab', 'Bring back a closed tab', 'Browser', 'Ctrl + Shift + T', 'Command + Shift + T', 'Ctrl + Shift + T'],
+    ['nexttab', 'Next tab', 'Browser', 'Ctrl + Tab', 'Control + Tab', 'Ctrl + Tab'],
+    ['address', 'Jump to the address bar', 'Browser', 'Ctrl + L', 'Command + L', 'Ctrl + L'],
+    ['reload', 'Reload the page', 'Browser', 'Ctrl + R', 'Command + R', 'Ctrl + R'],
+    ['zoomin', 'Zoom in', 'Browser', 'Ctrl + +', 'Command + +', 'Ctrl + +'],
+    ['zoomout', 'Zoom out', 'Browser', 'Ctrl + -', 'Command + -', 'Ctrl + -'],
+    ['zoomreset', 'Normal size', 'Browser', 'Ctrl + 0', 'Command + 0', 'Ctrl + 0'],
+    ['switchapp', 'Switch between apps', 'Computer', 'Alt + Tab', 'Command + Tab', 'Alt + Tab'],
+    ['snip', 'Screenshot of part of the screen', 'Computer', 'Win + Shift + S', 'Command + Shift + 4', 'Ctrl + Shift + Show windows'],
+    ['screenshot', 'Screenshot of the whole screen', 'Computer', 'Win + Print Screen', 'Command + Shift + 3', 'Ctrl + Show windows'],
+    ['search', 'Search the computer', 'Computer', 'Win', 'Command + Space', 'Search'],
+    ['lock', 'Lock the screen', 'Computer', 'Win + L', 'Control + Command + Q', 'Search + L'],
+    ['quit', 'Close a frozen app', 'Computer', 'Ctrl + Shift + Esc', 'Command + Option + Esc', 'Search + Esc'],
+  ].map(([id, action, group, win, mac, cros]) => ({ id, action, group, win, mac, cros }));
+
   const HOW_TO = {
     win: 'Windows Alt codes: turn Num Lock on, hold Alt, type the numbers on the number pad (the keys on the right, not the row above the letters), then let go of Alt. No number pad (most laptops)? Press Win + . (or Win + ;) and open the Symbols tab.',
     mac: 'Mac: hold Option (and Shift when shown) and press the key. These match the US / ABC keyboard. For anything else press Control + Command + Space and search.',
@@ -259,5 +293,5 @@
     return SYMBOLS.filter(s => s.char === String(q).trim() || norm(s.name).includes(n) || s.id === n);
   }
 
-  root.PAPT_SHORTHAND = { SYMBOLS, SLANG, CATS, USE, HOW_TO, search, findSymbol };
+  root.PAPT_SHORTHAND = { SYMBOLS, SLANG, CATS, USE, HOW_TO, SHORTCUTS, search, findSymbol };
 })(typeof window !== 'undefined' ? window : globalThis);

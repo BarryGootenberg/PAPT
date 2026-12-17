@@ -30,7 +30,8 @@ import { isoWeek } from './progress.js';
 
 // Branch ids (names in the app): kitchen (Kitchen), fixer (Fixer), home (Home Base), money (Money), work (Work & Social),
 // safety (Survival & Safety), self (Self-Care: hygiene, sleep, calm-down skills, health literacy; added Dec 16 2026).
-export const BRANCHES = ['kitchen', 'fixer', 'home', 'money', 'work', 'safety', 'self'];
+// ai (Work Smart with AI: how to ask an AI or AI agent so it understands; added Dec 17 2026, lessons coming).
+export const BRANCHES = ['kitchen', 'fixer', 'home', 'money', 'work', 'safety', 'self', 'ai'];
 export const MODES = ['open', 'earned'];
 export const DEFAULTS = { mode: 'open', daily_limit_min: 0, work_min: 20, break_min: 5 };
 export const HEAVY_MIN_MS = 15 * 60 * 1000;   // a heavy day: more Hideout than schoolwork, and at least this much Hideout

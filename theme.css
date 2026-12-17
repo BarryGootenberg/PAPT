@@ -1,10 +1,10 @@
 /* PAPT design system: 10 themes and one clean, professional look shared by every page.
    Pages keep their own layout; this file sets the colors (the same CSS variables every page already uses)
    and restyles the shared building blocks: panels, buttons, chips, inputs, chat bubbles, tiles. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 /* ---------------------------------------------------------------- themes */
-html[data-theme]{--body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--radius:18px;--radius-s:12px;--shadow:0 18px 40px -18px rgba(0,0,0,.65);--hi:rgba(255,255,255,.06)}
+html[data-theme]{--body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--display:"Space Grotesk","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--radius:18px;--radius-s:12px;--shadow:0 18px 40px -18px rgba(0,0,0,.65);--hi:rgba(255,255,255,.06)}
 html[data-theme="neon"]{--bg:#07111f;--bg2:#0a1729;--panel:#0d1f36;--panel2:#11284a;--line:#1f4f86;--ink:#eaf4ff;--muted:#8fb0d3;--accent:#2f9bff;--accent2:#31d0ff;--accent-ink:#00142b;--good:#2fe0b0;--bad:#ff6b7f;--boss:#3b6dff;--cyan:#31d0ff;--pink:#ff6b9d}
 html[data-theme="emerald"]{--bg:#0b1210;--bg2:#0e1714;--panel:#121c19;--panel2:#17241f;--line:#2a5a40;--ink:#eef6f0;--muted:#9db5a6;--accent:#2fd07a;--accent2:#f2c94c;--accent-ink:#04210f;--good:#2fd07a;--bad:#ff6b6b;--boss:#f2c94c;--cyan:#5fe3c1;--pink:#ff8a7a}
 html[data-theme="rose"]{--bg:#1a1016;--bg2:#1f131a;--panel:#24161e;--panel2:#2e1c26;--line:#5a3646;--ink:#fbeff1;--muted:#c7a7b1;--accent:#f2a38a;--accent2:#f6c98f;--accent-ink:#2a120a;--good:#6fd3a0;--bad:#ff7d8c;--boss:#c98bd6;--cyan:#8fd3e0;--pink:#f28aa5}
@@ -28,14 +28,14 @@ html[data-theme] body::before{content:"";position:fixed;inset:0;z-index:-1;point
 html[data-theme] body::after{content:none}
 
 /* ---------------------------------------------------------------- type */
-html[data-theme] h1,html[data-theme] h2,html[data-theme] h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;text-shadow:none}
+html[data-theme] h1,html[data-theme] h2,html[data-theme] h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;text-shadow:none}
 html[data-theme] h1{color:var(--ink)}
 html[data-theme] .tagline{font-family:var(--body);letter-spacing:.06em}
 html[data-theme] .muted,html[data-theme] .note{color:var(--muted)}
 
 /* ---------------------------------------------------------------- surfaces */
 html[data-theme] .card,html[data-theme] .tile,html[data-theme] .stat,html[data-theme] .reader,html[data-theme] details.p,html[data-theme] .myst,html[data-theme] dialog,html[data-theme] .report,html[data-theme] .msg-item{
-  background:linear-gradient(180deg,var(--hi),transparent 40%),var(--panel);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:var(--radius);box-shadow:var(--shadow)}
+  background:linear-gradient(180deg,color-mix(in srgb,#fff 7%,transparent),color-mix(in srgb,#fff 1.5%,transparent) 45%),color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid color-mix(in srgb,var(--line) 70%,rgba(255,255,255,.08));border-radius:var(--radius);box-shadow:inset 0 1px 0 var(--hi),0 24px 48px -24px rgba(0,0,0,.7);backdrop-filter:blur(10px)}
 html[data-theme] .stat,html[data-theme] .tile{border-radius:var(--radius-s)}
 html[data-theme] .tile::before,html[data-theme] .stat::before{height:3px;background:linear-gradient(90deg,var(--c,var(--accent)),var(--accent2))}
 html[data-theme] .hero{border-color:var(--accent)!important}
@@ -118,3 +118,12 @@ html[data-theme="blush"]{--viz-primary:#b8473d;--viz-secondary:#2b7a88;--viz-hig
 .viz{display:block;width:100%;max-width:420px;height:auto;margin:8px 0;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-family:var(--viz-font,inherit)}
 .viz text{font-family:var(--viz-font,inherit)}
 html[dir="rtl"] .viz{direction:ltr}   /* number lines and math read left to right in every language */
+
+/* ---- UI v3 (Dec 17 2026): glass, glow and 3D-icon polish shared by every page. Colors still come from the theme. */
+html[data-theme]{--hi:rgba(255,255,255,.09)}
+html[data-theme="blush"]{--hi:rgba(255,255,255,.75)}
+html[data-theme="blush"] .card,html[data-theme="blush"] .tile,html[data-theme="blush"] dialog{backdrop-filter:none;box-shadow:inset 0 1px 0 #fff,0 18px 40px -24px rgba(120,50,60,.35)}
+html[data-theme] .cta{border-radius:14px;box-shadow:0 12px 26px -12px color-mix(in srgb,var(--accent) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+html[data-theme] .chip,html[data-theme] .ghost{backdrop-filter:blur(6px)}
+html[data-theme] .chip:hover,html[data-theme] .ghost:hover{box-shadow:0 10px 24px -14px var(--accent)}
+.legal{font-size:12px;color:var(--muted)}

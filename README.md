@@ -16,6 +16,8 @@ A private AI tutor app for one 7th grader. The tutor never does homework: it che
 | `scripts/ingest_curated_k12.py` | Builds and uploads the curated K-12 library, practice items and standards tree |
 | `relay/k12.js` | K-12 library search, standards, practice and live Wikipedia summaries for the relay |
 | `discover.js` | The Encyclopedia's Discover list: 480+ hand-picked topics; a fresh set every day, each opened live through `/wiki/more` |
+| `lingo.html` | Digital Lingo: one hub for slang, shorthand, symbols and keyboard shortcuts (Windows / Mac / Chromebook), with search and one-tap copy. Data in `shorthand-data.js` (`SHORTCUTS`) |
+| `art/ui/`, `art/brand/` | UI v3 3D icons (WebP) and the Tutr logo. App icons: `art/icon-*.png`, `favicon.ico`. Use Tutr™ (not ®) until the trademark is registered |
 | `stt.js` | Voice input for the chat box: 🎤 next to Send, speech recognized on the device only (Chrome/Edge 139+, EN/ES/HE), fills the box and never sends by itself. No audio leaves the device; hidden where on-device isn't possible. Test: `tests/stt.test.mjs` |
 
 ## What must never be in this repo

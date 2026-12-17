@@ -1,10 +1,13 @@
 // PAPT offline copy: keeps the app's own pages, artwork and fonts on the device so they open at once.
 // It never touches the relay, so chats, photos and the family code are not stored here.
-const CACHE = 'papt-static-v93';
+const CACHE = 'papt-static-v94';
 // Only files that exist: one missing file here stops the whole offline copy from installing.
 // Fighter and boss pictures are saved the first time they are shown.
 const CORE = [
   './', 'bossfight.html', 'bank.js', 'card.html', 'encyclopedia.html', 'encyclopedia.js', 'shorthand-data.js', 'discover.js', 'barmitzvah.html', 'barmitzvah.js', 'barmitzvah-data.js', 'prayers.html', 'prayers-data.js', 'voice.js', 'stt.js', 'viz.js', 'hebrew-speech.js', 'nav.js', 'profile.js', 'hideout.html', 'hideout-engine.js', 'atlas.html', 'atlas.js', 'atlas-places.js', 'atlas-globe.js', 'atlas-data.js', 'atlas/world.js', 'home-fx.js', 'theme.js', 'theme.css', 'i18n.js', 'i18n/en.js', 'i18n/es.js', 'i18n/he.js', 'i18n/phrases.es.js', 'i18n/phrases.he.js', 'i18n/phrases.he-f.js', 'relay/progress.js', 'manifest.webmanifest', 'art/icon-192.png',
+  // UI v3 + brand (Dec 17 2026): Digital Lingo page, logo, favicon, 3D icons.
+  'lingo.html', 'favicon.ico', 'art/favicon-32.png', 'art/icon-180.png', 'art/brand/tutr-logo.webp', 'art/brand/tutr-mark.webp',
+  'art/ui/check.webp', 'art/ui/stuck.webp', 'art/ui/learn.webp', 'art/ui/books.webp', 'art/ui/globe.webp', 'art/ui/dict.webp', 'art/ui/lingo.webp', 'art/ui/candle.webp', 'art/ui/scroll.webp', 'art/ui/couch.webp', 'art/ui/pan.webp', 'art/ui/wrench.webp', 'art/ui/house.webp', 'art/ui/coins.webp', 'art/ui/case.webp', 'art/ui/shield.webp', 'art/ui/heart.webp', 'art/ui/chip.webp',
   'art/b-overlord.webp', 'art/b-math.webp',
   // Orbital Drop: the game files and its own art (pilot pictures in assets/characters are saved when first shown).
   'character-animator.js', 'orbit-drop.js', 'assets/characters/manifest.json',

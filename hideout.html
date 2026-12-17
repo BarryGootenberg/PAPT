@@ -66,6 +66,9 @@ html[data-theme="blush"] .neon{color:var(--ink);text-shadow:0 0 10px color-mix(i
 .st{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:18px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:color-mix(in srgb,var(--panel2) 55%,transparent);backdrop-filter:blur(4px);text-align:center;transition:transform .15s,border-color .2s,box-shadow .2s}
 .st:hover{transform:translateY(-2px);border-color:var(--neon-b)}
 .st svg{width:min(96px,60%);height:auto;overflow:visible}
+.st .st3d{width:min(104px,62%);height:auto;filter:grayscale(.35) brightness(.85) drop-shadow(0 8px 14px rgba(0,0,0,.45));transition:filter .4s,transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.st.lit .st3d{filter:drop-shadow(0 10px 18px color-mix(in srgb,var(--neon-b) 45%,transparent))}
+.st:hover .st3d,.st:focus-visible .st3d{transform:translateY(-4px) scale(1.05)}
 .st svg .o{fill:none;stroke:color-mix(in srgb,var(--muted) 60%,transparent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s,filter .4s}
 .st.lit svg .o{stroke:var(--neon-b);filter:drop-shadow(0 0 5px var(--neon-b))}
 .st.lit svg .o.a{stroke:var(--neon-a);filter:drop-shadow(0 0 5px var(--neon-a))}
@@ -166,7 +169,7 @@ html[data-theme="blush"] .neon{color:var(--ink);text-shadow:0 0 10px color-mix(i
 /* phone: stack */
 @media (max-width:760px){
   .stations{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);gap:8px;padding:10px}
-  .st{gap:4px;padding:6px}.st svg{width:min(54px,40%)}.st b{font-size:13px}.st small{font-size:11px}
+  .st{gap:4px;padding:6px}.st svg{width:min(54px,40%)}.st .st3d{width:min(58px,42%)}.st b{font-size:13px}.st small{font-size:11px}
   .lesson{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
   .panel{max-height:52vh;padding:12px}
   .detail{grid-template-columns:1fr}#skillCard{display:none}
@@ -389,15 +392,9 @@ $('gateStart').addEventListener('click', async () => {
 });
 
 // ---------------------------------------------------------------- room
-const STATION_ART = {
-  kitchen: '<svg viewBox="0 0 100 80"><path class="o" d="M10 70 H90 M16 70 V40 H84 V70 M30 40 V28 a8 8 0 0 1 16 0 V40"/><path class="o a" d="M56 22 q4 -8 0 -14 M66 22 q4 -8 0 -14"/><circle class="o" cx="62" cy="54" r="7"/></svg>',
-  fixer: '<svg viewBox="0 0 100 80"><path class="o" d="M10 70 H90 M18 70 V48 H82 V70"/><path class="o a" d="M28 40 L44 24 l8 8 L36 48 Z"/><path class="o" d="M60 18 a10 10 0 1 0 14 14 l10 10"/></svg>',
-  home: '<svg viewBox="0 0 100 80"><rect class="o" x="22" y="8" width="56" height="66" rx="4"/><path class="o" d="M50 8 V74 M44 40 h-2 M58 40 h-2"/><path class="o a" d="M30 20 h12 M30 28 h12 M58 20 h12"/></svg>',
-  money: '<svg viewBox="0 0 100 80"><path class="o" d="M10 70 H90 M20 70 V50 H80 V70"/><rect class="o" x="32" y="16" width="36" height="26" rx="3"/><path class="o a" d="M50 22 v14 M45 26 q5 -4 10 0 q-10 4 0 8 q5 2 0 0"/></svg>',
-  work: '<svg viewBox="0 0 100 80"><rect class="o" x="14" y="12" width="72" height="46" rx="6"/><path class="o a" d="M24 36 l8 -10 l8 16 l8 -22 l8 26 l8 -12 l8 4"/><path class="o" d="M40 70 h20 M50 58 v12"/></svg>',
-  self: '<svg viewBox="0 0 100 80"><path class="o" d="M14 70 H86"/><circle class="o a" cx="50" cy="20" r="8"/><path class="o" d="M50 30 V48 M50 36 L32 46 M50 36 L68 46 M50 48 L30 62 H50 M50 48 L70 62 H50"/><path class="o a" d="M20 30 q6 -6 12 0 M68 30 q6 -6 12 0"/></svg>',
-  safety: '<svg viewBox="0 0 100 80"><rect class="o" x="26" y="6" width="48" height="70" rx="4"/><path class="o" d="M50 6 V76"/><path class="o a" d="M36 30 h6 M58 30 h6 M38 52 l6 6 l10 -12"/></svg>',
-};
+// 3D station icons (UI v3, Dec 17 2026). Unlit stations stay dim until the first skill is learned.
+const STATION_ICON = { kitchen: 'pan', fixer: 'wrench', home: 'house', money: 'coins', work: 'case', safety: 'shield', self: 'heart', ai: 'chip' };
+const STATION_ART = Object.fromEntries(Object.entries(STATION_ICON).map(([k, f]) => [k, '<img class="st3d" src="art/ui/' + f + '.webp" alt="" width="96" height="96">']));
 const visibleSkills = branch => S.skills.filter(s => s.branch === branch && LS.skillAccess(s, S.band) !== 'hidden');
 const playable = s => LS.skillAccess(s, S.band) === 'play';
 function openRoom() {
@@ -406,7 +403,7 @@ function openRoom() {
     const list = visibleSkills(b.id), lit = list.filter(s => LS.cardFor(s, S.learned, S.quests).stars > 0).length;
     const el = document.createElement('button'); el.type = 'button';
     el.className = 'st' + (lit ? ' lit' : '') + (list.length ? '' : ' empty');
-    el.innerHTML = STATION_ART[b.id] + '<b>' + esc(b.icon + ' ' + b.name) + '</b><small>' + esc(b.station) + ' · ' + (list.length ? lit + ' / ' + list.length : tx('coming soon')) + '</small>' + (list.length > 14
+    el.innerHTML = STATION_ART[b.id] + '<b>' + esc(b.name) + '</b><small>' + esc(b.station) + ' · ' + (list.length ? lit + ' / ' + list.length : tx('coming soon')) + '</small>' + (list.length > 14
       ? '<span class="pbar"><i style="width:' + Math.round(100 * lit / list.length) + '%"></i></span>'
       : '<span class="pips">' + list.map(s => '<i class="' + (LS.cardFor(s, S.learned, S.quests).stars ? 'on' : '') + '"></i>').join('') + '</span>');
     el.addEventListener('click', () => openTree(b.id));

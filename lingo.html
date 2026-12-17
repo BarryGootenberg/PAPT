@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-tx>Tutr Digital Lingo</title>
+<script src="theme.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n/es.js"></script>
+<script src="i18n/he.js"></script>
+<script src="i18n.js"></script>
+<script src="profile.js"></script>
+<link rel="stylesheet" href="theme.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07111f">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="art/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="art/icon-180.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font:400 16px/1.55 var(--body,Inter,system-ui,sans-serif)}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 18px 48px;display:flex;flex-direction:column;gap:26px}
+.lbl{font:700 12px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--accent2)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px}
+.top h1{margin:6px 0 8px;font:700 clamp(40px,6vw,64px)/1 var(--display);letter-spacing:-.03em}
+.top p{margin:0;max-width:620px;font-size:17px;color:var(--muted)}
+.os{display:flex;gap:4px;padding:5px;border-radius:16px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line)}
+.os button{min-height:40px;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--muted);font-weight:600;cursor:pointer}
+.os button[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--accent-ink)}
+.search{display:flex;flex-direction:column;gap:8px}.search label{font-size:13px;font-weight:600;color:var(--muted)}
+.sbox{display:flex;align-items:center;gap:12px;height:60px;padding:0 20px;border-radius:18px;background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi),0 12px 34px -14px rgba(0,0,0,.6)}
+.sbox input,html[data-theme] .sbox input{flex:1;min-width:0;height:100%;padding:0!important;border:0!important;outline:none;background:transparent!important;box-shadow:none!important;font-size:17px}
+.sbox:focus-within{border-color:var(--accent2);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent2) 25%,transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.dl-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:20px 22px 24px;border-radius:28px;text-align:start;color:#eaf4ff;cursor:pointer;border:1px solid rgba(var(--acc),.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 40px rgba(var(--acc),.06),0 30px 60px -26px rgba(var(--acc),.55);transition:transform .3s ease,border-color .3s ease}
+.dl-tile::after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.09) 50%,transparent 58%);transform:translateX(-55%);transition:transform .9s ease;pointer-events:none}
+.dl-tile:hover,.dl-tile:focus-visible,.dl-tile[aria-expanded="true"]{transform:translateY(-6px);border-color:rgba(var(--acc),.7)}.dl-tile:hover::after{transform:translateX(55%)}
+.dl-art{height:200px;display:flex;align-items:center;justify-content:center}
+.dl-t{font:700 28px/1.1 var(--display)}.dl-s{font-size:15px;color:#b4c2dc}
+.dl-tags{display:flex;flex-wrap:wrap;gap:6px}.tag{padding:5px 10px;border-radius:999px;background:rgba(var(--acc),.15);color:color-mix(in srgb,rgb(var(--acc)) 55%,#fff);font-size:12px;font-weight:600}
+.dl-ico{position:relative;width:200px;height:200px;animation:dl-float 6s ease-in-out infinite;will-change:transform;transition:scale .35s ease}.dl-tile:hover .dl-ico{scale:1.06}
+.dl-ico svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dl-tile:nth-child(2) .dl-ico{animation-delay:-1.5s}.dl-tile:nth-child(3) .dl-ico{animation-delay:-3s}.dl-tile:nth-child(4) .dl-ico{animation-delay:-4.5s}
+@keyframes dl-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.fx{transform-box:fill-box;transform-origin:center}
+.fx-spin{animation:dl-spin 16s linear infinite}.fx-spin-r{animation:dl-spin 24s linear infinite reverse}@keyframes dl-spin{to{transform:rotate(360deg)}}
+.fx-pulse{animation:dl-pulse 5s ease-in-out infinite}@keyframes dl-pulse{0%,100%{opacity:.7}50%{opacity:1}}
+.fx-tw{animation:dl-tw 3.2s ease-in-out infinite;opacity:0}@keyframes dl-tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(45deg)}}
+.fx-flash{animation:dl-flash 4s ease-in-out infinite;opacity:0}@keyframes dl-flash{0%,84%,100%{opacity:0}87%{opacity:.9}90%{opacity:.2}93%{opacity:.7}97%{opacity:0}}
+.fx-dot{animation:dl-dot 1.4s ease-in-out infinite}.fx-d2{animation-delay:.2s}.fx-d3{animation-delay:.4s}@keyframes dl-dot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.fx-chip{animation:dl-chip 5s ease-in-out infinite}.fx-chip2{animation-delay:-2.5s}.fx-chip3{animation-delay:-1.2s}@keyframes dl-chip{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(6deg)}}
+.fx-sheen{animation:dl-sheen 4.5s ease-in-out infinite;opacity:0}@keyframes dl-sheen{0%,55%{transform:translateX(0);opacity:0}65%{opacity:1}85%,100%{transform:translateX(90px);opacity:0}}
+.fx-glow{animation:dl-glow 3.5s ease-in-out infinite}@keyframes dl-glow{0%,100%{opacity:.9}50%{opacity:.35}}
+.fx-key{transition:transform .2s ease}.dl-tile:hover .fx-key{transform:translateY(6px)}
+#panel:empty{display:none}
+#panel{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:24px;background:linear-gradient(180deg,var(--hi),transparent 40%),color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);scroll-margin-top:14px}
+#panel h2{margin:0;font:700 26px/1.1 var(--display)}
+.cats{display:flex;flex-wrap:wrap;gap:8px}.cats button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:14px;font-weight:600;cursor:pointer}.cats button[aria-pressed="true"]{border-color:var(--accent2);background:color-mix(in srgb,var(--accent2) 18%,var(--panel2))}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.it{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;background:var(--panel2);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.it b{font:700 19px/1.2 var(--display)}.it .m{color:var(--ink)}.it .x{font-size:14px;color:var(--muted)}
+.use{align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}.use.any{background:color-mix(in srgb,var(--good) 20%,transparent);color:var(--good)}.use.work{background:color-mix(in srgb,var(--accent2) 20%,transparent);color:var(--accent2)}.use.chat{background:rgba(255,190,70,.18);color:#ffcf6a}.use.avoid{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
+.sym{flex-direction:row;align-items:center;gap:14px}.sym .ch{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-size:30px}
+.sym .k{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+kbd{display:inline-block;padding:3px 8px;margin:0 2px;border-radius:7px;background:var(--bg2);border:1px solid var(--line);border-bottom-width:2px;font:700 13px/1.3 var(--body);color:var(--ink);white-space:nowrap}
+.cp{min-height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600;cursor:pointer}
+.sc{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.sc span{font-weight:600}
+.how{margin:0;font-size:14px;color:var(--muted)}
+.legal{margin:10px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.dl-ico,.fx-spin,.fx-spin-r,.fx-pulse,.fx-tw,.fx-flash,.fx-dot,.fx-chip,.fx-sheen,.fx-glow{animation:none}.dl-tile,.dl-tile::after,.dl-ico,.fx-key{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+<div><span class="lbl" data-tx>Study Tools</span><h1 data-tx>Digital Lingo</h1><p data-tx>Slang, shorthand, symbols and shortcuts. Decode it, type it, and know when it's OK to use.</p></div>
+<div class="os" role="group" aria-label="My computer" data-tx-attr="aria-label"><button type="button" data-os="win" data-tx>Windows</button><button type="button" data-os="mac" data-tx>Mac</button><button type="button" data-os="cros" data-tx>Chromebook</button></div>
+</header>
+<div class="search"><label for="q" data-tx>Search everything</label>
+<div class="sbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="color:var(--accent2)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input id="q" type="search" autocomplete="off" placeholder="Try rizz, brb, degree sign or undo" data-tx-attr="placeholder"></div></div>
+<div class="grid"><button class="dl-tile" type="button" data-open="slang" aria-controls="panel" style="--acc:255,61,154;background:linear-gradient(180deg,#1a1338 0%,#0b0a1c 100%)">
+<span class="dl-art"><div class="dl-ico">
+<svg viewBox="0 0 240 240" aria-hidden="true">
+<defs>
+<radialGradient id="sl-ped" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3d9a" stop-opacity=".55"></stop><stop offset=".6" stop-color="#ff3d9a" stop-opacity=".18"></stop><stop offset="1" stop-color="#ff3d9a" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="sl-beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d9a" stop-opacity=".28"></stop><stop offset="1" stop-color="#ff3d9a" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="sl-aura" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3d9a" stop-opacity=".35"></stop><stop offset="1" stop-color="#ff3d9a" stop-opacity="0"></stop></radialGradient>
+</defs>
+<circle class="fx fx-pulse" cx="120" cy="108" r="104" fill="url(#sl-aura)"></circle>
+<path d="M58 212L84 40H156L182 212Z" fill="url(#sl-beam)"></path>
+<g transform="translate(120 214) scale(1 .26)">
+<circle r="96" fill="url(#sl-ped)"></circle>
+<circle r="92" fill="none" stroke="#ff3d9a" stroke-opacity=".35" stroke-width="2"></circle>
+<circle class="fx fx-spin" r="76" fill="none" stroke="#ff3d9a" stroke-opacity=".85" stroke-width="3" stroke-dasharray="10 14"></circle>
+<circle class="fx fx-spin-r" r="58" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 10"></circle>
+</g>
+</svg>
+<svg viewBox="0 0 240 240" role="img" aria-label="Glossy 3D speech bubble with a glowing lightning bolt">
+<defs>
+<filter id="sl-bev" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"></feGaussianBlur>
+<feSpecularLighting in="b" surfaceScale="5" specularConstant="0.9" specularExponent="26" lighting-color="#ffffff" result="sp"><fePointLight x="60" y="-50" z="230"></fePointLight></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"></feComposite>
+<feOffset in="SourceAlpha" dy="-6" result="off"></feOffset>
+<feComposite in="SourceAlpha" in2="off" operator="out" result="rim"></feComposite>
+<feGaussianBlur in="rim" stdDeviation="3" result="rimb"></feGaussianBlur>
+<feFlood flood-color="#000000" flood-opacity=".5"></feFlood>
+<feComposite in2="rimb" operator="in" result="sh"></feComposite>
+<feComposite in="sh" in2="SourceAlpha" operator="in" result="sh2"></feComposite>
+<feMerge><feMergeNode in="SourceGraphic"></feMergeNode><feMergeNode in="sh2"></feMergeNode><feMergeNode in="spc"></feMergeNode></feMerge>
+</filter>
+<filter id="sl-bev2" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="b"></feGaussianBlur>
+<feSpecularLighting in="b" surfaceScale="3" specularConstant="1.1" specularExponent="30" lighting-color="#ffffff" result="sp"><fePointLight x="60" y="-50" z="230"></fePointLight></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"></feComposite>
+<feOffset in="SourceAlpha" dy="-6" result="off"></feOffset>
+<feComposite in="SourceAlpha" in2="off" operator="out" result="rim"></feComposite>
+<feGaussianBlur in="rim" stdDeviation="3" result="rimb"></feGaussianBlur>
+<feFlood flood-color="#000000" flood-opacity=".5"></feFlood>
+<feComposite in2="rimb" operator="in" result="sh"></feComposite>
+<feComposite in="sh" in2="SourceAlpha" operator="in" result="sh2"></feComposite>
+<feMerge><feMergeNode in="SourceGraphic"></feMergeNode><feMergeNode in="sh2"></feMergeNode><feMergeNode in="spc"></feMergeNode></feMerge>
+</filter>
+<filter id="sl-gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="g"></feGaussianBlur><feMerge><feMergeNode in="g"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+<linearGradient id="sl-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8bd8"></stop><stop offset=".45" stop-color="#d23bff"></stop><stop offset="1" stop-color="#4c16c4"></stop></linearGradient>
+<linearGradient id="sl-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a149e"></stop><stop offset="1" stop-color="#1c0542"></stop></linearGradient>
+<linearGradient id="sl-hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"></stop><stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="sl-rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9ee0" stop-opacity="0"></stop><stop offset=".5" stop-color="#ffd2f1" stop-opacity=".9"></stop><stop offset="1" stop-color="#ff9ee0" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="sl-bolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0"></stop><stop offset=".55" stop-color="#ffe066"></stop><stop offset="1" stop-color="#ffab1f"></stop></linearGradient>
+<radialGradient id="sl-sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".7"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop></radialGradient>
+</defs>
+<ellipse cx="118" cy="206" rx="70" ry="12" fill="url(#sl-sh)"></ellipse>
+<g transform="translate(18 14)">
+<path transform="translate(0 12)" d="M66 36H134A36 36 0 0 1 170 72V100A36 36 0 0 1 134 136H94L58 166L68 136H66A36 36 0 0 1 30 100V72A36 36 0 0 1 66 36Z" fill="url(#sl-side)"></path>
+<path transform="translate(0 6)" d="M66 36H134A36 36 0 0 1 170 72V100A36 36 0 0 1 134 136H94L58 166L68 136H66A36 36 0 0 1 30 100V72A36 36 0 0 1 66 36Z" fill="#7a1fd0"></path>
+<path d="M66 36H134A36 36 0 0 1 170 72V100A36 36 0 0 1 134 136H94L58 166L68 136H66A36 36 0 0 1 30 100V72A36 36 0 0 1 66 36Z" fill="url(#sl-body)" filter="url(#sl-bev)"></path>
+<path d="M66 44H134A28 28 0 0 1 160 62C122 55 80 60 40 80A28 28 0 0 1 66 44Z" fill="url(#sl-hi)" opacity=".8"></path>
+<path d="M44 118C70 132 120 134 160 112" fill="none" stroke="url(#sl-rim)" stroke-width="2.5" stroke-linecap="round"></path>
+<path transform="translate(3 6)" d="M112 50L76 102H98L86 134L128 78H106L118 50Z" fill="#2a0660" opacity=".6"></path>
+<path d="M112 50L76 102H98L86 134L128 78H106L118 50Z" fill="url(#sl-bolt)" filter="url(#sl-bev2)"></path>
+<path d="M110 56L84 96" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".85"></path>
+<circle cx="148" cy="54" r="5" fill="#ffffff"></circle><circle cx="138" cy="50" r="2.5" fill="#ffffff" opacity=".8"></circle>
+</g>
+</svg>
+<svg viewBox="0 0 240 240" aria-hidden="true">
+<defs><radialGradient id="sl-flash" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c2" stop-opacity=".95"></stop><stop offset=".4" stop-color="#ffd84d" stop-opacity=".35"></stop><stop offset="1" stop-color="#ffd84d" stop-opacity="0"></stop></radialGradient></defs>
+<circle class="fx fx-flash" cx="120" cy="106" r="50" fill="url(#sl-flash)"></circle>
+<g transform="translate(36 52) scale(1)"><path class="fx fx-tw" style="animation-delay:0s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g><g transform="translate(206 70) scale(0.8)"><path class="fx fx-tw" style="animation-delay:1.1s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g><g transform="translate(198 168) scale(0.6)"><path class="fx fx-tw" style="animation-delay:2.2s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g><g transform="translate(30 150) scale(0.7)"><path class="fx fx-tw" style="animation-delay:1.7s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g>
+</svg>
+</div></span>
+<b class="dl-t" data-tx>Slang</b>
+<span class="dl-s" data-tx>What the new words mean, and whether they're OK at school.</span>
+<span class="dl-tags"><span class="tag" data-tx>Gen Z &amp; Alpha</span><span class="tag" data-tx>Gaming</span><span class="tag" data-tx>Tone tags</span></span></button><button class="dl-tile" type="button" data-open="shorthand" aria-controls="panel" style="--acc:49,208,255;background:linear-gradient(180deg,#0d1f3a 0%,#08101f 100%)">
+<span class="dl-art"><div class="dl-ico">
+<svg viewBox="0 0 240 240" aria-hidden="true">
+<defs>
+<radialGradient id="sh-ped" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#31d0ff" stop-opacity=".55"></stop><stop offset=".6" stop-color="#31d0ff" stop-opacity=".18"></stop><stop offset="1" stop-color="#31d0ff" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="sh-beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#31d0ff" stop-opacity=".28"></stop><stop offset="1" stop-color="#31d0ff" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="sh-aura" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#31d0ff" stop-opacity=".35"></stop><stop offset="1" stop-color="#31d0ff" stop-opacity="0"></stop></radialGradient>
+</defs>
+<circle class="fx fx-pulse" cx="120" cy="108" r="104" fill="url(#sh-aura)"></circle>
+<path d="M58 212L84 40H156L182 212Z" fill="url(#sh-beam)"></path>
+<g transform="translate(120 214) scale(1 .26)">
+<circle r="96" fill="url(#sh-ped)"></circle>
+<circle r="92" fill="none" stroke="#31d0ff" stroke-opacity=".35" stroke-width="2"></circle>
+<circle class="fx fx-spin" r="76" fill="none" stroke="#31d0ff" stroke-opacity=".85" stroke-width="3" stroke-dasharray="10 14"></circle>
+<circle class="fx fx-spin-r" r="58" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 10"></circle>
+</g>
+</svg>
+<svg viewBox="0 0 240 240" role="img" aria-label="Two 3D glass chat bubbles, the front one reading BRB in chrome letters">
+<defs>
+<filter id="sh-bev" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"></feGaussianBlur>
+<feSpecularLighting in="b" surfaceScale="5" specularConstant="0.9" specularExponent="26" lighting-color="#ffffff" result="sp"><fePointLight x="60" y="-50" z="230"></fePointLight></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"></feComposite>
+<feOffset in="SourceAlpha" dy="-6" result="off"></feOffset>
+<feComposite in="SourceAlpha" in2="off" operator="out" result="rim"></feComposite>
+<feGaussianBlur in="rim" stdDeviation="3" result="rimb"></feGaussianBlur>
+<feFlood flood-color="#000000" flood-opacity=".5"></feFlood>
+<feComposite in2="rimb" operator="in" result="sh"></feComposite>
+<feComposite in="sh" in2="SourceAlpha" operator="in" result="sh2"></feComposite>
+<feMerge><feMergeNode in="SourceGraphic"></feMergeNode><feMergeNode in="sh2"></feMergeNode><feMergeNode in="spc"></feMergeNode></feMerge>
+</filter>
+<filter id="sh-bevt" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"></feGaussianBlur>
+<feSpecularLighting in="b" surfaceScale="2" specularConstant="0.7" specularExponent="40" lighting-color="#ffffff" result="sp"><fePointLight x="60" y="-50" z="230"></fePointLight></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"></feComposite>
+<feOffset in="SourceAlpha" dy="-6" result="off"></feOffset>
+<feComposite in="SourceAlpha" in2="off" operator="out" result="rim"></feComposite>
+<feGaussianBlur in="rim" stdDeviation="3" result="rimb"></feGaussianBlur>
+<feFlood flood-color="#000000" flood-opacity=".5"></feFlood>
+<feComposite in2="rimb" operator="in" result="sh"></feComposite>
+<feComposite in="sh" in2="SourceAlpha" operator="in" result="sh2"></feComposite>
+<feMerge><feMergeNode in="SourceGraphic"></feMergeNode><feMergeNode in="sh2"></feMergeNode><feMergeNode in="spc"></feMergeNode></feMerge>
+</filter>
+<linearGradient id="sh-back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7bffe0"></stop><stop offset=".5" stop-color="#19c2b4"></stop><stop offset="1" stop-color="#0a6f86"></stop></linearGradient>
+<linearGradient id="sh-backside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#075a66"></stop><stop offset="1" stop-color="#03303a"></stop></linearGradient>
+<linearGradient id="sh-front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f9dff"></stop><stop offset=".5" stop-color="#1d4fd6"></stop><stop offset="1" stop-color="#0d2584"></stop></linearGradient>
+<linearGradient id="sh-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2f8a"></stop><stop offset="1" stop-color="#050f3a"></stop></linearGradient>
+<linearGradient id="sh-hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"></stop><stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop></linearGradient>
+<linearGradient id="sh-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".48" stop-color="#e3eeff"></stop><stop offset=".52" stop-color="#9fbcf0"></stop><stop offset="1" stop-color="#f4f8ff"></stop></linearGradient>
+<linearGradient id="sh-rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fe9ff" stop-opacity="0"></stop><stop offset=".5" stop-color="#c8f5ff" stop-opacity=".95"></stop><stop offset="1" stop-color="#8fe9ff" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="sh-sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".7"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop></radialGradient>
+</defs>
+<ellipse cx="114" cy="206" rx="72" ry="12" fill="url(#sh-sh)"></ellipse>
+<g transform="translate(18 14)">
+<path transform="translate(0 9)" d="M96 26H150A26 26 0 0 1 176 52V74A26 26 0 0 1 150 100H146L156 120L128 100H96A26 26 0 0 1 70 74V52A26 26 0 0 1 96 26Z" fill="url(#sh-backside)"></path>
+<path d="M96 26H150A26 26 0 0 1 176 52V74A26 26 0 0 1 150 100H146L156 120L128 100H96A26 26 0 0 1 70 74V52A26 26 0 0 1 96 26Z" fill="url(#sh-back)" filter="url(#sh-bev)"></path>
+<path d="M96 32H148A22 22 0 0 1 166 42C140 39 112 42 78 52A22 22 0 0 1 96 32Z" fill="url(#sh-hi)" opacity=".6"></path>
+<path transform="translate(0 12)" d="M54 74H130A30 30 0 0 1 160 104V126A30 30 0 0 1 130 156H74L46 176L52 156A30 30 0 0 1 24 126V104A30 30 0 0 1 54 74Z" fill="url(#sh-side)"></path>
+<path transform="translate(0 6)" d="M54 74H130A30 30 0 0 1 160 104V126A30 30 0 0 1 130 156H74L46 176L52 156A30 30 0 0 1 24 126V104A30 30 0 0 1 54 74Z" fill="#12309c"></path>
+<path d="M54 74H130A30 30 0 0 1 160 104V126A30 30 0 0 1 130 156H74L46 176L52 156A30 30 0 0 1 24 126V104A30 30 0 0 1 54 74Z" fill="url(#sh-front)" filter="url(#sh-bev)"></path>
+<path d="M54 82H130A22 22 0 0 1 150 96C112 91 74 94 34 108A22 22 0 0 1 54 82Z" fill="url(#sh-hi)" opacity=".7"></path>
+<path d="M36 142C62 154 112 156 150 140" fill="none" stroke="url(#sh-rim)" stroke-width="2.5" stroke-linecap="round"></path>
+<text x="93" y="133" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="40" font-weight="700" fill="#030c33" opacity=".55" transform="translate(1.5 3)">BRB</text>
+<text x="93" y="133" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="40" font-weight="700" fill="#ffffff" stroke="#0a1f6e" stroke-width="2.5" paint-order="stroke" filter="url(#sh-bevt)">BRB</text>
+</g>
+</svg>
+<svg viewBox="0 0 240 240" aria-hidden="true">
+<defs><radialGradient id="sh-pearl" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".6" stop-color="#dffbff"></stop><stop offset="1" stop-color="#7fd8e6"></stop></radialGradient></defs>
+<g transform="translate(18 14)">
+<circle class="fx fx-dot" cx="104" cy="63" r="6.5" fill="url(#sh-pearl)"></circle>
+<circle class="fx fx-dot fx-d2" cx="123" cy="63" r="6.5" fill="url(#sh-pearl)"></circle>
+<circle class="fx fx-dot fx-d3" cx="142" cy="63" r="6.5" fill="url(#sh-pearl)"></circle>
+</g>
+<g transform="translate(30 60) scale(0.8)"><path class="fx fx-tw" style="animation-delay:0.4s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g><g transform="translate(210 40) scale(0.7)"><path class="fx fx-tw" style="animation-delay:1.5s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g><g transform="translate(214 150) scale(0.9)"><path class="fx fx-tw" style="animation-delay:2.4s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g><g transform="translate(34 176) scale(0.6)"><path class="fx fx-tw" style="animation-delay:0.9s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g>
+</svg>
+</div></span>
+<b class="dl-t" data-tx>Shorthand</b>
+<span class="dl-s" data-tx>BRB, IDK, NGL decoded, plus the formal way to say it.</span>
+<span class="dl-tags"><span class="tag" data-tx>Texting</span><span class="tag" data-tx>Work &amp; email</span></span></button><button class="dl-tile" type="button" data-open="symbols" aria-controls="panel" style="--acc:255,190,70;background:linear-gradient(180deg,#241c10 0%,#0f0c08 100%)">
+<span class="dl-art"><div class="dl-ico">
+<svg viewBox="0 0 240 240" aria-hidden="true">
+<defs>
+<radialGradient id="sy-ped" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffbe46" stop-opacity=".55"></stop><stop offset=".6" stop-color="#ffbe46" stop-opacity=".18"></stop><stop offset="1" stop-color="#ffbe46" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="sy-beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffbe46" stop-opacity=".28"></stop><stop offset="1" stop-color="#ffbe46" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="sy-aura" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffbe46" stop-opacity=".35"></stop><stop offset="1" stop-color="#ffbe46" stop-opacity="0"></stop></radialGradient>
+</defs>
+<circle class="fx fx-pulse" cx="120" cy="108" r="104" fill="url(#sy-aura)"></circle>
+<path d="M58 212L84 40H156L182 212Z" fill="url(#sy-beam)"></path>
+<g transform="translate(120 214) scale(1 .26)">
+<circle r="96" fill="url(#sy-ped)"></circle>
+<circle r="92" fill="none" stroke="#ffbe46" stroke-opacity=".35" stroke-width="2"></circle>
+<circle class="fx fx-spin" r="76" fill="none" stroke="#ffbe46" stroke-opacity=".85" stroke-width="3" stroke-dasharray="10 14"></circle>
+<circle class="fx fx-spin-r" r="58" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 10"></circle>
+</g>
+</svg>
+<svg viewBox="0 0 240 240" role="img" aria-label="Thick frosted glass tile with a polished gold infinity sign">
+<defs>
+<filter id="sy-bev" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"></feGaussianBlur>
+<feSpecularLighting in="b" surfaceScale="4" specularConstant="1.1" specularExponent="30" lighting-color="#ffffff" result="sp"><fePointLight x="60" y="-50" z="230"></fePointLight></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"></feComposite>
+<feOffset in="SourceAlpha" dy="-6" result="off"></feOffset>
+<feComposite in="SourceAlpha" in2="off" operator="out" result="rim"></feComposite>
+<feGaussianBlur in="rim" stdDeviation="3" result="rimb"></feGaussianBlur>
+<feFlood flood-color="#000000" flood-opacity=".5"></feFlood>
+<feComposite in2="rimb" operator="in" result="sh"></feComposite>
+<feComposite in="sh" in2="SourceAlpha" operator="in" result="sh2"></feComposite>
+<feMerge><feMergeNode in="SourceGraphic"></feMergeNode><feMergeNode in="sh2"></feMergeNode><feMergeNode in="spc"></feMergeNode></feMerge>
+</filter>
+<filter id="sy-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"></feGaussianBlur></filter>
+<filter id="sy-noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"></feTurbulence><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"></feColorMatrix></filter>
+<clipPath id="sy-clip"><rect x="46" y="46" width="148" height="148" rx="34"></rect></clipPath>
+<linearGradient id="sy-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".34"></stop><stop offset=".5" stop-color="#ffffff" stop-opacity=".1"></stop><stop offset="1" stop-color="#ffffff" stop-opacity=".05"></stop></linearGradient>
+<linearGradient id="sy-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"></stop><stop offset=".55" stop-color="#ffffff" stop-opacity=".12"></stop><stop offset="1" stop-color="#ffe3a8" stop-opacity=".8"></stop></linearGradient>
+<linearGradient id="sy-thick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".1"></stop><stop offset="1" stop-color="#ffd27a" stop-opacity=".35"></stop></linearGradient>
+<linearGradient id="sy-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7d6"></stop><stop offset=".4" stop-color="#ffcf5c"></stop><stop offset=".52" stop-color="#b86c06"></stop><stop offset=".7" stop-color="#ffc94a"></stop><stop offset="1" stop-color="#fff0b8"></stop></linearGradient>
+<linearGradient id="sy-streak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"></stop><stop offset=".5" stop-color="#ffffff" stop-opacity=".45"></stop><stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="sy-sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".7"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop></radialGradient>
+</defs>
+<ellipse cx="120" cy="208" rx="66" ry="11" fill="url(#sy-sh)"></ellipse>
+<circle cx="88" cy="92" r="40" fill="#ff7a2e" opacity=".85" filter="url(#sy-blur)"></circle>
+<circle cx="152" cy="146" r="40" fill="#31d0ff" opacity=".7" filter="url(#sy-blur)"></circle>
+<circle cx="150" cy="80" r="26" fill="#ff3d9a" opacity=".5" filter="url(#sy-blur)"></circle>
+<g transform="rotate(-8 120 120)">
+<rect x="46" y="58" width="148" height="148" rx="34" fill="url(#sy-thick)"></rect>
+<rect x="46" y="46" width="148" height="148" rx="34" fill="url(#sy-glass)"></rect>
+<g clip-path="url(#sy-clip)" opacity=".16"><rect x="46" y="46" width="148" height="148" filter="url(#sy-noise)"></rect></g>
+<g clip-path="url(#sy-clip)"><path d="M40 150L150 40H186L76 150Z" fill="url(#sy-streak)"></path></g>
+<rect x="47" y="47" width="146" height="146" rx="33" fill="none" stroke="url(#sy-edge)" stroke-width="2.5"></rect>
+<rect x="54" y="54" width="132" height="132" rx="27" fill="none" stroke="#ffffff" stroke-opacity=".12"></rect>
+<text x="120" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="124" font-weight="700" fill="#4a2c02" opacity=".5" transform="translate(2 4)">∞</text>
+<text x="120" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="124" font-weight="700" fill="url(#sy-gold)" filter="url(#sy-bev)">∞</text>
+</g>
+</svg>
+<svg viewBox="0 0 240 240" aria-hidden="true">
+<defs>
+<linearGradient id="sy-chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".4"></stop><stop offset="1" stop-color="#ffffff" stop-opacity=".08"></stop></linearGradient>
+<linearGradient id="sy-sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6d0" stop-opacity="0"></stop><stop offset=".5" stop-color="#fff6d0" stop-opacity=".55"></stop><stop offset="1" stop-color="#fff6d0" stop-opacity="0"></stop></linearGradient>
+</defs>
+<g transform="rotate(-8 120 120)"><rect class="fx fx-sheen" x="60" y="96" width="34" height="56" rx="10" fill="url(#sy-sheen)"></rect></g>
+<g transform="translate(168 26) rotate(12)"><g class="fx fx-chip"><rect width="46" height="46" rx="13" fill="url(#sy-chip)" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.5"></rect><path d="M6 8H38" stroke="#ffffff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"></path><text x="23" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="25" font-weight="700" fill="#ffffff">©</text></g></g>
+<g transform="translate(18 156) rotate(-14)"><g class="fx fx-chip fx-chip2"><rect width="44" height="44" rx="13" fill="url(#sy-chip)" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.5"></rect><path d="M6 8H36" stroke="#ffffff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"></path><text x="22" y="31" text-anchor="middle" font-family="Inter, sans-serif" font-size="25" font-weight="700" fill="#ffffff">≠</text></g></g>
+<g transform="translate(196 132) rotate(8)"><g class="fx fx-chip fx-chip3"><rect width="34" height="34" rx="10" fill="url(#sy-chip)" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.5"></rect><text x="17" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="700" fill="#ffffff">°</text></g></g>
+<g transform="translate(40 50) scale(0.8)"><path class="fx fx-tw" style="animation-delay:0.3s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g><g transform="translate(130 24) scale(0.6)"><path class="fx fx-tw" style="animation-delay:1.9s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g><g transform="translate(214 96) scale(0.7)"><path class="fx fx-tw" style="animation-delay:1.1s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g>
+</svg>
+</div></span>
+<b class="dl-t" data-tx>Symbols</b>
+<span class="dl-s" data-tx>Type © ° ≠ ∞ on Windows and Mac. One tap to copy.</span>
+<span class="dl-tags"><span class="tag" data-tx>Alt codes</span><span class="tag" data-tx>Copy</span></span></button><button class="dl-tile" type="button" data-open="shortcuts" aria-controls="panel" style="--acc:125,255,138;background:linear-gradient(180deg,#0f2619 0%,#08120c 100%)">
+<span class="dl-art"><div class="dl-ico">
+<svg viewBox="0 0 240 240" aria-hidden="true">
+<defs>
+<radialGradient id="sc-ped" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7dff8a" stop-opacity=".55"></stop><stop offset=".6" stop-color="#7dff8a" stop-opacity=".18"></stop><stop offset="1" stop-color="#7dff8a" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="sc-beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7dff8a" stop-opacity=".28"></stop><stop offset="1" stop-color="#7dff8a" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="sc-aura" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7dff8a" stop-opacity=".35"></stop><stop offset="1" stop-color="#7dff8a" stop-opacity="0"></stop></radialGradient>
+</defs>
+<circle class="fx fx-pulse" cx="120" cy="108" r="104" fill="url(#sc-aura)"></circle>
+<path d="M58 212L84 40H156L182 212Z" fill="url(#sc-beam)"></path>
+<g transform="translate(120 214) scale(1 .26)">
+<circle r="96" fill="url(#sc-ped)"></circle>
+<circle r="92" fill="none" stroke="#7dff8a" stroke-opacity=".35" stroke-width="2"></circle>
+<circle class="fx fx-spin" r="76" fill="none" stroke="#7dff8a" stroke-opacity=".85" stroke-width="3" stroke-dasharray="10 14"></circle>
+<circle class="fx fx-spin-r" r="58" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 10"></circle>
+</g>
+</svg>
+<svg viewBox="0 0 240 240" role="img" aria-label="Two 3D mechanical keycaps, Ctrl and C, with glowing shine-through legends and RGB underglow">
+<defs>
+<filter id="sc-bev" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"></feGaussianBlur>
+<feSpecularLighting in="b" surfaceScale="4" specularConstant="0.8" specularExponent="24" lighting-color="#ffffff" result="sp"><fePointLight x="60" y="-50" z="230"></fePointLight></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"></feComposite>
+<feOffset in="SourceAlpha" dy="-6" result="off"></feOffset>
+<feComposite in="SourceAlpha" in2="off" operator="out" result="rim"></feComposite>
+<feGaussianBlur in="rim" stdDeviation="3" result="rimb"></feGaussianBlur>
+<feFlood flood-color="#000000" flood-opacity=".5"></feFlood>
+<feComposite in2="rimb" operator="in" result="sh"></feComposite>
+<feComposite in="sh" in2="SourceAlpha" operator="in" result="sh2"></feComposite>
+<feMerge><feMergeNode in="SourceGraphic"></feMergeNode><feMergeNode in="sh2"></feMergeNode><feMergeNode in="spc"></feMergeNode></feMerge>
+</filter>
+<filter id="sc-lg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="g"></feGaussianBlur><feMerge><feMergeNode in="g"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+<filter id="sc-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"></feGaussianBlur></filter>
+<linearGradient id="sc-rgb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#31d0ff"></stop><stop offset=".5" stop-color="#ff3d9a"></stop><stop offset="1" stop-color="#7dff8a"></stop></linearGradient>
+<linearGradient id="sc-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3756"></stop><stop offset=".7" stop-color="#121a2e"></stop><stop offset="1" stop-color="#070b16"></stop></linearGradient>
+<linearGradient id="sc-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55688f"></stop><stop offset="1" stop-color="#263250"></stop></linearGradient>
+<radialGradient id="sc-dish" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff" stop-opacity=".2"></stop><stop offset="1" stop-color="#000000" stop-opacity=".18"></stop></radialGradient>
+<linearGradient id="sc-leg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ff0ff"></stop><stop offset=".5" stop-color="#ffffff"></stop><stop offset="1" stop-color="#ffb3dc"></stop></linearGradient>
+</defs>
+<ellipse cx="116" cy="200" rx="96" ry="20" fill="url(#sc-rgb)" opacity=".75" filter="url(#sc-blur)"></ellipse>
+<g class="fx-key2">
+<rect x="132" y="72" width="82" height="76" rx="18" fill="url(#sc-side)"></rect>
+<rect x="132" y="72" width="82" height="76" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".08"></rect>
+<rect x="138" y="62" width="70" height="62" rx="14" fill="url(#sc-top)" filter="url(#sc-bev)"></rect>
+<rect x="144" y="67" width="58" height="48" rx="10" fill="url(#sc-dish)"></rect>
+<path d="M148 66H198" stroke="#ffffff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"></path>
+<text x="173.0" y="104.52" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="32" font-weight="700" fill="url(#sc-leg)" filter="url(#sc-lg)">C</text>
+</g>
+<path d="M30 194H176" stroke="url(#sc-rgb)" stroke-width="3" stroke-linecap="round" opacity=".9"></path>
+<g class="fx-key">
+<rect x="24" y="104" width="124" height="92" rx="18" fill="url(#sc-side)"></rect>
+<rect x="24" y="104" width="124" height="92" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".08"></rect>
+<rect x="30" y="94" width="112" height="78" rx="14" fill="url(#sc-top)" filter="url(#sc-bev)"></rect>
+<rect x="36" y="99" width="100" height="64" rx="10" fill="url(#sc-dish)"></rect>
+<path d="M40 98H132" stroke="#ffffff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"></path>
+<text x="86.0" y="145.24" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="700" fill="url(#sc-leg)" filter="url(#sc-lg)">Ctrl</text>
+</g>
+</svg>
+<svg viewBox="0 0 240 240" aria-hidden="true">
+<defs><linearGradient id="sc-glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#31d0ff" stop-opacity=".9"></stop><stop offset=".5" stop-color="#ff3d9a" stop-opacity=".9"></stop><stop offset="1" stop-color="#7dff8a" stop-opacity=".9"></stop></linearGradient></defs>
+<rect class="fx fx-glow" x="26" y="194" width="186" height="5" rx="2.5" fill="url(#sc-glow)"></rect>
+<g transform="translate(26 70) scale(0.7)"><path class="fx fx-tw" style="animation-delay:0.6s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g><g transform="translate(220 44) scale(0.8)"><path class="fx fx-tw" style="animation-delay:1.6s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g><g transform="translate(122 30) scale(0.5)"><path class="fx fx-tw" style="animation-delay:2.5s" d="M0 -9L2.2 -2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2 -2.2Z" fill="#ffffff"></path></g>
+</svg>
+</div></span>
+<b class="dl-t" data-tx>Shortcuts</b>
+<span class="dl-s" data-tx>Copy, undo, screenshot and more keyboard moves that save time.</span>
+<span class="dl-tags"><span class="tag" data-tx>Windows</span><span class="tag" data-tx>Mac</span><span class="tag" data-tx>Chromebook</span></span></button></div>
+<section id="panel" aria-live="polite"></section>
+<p class="legal">© 2026 Tutr. All rights reserved. Tutr™ and the Tutr logo are trademarks of Tutr.</p>
+</main>
+<script src="shorthand-data.js"></script>
+<script>
+(function () {
+const T = s => s;
+const D = window.PAPT_SHORTHAND, $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const SLANG_CATS = ['genz', 'gaming', 'reactions', 'tone', 'rude'], SHORT_CATS = ['conversational', 'work'];
+const USE_LABEL = { any: tx('OK anywhere'), work: tx('OK at work and in school email'), chat: tx('Friends\' chat only'), avoid: tx('Avoid at school and work') };
+const guessOS = () => /CrOS/.test(navigator.userAgent) ? 'cros' : /Mac|iPhone|iPad/.test(navigator.platform + navigator.userAgent) ? 'mac' : 'win';
+let OS = (() => { try { return localStorage.getItem('tutr-os') || guessOS(); } catch (e) { return guessOS(); } })();
+let view = null, cat = 'all';
+const keys = s => esc(s).split(' + ').map(k => '<kbd>' + k + '</kbd>').join('+');
+function paintOS() { document.querySelectorAll('[data-os]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.os === OS))); }
+document.querySelectorAll('[data-os]').forEach(b => b.addEventListener('click', () => { OS = b.dataset.os; try { localStorage.setItem('tutr-os', OS); } catch (e) {} paintOS(); render(); }));
+function slangItem(e) {
+  return '<div class="it"><b>' + esc(e.term) + '</b><span class="m">' + esc(e.meaning) + '</span>' + (e.example ? '<span class="x">“' + esc(e.example) + '”</span>' : '') +
+    (e.formal ? '<span class="x">' + esc(tx('Formal:')) + ' ' + esc(e.formal) + '</span>' : '') + (e.note ? '<span class="x">' + esc(e.note) + '</span>' : '') + '<span class="use ' + e.use + '">' + esc(USE_LABEL[e.use] || '') + '</span></div>';
+}
+function symItem(s) {
+  const how = OS === 'mac' ? (s.mac.keys ? keys(s.mac.keys) : esc(s.mac.viewer)) : OS === 'cros' ? esc(tx('Copy it here, or use the emoji and symbol picker: Search + Shift + Space')) : (s.win.alt ? keys(s.win.alt) : esc(s.win.panel));
+  return '<div class="it sym"><span class="ch" aria-hidden="true">' + esc(s.char) + '</span><span class="k"><b>' + esc(s.name) + '</b><span class="x">' + how + '</span></span><button class="cp" type="button" data-copy="' + esc(s.char) + '">' + esc(tx('Copy')) + '</button></div>';
+}
+function scItem(r) { return '<div class="it sc"><span>' + esc(r.action) + '</span><span>' + keys(r[OS]) + '</span></div>'; }
+function catButtons(list) {
+  return '<div class="cats" role="group">' + ['all'].concat(list).map(c => '<button type="button" data-cat="' + c + '" aria-pressed="' + (cat === c) + '">' + esc(c === 'all' ? tx('All') : D.CATS[c].name) + '</button>').join('') + '</div>';
+}
+function render() {
+  const p = $('panel'), q = $('q').value.trim();
+  document.querySelectorAll('[data-open]').forEach(b => b.setAttribute('aria-expanded', String(!q && b.dataset.open === view)));
+  if (q) {
+    const sl = D.search(q).slice(0, 40), sy = D.findSymbol(q), sc = D.SHORTCUTS.filter(r => r.action.toLowerCase().includes(q.toLowerCase()) || r.id.includes(q.toLowerCase()));
+    p.innerHTML = '<h2>' + esc(tx('Results')) + '</h2>' + (sl.length + sy.length + sc.length ? '' : '<p class="how">' + esc(tx('Nothing found. Try another word.')) + '</p>') +
+      (sc.length ? '<div class="list">' + sc.map(scItem).join('') + '</div>' : '') + (sy.length ? '<div class="list">' + sy.map(symItem).join('') + '</div>' : '') + (sl.length ? '<div class="list">' + sl.map(slangItem).join('') + '</div>' : '');
+    return;
+  }
+  if (!view) { p.innerHTML = ''; return; }
+  if (view === 'slang' || view === 'shorthand') {
+    const cats = view === 'slang' ? SLANG_CATS : SHORT_CATS;
+    const list = D.SLANG.filter(e => cat === 'all' ? cats.includes(e.cat) : e.cat === cat);
+    p.innerHTML = '<h2>' + esc(view === 'slang' ? tx('Slang') : tx('Shorthand')) + '</h2>' + catButtons(cats) + '<div class="list">' + list.map(slangItem).join('') + '</div>';
+  } else if (view === 'symbols') {
+    p.innerHTML = '<h2>' + esc(tx('Symbols')) + '</h2><p class="how">' + esc(OS === 'mac' ? D.HOW_TO.mac : D.HOW_TO.win) + '</p><div class="list">' + D.SYMBOLS.map(symItem).join('') + '</div>';
+  } else {
+    const groups = [...new Set(D.SHORTCUTS.map(r => r.group))];
+    p.innerHTML = '<h2>' + esc(tx('Shortcuts')) + '</h2>' + groups.map(g => '<span class="lbl">' + esc(g) + '</span><div class="list">' + D.SHORTCUTS.filter(r => r.group === g).map(scItem).join('') + '</div>').join('');
+  }
+}
+function open(v, scroll) { view = v; cat = 'all'; $('q').value = ''; render(); if (scroll) $('panel').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.open); open(b.dataset.open, true); }));
+$('panel').addEventListener('click', e => {
+  const c = e.target.closest('[data-cat]'); if (c) { cat = c.dataset.cat; render(); return; }
+  const k = e.target.closest('[data-copy]'); if (!k) return;
+  const done = () => { k.textContent = tx('Copied!'); setTimeout(() => { k.textContent = tx('Copy'); }, 1400); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(k.dataset.copy).then(done, fallback); else fallback();
+  function fallback() { const t = document.createElement('textarea'); t.value = k.dataset.copy; document.body.append(t); t.select(); try { document.execCommand('copy'); done(); } catch (e2) {} t.remove(); }
+});
+$('q').addEventListener('input', render);
+paintOS();
+const h = location.hash.slice(1); if (['slang', 'shorthand', 'symbols', 'shortcuts'].includes(h)) open(h, false);
+})();
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

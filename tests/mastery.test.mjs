@@ -170,7 +170,7 @@ const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 ok(home.includes('id="rematchCard" hidden') && home.includes("api('/mastery/active')") && home.includes('Start Rematch'), 'the home page shows the Skill Rematch card when a task is waiting');
 ok(home.includes("body: { messages: payloadMessages(), session: sessionId }") || home.includes("session: sessionId"), 'every chat carries a session id');
 ok(home.includes('if (rematchHelp) body.rematch = rematchHelp;'), 'Get help sends only the item id; the relay reads the question itself');
-ok(!/mistake/i.test(home.slice(home.indexOf('<dialog id="rmDialog"'), home.indexOf('<dialog id="soonDialog"'))), 'the kid-facing rematch box never says "mistake"');
+ok(!/mistake/i.test(home.slice(home.indexOf('<dialog id="rmDialog"'), home.indexOf('</dialog>', home.indexOf('<dialog id="rmDialog"')))), 'the kid-facing rematch box never says "mistake"');
 ok(home.includes("parentApi('/parent/mastery/audit')") && home.includes('id="r-auditBox" hidden'), 'the audit sits behind the parent password');
 
 // 13) Boss Fight misses reach the Skill Rematch queue only when the same skill is missed twice in one fight (spec section 3).
