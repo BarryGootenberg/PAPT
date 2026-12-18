@@ -43,7 +43,7 @@ const cuts = [...grid.matchAll(/src="assets\/characters\/(b-[a-z]+)\.webp"/g)].m
 ok(cuts.length === 13 && !/src="art\/b-/.test(grid), 'all 13 arena tiles use the background-free cutouts');
 ok(cuts.every(n => has('assets/characters/' + n + '.webp') && read('sw.js').includes("'assets/characters/" + n + ".webp'")), 'every arena cutout exists and is kept offline');
 ok(/#s-home \.arena \.boss::after\{content:none\}/.test(home) && /#s-home \.arena \.boss b\{position:static/.test(home), 'boss names sit under the art, not over it');
-ok((home.match(/class="ic ic3d"/g) || []).length >= 15, 'modes and Study Tools use 3D icons');
+ok((home.match(/class="ic ic3d"/g) || []).length >= 10, 'modes and Study Tools use 3D icons (Study Tools appear once now, Dec 17 2026)');
 ok(!/<span class="ic">(📚|🌍|📖|💬|⌨️|🤖|🙏|📜)<\/span>/.test(home), 'no emoji icons left in Study Tools');
 ok(read('theme.css').includes('Space+Grotesk') && read('theme.css').includes('--display:"Space Grotesk"'), 'headings use Space Grotesk on every page');
 
@@ -137,7 +137,7 @@ ok(enc.includes('src="art/ui/books.webp"'), 'the Encyclopedia header shows the 3
   const h = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const chk = (c, n) => { if (!c) { console.error('FAIL ' + n); process.exitCode = 1; } };
   chk(h.indexOf('id="mStudy"') < h.indexOf('id="hideoutTool"') && h.indexOf('id="starts"') < h.indexOf('id="mStudy"'), 'Study Tools sit between the modes and The Hideout');
-  chk(!h.includes('data-pane="study"') && !h.includes('data-tab="study"'), 'no Study Tools tab in the Arena');
+  chk(!h.includes('<div class="pane" data-pane="study"') && !h.includes('data-tab="study"'), 'no Study Tools tab in the Arena');
   chk(h.includes('data-tab="arena"') && h.includes('data-tab="orbit"') && h.includes('data-tab="quests"'), 'Arena tabs: Challenge Arena, Orbital Drop, Weekly Quests');
   chk(h.includes('href="bossfight.html?mode=orbit&amp;subject=math"'), 'Orbital Drop mission subjects open the game with that class');
   console.log('home v9 checks done');
