@@ -291,6 +291,14 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .fighter.final .tagname{border-color:#e7c3ff;background:#2a0a4a;font-size:clamp(15px,4vw,22px)}
 @keyframes aura{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.06)}}
 .fighter.ko img{filter:grayscale(1) brightness(.5)}
+/* no-background fighters you can drag to turn (turn.js) */
+.fighter.turnable{touch-action:pan-y;cursor:grab;outline:none}
+.fighter.turnable:active{cursor:grabbing}
+.fighter.cut{filter:drop-shadow(0 10px 8px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(0,0,0,.35))}
+html[data-theme] .fighter.cut img,.fighter.cut img,.fighter.final.cut img,.fighter.final[data-tier].cut img{object-fit:contain;object-position:50% 100%;border:0;border-radius:0;box-shadow:none;background:none;-webkit-user-drag:none;user-select:none}
+.fighter.cut::after{content:"";position:absolute;left:12%;right:12%;bottom:-3%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1;pointer-events:none}
+.fighter.cut:focus-visible{outline:3px dashed var(--accent);outline-offset:4px}
+
 .fx{position:absolute;top:30%;left:50%;z-index:3;margin:0;transform:translate(-50%,-50%) scale(0);font:400 clamp(40px,12vw,84px)/1 var(--display);letter-spacing:.04em;color:var(--accent);-webkit-text-stroke:3px #000;text-shadow:5px 5px 0 #000;pointer-events:none;opacity:0}
 .fx.bad{color:var(--bad)}
 .fx.long{font-size:clamp(30px,8.5vw,64px);white-space:nowrap}
@@ -937,6 +945,7 @@ html[data-theme] .step[data-step="class"] .chip[data-subject="music"]{--tc:#c66b
 html[data-theme] .step[data-step="class"] .chip[aria-checked="true"]:is([data-subject="spanish"],[data-subject="hebrew"],[data-subject="pe"],[data-subject="law"],[data-subject="cs"],[data-subject="art"],[data-subject="money"],[data-subject="dl"],[data-subject="health"],[data-subject="music"]){background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 40%,transparent),color-mix(in srgb,var(--tc) 12%,transparent));border-color:var(--tc);box-shadow:0 0 0 2px color-mix(in srgb,var(--tc) 40%,transparent),0 0 26px -6px var(--tc)}
 html[data-theme] .step[data-step="class"] .chip[data-subject="mix"]{grid-column:span 2}
 </style>
+<script src="turn.js"></script>
 <script src="character-animator.js"></script>
 <script src="orbit-drop.js"></script>
 <script src="bank.js"></script>
@@ -2342,6 +2351,7 @@ function paintFoe() {
   const f = foe(), fig = $('foeFig');
   $('bossImg').src = f.face;
   $('bossImg').alt = f.name;
+  window.PAPT_TURN && PAPT_TURN.show($('bossImg'), f.face);
   $('foeName').textContent = f.name;
   fig.classList.toggle('final', isFinal());
   fig.dataset.tier = isFinal() ? (st.tier || 'rookie') : '';
@@ -2360,6 +2370,7 @@ function paintBattle(resumed) {
   const hero = BOSSES[heroKey];
   $('meImg').src = hero.face;
   $('meImg').alt = hero.name;
+  window.PAPT_TURN && PAPT_TURN.show($('meImg'), hero.face);
   applyTint($('meImg'), heroKey); applyTint($('heroImg'), heroKey);
   $('meName').textContent = hero.name;
   $('meFig').style.animation = '';

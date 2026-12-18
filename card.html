@@ -10,6 +10,7 @@
 <script src="i18n/he.js"></script>
 <script src="i18n.js"></script>
 <script src="profile.js"></script>
+<script src="turn.js"></script>
 <link rel="stylesheet" href="theme.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#120a24">
@@ -62,7 +63,11 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em}
 .pc-lv b{display:block;font-size:6.2cqw}
 .pc-art{position:relative;flex:1;min-height:0;border:3px solid #000;border-radius:10px;overflow:hidden;background:#111}
 .pc-art img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
-.pc-art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.75))}
+.pc-art.cut{background:radial-gradient(60% 45% at 50% 62%,color-mix(in srgb,var(--accent,#7b5cff) 45%,transparent),transparent 72%),linear-gradient(#17112b,#07050f);touch-action:pan-y;cursor:grab}
+.pc-art.cut:active{cursor:grabbing}
+.pc-art.cut img{object-fit:contain;object-position:50% 100%;padding:8% 6% 0;box-sizing:border-box;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));-webkit-user-drag:none;user-select:none}
+.pc-art.cut:focus-visible{outline:3px dashed var(--accent);outline-offset:-6px}
+.pc-art::after{pointer-events:none;content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.75))}
 .pc-name{position:absolute;left:3cqw;right:3cqw;bottom:2cqw;z-index:1;margin:0;font:400 8.4cqw/1 var(--display);letter-spacing:.04em;color:#fff;text-shadow:3px 3px 0 #000;-webkit-text-stroke:1px #000}
 .pc-motto{margin:0;min-height:4.6cqw;font:italic 500 3.7cqw/1.25 var(--body);color:var(--ink);text-align:center}
 .pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
@@ -362,6 +367,7 @@ function paint() {
   $('pcLv').textContent = lv;
   $('pcImg').src = 'art/c-' + draft.hero + '.webp';
   $('pcImg').alt = FIGHTER_NAMES[draft.hero];
+  window.PAPT_TURN && PAPT_TURN.show($('pcImg'), 'c-' + draft.hero);
   $('pcName').textContent = ((st.profile && st.profile.nickname) || FIGHTER_NAMES[draft.hero]).slice(0, 26);
   $('pcMotto').textContent = draft.motto ? '"' + draft.motto + '"' : '';
   $('sWins').textContent = a.wins || 0;
@@ -460,7 +466,10 @@ async function download() {
   try { await img.decode(); } catch (e) { /* drawn without the picture */ }
   const ax = 56, ay = 130, aw = W - 112, ah = 520;
   g.save(); round(ax, ay, aw, ah, 16); g.clip();
-  if (img.naturalWidth) { const s = Math.max(aw / img.naturalWidth, ah / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s; g.drawImage(img, ax + (aw - iw) / 2, ay - (ih - ah) * 0.1, iw, ih); }
+  const cut = $('pcImg').parentElement.classList.contains('cut');
+  if (cut) { const bg = g.createRadialGradient(W / 2, ay + ah * 0.62, 10, W / 2, ay + ah * 0.62, aw * 0.7); bg.addColorStop(0, 'rgba(123,92,255,.55)'); bg.addColorStop(1, '#07050f'); g.fillStyle = bg; g.fillRect(ax, ay, aw, ah); }
+  if (img.naturalWidth && cut) { const s = Math.min(aw * 0.88 / img.naturalWidth, ah * 0.92 / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s; g.drawImage(img, ax + (aw - iw) / 2, ay + ah - ih, iw, ih); }
+  else if (img.naturalWidth) { const s = Math.max(aw / img.naturalWidth, ah / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s; g.drawImage(img, ax + (aw - iw) / 2, ay - (ih - ah) * 0.1, iw, ih); }
   const shade = g.createLinearGradient(0, ay + ah * 0.55, 0, ay + ah); shade.addColorStop(0, 'rgba(0,0,0,0)'); shade.addColorStop(1, 'rgba(0,0,0,.8)'); g.fillStyle = shade; g.fillRect(ax, ay, aw, ah);
   g.restore();
   g.lineWidth = 6; g.strokeStyle = '#000'; round(ax, ay, aw, ah, 16); g.stroke();
