@@ -50,12 +50,6 @@ ok(RB.lessons.every(l => R.FILE_RE.test(l.file) && l.parts.every(p => p.from < p
 // ---- no audio in the public app repo
 const html = readFileSync(new URL('../barmitzvah.html', import.meta.url), 'utf8');
 ok(/<script src="rabbi-audio\.js"><\/script>/.test(html) && /\/rabbi'/.test(html) && /view\.src !== 'ai'/.test(html), 'Bar Mitzvah page plays his recording for covered verses, with a switch to the computer voice');
-
-// ---- AI copy of his voice, only where he has not recorded yet (Parah maftir), always labeled
-const ai = RB.ai && RB.ai.Numbers, ak = ai ? Object.keys(ai) : [];
-ok(ak.length === 22 && ak[0] === '19:1' && ak[21] === '19:22' && ak.every((k, i) => ai[k][1] < ai[k][2] && (i === 0 || ai[ak[i - 1]][2] <= ai[k][1]) && R.FILE_RE.test(ai[k][0])), 'Parah maftir (Bamidbar 19:1-22) has the AI copy of his voice, verse by verse, in order');
-ok(ak.every(k => !(RB.torah.Numbers && RB.torah.Numbers[k])), 'the AI copy never covers a verse he really recorded');
-ok(/RB\.torah\[v\.book\] && RB\.torah\[v\.book\]\[v\.n\];\s*if \(real\) return real;/.test(html) && /'ai'/.test(html) && html.includes("AI copy of Rabbi Avraham's voice") && /\.vs\.rb\.ai \.vn/.test(html), 'his real recording always wins; AI verses get their own blue numbers and an "AI copy" note');
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 ok(sw.includes("'rabbi-audio.js'") && !/\.mp3/.test(sw), 'the verse times are cached offline; no audio file is in the app');
 const gi = readFileSync(new URL('../.gitignore', import.meta.url), 'utf8');

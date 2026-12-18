@@ -1533,7 +1533,6 @@
  "Reader:": "קורא:",
  "🤖 Computer voice": "🤖 קול ממוחשב",
  "of these verses are chanted by Rabbi Avraham. Tap a gold verse number to hear just that verse. The other verses use the computer voice.": "מהפסוקים האלה בקריאה של הרב אברהם. לחץ על מספר פסוק זהוב כדי לשמוע רק אותו. שאר הפסוקים בקול ממוחשב.",
- "AI copy of Rabbi Avraham's voice: it reads these verses (no chanting) until his real recording arrives. Tap a blue verse number to hear just that verse.": "עותק AI של הקול של הרב אברהם: קורא את הפסוקים האלה (בלי טעמים) עד שתגיע ההקלטה האמיתית שלו. לחץ על מספר פסוק כחול כדי לשמוע רק אותו.",
  "Rabbi Avraham's recording could not load (sign in, and check the internet). The computer voice reads instead.": "ההקלטה של הרב אברהם לא נטענה (צריך להתחבר ולבדוק את האינטרנט). הקול הממוחשב קורא במקום.",
  "Blessings for your aliyah": "הברכות לעלייה לתורה שלך",
  "Before the reading": "לפני הקריאה",

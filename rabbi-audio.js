@@ -308,34 +308,6 @@
     },
   },
   // Lessons that are not a Torah verse.
-  // AI copy of his voice (Hebrew ChatterBox clone run on the family PC, reading with no trope), used ONLY where he has not
-  // recorded yet; the page labels every one of these verses as AI. His real recording replaces it the day it arrives.
-  ai: {
-    Numbers: {
-      '19:1': ['ai-parah-19-1-22.mp3', 0, 4.28],
-      '19:2': ['ai-parah-19-1-22.mp3', 4.88, 18.43],
-      '19:3': ['ai-parah-19-1-22.mp3', 19.03, 27.69],
-      '19:4': ['ai-parah-19-1-22.mp3', 28.29, 35.86],
-      '19:5': ['ai-parah-19-1-22.mp3', 36.46, 43.07],
-      '19:6': ['ai-parah-19-1-22.mp3', 43.67, 51.92],
-      '19:7': ['ai-parah-19-1-22.mp3', 52.52, 61.95],
-      '19:8': ['ai-parah-19-1-22.mp3', 62.55, 69.8],
-      '19:9': ['ai-parah-19-1-22.mp3', 70.4, 80.66],
-      '19:10': ['ai-parah-19-1-22.mp3', 81.26, 90.84],
-      '19:11': ['ai-parah-19-1-22.mp3', 91.44, 96.89],
-      '19:12': ['ai-parah-19-1-22.mp3', 97.49, 106.58],
-      '19:13': ['ai-parah-19-1-22.mp3', 107.18, 123.05],
-      '19:14': ['ai-parah-19-1-22.mp3', 123.65, 133.19],
-      '19:15': ['ai-parah-19-1-22.mp3', 133.79, 138.35],
-      '19:16': ['ai-parah-19-1-22.mp3', 138.95, 148.82],
-      '19:17': ['ai-parah-19-1-22.mp3', 149.42, 155.67],
-      '19:18': ['ai-parah-19-1-22.mp3', 156.27, 169.65],
-      '19:19': ['ai-parah-19-1-22.mp3', 170.25, 182.28],
-      '19:20': ['ai-parah-19-1-22.mp3', 182.88, 195.23],
-      '19:21': ['ai-parah-19-1-22.mp3', 195.83, 205.09],
-      '19:22': ['ai-parah-19-1-22.mp3', 205.69, 211.94]
-    },
-  },
   lessons: [
     {
       id: 'aliyah-blessings', file: 'aliyah-blessings.mp3', title: 'Blessings for your aliyah',

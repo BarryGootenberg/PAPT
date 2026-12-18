@@ -1529,7 +1529,6 @@
  "Reader:": "Lector:",
  "🤖 Computer voice": "🤖 Voz de computadora",
  "of these verses are chanted by Rabbi Avraham. Tap a gold verse number to hear just that verse. The other verses use the computer voice.": "de estos versículos los canta el rabino Avraham. Toca un número de versículo dorado para oír solo ese versículo. Los demás usan la voz de computadora.",
- "AI copy of Rabbi Avraham's voice: it reads these verses (no chanting) until his real recording arrives. Tap a blue verse number to hear just that verse.": "Copia con IA de la voz del rabino Avraham: lee estos versículos (sin cantar) hasta que llegue su grabación real. Toca un número de versículo azul para oír solo ese versículo.",
  "Rabbi Avraham's recording could not load (sign in, and check the internet). The computer voice reads instead.": "La grabación del rabino Avraham no se pudo cargar (inicia sesión y revisa el internet). La voz de computadora lee en su lugar.",
  "Blessings for your aliyah": "Bendiciones para tu aliá",
  "Before the reading": "Antes de la lectura",
