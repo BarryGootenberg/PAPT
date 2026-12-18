@@ -55,6 +55,8 @@
     const s = view.w / px * (px < 700 ? 1.15 : 1);   // map units per screen pixel: pins keep the same size on screen at every zoom and screen size
     for (const g of map.querySelectorAll('.stop')) g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + g.dataset.y + ') scale(' + s + ')');
     map.classList.toggle('far', W.w / view.w < 2.2);   // stop names show once zoomed in, so they never pile up
+    // With many events, pin names show once zoomed in (the dot and its tap still work; each pin has its name for screen readers).
+    map.classList.toggle('pins-far', map.querySelectorAll('.pin').length > 12 && W.w / view.w < 3.2);
     for (const g of map.querySelectorAll('.pin')) g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + g.dataset.y + ') scale(' + s + ')');
   }
   function drawPins() {
@@ -85,6 +87,7 @@
       pin.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(ev.id); } });
       g.append(pin);
     }
+    map.classList.toggle('many', shown().length > 12);   // no pulsing halos when there are lots of pins (smooth on the tablet)
     scalePins();
   }
   // Drag to pan, pinch or wheel to zoom.

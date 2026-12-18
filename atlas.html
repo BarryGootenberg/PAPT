@@ -60,6 +60,8 @@ h1{margin:6px 0 0;font:800 clamp(30px,5vw,44px)/1.05 var(--body);letter-spacing:
 .pin:focus{outline:none}.pin:focus-visible .dot,.pin:hover .dot{fill:var(--accent2)}
 @keyframes pulse{from{transform:scale(.6);opacity:.45}to{transform:scale(2.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pin .halo{animation:none}}
+#map.pins-far .pin text{display:none}
+#map.many .pin .halo{animation:none}
 .zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 90%,transparent);font:700 22px/1 var(--body)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}

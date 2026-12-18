@@ -179,6 +179,8 @@ ok(globe.includes("'Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services 
 ok(/id: 'earth'[\s\S]*id: 'sentinel2'[\s\S]*countryLayer\(\)[\s\S]*id: 'pin-dot'/.test(globe), 'layer order: Blue Marble, Sentinel-2, names, pins');
 ok(/type: 'globe'/.test(globe) && /disableRotation/.test(globe) && /'circle-radius': 22/.test(globe), 'globe projection, no tilting/rotating, kid-sized tap circles');
 ok(/MutationObserver\(applyTheme\)/.test(globe), 'the globe follows theme changes');
+ok(/cluster: true/.test(globe) && /getClusterExpansionZoom/.test(globe) && globe.indexOf("'cluster-hit'") < globe.indexOf("const pin = first(pt, 'pin-hit')"), 'globe: nearby pins merge into a numbered bubble; a tap on it zooms in');
+ok((globe.match(/filter: \['!', \['has', 'point_count'\]\]/g) || []).length === 4 && !/'pin-name'[^}]*'text-allow-overlap': true/.test(globe), 'globe: single pins never draw under a bubble, and event names do not pile on top of each other');
 ok(/PAPT_ATLAS_OPEN/.test(js) && /PAPT_GLOBE/.test(js), 'globe pins open the same drawer; era buttons and zoom buttons drive the globe');
 let tiles = 0;
 for (let z = 0; z <= 5; z++) for (let x = 0; x < 2 ** z; x++) for (let y = 0; y < 2 ** z; y++) if (existsSync(new URL(`atlas/tiles/bluemarble/${z}/${x}/${y}.webp`, root))) tiles++;

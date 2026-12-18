@@ -1,0 +1,291 @@
+{
+ "id": "magna-carta",
+ "title": "The Magna Carta",
+ "category": "science_law",
+ "era": "medieval",
+ "eras": [
+  "medieval"
+ ],
+ "min_zoom": 1,
+ "start_year": 1215,
+ "end_year": 1215,
+ "date_display": "June 1215",
+ "coords": {
+  "lat": 51.444,
+  "lng": -0.564
+ },
+ "region": "Europe",
+ "ss_codes": [],
+ "overview": {
+  "source": "Simple English Wikipedia",
+  "title": "Magna Carta",
+  "url": "https://simple.wikipedia.org/wiki/Magna_Carta",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "retrieved": "2026-12-18",
+  "note": "The short list of clauses still in force, the BBC bullet points and the list of related pages were left out.",
+  "paragraphs": [
+   "Magna Carta was a document that was sealed by King John after negotiations with his barons and their French and Scots allies at Runnymede, Surrey, England in 1215.",
+   "There they sealed the Great Charter, called in Latin Magna Carta. It established a council of 25 barons to see John keep to the clauses, including access to swift justice, parliamentary assent for taxation, scutage limitations, and protection from illegal imprisonment.",
+   "Because he was forced to seal the charter, John sought approval to break it, from his spiritual overlord Pope Innocent III. Denouncing it as \"not only shameful and demeaning but also illegal and unjust\", the Pope agreed. Magna Carta is still considered one of the most important documents ever written, having inspired the way we view issues of justice and liberty and influenced laws regarding such throughout the world.",
+   "Magna Carta has influenced English law right down to the present day. It is one of the most celebrated documents in the History of England. It is recognized as a cornerstone of the idea of the liberty of citizens.",
+   "\"No free man shall be seized, imprisoned, stripped of his rights or possessions, outlawed, exiled. Nor will we proceed with force against him except by the lawful judgement of his equals or by the law of the land. To no one will we sell, to no one deny or delay right or justice\".",
+   "The BBC said Magna Carta \"established a number of important principles, which have been copied around the world... It inspired the US Constitution and the Universal Declaration of Human Rights\".",
+   "The origin is in the medieval feudal system, in which the King's word was law. It solved, at the time, a conflict between King John and his main men: the barons and bishops. Dispute grew between the barons and bishops and King John over taxes and disputes with the Pope.",
+   "The barons chose their time to put John under pressure. John had lost a battle against the French, been excommunicated by the Pope (1209–1213), and feared civil war at home. He met the barons at Runnymede, 20 miles south-west of London, in June 1215. The negotiation was managed by John's half-brother, William Longspée, and Elias of Dereham, steward to the Archbishop of Canterbury, Stephen Langton.",
+   "The content of Magna Carta was designed to re-balance power between the King and his subjects, but especially between John and the barons. When King John set his seal on the document, he conceded the fundamental principle that, even as king, he was not above the law. That meant kings would not have as much power as they did before. Magna Carta also laid down rules of inheritance, and that convictions required some kind of official process. It stated that people had rights not to be unlawfully imprisoned. In other words, the king is bound to rule within the law.",
+   "Thirteen original copies of Magna Carta were made and distributed. Only four survive today. The four copies are in The British Library, The Bodleian Library, Lincoln Castle and Salisbury Cathedral. Magna Carta was sent out again in 1220 by Henry III. In 2009 UNESCO recognized it in its Memory of the World register. The British Library brought all four copies together in February 2015, so that scholars could examine them side by side."
+  ]
+ },
+ "must_know": [
+  {
+   "id": "mk1",
+   "fact": "King John sealed Magna Carta at Runnymede, near London, in June 1215, because his barons forced him to."
+  },
+  {
+   "id": "mk2",
+   "fact": "Magna Carta set out the idea that even the king is not above the law."
+  },
+  {
+   "id": "mk3",
+   "fact": "It promised that no free man could be imprisoned or punished except by the lawful judgment of his equals or by the law of the land."
+  },
+  {
+   "id": "mk4",
+   "fact": "It set up a council of 25 barons to make sure the king kept to the charter."
+  },
+  {
+   "id": "mk5",
+   "fact": "The Pope agreed with King John that the charter was illegal, but later kings sent it out again, starting with Henry III."
+  },
+  {
+   "id": "mk6",
+   "fact": "Thirteen copies were made and only four survive. Magna Carta inspired later documents such as the US Constitution."
+  }
+ ],
+ "primary_sources": [
+  {
+   "id": "ps1",
+   "type": "document",
+   "title": "Clauses 39 and 40 — the rule of law",
+   "excerpt": "(39) No free man shall be seized or imprisoned, or stripped of his rights or possessions, or outlawed or exiled, or deprived of his standing in any way, nor will we proceed with force against him, or send others to do so, except by the lawful judgment of his equals or by the law of the land. (40) To no one will we sell, to no one deny or delay right or justice.",
+   "covers": [
+    "mk3"
+   ],
+   "author": "King John of England and his barons; translated by G. R. C. Davis for the British Museum",
+   "date_display": "June 1215 (translation 1963)",
+   "source_name": "Magna Carta, translated by G. R. C. Davis (Wikisource)",
+   "source_url": "https://en.wikisource.org/wiki/Magna_Carta_(trans._Davis)",
+   "context_label": "Magna Carta was written in Latin. This is an English translation; the numbers are the clause numbers."
+  },
+  {
+   "id": "ps2",
+   "type": "document",
+   "title": "Clause 61 — the twenty-five barons",
+   "excerpt": "(61) SINCE WE HAVE GRANTED ALL THESE THINGS for God, for the better ordering of our kingdom, and to allay the discord that has arisen between us and our barons, and since we desire that they shall be enjoyed in their entirety, with lasting strength, for ever, we give and grant to the barons the following security: The barons shall elect twenty-five of their number to keep, and cause to be observed with all their might, the peace and liberties granted and confirmed to them by this charter.",
+   "covers": [
+    "mk4"
+   ],
+   "author": "King John of England and his barons; translated by G. R. C. Davis for the British Museum",
+   "date_display": "June 1215 (translation 1963)",
+   "source_name": "Magna Carta, translated by G. R. C. Davis (Wikisource)",
+   "source_url": "https://en.wikisource.org/wiki/Magna_Carta_(trans._Davis)",
+   "context_label": "Magna Carta was written in Latin. This is an English translation; the numbers are the clause numbers."
+  },
+  {
+   "id": "ps3",
+   "type": "document",
+   "title": "Where and when it was sealed — the last lines",
+   "excerpt": "Given by our hand in the meadow that is called Runnymede, between Windsor and Staines, on the fifteenth day of June in the seventeenth year of our reign.",
+   "covers": [
+    "mk1"
+   ],
+   "author": "King John of England and his barons; translated by G. R. C. Davis for the British Museum",
+   "date_display": "June 1215 (translation 1963)",
+   "source_name": "Magna Carta, translated by G. R. C. Davis (Wikisource)",
+   "source_url": "https://en.wikisource.org/wiki/Magna_Carta_(trans._Davis)",
+   "context_label": "Magna Carta was written in Latin. This is an English translation; the numbers are the clause numbers."
+  }
+ ],
+ "books": [],
+ "images": [
+  {
+   "id": "img1",
+   "kind": "document",
+   "title": "Magna Carta, 1215",
+   "caption": "One of the four surviving copies from 1215, written in Latin with ink on parchment.",
+   "year": "1215",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg/960px-Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Magna_Carta_(British_Library_Cotton_MS_Augustus_II.106).jpg",
+   "credit": "The British Library (Cotton MS Augustus II.106), via Wikimedia Commons",
+   "license": "PD",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "museum_name": "The British Library",
+   "museum_city": "London",
+   "accession_number": "Cotton MS Augustus II.106",
+   "what_is_visible": "Photo of an old cream-colored parchment sheet covered edge to edge in tiny dark handwriting. Nothing else."
+  },
+  {
+   "id": "img2",
+   "kind": "artifact",
+   "title": "The Great Seal of King John",
+   "caption": "Documents were \"sealed\", not signed: the king's wax seal, showing him on horseback, was attached to them.",
+   "year": "1215",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Great_Seal_of_King_John_-_Articles_of_the_Barons_%281215%29_-_BL_Add_MS_4838.jpg/960px-Great_Seal_of_King_John_-_Articles_of_the_Barons_%281215%29_-_BL_Add_MS_4838.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Great_Seal_of_King_John_-_Articles_of_the_Barons_(1215)_-_BL_Add_MS_4838.jpg",
+   "credit": "The British Library (Add MS 4838), via Wikimedia Commons",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "museum_name": "The British Library",
+   "museum_city": "London",
+   "accession_number": "Add MS 4838",
+   "what_is_visible": "Photo of a round brown wax seal with a small rider figure pressed into it, hanging from a parchment strip. Nothing else."
+  },
+  {
+   "id": "img3",
+   "kind": "artifact",
+   "title": "The meadow at Runnymede",
+   "caption": "The water-meadow by the River Thames where King John met his barons in June 1215.",
+   "year": "photo, 2000s",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Runnymede-meadow-eghamend.jpg/960px-Runnymede-meadow-eghamend.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Runnymede-meadow-eghamend.jpg",
+   "credit": "Photo: Antony McCallum, via Wikimedia Commons",
+   "license": "CC-BY",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Color photo of a green grassy meadow with a wooden fence and gate, trees and a pale sky. Nothing else."
+  },
+  {
+   "id": "img4",
+   "kind": "artifact",
+   "title": "King John's tomb",
+   "caption": "King John is buried in Worcester Cathedral, in England. A carved figure of the king lies on top of his tomb.",
+   "year": "photo, 2007",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/King_John%27s_Tomb%2C_Worcester_Cathedral_-_geograph.org.uk_-_486814.jpg/960px-King_John%27s_Tomb%2C_Worcester_Cathedral_-_geograph.org.uk_-_486814.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:King_John's_Tomb,_Worcester_Cathedral_-_geograph.org.uk_-_486814.jpg",
+   "credit": "Photo: Bob Embleton, via Wikimedia Commons",
+   "license": "CC-BY-SA",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "museum_name": "Worcester Cathedral",
+   "museum_city": "Worcester",
+   "accession_number": null,
+   "what_is_visible": "Color photo of a decorated stone tomb chest inside a cathedral with a carved lying figure on top. Nothing else."
+  },
+  {
+   "id": "img5",
+   "kind": "document",
+   "title": "King John and the Great Charter",
+   "caption": "How an artist in 1902 imagined the scene at Runnymede, with the king, the barons and churchmen.",
+   "year": "1902",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/King_John_signing_the_Great_Charter_%28Magna_Carta%29_by_English_School.png/960px-King_John_signing_the_Great_Charter_%28Magna_Carta%29_by_English_School.png",
+   "source_url": "https://commons.wikimedia.org/wiki/File:King_John_signing_the_Great_Charter_(Magna_Carta)_by_English_School.png",
+   "credit": "Cassell's History of England, via Wikimedia Commons",
+   "license": "PD",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Black-and-white engraving of a crowned king seated at a table with a document, surrounded by knights, monks and banners. Nothing else."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "q": "Where and when did King John seal Magna Carta?",
+   "options": [
+    "Paris, 1066",
+    "Runnymede, June 1215",
+    "London, 1776",
+    "Rome, 1215"
+   ],
+   "answer_index": 1,
+   "explain": "He met the barons at Runnymede, near London, in June 1215.",
+   "source_ref": "ps3",
+   "mk": "mk1"
+  },
+  {
+   "id": "q2",
+   "q": "What big idea does Magna Carta stand for?",
+   "options": [
+    "The king owns everything",
+    "Only barons have rights",
+    "Even the king is not above the law",
+    "Taxes are not allowed"
+   ],
+   "answer_index": 2,
+   "explain": "When John set his seal on it, he accepted that even as king he was not above the law.",
+   "source_ref": "overview",
+   "mk": "mk2"
+  },
+  {
+   "id": "q3",
+   "q": "According to clause 39, when may a free man be imprisoned?",
+   "options": [
+    "Whenever the king wants",
+    "Only by the lawful judgment of his equals or the law of the land",
+    "Never",
+    "Only on Sundays"
+   ],
+   "answer_index": 1,
+   "explain": "Clause 39 says no free man shall be seized or imprisoned except by the lawful judgment of his equals or by the law of the land.",
+   "source_ref": "ps1",
+   "mk": "mk3"
+  },
+  {
+   "id": "q4",
+   "q": "How many barons were chosen to make sure the king kept the charter?",
+   "options": [
+    "3",
+    "12",
+    "100",
+    "25"
+   ],
+   "answer_index": 3,
+   "explain": "Clause 61 says the barons shall elect twenty-five of their number.",
+   "source_ref": "ps2",
+   "mk": "mk4"
+  },
+  {
+   "id": "q5",
+   "q": "How many of the thirteen original 1215 copies survive today?",
+   "options": [
+    "Four",
+    "None",
+    "All thirteen",
+    "One"
+   ],
+   "answer_index": 0,
+   "explain": "Only four survive: in the British Library, the Bodleian Library, Lincoln Castle and Salisbury Cathedral.",
+   "source_ref": "overview",
+   "mk": "mk6"
+  }
+ ],
+ "coverage": {
+  "mk1": [
+   "overview:p0",
+   "overview:p7",
+   "ps3"
+  ],
+  "mk2": [
+   "overview:p8"
+  ],
+  "mk3": [
+   "overview:p4",
+   "ps1"
+  ],
+  "mk4": [
+   "overview:p1",
+   "ps2"
+  ],
+  "mk5": [
+   "overview:p2",
+   "overview:p9"
+  ],
+  "mk6": [
+   "overview:p9",
+   "overview:p5"
+  ]
+ }
+}

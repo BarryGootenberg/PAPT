@@ -1,0 +1,305 @@
+{
+ "id": "rosetta-stone",
+ "title": "The Rosetta Stone",
+ "category": "culture",
+ "era": "ancient",
+ "eras": [
+  "ancient",
+  "modern"
+ ],
+ "min_zoom": 1,
+ "start_year": -196,
+ "end_year": 1822,
+ "date_display": "196 BCE (found 1799, read 1822)",
+ "coords": {
+  "lat": 31.404,
+  "lng": 30.417
+ },
+ "region": "Africa",
+ "ss_codes": [],
+ "overview": {
+  "source": "Simple English Wikipedia",
+  "title": "Rosetta Stone",
+  "url": "https://simple.wikipedia.org/wiki/Rosetta_Stone",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "retrieved": "2026-12-18",
+  "note": "The long sample of the translated text and the list of outside websites were left out.",
+  "paragraphs": [
+   "The Rosetta Stone is a stone with writing carved into it. There are 3 types of writing on the Rosetta stone; Greek, Egyptian, and another form of Egyptian writing. French soldiers found it in Egypt in 1799. It helped people get a better understanding of the Ancient Egyptian writing system called hieroglyphics. Its discovery led to the translation of Ancient Egyptian writing. The stone is named after the city where it was found, Rosetta (also called Rashid). The stone is now in the British Museum in London.",
+   "It had three pieces of writing on it that said the same thing in two different languages. Two pieces of writing were written in Ancient Egyptian, but in two different scripts: Demotic and hieroglyphics. The third writing was written in Ancient Greek.",
+   "The historians could already read the Greek. Using this knowledge they were able to work out how to read the Egyptian scripts.",
+   "The complete Greek text, in English, is about 1600–1700 words in length. The text is a royal decree from the Hellenistic period about the taxes of temple priests. It gives them back the tax privileges they had earlier. Some scholars believe that several copies of the Rosetta Stone might exist, as this proclamation must have been made at many temples.",
+   "The soldiers who discovered the stone were part of Napoleon Bonaparte's 1798 campaign in Egypt. It was given to the British as part of the surrender arrangements when French forces were caught in Alexandria by the Battle of the Nile and a larger force of British and Ottoman troops. The surrender and treaty is called the Capitulation of Alexandria. Under the treaty, the French had to hand over their archaeological discoveries to the British, and that included the Rosetta Stone.",
+   "The discovered part of the stone is 114.4 centimeters (45 in) high at its tallest point, 72.3 centimeters (28.5 in) wide, and 27.9 centimeters (11 in) thick."
+  ]
+ },
+ "must_know": [
+  {
+   "id": "mk1",
+   "fact": "The Rosetta Stone has the same message carved three times: in Egyptian hieroglyphics, in Demotic (another Egyptian script) and in Ancient Greek."
+  },
+  {
+   "id": "mk2",
+   "fact": "French soldiers found it in 1799 near the town of Rosetta (Rashid) in Egypt."
+  },
+  {
+   "id": "mk3",
+   "fact": "Scholars could already read the Greek, so they used it to work out how to read the Egyptian scripts."
+  },
+  {
+   "id": "mk4",
+   "fact": "The message is a royal decree for King Ptolemy V about the temple priests and their taxes."
+  },
+  {
+   "id": "mk5",
+   "fact": "Under the treaty that ended the French campaign in Egypt, the British took the stone. It is now in the British Museum in London."
+  },
+  {
+   "id": "mk6",
+   "fact": "In 1822 Jean-François Champollion, who knew the Coptic language, used the stone to work out how hieroglyphs are read."
+  }
+ ],
+ "primary_sources": [
+  {
+   "id": "ps1",
+   "type": "inscription",
+   "title": "What the king did for the people — the Greek text",
+   "excerpt": "and of the existing tributes in Egypt, and dues, some he has altogether remitted, others he has lightened, so that the people and all others should be happy throughout his kingdom; he has remitted numerous debts to the crown which those in Egypt and those in rest of the kingdom owed …",
+   "covers": [
+    "mk4"
+   ],
+   "author": "Priests of Egypt for King Ptolemy V; English translation by Samuel Sharpe",
+   "date_display": "196 BCE (translation 1871)",
+   "source_name": "Samuel Sharpe, The Rosetta Stone, in Hieroglyphics and Greek, with Translations (1871), Internet Archive",
+   "source_url": "https://archive.org/details/bub_gb_SdUEsUHt8BAC",
+   "context_label": "An English translation from 1871. Line numbers were removed, and gaps in the stone are shown as dots."
+  },
+  {
+   "id": "ps2",
+   "type": "inscription",
+   "title": "Three kinds of letters — the hieroglyphic text",
+   "excerpt": "… for which they shall set up a tablet which is in the temple, carved in letters for the priests, letters for books, and letters for Greek proclamations …",
+   "covers": [
+    "mk1"
+   ],
+   "author": "Priests of Egypt for King Ptolemy V; English translation by Samuel Sharpe",
+   "date_display": "196 BCE (translation 1871)",
+   "source_name": "Samuel Sharpe, The Rosetta Stone, in Hieroglyphics and Greek, with Translations (1871), Internet Archive",
+   "source_url": "https://archive.org/details/bub_gb_SdUEsUHt8BAC",
+   "context_label": "An English translation from 1871. Line numbers were removed, and gaps in the stone are shown as dots."
+  },
+  {
+   "id": "ps3",
+   "type": "inscription",
+   "title": "Copies for the temples — the last line of the Greek text",
+   "excerpt": "… tablet of hard stone in the sacred vulgar and Greek letters ; and it shall be placed in each of the first, and the second …",
+   "covers": [
+    "mk1"
+   ],
+   "author": "Priests of Egypt for King Ptolemy V; English translation by Samuel Sharpe",
+   "date_display": "196 BCE (translation 1871)",
+   "source_name": "Samuel Sharpe, The Rosetta Stone, in Hieroglyphics and Greek, with Translations (1871), Internet Archive",
+   "source_url": "https://archive.org/details/bub_gb_SdUEsUHt8BAC",
+   "context_label": "An English translation from 1871. Line numbers were removed, and gaps in the stone are shown as dots."
+  }
+ ],
+ "books": [
+  {
+   "id": "b1",
+   "title": "The Rosetta Stone — how it was found",
+   "excerpt": "The actual finder of the Stone was a French Officer of Engineers, whose name is sometimes spelt Boussard, and sometimes Bouchard, who subsequently rose to the rank of General, and was alive in 1814. He made his great discovery in August, 1799. Finding that there were on one side of the Stone lines of strange characters, which it was thought might be writing, as well as long lines of Greek letters, Boussard reported his discovery to General Menou, who ordered him to bring the Stone to his house in Alexandria.",
+   "author": "E. A. Wallis Budge, British Museum",
+   "year": 1913,
+   "source_name": "The Rosetta Stone (British Museum, 1913), Internet Archive",
+   "source_url": "https://archive.org/details/rosettastone00budguoft"
+  },
+  {
+   "id": "b2",
+   "title": "The Rosetta Stone — how Champollion read it",
+   "excerpt": "In 1822 the list of alphabetic Egyptian characters that had been drawn up by Young was corrected and greatly enlarged by J. F. Champollion … In his studies of the inscription on the Rosetta Stone, his knowledge of Coptic enabled him to deduce the phonetic values of many syllabic signs, and to assign correct readings to many pictorial characters, the meanings of which were made known to him by the Greek text on the Stone.",
+   "author": "E. A. Wallis Budge, British Museum",
+   "year": 1913,
+   "source_name": "The Rosetta Stone (British Museum, 1913), Internet Archive",
+   "source_url": "https://archive.org/details/rosettastone00budguoft"
+  }
+ ],
+ "images": [
+  {
+   "id": "img1",
+   "kind": "artifact",
+   "title": "The Rosetta Stone",
+   "caption": "The stone in the British Museum. Hieroglyphs are at the top, Demotic in the middle and Greek at the bottom.",
+   "year": "196 BCE",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/960px-Rosetta_Stone.JPG",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone.JPG",
+   "credit": "Photo: Hans Hillewaert, via Wikimedia Commons",
+   "license": "CC-BY-SA",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "museum_name": "British Museum",
+   "museum_city": "London",
+   "accession_number": "EA 24",
+   "what_is_visible": "Color photo of a dark gray broken stone slab covered in rows of small carved writing, on a black background. Nothing else."
+  },
+  {
+   "id": "img2",
+   "kind": "artifact",
+   "title": "The stone on display",
+   "caption": "The Rosetta Stone in its glass case. It is about 114 cm tall, even with its top broken off.",
+   "year": "photo, 2026",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Rosetta_Stone%2C_British_Museum.jpg/960px-Rosetta_Stone%2C_British_Museum.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone,_British_Museum.jpg",
+   "credit": "Photo: APK, via Wikimedia Commons",
+   "license": "CC-BY",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "museum_name": "British Museum",
+   "museum_city": "London",
+   "accession_number": "EA 24",
+   "what_is_visible": "Color photo of the dark stone slab with carved writing standing in a glass case in a museum gallery. Nothing else."
+  },
+  {
+   "id": "img3",
+   "kind": "artifact",
+   "title": "The writing up close",
+   "caption": "A close look at the carved lines of writing on the stone.",
+   "year": "photo, 2011",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/British_Museum_Egypt_040.jpg/960px-British_Museum_Egypt_040.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:British_Museum_Egypt_040.jpg",
+   "credit": "Photo: Einsamer Schütze, via Wikimedia Commons",
+   "license": "CC-BY-SA",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "museum_name": "British Museum",
+   "museum_city": "London",
+   "accession_number": "EA 24",
+   "what_is_visible": "Close-up color photo of rows of tiny carved letters on dark gray stone. Nothing else."
+  },
+  {
+   "id": "img4",
+   "kind": "document",
+   "title": "The hieroglyphic part",
+   "caption": "A drawing of the hieroglyphs that survive at the top of the stone.",
+   "year": "modern drawing",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Rosetta_hierogliphs.gif/960px-Rosetta_hierogliphs.gif",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Rosetta_hierogliphs.gif",
+   "credit": "Bugboy52.40, via Wikimedia Commons",
+   "license": "CC-BY-SA",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Black-and-white drawing of rows of small hieroglyph symbols on a white background, shaped like the broken top of the stone. Nothing else."
+  },
+  {
+   "id": "img5",
+   "kind": "portrait",
+   "title": "Jean-François Champollion",
+   "caption": "The French scholar who worked out how to read hieroglyphs, painted in 1831.",
+   "year": "1831",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Jean-Fran%C3%A7ois_Champollion%2C_by_L%C3%A9on_Cogniet.jpg/960px-Jean-Fran%C3%A7ois_Champollion%2C_by_L%C3%A9on_Cogniet.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Champollion,_by_L%C3%A9on_Cogniet.jpg",
+   "credit": "Léon Cogniet, Musée du Louvre, via Wikimedia Commons",
+   "license": "PD",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "museum_name": "Musée du Louvre",
+   "museum_city": "Paris",
+   "accession_number": null,
+   "what_is_visible": "Painted portrait of a young man with dark curly hair in a dark coat and white neckcloth, against a sandy sky. Nothing else."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "q": "How many kinds of writing are carved on the Rosetta Stone?",
+   "options": [
+    "Two",
+    "Three",
+    "Four",
+    "One"
+   ],
+   "answer_index": 1,
+   "explain": "Hieroglyphics, Demotic and Ancient Greek: the same message three times.",
+   "source_ref": "overview",
+   "mk": "mk1"
+  },
+  {
+   "id": "q2",
+   "q": "Why was the Greek writing on the stone so useful?",
+   "options": [
+    "It was the prettiest",
+    "It told where treasure was hidden",
+    "Scholars could already read Greek, so it helped them read the Egyptian scripts",
+    "It was the longest part"
+   ],
+   "answer_index": 2,
+   "explain": "Historians could already read the Greek and used it to work out the Egyptian scripts.",
+   "source_ref": "overview",
+   "mk": "mk3"
+  },
+  {
+   "id": "q3",
+   "q": "Where is the Rosetta Stone today?",
+   "options": [
+    "The Louvre in Paris",
+    "A museum in Cairo",
+    "Still in Rosetta",
+    "The British Museum in London"
+   ],
+   "answer_index": 3,
+   "explain": "Under the surrender treaty it went to the British. It is in the British Museum.",
+   "source_ref": "overview",
+   "mk": "mk5"
+  },
+  {
+   "id": "q4",
+   "q": "In what year did French soldiers find the stone?",
+   "options": [
+    "1799",
+    "1066",
+    "1922",
+    "1492"
+   ],
+   "answer_index": 0,
+   "explain": "It was found in 1799, during Napoleon's campaign in Egypt.",
+   "source_ref": "overview",
+   "mk": "mk2"
+  },
+  {
+   "id": "q5",
+   "q": "According to the decree, what did the king do about debts owed to the crown?",
+   "options": [
+    "He doubled them",
+    "He remitted (cancelled) many of them",
+    "He made the priests pay them",
+    "Nothing"
+   ],
+   "answer_index": 1,
+   "explain": "The Greek text says \"he has remitted numerous debts to the crown.\"",
+   "source_ref": "ps1",
+   "mk": "mk4"
+  }
+ ],
+ "coverage": {
+  "mk1": [
+   "overview:p1",
+   "ps2"
+  ],
+  "mk2": [
+   "overview:p0",
+   "b1"
+  ],
+  "mk3": [
+   "overview:p2"
+  ],
+  "mk4": [
+   "overview:p3",
+   "ps1"
+  ],
+  "mk5": [
+   "overview:p4",
+   "overview:p0"
+  ],
+  "mk6": [
+   "b2"
+  ]
+ }
+}

@@ -1,0 +1,307 @@
+{
+ "id": "egypt-pyramids",
+ "title": "The Great Pyramids of Giza",
+ "category": "wonders",
+ "era": "ancient",
+ "eras": [
+  "ancient"
+ ],
+ "min_zoom": 1,
+ "start_year": -2600,
+ "end_year": -2500,
+ "date_display": "about 2600 – 2500 BCE",
+ "coords": {
+  "lat": 29.979,
+  "lng": 31.134
+ },
+ "region": "Africa",
+ "ss_codes": [],
+ "overview": {
+  "source": "Simple English Wikipedia",
+  "title": "Egyptian pyramids",
+  "url": "https://simple.wikipedia.org/wiki/Egyptian_pyramids",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "retrieved": "2026-12-18",
+  "note": "The table of construction dates and the list of outside websites were left out.",
+  "paragraphs": [
+   "The Pyramids of Egypt are among the largest structures ever built and are one of the most important examples of Ancient Egyptian civilisation. Most were built during the Old and Middle Kingdom periods.",
+   "The pyramid were mostly made of limestone. The top layers were casing blocks of especially good white limestone laid on top of the main blocks. Each casing block was then trimmed so that the outer surface of the pyramid would be smooth and white. Some capstones were covered with metal leaf.",
+   "The casing blocks from the Great Pyramid of Giza were all removed in the 14th and 15th centuries A.D. and used to build the city of Cairo. Some casing blocks still remain on the top of the pyramid next to Khufu's (belonging to Khafra).",
+   "The ancient Egyptians built pyramids as tombs for the pharaohs and their queens. The pharaohs were buried in pyramids of different sizes from before the beginning of the Old Kingdom to the end of the Middle Kingdom.",
+   "Three small pyramids were built on the eastern side of the great pyramid. These pyramids were built for Khufu's queens.",
+   "A small satellite pyramid was built near the queens' pyramids. Some experts believe that this may have been built as a symbolic tomb for Khufu's ka (spirit).",
+   "Surrounding the pyramid there are several hundred mastaba tombs of nobles. The nobles wanted to be buried close to their pharaoh so that they would stay close to him in the next life.",
+   "There are about eighty pyramids known today from ancient Egypt. The three largest and best-preserved of these were built at Giza in the Old Kingdom. The best-known of these pyramids was built for the pharaoh Khufu. It is known as the 'Great Pyramid'."
+  ]
+ },
+ "must_know": [
+  {
+   "id": "mk1",
+   "fact": "The ancient Egyptians built pyramids as tombs for their kings, the pharaohs, and for their queens."
+  },
+  {
+   "id": "mk2",
+   "fact": "About eighty pyramids are known in Egypt. The three largest and best-preserved stand at Giza."
+  },
+  {
+   "id": "mk3",
+   "fact": "The Great Pyramid was built for the pharaoh Khufu."
+  },
+  {
+   "id": "mk4",
+   "fact": "The pyramids were built mostly of limestone, covered with smooth white limestone casing blocks."
+  },
+  {
+   "id": "mk5",
+   "fact": "Most of the casing blocks of the Great Pyramid were later removed and used to build the city of Cairo."
+  },
+  {
+   "id": "mk6",
+   "fact": "It took a huge number of workers: the Greek writer Herodotus was told 100,000 men worked in shifts of three months, and the pyramid itself took twenty years."
+  },
+  {
+   "id": "mk7",
+   "fact": "Nobles were buried in tombs around the pyramid so they would stay close to their pharaoh in the next life."
+  }
+ ],
+ "primary_sources": [
+  {
+   "id": "ps1",
+   "type": "document",
+   "title": "Who did the work — Herodotus, Book II",
+   "excerpt": "So some were appointed to draw stones from the stone-quarries in the Arabian mountains to the Nile, and others he ordered to receive the stones after they had been carried over the river in boats, and to draw them to those which are called the Libyan mountains; and they worked by a hundred thousand men at a time, for each three months continually.",
+   "covers": [
+    "mk6"
+   ],
+   "author": "Herodotus, translated by G. C. Macaulay",
+   "date_display": "written about 430 BCE (translation 1890)",
+   "source_name": "The History of Herodotus, Volume 1, Book II (Project Gutenberg eBook #2707)",
+   "source_url": "https://www.gutenberg.org/ebooks/2707",
+   "context_label": "Herodotus visited Egypt about 2,000 years after the Great Pyramid was built and wrote down what guides told him. Not all of it is accurate."
+  },
+  {
+   "id": "ps2",
+   "type": "document",
+   "title": "How big it is — Herodotus, Book II",
+   "excerpt": "For the making of the pyramid itself there passed a period of twenty years; and the pyramid is square, each side measuring eight hundred feet, and the height of it is the same. It is built of stone smoothed and fitted together in the most perfect manner, not one of the stones being less than thirty feet in length.",
+   "covers": [
+    "mk6"
+   ],
+   "author": "Herodotus, translated by G. C. Macaulay",
+   "date_display": "written about 430 BCE (translation 1890)",
+   "source_name": "The History of Herodotus, Volume 1, Book II (Project Gutenberg eBook #2707)",
+   "source_url": "https://www.gutenberg.org/ebooks/2707",
+   "context_label": "Herodotus visited Egypt about 2,000 years after the Great Pyramid was built and wrote down what guides told him. Not all of it is accurate."
+  },
+  {
+   "id": "ps3",
+   "type": "inscription",
+   "title": "Food for the workers — Herodotus, Book II",
+   "excerpt": "On the pyramid it is declared in Egyptian writing how much was spent on radishes and onions and leeks for the workmen, and if I rightly remember that which the interpreter said in reading to me this inscription, a sum of one thousand six hundred talents of silver was spent …",
+   "covers": [
+    "mk6"
+   ],
+   "author": "Herodotus, translated by G. C. Macaulay",
+   "date_display": "written about 430 BCE (translation 1890)",
+   "source_name": "The History of Herodotus, Volume 1, Book II (Project Gutenberg eBook #2707)",
+   "source_url": "https://www.gutenberg.org/ebooks/2707",
+   "context_label": "Herodotus visited Egypt about 2,000 years after the Great Pyramid was built and wrote down what guides told him. Not all of it is accurate."
+  }
+ ],
+ "books": [],
+ "images": [
+  {
+   "id": "img1",
+   "kind": "map",
+   "title": "Map of the Giza pyramids",
+   "caption": "The three big pyramids of Khufu, Khafre and Menkaure, the small queens' pyramids, the Sphinx and the tombs of nobles around them.",
+   "year": "modern map",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Giza_pyramid_complex_%28map%29.svg/960px-Giza_pyramid_complex_%28map%29.svg.png",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Giza_pyramid_complex_(map).svg",
+   "credit": "MesserWoland, via Wikimedia Commons",
+   "license": "CC-BY-SA",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Tan map with yellow triangle-shaped pyramids, small labels, tomb fields and a compass rose. Nothing else."
+  },
+  {
+   "id": "img2",
+   "kind": "artifact",
+   "title": "The pyramids of Giza",
+   "caption": "All the pyramids of Giza in one view, standing at the edge of the desert near Cairo.",
+   "year": "photo, 2006",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+   "credit": "Photo: Ricardo Liberato, via Wikimedia Commons",
+   "license": "CC-BY-SA",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Color photo of the Giza pyramids in a row on tan desert sand under a blue sky, small pyramids in front. Nothing else."
+  },
+  {
+   "id": "img3",
+   "kind": "map",
+   "title": "The pyramids from a balloon, 1904",
+   "caption": "One of the first photos of the pyramids taken from the air, from a balloon about 600 meters up.",
+   "year": "1904",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Spelterini_Pyramids.jpg/960px-Spelterini_Pyramids.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Spelterini_Pyramids.jpg",
+   "credit": "Eduard Spelterini, via Wikimedia Commons",
+   "license": "PD",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Black-and-white aerial photo looking down on desert with the three pyramids small in the distance and fields at the edge. Nothing else."
+  },
+  {
+   "id": "img4",
+   "kind": "artifact",
+   "title": "A casing stone from the Great Pyramid",
+   "caption": "One of the smooth white limestone blocks that once covered the outside of the Great Pyramid.",
+   "year": "about 2570 BCE",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/KhufuPyramidCasingStone-BritishMuseum-August19-08.jpg/960px-KhufuPyramidCasingStone-BritishMuseum-August19-08.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:KhufuPyramidCasingStone-BritishMuseum-August19-08.jpg",
+   "credit": "Photo: CaptMondo, via Wikimedia Commons",
+   "license": "CC-BY",
+   "license_url": "https://creativecommons.org/licenses/by/2.5/",
+   "museum_name": "British Museum",
+   "museum_city": "London",
+   "accession_number": null,
+   "what_is_visible": "Color photo of a large rough tan stone block on display in a museum, smooth sloped face on one side. Nothing else."
+  },
+  {
+   "id": "img5",
+   "kind": "artifact",
+   "title": "Statue of the pharaoh Khufu",
+   "caption": "This tiny ivory figure, only about 7.5 cm tall, is the only complete statue of Khufu ever found.",
+   "year": "about 2550 BCE",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Ivory_statuette_of_Khufu_from_Abydos%2C_2551-2528_BCE%3B_Egyptian_Museum%2C_Cairo_%281%29.jpg/960px-Ivory_statuette_of_Khufu_from_Abydos%2C_2551-2528_BCE%3B_Egyptian_Museum%2C_Cairo_%281%29.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Ivory_statuette_of_Khufu_from_Abydos,_2551-2528_BCE%3B_Egyptian_Museum,_Cairo_(1).jpg",
+   "credit": "Photo: Richard Mortel, via Wikimedia Commons",
+   "license": "CC-BY",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "museum_name": "Egyptian Museum",
+   "museum_city": "Cairo",
+   "accession_number": "JE 36143",
+   "what_is_visible": "Color photo of a small carved ivory figure of a seated king wearing a crown, on a clear stand against a blue cloth. Nothing else."
+  },
+  {
+   "id": "img6",
+   "kind": "artifact",
+   "title": "The giant stone blocks",
+   "caption": "Up close, the Great Pyramid is made of thousands of huge limestone blocks set in steps.",
+   "year": "photo, 2019",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Great_Pyramid_%28Pyramid_of_Cheops_Khufu%29%2C_Giza%2C_GG%2C_EGY_%2840936215363%29.jpg/960px-Great_Pyramid_%28Pyramid_of_Cheops_Khufu%29%2C_Giza%2C_GG%2C_EGY_%2840936215363%29.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Great_Pyramid_(Pyramid_of_Cheops_Khufu),_Giza,_GG,_EGY_(40936215363).jpg",
+   "credit": "Photo: Warren LeMay, via Wikimedia Commons",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Color photo looking up a pyramid side made of rows of tan stone blocks under a blue sky. Nothing else."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "q": "Why did the ancient Egyptians build pyramids?",
+   "options": [
+    "As tombs for pharaohs and their queens",
+    "As palaces to live in",
+    "To store grain",
+    "As lighthouses for ships"
+   ],
+   "answer_index": 0,
+   "explain": "The pyramids were tombs for the pharaohs and their queens.",
+   "source_ref": "overview",
+   "mk": "mk1"
+  },
+  {
+   "id": "q2",
+   "q": "Which pharaoh was the Great Pyramid built for?",
+   "options": [
+    "Ramses",
+    "Tutankhamun",
+    "Khufu",
+    "Cleopatra"
+   ],
+   "answer_index": 2,
+   "explain": "The best-known pyramid was built for the pharaoh Khufu and is called the Great Pyramid.",
+   "source_ref": "overview",
+   "mk": "mk3"
+  },
+  {
+   "id": "q3",
+   "q": "What happened to most of the smooth white casing blocks of the Great Pyramid?",
+   "options": [
+    "They melted in the sun",
+    "They were taken away to build the city of Cairo",
+    "They were painted gold",
+    "They are all still there"
+   ],
+   "answer_index": 1,
+   "explain": "In the 1300s and 1400s the casing blocks were removed and used to build Cairo.",
+   "source_ref": "overview",
+   "mk": "mk5"
+  },
+  {
+   "id": "q4",
+   "q": "According to Herodotus, how many men worked on the pyramid at a time?",
+   "options": [
+    "1,000",
+    "10,000",
+    "50",
+    "100,000"
+   ],
+   "answer_index": 3,
+   "explain": "Herodotus was told they \"worked by a hundred thousand men at a time, for each three months.\"",
+   "source_ref": "ps1",
+   "mk": "mk6"
+  },
+  {
+   "id": "q5",
+   "q": "Why were nobles buried in tombs around the pyramid?",
+   "options": [
+    "To stay close to their pharaoh in the next life",
+    "Because there was no other land",
+    "To guard the treasure",
+    "Because it was cheaper"
+   ],
+   "answer_index": 0,
+   "explain": "The nobles wanted to stay close to their pharaoh in the next life.",
+   "source_ref": "overview",
+   "mk": "mk7"
+  }
+ ],
+ "coverage": {
+  "mk1": [
+   "overview:p3"
+  ],
+  "mk2": [
+   "overview:p7"
+  ],
+  "mk3": [
+   "overview:p7"
+  ],
+  "mk4": [
+   "overview:p1"
+  ],
+  "mk5": [
+   "overview:p2"
+  ],
+  "mk6": [
+   "ps1",
+   "ps2"
+  ],
+  "mk7": [
+   "overview:p6"
+  ]
+ }
+}

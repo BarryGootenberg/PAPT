@@ -57,6 +57,9 @@
     map.setPaintProperty('pin-halo', 'circle-color', accent);
     map.setPaintProperty('pin-dot', 'circle-color', accent);
     map.setPaintProperty('pin-dot', 'circle-stroke-color', bg);
+    map.setPaintProperty('cluster-dot', 'circle-color', accent);
+    map.setPaintProperty('cluster-dot', 'circle-stroke-color', bg);
+    map.setPaintProperty('cluster-count', 'text-color', bg);
     map.setPaintProperty('pin-name', 'text-color', ink);
     map.setPaintProperty('pin-name', 'text-halo-color', bg);
     map.setPaintProperty('stop-dot', 'circle-stroke-color', bg);
@@ -67,7 +70,7 @@
   function pinData() {
     return { type: 'FeatureCollection', features: events.filter(ev => era === 'all' || ev.eras.includes(era)).map(ev => ({
       type: 'Feature', geometry: { type: 'Point', coordinates: [ev.coords.lng, ev.coords.lat] },
-      properties: { id: ev.id, title: ev.title, min_zoom: ev.min_zoom } })) };
+      properties: { id: ev.id, title: ev.title, min_zoom: ev.min_zoom, start_year: ev.start_year } })) };
   }
   // Routes (Slice C): one line per route through its sourced stops, plus small dots for the stops. Era filter as pins.
   function shownEvents() { return events.filter(ev => era === 'all' || ev.eras.includes(era)); }
@@ -105,7 +108,8 @@
         earth: { type: 'raster', tiles: [TILES], tileSize: 256, maxzoom: MAX_TILE_Z, attribution: 'Imagery: NASA Blue Marble (public domain)' },
         s2: { type: 'raster', tiles: [S2_TILES], tileSize: 256, minzoom: 3, maxzoom: S2_MAX_Z, attribution: S2_CREDIT },
         places: { type: 'geojson', data: BASE + 'atlas/labels/ne_places.geojson', attribution: 'Names: Natural Earth (public domain)' },
-        pins: { type: 'geojson', data: pinData() },
+        // With 100+ events, nearby pins merge into a numbered bubble until you zoom in (tap a bubble to zoom).
+        pins: { type: 'geojson', data: pinData(), cluster: true, clusterRadius: 38, clusterMaxZoom: 4 },
         routes: { type: 'geojson', data: routeData() },
         stops: { type: 'geojson', data: stopData() },
         // Every country as a tap target (Natural Earth 1:50m, same household rules as the names).
@@ -134,12 +138,20 @@
         { id: 'stop-name', type: 'symbol', source: 'stops', minzoom: 2.6,
           layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13, 'text-anchor': 'top', 'text-offset': [0, 0.6] },
           paint: { 'text-color': '#ffe6a3', 'text-halo-color': '#07111f', 'text-halo-width': 1.8 } },
+        // Bubbles: several events close together. The number says how many; a tap zooms in until they split apart.
+        { id: 'cluster-hit', type: 'circle', source: 'pins', filter: ['has', 'point_count'], paint: { 'circle-radius': 26, 'circle-opacity': 0, 'circle-stroke-opacity': 0 } },
+        { id: 'cluster-dot', type: 'circle', source: 'pins', filter: ['has', 'point_count'],
+          paint: { 'circle-radius': ['step', ['get', 'point_count'], 15, 5, 18, 15, 22], 'circle-color': '#2f9bff', 'circle-opacity': 0.9, 'circle-stroke-width': 3, 'circle-stroke-color': '#07111f' } },
+        { id: 'cluster-count', type: 'symbol', source: 'pins', filter: ['has', 'point_count'],
+          layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Regular'], 'text-size': 14, 'text-allow-overlap': true, 'text-ignore-placement': true },
+          paint: { 'text-color': '#07111f' } },
         // Pins: an invisible 22 px hit circle under each dot so small fingers can hit it.
-        { id: 'pin-hit', type: 'circle', source: 'pins', paint: { 'circle-radius': 22, 'circle-opacity': 0, 'circle-stroke-opacity': 0 } },
-        { id: 'pin-halo', type: 'circle', source: 'pins', paint: { 'circle-radius': 14, 'circle-color': '#2f9bff', 'circle-opacity': 0.3, 'circle-blur': 0.4 } },
-        { id: 'pin-dot', type: 'circle', source: 'pins', paint: { 'circle-radius': 8, 'circle-color': '#2f9bff', 'circle-stroke-width': 2.5, 'circle-stroke-color': '#07111f' } },
-        { id: 'pin-name', type: 'symbol', source: 'pins',
-          layout: { 'text-field': ['get', 'title'], 'text-font': ['Noto Sans Regular'], 'text-size': 16, 'text-anchor': 'left', 'text-offset': [1.1, 0], 'text-allow-overlap': true },   // always shown; place names step aside for it
+        { id: 'pin-hit', type: 'circle', source: 'pins', filter: ['!', ['has', 'point_count']], paint: { 'circle-radius': 22, 'circle-opacity': 0, 'circle-stroke-opacity': 0 } },
+        { id: 'pin-halo', type: 'circle', source: 'pins', filter: ['!', ['has', 'point_count']], paint: { 'circle-radius': 14, 'circle-color': '#2f9bff', 'circle-opacity': 0.3, 'circle-blur': 0.4 } },
+        { id: 'pin-dot', type: 'circle', source: 'pins', filter: ['!', ['has', 'point_count']], paint: { 'circle-radius': 8, 'circle-color': '#2f9bff', 'circle-stroke-width': 2.5, 'circle-stroke-color': '#07111f' } },
+        { id: 'pin-name', type: 'symbol', source: 'pins', filter: ['!', ['has', 'point_count']], 
+          // Event names win over place names; when two event names would overlap, one waits until you zoom in.
+          layout: { 'text-field': ['get', 'title'], 'text-font': ['Noto Sans Regular'], 'text-size': 15, 'text-anchor': 'left', 'text-offset': [1.1, 0], 'text-max-width': 12, 'symbol-sort-key': ['get', 'start_year'] },
           paint: { 'text-color': '#eaf4ff', 'text-halo-color': '#07111f', 'text-halo-width': 2.2 } },
       ],
     };
@@ -148,7 +160,7 @@
   function startView() {
     const want = new URLSearchParams(location.search).get('event');
     const ev = want && events.find(e => e.id === want);
-    return ev ? { center: [ev.coords.lng, ev.coords.lat], zoom: 2.6 } : VIEWS[era] || VIEWS.all;
+    return ev ? { center: [ev.coords.lng, ev.coords.lat], zoom: 5 } : VIEWS[era] || VIEWS.all;
   }
 
   function show(globe) {
@@ -202,6 +214,7 @@
     // Priority: pin, then Silk Road stop, then route, then the country underneath (so one tap never opens two panels).
     const first = (pt, layer) => map.queryRenderedFeatures(pt, { layers: [layer] })[0];
     const hitAt = pt => {
+      const cl = first(pt, 'cluster-hit'); if (cl) return { kind: 'cluster', f: cl };
       const pin = first(pt, 'pin-hit'); if (pin) return { kind: 'event', f: pin };
       const stop = first(pt, 'stop-hit'); if (stop && stop.properties.stop) return { kind: 'stop', f: stop };
       const route = first(pt, 'route-hit'); if (route) return { kind: 'event', f: route };
@@ -212,7 +225,11 @@
       const hit = hitAt(e.point);
       if (!hit) return;
       const p = hit.f.properties;
-      if (hit.kind === 'event' && window.PAPT_ATLAS_OPEN) window.PAPT_ATLAS_OPEN(p.id);
+      if (hit.kind === 'cluster') {
+        const c = hit.f.geometry.coordinates;
+        Promise.resolve(map.getSource('pins').getClusterExpansionZoom(p.cluster_id))
+          .then(z => map.easeTo({ center: c, zoom: Math.min(z + 0.3, 7), duration: 700 }), () => map.easeTo({ center: c, zoom: map.getZoom() + 1.5, duration: 700 }));
+      } else if (hit.kind === 'event' && window.PAPT_ATLAS_OPEN) window.PAPT_ATLAS_OPEN(p.id);
       else if (hit.kind === 'stop' && window.PAPT_PLACES) window.PAPT_PLACES.openStop(p.id, p.stop);
       else if (hit.kind === 'country' && window.PAPT_PLACES) window.PAPT_PLACES.openCountry(p.q, { en: p.en, es: p.es, he: p.he });
     });
@@ -236,7 +253,7 @@
   };
   api.focus = id => {
     const ev = events.find(e => e.id === id);
-    if (map && api.ready && api.active && ev) map.flyTo({ center: [ev.coords.lng, ev.coords.lat], zoom: Math.max(map.getZoom(), 2.6), duration: 1100 });
+    if (map && api.ready && api.active && ev) map.flyTo({ center: [ev.coords.lng, ev.coords.lat], zoom: Math.max(map.getZoom(), 5), duration: 1100 });
   };
   // The place panel shows which country is open.
   api.select = q => {
