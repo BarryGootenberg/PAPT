@@ -171,4 +171,13 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  // When a new version of the app finishes installing right after the page opens, reload once so the change shows now
+  // (the saved copy is shown first and the new one is fetched in the background). Never reloads in the middle of using a page.
+  try {
+    const sw = navigator.serviceWorker, opened = Date.now();
+    if (sw && sw.controller) {
+      let done = false;
+      sw.addEventListener('controllerchange', () => { if (done || Date.now() - opened > 20000) return; done = true; location.reload(); });
+    }
+  } catch (e) { /* no service worker */ }
 })();
