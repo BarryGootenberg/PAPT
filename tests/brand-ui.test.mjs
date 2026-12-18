@@ -153,3 +153,14 @@ ok(enc.includes('src="art/ui/books.webp"'), 'the Encyclopedia header shows the 3
   chk(h.includes('document.body.append(studyMenu)') && h.includes("$('studyLink2').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); openStudy(); });"), 'the menu pops out at page level; the phone quick bar opens it too');
   console.log('study tools menu checks done');
 }
+
+// Orbital Drop on Home lists all 12 Challenge Arena classes plus the mix (Dec 17 2026)
+{
+  const fs = await import('node:fs');
+  const h = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const box = h.slice(h.indexOf('<div class="orbit-classes">'), h.indexOf('</div>', h.indexOf('<div class="orbit-classes">')));
+  const subs = [...box.matchAll(/subject=([a-z]+)/g)].map(m => m[1]);
+  const arena = [...h.matchAll(/class="boss(?: grand)?" href="bossfight\.html\?subject=([a-z]+)"/g)].map(m => m[1]);
+  if (subs.length !== 13 || arena.some(k => !subs.includes(k))) { console.error('FAIL Orbital Drop has every Challenge Arena class: ' + subs.join(',')); process.exitCode = 1; }
+  console.log('orbital classes checks done');
+}

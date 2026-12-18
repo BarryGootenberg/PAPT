@@ -1193,6 +1193,13 @@ html[dir=rtl] #meSheet .me-act .chev{transform:scaleX(-1)}
 }
 @media (prefers-reduced-motion:reduce){.study-menu{animation:none}}
 html[data-theme="blush"] .study-menu{background:rgba(255,255,255,.96)}
+/* Orbital Drop on Home: all 12 Challenge Arena classes plus the mix (Dec 17 2026) */
+.orbit-classes{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+.orbit-classes a{padding:6px 3px!important;font-size:11px!important;gap:3px!important}
+.orbit-classes a img{width:clamp(26px,4vh,38px)!important;height:clamp(26px,4vh,38px)!important}
+.orbit-classes a.oc-mix{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px!important;font-size:13px!important}
+.orbit-hero{min-height:clamp(140px,24vh,300px)!important}
+@media (max-width:999px){.orbit-classes{grid-template-columns:repeat(4,minmax(0,1fr))!important}.orbit-classes a span{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -1671,11 +1678,19 @@ html[data-theme="blush"] .study-menu{background:rgba(255,255,255,.96)}
       </a>
       <h3 data-tx>Pick your mission subject</h3>
       <div class="orbit-classes">
-        <a href="bossfight.html?mode=orbit&amp;subject=math" style="--tc:#a98bff"><img src="art/ui3/o-math.webp" alt="" width="48" height="48"><span data-tx>Math</span></a>
-        <a href="bossfight.html?mode=orbit&amp;subject=science" style="--tc:#31d0ff"><img src="art/ui3/o-science.webp" alt="" width="48" height="48"><span data-tx>Science</span></a>
-        <a href="bossfight.html?mode=orbit&amp;subject=ela" style="--tc:#ff5d73"><img src="art/ui3/o-ela.webp" alt="" width="48" height="48"><span data-tx>Language Arts</span></a>
-        <a href="bossfight.html?mode=orbit&amp;subject=civics" style="--tc:#4a8dff"><img src="art/ui3/o-civics.webp" alt="" width="48" height="48"><span data-tx>Civics</span></a>
-        <a href="bossfight.html?mode=orbit&amp;subject=mix" style="--tc:#ffc24a"><img src="art/ui3/o-mix.webp" alt="" width="48" height="48"><span data-tx>Mix of all classes</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=math" style="--tc:#a98bff"><img src="art/ui3/o-math.webp" alt="" width="48" height="48" loading="lazy"><span data-tx>Math</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=science" style="--tc:#31d0ff"><img src="art/ui3/o-science.webp" alt="" width="48" height="48" loading="lazy"><span data-tx>Science</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=ela" style="--tc:#ff5d73"><img src="art/ui3/o-ela.webp" alt="" width="48" height="48" loading="lazy"><span data-tx>Language Arts</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=civics" style="--tc:#4a8dff"><img src="art/ui3/o-civics.webp" alt="" width="48" height="48" loading="lazy"><span data-tx>Civics</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=spanish" style="--tc:#ff9a3d"><img src="art/ui3/e-spanish.webp" alt="" width="48" height="48" loading="lazy"><span data-tx>Spanish</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=hebrew" style="--tc:#ffd166"><img src="art/ui3/e-hebrew.webp" alt="" width="48" height="48" loading="lazy"><span data-tx>Hebrew</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=pe" style="--tc:#ff6b6b"><img src="art/ui3/e-pe.webp" alt="" width="48" height="48" loading="lazy"><span data-tx>PE</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=law" style="--tc:#7f9cff"><img src="art/ui3/e-law.webp" alt="" width="48" height="48" loading="lazy"><span data-tx>Law Studies</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=cs" style="--tc:#31d0ff"><img src="art/ui3/e-cs.webp" alt="" width="48" height="48" loading="lazy"><span data-tx>Computer Science</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=art" style="--tc:#e48ad6"><img src="art/ui3/e-art.webp" alt="" width="48" height="48" loading="lazy"><span data-tx>Art</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=money" style="--tc:#3ddc84"><img src="art/ui3/e-money.webp" alt="" width="48" height="48" loading="lazy"><span data-tx>Money Smarts</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=dl" style="--tc:#a98bff"><img src="art/ui3/e-curious.webp" alt="" width="48" height="48" loading="lazy"><span data-tx>Digital Literacy</span></a>
+        <a class="oc-mix" href="bossfight.html?mode=orbit&amp;subject=mix" style="--tc:#ffc24a"><img src="art/ui3/o-mix.webp" alt="" width="48" height="48" loading="lazy"><span data-tx>Mix of all classes</span></a>
       </div>
     </div>
     <div class="pane" data-pane="quests" hidden>

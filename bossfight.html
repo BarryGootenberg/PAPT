@@ -919,6 +919,23 @@ html[data-theme] .step[data-step="class"] .chip[aria-checked="true"]:is([data-su
 html[data-theme] .step[data-step="class"] .chip-label,html[data-theme] .step[data-step="class"] .chip:not(:is([data-subject="math"],[data-subject="science"],[data-subject="ela"],[data-subject="civics"],[data-subject="mix"])){grid-column:auto}
 html[data-theme] .step[data-step="class"] .chip-label{grid-column:1/-1;margin-top:4px}
 @media (max-width:640px){html[data-theme] .step[data-step="class"] .chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* every class is a 3D tile now (Dec 17 2026), electives included */
+html[data-theme] .step[data-step="class"] .chips{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important}
+html[data-theme] .step[data-step="class"] .chip:is([data-subject="spanish"],[data-subject="hebrew"],[data-subject="pe"],[data-subject="law"],[data-subject="cs"],[data-subject="art"],[data-subject="money"],[data-subject="dl"],[data-subject="health"],[data-subject="music"]){--tc:#a98bff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-height:104px;padding:10px 6px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--tc) 60%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 22%,transparent),color-mix(in srgb,var(--tc) 6%,transparent));color:var(--ink);font-weight:700}
+html[data-theme] .step[data-step="class"] .chip:is([data-subject="spanish"],[data-subject="hebrew"],[data-subject="pe"],[data-subject="law"],[data-subject="cs"],[data-subject="art"],[data-subject="money"],[data-subject="dl"],[data-subject="health"],[data-subject="music"])::before{content:"";width:50px;height:50px;background:var(--ti) center/contain no-repeat;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+html[data-theme] .step[data-step="class"] .chip[data-subject="spanish"]{--tc:#ff9a3d;--ti:url(art/ui3/e-spanish.webp)}
+html[data-theme] .step[data-step="class"] .chip[data-subject="hebrew"]{--tc:#ffd166;--ti:url(art/ui3/e-hebrew.webp)}
+html[data-theme] .step[data-step="class"] .chip[data-subject="pe"]{--tc:#ff6b6b;--ti:url(art/ui3/e-pe.webp)}
+html[data-theme] .step[data-step="class"] .chip[data-subject="law"]{--tc:#7f9cff;--ti:url(art/ui3/e-law.webp)}
+html[data-theme] .step[data-step="class"] .chip[data-subject="cs"]{--tc:#31d0ff;--ti:url(art/ui3/e-cs.webp)}
+html[data-theme] .step[data-step="class"] .chip[data-subject="art"]{--tc:#e48ad6;--ti:url(art/ui3/e-art.webp)}
+html[data-theme] .step[data-step="class"] .chip[data-subject="money"]{--tc:#3ddc84;--ti:url(art/ui3/e-money.webp)}
+html[data-theme] .step[data-step="class"] .chip[data-subject="dl"]{--tc:#a98bff;--ti:url(art/ui3/e-curious.webp)}
+html[data-theme] .step[data-step="class"] .chip[data-subject="health"]{--tc:#3ddc84;--ti:url(art/ui3/e-health.webp)}
+html[data-theme] .step[data-step="class"] .chip[data-subject="music"]{--tc:#c66bff;--ti:url(art/ui3/e-music.webp)}
+html[data-theme] .step[data-step="class"] .chip[aria-checked="true"]:is([data-subject="spanish"],[data-subject="hebrew"],[data-subject="pe"],[data-subject="law"],[data-subject="cs"],[data-subject="art"],[data-subject="money"],[data-subject="dl"],[data-subject="health"],[data-subject="music"]){background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 40%,transparent),color-mix(in srgb,var(--tc) 12%,transparent));border-color:var(--tc);box-shadow:0 0 0 2px color-mix(in srgb,var(--tc) 40%,transparent),0 0 26px -6px var(--tc)}
+html[data-theme] .step[data-step="class"] .chip[data-subject="mix"]{grid-column:span 2}
 </style>
 <script src="character-animator.js"></script>
 <script src="orbit-drop.js"></script>
