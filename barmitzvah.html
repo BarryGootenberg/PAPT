@@ -107,6 +107,7 @@ input[type=date]:focus{border-color:var(--accent);outline:none}
 .result .stat.hero{padding-inline-start:18px!important}
 .rabbi-chip[aria-pressed="true"]{background:linear-gradient(180deg,color-mix(in srgb,#f5b942 35%,transparent),color-mix(in srgb,#f5b942 12%,transparent))!important;border-color:#f5b942!important}
 .rtext .vs.rb .vn{cursor:pointer;color:#f5b942;text-decoration:underline dotted}
+.rtext .vs.rb.ai .vn{color:#3ee6ff;text-decoration:underline dashed}
 .rlesson{margin:14px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,#f5b942 45%,var(--line));background:color-mix(in srgb,#f5b942 8%,transparent)}
 .rlesson h3{margin:0 0 8px;font-size:16px}
 .rlesson .ropts{margin:0}
@@ -271,7 +272,7 @@ async function loadPart() {
     box.innerHTML = all.map(({ vs }) => vs.map(([n, t]) => {
       const i = vi++, raw = t.split(/\s+/), shown = shape(t).split(/\s+/);
       const words = shown.map((w, k) => `<span class="w" data-v="${i}" data-k="${k}">${esc(w)}</span>`).join(' ');
-      return `<span class="vs${rabbiSeg(verses[i]) ? ' rb' : ''}" data-v="${i}"><span class="vn" data-v="${i}">${esc(n)}</span>${raw.length === shown.length ? words : esc(shape(t))}</span> `;
+      return `<span class="vs${rabbiSeg(verses[i]) ? ' rb' + (rabbiSeg(verses[i])[3] === 'ai' ? ' ai' : '') : ''}" data-v="${i}"><span class="vn" data-v="${i}">${esc(n)}</span>${raw.length === shown.length ? words : esc(shape(t))}</span> `;
     }).join('')).join('<br><br>');
     paintSay();
   } catch (e) {
@@ -288,7 +289,14 @@ async function loadPart() {
 const V = window.PAPT_VOICE;
 const RB = window.PAPT_RABBI || { torah: {}, lessons: [] };
 let verses = [], reading = false;
-const rabbiSeg = v => (v && RB.torah[v.book] && RB.torah[v.book][v.n]) || null;
+// His real recording first; where there is none yet, an AI copy of his voice (RB.ai, clearly labeled, reading not chanting).
+const rabbiSeg = v => {
+  if (!v) return null;
+  const real = RB.torah[v.book] && RB.torah[v.book][v.n];
+  if (real) return real;
+  const ai = RB.ai && RB.ai[v.book] && RB.ai[v.book][v.n];
+  return ai ? [ai[0], ai[1], ai[2], 'ai'] : null;
+};
 const partHasRabbi = () => verses.some(v => rabbiSeg(v));
 const useRabbi = () => view.src !== 'ai';
 const rabbiFiles = new Map();
@@ -339,11 +347,14 @@ function paintSay() {
   $('srcRabbi').setAttribute('aria-pressed', String(useRabbi()));
   $('srcAi').setAttribute('aria-pressed', String(!useRabbi()));
   for (const b of $('sayBar').querySelectorAll('[data-who]')) b.hidden = rabbi && useRabbi();
-  const n = verses.filter(v => rabbiSeg(v)).length;
+  const n = verses.filter(v => rabbiSeg(v) && rabbiSeg(v)[3] !== 'ai').length;
+  const nAi = verses.filter(v => rabbiSeg(v) && rabbiSeg(v)[3] === 'ai').length;
   $('rabbiNote').hidden = !(can && rabbi && useRabbi());
   $('rabbiNote').textContent = rabbiBroken
     ? tx("Rabbi Avraham's recording could not load (sign in, and check the internet). The computer voice reads instead.")
-    : '🎙 ' + n + ' ' + tx('of these verses are chanted by Rabbi Avraham. Tap a gold verse number to hear just that verse. The other verses use the computer voice.');
+    : (n ? '🎙 ' + n + ' ' + tx('of these verses are chanted by Rabbi Avraham. Tap a gold verse number to hear just that verse. The other verses use the computer voice.') : '')
+      + (n && nAi ? ' ' : '')
+      + (nAi ? '🤖 ' + tx("AI copy of Rabbi Avraham's voice: it reads these verses (no chanting) until his real recording arrives. Tap a blue verse number to hear just that verse.") : '');
   if (!can || !V) return;
   const who = V.heVoice ? V.heVoice() : 'm';
   for (const b of $('sayBar').querySelectorAll('[data-who]')) b.setAttribute('aria-pressed', String(b.dataset.who === who));
