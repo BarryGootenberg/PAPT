@@ -283,20 +283,17 @@
    "level": "medium",
    "style": "Gunslinger. Rapid twin-pistol fire and impossible trick shots.",
    "src": "assets/characters/c-ace.webp",
-   "w": 344,
+   "w": 319,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.529,
-    0.307
+    0.506,
+    0.096
    ],
-   "faceGuess": false
+   "faceGuess": false,
+   "supplied": true
   },
   {
    "id": "c-amethyst",
