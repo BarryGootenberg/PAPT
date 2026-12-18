@@ -1568,4 +1568,5 @@
  "Use AI safely, think big and build amazing things": "משתמשים בבינה מלאכותית בבטחה, חושבים בגדול ובונים דברים מדהימים",
  "Use AI safely, think big and build amazing things. You are always the Boss.": "משתמשים בבינה מלאכותית בבטחה, חושבים בגדול ובונים דברים מדהימים. אתה תמיד הבוס.",
  "{n} of {t} read": "{n} מתוך {t} נקראו",
+ "Sky-scout guardian. Blocks with her astrolabe shield, then counters with copper-cuff strikes.": "שומרת סיירת שמיים. חוסמת עם מגן האסטרולב שלה ואז מחזירה מכות עם צמידי הנחושת.",
 };

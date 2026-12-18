@@ -2,7 +2,7 @@
 // Everything here is plain data and pure functions, so the same fight gives the same badges on the phone and on the relay.
 
 export const FIGHTER_IDS = ['volt', 'kai', 'rio', 'shade', 'blaze', 'vesper', 'pip', 'ace', 'rook', 'sylas', 'theo', 'valen', 'dash', 'seraph', 'jasper',
-  'scarlet', 'nix', 'amethyst', 'rena', 'sunny', 'noctis', 'rivet', 'zahra', 'juniper', 'kiko', 'crimson', 'nova', 'ivy', 'celestine', 'aria'];
+  'scarlet', 'nix', 'amethyst', 'rena', 'sunny', 'noctis', 'rivet', 'zahra', 'juniper', 'kiko', 'crimson', 'nova', 'ivy', 'celestine', 'aria', 'sable'];
 
 // One final boss per class. Classes without their own boss (and the mix and weak-spot fights) face the Overlord.
 export const FINAL_IDS = ['math', 'science', 'ela', 'civics', 'spanish', 'hebrew', 'pe', 'law', 'cs', 'art', 'money', 'overlord'];
@@ -104,9 +104,9 @@ export const framesFor = level => FRAMES.filter(f => level >= f.level).map(f => 
 // Fighter unlocks. A new profile starts with 8 male + 8 female fighters the student picks on first launch. After that,
 // one more fighter (the one the student chose as "next") unlocks on any day with DAILY_WORK_MIN minutes of real work
 // (tutor sessions + Boss Fight time), at most one a day, so the whole roster takes about two weeks.
-// roster.mode: 'all' = every fighter open (his original profile keeps all 30), 'starter' = the unlock path.
+// roster.mode: 'all' = every fighter open (his original profile keeps every fighter), 'starter' = the unlock path.
 export const MALE_IDS = FIGHTER_IDS.slice(0, 15);
-export const FEMALE_IDS = FIGHTER_IDS.slice(15);
+export const FEMALE_IDS = FIGHTER_IDS.slice(15);   // the first 15 are the boys; every fighter after them is a girl (Sable joined Dec 17 2026)
 export const STARTER_EACH = 8;
 export const DAILY_WORK_MIN = 20;
 export function blankRoster(grandfathered) {

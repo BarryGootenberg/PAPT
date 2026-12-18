@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Cut the characters out of the existing Boss Fight art for Orbital Drop.
 
-Reads   art/b-*.webp (12 final bosses) and art/c-*.webp (30 fighters). Never writes to art/.
+Reads   art/b-*.webp (12 final bosses) and art/c-*.webp (the fighters). Never writes to art/.
+        Skips any cutout the manifest marks "supplied" (delivered full body by the design agent, e.g. c-sable).
 Writes  assets/characters/<same slug>.webp  transparent, longest side <= 512 px, cropped tight (2 px pad)
         assets/characters/manifest.json     id, name, kind, subject/style, size, anchor, cut edges, face point
         assets/characters/FLAGS.md          cutouts worth a look by eye (haze left behind, broken pieces, odd size)
@@ -79,13 +80,18 @@ def main(only):
         overrides = json.loads(ov.read_text())
     OUT.mkdir(parents=True, exist_ok=True)
     man_path = OUT / 'manifest.json'
-    manifest = json.loads(man_path.read_text()) if man_path.exists() and only else {'characters': []}
+    old = json.loads(man_path.read_text()) if man_path.exists() else {'characters': []}
+    # "supplied": true marks a cutout delivered by the design agent (full body, already transparent). Never redo or drop those.
+    supplied = {c['id']: c for c in old['characters'] if c.get('supplied')}
+    manifest = old if only else {'characters': list(supplied.values())}
     by_id = {c['id']: c for c in manifest['characters']}
     flags = []
     files = sorted(ART.glob('b-*.webp')) + sorted(ART.glob('c-*.webp'))
     for f in files:
         slug = f.stem
         if only and slug not in only:
+            continue
+        if slug in supplied:
             continue
         rgb = Image.open(f).convert('RGB')
         cut = np.asarray(remove(rgb, session=session, post_process_mask=True).convert('RGBA')).copy()

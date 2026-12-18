@@ -3,10 +3,10 @@ import * as P from '../relay/progress.js';
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
 const d1 = '2026-12-16', d2 = '2026-12-17';
 
-ok(P.MALE_IDS.length === 15 && P.FEMALE_IDS.length === 15 && P.MALE_IDS.concat(P.FEMALE_IDS).join() === P.FIGHTER_IDS.join(), '15 male + 15 female fighters');
+ok(P.MALE_IDS.length === 15 && P.FEMALE_IDS.length === 16 && P.FEMALE_IDS.includes('sable') && P.MALE_IDS.concat(P.FEMALE_IDS).join() === P.FIGHTER_IDS.join(), '15 male + 16 female fighters (Sable is a girl)');
 // Old records (his original profile) keep every fighter.
 const old = { fights: 3, wins: 2 };
-ok(P.rosterOf(old).mode === 'all' && P.rosterOf(old).unlocked.length === 30, 'a record from before unlocks keeps all 30 fighters');
+ok(P.rosterOf(old).mode === 'all' && P.rosterOf(old).unlocked.length === P.FIGHTER_IDS.length && P.rosterOf(old).unlocked.includes('sable'), 'a record from before unlocks keeps every fighter, new ones included');
 ok(P.blankArena(true).roster.mode === 'all', 'his original profile starts with every fighter');
 ok(P.addWork(old, d1, 60).unlocked === null, 'work on an all-fighters profile changes nothing');
 

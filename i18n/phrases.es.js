@@ -1564,4 +1564,5 @@
  "Use AI safely, think big and build amazing things": "Usa la IA con seguridad, piensa en grande y crea cosas increíbles",
  "Use AI safely, think big and build amazing things. You are always the Boss.": "Usa la IA con seguridad, piensa en grande y crea cosas increíbles. Tú siempre eres el jefe.",
  "{n} of {t} read": "{n} de {t} leídos",
+ "Sky-scout guardian. Blocks with her astrolabe shield, then counters with copper-cuff strikes.": "Guardiana exploradora del cielo. Bloquea con su escudo astrolabio y contraataca con golpes de sus brazaletes de cobre.",
 };

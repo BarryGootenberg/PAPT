@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="art/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="art/icon-180.png">
-<meta name="claude:search" content="Boss Fight quiz arena for a 7th grade tutor app. Pick your anime fighter from 30, pick an opponent and a class, answer questions to land flip-book attacks, and beat the class's giant final boss on the last question. Also called a quiz battle or homework boss battle.">
+<meta name="claude:search" content="Boss Fight quiz arena for a 7th grade tutor app. Pick your anime fighter from 31, pick an opponent and a class, answer questions to land flip-book attacks, and beat the class's giant final boss on the last question. Also called a quiz battle or homework boss battle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -991,6 +991,7 @@ const FIGHTERS = [
   ['ivy', 'Dr. Ivy Gearlock', 'medium', tx('Battle chemist. Explosive potions and alchemy smoke bombs.')],
   ['celestine', 'Dame Celestine Fleur', 'hard', tx('Shield-wall knight. Unbreakable defense and righteous counterstrikes.')],
   ['aria', 'Aria Brushwood', 'medium', tx('Bard-artist. Paint-splash spells and battle songs that power up allies.')],
+  ['sable', 'Sable Meridian', 'medium', tx('Sky-scout guardian. Blocks with her astrolabe shield, then counters with copper-cuff strikes.')],
 ];
 for (const [id, name, tier, tag] of FIGHTERS) {
   BOSSES[id] = Object.assign({ name, tier, tag, roster: true, face: 'art/c-' + id + '.webp', thumb: 'art/t-' + id + '.webp', escaped: tx('{name} takes this round. Train up and run it back.', { name }) }, TALK[tier]);

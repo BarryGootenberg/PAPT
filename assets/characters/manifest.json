@@ -966,6 +966,26 @@
     0.26
    ],
    "faceGuess": true
+  },
+  {
+   "id": "c-sable",
+   "kind": "fighter",
+   "name": "Sable Meridian",
+   "subject": null,
+   "level": "medium",
+   "style": "Sky-scout guardian. Blocks with her astrolabe shield, then counters with copper-cuff strikes.",
+   "src": "assets/characters/c-sable.webp",
+   "w": 339,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.457,
+    0.15
+   ],
+   "faceGuess": false,
+   "supplied": true
   }
  ]
 }

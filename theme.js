@@ -15,7 +15,7 @@
     { id: 'candy', name: 'Candy Pop', sw: ['#1a0f24', '#ff5fb2', '#ffc857'] },
     { id: 'blush', name: 'Blush Light', sw: ['#fbeff0', '#e8857c', '#9b6bd1'], light: true },
   ];
-  const AVATARS = ['ace', 'amethyst', 'aria', 'blaze', 'celestine', 'crimson', 'dash', 'ivy', 'jasper', 'juniper', 'kai', 'kiko', 'nix', 'noctis', 'nova', 'pip', 'rena', 'rio', 'rivet', 'rook', 'scarlet', 'seraph', 'shade', 'sunny', 'sylas', 'theo', 'valen', 'vesper', 'volt', 'zahra'];
+  const AVATARS = ['ace', 'amethyst', 'aria', 'blaze', 'celestine', 'crimson', 'dash', 'ivy', 'jasper', 'juniper', 'kai', 'kiko', 'nix', 'noctis', 'nova', 'pip', 'rena', 'rio', 'rivet', 'rook', 'sable', 'scarlet', 'seraph', 'shade', 'sunny', 'sylas', 'theo', 'valen', 'vesper', 'volt', 'zahra'];
   const get = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode: just this visit */ } };
   function current() { const id = get(KEY, 'neon'); return THEMES.find(t => t.id === id) ? id : 'neon'; }
