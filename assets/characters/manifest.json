@@ -303,20 +303,17 @@
    "level": "hard",
    "style": "Arcane mage. Orb bolts and barrier spells from her staff.",
    "src": "assets/characters/c-amethyst.webp",
-   "w": 353,
+   "w": 332,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.428,
-    0.276
+    0.478,
+    0.117
    ],
-   "faceGuess": false
+   "faceGuess": false,
+   "supplied": true
   },
   {
    "id": "c-aria",
@@ -326,20 +323,17 @@
    "level": "medium",
    "style": "Bard-artist. Paint-splash spells and battle songs that power up allies.",
    "src": "assets/characters/c-aria.webp",
-   "w": 345,
+   "w": 323,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.61,
-    0.32
+    0.551,
+    0.136
    ],
-   "faceGuess": false
+   "faceGuess": false,
+   "supplied": true
   },
   {
    "id": "c-blaze",
