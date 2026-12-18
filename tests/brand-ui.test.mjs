@@ -64,7 +64,7 @@ ok(/prefers-reduced-motion:reduce\)\{html\[data-theme\] \.hero-card/.test(bf), '
 const LS = (() => { const w = {}; new Function('window', 'self', read('hideout-engine.js'))(w, w); return w.TUTR_LS || globalThis.TUTR_LS; })();
 const icons = JSON.parse('{' + ho.match(/const STATION_ICON = \{([^}]*)\}/)[1].replace(/(\w+):/g, '"$1":').replace(/'/g, '"') + '}');
 ok(LS && LS.BRANCHES.every(b => icons[b.id] && has('art/ui/' + icons[b.id] + '.webp')), 'every Hideout station (' + (LS ? LS.BRANCHES.length : 0) + ') has a 3D icon file');
-ok(LS && LS.BRANCHES.some(b => b.id === 'ai'), 'the Work Smart with AI station is listed');
+ok(LS && !LS.BRANCHES.some(b => b.id === 'ai') && home.includes('href="aidirector.html"'), 'the Work Smart with AI station is gone; AI Director is in Study Tools instead');
 ok(/\.scard\.holo\{--frame:/.test(ho) && /\.scard\.gold\{--frame:/.test(ho) && /\.scard\.legend\{--frame:/.test(ho) && /\.scard::before,\.scard::after\{animation:none\}/.test(ho), 'skill cards have Holo, Gold and Legend frames, and the foil stops under Reduce Motion');
 ok(card.includes('UI v3 (Dec 17 2026)') && /pcfoil/.test(card) && /html\[data-theme\] \.pcard \.inner::after\{animation:none\}/.test(card), 'Player Card has the foil sheen and it stops under Reduce Motion');
 const pc = home.match(/const PC_ICON = \{([^}]*)\}/);
@@ -149,7 +149,7 @@ ok(enc.includes('src="art/ui/books.webp"'), 'the Encyclopedia header shows the 3
   const h = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const chk = (c, n) => { if (!c) { console.error('FAIL ' + n); process.exitCode = 1; } };
   chk(h.includes('class="start m-studyb" type="button" id="studyBtn" aria-haspopup="true"'), 'Study Tools is a card like the modes');
-  chk((h.match(/<a class="tool" role="menuitem"/g) || []).length === 7, 'the Study Tools menu lists all 7 tools');
+  chk((h.match(/<a class="tool" role="menuitem"/g) || []).length === 8, 'the Study Tools menu lists all 8 tools (AI Director added Dec 17 2026)');
   chk(h.includes('document.body.append(studyMenu)') && h.includes("$('studyLink2').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); openStudy(); });"), 'the menu pops out at page level; the phone quick bar opens it too');
   console.log('study tools menu checks done');
 }

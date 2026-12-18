@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-tx>Tutr AI Director</title>
+<script src="theme.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n/es.js"></script>
+<script src="i18n/he.js"></script>
+<script src="i18n.js"></script>
+<script src="profile.js"></script>
+<link rel="stylesheet" href="theme.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07111f">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="art/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="art/icon-180.png">
+<style>
+/* AI Director (Dec 17 2026): a book in Study Tools, not a game. No XP, no timers. Reading level follows the child's
+   grade; a child can also open lower levels. Danger Zones need "I understand" before a chapter can be marked read.
+   Progress is saved on this device for now (the parent report comes with the Family AI Agreement build). */
+*{box-sizing:border-box}html,body{margin:0}
+body{font:400 17px/1.6 var(--body,Inter,system-ui,sans-serif)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 48px;display:flex;flex-direction:column;gap:22px}
+.lbl{font:700 12px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--accent2)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.top h1{margin:6px 0 8px;font:700 clamp(40px,6vw,64px)/1 var(--display);letter-spacing:-.03em}
+.top p{margin:0;max-width:640px;color:var(--muted)}
+.glass{border-radius:22px;border:1px solid var(--glass-line,var(--line));background:var(--glass,none),var(--glass-bg,var(--panel2));box-shadow:0 20px 44px -26px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07)}
+.levels{display:flex;flex-direction:column;gap:6px}.levels>span{font-size:13px;font-weight:600;color:var(--muted)}
+.lv{display:flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:16px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line)}
+.lv button{min-height:40px;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--muted);font-weight:600;cursor:pointer}
+.lv button[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--accent-ink)}
+.note{margin:0;padding:10px 14px;border-radius:14px;font-size:14px;color:var(--muted);border:1px dashed var(--line)}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}.prog i{flex:1;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}.prog i b{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));width:0}
+.part{display:flex;flex-direction:column;gap:12px;padding:18px}
+.part h2{margin:0;font:700 24px/1.15 var(--display)}
+.part .art img{width:100%;height:auto;max-height:260px;object-fit:cover;border-radius:16px;display:block}
+.part .intro{font-size:15px;color:var(--muted)}.part .intro p{margin:4px 0}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.chs a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;text-decoration:none;color:var(--ink);border:1px solid var(--glass-line,var(--line));background:var(--panel2);font-weight:600;transition:border-color .15s,transform .12s}
+.chs a:hover,.chs a:focus-visible{border-color:var(--accent2);transform:translateY(-2px)}
+.chs a .n{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--accent2) 18%,transparent);color:var(--accent2);font:800 15px/1 var(--display)}
+.chs a .t{flex:1}.chs a .ok{flex:none;color:var(--good);font-weight:800}
+#reader{display:flex;flex-direction:column;gap:14px;padding:22px}
+.rbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.rbar h2{margin:0;font:700 clamp(26px,4vw,38px)/1.1 var(--display);flex:1 1 320px}
+#content{font-size:17px}
+#content h2,#content h3{font-family:var(--display);line-height:1.2;margin:26px 0 8px}#content h2{font-size:24px}#content h3{font-size:20px}#content h4{font-size:17px;margin:18px 0 6px}
+#content p{margin:8px 0}#content ul,#content ol{margin:8px 0;padding-inline-start:24px}#content li{margin:5px 0}
+#content code{padding:1px 6px;border-radius:6px;background:var(--bg2,var(--panel2));font-size:.92em}
+#content blockquote{margin:12px 0;padding:10px 16px;border-inline-start:4px solid var(--accent2);border-radius:12px;background:color-mix(in srgb,var(--accent2) 8%,transparent)}
+#content .art{margin:0 0 8px}#content .art img{width:100%;height:auto;border-radius:18px;display:block}
+.tbl{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;border:1px solid var(--line);text-align:start;vertical-align:top}th{background:color-mix(in srgb,var(--accent2) 12%,transparent)}
+.box{display:inline-block;width:16px;height:16px;margin-inline-end:6px;border:2px solid var(--muted);border-radius:4px;vertical-align:-2px}
+.for-parent::before{content:"👪 ";}
+.dz{margin:18px 0;padding:16px 18px;border-radius:18px;border:2px solid color-mix(in srgb,var(--danger,#f0566a) 70%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--danger,#f0566a) 14%,transparent),transparent 70%)}
+#content .dz h3{margin:0 0 8px;color:var(--ink)}
+.dz-tag{display:inline-block;margin-inline-end:6px;padding:3px 10px;border-radius:999px;background:var(--danger,#f0566a);color:#fff;font-size:13px;letter-spacing:.06em}
+.dz-ok{margin-top:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--danger,#f0566a);background:color-mix(in srgb,var(--danger,#f0566a) 18%,transparent);font-weight:700;cursor:pointer}
+.dz-ok[aria-pressed="true"]{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,transparent);cursor:default}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+.foot .msg{flex:1 1 220px;font-size:14px;color:var(--muted)}
+.legal{margin:10px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+@media (max-width:640px){.wrap{padding:18px 12px 40px}#reader,.part{padding:16px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+<div><span class="lbl" data-tx>Study Tools</span><h1 data-tx>AI Director</h1><p data-tx>Use AI safely, think big and build amazing things. You are always the Boss.</p></div>
+<div class="levels"><span data-tx>Reading level</span><div class="lv" id="levels" role="group" aria-label="Reading level" data-tx-attr="aria-label"></div></div>
+</header>
+<p class="note" id="parentNote" hidden data-tx>Parent view: you can open every reading level, and the Parent &amp; Teacher guides show inside each chapter.</p>
+<section id="toc" aria-label="Contents" data-tx-attr="aria-label">
+<div class="prog glass" style="padding:12px 16px"><span id="progTx"></span><i><b id="progBar"></b></i></div>
+<div id="parts" style="display:flex;flex-direction:column;gap:16px;margin-top:16px"></div>
+</section>
+<article id="reader" class="glass" hidden>
+<div class="rbar"><button class="ghost" type="button" id="backToc" data-tx>Contents</button><h2 id="rTitle"></h2><button class="ghost" type="button" id="listen" data-tx>Listen</button></div>
+<div id="content" dir="auto"></div>
+<div class="foot"><button class="ghost" type="button" id="prev" data-tx>Previous</button><span class="msg" id="footMsg"></span><button class="cta" type="button" id="markRead" data-tx>Mark as read</button><button class="ghost" type="button" id="next" data-tx>Next</button></div>
+</article>
+<p class="legal">© 2026 Tutr. All rights reserved. Tutr™ and the Tutr logo are trademarks of Tutr.</p>
+</main>
+<script src="voice.js"></script>
+<script src="aidirector.js"></script>
+<script>
+(function () {
+const A = window.TUTR_AID, $ = id => document.getElementById(id), esc = A.esc;
+const LEVEL = { '1-2': tx('Explorers (K–2)'), '3-5': tx('Makers (3–5)'), '6-8': tx('Builders (6–8)'), '9-12': tx('Architects (9–12)') };
+const role = (window.TUTR_GUEST && TUTR_GUEST.active) ? 'guest' : ((window.PAPT_SESSION && PAPT_SESSION.role) || '');
+const parent = role === 'parent';
+let book = [], own = '6-8', band = '6-8', cur = null;
+
+// ---- progress on this device, per child
+const KEY = () => 'tutr-aid-v1:' + ((window.PAPT_PROFILE && PAPT_PROFILE.id) || 'device');
+function load() { try { const p = JSON.parse(localStorage.getItem(KEY()) || 'null'); return p && p.read ? p : { read: {}, dz: {}, band: '' }; } catch (e) { return { read: {}, dz: {}, band: '' }; } }
+let P = load();
+function save() { if (parent || role === 'guest') return; try { localStorage.setItem(KEY(), JSON.stringify(P)); } catch (e) { /* private mode */ } }   // a parent trying it out never changes the child's progress
+
+// ---- relay: just the child's grade
+function app() { try { const a = JSON.parse(localStorage.getItem('papt-app-v1') || '{}') || {}; return a.relay && a.code ? { url: String(a.relay).replace(/\/+$/, ''), code: a.code } : null; } catch (e) { return null; } }
+async function grade() {
+  const g = window.TUTR_GUEST && TUTR_GUEST.get();
+  if (g && g.token && g.grade != null) return g.grade;
+  const a = app(); if (!a) return null;
+  const r = await fetch(a.url + '/me', { headers: { 'x-family-code': a.code } });
+  const me = r.ok ? await r.json().catch(() => null) : null;
+  return me && me.profile ? me.profile.grade : null;
+}
+const allowed = () => parent ? A.BANDS.slice() : A.BANDS.slice(0, A.BANDS.indexOf(own) + 1);
+const list = () => book.filter(u => u.kind !== 'part' && A.visible(u, band));
+
+function paintLevels() {
+  $('levels').innerHTML = allowed().map(b => '<button type="button" data-b="' + b + '" aria-pressed="' + (b === band) + '">' + esc(LEVEL[b]) + '</button>').join('');
+  $('levels').querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => { band = btn.dataset.b; P.band = band; save(); paintLevels(); paintToc(); if (cur) open(cur.id); }));
+}
+function num(u) { return u.kind === 'chapter' ? (u.num || '★') : u.kind === 'intro' ? '!' : u.letter; }
+function paintToc() {
+  const groups = [];
+  for (const u of book) {
+    if (u.kind === 'part') { groups.push({ part: u, items: [] }); continue; }
+    if (u.kind === 'intro') { groups.push({ title: tx('Start here'), items: [u] }); continue; }
+    if (u.kind === 'appendix') { let g = groups.find(x => x.back); if (!g) { g = { back: true, title: tx('Back of the book'), items: [] }; groups.push(g); } g.items.push(u); continue; }
+    groups[groups.length - 1].items.push(u);
+  }
+  $('parts').innerHTML = groups.map(g => {
+    const items = g.items.filter(u => A.visible(u, band)); if (!items.length) return '';
+    const p = g.part, intro = p ? A.unitHTML(p, { band, role }) : '';
+    return '<section class="part glass">' + (p ? '<span class="lbl">' + esc(tx('Part {n}', { n: p.part })) + '</span>' : '') + '<h2>' + esc(p ? p.title : g.title) + '</h2>' +
+      (intro.trim() ? '<div class="intro">' + intro + '</div>' : '') +
+      '<div class="chs">' + items.map(u => '<a href="#' + u.id + '"><span class="n">' + esc(num(u)) + '</span><span class="t">' + esc(u.title) + '</span>' + (P.read[u.id] ? '<span class="ok" title="' + esc(tx('Read')) + '">✓</span>' : '') + '</a>').join('') + '</div></section>';
+  }).join('');
+  const all = list(), done = all.filter(u => P.read[u.id]).length;
+  $('progTx').textContent = tx('{n} of {t} read', { n: done, t: all.length });
+  $('progBar').style.width = (all.length ? Math.round(done * 100 / all.length) : 0) + '%';
+}
+function stopVoice() { try { window.PAPT_VOICE && PAPT_VOICE.stop(); } catch (e) { /* no voice */ } $('listen').textContent = tx('Listen'); }
+function open(id) {
+  const all = list(), u = all.find(x => x.id === id);
+  stopVoice();
+  if (!u) { cur = null; $('reader').hidden = true; $('toc').hidden = false; paintToc(); return; }
+  cur = u; $('toc').hidden = true; $('reader').hidden = false;
+  $('rTitle').textContent = (u.kind === 'chapter' && u.num ? tx('Chapter {n}', { n: u.num }) + ': ' : '') + u.title;
+  $('content').innerHTML = A.unitHTML(u, { band, role });
+  $('content').querySelectorAll('[data-dz-ok]').forEach(b => {
+    const id2 = u.id + ':' + b.dataset.dzOk, set = () => { b.setAttribute('aria-pressed', 'true'); b.textContent = '✓ ' + tx('Understood'); };
+    b.textContent = tx('I understand');
+    if (P.dz[id2]) set();
+    b.addEventListener('click', () => { P.dz[id2] = true; save(); set(); paintFoot(); });
+  });
+  const i = all.indexOf(u);
+  $('prev').hidden = i <= 0; $('next').hidden = i >= all.length - 1;
+  $('prev').onclick = () => { location.hash = all[i - 1].id; };
+  $('next').onclick = () => { location.hash = all[i + 1].id; };
+  paintFoot();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function paintFoot() {
+  const u = cur; if (!u) return;
+  const need = A.dangerIds(u).filter(d => !P.dz[u.id + ':' + d]).length;
+  $('markRead').disabled = Boolean(need) || Boolean(P.read[u.id]);
+  $('markRead').textContent = P.read[u.id] ? '✓ ' + tx('Read') : tx('Mark as read');
+  $('footMsg').textContent = need ? tx('Read every Danger Zone and tap "I understand" first.') : '';
+}
+$('markRead').addEventListener('click', () => { if (!cur) return; P.read[cur.id] = true; save(); paintFoot(); });
+$('backToc').addEventListener('click', () => { location.hash = ''; });
+$('listen').addEventListener('click', () => {
+  const V = window.PAPT_VOICE; if (!V) return;
+  if ($('listen').dataset.on) { delete $('listen').dataset.on; stopVoice(); return; }
+  $('listen').dataset.on = '1'; $('listen').textContent = tx('Stop');
+  try { V.speak($('content').innerText, { onend: () => { delete $('listen').dataset.on; $('listen').textContent = tx('Listen'); } }); } catch (e) { stopVoice(); }
+});
+window.addEventListener('hashchange', () => open(location.hash.slice(1)));
+
+(async function init() {
+  $('parentNote').hidden = !parent;
+  try { book = A.parseBook(await (await fetch('aidirector/handbook.md', { cache: 'no-cache' })).text()); } catch (e) { $('parts').textContent = tx('The book could not load. Check the connection and try again.'); return; }
+  try { const g = await grade(); if (g !== null && g !== undefined) own = A.bandOf(g); } catch (e) { /* no relay: Builders */ }
+  band = allowed().includes(P.band) ? P.band : own;
+  paintLevels(); paintToc();
+  if (location.hash.length > 1) open(location.hash.slice(1));
+})();
+})();
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

@@ -16,7 +16,7 @@
     { id: 'work', name: 'Work & Social', icon: '🗣️', station: 'Comms panel' },
     { id: 'safety', name: 'Survival & Safety', icon: '🛡️', station: 'Gear locker' },
     { id: 'self', name: 'Self-Care', icon: '🧘', station: 'Chill corner' },
-    { id: 'ai', name: 'Work Smart with AI', icon: '🤖', station: 'Holo terminal' },   // added Dec 17 2026; lessons coming
+    // 'ai' (Work Smart with AI) dropped Dec 17 2026: AI learning is the AI Director book in Study Tools.
   ];
   const BANDS = ['1-2', '3-5', '6-8', '9-12'];
   const HAZARDS = {

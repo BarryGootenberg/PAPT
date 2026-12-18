@@ -130,4 +130,8 @@
  "Tap a country to aim for it, or jump anywhere.": "געי במדינה כדי לכוון אליה, או קפצי לאן שבא לך.",
  "Target: {place}. Steer toward the yellow marker on the way down.": "יעד: {place}. נווטי לסימון הצהוב בדרך למטה.",
  "Your pilot flies the rocket and makes the jump. Fighters you have not unlocked yet stay locked here too.": "הטייס שלך מטיס את הטיל וקופץ. לוחמים שעוד לא פתחת נשארים נעולים גם כאן.",
+ // AI Director book (Dec 17 2026)
+ "Read every Danger Zone and tap \"I understand\" first.": "קודם קראי כל אזור סכנה ולחצי על „הבנתי”.",
+ "The book could not load. Check the connection and try again.": "לא הצלחנו לטעון את הספר. בדקי את החיבור ונסי שוב.",
+ "Use AI safely, think big and build amazing things. You are always the Boss.": "משתמשים בבינה מלאכותית בבטחה, חושבים בגדול ובונים דברים מדהימים. את תמיד הבוסית.",
 };
