@@ -107,6 +107,6 @@ ok(!(await T.list(db, 'kid1', TODAY)).tests.some(t => t.id === r4.id), 'a delete
   ok(h.includes('href="tests.html"') && h.includes('id="nextTest"') && h.includes('if (testHelp) body.test = testHelp;') && /startTestPrep\(tq\)/.test(h), 'Home: My Tests tile, next-test banner and Study now wiring');
   ok(h.includes('data-pc="tests"') && h.includes("'/parent/tests'") && h.includes("PC_ORDER = ['profile', 'activity', 'tests'"), 'Parent Center: Upcoming tests section');
   ok(p.includes("api('/tests/plan'") && p.includes('shrink(') && p.includes('index.html?test='), 'My Tests page: photos resized, plan made, Study now link');
-  ok(!n.includes("'tests.html'"), 'My Tests is reached from Home Study Tools (the Go to menu is gone)');
+  ok(n.includes("'tests.html', '📅', 'nav.go.tests'"), 'Go to menu has My Tests');
   ok(sw.includes("'tests.html'") && sw.includes("'art/ui2/calendar.webp'"), 'My Tests works offline (shell)');
 }

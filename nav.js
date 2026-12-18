@@ -56,34 +56,73 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
     left.innerHTML = '<button type="button" class="pnav-btn pnav-back" id="pnavBack"><span class="i" aria-hidden="true">⬅</span> <span class="t"></span></button>';
     const right = document.createElement('nav');
     right.className = 'pnav-fab r';
-    // The top-right button is the app's ONLY language switch (Dec 17 2026: it replaced the Go to menu; Back and Home cover moving around).
+    // Top right: the language switch (the app's only one) and the Go to menu of every main place.
     const ic3d = (name, emoji) => '<img src="art/ui2/' + name + '.webp" alt="" width="34" height="34" onerror="this.replaceWith(document.createTextNode(\'' + emoji + '\'))">';
     const I = () => window.PAPT_I18N;
-    right.innerHTML = '<div class="pnav-menu"><button type="button" class="pnav-btn pnav-home pnav-lang" id="pnavLang" aria-haspopup="true" aria-expanded="false" aria-controls="pnavList"><span class="i" aria-hidden="true">' + ic3d('navglobe', '🌐') + '</span> <span class="t"></span> <span class="c" aria-hidden="true">▾</span></button>' +
+    const PLACES = [
+      ['./', '🏠', 'nav.go.home', 'Home', 'home'],
+      ['bossfight.html', '⚔️', 'nav.go.arena', 'Boss Fight', 'swords'], null,
+      ['encyclopedia.html', '📚', 'nav.go.ency', 'Encyclopedia', 'navbooks'],
+      ['encyclopedia.html#dictionary', '📖', 'nav.go.dict', 'Dictionary', 'navdict'],
+      ['atlas.html', '🌍', 'nav.go.atlas', 'World Atlas', 'navglobe'],
+      ['hideout.html', '🛋️', 'nav.go.hideout', 'The Hideout', 'sofa'],
+      ['tests.html', '📅', 'nav.go.tests', 'My Tests', 'calendar'], null,
+      ['prayers.html', '🙏', 'nav.go.prayers', 'Prayers', 'hands'],
+      ['barmitzvah.html', '📜', 'nav.go.barmitzvah', 'Bar Mitzvah', 'navscroll'],
+    ];
+    right.innerHTML =
+      '<div class="pnav-menu"><button type="button" class="pnav-btn pnav-home pnav-lang" id="pnavLang" aria-haspopup="true" aria-expanded="false" aria-controls="pnavLangList"><span class="i" aria-hidden="true">' + ic3d('navglobe', '🌐') + '</span> <span class="t"></span> <span class="c" aria-hidden="true">▾</span></button>' +
+      '<div class="pnav-list" id="pnavLangList" role="menu" hidden></div></div>' +
+      '<div class="pnav-menu"><button type="button" class="pnav-btn pnav-home" id="pnavGo" aria-haspopup="true" aria-expanded="false" aria-controls="pnavList"><span class="i" aria-hidden="true">' + ic3d('compass', '🧭') + '</span> <span class="t"></span> <span class="c" aria-hidden="true">▾</span></button>' +
       '<div class="pnav-list" id="pnavList" role="menu" hidden></div></div>';
-    const list = right.querySelector('#pnavList'), go = right.querySelector('#pnavLang');
-    const fill = () => {
-      list.textContent = '';
+    const here = () => {
+      const file = location.pathname.split('/').pop() || '';
+      const page = file === '' || file === 'index.html' ? './' : file;
+      const dict = page === 'encyclopedia.html' && /^#(dictionary|slang|symbols)$/.test(location.hash);
+      return dict ? 'encyclopedia.html#dictionary' : page;
+    };
+    const menus = [];
+    const menu = (btn, list, fill) => {
+      const m = { btn, list, fill };
+      m.open = () => { menus.forEach(o => o !== m && o.close()); fill(); list.hidden = false; btn.setAttribute('aria-expanded', 'true'); const f = list.querySelector('[aria-checked="true"]') || list.querySelector('a,button'); if (f) f.focus(); };
+      m.close = (refocus) => { if (list.hidden) return; list.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); };
+      btn.addEventListener('click', e => { e.stopPropagation(); if (list.hidden) m.open(); else m.close(); });
+      menus.push(m); return m;
+    };
+    const langList = right.querySelector('#pnavLangList'), lang = right.querySelector('#pnavLang');
+    const list = right.querySelector('#pnavList'), go = right.querySelector('#pnavGo');
+    const langMenu = menu(lang, langList, () => {
+      langList.textContent = '';
       const i18n = I(); if (!i18n) return;
       for (const l of i18n.LANGS) {
         const a = document.createElement('button'); a.type = 'button'; a.setAttribute('role', 'menuitemradio');
         a.setAttribute('aria-checked', String(l.id === i18n.lang())); a.lang = l.id; a.dir = l.dir;
         a.innerHTML = '<span class="lc">' + l.id.toUpperCase() + '</span>';
         a.append(document.createTextNode(l.native));
-        a.addEventListener('click', () => { close(true); if (l.id !== i18n.lang()) i18n.setLang(l.id); });
+        a.addEventListener('click', () => { langMenu.close(true); if (l.id !== i18n.lang()) i18n.setLang(l.id); });
+        langList.append(a);
+      }
+    });
+    const goMenu = menu(go, list, () => {
+      list.textContent = '';
+      const cur = here();
+      for (const p of PLACES) {
+        if (!p) { list.append(document.createElement('hr')); continue; }
+        const a = document.createElement('a'); a.href = p[0]; a.setAttribute('role', 'menuitem');
+        const i = document.createElement('span'); i.className = 'i'; i.setAttribute('aria-hidden', 'true'); i.innerHTML = ic3d(p[4], p[1]);
+        a.append(i, document.createTextNode(tr(p[2], p[3])));
+        if (p[0] === cur) a.setAttribute('aria-current', 'page');
+        a.addEventListener('click', () => goMenu.close());
         list.append(a);
       }
-    };
-    const open = () => { fill(); list.hidden = false; go.setAttribute('aria-expanded', 'true'); const f = list.querySelector('[aria-checked="true"]') || list.querySelector('button'); if (f) f.focus(); };
-    const close = (refocus) => { if (list.hidden) return; list.hidden = true; go.setAttribute('aria-expanded', 'false'); if (refocus) go.focus(); };
-    go.addEventListener('click', e => { e.stopPropagation(); if (list.hidden) open(); else close(); });
-    document.addEventListener('click', e => { if (!right.contains(e.target)) close(); });
+    });
+    document.addEventListener('click', e => { if (!right.contains(e.target)) menus.forEach(m => m.close()); });
     document.addEventListener('keydown', e => {
-      if (list.hidden) return;
-      if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
+      const m = menus.find(o => !o.list.hidden); if (!m) return;
+      if (e.key === 'Escape') { e.preventDefault(); m.close(true); return; }
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
-        const items = [...list.querySelectorAll('button')], i = items.indexOf(document.activeElement);
+        const items = [...m.list.querySelectorAll('a,button')], i = items.indexOf(document.activeElement);
         const n = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
         items[n].focus();
       }
@@ -92,10 +131,13 @@ body.pnav-pad .wrap{min-height:calc(100dvh - 62px)}
       left.setAttribute('aria-label', tr('nav.backLabel', 'Back'));
       left.querySelector('.t').textContent = tr('nav.back', 'Back');
       const i18n = I(), cur = i18n ? i18n.info(i18n.lang()) : { native: 'English' };
-      go.querySelector('.t').textContent = cur.native;
+      lang.querySelector('.t').textContent = cur.native;
       const ll = tr('sheet.lang', 'App language');
-      right.setAttribute('aria-label', ll); go.setAttribute('aria-label', ll + ': ' + cur.native);
-      if (!list.hidden) fill();
+      lang.setAttribute('aria-label', ll + ': ' + cur.native);
+      right.setAttribute('aria-label', tr('nav.rightLabel', 'Go to'));
+      go.querySelector('.t').textContent = tr('nav.menu', 'Go to');
+      go.setAttribute('aria-label', tr('nav.menuLabel', 'Go to another page'));
+      menus.forEach(m => { if (!m.list.hidden) m.fill(); });
     };
     paint();
     window.addEventListener('papt:langchange', paint);

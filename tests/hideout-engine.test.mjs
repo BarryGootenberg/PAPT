@@ -100,7 +100,7 @@ ok(!/\barenaXp\b|\/xp'|health|Power/.test(page.replace(/<!--[\s\S]*?-->/g, '')),
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 ok(sw.includes("'hideout.html'") && sw.includes("'hideout-engine.js'"), 'the Hideout works offline (service worker keeps the page and engine)');
 const nav = readFileSync(new URL('../nav.js', import.meta.url), 'utf8');
-ok(!nav.includes("'hideout.html'"), 'the top bar has no page menu (language only, Dec 17 2026)');
+ok(nav.includes("'hideout.html'"), 'the Go-to menu has the Hideout');
 
 // ---------------------------------------------------------------- generic scenes + the importer for content replies
 for (const f of ['chat.svg', 'checklist.svg', 'phone-screen.svg', 'paper-form.svg']) ok(scenes[f] && scenes[f].states.size >= 2, 'generic scene ' + f + ' exists with its states');
