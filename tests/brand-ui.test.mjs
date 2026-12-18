@@ -130,3 +130,15 @@ ok(enc.includes('src="art/ui/books.webp"'), 'the Encyclopedia header shows the 3
   }
   console.log('language button checks done');
 }
+
+// Home v9 (Dec 17 2026): Study Tools above The Hideout on the left; the right panel is the Arena
+{
+  const fs = await import('node:fs');
+  const h = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const chk = (c, n) => { if (!c) { console.error('FAIL ' + n); process.exitCode = 1; } };
+  chk(h.indexOf('id="mStudy"') < h.indexOf('id="hideoutTool"') && h.indexOf('id="starts"') < h.indexOf('id="mStudy"'), 'Study Tools sit between the modes and The Hideout');
+  chk(!h.includes('data-pane="study"') && !h.includes('data-tab="study"'), 'no Study Tools tab in the Arena');
+  chk(h.includes('data-tab="arena"') && h.includes('data-tab="orbit"') && h.includes('data-tab="quests"'), 'Arena tabs: Challenge Arena, Orbital Drop, Weekly Quests');
+  chk(h.includes('href="bossfight.html?mode=orbit&amp;subject=math"'), 'Orbital Drop mission subjects open the game with that class');
+  console.log('home v9 checks done');
+}

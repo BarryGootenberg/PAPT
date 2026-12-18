@@ -1110,6 +1110,66 @@ html[data-theme="blush"] #s-home .log .msg.tutor{background:#faf2ff;border-color
 #meSheet .me-act:hover{border-color:color-mix(in srgb,#4aa8ff 60%,transparent);box-shadow:0 0 18px -8px #4aa8ff}
 #meSheet .me-act.out{border-color:color-mix(in srgb,#ff5d73 45%,transparent);color:#ff9aa8}
 html[dir=rtl] #meSheet .me-act .chev{transform:scaleX(-1)}
+/* ===== Home v9 (Dec 17 2026): Study Tools sit in the left panel above The Hideout; the right panel is the Arena
+   (Challenge Arena battleground, Orbital Drop, Weekly Quests). ===== */
+@media (min-width:1280px){
+  #s-home .side .m-study:not([hidden]){display:flex;gap:8px}
+  #s-home .side .m-study h2{margin:0;font:800 15px/1.2 var(--hd,var(--display))}
+  #s-home .side .m-study h2>span[aria-hidden]{display:none}
+  #s-home .side .m-study h2::before{content:"";width:22px;height:22px;background:url(art/ui2/books.webp) center/contain no-repeat}
+  #s-home .side .m-study-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  #s-home .side .m-study-grid .tool{min-height:0;padding:7px 4px 6px;gap:4px;border-radius:12px}
+  #s-home .side .m-study-grid .tool .ic3d img{width:clamp(30px,4.4vh,44px);height:clamp(30px,4.4vh,44px)}
+  #s-home .side .m-study-grid .tool b{font-size:11px;line-height:1.15;font-weight:700}
+  #s-home .side .m-study-grid .tool:hover .ic3d img{transform:translateY(-2px) scale(1.05)}
+}
+.arena .arena-title{display:flex;align-items:center;gap:10px;font:800 22px/1.1 var(--hd,var(--display))!important;letter-spacing:-.01em}
+.arena .arena-title img{filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.arena .pane[data-pane="orbit"]:not([hidden]){display:flex;flex-direction:column;gap:12px;min-height:0}
+.orbit-hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:clamp(200px,34vh,330px);padding:16px;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;border:2px solid color-mix(in srgb,#31d0ff 70%,transparent);background:#0a1024;box-shadow:0 0 30px -10px #31d0ff}
+.orbit-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.orbit-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(6,10,24,.92) 0,rgba(6,10,24,.35) 45%,transparent 70%)}
+.orbit-hero .oh-tx,.orbit-hero .oh-go{position:relative;z-index:2}
+.orbit-hero .oh-tx b{display:block;font:800 24px/1.05 var(--hd,var(--display))}
+.orbit-hero .oh-tx span{display:block;margin-top:4px;font-size:13px;color:#d6def0}
+.orbit-hero .oh-go{align-self:flex-start;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#2f9bff,#7c5cff);font-weight:700;font-size:14px}
+.orbit-hero:hover{box-shadow:0 0 0 1px #31d0ff,0 0 40px -8px #31d0ff}
+.arena .pane[data-pane="orbit"] h3{margin:0;font-size:13.5px;color:var(--muted);font-weight:700}
+.orbit-classes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.orbit-classes a{--tc:#4aa8ff;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;text-align:center;text-decoration:none;color:var(--ink);font:700 12px/1.15 var(--body);border:1.5px solid color-mix(in srgb,var(--tc) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 20%,transparent),color-mix(in srgb,var(--tc) 5%,transparent))}
+.orbit-classes a img{width:40px;height:40px;filter:drop-shadow(0 5px 8px rgba(0,0,0,.45))}
+.orbit-classes a:hover{border-color:var(--tc);box-shadow:0 0 18px -6px var(--tc)}
+/* phones: Study Tools above The Hideout, and the Orbital Drop card under the Challenge Arena */
+@media (max-width:999px){
+  #s-home #mStudy{order:5}
+  #s-home #hideoutTool{order:6}
+  #s-home .arena > h2{order:7}
+  #s-home .arena .pane[data-pane="arena"]{order:8}
+  #s-home .arena .pane[data-pane="orbit"]{order:9;display:flex!important}
+  #s-home #quests{order:10}
+  #s-home .side-foot{order:11}
+  .orbit-hero{min-height:170px}
+  .orbit-classes{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .orbit-classes a span{font-size:10.5px}
+}
+/* Home v9 fit: the left panel must not scroll from 1280×720 up now that Study Tools live there */
+#s-home .arena .seg button{font-size:12px;padding-inline:4px;white-space:normal;line-height:1.15}
+@media (min-width:1280px) and (max-height:1000px){
+  #s-home .side{gap:8px}
+  #s-home .start{padding:8px 12px;min-height:0}
+  #s-home .start .ic3d img{width:40px;height:40px}
+  #s-home .start .tx span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  #s-home .side .hideout-home{padding:8px 14px}
+  #s-home .side-foot{padding-top:8px;gap:6px}
+  #s-home .side-foot .legal{font-size:10px;line-height:1.3;margin:0}
+}
+@media (min-width:1280px) and (max-height:800px){
+  #s-home .start .tx span{display:none}
+  #s-home .start .ic3d img{width:34px;height:34px}
+  #s-home .side .m-study-grid .tool b{font-size:10.5px}
+  #s-home .side .m-study h2{display:none}
+  #s-home .side-foot .legal{display:none}
+}
 </style>
 </head>
 <body>
@@ -1480,12 +1540,6 @@ html[dir=rtl] #meSheet .me-act .chev{transform:scaleX(-1)}
       <button class="start m-stuck" type="button" data-start="I'm stuck on my homework." data-i18n-attr="data-start:home.stuck.msg"><span class="ic ic3d" aria-hidden="true"><img src="art/ui2/stuck.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="home.stuck.title">I'm Stuck</b><span data-i18n="home.stuck.sub">Step-by-step hints, never the answer</span></span><span class="chev" aria-hidden="true">›</span></button>
       <button class="start m-learn" type="button" data-start="I didn't get something from class. Can you teach it to me?" data-i18n-attr="data-start:home.learn.msg"><span class="ic ic3d" aria-hidden="true"><img src="art/ui2/learn.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="home.learn.title">Learn It</b><span data-i18n="home.learn.sub">Explore and master new ideas</span></span><span class="chev" aria-hidden="true">›</span></button>
     </div>
-    <a class="hideout-home" href="hideout.html" id="hideoutTool" aria-labelledby="hideoutTitle">
-      <span class="hh-ic" aria-hidden="true"><img src="art/ui/couch.webp" alt="" width="64" height="64"></span>
-      <span class="hh-tx"><b id="hideoutTitle" data-tx>The Hideout</b><span data-tx>Real-life skills: cook, fix, fold, get hired</span></span>
-      <span class="hh-st"><span id="hideoutSub" data-tx>Open any time</span><i class="ho-bar" aria-hidden="true"><i id="hideoutBar"></i></i></span>
-      <span class="hh-go" aria-hidden="true">›</span>
-    </a>
     <section class="m-study" id="mStudy" aria-labelledby="mStudyTitle">
       <h2 id="mStudyTitle"><span aria-hidden="true">🧰</span> <span data-i18n="arena.tab.study">Study Tools</span></h2>
       <div class="m-study-grid">
@@ -1498,6 +1552,12 @@ html[dir=rtl] #meSheet .me-act .chev{transform:scaleX(-1)}
       <a class="tool" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/scroll.webp" alt="" width="52" height="52"></span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
       </div>
     </section>
+    <a class="hideout-home" href="hideout.html" id="hideoutTool" aria-labelledby="hideoutTitle">
+      <span class="hh-ic" aria-hidden="true"><img src="art/ui/couch.webp" alt="" width="64" height="64"></span>
+      <span class="hh-tx"><b id="hideoutTitle" data-tx>The Hideout</b><span data-tx>Real-life skills: cook, fix, fold, get hired</span></span>
+      <span class="hh-st"><span id="hideoutSub" data-tx>Open any time</span><i class="ho-bar" aria-hidden="true"><i id="hideoutBar"></i></i></span>
+      <span class="hh-go" aria-hidden="true">›</span>
+    </a>
     <div class="quests" id="quests" hidden>
       <h2 data-i18n="home.quests">Today's quests</h2>
       <div id="questList" class="quests"></div>
@@ -1550,12 +1610,12 @@ html[dir=rtl] #meSheet .me-act .chev{transform:scaleX(-1)}
     </div>
   </div>
 
-  <aside class="arena" aria-label="Challenge arena and subjects" data-i18n-attr="aria-label:arena.aria">
-    <h2 data-i18n="arena.title">Challenge Arena &amp; Subjects</h2>
+  <aside class="arena" aria-label="Arena" data-tx-attr="aria-label">
+    <h2 class="arena-title"><img src="art/ui2/swords.webp" alt="" width="30" height="30"> <span data-tx>Arena</span></h2>
     <div class="seg" role="tablist" id="arenaTabs">
       <span class="seg-ind" aria-hidden="true"></span>
       <button type="button" role="tab" data-tab="arena" data-i18n="arena.tab.arena" aria-selected="true">Challenge Arena</button>
-      <button type="button" role="tab" data-tab="study" data-i18n="arena.tab.study" aria-selected="false">Study Tools</button>
+      <button type="button" role="tab" data-tab="orbit" aria-selected="false" data-tx>Orbital Drop</button>
       <button type="button" role="tab" data-tab="quests" data-i18n="arena.tab.quests" aria-selected="false">Weekly Quests</button>
     </div>
     <div class="pane" data-pane="arena">
@@ -1580,14 +1640,20 @@ html[dir=rtl] #meSheet .me-act .chev{transform:scaleX(-1)}
       <a class="boss grand" href="bossfight.html?subject=mix" title="All classes: Overlord" data-tx-attr="title"><img src="assets/characters/b-overlord.webp" alt="" width="352" height="512" loading="lazy" decoding="async"><b><span data-tx>All classes</span><small data-tx>Overlord</small></b></a>
     </div>
     </div>
-    <div class="pane" data-pane="study" hidden>
-      <a class="tool" href="tests.html" title="Add your tests and get a study plan" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/calendar.webp" alt="" width="52" height="52"></span><span><b data-tx>My Tests</b><span data-tx>Add your tests and get a study plan</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/books.webp" alt="" width="52" height="52"></span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/globe.webp" alt="" width="52" height="52"></span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/dict.webp" alt="" width="52" height="52"></span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="lingo.html" title="Slang, shorthand, symbols and shortcuts" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/lingo.webp" alt="" width="52" height="52"></span><span><b data-tx>Digital Lingo</b><span data-tx>Slang, shorthand, symbols and shortcuts</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/candle.webp" alt="" width="52" height="52"></span><span><b data-tx>Prayers</b><span data-tx>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/scroll.webp" alt="" width="52" height="52"></span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
+    <div class="pane" data-pane="orbit" hidden>
+      <a class="orbit-hero" href="bossfight.html?mode=orbit">
+        <img src="art/od-mode.webp" alt="" width="360" height="438" loading="lazy" decoding="async">
+        <span class="oh-tx"><b data-tx>Orbital Drop</b><span data-tx>Launch a rocket into space, then skydive back to Earth</span></span>
+        <span class="oh-go"><span data-tx>Launch</span> →</span>
+      </a>
+      <h3 data-tx>Pick your mission subject</h3>
+      <div class="orbit-classes">
+        <a href="bossfight.html?mode=orbit&amp;subject=math" style="--tc:#a98bff"><img src="art/ui3/o-math.webp" alt="" width="48" height="48"><span data-tx>Math</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=science" style="--tc:#31d0ff"><img src="art/ui3/o-science.webp" alt="" width="48" height="48"><span data-tx>Science</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=ela" style="--tc:#ff5d73"><img src="art/ui3/o-ela.webp" alt="" width="48" height="48"><span data-tx>Language Arts</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=civics" style="--tc:#4a8dff"><img src="art/ui3/o-civics.webp" alt="" width="48" height="48"><span data-tx>Civics</span></a>
+        <a href="bossfight.html?mode=orbit&amp;subject=mix" style="--tc:#ffc24a"><img src="art/ui3/o-mix.webp" alt="" width="48" height="48"><span data-tx>Mix of all classes</span></a>
+      </div>
     </div>
     <div class="pane" data-pane="quests" hidden>
       <p class="muted" data-tx>Quests come from topics you are still learning. Finish one to hit the Raid Boss.</p>
