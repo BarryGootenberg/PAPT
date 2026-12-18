@@ -1170,6 +1170,29 @@ html[dir=rtl] #meSheet .me-act .chev{transform:scaleX(-1)}
   #s-home .side .m-study h2{display:none}
   #s-home .side-foot .legal{display:none}
 }
+/* ===== Study Tools v10 (Dec 17 2026): a card like Check My Work / I'm Stuck / Learn It that opens a menu of every tool.
+   Desktop: a glass panel pops out to the right of the card. Phone: a sheet slides up from the bottom. Nothing scrolls. ===== */
+#s-home .start.m-studyb{--mc:#4aa8ff;width:100%}
+#s-home .side .m-study:not([hidden]),#s-home .m-study:not([hidden]){display:block!important;gap:0}
+#s-home .m-study>h2{display:none!important}
+.study-menu{position:fixed;z-index:80;width:min(340px,calc(100vw - 24px));display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:18px;border:1px solid var(--glass-line,var(--line));background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 40%),color-mix(in srgb,var(--panel) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 30px 70px -20px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08);animation:studyIn .16s ease-out}
+.study-menu[hidden]{display:none}
+@keyframes studyIn{from{opacity:0;transform:translateX(-6px) scale(.98)}to{opacity:1;transform:none}}
+.study-menu .tool{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;min-height:0!important;height:auto!important;padding:7px 10px!important;border-radius:12px!important;border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;text-align:start!important;text-decoration:none;color:var(--ink)}
+.study-menu .tool:hover,.study-menu .tool:focus-visible{background:color-mix(in srgb,#4aa8ff 16%,transparent)!important;border-color:color-mix(in srgb,#4aa8ff 45%,transparent)!important;outline:none}
+.study-menu .tool .ic3d{flex:none;width:44px!important;height:44px!important;display:grid;place-items:center}
+.study-menu .tool .ic3d img{width:42px!important;height:42px!important;filter:drop-shadow(0 5px 8px rgba(0,0,0,.45))}
+.study-menu .tool>span:nth-child(2){display:flex;flex-direction:column;gap:1px;min-width:0}
+.study-menu .tool b{font:700 14.5px/1.2 var(--body)!important;color:var(--ink)}
+.study-menu .tool>span:nth-child(2)>span{display:block!important;font-size:12px!important;line-height:1.3;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset!important}
+.study-menu .tool>span:last-child:not(:nth-child(2)){display:none!important}
+@media (max-width:999px){
+  .study-menu{left:0!important;right:0!important;bottom:0;top:auto!important;width:100%;border-radius:20px 20px 0 0;padding:14px 12px calc(14px + env(safe-area-inset-bottom));animation:studyUp .2s ease-out}
+  @keyframes studyUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+  body.study-open::after{content:"";position:fixed;inset:0;z-index:79;background:rgba(4,8,20,.55)}
+}
+@media (prefers-reduced-motion:reduce){.study-menu{animation:none}}
+html[data-theme="blush"] .study-menu{background:rgba(255,255,255,.96)}
 </style>
 </head>
 <body>
@@ -1540,16 +1563,16 @@ html[dir=rtl] #meSheet .me-act .chev{transform:scaleX(-1)}
       <button class="start m-stuck" type="button" data-start="I'm stuck on my homework." data-i18n-attr="data-start:home.stuck.msg"><span class="ic ic3d" aria-hidden="true"><img src="art/ui2/stuck.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="home.stuck.title">I'm Stuck</b><span data-i18n="home.stuck.sub">Step-by-step hints, never the answer</span></span><span class="chev" aria-hidden="true">›</span></button>
       <button class="start m-learn" type="button" data-start="I didn't get something from class. Can you teach it to me?" data-i18n-attr="data-start:home.learn.msg"><span class="ic ic3d" aria-hidden="true"><img src="art/ui2/learn.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="home.learn.title">Learn It</b><span data-i18n="home.learn.sub">Explore and master new ideas</span></span><span class="chev" aria-hidden="true">›</span></button>
     </div>
-    <section class="m-study" id="mStudy" aria-labelledby="mStudyTitle">
-      <h2 id="mStudyTitle"><span aria-hidden="true">🧰</span> <span data-i18n="arena.tab.study">Study Tools</span></h2>
-      <div class="m-study-grid">
-      <a class="tool" href="tests.html" title="Add your tests and get a study plan" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/calendar.webp" alt="" width="52" height="52"></span><span><b data-tx>My Tests</b><span data-tx>Add your tests and get a study plan</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/books.webp" alt="" width="52" height="52"></span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/globe.webp" alt="" width="52" height="52"></span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/dict.webp" alt="" width="52" height="52"></span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="lingo.html" title="Slang, shorthand, symbols and shortcuts" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/lingo.webp" alt="" width="52" height="52"></span><span><b data-tx>Digital Lingo</b><span data-tx>Slang, shorthand, symbols and shortcuts</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="prayers.html" title="English, Spanish and Hebrew" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/candle.webp" alt="" width="52" height="52"></span><span><b data-tx>Prayers</b><span data-tx>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
-      <a class="tool" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/scroll.webp" alt="" width="52" height="52"></span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
+    <section class="m-study" id="mStudy" aria-label="Study Tools" data-tx-attr="aria-label">
+      <button class="start m-studyb" type="button" id="studyBtn" aria-haspopup="true" aria-expanded="false" aria-controls="studyMenu"><span class="ic ic3d" aria-hidden="true"><img src="art/ui2/books.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="arena.tab.study">Study Tools</b><span data-tx>Tests, encyclopedia, atlas and more</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <div class="study-menu" id="studyMenu" role="menu" aria-label="Study Tools" data-tx-attr="aria-label" hidden>
+        <a class="tool" role="menuitem" href="tests.html" title="Add your tests and get a study plan" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/calendar.webp" alt="" width="52" height="52"></span><span><b data-tx>My Tests</b><span data-tx>Add your tests and get a study plan</span></span><span aria-hidden="true">›</span></a>
+        <a class="tool" role="menuitem" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/books.webp" alt="" width="52" height="52"></span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
+        <a class="tool" role="menuitem" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/globe.webp" alt="" width="52" height="52"></span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
+        <a class="tool" role="menuitem" href="encyclopedia.html#dictionary" title="Meanings, examples and how to say words" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/dict.webp" alt="" width="52" height="52"></span><span><b data-tx>Dictionary</b><span data-tx>Meanings, examples and how to say words</span></span><span aria-hidden="true">›</span></a>
+        <a class="tool" role="menuitem" href="lingo.html" title="Slang, shorthand, symbols and shortcuts" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/lingo.webp" alt="" width="52" height="52"></span><span><b data-tx>Digital Lingo</b><span data-tx>Slang, shorthand, symbols and shortcuts</span></span><span aria-hidden="true">›</span></a>
+        <a class="tool" role="menuitem" href="prayers.html" title="English, Spanish and Hebrew" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/candle.webp" alt="" width="52" height="52"></span><span><b data-tx>Prayers</b><span data-tx>English, Spanish and Hebrew</span></span><span aria-hidden="true">›</span></a>
+        <a class="tool" role="menuitem" href="barmitzvah.html" title="Find and read your parasha" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/scroll.webp" alt="" width="52" height="52"></span><span><b data-tx>Bar Mitzvah</b><span data-tx>Find and read your parasha</span></span><span aria-hidden="true">›</span></a>
       </div>
     </section>
     <a class="hideout-home" href="hideout.html" id="hideoutTool" aria-labelledby="hideoutTitle">
@@ -3050,12 +3073,40 @@ $('doneBtn2').addEventListener('click', () => $('doneBtn').click());
   new ResizeObserver(() => root.style.setProperty('--dock-h', Math.ceil(dock.getBoundingClientRect().height) + 'px')).observe(dock);
 })();
 // Phone quick bar: Study Tools jumps to the Study Tools grid on Home.
-$('studyLink2').addEventListener('click', ev => {
-  ev.preventDefault();
-  const box = $('mStudy'); box.hidden = false;
-  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+$('studyLink2').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); openStudy(); });
+
+// Study Tools: one card like the modes; it opens a menu with every tool, no scrolling (desktop: pops out to the right; phone: sheet from the bottom).
+const studyMenu = $('studyMenu'), studyBtn = $('studyBtn');
+document.body.append(studyMenu);   // the glass side panel would clip a pop-out, so the menu lives at page level
+function placeStudy() {
+  if (innerWidth < 1000) { studyMenu.style.cssText = ''; return; }
+  const r = studyBtn.getBoundingClientRect(), h = studyMenu.offsetHeight, rtl = document.documentElement.dir === 'rtl';
+  const top = Math.max(12, Math.min(r.top, innerHeight - h - 12));
+  studyMenu.style.top = top + 'px';
+  if (rtl) { studyMenu.style.right = (innerWidth - r.left + 12) + 'px'; studyMenu.style.left = 'auto'; }
+  else { studyMenu.style.left = (r.right + 12) + 'px'; studyMenu.style.right = 'auto'; }
+}
+function openStudy() {
+  studyMenu.hidden = false; studyBtn.setAttribute('aria-expanded', 'true'); document.body.classList.add('study-open');
+  placeStudy(); const f = studyMenu.querySelector('a'); if (f) f.focus({ preventScroll: true });
+}
+function closeStudy(refocus) {
+  if (studyMenu.hidden) return;
+  studyMenu.hidden = true; studyBtn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('study-open');
+  if (refocus) studyBtn.focus();
+}
+studyBtn.addEventListener('click', e => { e.stopPropagation(); if (studyMenu.hidden) openStudy(); else closeStudy(); });
+document.addEventListener('click', e => { if (!studyMenu.hidden && !studyMenu.contains(e.target)) closeStudy(); });
+document.addEventListener('keydown', e => {
+  if (studyMenu.hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeStudy(true); return; }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    const items = [...studyMenu.querySelectorAll('a')], i = items.indexOf(document.activeElement);
+    items[e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length].focus();
+  }
 });
+addEventListener('resize', () => { if (!studyMenu.hidden) placeStudy(); });
 
 // Warm-up card on Home: one quick question made on the device (nothing is sent or saved).
 let wuAnswer = null;

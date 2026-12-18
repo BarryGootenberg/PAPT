@@ -142,3 +142,14 @@ ok(enc.includes('src="art/ui/books.webp"'), 'the Encyclopedia header shows the 3
   chk(h.includes('href="bossfight.html?mode=orbit&amp;subject=math"'), 'Orbital Drop mission subjects open the game with that class');
   console.log('home v9 checks done');
 }
+
+// Study Tools v10 (Dec 17 2026): a mode-style card that opens a menu of every tool
+{
+  const fs = await import('node:fs');
+  const h = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const chk = (c, n) => { if (!c) { console.error('FAIL ' + n); process.exitCode = 1; } };
+  chk(h.includes('class="start m-studyb" type="button" id="studyBtn" aria-haspopup="true"'), 'Study Tools is a card like the modes');
+  chk((h.match(/<a class="tool" role="menuitem"/g) || []).length === 7, 'the Study Tools menu lists all 7 tools');
+  chk(h.includes('document.body.append(studyMenu)') && h.includes("$('studyLink2').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); openStudy(); });"), 'the menu pops out at page level; the phone quick bar opens it too');
+  console.log('study tools menu checks done');
+}

@@ -1539,4 +1539,5 @@
  "Launch": "Despegar",
  "Launch a rocket into space, then skydive back to Earth": "Lanza un cohete al espacio y luego cae en paracaídas a la Tierra",
  "Pick your mission subject": "Elige la materia de tu misión",
+ "Tests, encyclopedia, atlas and more": "Exámenes, enciclopedia, atlas y más",
 };

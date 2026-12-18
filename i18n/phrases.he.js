@@ -1543,4 +1543,5 @@
  "Launch": "שיגור",
  "Launch a rocket into space, then skydive back to Earth": "משגרים טיל לחלל ואז צונחים בחזרה לכדור הארץ",
  "Pick your mission subject": "בחר את המקצוע למשימה",
+ "Tests, encyclopedia, atlas and more": "מבחנים, אנציקלופדיה, אטלס ועוד",
 };
