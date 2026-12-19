@@ -1,13 +1,7 @@
 # Character cutouts to check by eye
 
-Written by scripts/extract_characters.py. Each line is a guess from numbers, not a verdict: open the sprite and look.
+Fighters: all 100 are the design agent's Tutr-100 turnarounds (Dec 2026), full body, transparent, 8 views each.
+The old painted cards and waist-up cutouts were removed. Rebuild with
+`python3 scripts/build_fighters100.py path/to/Tutr-100-Turnarounds`.
 
-Nothing flagged by the numbers.
-
-## Seen by eye (Dec 2026 run)
-
-- `c-noctis`: a white cloud is left at the top right.
-- `c-seraph`, `c-kai`, `c-scarlet`: bits of the background buildings are left at the edges.
-- `c-ivy`: a lab object is left at the top right.
-- Only `c-nova` and `b-pe` are drawn full body; every other character is cut off at the bottom of the picture,
-  so Orbital Drop fades that edge. Faces marked "faceGuess" are estimates: fix in scripts/character-faces.json.
+Final bosses: still cut from the painted cards by scripts/extract_characters.py, so most stop at the waist.
