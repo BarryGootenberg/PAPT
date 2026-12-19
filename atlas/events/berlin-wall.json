@@ -1,0 +1,280 @@
+{
+ "id": "berlin-wall",
+ "title": "The Fall of the Berlin Wall",
+ "category": "government",
+ "era": "modern",
+ "eras": [
+  "modern"
+ ],
+ "min_zoom": 1,
+ "start_year": 1961,
+ "end_year": 1989,
+ "date_display": "1961 – 1989",
+ "coords": {
+  "lat": 52.516,
+  "lng": 13.377
+ },
+ "region": "Europe",
+ "ss_codes": [],
+ "overview": {
+  "source": "Simple English Wikipedia",
+  "title": "Berlin Wall",
+  "url": "https://simple.wikipedia.org/wiki/Berlin_Wall",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "retrieved": "2026-12-18",
+  "note": "Detailed stories of individual people who died at the wall, one paragraph with errors, and the list of what the border was made of were left out.",
+  "paragraphs": [
+   "The Berlin Wall (German: Berliner Mauer) was a wall that separated the city of Berlin in Germany from 1961 to 1989. It separated the eastern half from the western half. Many people believed it was a symbol of the Cold War. The Berlin Wall was taken down on November 9, 1989. The Berlin Wall was about 168 kilometres (104 miles) long. It was built to prevent people from escaping from the eastern half of Berlin to the western half of Berlin.",
+   "After World War II ended, Germany was divided into four zones, one zone for each of the main Allied countries: France, the United Kingdom, the United States and the Soviet Union. Its capital Berlin was also divided into four zones, so that it was an enclave, like an island inside the Soviet zone. On May 8, 1949, the French, United Kingdom and US zones were made into West Germany (Federal Republic of Germany, Bundesrepublik Deutschland, BRD) and West Berlin. The Soviet zones were made into East Germany and East Berlin. East Germany (German Democratic Republic, Deutsche Demokratische Republik, DDR) was founded on October 7, 1949. Europe, Germany and Berlin were divided by an iron curtain.",
+   "After Germany split into West and East Germany on May 8, 1949, 2.6 million East Germans left to go to West Germany. In Berlin alone, 3.6 million people fled to the west. To stop this, on August 13, 1961, the Communist government of East Germany built a wall separating East and West Berlin.",
+   "The wall was built to keep the country's people in. But the Soviets and East German government said it was to keep capitalism out.",
+   "People still tried to escape even though the Berlin Wall was there. They used many methods to get around the guards and barbed wire on the Berlin Wall.",
+   "In the 28 years of its existence, between 125 and 206 people were killed when trying to cross the Berlin Wall. At least 800 more people were killed outside Berlin, trying to cross from East Germany to the west.",
+   "\"Tear down this wall!\" was a speech made by United States President Ronald Reagan to Soviet Union leader Mikhail Gorbachev to destroy the wall. The speech was made at the Brandenburg Gate near the Berlin Wall on June 12, 1987. It was made to honor the 750th anniversary of Berlin. His speech and its fallout might have aided in the wall's demolition.",
+   "In the late 1980s, Mikhail Gorbachev said that the Soviet Union would not use the Red Army to stop the people of Eastern and Middle Europe from changing their government. After he said that, several countries began to change the way they governed their people. Hungary opened its border and people from East Germany began moving to the west through Hungary. In October 1989 mass demonstrations against the government in East Germany began. The long-time leader, Erich Honecker, resigned and was replaced by Egon Krenz a few days later. Honecker had predicted in January 1989 that the wall would stand for a \"hundred more years\" if the conditions which had caused its construction did not change. This did not turn out to be true.",
+   "In November, 1989, the Central Committee of East Germany decided to make it easier for East Germans to pass through the wall. A mistake by the press officer meant the border was opened several hours before it should have been. Millions of East German citizens celebrated the opening of the wall. Many collected souvenirs with chisels and some television stations filmed people hitting the wall with sledge hammers.",
+   "Many people even climbed up onto the wall by the Brandenburg Gate in protest and began to chisel away at the wall. The GDR authorities responded to this initially by blasting the people with water cannons; this proved to be ineffective. The East German army later climbed up onto the wall to prevent others from standing on the wall. The government began demolishing the wall the next day. The fall of the wall destroyed the SED, the ruling party of the GDR, and caused many of its officials to resign. The German Democratic Republic would cease to exist less than a year later; reuniting with the Federal Republic of Germany on October 3, 1990."
+  ]
+ },
+ "must_know": [
+  {
+   "id": "mk1",
+   "fact": "The Berlin Wall split the city of Berlin into East and West from 1961 to 1989. It was a symbol of the Cold War."
+  },
+  {
+   "id": "mk2",
+   "fact": "After World War II, Germany was divided. The Soviet zone became East Germany, a Communist country, and the other zones became West Germany."
+  },
+  {
+   "id": "mk3",
+   "fact": "On August 13, 1961, East Germany's Communist government built the wall to stop its people from leaving for the West."
+  },
+  {
+   "id": "mk4",
+   "fact": "People still tried to escape across the wall, and between 125 and 206 were killed trying to cross it."
+  },
+  {
+   "id": "mk5",
+   "fact": "US presidents spoke out at the wall: Kennedy said \"Ich bin ein Berliner\" in 1963, and Reagan said \"Mr. Gorbachev, tear down this wall!\" in 1987."
+  },
+  {
+   "id": "mk6",
+   "fact": "On November 9, 1989, the border was opened. Crowds celebrated and began chipping pieces off the wall."
+  },
+  {
+   "id": "mk7",
+   "fact": "Less than a year later, on October 3, 1990, East and West Germany became one country again."
+  }
+ ],
+ "primary_sources": [
+  {
+   "id": "ps1",
+   "type": "speech",
+   "title": "A wall to keep people in — Kennedy in Berlin",
+   "excerpt": "Freedom has many difficulties and democracy is not perfect, but we have never had to put a wall up to keep our people in, to prevent them from leaving us.",
+   "covers": [
+    "mk3"
+   ],
+   "author": "President John F. Kennedy, speech at the Rathaus Schöneberg, West Berlin",
+   "date_display": "June 26, 1963",
+   "source_name": "Ich bin ein Berliner (Wikisource)",
+   "source_url": "https://en.wikisource.org/wiki/Ich_bin_ein_Berliner"
+  },
+  {
+   "id": "ps2",
+   "type": "speech",
+   "title": "\"Ich bin ein Berliner\" — Kennedy in Berlin",
+   "excerpt": "All free men, wherever they may live, are citizens of Berlin, and therefore, as a free man, I take pride in the words \"Ich bin ein Berliner.\"",
+   "context_label": "\"Ich bin ein Berliner\" is German for \"I am a Berliner.\"",
+   "covers": [
+    "mk5"
+   ],
+   "author": "President John F. Kennedy, speech at the Rathaus Schöneberg, West Berlin",
+   "date_display": "June 26, 1963",
+   "source_name": "Ich bin ein Berliner (Wikisource)",
+   "source_url": "https://en.wikisource.org/wiki/Ich_bin_ein_Berliner"
+  },
+  {
+   "id": "ps3",
+   "type": "speech",
+   "title": "\"Tear down this wall!\" — Reagan at the Brandenburg Gate",
+   "author": "President Ronald Reagan, speech at the Brandenburg Gate, West Berlin",
+   "date_display": "June 12, 1987",
+   "excerpt": "General Secretary Gorbachev, if you seek peace, if you seek prosperity for the Soviet Union and Eastern Europe, if you seek liberalization: Come here to this gate! Mr. Gorbachev, open this gate! Mr. Gorbachev, tear down this wall!",
+   "source_name": "Ronald Reagan's Berlin Wall Speech (Wikisource)",
+   "source_url": "https://en.wikisource.org/wiki/Ronald_Reagan%27s_Berlin_Wall_Speech",
+   "covers": [
+    "mk5"
+   ]
+  }
+ ],
+ "books": [],
+ "images": [
+  {
+   "id": "img1",
+   "kind": "map",
+   "title": "Map of the Berlin Wall",
+   "caption": "West Berlin was surrounded by East Germany. The wall ran all the way around it and through the middle of the city.",
+   "year": "modern map",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Berlin-wall-map_en.svg/960px-Berlin-wall-map_en.svg.png",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Berlin-wall-map_en.svg",
+   "credit": "Ericmetro, via Wikimedia Commons",
+   "license": "CC-BY-SA",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Yellow and cream map of Berlin with West Berlin and East Berlin labeled, a line around West Berlin and small checkpoint labels. Nothing else."
+  },
+  {
+   "id": "img2",
+   "kind": "portrait",
+   "title": "Reagan at the Brandenburg Gate",
+   "caption": "President Ronald Reagan waves from the stage in West Berlin on the day of his \"Tear down this wall!\" speech.",
+   "year": "1987",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/President_Ronald_Reagan_at_The_Berlin_Wall_Brandenburg_Gate_West_Berlin_-_DPLA_-_f7bdd37ab2e637d523ada941d57107b6.jpg/960px-President_Ronald_Reagan_at_The_Berlin_Wall_Brandenburg_Gate_West_Berlin_-_DPLA_-_f7bdd37ab2e637d523ada941d57107b6.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_at_The_Berlin_Wall_Brandenburg_Gate_West_Berlin_-_DPLA_-_f7bdd37ab2e637d523ada941d57107b6.jpg",
+   "credit": "White House Photographic Office (US National Archives), via Wikimedia Commons",
+   "license": "PD",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Color photo of men in suits on a stage, one waving, with American and German flags behind them. Nothing else."
+  },
+  {
+   "id": "img3",
+   "kind": "artifact",
+   "title": "The night the wall opened",
+   "caption": "People stand on top of the wall in front of the Brandenburg Gate on November 9 and 10, 1989.",
+   "year": "1989",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/BerlinWall-BrandenburgGate.jpg/960px-BerlinWall-BrandenburgGate.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:BerlinWall-BrandenburgGate.jpg",
+   "credit": "Photo: Sue Ream, via Wikimedia Commons",
+   "license": "CC-BY",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Color photo of a crowd of people standing on top of a wide graffiti-covered wall with the columns of the Brandenburg Gate behind. Nothing else."
+  },
+  {
+   "id": "img4",
+   "kind": "artifact",
+   "title": "The wall at the Brandenburg Gate",
+   "caption": "The painted western side of the wall in front of the Brandenburg Gate in December 1989, weeks after the border opened.",
+   "year": "1989",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/0599_1989_Berlin_Mauer_%2828_dec%29_%2814285486046%29.jpg/960px-0599_1989_Berlin_Mauer_%2828_dec%29_%2814285486046%29.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:0599_1989_Berlin_Mauer_(28_dec)_(14285486046).jpg",
+   "credit": "Photo: Aad van der Drift, via Wikimedia Commons",
+   "license": "CC-BY",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Color photo of a low concrete wall covered in painted words such as \"No Europe without Berlin\", with the Brandenburg Gate and a lamp post behind. Nothing else."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "q": "Why did East Germany build the Berlin Wall?",
+   "options": [
+    "To keep tourists out",
+    "To stop its own people from leaving for the West",
+    "To protect the city from floods",
+    "To mark a new park"
+   ],
+   "answer_index": 1,
+   "explain": "The wall was built to keep the country's people in: millions had been leaving for the West.",
+   "source_ref": "overview",
+   "mk": "mk3"
+  },
+  {
+   "id": "q2",
+   "q": "In what year was the Berlin Wall built?",
+   "options": [
+    "1945",
+    "1989",
+    "1961",
+    "1990"
+   ],
+   "answer_index": 2,
+   "explain": "East Germany began building the wall on August 13, 1961.",
+   "source_ref": "overview",
+   "mk": "mk3"
+  },
+  {
+   "id": "q3",
+   "q": "Which US president said \"Mr. Gorbachev, tear down this wall!\"?",
+   "options": [
+    "Ronald Reagan",
+    "John F. Kennedy",
+    "George Washington",
+    "Richard Nixon"
+   ],
+   "answer_index": 0,
+   "explain": "Ronald Reagan said it at the Brandenburg Gate on June 12, 1987.",
+   "source_ref": "ps3",
+   "mk": "mk5"
+  },
+  {
+   "id": "q4",
+   "q": "What happened on November 9, 1989?",
+   "options": [
+    "The wall was built",
+    "World War II ended",
+    "Germany split in two",
+    "The border opened and crowds celebrated"
+   ],
+   "answer_index": 3,
+   "explain": "The border was opened, and people celebrated and chipped pieces off the wall.",
+   "source_ref": "overview",
+   "mk": "mk6"
+  },
+  {
+   "id": "q5",
+   "q": "When did East and West Germany become one country again?",
+   "options": [
+    "1961",
+    "October 3, 1990",
+    "1949",
+    "2000"
+   ],
+   "answer_index": 1,
+   "explain": "Less than a year after the wall fell, Germany reunited on October 3, 1990.",
+   "source_ref": "overview",
+   "mk": "mk7"
+  }
+ ],
+ "coverage": {
+  "mk1": [
+   "overview:p0"
+  ],
+  "mk2": [
+   "overview:p1"
+  ],
+  "mk3": [
+   "overview:p2",
+   "overview:p3",
+   "ps1"
+  ],
+  "mk4": [
+   "overview:p4",
+   "overview:p5"
+  ],
+  "mk5": [
+   "ps2",
+   "ps3",
+   "overview:p6"
+  ],
+  "mk6": [
+   "overview:p0",
+   "overview:p8"
+  ],
+  "mk7": [
+   "overview:p9"
+  ]
+ }
+}

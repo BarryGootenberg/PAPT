@@ -1,0 +1,292 @@
+{
+ "id": "moon-landing",
+ "title": "The Moon Landing",
+ "category": "exploration",
+ "era": "modern",
+ "eras": [
+  "modern"
+ ],
+ "min_zoom": 1,
+ "start_year": 1969,
+ "end_year": 1969,
+ "date_display": "July 16 – 24, 1969",
+ "coords": {
+  "lat": 28.573,
+  "lng": -80.649
+ },
+ "region": "North America",
+ "ss_codes": [],
+ "overview": {
+  "source": "Simple English Wikipedia",
+  "title": "Apollo 11",
+  "url": "https://simple.wikipedia.org/wiki/Apollo_11",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "retrieved": "2026-12-18",
+  "note": "Two paragraphs with mistakes (about the first word said on the Moon and about how many people watched) and the full phone call were left out; the phone call is in Books & Primary Sources.",
+  "paragraphs": [
+   "Apollo 11 was the first flight to send people to the moon. It was done by NASA, the American space group.",
+   "It went up to space on July 16, 1969, carrying three astronauts: Neil Armstrong, Buzz Aldrin and Michael Collins. On July 20, 1969, Armstrong and Aldrin became the first humans to land on the moon, while Collins stayed in orbit around the Moon.",
+   "The flight was part of the Space Race. It finished the plan set by president John F. Kennedy in 1961 to \"land a man on the moon, and return him safely to the Earth\", before the 1960s ended.",
+   "Millions of people around the world viewed the flight of Apollo 11 on television. When the rocket was sent to space it was a worldwide event. Richard Nixon, who was then President, watched it from the White House as the rocket went up. A Saturn V rocket took flight from the Kennedy Space Center in America.",
+   "About two hours after leaving Earth the passenger module departed the main rocket. The passenger module had two main parts, the Apollo command and service module called Columbia and the Apollo Lunar Module called Eagle. Columbia was the space ship that stayed in space, and Eagle was the moon-landing space ship. 3 days later the team entered Lunar Orbit (orbit around the moon). A day later the Eagle went away from Columbia. The Eagle landed safely on the moon with Neil Armstrong and Buzz Aldrin inside. During the landing, there were several problems with the computer. To land safely Armstrong had to fly the Eagle himself. They landed with only 25 seconds of fuel left.",
+   "Armstrong became the first human to walk and speak on the moon's surface. The first words he said were: \"That's one small step for [a] man, one giant leap for mankind.\"",
+   "After finishing their work, Armstrong and Aldrin returned to the Eagle and slept for seven hours before starting to leave. While preparing to leave, Aldrin broke the circuit breaker in the engine starter. Armstrong used a pen to bridge the circuit and stop them from being stuck on the moon. Aldrin and Armstrong left many things on the moon: an American flag, a few experiments, a golden feather, a logo of Apollo 1 and some bronze coins honoring Yuri Gagarin and Vladimir Komarov. He also left a sign on the moon, with a message from the human race. The sign reads: \"Here men from the planet Earth first set foot upon the Moon, July 1969 A.D. We came in peace for all mankind.\"",
+   "On July 24 the three astronauts returned to Earth and were immediately placed into quarantine (kept away from other people), in case they brought back some disease from the moon. They stayed in quarantine for three weeks. When they got out the men were heroes around the world. They had dinner with President Nixon, a parade in New York City and another one in Chicago. The three were also on many television shows."
+  ]
+ },
+ "must_know": [
+  {
+   "id": "mk1",
+   "fact": "Apollo 11 was the first flight to land people on the Moon. It was run by NASA, the American space agency."
+  },
+  {
+   "id": "mk2",
+   "fact": "On July 20, 1969, Neil Armstrong and Buzz Aldrin landed on the Moon in the lunar module Eagle, while Michael Collins stayed in orbit in Columbia."
+  },
+  {
+   "id": "mk3",
+   "fact": "It reached the goal President John F. Kennedy set in 1961: land a man on the Moon and return him safely to Earth before the 1960s ended."
+  },
+  {
+   "id": "mk4",
+   "fact": "Armstrong was the first human to walk on the Moon. He said: \"That's one small step for [a] man, one giant leap for mankind.\""
+  },
+  {
+   "id": "mk5",
+   "fact": "Computer problems meant Armstrong had to fly Eagle himself, and they landed with only 25 seconds of fuel left."
+  },
+  {
+   "id": "mk6",
+   "fact": "The astronauts left a flag, experiments and a sign that says they came in peace for all mankind."
+  },
+  {
+   "id": "mk7",
+   "fact": "They came back to Earth on July 24 and were kept in quarantine for three weeks, in case they brought back a disease."
+  }
+ ],
+ "primary_sources": [
+  {
+   "id": "ps1",
+   "type": "speech",
+   "title": "Kennedy sets the goal",
+   "author": "President John F. Kennedy, speech to Congress",
+   "date_display": "May 25, 1961",
+   "excerpt": "I believe that this nation should commit itself to achieving the goal, before this decade is out, of landing a man on the moon and returning him safely to the earth. No single space project in this period will be more impressive to mankind, or more important for the long-range exploration of space; and none will be so difficult or expensive to accomplish.",
+   "source_name": "Special Message to the Congress on Urgent National Needs (Wikisource)",
+   "source_url": "https://en.wikisource.org/wiki/Special_Message_to_the_Congress_on_Urgent_National_Needs",
+   "covers": [
+    "mk3"
+   ]
+  },
+  {
+   "id": "ps2",
+   "type": "speech",
+   "title": "A phone call to the Moon",
+   "author": "President Richard Nixon to Neil Armstrong and Buzz Aldrin",
+   "date_display": "July 20, 1969",
+   "excerpt": "Hello, Neil and Buzz. I'm talking to you by telephone from the Oval Room at the White House. And this certainly has to be the most historic telephone call ever made. I just can't tell you how proud we all are of what you've done. For every American, this has to be the proudest day of our lives. And for people all over the world, I am sure they too join with Americans in recognizing what an immense feat this is. Because of what you have done, the heavens have become a part of man's world.",
+   "source_name": "Richard Nixon's Phone Call to the Moon (Wikisource)",
+   "source_url": "https://en.wikisource.org/wiki/Richard_Nixon%27s_Phone_Call_to_the_Moon",
+   "covers": [
+    "mk2"
+   ]
+  },
+  {
+   "id": "ps3",
+   "type": "document",
+   "title": "Remembering the first step",
+   "author": "President Ronald Reagan, Proclamation 5224",
+   "date_display": "1984",
+   "excerpt": "Fifteen years ago, on July 20, 1969, people around the world witnessed the wonder of a human voice being transmitted from Tranquility Base: \"That's one small step for Man...One giant leap for Mankind.\" as an American astronaut became the first human to set foot on truly foreign soil-the Moon.",
+   "source_name": "Proclamation 5224 (Wikisource)",
+   "source_url": "https://en.wikisource.org/wiki/Proclamation_5224",
+   "context_label": "Written 15 years after the landing, to remember it.",
+   "covers": [
+    "mk4"
+   ]
+  }
+ ],
+ "books": [],
+ "images": [
+  {
+   "id": "img1",
+   "kind": "artifact",
+   "title": "Liftoff!",
+   "caption": "The Saturn V rocket carrying Apollo 11 lifts off from the Kennedy Space Center in Florida on July 16, 1969.",
+   "year": "1969",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Apollo_11_Launch_-_GPN-2000-000630.jpg/960px-Apollo_11_Launch_-_GPN-2000-000630.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Apollo_11_Launch_-_GPN-2000-000630.jpg",
+   "credit": "NASA, via Wikimedia Commons",
+   "license": "PD",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Color photo of a tall white rocket rising beside its orange launch tower, with fire and smoke at the bottom and blue sky. Nothing else."
+  },
+  {
+   "id": "img2",
+   "kind": "portrait",
+   "title": "The Apollo 11 crew",
+   "caption": "Neil Armstrong, Michael Collins and Buzz Aldrin in their spacesuits.",
+   "year": "1969",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Apollo_11_Crew.jpg/960px-Apollo_11_Crew.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Apollo_11_Crew.jpg",
+   "credit": "NASA, via Wikimedia Commons",
+   "license": "PD",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Color photo of three men in white spacesuits, two seated and one standing, in front of a big picture of the Moon. Nothing else."
+  },
+  {
+   "id": "img3",
+   "kind": "artifact",
+   "title": "The lunar module Eagle",
+   "caption": "Eagle, seen from Columbia while circling the Moon, with its landing legs ready.",
+   "year": "1969",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Apollo_11_Lunar_Module_Eagle_in_landing_configuration_in_lunar_orbit_from_the_Command_and_Service_Module_Columbia.jpg/960px-Apollo_11_Lunar_Module_Eagle_in_landing_configuration_in_lunar_orbit_from_the_Command_and_Service_Module_Columbia.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Apollo_11_Lunar_Module_Eagle_in_landing_configuration_in_lunar_orbit_from_the_Command_and_Service_Module_Columbia.jpg",
+   "credit": "NASA (photo by Michael Collins), via Wikimedia Commons",
+   "license": "PD",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Color photo of a gold and silver spacecraft with four spread legs floating against black space. Nothing else."
+  },
+  {
+   "id": "img4",
+   "kind": "artifact",
+   "title": "Buzz Aldrin on the Moon",
+   "caption": "Neil Armstrong took this photo of Buzz Aldrin standing on the gray, dusty surface of the Moon.",
+   "year": "1969",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Aldrin_Apollo_11_original.jpg/960px-Aldrin_Apollo_11_original.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg",
+   "credit": "NASA (photo by Neil Armstrong), via Wikimedia Commons",
+   "license": "PD",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Color photo of an astronaut in a white spacesuit with a gold visor standing on gray Moon dust, black sky behind. Nothing else."
+  },
+  {
+   "id": "img5",
+   "kind": "artifact",
+   "title": "A footprint on the Moon",
+   "caption": "Buzz Aldrin's bootprint in the Moon dust. With no wind on the Moon, footprints like this can last a very long time.",
+   "year": "1969",
+   "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Apollo_11_bootprint.jpg/960px-Apollo_11_bootprint.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Apollo_11_bootprint.jpg",
+   "credit": "NASA (photo by Buzz Aldrin), via Wikimedia Commons",
+   "license": "PD",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "museum_name": null,
+   "museum_city": null,
+   "accession_number": null,
+   "what_is_visible": "Close-up black-and-white photo of a boot print pressed into fine gray dust. Nothing else."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "q": "Who was the first person to walk on the Moon?",
+   "options": [
+    "Buzz Aldrin",
+    "Neil Armstrong",
+    "Michael Collins",
+    "Yuri Gagarin"
+   ],
+   "answer_index": 1,
+   "explain": "Armstrong became the first human to walk and speak on the Moon.",
+   "source_ref": "overview",
+   "mk": "mk4"
+  },
+  {
+   "id": "q2",
+   "q": "What did Michael Collins do while the others landed?",
+   "options": [
+    "He walked on the Moon too",
+    "He stayed on Earth",
+    "He stayed in orbit around the Moon in Columbia",
+    "He drove a Moon buggy"
+   ],
+   "answer_index": 2,
+   "explain": "Collins stayed in orbit in the command module Columbia.",
+   "source_ref": "overview",
+   "mk": "mk2"
+  },
+  {
+   "id": "q3",
+   "q": "What goal did President Kennedy set in 1961?",
+   "options": [
+    "Land a man on the Moon and bring him home before the decade was out",
+    "Build a space station",
+    "Send a robot to Mars",
+    "Fly around the Earth once"
+   ],
+   "answer_index": 0,
+   "explain": "Kennedy asked the nation to land a man on the Moon and return him safely before the decade was out.",
+   "source_ref": "ps1",
+   "mk": "mk3"
+  },
+  {
+   "id": "q4",
+   "q": "How much fuel was left when Eagle landed?",
+   "options": [
+    "Half a tank",
+    "10 minutes",
+    "None at all",
+    "About 25 seconds"
+   ],
+   "answer_index": 3,
+   "explain": "Armstrong had to fly Eagle himself, and they landed with only 25 seconds of fuel left.",
+   "source_ref": "overview",
+   "mk": "mk5"
+  },
+  {
+   "id": "q5",
+   "q": "Why were the astronauts kept in quarantine after they came home?",
+   "options": [
+    "They were too tired",
+    "In case they brought back a disease from the Moon",
+    "They broke a rule",
+    "To keep reporters away"
+   ],
+   "answer_index": 1,
+   "explain": "They stayed apart from other people for three weeks in case they brought back a disease.",
+   "source_ref": "overview",
+   "mk": "mk7"
+  }
+ ],
+ "coverage": {
+  "mk1": [
+   "overview:p0"
+  ],
+  "mk2": [
+   "overview:p1",
+   "overview:p4",
+   "ps2"
+  ],
+  "mk3": [
+   "overview:p2",
+   "ps1"
+  ],
+  "mk4": [
+   "overview:p5",
+   "ps3"
+  ],
+  "mk5": [
+   "overview:p4"
+  ],
+  "mk6": [
+   "overview:p6"
+  ],
+  "mk7": [
+   "overview:p7"
+  ]
+ }
+}
