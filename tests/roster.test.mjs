@@ -2,6 +2,8 @@
 import * as P from '../relay/progress.js';
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
 const d1 = '2026-12-16', d2 = '2026-12-17';
+ok(P.ROSTER.allOpen === true && P.rosterOf(P.blankArena(false)).mode === 'all' && !P.rosterOf(P.blankArena(false)).needsStarters && P.rosterOf(P.blankArena(false)).unlocked.length === 100, 'for now every fighter is open, even for a brand-new child');
+P.ROSTER.allOpen = false;   // the unlock path below stays tested for when it is turned back on
 
 ok(P.FIGHTER_IDS.length === 100 && new Set(P.FIGHTER_IDS).size === 100 && P.MALE_IDS.length === 50 && P.FEMALE_IDS.length === 50 && P.MALE_IDS.includes('nix') && P.FEMALE_IDS.includes('sable') && P.MALE_IDS.concat(P.FEMALE_IDS).sort().join() === P.FIGHTER_IDS.slice().sort().join(), '100 fighters: 50 boys + 50 girls (Nix is a boy, Sable a girl)');
 ok(P.FIGHTER_IDS.slice(0, 31).join() === 'volt,kai,rio,shade,blaze,vesper,pip,ace,rook,sylas,theo,valen,dash,seraph,jasper,scarlet,nix,amethyst,rena,sunny,noctis,rivet,zahra,juniper,kiko,crimson,nova,ivy,celestine,aria,sable', 'the first 31 keep their order (old saves)');

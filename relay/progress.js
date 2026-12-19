@@ -120,9 +120,12 @@ export const DAILY_WORK_MIN = 20;
 export function blankRoster(grandfathered) {
   return grandfathered ? { mode: 'all' } : { mode: 'starter', unlocked: [], next: null, last: null, work: null };
 }
+// For now every fighter is open for every child (Dec 18 2026). Saved unlock progress is kept untouched, so
+// turning this off brings the one-a-day unlock path back exactly where each child left it.
+export const ROSTER = { allOpen: true };
 export function rosterOf(arena) {
   const r = arena && arena.roster;
-  if (!r || r.mode !== 'starter') return { mode: 'all', unlocked: FIGHTER_IDS.slice(), next: null, last: null, work: null, needsStarters: false };
+  if (ROSTER.allOpen || !r || r.mode !== 'starter') return { mode: 'all', unlocked: FIGHTER_IDS.slice(), next: null, last: null, work: null, needsStarters: false };
   const unlocked = (Array.isArray(r.unlocked) ? r.unlocked : []).filter(id => FIGHTER_IDS.includes(id));
   const next = FIGHTER_IDS.includes(r.next) && !unlocked.includes(r.next) ? r.next : null;
   const work = r.work && DAY.test(String(r.work.date || '')) ? { date: r.work.date, mins: Math.max(0, Math.min(1440, Number(r.work.mins) || 0)) } : null;

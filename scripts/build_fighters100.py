@@ -157,19 +157,22 @@ for d in sorted(p for p in src.iterdir() if p.is_dir() and p.name.startswith('c-
         'fullBody': True, 'face': [round(hx, 3), round(min(.5, ht + .06), 3)], 'faceGuess': True, 'supplied': True, 'turn': 8,
     })
     if cid not in rows: man['characters'].append(row); rows[cid] = row
-    # 3) painted-style cards for fighters that have none yet
-    card_p = ROOT / 'art' / f'{cid}.webp'
-    if not card_p.exists() or fid in NEW:
-        col = accent(ims[0]); seed = sum(map(ord, fid))
-        card = backdrop(480, 714, col, seed)
-        place(card, fig, 480, 714 * .97, max(0, ht - .02), max(0, ht - .02) + 0.76, 240 + (0.5 - hx) * 120, y_off=714 * .04 + 20)
-        card.convert('RGB').save(card_p, 'WEBP', quality=86, method=4)
-        sm = backdrop(220, 328, col, seed + 1)
-        # head and shoulders: top ~30% of the figure fills the card, face near the middle so a round crop reads at 48 px
-        t0 = max(0, ht - .025); sc = 328 * 1.35 / (fig.height * .34)
-        place(sm, fig, 220, 328 * 1.35, t0, t0 + .34, 110 + (0.5 - hx) * fig.width * sc, y_off=328 * .32)
-        sm.convert('RGB').save(ROOT / 'art' / f't-{fid}.webp', 'WEBP', quality=88, method=4)
-        made_cards.append(fid)
+    # 3) the fighter's pictures: the character only, transparent, no backdrop or frame (Dec 18 2026, all 100)
+    #    art/c-<id>.webp  480x714, whole figure, feet on the bottom edge
+    #    art/t-<id>.webp  220x328, head and shoulders (small card, tutor avatar)
+    fw, fh = fig.size
+    s1 = min(480 * .98 / fw, 714 * .98 / fh)
+    big = fig.resize((round(fw * s1), round(fh * s1)), Image.LANCZOS)
+    card = Image.new('RGBA', (480, 714), (0, 0, 0, 0))
+    card.alpha_composite(big, (round(240 - big.width / 2), 714 - big.height))
+    card.save(ROOT / 'art' / f'{cid}.webp', 'WEBP', quality=90, method=4, exact=True)
+    t0 = max(0, ht - .02); top, bot = int(fh * t0), int(fh * min(1, t0 + .30))
+    up = fig.crop((0, top, fw, bot)); s2 = 328 / up.height
+    up = sharpen(up.resize((round(fw * s2), 328), Image.LANCZOS))
+    sm = Image.new('RGBA', (220, 328), (0, 0, 0, 0))
+    sm.paste(up, (round(110 - hx * up.width), 0), up)
+    sm.save(ROOT / 'art' / f't-{fid}.webp', 'WEBP', quality=90, method=4, exact=True)
+    made_cards.append(fid)
 
 man_p.write_text(json.dumps(man, indent=1, ensure_ascii=False) + '\n')
-print(len(turned), 'turned;', len(made_cards), 'new cards;', len(man['characters']), 'manifest rows')
+print(len(turned), 'turned;', len(made_cards), 'character pictures;', len(man['characters']), 'manifest rows')

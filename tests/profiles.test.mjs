@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import worker from '../relay/worker.js';
 import * as PF from '../relay/profiles.js';
+import { ROSTER } from '../relay/progress.js';
+ROSTER.allOpen = false;   // these checks cover the unlock path, which is switched off for now
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
 
 // ---- bands
