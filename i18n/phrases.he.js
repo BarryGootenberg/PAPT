@@ -1637,5 +1637,21 @@
  "Roller blader. Braces, spins and redirects at full speed.": "גולש רולרבליידס. בולם, מסתובב ומסיט במהירות מלאה.",
  "Thunder drummer. Springs from a low guard with thunder-mallet beats.": "מתופף הרעם. מזנק משמירה נמוכה עם מכות פטישי הרעם.",
  "Coral diver. Parries with shell guards and circles back with a coral trident.": "צוללן האלמוגים. הודף מכות במגני הצדף וחוזר עם קלשון האלמוג.",
- "Volcano guardian. Leads with spinning blocks from his volcanic shield.": "שומר הר הגעש. פותח בחסימות מסתובבות של המגן הוולקני."
+ "Volcano guardian. Leads with spinning blocks from his volcanic shield.": "שומר הר הגעש. פותח בחסימות מסתובבות של המגן הוולקני.",
+ "Jab-cross": "ג'אב וקרוס",
+ "Lead hook": "הוק קדמי",
+ "Uppercut": "אפרקאט",
+ "Superman punch": "אגרוף סופרמן",
+ "Roundhouse kick": "בעיטה סיבובית",
+ "Head kick": "בעיטה לראש",
+ "Spinning back kick": "בעיטה מסתובבת לאחור",
+ "Flying knee": "ברך מעופפת",
+ "Push kick": "בעיטת דחיפה",
+ "Spinning elbow": "מרפק מסתובב",
+ "Clinch knees": "ברכיים בקלינץ'",
+ "Double-leg takedown": "הפלה לשתי רגליים",
+ "Hip throw": "הטלת אגן",
+ "Leg sweep": "טאטוא רגל",
+ "Finisher: {move}": "מכת הסיום: {move}",
+ "Drag to spin": "גררו כדי לסובב"
 };

@@ -186,6 +186,10 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
       <div class="roster-bar" id="rosterBarWrap" hidden><span id="rosterBar"></span></div>
       <button class="cta" type="button" id="rosterGo" hidden data-tx>Lock in my squad</button>
     </div>
+    <div class="spot" id="heroSpot" hidden>
+      <figure class="spot-fig"><img id="heroSpotImg" alt="" width="480" height="714"></figure>
+      <div class="spot-info"><p class="spot-name" id="heroSpotName"></p><p class="spot-tag" id="heroSpotTag"></p><p class="spot-moves" id="heroSpotMoves"></p><p class="spot-hint" data-tx>Drag to spin</p></div>
+    </div>
     <div class="heroes" id="heroes" role="radiogroup" aria-labelledby="h-hero"></div>
   </div>
 
@@ -193,6 +197,10 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
     <h2 id="h-boss" data-tx>Choose your rival</h2>
     <p class="note" data-tx>Pick who you want to take down. You choose how hard the questions are on the next step.</p>
     <p class="rival-pick" id="rivalPick" aria-live="polite"></p>
+    <div class="spot rival" id="rivalSpot" hidden>
+      <figure class="spot-fig"><img id="rivalSpotImg" alt="" width="480" height="714"></figure>
+      <div class="spot-info"><p class="spot-name" id="rivalSpotName"></p><p class="spot-tag" id="rivalSpotTag"></p><p class="spot-moves" id="rivalSpotMoves"></p><p class="spot-hint" data-tx>Drag to spin</p></div>
+    </div>
     <div class="bosses" id="bosses" role="radiogroup" aria-labelledby="h-boss"></div>
   </div>
 
@@ -291,6 +299,30 @@ h2{margin:0;font:400 26px/1.1 var(--display);letter-spacing:.04em;text-wrap:bala
 .fighter.final .tagname{border-color:#e7c3ff;background:#2a0a4a;font-size:clamp(15px,4vw,22px)}
 @keyframes aura{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.06)}}
 .fighter.ko img{filter:grayscale(1) brightness(.5)}
+/* the turnable spotlight on the fighter and rival steps */
+.spot{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:18px;align-items:center;margin:0 0 14px;padding:10px 16px;position:relative;isolation:isolate}
+.spot-fig::before{content:"";position:absolute;inset:6% -40% 0;z-index:-2;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent2,#3de0ff) 26%,transparent),transparent);pointer-events:none}
+.spot-fig{position:relative;margin:0;height:min(46vh,420px);aspect-ratio:2/3;justify-self:center;transform-origin:50% 100%}
+.spot-fig img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;-webkit-user-drag:none;user-select:none}
+.spot-fig::after{content:"";position:absolute;left:14%;right:14%;bottom:-2%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);z-index:-1}
+.spot-fig.turnable{touch-action:pan-y;cursor:grab}.spot-fig.turnable:active{cursor:grabbing}
+.spot-name{margin:0 0 4px;font:700 clamp(24px,4vw,40px)/1.05 var(--display);color:var(--ink)}
+.spot-tag{margin:0 0 10px;color:var(--muted);font-size:16px;max-width:46ch}
+.spot-moves{margin:0 0 10px;font-weight:700;color:var(--accent2,#3de0ff);font-size:14px;letter-spacing:.02em}
+.spot-hint{margin:0;font-size:13px;color:var(--muted);opacity:.8}
+.spot-hint::before{content:"↔ "}
+@media (max-width:640px){.spot{grid-template-columns:1fr;text-align:center;justify-items:center}.spot-fig{height:min(40vh,320px)}.spot-tag{margin-inline:auto}}
+/* fight.js: stance, impact, speed blur */
+.fighter.stance.cut img{animation:breathe 1.8s ease-in-out infinite}
+.fighter.st-r.cut img{animation-delay:-.9s}
+.fighter.fighting img{animation:none}
+@keyframes breathe{50%{translate:0 -1.2%;scale:1.01 .99}}
+.fighter.blur img{filter:blur(1.5px) drop-shadow(-18px 0 6px rgba(120,220,255,.35))}
+.impact{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;z-index:5;background:conic-gradient(from 0deg,#fff 0 4%,transparent 4% 12%,#ffe36a 12% 16%,transparent 16% 25%,#fff 25% 29%,transparent 29% 37%,#ffe36a 37% 41%,transparent 41% 50%,#fff 50% 54%,transparent 54% 62%,#ffe36a 62% 66%,transparent 66% 75%,#fff 75% 79%,transparent 79% 87%,#ffe36a 87% 91%,transparent 91%);-webkit-mask:radial-gradient(closest-side,transparent 18%,#000 22%,#000 60%,transparent 100%);mask:radial-gradient(closest-side,transparent 18%,#000 22%,#000 60%,transparent 100%);animation:impact .45s ease-out forwards}
+.impact::after{content:"";position:absolute;inset:32%;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,230,120,.8) 50%,transparent)}
+.impact.big{width:240px;height:240px;margin:-120px 0 0 -120px}
+@keyframes impact{0%{transform:scale(.2) rotate(0);opacity:1}60%{opacity:1}100%{transform:scale(1.25) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fighter.stance.cut img{animation:none}.impact{animation-duration:.2s}}
 /* no-background fighters you can drag to turn (turn.js) */
 .fighter.turnable{touch-action:pan-y;cursor:grab;outline:none}
 .fighter.turnable:active{cursor:grabbing}
@@ -946,6 +978,7 @@ html[data-theme] .step[data-step="class"] .chip[aria-checked="true"]:is([data-su
 html[data-theme] .step[data-step="class"] .chip[data-subject="mix"]{grid-column:span 2}
 </style>
 <script src="turn.js"></script>
+<script src="fight.js"></script>
 <script src="character-animator.js"></script>
 <script src="orbit-drop.js"></script>
 <script src="bank.js"></script>
@@ -2058,8 +2091,21 @@ function lenNote() {
   if (subject === 'focus') note.textContent = tx('Weak-spot fights are written fresh for you each time, from what you need most. They are up to {n} questions long.', { n: FOCUS_MAX });
   else if (fightLen > have) note.textContent = tx('{cls} has {have} questions so far, so a {len}-question fight will repeat some. Math and the mix of all classes never run out.', { cls: CLASS_NAME(subject), have, len: fightLen });
 }
+// The big turnable preview on the fighter and rival steps.
+const MOVE_LABEL = { jabCross: tx('Jab-cross'), hook: tx('Lead hook'), uppercut: tx('Uppercut'), superman: tx('Superman punch'), roundhouse: tx('Roundhouse kick'), headKick: tx('Head kick'), spinBack: tx('Spinning back kick'), flyingKnee: tx('Flying knee'), teep: tx('Push kick'), elbow: tx('Spinning elbow'), clinch: tx('Clinch knees'), takedown: tx('Double-leg takedown'), throw: tx('Hip throw'), sweep: tx('Leg sweep') };
+function paintSpot(which, id) {
+  const box = $(which + 'Spot'), f = BOSSES[id]; if (!box || !f) return;
+  box.hidden = false;
+  const img = $(which + 'SpotImg'); img.alt = f.name;
+  if (window.PAPT_TURN) { PAPT_TURN.show(img, 'c-' + id); PAPT_TURN.autospin(img, true); } else img.src = f.face;
+  $(which + 'SpotName').textContent = f.name;
+  $(which + 'SpotTag').textContent = f.tag;
+  const mv = window.PAPT_FIGHT ? PAPT_FIGHT.moves(id) : null;
+  $(which + 'SpotMoves').textContent = mv ? mv.set.map(m => MOVE_LABEL[m]).join(' · ') + ' · ' + tx('Finisher: {move}', { move: MOVE_LABEL[mv.fin] }) : '';
+}
 function chooseBoss(id) {
   bossKey = id;
+  paintSpot('rival', id);
   const rp = $('rivalPick');
   if (rp && BOSSES[id]) { rp.textContent = ''; const b = document.createElement('b'); b.textContent = BOSSES[id].name; rp.append(b, document.createTextNode(' · ' + tx(BOSSES[id].tag))); }
   if (st === null || (st && st.done)) saveLast();
@@ -2068,6 +2114,7 @@ function chooseBoss(id) {
 }
 function chooseHero(id) {
   heroKey = id;
+  paintSpot('hero', id);
   setTimeout(() => { if (typeof paintPerks === 'function') paintPerks(); }, 0);
   try { localStorage.setItem(HERO_KEY, id); } catch (e) { /* the pick still holds until the page closes */ }
   document.querySelectorAll('.hero-card').forEach(c => c.setAttribute('aria-checked', String(c.dataset.hero === id)));
@@ -2420,7 +2467,9 @@ function paintFoe() {
   const f = foe(), fig = $('foeFig');
   $('bossImg').src = f.face;
   $('bossImg').alt = f.name;
+  window.PAPT_FIGHT && PAPT_FIGHT.reset(fig);
   window.PAPT_TURN && PAPT_TURN.show($('bossImg'), f.face);
+  window.PAPT_FIGHT && PAPT_FIGHT.stance($('bossImg'), 'R');
   $('foeName').textContent = f.name;
   fig.classList.toggle('final', isFinal());
   fig.dataset.tier = isFinal() ? (st.tier || 'rookie') : '';
@@ -2439,7 +2488,9 @@ function paintBattle(resumed) {
   const hero = BOSSES[heroKey];
   $('meImg').src = hero.face;
   $('meImg').alt = hero.name;
+  window.PAPT_FIGHT && PAPT_FIGHT.reset($('meFig'));
   window.PAPT_TURN && PAPT_TURN.show($('meImg'), hero.face);
+  window.PAPT_FIGHT && PAPT_FIGHT.stance($('meImg'), 'L');
   applyTint($('meImg'), heroKey); applyTint($('heroImg'), heroKey);
   $('meName').textContent = hero.name;
   $('meFig').style.animation = '';
@@ -2855,10 +2906,18 @@ const COMBO = ['CRITICAL HIT!', 'COMBO x2!', 'COMBO x3!', 'ON FIRE!', 'UNSTOPPAB
 const comboCall = n => COMBO[Math.min(n, COMBO.length) - 1];
 // good: the student answered right, so their fighter attacks. down: this hit knocks the target out.
 // combo: how many first-try hits in a row this one makes (0 = cleared after a hint).
+let exchangeN = 0;
 function clash(good, down, combo) {
   if (ORBIT()) { ORB.hit(good, down, combo); return; }
   const me = $('meFig'), them = $('foeFig');
-  if (good) { play(me, 'meAttack'); play(them, down ? 'foeKO' : 'foeStruck'); }
+  // Real fight moves when the fighters are cut-outs (fight.js); the old flip-book otherwise.
+  const F = window.PAPT_FIGHT, cut = me.classList.contains('cut') && them.classList.contains('cut');
+  if (F && cut) {
+    me.style.animation = ''; them.style.animation = '';
+    exchangeN++;
+    if (good) F.exchange({ atk: me, def: them, atkId: heroKey, side: 'L', down, secs: SECS, n: exchangeN, stage: $('stage') });
+    else F.exchange({ atk: them, def: me, atkId: isFinal() ? null : bossKey, side: 'R', down, secs: SECS, n: exchangeN, stage: $('stage') });
+  } else if (good) { play(me, 'meAttack'); play(them, down ? 'foeKO' : 'foeStruck'); }
   else { play(them, 'foeAttack'); play(me, down ? 'meKO' : 'meStruck'); }
   const fx = $('fx');
   const call = down ? 'K.O.!' : good ? (combo ? comboCall(combo) : pick(POW)) : pick(OUCH);
@@ -3140,6 +3199,8 @@ function showStep(i) {
   stepAt = Math.max(0, Math.min(list.length - 1, i));
   const name = list[stepAt];
   document.querySelectorAll('#s-start .step').forEach(el => { el.hidden = el.dataset.step !== name; });
+  if (name === 'hero' && heroKey) paintSpot('hero', heroKey);
+  if (name === 'rival' && bossKey && BOSSES[bossKey]) paintSpot('rival', bossKey);
   const dots = $('stepDots'); dots.textContent = '';
   dots.style.setProperty('--n', list.length);
   dots.style.setProperty('--prog', list.length > 1 ? (stepAt / (list.length - 1)) : 0);

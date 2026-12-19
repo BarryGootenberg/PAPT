@@ -1633,5 +1633,21 @@
  "Roller blader. Braces, spins and redirects at full speed.": "Patinador en línea. Aguanta, gira y desvía a toda velocidad.",
  "Thunder drummer. Springs from a low guard with thunder-mallet beats.": "Tamborilero del trueno. Salta desde una guardia baja con golpes de mazo de trueno.",
  "Coral diver. Parries with shell guards and circles back with a coral trident.": "Buceador de coral. Para golpes con guardas de concha y vuelve con su tridente de coral.",
- "Volcano guardian. Leads with spinning blocks from his volcanic shield.": "Guardián del volcán. Abre con bloqueos giratorios de su escudo volcánico."
+ "Volcano guardian. Leads with spinning blocks from his volcanic shield.": "Guardián del volcán. Abre con bloqueos giratorios de su escudo volcánico.",
+ "Jab-cross": "Jab y cruzado",
+ "Lead hook": "Gancho de adelante",
+ "Uppercut": "Uppercut",
+ "Superman punch": "Puñetazo Superman",
+ "Roundhouse kick": "Patada circular",
+ "Head kick": "Patada a la cabeza",
+ "Spinning back kick": "Patada giratoria hacia atrás",
+ "Flying knee": "Rodilla voladora",
+ "Push kick": "Patada de empuje",
+ "Spinning elbow": "Codazo giratorio",
+ "Clinch knees": "Rodillazos en el clinch",
+ "Double-leg takedown": "Derribo a dos piernas",
+ "Hip throw": "Proyección de cadera",
+ "Leg sweep": "Barrido de pierna",
+ "Finisher: {move}": "Golpe final: {move}",
+ "Drag to spin": "Arrastra para girar"
 };

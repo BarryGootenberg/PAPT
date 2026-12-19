@@ -20,7 +20,7 @@
 
   function wire(img) {
     if (img._turn) return img._turn;
-    const t = img._turn = { frames: null, i: 0, x0: 0, i0: 0, down: false };
+    const t = img._turn = { frames: null, i: 0, x0: 0, i0: 0, down: false, touched: 0, spin: 0 };
     const box = img.parentElement;
     box.classList.add('turnable');
     const go = i => {
@@ -30,9 +30,10 @@
       img.src = t.frames[t.i];
       box.dataset.angle = Math.round(t.i * 360 / n);
     };
+    t.go = go;
     box.addEventListener('pointerdown', e => {
       if (e.button > 0 || !box.classList.contains('cut')) return;
-      t.down = true; t.x0 = e.clientX; t.i0 = t.i;
+      t.down = true; t.touched = Date.now(); t.x0 = e.clientX; t.i0 = t.i;
       try { box.setPointerCapture(e.pointerId); } catch (er) { /* synthetic pointer */ }
       img.style.transition = 'none';
     });
@@ -58,7 +59,7 @@
       if (!box.classList.contains('cut')) return;
       const d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
       if (!d) return;
-      e.preventDefault();
+      e.preventDefault(); t.touched = Date.now();
       if (t.frames) go(t.i + d);
       else { img.style.transform = 'perspective(900px) rotateY(' + d * TILT + 'deg)'; setTimeout(() => { img.style.transform = ''; }, 380); }
     });
@@ -87,5 +88,15 @@
     box.setAttribute('aria-label', (img.alt || '') + (row.turn ? ' – drag to turn all the way round' : ' – drag to tilt'));
   }
 
-  window.PAPT_TURN = { show, idOf };
+  // Show view k (0 = front, then clockwise seen from above). Returns false while the drawings aren't loaded.
+  function go(img, k) { const t = img && img._turn; if (!t || !t.frames) return false; t.go(k); return true; }
+  const views = img => (img && img._turn && img._turn.frames ? img._turn.frames.length : 0);
+  // Slow showroom turn: one view every `ms`, paused while someone drags it and for a few seconds after.
+  function autospin(img, on, ms = 650) {
+    const t = wire(img);
+    clearInterval(t.spin); t.spin = 0;
+    if (!on || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    t.spin = setInterval(() => { if (!t.down && t.frames && Date.now() - t.touched > 3500 && document.visibilityState !== 'hidden') t.go(t.i + 1); }, ms);
+  }
+  window.PAPT_TURN = { show, idOf, go, views, autospin };
 })();

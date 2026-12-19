@@ -1,10 +1,10 @@
 // PAPT offline copy: keeps the app's own pages, artwork and fonts on the device so they open at once.
 // It never touches the relay, so chats, photos and the family code are not stored here.
-const CACHE = 'papt-static-v135';
+const CACHE = 'papt-static-v136';
 // Only files that exist: one missing file here stops the whole offline copy from installing.
 // Fighter and boss pictures are saved the first time they are shown.
 const CORE = [
-  './', 'bossfight.html', 'bank.js', 'card.html', 'encyclopedia.html', 'encyclopedia.js', 'shorthand-data.js', 'discover.js', 'barmitzvah.html', 'barmitzvah.js', 'barmitzvah-data.js', 'rabbi-audio.js', 'prayers.html', 'prayers-data.js', 'voice.js', 'stt.js', 'viz.js', 'hebrew-speech.js', 'nav.js', 'profile.js', 'turn.js', 'hideout.html', 'hideout-engine.js', 'atlas.html', 'atlas.js', 'atlas-places.js', 'atlas-globe.js', 'atlas-data.js', 'atlas/world.js', 'home-fx.js', 'theme.js', 'theme.css', 'i18n.js', 'i18n/en.js', 'i18n/es.js', 'i18n/he.js', 'i18n/phrases.es.js', 'i18n/phrases.he.js', 'i18n/phrases.he-f.js', 'relay/progress.js', 'manifest.webmanifest', 'art/icon-192.png',
+  './', 'bossfight.html', 'bank.js', 'card.html', 'encyclopedia.html', 'encyclopedia.js', 'shorthand-data.js', 'discover.js', 'barmitzvah.html', 'barmitzvah.js', 'barmitzvah-data.js', 'rabbi-audio.js', 'prayers.html', 'prayers-data.js', 'voice.js', 'stt.js', 'viz.js', 'hebrew-speech.js', 'nav.js', 'profile.js', 'turn.js', 'fight.js', 'hideout.html', 'hideout-engine.js', 'atlas.html', 'atlas.js', 'atlas-places.js', 'atlas-globe.js', 'atlas-data.js', 'atlas/world.js', 'home-fx.js', 'theme.js', 'theme.css', 'i18n.js', 'i18n/en.js', 'i18n/es.js', 'i18n/he.js', 'i18n/phrases.es.js', 'i18n/phrases.he.js', 'i18n/phrases.he-f.js', 'relay/progress.js', 'manifest.webmanifest', 'art/icon-192.png',
   // UI v3 + brand (Dec 17 2026): Digital Lingo page, logo, favicon, 3D icons.
   // AI Director book (Dec 17 2026): the page, its engine, the manuscript and the approved art.
   'aidirector.html', 'aidirector.js', 'aidirector/handbook.md', 'art/aid/p01-shield.webp', 'art/aid/s01-maya-eli.webp',
