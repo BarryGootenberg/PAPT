@@ -3,7 +3,8 @@ import * as P from '../relay/progress.js';
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
 const d1 = '2026-12-16', d2 = '2026-12-17';
 
-ok(P.MALE_IDS.length === 15 && P.FEMALE_IDS.length === 16 && P.FEMALE_IDS.includes('sable') && P.MALE_IDS.concat(P.FEMALE_IDS).join() === P.FIGHTER_IDS.join(), '15 male + 16 female fighters (Sable is a girl)');
+ok(P.FIGHTER_IDS.length === 100 && new Set(P.FIGHTER_IDS).size === 100 && P.MALE_IDS.length === 50 && P.FEMALE_IDS.length === 50 && P.MALE_IDS.includes('nix') && P.FEMALE_IDS.includes('sable') && P.MALE_IDS.concat(P.FEMALE_IDS).sort().join() === P.FIGHTER_IDS.slice().sort().join(), '100 fighters: 50 boys + 50 girls (Nix is a boy, Sable a girl)');
+ok(P.FIGHTER_IDS.slice(0, 31).join() === 'volt,kai,rio,shade,blaze,vesper,pip,ace,rook,sylas,theo,valen,dash,seraph,jasper,scarlet,nix,amethyst,rena,sunny,noctis,rivet,zahra,juniper,kiko,crimson,nova,ivy,celestine,aria,sable', 'the first 31 keep their order (old saves)');
 // Old records (his original profile) keep every fighter.
 const old = { fights: 3, wins: 2 };
 ok(P.rosterOf(old).mode === 'all' && P.rosterOf(old).unlocked.length === P.FIGHTER_IDS.length && P.rosterOf(old).unlocked.includes('sable'), 'a record from before unlocks keeps every fighter, new ones included');

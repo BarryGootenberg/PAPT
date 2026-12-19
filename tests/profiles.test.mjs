@@ -114,7 +114,7 @@ ok(/Math at the 9th grade Level/.test(line) && /never call it being behind/.test
   ok(!g.body.state.arena || g.body.state.arena.roster === undefined || g.body.state.arena.roster.mode === 'all', 'his original profile is never sent the starter picker');
   g = await call('/state', { kid: sis.id });
   ok(g.body.state.arena && g.body.state.arena.roster.mode === 'starter' && g.body.state.arena.roster.unlocked.length === 0, 'a new child is sent the starter picker before any fight');
-  const M = ['volt', 'kai', 'rio', 'shade', 'blaze', 'vesper', 'pip', 'ace'], F = ['scarlet', 'nix', 'amethyst', 'rena', 'sunny', 'noctis', 'rivet', 'zahra'];
+  const M = ['volt', 'kai', 'rio', 'shade', 'blaze', 'vesper', 'pip', 'ace'], F = ['scarlet', 'celestine', 'amethyst', 'rena', 'sunny', 'noctis', 'rivet', 'zahra'];
   let a = await call('/arena', { method: 'POST', kid: sis.id, body: { roster: { starters: M.concat(F.slice(0, 7)) } } });
   ok(a.body.roster === false, 'a starter squad of 8 + 7 is refused by the relay');
   a = await call('/arena', { method: 'POST', kid: sis.id, body: { roster: { starters: M.concat(F), next: 'theo' } } });
@@ -144,10 +144,10 @@ ok(/Math at the 9th grade Level/.test(line) && /never call it being behind/.test
   let r = await call('/parent/roster', { kid: sis.id });
   ok(r.status === 401 || r.status === 403, 'the fighter controls need the parent password');
   r = await call('/parent/roster', { kid: sis.id, secret: 'dad' });
-  ok(r.status === 200 && r.body.mode === 'starter' && !r.body.needsStarters && r.body.locked.length === 14, 'the parent sees the child\'s locked fighters');
+  ok(r.status === 200 && r.body.mode === 'starter' && !r.body.needsStarters && r.body.locked.length === 83, 'the parent sees the child\'s locked fighters');
   const pick = r.body.locked.find(f => f.id !== 'theo').id;
   r = await call('/parent/roster', { method: 'POST', kid: sis.id, secret: 'dad', body: { fighter: pick } });
-  ok(r.status === 200 && r.body.unlocked.includes(pick) && r.body.locked.length === 13, 'one fighter opens right away');
+  ok(r.status === 200 && r.body.unlocked.includes(pick) && r.body.locked.length === 82, 'one fighter opens right away');
   r = await call('/parent/roster', { method: 'POST', kid: sis.id, secret: 'dad', body: { fighter: 'nobody' } });
   ok(r.status === 400, 'an unknown fighter is refused');
   r = await call('/parent/roster', { method: 'POST', kid: sis.id, secret: 'dad', body: { fighter: 'all' } });

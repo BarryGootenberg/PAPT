@@ -1386,7 +1386,7 @@ async function routeVoiceReport(request, env) {
   return { ok: true };
 }
 
-// His original profile (id "main") keeps all 30 fighters; every later child starts on the unlock path.
+// His original profile (id "main") keeps every fighter; every later child starts on the unlock path.
 const isMainProfile = env => !env.PROFILE || env.PROFILE.id === 'main';
 // The arena record for the current child: a child other than the original profile always gets the unlock path,
 // even if they fought before unlocks existed (their record has no roster yet).

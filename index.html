@@ -3649,7 +3649,7 @@ async function loadFighters() {
     for (const f of r.locked || []) { const o = document.createElement('option'); o.value = f.id; o.textContent = f.name + (f.id === r.next ? ' ⏳' : ''); sel.append(o); }
     $('r-fStatus').textContent = r.mode === 'all' ? tx('Every fighter is open for this child.')
       : r.needsStarters ? tx('Not started yet: they pick 8 guys and 8 girls the first time they open Boss Fight.')
-      : tx('{n} of 30 open. One more unlocks each day after 20 minutes of real work.', { n: (r.unlocked || []).length });
+      : tx('{n} of {total} open. One more unlocks each day after 20 minutes of real work.', { n: (r.unlocked || []).length, total: (r.unlocked || []).length + (r.locked || []).length });
     $('r-fRow').hidden = r.mode === 'all' || r.needsStarters;
     $('r-fOne').disabled = !(r.locked || []).length;
     $('r-fighters').hidden = false;

@@ -2,7 +2,13 @@
 // Everything here is plain data and pure functions, so the same fight gives the same badges on the phone and on the relay.
 
 export const FIGHTER_IDS = ['volt', 'kai', 'rio', 'shade', 'blaze', 'vesper', 'pip', 'ace', 'rook', 'sylas', 'theo', 'valen', 'dash', 'seraph', 'jasper',
-  'scarlet', 'nix', 'amethyst', 'rena', 'sunny', 'noctis', 'rivet', 'zahra', 'juniper', 'kiko', 'crimson', 'nova', 'ivy', 'celestine', 'aria', 'sable'];
+  'scarlet', 'nix', 'amethyst', 'rena', 'sunny', 'noctis', 'rivet', 'zahra', 'juniper', 'kiko', 'crimson', 'nova', 'ivy', 'celestine', 'aria', 'sable',
+  // Dec 19 2026: the Tutr-100 roster (turnaround art for every fighter). Appended, so old saves keep their order.
+  'lumi', 'nadia', 'ember', 'tala', 'mira', 'anya', 'zuri', 'mei', 'petra', 'yara', 'odette', 'indra', 'freya', 'leila',
+  'cleo', 'sora', 'vera', 'ines', 'nia', 'asha', 'opal', 'kira', 'esme', 'hana', 'gaia', 'tess', 'alma', 'dara',
+  'ayla', 'rhea', 'uma', 'selene', 'imani', 'maeve', 'loa', 'orion', 'bram', 'malik', 'kenji', 'enzo', 'cyrus', 'otis',
+  'atlas', 'ezra', 'tariq', 'jules', 'hugo', 'ravi', 'omar', 'arlo', 'felix', 'levi', 'dante', 'cato', 'samir', 'tobin',
+  'remy', 'idris', 'elio', 'nico', 'bo', 'luca', 'oak', 'andre', 'axel', 'diego', 'finn', 'jin', 'koa'];
 
 // One final boss per class. Classes without their own boss (and the mix and weak-spot fights) face the Overlord.
 export const FINAL_IDS = ['math', 'science', 'ela', 'civics', 'spanish', 'hebrew', 'pe', 'law', 'cs', 'art', 'money', 'overlord'];
@@ -103,10 +109,12 @@ export const framesFor = level => FRAMES.filter(f => level >= f.level).map(f => 
 
 // Fighter unlocks. A new profile starts with 8 male + 8 female fighters the student picks on first launch. After that,
 // one more fighter (the one the student chose as "next") unlocks on any day with DAILY_WORK_MIN minutes of real work
-// (tutor sessions + Boss Fight time), at most one a day, so the whole roster takes about two weeks.
+// (tutor sessions + Boss Fight time), at most one a day (with 100 fighters, opening them all takes about three months).
 // roster.mode: 'all' = every fighter open (his original profile keeps every fighter), 'starter' = the unlock path.
-export const MALE_IDS = FIGHTER_IDS.slice(0, 15);
-export const FEMALE_IDS = FIGHTER_IDS.slice(15);   // the first 15 are the boys; every fighter after them is a girl (Sable joined Dec 17 2026)
+// 50 boys and 50 girls. Nix is a boy in the Tutr-100 roster (until Dec 19 2026 the app counted Nix as a girl).
+const NEW_BOYS = ['orion', 'bram', 'malik', 'kenji', 'enzo', 'cyrus', 'otis', 'atlas', 'ezra', 'tariq', 'jules', 'hugo', 'ravi', 'omar', 'arlo', 'felix', 'levi', 'dante', 'cato', 'samir', 'tobin', 'remy', 'idris', 'elio', 'nico', 'bo', 'luca', 'oak', 'andre', 'axel', 'diego', 'finn', 'jin', 'koa'];
+export const MALE_IDS = FIGHTER_IDS.slice(0, 15).concat(['nix'], NEW_BOYS);
+export const FEMALE_IDS = FIGHTER_IDS.filter(id => !MALE_IDS.includes(id));
 export const STARTER_EACH = 8;
 export const DAILY_WORK_MIN = 20;
 export function blankRoster(grandfathered) {

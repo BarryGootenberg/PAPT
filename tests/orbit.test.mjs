@@ -28,7 +28,9 @@ ok(['character-animator.js', 'orbit-drop.js', 'assets/characters/manifest.json']
 const man = JSON.parse(read('assets/characters/manifest.json')).characters;
 const fighters = [...h.matchAll(/\['(\w+)', '[^']+', '(?:easy|medium|hard)', tx\(/g)].map(m => 'c-' + m[1]);
 const bosses = [...h.matchAll(/^\s*(\w+): \{ name: tx\('[^']+'\), tag: tx\(/gm)].map(m => 'b-' + m[1]);
-ok(fighters.length === 31 && bosses.length === 12, 'found 31 fighters (Sable joined Dec 17 2026) and 12 final bosses in Boss Fight');
+ok(fighters.length === 100 && bosses.length === 12, 'found 100 fighters (Tutr-100 roster, Dec 19 2026) and 12 final bosses in Boss Fight');
+ok(fighters.every(id => { const r = man.find(c => c.id === id); return r && r.fullBody && r.turn === 8 && [0, 1, 2, 3, 4, 5, 6, 7].every(k => existsSync(new URL('../assets/characters/turn/' + id + '/' + k + '.webp', import.meta.url))); }), 'every fighter is full body with 8 turnaround views');
+ok(fighters.every(id => existsSync(new URL('../art/' + id + '.webp', import.meta.url)) && existsSync(new URL('../art/t-' + id.slice(2) + '.webp', import.meta.url))), 'every fighter has a card and a small card');
 ok(fighters.concat(bosses).every(id => man.some(c => c.id === id)), 'every fighter and final boss has a pilot cutout');
 ok(man.every(c => existsSync(new URL('../' + c.src, import.meta.url)) && c.src.startsWith('assets/characters/')), 'every cutout file exists in assets/characters');
 ok(man.every(c => Math.max(c.w, c.h) <= 512 && Array.isArray(c.face) && c.face.every(v => v >= 0 && v <= 1) && typeof c.fullBody === 'boolean'), 'cutouts are at most 512 px with a face point and a full-body flag');

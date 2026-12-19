@@ -283,17 +283,18 @@
    "level": "medium",
    "style": "Gunslinger. Rapid twin-pistol fire and impossible trick shots.",
    "src": "assets/characters/c-ace.webp",
-   "w": 319,
+   "w": 222,
    "h": 512,
    "anchor": "bottom",
    "cut": [],
    "fullBody": true,
    "face": [
-    0.506,
-    0.096
+    0.493,
+    0.062
    ],
-   "faceGuess": false,
-   "supplied": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-amethyst",
@@ -303,17 +304,18 @@
    "level": "hard",
    "style": "Arcane mage. Orb bolts and barrier spells from her staff.",
    "src": "assets/characters/c-amethyst.webp",
-   "w": 332,
+   "w": 261,
    "h": 512,
    "anchor": "bottom",
    "cut": [],
    "fullBody": true,
    "face": [
-    0.478,
-    0.117
+    0.482,
+    0.06
    ],
-   "faceGuess": false,
-   "supplied": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-aria",
@@ -323,17 +325,18 @@
    "level": "medium",
    "style": "Bard-artist. Paint-splash spells and battle songs that power up allies.",
    "src": "assets/characters/c-aria.webp",
-   "w": 323,
+   "w": 227,
    "h": 512,
    "anchor": "bottom",
    "cut": [],
    "fullBody": true,
    "face": [
-    0.551,
-    0.136
+    0.553,
+    0.06
    ],
-   "faceGuess": false,
-   "supplied": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-blaze",
@@ -343,20 +346,18 @@
    "level": "medium",
    "style": "Steam-powered fighter. Piston punches and crushing grapples.",
    "src": "assets/characters/c-blaze.webp",
-   "w": 344,
+   "w": 226,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.456,
-    0.26
+    0.503,
+    0.066
    ],
-   "faceGuess": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-celestine",
@@ -366,20 +367,18 @@
    "level": "hard",
    "style": "Shield-wall knight. Unbreakable defense and righteous counterstrikes.",
    "src": "assets/characters/c-celestine.webp",
-   "w": 352,
+   "w": 231,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.481,
-    0.264
+    0.496,
+    0.06
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-crimson",
@@ -389,20 +388,18 @@
    "level": "hard",
    "style": "Fleet commander. Rapier mastery and naval battle tactics.",
    "src": "assets/characters/c-crimson.webp",
-   "w": 348,
+   "w": 325,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.463,
-    0.303
+    0.509,
+    0.06
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-dash",
@@ -412,18 +409,18 @@
    "level": "easy",
    "style": "Speedster. Blitz strikes too fast to block.",
    "src": "assets/characters/c-dash.webp",
-   "w": 344,
+   "w": 193,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.431,
-    0.313
+    0.513,
+    0.062
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-ivy",
@@ -433,21 +430,18 @@
    "level": "medium",
    "style": "Battle chemist. Explosive potions and alchemy smoke bombs.",
    "src": "assets/characters/c-ivy.webp",
-   "w": 344,
+   "w": 236,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "top",
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.498,
-    0.399
+    0.497,
+    0.06
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-jasper",
@@ -457,21 +451,18 @@
    "level": "medium",
    "style": "Showman trickster. Skull-cane strikes and sleight-of-hand misdirection.",
    "src": "assets/characters/c-jasper.webp",
-   "w": 344,
+   "w": 210,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "top",
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.517,
-    0.26
+    0.523,
+    0.06
    ],
-   "faceGuess": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-juniper",
@@ -481,20 +472,18 @@
    "level": "easy",
    "style": "Treasure hunter. Map-smart tactics, wind gusts and booby traps.",
    "src": "assets/characters/c-juniper.webp",
-   "w": 348,
+   "w": 200,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.523,
-    0.289
+    0.539,
+    0.06
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-kai",
@@ -504,20 +493,18 @@
    "level": "medium",
    "style": "Dual-dagger duelist. Fast slashing flurries and counter-parries.",
    "src": "assets/characters/c-kai.webp",
-   "w": 346,
+   "w": 265,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.506,
-    0.26
+    0.507,
+    0.06
    ],
-   "faceGuess": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-kiko",
@@ -527,19 +514,18 @@
    "level": "easy",
    "style": "Island scrapper. Fast kicks and endless energy.",
    "src": "assets/characters/c-kiko.webp",
-   "w": 350,
+   "w": 196,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.524,
-    0.222
+    0.496,
+    0.064
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-nix",
@@ -549,20 +535,18 @@
    "level": "easy",
    "style": "Field tinkerer. Gadgets, traps, and fixes anything mid-fight.",
    "src": "assets/characters/c-nix.webp",
-   "w": 344,
+   "w": 210,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.474,
-    0.344
+    0.496,
+    0.06
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-noctis",
@@ -572,21 +556,18 @@
    "level": "hard",
    "style": "Shadow noble. A cold strategist who controls the fight from afar.",
    "src": "assets/characters/c-noctis.webp",
-   "w": 344,
+   "w": 336,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "top",
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.508,
-    0.26
+    0.498,
+    0.06
    ],
-   "faceGuess": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-nova",
@@ -596,18 +577,18 @@
    "level": "easy",
    "style": "Pop-star acrobat. Star-burst blasts and dazzling aerial combos.",
    "src": "assets/characters/c-nova.webp",
-   "w": 353,
+   "w": 280,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "right"
-   ],
+   "cut": [],
    "fullBody": true,
    "face": [
-    0.528,
-    0.201
+    0.495,
+    0.086
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-pip",
@@ -617,21 +598,18 @@
    "level": "easy",
    "style": "Ruin runner. Agile, full of traps, spots openings no one else sees.",
    "src": "assets/characters/c-pip.webp",
-   "w": 344,
+   "w": 207,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "top",
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.546,
-    0.26
+    0.455,
+    0.066
    ],
-   "faceGuess": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-rena",
@@ -641,20 +619,18 @@
    "level": "medium",
    "style": "Thunder brawler. Lightning gauntlet punches that shake the ground.",
    "src": "assets/characters/c-rena.webp",
-   "w": 344,
+   "w": 219,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.46,
-    0.371
+    0.556,
+    0.062
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-rio",
@@ -664,20 +640,18 @@
    "level": "medium",
    "style": "Navigator tactician. Reads the battlefield and always finds the weak point.",
    "src": "assets/characters/c-rio.webp",
-   "w": 347,
+   "w": 260,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.491,
-    0.26
+    0.5,
+    0.06
    ],
-   "faceGuess": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-rivet",
@@ -687,20 +661,18 @@
    "level": "easy",
    "style": "Mech-fist kid. Rocket-powered punches with huge knockback.",
    "src": "assets/characters/c-rivet.webp",
-   "w": 348,
+   "w": 240,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.568,
-    0.284
+    0.565,
+    0.064
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-rook",
@@ -710,20 +682,18 @@
    "level": "easy",
    "style": "Pirate street fighter. Relentless fists and a never-quit grin.",
    "src": "assets/characters/c-rook.webp",
-   "w": 346,
+   "w": 222,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.507,
-    0.24
+    0.477,
+    0.06
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-scarlet",
@@ -733,20 +703,18 @@
    "level": "hard",
    "style": "Greatsword vanguard. Heavy cleaving blows that break through guards.",
    "src": "assets/characters/c-scarlet.webp",
-   "w": 348,
+   "w": 310,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.507,
-    0.281
+    0.513,
+    0.068
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-seraph",
@@ -756,20 +724,18 @@
    "level": "hard",
    "style": "Holy knight commander. Radiant sword strikes and an iron defense.",
    "src": "assets/characters/c-seraph.webp",
-   "w": 352,
+   "w": 282,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.432,
-    0.26
+    0.483,
+    0.064
    ],
-   "faceGuess": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-shade",
@@ -779,20 +745,18 @@
    "level": "hard",
    "style": "Dark-storm bruiser. Spiked gauntlets crackle with purple lightning.",
    "src": "assets/characters/c-shade.webp",
-   "w": 344,
+   "w": 231,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.445,
-    0.26
+    0.489,
+    0.06
    ],
-   "faceGuess": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-sunny",
@@ -802,20 +766,18 @@
    "level": "easy",
    "style": "Swashbuckling deckhand. Acrobatic kicks and rope-swing ambushes.",
    "src": "assets/characters/c-sunny.webp",
-   "w": 344,
+   "w": 180,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.522,
-    0.309
+    0.496,
+    0.064
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-sylas",
@@ -825,20 +787,18 @@
    "level": "medium",
    "style": "Crystal paladin. An emerald staff that heals and throws up light shields.",
    "src": "assets/characters/c-sylas.webp",
-   "w": 344,
+   "w": 203,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.467,
-    0.26
+    0.529,
+    0.064
    ],
-   "faceGuess": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-theo",
@@ -848,21 +808,18 @@
    "level": "easy",
    "style": "Gadget genius. Plasma-core blasts and deployable force fields.",
    "src": "assets/characters/c-theo.webp",
-   "w": 344,
+   "w": 234,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "top",
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.558,
-    0.352
+    0.501,
+    0.06
    ],
-   "faceGuess": false
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-valen",
@@ -872,21 +829,18 @@
    "level": "hard",
    "style": "Thorn duelist. Rose-vine whips and disarming charm.",
    "src": "assets/characters/c-valen.webp",
-   "w": 344,
+   "w": 231,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "top",
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.48,
-    0.26
+    0.509,
+    0.062
    ],
-   "faceGuess": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-vesper",
@@ -896,20 +850,18 @@
    "level": "hard",
    "style": "Shadow-mist sorcerer. Curses, illusions and swirling violet smoke.",
    "src": "assets/characters/c-vesper.webp",
-   "w": 347,
+   "w": 273,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.532,
-    0.26
+    0.499,
+    0.062
    ],
-   "faceGuess": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-volt",
@@ -919,21 +871,18 @@
    "level": "hard",
    "style": "Lightning brawler. Chain-shock combos with voltage-charged fists.",
    "src": "assets/characters/c-volt.webp",
-   "w": 344,
+   "w": 212,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "top",
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.482,
-    0.26
+    0.489,
+    0.062
    ],
-   "faceGuess": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-zahra",
@@ -943,20 +892,18 @@
    "level": "medium",
    "style": "Desert oracle. Sand storms and foresight that sees attacks coming.",
    "src": "assets/characters/c-zahra.webp",
-   "w": 346,
+   "w": 258,
    "h": 512,
    "anchor": "bottom",
-   "cut": [
-    "bottom",
-    "left",
-    "right"
-   ],
-   "fullBody": false,
+   "cut": [],
+   "fullBody": true,
    "face": [
-    0.51,
-    0.26
+    0.481,
+    0.06
    ],
-   "faceGuess": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   },
   {
    "id": "c-sable",
@@ -966,17 +913,1467 @@
    "level": "medium",
    "style": "Sky-scout guardian. Blocks with her astrolabe shield, then counters with copper-cuff strikes.",
    "src": "assets/characters/c-sable.webp",
-   "w": 339,
+   "w": 259,
    "h": 512,
    "anchor": "bottom",
    "cut": [],
    "fullBody": true,
    "face": [
-    0.457,
-    0.15
+    0.5,
+    0.06
    ],
-   "faceGuess": false,
-   "supplied": true
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-alma",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Alma Quartz",
+   "level": "medium",
+   "style": "Crystal miner. Leads with spinning quartz-shield blocks by lamplight.",
+   "src": "assets/characters/c-alma.webp",
+   "w": 238,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.515,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-andre",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Andre Flash",
+   "level": "hard",
+   "style": "Flash sprinter. Sweeping feints and camera-flash gauntlet blinds.",
+   "src": "assets/characters/c-andre.webp",
+   "w": 239,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.497,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-anya",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Anya Reef",
+   "level": "medium",
+   "style": "Reef diver. Spinning manta-fin blocks and bubble-bracer blasts.",
+   "src": "assets/characters/c-anya.webp",
+   "w": 317,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.497,
+    0.066
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-arlo",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Arlo Ferry",
+   "level": "easy",
+   "style": "Storm sailor. Sweeping feints with a boat hook and storm cape.",
+   "src": "assets/characters/c-arlo.webp",
+   "w": 312,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.564,
+    0.068
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-asha",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Asha Willow",
+   "level": "easy",
+   "style": "Willow archer. Spinning blocks under a leafy cloak, then a willow-bow shot.",
+   "src": "assets/characters/c-asha.webp",
+   "w": 276,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.525,
+    0.062
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-atlas",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Atlas Ford",
+   "level": "hard",
+   "style": "Globe bearer. Sweeping feints with a stone globe and pillar bracers.",
+   "src": "assets/characters/c-atlas.webp",
+   "w": 246,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.5,
+    0.064
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-axel",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Axel Brook",
+   "level": "easy",
+   "style": "Waterwheel runner. Quick sidesteps and splash bursts from his wheel pack.",
+   "src": "assets/characters/c-axel.webp",
+   "w": 255,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.515,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-ayla",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Ayla Torch",
+   "level": "easy",
+   "style": "Torch runner. Sweeping feints with a blazing relay baton.",
+   "src": "assets/characters/c-ayla.webp",
+   "w": 273,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.493,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-bo",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Bo Archer",
+   "level": "hard",
+   "style": "Foam archer. Parries with his arm guard and circles back to fire.",
+   "src": "assets/characters/c-bo.webp",
+   "w": 197,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.518,
+    0.066
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-bram",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Bram Copper",
+   "level": "hard",
+   "style": "Clockwork tinker. Sidesteps, then bursts in with clockwork bear paws.",
+   "src": "assets/characters/c-bram.webp",
+   "w": 276,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.501,
+    0.064
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-cato",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Cato Spring",
+   "level": "medium",
+   "style": "Stilt jumper. Parries, then bounces back on coil stilts.",
+   "src": "assets/characters/c-cato.webp",
+   "w": 209,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.459,
+    0.068
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-cleo",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Cleo Moss",
+   "level": "medium",
+   "style": "Garden ranger. Sweeping feints behind a mossy tortoise shield.",
+   "src": "assets/characters/c-cleo.webp",
+   "w": 296,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.516,
+    0.078
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-cyrus",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Cyrus Reed",
+   "level": "easy",
+   "style": "Reed flutist. Spinning bamboo-guard blocks and calming flute notes.",
+   "src": "assets/characters/c-cyrus.webp",
+   "w": 199,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.536,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-dante",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Dante Wolf",
+   "level": "easy",
+   "style": "Wolf shieldbearer. Springs from a low guard behind his wolf-crest shield.",
+   "src": "assets/characters/c-dante.webp",
+   "w": 261,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.489,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-dara",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Dara Lynx",
+   "level": "hard",
+   "style": "Lynx sprinter. Intercepts on spring boots and pounces back.",
+   "src": "assets/characters/c-dara.webp",
+   "w": 187,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.49,
+    0.08
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-diego",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Diego Rush",
+   "level": "medium",
+   "style": "Roller blader. Braces, spins and redirects at full speed.",
+   "src": "assets/characters/c-diego.webp",
+   "w": 203,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.461,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-elio",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Elio Bright",
+   "level": "easy",
+   "style": "Lighthouse keeper. Braces and redirects with a bright storm lantern.",
+   "src": "assets/characters/c-elio.webp",
+   "w": 230,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.5,
+    0.068
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-ember",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Ember Lark",
+   "level": "medium",
+   "style": "Fire-hoop acrobat. Braces, then redirects blows through her glass fire hoops.",
+   "src": "assets/characters/c-ember.webp",
+   "w": 255,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.494,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-enzo",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Enzo Flintlock",
+   "level": "hard",
+   "style": "Racing ace. Parries, circles back and revs his spark wheel.",
+   "src": "assets/characters/c-enzo.webp",
+   "w": 196,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.491,
+    0.066
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-esme",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Esme Flint",
+   "level": "easy",
+   "style": "Spark scrapper. Quick sidesteps and flint-knuckle bursts.",
+   "src": "assets/characters/c-esme.webp",
+   "w": 240,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.53,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-ezra",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Ezra Gale",
+   "level": "easy",
+   "style": "Wind glider. Quick sidesteps and gliding-cape bursts.",
+   "src": "assets/characters/c-ezra.webp",
+   "w": 335,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.499,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-felix",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Felix Snow",
+   "level": "medium",
+   "style": "Snow leopard. Quick sidesteps and frost-claw bursts.",
+   "src": "assets/characters/c-felix.webp",
+   "w": 253,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.494,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-finn",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Finn Storm",
+   "level": "hard",
+   "style": "Thunder drummer. Springs from a low guard with thunder-mallet beats.",
+   "src": "assets/characters/c-finn.webp",
+   "w": 267,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.493,
+    0.066
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-freya",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Freya Skye",
+   "level": "hard",
+   "style": "Sky skier. Leads with spinning cloud-ski blocks and swift swoops.",
+   "src": "assets/characters/c-freya.webp",
+   "w": 243,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.504,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-gaia",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Gaia Bell",
+   "level": "hard",
+   "style": "Festival bellringer. Springs from a low guard with a ringing bell flail.",
+   "src": "assets/characters/c-gaia.webp",
+   "w": 234,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.471,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-hana",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Hana Drift",
+   "level": "medium",
+   "style": "Snowboard guardian. Braces behind her board and redirects the hit.",
+   "src": "assets/characters/c-hana.webp",
+   "w": 246,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.48,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-hugo",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Hugo Peak",
+   "level": "easy",
+   "style": "Mountain rescuer. Parries with an ice shield and circles back.",
+   "src": "assets/characters/c-hugo.webp",
+   "w": 265,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.506,
+    0.064
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-idris",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Idris Wave",
+   "level": "hard",
+   "style": "Surf striker. Darts aside, then bursts in behind his surfboard guard.",
+   "src": "assets/characters/c-idris.webp",
+   "w": 244,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.513,
+    0.074
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-imani",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Imani Gold",
+   "level": "medium",
+   "style": "Golden roper. Parries and circles back with a gold-thread lasso.",
+   "src": "assets/characters/c-imani.webp",
+   "w": 268,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.502,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-indra",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Indra Bloom",
+   "level": "medium",
+   "style": "Lotus guardian. Parries in petal armor and circles back with her pollen wand.",
+   "src": "assets/characters/c-indra.webp",
+   "w": 234,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.472,
+    0.062
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-ines",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Ines Forge",
+   "level": "medium",
+   "style": "Forge smith. Springs from a low guard with her bellows hammer.",
+   "src": "assets/characters/c-ines.webp",
+   "w": 224,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.502,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-jin",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Jin Coral",
+   "level": "easy",
+   "style": "Coral diver. Parries with shell guards and circles back with a coral trident.",
+   "src": "assets/characters/c-jin.webp",
+   "w": 212,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.48,
+    0.064
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-jules",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Jules Ash",
+   "level": "hard",
+   "style": "Sketch mage. Springs from a low guard with a charcoal sketch staff.",
+   "src": "assets/characters/c-jules.webp",
+   "w": 213,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.489,
+    0.066
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-kenji",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Kenji Lake",
+   "level": "medium",
+   "style": "Water dancer. Springs from a low guard with a flowing ribbon staff.",
+   "src": "assets/characters/c-kenji.webp",
+   "w": 211,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.523,
+    0.074
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-kira",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Kira Echo",
+   "level": "hard",
+   "style": "Sound tuner. Sweeping feints and sonic tuning-fork blasts.",
+   "src": "assets/characters/c-kira.webp",
+   "w": 243,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.5,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-koa",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Koa Summit",
+   "level": "medium",
+   "style": "Volcano guardian. Leads with spinning blocks from his volcanic shield.",
+   "src": "assets/characters/c-koa.webp",
+   "w": 238,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.499,
+    0.066
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-leila",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Leila Rune",
+   "level": "easy",
+   "style": "Rune weaver. Intercepts with floating rune tiles, then counters.",
+   "src": "assets/characters/c-leila.webp",
+   "w": 285,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.503,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-levi",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Levi Brass",
+   "level": "hard",
+   "style": "Brass bandleader. Braces, then redirects with trumpet-cannon blasts.",
+   "src": "assets/characters/c-levi.webp",
+   "w": 211,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.494,
+    0.064
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-loa",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Loa River",
+   "level": "easy",
+   "style": "River paddler. Intercepts with her paddle and counters on scaled boots.",
+   "src": "assets/characters/c-loa.webp",
+   "w": 225,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.51,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-luca",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Luca Night",
+   "level": "easy",
+   "style": "Night flyer. Spinning batwing blocks guided by a moon compass.",
+   "src": "assets/characters/c-luca.webp",
+   "w": 292,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.49,
+    0.068
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-lumi",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Lumi Frost",
+   "level": "hard",
+   "style": "Frost skater. Sweeping ice-skate feints behind a frosted visor.",
+   "src": "assets/characters/c-lumi.webp",
+   "w": 235,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.479,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-maeve",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Maeve Dune",
+   "level": "hard",
+   "style": "Dune sailor. Spinning sand-sail blocks and an hourglass gauntlet.",
+   "src": "assets/characters/c-maeve.webp",
+   "w": 300,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.56,
+    0.17
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-malik",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Malik North",
+   "level": "easy",
+   "style": "Polar explorer. Braces behind a compass shield and redirects.",
+   "src": "assets/characters/c-malik.webp",
+   "w": 242,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.488,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-mei",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Mei Lantern",
+   "level": "easy",
+   "style": "Lantern dancer. Sweeping feints with a glowing paper-lantern staff.",
+   "src": "assets/characters/c-mei.webp",
+   "w": 285,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.567,
+    0.078
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-mira",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Mira Sol",
+   "level": "easy",
+   "style": "Sun-mirror dancer. Parries with flashing mirror fans and circles back.",
+   "src": "assets/characters/c-mira.webp",
+   "w": 263,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.499,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-nadia",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Nadia Voss",
+   "level": "easy",
+   "style": "Raven glider. Quick sidesteps, then a burst on folding raven wings.",
+   "src": "assets/characters/c-nadia.webp",
+   "w": 309,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.498,
+    0.062
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-nia",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Nia Prism",
+   "level": "hard",
+   "style": "Hologram duelist. Parries with triangle light shields and circles back.",
+   "src": "assets/characters/c-nia.webp",
+   "w": 292,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.501,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-nico",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Nico Moss",
+   "level": "medium",
+   "style": "Beetle ranger. Springs from a low guard with vine gauntlets.",
+   "src": "assets/characters/c-nico.webp",
+   "w": 218,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.497,
+    0.064
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-oak",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Oak Evergreen",
+   "level": "medium",
+   "style": "Oak warden. Intercepts in bark plates and counters with an acorn mace.",
+   "src": "assets/characters/c-oak.webp",
+   "w": 226,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.488,
+    0.064
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-odette",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Odette Glass",
+   "level": "easy",
+   "style": "Prism princess. Springs from a low guard behind her stained-glass buckler.",
+   "src": "assets/characters/c-odette.webp",
+   "w": 271,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.506,
+    0.07
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-omar",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Omar Slate",
+   "level": "hard",
+   "style": "Slate scholar. Intercepts in tablet armor and counters with a chalk baton.",
+   "src": "assets/characters/c-omar.webp",
+   "w": 211,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.498,
+    0.062
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-opal",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Opal Crest",
+   "level": "medium",
+   "style": "Pearl knight. Intercepts in shell armor and counters with her spiral horn.",
+   "src": "assets/characters/c-opal.webp",
+   "w": 247,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.495,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-orion",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Orion Hale",
+   "level": "medium",
+   "style": "Star navigator. Sweeping feints with a constellation spear.",
+   "src": "assets/characters/c-orion.webp",
+   "w": 261,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.526,
+    0.086
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-otis",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Otis Pike",
+   "level": "medium",
+   "style": "Anchor brawler. Intercepts and counters with heavy anchor fists.",
+   "src": "assets/characters/c-otis.webp",
+   "w": 246,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.492,
+    0.062
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-petra",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Petra Vale",
+   "level": "medium",
+   "style": "Magnet brawler. Sidesteps, then bursts in with horseshoe-magnet guards.",
+   "src": "assets/characters/c-petra.webp",
+   "w": 287,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.486,
+    0.07
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-ravi",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Ravi Kite",
+   "level": "medium",
+   "style": "Kite fighter. Spinning blocks with diamond kite blades.",
+   "src": "assets/characters/c-ravi.webp",
+   "w": 238,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.503,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-remy",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Remy Clay",
+   "level": "medium",
+   "style": "Clay puppeteer. Sweeping feints with clay guardian puppets.",
+   "src": "assets/characters/c-remy.webp",
+   "w": 228,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.498,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-rhea",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Rhea Dawn",
+   "level": "medium",
+   "style": "Dawn herald. Darts aside, then bursts in with a radiant sun disk.",
+   "src": "assets/characters/c-rhea.webp",
+   "w": 290,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.502,
+    0.114
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-samir",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Samir Sky",
+   "level": "hard",
+   "style": "Balloon flyer. Spinning blocks and pressure-glove gusts.",
+   "src": "assets/characters/c-samir.webp",
+   "w": 277,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.49,
+    0.084
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-selene",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Selene Arc",
+   "level": "easy",
+   "style": "Moon guardian. Springs from a low guard with her crescent polearm.",
+   "src": "assets/characters/c-selene.webp",
+   "w": 257,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.536,
+    0.102
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-sora",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Sora Gale",
+   "level": "hard",
+   "style": "Turbine striker. Darts aside, then bursts in on turbine-boosted elbows.",
+   "src": "assets/characters/c-sora.webp",
+   "w": 268,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.527,
+    0.064
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-tala",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Tala Ridge",
+   "level": "hard",
+   "style": "Mountain climber. Springs up from a low guard with ram-horn shoulder charges.",
+   "src": "assets/characters/c-tala.webp",
+   "w": 243,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.503,
+    0.062
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-tariq",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Tariq Sun",
+   "level": "medium",
+   "style": "Solar knight. Braces behind solar wings and redirects the light.",
+   "src": "assets/characters/c-tariq.webp",
+   "w": 354,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.5,
+    0.062
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-tess",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Tess Orbit",
+   "level": "easy",
+   "style": "Satellite scout. Parries, circles back and calls in signal pings.",
+   "src": "assets/characters/c-tess.webp",
+   "w": 207,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.504,
+    0.076
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-tobin",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Tobin Rock",
+   "level": "easy",
+   "style": "Quarry crusher. Intercepts and counters with a granite roller.",
+   "src": "assets/characters/c-tobin.webp",
+   "w": 258,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.496,
+    0.066
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-uma",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Uma Fern",
+   "level": "hard",
+   "style": "Fern weaver. Braces in basket armor and redirects with a fern whip.",
+   "src": "assets/characters/c-uma.webp",
+   "w": 244,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.485,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-vera",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Vera Tide",
+   "level": "easy",
+   "style": "Tide diver. Braces and redirects with her wave-crest baton.",
+   "src": "assets/characters/c-vera.webp",
+   "w": 240,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.503,
+    0.06
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-yara",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Yara Finch",
+   "level": "hard",
+   "style": "Falcon kite flyer. Redirects attacks with wind ribbons and a diving kite.",
+   "src": "assets/characters/c-yara.webp",
+   "w": 300,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.493,
+    0.084
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
+  },
+  {
+   "id": "c-zuri",
+   "kind": "fighter",
+   "subject": null,
+   "name": "Zuri Stone",
+   "level": "hard",
+   "style": "Basalt boxer. Intercepts with heavy stone mitts and counters hard.",
+   "src": "assets/characters/c-zuri.webp",
+   "w": 243,
+   "h": 512,
+   "anchor": "bottom",
+   "cut": [],
+   "fullBody": true,
+   "face": [
+    0.478,
+    0.066
+   ],
+   "faceGuess": true,
+   "supplied": true,
+   "turn": 8
   }
  ]
 }

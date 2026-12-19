@@ -15,7 +15,7 @@
     { id: 'candy', name: 'Candy Pop', sw: ['#1a0f24', '#ff5fb2', '#ffc857'] },
     { id: 'blush', name: 'Blush Light', sw: ['#fbeff0', '#e8857c', '#9b6bd1'], light: true },
   ];
-  const AVATARS = ['ace', 'amethyst', 'aria', 'blaze', 'celestine', 'crimson', 'dash', 'ivy', 'jasper', 'juniper', 'kai', 'kiko', 'nix', 'noctis', 'nova', 'pip', 'rena', 'rio', 'rivet', 'rook', 'sable', 'scarlet', 'seraph', 'shade', 'sunny', 'sylas', 'theo', 'valen', 'vesper', 'volt', 'zahra'];
+  const AVATARS = ['ace', 'alma', 'amethyst', 'andre', 'anya', 'aria', 'arlo', 'asha', 'atlas', 'axel', 'ayla', 'blaze', 'bo', 'bram', 'cato', 'celestine', 'cleo', 'crimson', 'cyrus', 'dante', 'dara', 'dash', 'diego', 'elio', 'ember', 'enzo', 'esme', 'ezra', 'felix', 'finn', 'freya', 'gaia', 'hana', 'hugo', 'idris', 'imani', 'indra', 'ines', 'ivy', 'jasper', 'jin', 'jules', 'juniper', 'kai', 'kenji', 'kiko', 'kira', 'koa', 'leila', 'levi', 'loa', 'luca', 'lumi', 'maeve', 'malik', 'mei', 'mira', 'nadia', 'nia', 'nico', 'nix', 'noctis', 'nova', 'oak', 'odette', 'omar', 'opal', 'orion', 'otis', 'petra', 'pip', 'ravi', 'remy', 'rena', 'rhea', 'rio', 'rivet', 'rook', 'sable', 'samir', 'scarlet', 'selene', 'seraph', 'shade', 'sora', 'sunny', 'sylas', 'tala', 'tariq', 'tess', 'theo', 'tobin', 'uma', 'valen', 'vera', 'vesper', 'volt', 'yara', 'zahra', 'zuri'];
   const get = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode: just this visit */ } };
   function current() { const id = get(KEY, 'neon'); return THEMES.find(t => t.id === id) ? id : 'neon'; }
