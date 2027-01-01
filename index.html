@@ -1179,6 +1179,7 @@ html[dir=rtl] #meSheet .me-act .chev{transform:scaleX(-1)}
 .study-menu[hidden]{display:none}
 @keyframes studyIn{from{opacity:0;transform:translateX(-6px) scale(.98)}to{opacity:1;transform:none}}
 .study-menu .tool{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;min-height:0!important;height:auto!important;padding:7px 10px!important;border-radius:12px!important;border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;text-align:start!important;text-decoration:none;color:var(--ink)}
+.study-menu .tool[hidden]{display:none!important}
 .study-menu .tool:hover,.study-menu .tool:focus-visible{background:color-mix(in srgb,#4aa8ff 16%,transparent)!important;border-color:color-mix(in srgb,#4aa8ff 45%,transparent)!important;outline:none}
 .study-menu .tool .ic3d{flex:none;width:44px!important;height:44px!important;display:grid;place-items:center}
 .study-menu .tool .ic3d img{width:42px!important;height:42px!important;filter:drop-shadow(0 5px 8px rgba(0,0,0,.45))}
@@ -1573,6 +1574,7 @@ html[data-theme="blush"] .study-menu{background:rgba(255,255,255,.96)}
     <section class="m-study" id="mStudy" aria-label="Study Tools" data-tx-attr="aria-label">
       <button class="start m-studyb" type="button" id="studyBtn" aria-haspopup="true" aria-expanded="false" aria-controls="studyMenu"><span class="ic ic3d" aria-hidden="true"><img src="art/ui2/books.webp" alt="" width="60" height="60"></span><span class="tx"><b data-i18n="arena.tab.study">Study Tools</b><span data-tx>Tests, encyclopedia, atlas and more</span></span><span class="chev" aria-hidden="true">›</span></button>
       <div class="study-menu" id="studyMenu" role="menu" aria-label="Study Tools" data-tx-attr="aria-label" hidden>
+        <a class="tool" role="menuitem" id="egpTool" hidden href="egp.html" title="Essays and Paper 2 for AICE General Paper" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui3/o-ela.webp" alt="" width="52" height="52"></span><span><b data-tx>EGP Coach</b><span data-tx>Essays and Paper 2 for AICE General Paper</span></span><span aria-hidden="true">›</span></a>
         <a class="tool" role="menuitem" href="tests.html" title="Add your tests and get a study plan" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/calendar.webp" alt="" width="52" height="52"></span><span><b data-tx>My Tests</b><span data-tx>Add your tests and get a study plan</span></span><span aria-hidden="true">›</span></a>
         <a class="tool" role="menuitem" href="encyclopedia.html" title="Checked articles plus new discoveries every day" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/books.webp" alt="" width="52" height="52"></span><span><b data-tx>Study Encyclopedia</b><span data-tx>Checked articles plus new discoveries every day</span></span><span aria-hidden="true">›</span></a>
         <a class="tool" role="menuitem" href="atlas.html" title="Explore history on the map: the story, real writing and objects from the time" data-tx-attr="title"><span class="ic ic3d"><img src="art/ui2/globe.webp" alt="" width="52" height="52"></span><span><b data-tx>World Atlas</b><span data-tx>Explore history on the map: the story, real writing and objects from the time</span></span><span aria-hidden="true">›</span></a>
@@ -3104,7 +3106,7 @@ function placeStudy() {
 }
 function openStudy() {
   studyMenu.hidden = false; studyBtn.setAttribute('aria-expanded', 'true'); document.body.classList.add('study-open');
-  placeStudy(); const f = studyMenu.querySelector('a'); if (f) f.focus({ preventScroll: true });
+  placeStudy(); const f = studyMenu.querySelector('a:not([hidden])'); if (f) f.focus({ preventScroll: true });
 }
 function closeStudy(refocus) {
   if (studyMenu.hidden) return;
@@ -3118,7 +3120,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { e.preventDefault(); closeStudy(true); return; }
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault();
-    const items = [...studyMenu.querySelectorAll('a')], i = items.indexOf(document.activeElement);
+    const items = [...studyMenu.querySelectorAll('a:not([hidden])')], i = items.indexOf(document.activeElement);
     items[e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length].focus();
   }
 });
@@ -3689,6 +3691,7 @@ function paintWho(p) {
   $('whoChip').hidden = !show;
   if (!p) return;
   $('parentTryKid').textContent = p.name;
+  $('egpTool').hidden = !(p.grade >= 9);   // EGP Coach is a high school class
   // Hebrew speaks to a boy or a girl differently (i18n.js reads this). A change while Hebrew is on reloads the page once.
   try {
     const g = p.gender === 'girl' ? 'girl' : '', was = localStorage.getItem('papt-ui-gender-v1') || '';

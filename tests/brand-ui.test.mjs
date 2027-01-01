@@ -149,7 +149,7 @@ ok(enc.includes('src="art/ui/books.webp"'), 'the Encyclopedia header shows the 3
   const h = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const chk = (c, n) => { if (!c) { console.error('FAIL ' + n); process.exitCode = 1; } };
   chk(h.includes('class="start m-studyb" type="button" id="studyBtn" aria-haspopup="true"'), 'Study Tools is a card like the modes');
-  chk((h.match(/<a class="tool" role="menuitem"/g) || []).length === 8, 'the Study Tools menu lists all 8 tools (AI Director added Dec 17 2026)');
+  chk((h.match(/<a class="tool" role="menuitem"/g) || []).length === 9, 'the Study Tools menu lists all 9 tools (EGP Coach, high school only, added Jan 1 2027)');
   chk(h.includes('document.body.append(studyMenu)') && h.includes("$('studyLink2').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); openStudy(); });"), 'the menu pops out at page level; the phone quick bar opens it too');
   console.log('study tools menu checks done');
 }

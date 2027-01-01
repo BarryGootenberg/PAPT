@@ -1646,6 +1646,8 @@
  "Spinning elbow": "Codazo giratorio",
  "Clinch knees": "Rodillazos en el clinch",
  "Double-leg takedown": "Derribo a dos piernas",
+ "EGP Coach": "Entrenador de EGP",
+ "Essays and Paper 2 for AICE General Paper": "Ensayos y Prueba 2 de AICE General Paper",
  "Hip throw": "Proyección de cadera",
  "Leg sweep": "Barrido de pierna",
  "Finisher: {move}": "Golpe final: {move}",

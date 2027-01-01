@@ -1650,6 +1650,8 @@
  "Spinning elbow": "מרפק מסתובב",
  "Clinch knees": "ברכיים בקלינץ'",
  "Double-leg takedown": "הפלה לשתי רגליים",
+ "EGP Coach": "מאמן EGP",
+ "Essays and Paper 2 for AICE General Paper": "חיבורים ומבחן 2 ב-AICE General Paper",
  "Hip throw": "הטלת אגן",
  "Leg sweep": "טאטוא רגל",
  "Finisher: {move}": "מכת הסיום: {move}",

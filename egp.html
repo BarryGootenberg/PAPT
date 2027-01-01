@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutr EGP Coach</title>
+<script src="theme.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n/es.js"></script>
+<script src="i18n/he.js"></script>
+<script src="i18n.js"></script>
+<script src="profile.js"></script>
+<link rel="stylesheet" href="theme.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07111f">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="art/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="art/icon-180.png">
+<style>
+/* EGP Coach: an English class, so this page stays in English and reads left to right in every app language. */
+*{box-sizing:border-box}html,body{margin:0}
+body{font:400 16px/1.5 var(--body,Inter,system-ui,sans-serif);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:70px 18px 48px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px}
+.top .ttl{display:flex;align-items:center;gap:14px}.top img{width:64px;height:64px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.top h1{margin:0;font:700 clamp(30px,4vw,44px)/1.05 var(--display);letter-spacing:-.03em}
+.top p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.count{display:flex;gap:10px}
+.count div{padding:8px 14px;border-radius:14px;border:1px solid var(--glass-line,var(--line));background:color-mix(in srgb,var(--panel2) 70%,transparent);text-align:center;min-width:108px}
+.count b{display:block;font:700 22px/1.1 var(--display)}.count small{color:var(--muted);font-size:12.5px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:8px 16px;cursor:pointer;border-radius:12px}
+.cta,.ghost{cursor:pointer;min-height:44px;padding:8px 18px}
+.cta{background:linear-gradient(135deg,#1f78e0,#6a48f0)!important;color:#fff!important;border:0;border-radius:12px}
+.cta:disabled,.ghost:disabled{opacity:.55;cursor:default}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.grid.wide{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:920px){.grid,.grid.wide{grid-template-columns:minmax(0,1fr)}.count{width:100%}.count div{flex:1}}
+.box{padding:18px;border-radius:20px;background:var(--glass,var(--panel)),var(--glass-bg,var(--panel));border:1px solid var(--glass-line,var(--line));box-shadow:var(--shadow);min-width:0}
+.box h2{margin:0 0 6px;font:700 21px/1.2 var(--display)}.box h3{margin:16px 0 6px;font:700 16px/1.25 var(--display)}
+.box h3:first-child{margin-top:0}
+.note{margin:0;color:var(--muted);font-size:14.5px}.err{margin:8px 0 0;color:var(--bad,#ff6b7d)}.err:empty{display:none}
+.f{display:flex;flex-direction:column;gap:5px;margin-top:12px;font-weight:600;font-size:14.5px}
+.f small{font-weight:400;color:var(--muted)}
+.f textarea,.f input,.f select{width:100%;padding:10px 12px;font-weight:400;font-size:16px;line-height:1.55}
+textarea{resize:vertical;min-height:64px}#eText{min-height:min(52vh,520px)}#gText{min-height:190px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;font-size:14.5px;color:var(--muted)}
+.meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.next{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+.next>div{flex:1 1 320px}
+.sk{display:grid;grid-template-columns:minmax(130px,190px) 1fr 62px;gap:10px;align-items:center;padding:6px 0;font-size:14.5px}
+.sk .bar{height:9px;border-radius:99px;background:color-mix(in srgb,var(--line) 60%,transparent);overflow:hidden}.sk .bar i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.sk small{color:var(--muted);text-align:end}
+ul.plain{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.row{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--panel2) 70%,transparent);border:1px solid var(--glass-line,var(--line));font-size:15px;overflow-wrap:anywhere}
+.row b{font-weight:700}.row q{font-style:italic}.row p{margin:4px 0 0}
+.row .ask{color:var(--ink);font-weight:600}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font:700 12.5px/1.7 var(--body);border:1px solid currentColor;margin-inline-end:6px}
+.tag.yes,.tag.covered{color:var(--good)}.tag.partly,.tag.vague{color:var(--accent2)}.tag.no,.tag.missed{color:var(--bad)}
+.big{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.big b{font:700 40px/1 var(--display)}
+.openrow{display:flex;width:100%;gap:12px;justify-content:space-between;text-align:start;cursor:pointer;color:var(--ink)}
+.openrow:hover{border-color:var(--accent)}.openrow span:last-child{white-space:nowrap;color:var(--muted)}
+.read{max-height:min(66vh,640px);overflow:auto;padding-inline-end:8px;font-size:16px;line-height:1.65}.read p{margin:0 0 12px}.read p small{color:var(--muted);font-weight:700}
+@media (min-width:921px){#p2Work>.box:first-child{position:sticky;top:70px}}
+.hand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}@media (max-width:1000px){.hand{grid-template-columns:minmax(0,1fr)}}
+.hand h3{margin:0 0 4px}.x{float:inline-end;border:0;background:none;color:var(--muted);cursor:pointer;min-width:32px;min-height:32px;font-size:18px}
+.pics{display:flex;flex-wrap:wrap;gap:8px}.pics img{width:64px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.busy{display:flex;align-items:center;gap:10px;color:var(--muted)}.busy::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--accent);border-right-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.busy::before{animation-duration:2.4s}}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+.legal{margin:10px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap" dir="ltr" lang="en">
+  <header class="top">
+    <div class="ttl"><img src="art/ui3/o-ela.webp" alt="" width="64" height="64"><div><h1>EGP Coach</h1><p>AICE English General Paper. You do the writing, and your coach shows you where the marks are.</p></div></div>
+    <div class="count" id="count"></div>
+  </header>
+  <p class="row" id="parentNote" hidden></p>
+  <p class="err" id="pageErr" role="alert"></p>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="EGP Coach"></nav>
+
+  <section id="t-today" role="tabpanel" hidden>
+    <div class="box next" id="nextBox"><p class="busy">Loading your coach…</p></div>
+    <div class="grid" style="margin-top:16px">
+      <div class="box"><h2>Your skills</h2><p class="note" id="skNote"></p><div id="skills"></div></div>
+      <div class="box"><h2>What your teacher wants</h2><div id="focus"></div>
+        <div class="acts"><button class="ghost" type="button" id="focusAdd">Add photos of marked work</button><input type="file" id="focusFile" accept="image/*" multiple hidden></div><p class="busy" id="focusBusy" hidden></p><p class="err" id="focusErr" role="alert"></p></div>
+    </div>
+  </section>
+
+  <section id="t-prompt" role="tabpanel" hidden><div class="grid">
+    <form class="box" id="pForm"><h2>Crack the Prompt</h2><p class="note">Do this before every essay. An essay that answers a different question can lose almost everything.</p>
+      <div class="promptPick"></div>
+      <label class="f">What is it telling you to do?<small>Look at the command words: discuss, evaluate, assess, to what extent.</small><textarea id="pCommand" rows="2" maxlength="400"></textarea></label>
+      <label class="f">Which words matter most, and what do they mean here?<textarea id="pTerms" rows="3" maxlength="800"></textarea></label>
+      <label class="f">What would someone who disagrees with you say?<textarea id="pOther" rows="2" maxlength="600"></textarea></label>
+      <label class="f">Your thesis<small>One sentence that answers the prompt and shows your reasons.</small><textarea id="pThesis" rows="3" maxlength="600"></textarea></label>
+      <div class="acts"><button class="cta" type="submit">Check my plan</button></div><p class="busy" hidden></p><p class="err" role="alert"></p></form>
+    <div class="box out" aria-live="polite"></div></div></section>
+
+  <section id="t-paragraph" role="tabpanel" hidden><div class="grid">
+    <form class="box" id="gForm"><h2>One strong paragraph</h2><p class="note">Make one point, prove it with a real example, explain why it proves it, and tie it back to the prompt. It's C-E-R with a link at the end.</p>
+      <div class="promptPick"></div>
+      <label class="f">Your thesis (optional)<input id="gThesis" maxlength="400"></label>
+      <label class="f">Your paragraph<textarea id="gText" maxlength="5000" spellcheck="false"></textarea></label>
+      <div class="meta"><span><b id="gWords">0</b> words</span><span class="photoSlot"></span></div>
+      <div class="acts"><button class="cta" type="submit">Coach my paragraph</button></div><p class="busy" hidden></p><p class="err" role="alert"></p></form>
+    <div class="box out" aria-live="polite"></div></div></section>
+
+  <section id="t-essay" role="tabpanel" hidden><div class="grid wide">
+    <form class="box" id="eForm"><h2>Full essay</h2><p class="note">In the exam you get 75 minutes and choose 1 of 10 prompts. Aim for 600 to 700 words.</p>
+      <div class="promptPick"></div>
+      <label class="f">Your essay<textarea id="eText" maxlength="9000" spellcheck="false"></textarea></label>
+      <div class="meta"><span><b id="eWords">0</b> of 600–700 words</span><span>Time left <b id="eClock">75:00</b></span><button class="ghost" type="button" id="eTimer">Start the clock</button><span class="photoSlot"></span></div>
+      <div class="acts"><button class="cta" type="submit">Mark my essay</button><button class="ghost" type="button" id="eNew">Start a new essay</button><span class="note">Your draft saves on this device.</span></div><p class="busy" hidden></p><p class="err" role="alert"></p></form>
+    <div class="box out" aria-live="polite"></div></div></section>
+
+  <section id="t-p2" role="tabpanel" hidden>
+    <div id="p2List" class="box"></div>
+    <div id="p2Work" class="grid" hidden><div class="box"><h2 id="p2Title"></h2><div class="read" id="p2Text" tabindex="0"></div></div>
+      <form class="box" id="p2Form"><div class="meta" style="margin:0"><span>Time left <b id="p2Clock">50:00</b></span><button class="ghost" type="button" id="p2Back">All sets</button></div><div id="p2Qs"></div><div class="acts"><button class="cta" type="submit">Mark my answers</button></div><p class="busy" hidden></p><p class="err" role="alert"></p></form></div>
+    <div id="p2Out" class="box" hidden></div></section>
+
+  <section id="t-bank" role="tabpanel" hidden>
+    <form class="box" id="xForm"><h2>Example Bank</h2><p class="note">This is your hand strategy: five fingers, five topic areas. Aim for three strong examples on each finger by exam day.</p>
+      <div class="grid"><div><label class="f">Finger<select id="xFinger"></select></label><label class="f">What happened?<small>Who or what, where and when.</small><textarea id="xText" rows="2" maxlength="500"></textarea></label></div>
+      <div><label class="f">What does it prove?<textarea id="xProves" rows="2" maxlength="300"></textarea></label><div class="acts"><button class="cta" type="submit">Check and save it</button></div><p class="busy" hidden></p><p class="err" role="alert"></p></div></div></form>
+    <div class="hand" id="hand" style="margin-top:16px"></div></section>
+
+  <section id="t-work" role="tabpanel" hidden><div class="grid"><div class="box"><h2>My work</h2><ul class="plain" id="workList"></ul></div><div class="box out" id="workOut" aria-live="polite"></div></div></section>
+  <p class="legal">Marks here are practice estimates, not official Cambridge results. © 2027 Tutr. All rights reserved.</p>
+</main>
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const words = t => (String(t || '').match(/[\p{L}\p{N}][\p{L}\p{N}'’.,%-]*/gu) || []).length;
+const TABS = [['today', 'Today'], ['prompt', 'Crack the Prompt'], ['paragraph', 'Paragraph'], ['essay', 'Essay'], ['p2', 'Paper 2'], ['bank', 'Example Bank'], ['work', 'My work']];
+const KIND = { prompt: 'Crack the Prompt', paragraph: 'Paragraph', essay: 'Essay', p2: 'Paper 2 set' };
+const S = { v: null, set: null, pics: { paragraph: [], essay: [] }, p2Start: 0 };
+
+// ---------------------------------------------------------------- relay
+function app() { try { const a = JSON.parse(localStorage.getItem('papt-app-v1') || '{}') || {}; return a.relay && a.code ? { url: String(a.relay).replace(/\/+$/, ''), code: a.code } : null; } catch (e) { return null; } }
+async function api(path, body) {
+  const a = app(); if (!a) throw new Error('Open Tutr and sign in on this device first, then come back.');
+  let res;
+  try { res = await fetch(a.url + path, { method: body ? 'POST' : 'GET', headers: Object.assign({ 'x-family-code': a.code }, body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined }); }
+  catch (e) { throw new Error('No connection right now. Your writing is still here. Try again in a moment.'); }
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new Error((data && (data.message || data.error)) || 'Something went wrong. Your writing is still here. Try again.');
+  return data;
+}
+
+// ---------------------------------------------------------------- drafts (this device, per student)
+const KEY = 'tutr-egp-v1:' + ((window.PAPT_PROFILE && PAPT_PROFILE.id) || 'me');
+let D = {}; try { D = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { D = {}; }
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { /* full or private: the page still works */ } };
+for (const id of ['pCommand', 'pTerms', 'pOther', 'pThesis', 'gThesis', 'gText', 'eText', 'xText', 'xProves']) {
+  $(id).value = D[id] || '';
+  $(id).addEventListener('input', () => { D[id] = $(id).value; keep(); counts(); });
+}
+function counts() { $('gWords').textContent = words($('gText').value); $('eWords').textContent = words($('eText').value); }
+
+// ---------------------------------------------------------------- tabs
+for (const [id, name] of TABS) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tab'; b.id = 'tab-' + id; b.textContent = name; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 't-' + id);
+  b.addEventListener('click', () => go(id)); $('tabs').append(b); $('t-' + id).setAttribute('aria-labelledby', 'tab-' + id);
+}
+function go(id) {
+  if (!TABS.some(t => t[0] === id)) id = 'today';
+  for (const [t] of TABS) { $('t-' + t).hidden = t !== id; $('tab-' + t).setAttribute('aria-selected', String(t === id)); }
+  try { history.replaceState(null, '', '#' + id); } catch (e) { /* fine */ }
+  if (id === 'work' && S.v) paintWork();
+  scrollTo(0, 0);
+}
+
+// ---------------------------------------------------------------- the prompt (shared by the three writing tabs)
+const AREAS = { 1: 'Society, history and government', 2: 'Science, technology and environment', 3: 'Arts, language and media' };
+function paintPicks() {
+  document.querySelectorAll('.promptPick').forEach((box, i) => {
+    box.innerHTML = '<label class="f">Prompt<select id="pick' + i + '"><option value="">Choose a practice prompt</option><option value="own">Type my teacher\'s prompt</option>' + [1, 2, 3].map(a => '<optgroup label="' + AREAS[a] + '">' + S.v.prompts.filter(p => p.area === a).map(p => '<option value="' + esc(p.id) + '">' + esc(p.q) + '</option>').join('') + '</optgroup>').join('') + '</select></label><label class="f own">The prompt, word for word<textarea rows="2" maxlength="400"></textarea></label><p class="row" style="margin-top:10px"></p>';
+    const sel = box.querySelector('select'), own = box.querySelector('.own'), ta = own.querySelector('textarea');
+    sel.addEventListener('change', () => { D.pick = sel.value; keep(); syncPicks(); });
+    ta.addEventListener('input', () => { D.own = ta.value; keep(); });
+    ta.addEventListener('change', syncPicks);
+  });
+  syncPicks();
+}
+function syncPicks() {
+  document.querySelectorAll('.promptPick').forEach(box => {
+    const sel = box.querySelector('select'), own = box.querySelector('.own'), p = box.querySelector('p');
+    sel.value = D.pick || ''; own.hidden = D.pick !== 'own'; own.querySelector('textarea').value = D.own || '';
+    const q = D.pick && D.pick !== 'own' ? thePrompt() : ''; p.hidden = !q; p.textContent = q;
+  });
+}
+function thePrompt() { if (D.pick === 'own') return (D.own || '').trim(); const p = S.v && S.v.prompts.find(x => x.id === D.pick); return p ? p.q : ''; }
+
+// ---------------------------------------------------------------- photos of handwritten work
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); const d = c.toDataURL('image/jpeg', 0.82); ok({ media_type: 'image/jpeg', data: d.split(',')[1], preview: d }); };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error('That photo could not be opened. Use a JPG or PNG.')); };
+    img.src = url;
+  });
+}
+function photoSlot(form, kind) {
+  const slot = form.querySelector('.photoSlot');
+  const paint = () => {
+    slot.innerHTML = '<span class="pics">' + S.pics[kind].map(p => '<img alt="Your page" src="' + p.preview + '">').join('') + '</span>';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost'; b.textContent = S.pics[kind].length ? 'Remove photos' : 'Wrote it on paper? Add photos';
+    const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.multiple = true; f.hidden = true;
+    b.addEventListener('click', () => { if (S.pics[kind].length) { S.pics[kind] = []; paint(); } else f.click(); });
+    f.addEventListener('change', async () => { const list = [...f.files]; try { for (const x of list.slice(0, 4)) S.pics[kind].push(await shrink(x)); err(form, list.length > 4 ? 'Only the first 4 photos were added.' : ''); } catch (e) { err(form, e.message); } paint(); });
+    slot.append(b, f);
+  };
+  paint(); return paint;
+}
+const sendPics = kind => S.pics[kind].map(p => ({ media_type: p.media_type, data: p.data }));
+const err = (form, m) => { form.querySelector('.err').textContent = m || ''; };
+async function run(form, label, fn) {
+  const b = form.querySelector('.busy'), btn = form.querySelector('[type=submit]');
+  if (btn.disabled) return; err(form, ''); b.textContent = label; b.hidden = false; btn.disabled = true;
+  try { await fn(); } catch (e) { err(form, e.message); } finally { b.hidden = true; btn.disabled = false; }
+}
+
+// ---------------------------------------------------------------- feedback
+const ANS = { yes: 'On the question', partly: 'Partly on the question', no: 'Off the question' };
+const skillName = k => (S.v && S.v.skills[k]) || k;
+const sec = (t, h) => (h ? '<h3>' + t + '</h3>' + h : '');
+const list = a => (a.length ? '<ul class="plain">' + a.map(x => '<li class="row">' + x + '</li>').join('') + '</ul>' : '');
+function genie(r) { const f = (r.fb.fixes || [])[0]; return 'index.html?ask=' + encodeURIComponent(('Can you coach me on my EGP ' + (r.kind === 'p2' ? 'Paper 2 practice' : r.kind === 'prompt' ? 'essay plan' : r.kind) + '? ' + (r.prompt ? 'Prompt: ' + r.prompt + ' ' : '') + (f ? 'I need to fix this: ' + f.problem : r.fb.habit ? 'I need to work on this: ' + r.fb.habit : '')).slice(0, 590)); }
+function feedback(r, full) {
+  const f = r.fb; let h = '';
+  if (r.kind === 'essay') {
+    h += '<h2>Your essay</h2><div class="big"><b>' + f.low + '–' + f.high + '</b><span>out of 30, practice estimate</span></div><p class="note">' + r.words + ' words' + (r.words < 600 ? ', which is under the 600 to 700 advised' : r.words > 750 ? ', which is over the 600 to 700 advised' : '') + '. Information level ' + f.levels.info + ', analysis level ' + f.levels.analysis + ', writing level ' + f.levels.writing + ' (each out of 5).</p>'
+      + '<p class="row" style="margin-top:10px"><span class="tag ' + f.on_question + '">' + ANS[f.on_question] + '</span>' + esc(f.on_question_why) + '</p>' + sec('Your thesis', '<p class="row">' + (f.thesis_found ? '<q>' + esc(f.thesis_found) + '</q>' : 'No clear thesis was found. A reader should be able to point to one sentence that answers the prompt.') + '</p>');
+  } else if (r.kind === 'paragraph') h += '<h2>Your paragraph</h2><p><span class="tag ' + f.on_question + '">' + ANS[f.on_question] + '</span></p>';
+  else if (r.kind === 'prompt') h += '<h2>Your plan</h2><p class="row"><span class="tag ' + f.thesis_answers + '">' + ({ yes: 'Your thesis answers it', partly: 'Your thesis partly answers it', no: 'Your thesis answers a different question' })[f.thesis_answers] + '</span>' + (f.thesis_answers !== 'yes' && f.thesis_really ? 'Right now it answers: <q>' + esc(f.thesis_really) + '</q>' : '') + '</p>' + sec('What the prompt asks for', '<p class="row"><span class="tag ' + (f.command_ok ? 'yes' : 'partly') + '">' + (f.command_ok ? 'You got it' : 'Look again') + '</span>' + esc(f.command) + '</p>') + sec('Part by part', list(f.parts.map(p => '<span class="tag ' + p.status + '">' + p.status + '</span><b>' + esc(p.part) + '</b><p>' + esc(p.note) + '</p>')));
+  else h += '<h2>' + esc(f.title) + '</h2><div class="big"><b>' + f.got + '</b><span>out of ' + f.max + ', practice mark</span></div>' + sec('Your habit to fix', f.habit ? '<p class="row">' + esc(f.habit) + '</p>' : '');
+  h += sec('What works', list(f.strengths.map(esc)));
+  h += sec('Fix these first', list((f.fixes || []).map(x => '<b>' + esc(skillName(x.skill)) + '</b>' + (x.quote ? '<p><q>' + esc(x.quote) + '</q></p>' : '') + '<p>' + esc(x.problem) + '</p><p class="ask">' + esc(x.ask) + '</p>')));
+  if (r.kind === 'paragraph') h += sec('What each sentence does', list(f.map.map((m, i) => (i + 1) + '. <b>' + esc(m.job) + '</b>: ' + esc(m.says))));
+  if (r.kind === 'essay') h += sec('Paragraph by paragraph', list(f.paragraphs.map((p, i) => '<span class="tag ' + p.answers + '">' + ANS[p.answers] + '</span>' + (i + 1) + '. ' + esc(p.says) + '<p>' + esc(p.note) + '</p>')));
+  if (r.kind === 'p2') h += sec('Question by question', list(f.rows.map(q => '<b>Question ' + q.n + ': ' + q.got + ' of ' + q.max + '</b><p>You wrote: ' + (q.answer ? esc(q.answer) : 'nothing') + '</p>' + (q.over ? '<p>' + q.over + ' word' + (q.over === 1 ? '' : 's') + ' over the limit did not count.</p>' : '') + (q.good ? '<p>' + esc(q.good) + '</p>' : '') + (q.missing ? '<p class="ask">' + esc(q.missing) + '</p>' : '') + '<details><summary>Mark scheme</summary><p>' + esc(q.scheme) + '</p></details>')));
+  h += sec('Check these claims', list((f.claims || []).map(c => '<q>' + esc(c.quote) + '</q><p>' + esc(c.why) + '</p>')));
+  h += sec('Spelling', (f.spelling || []).length ? '<p class="row">' + f.spelling.map(x => esc(x.wrong) + ' → <b>' + esc(x.right) + '</b>').join(', ') + '</p>' : '');
+  h += sec('Do this now', f.next_step ? '<p class="row ask">' + esc(f.next_step) + '</p>' : '');
+  if (r.saved === false) h += '<p class="note" style="margin-top:12px">Parent try-out: this was not saved to your child\'s work.</p>';
+  if (full && r.text) h += '<details style="margin-top:14px"><summary>What you wrote</summary><p class="read" style="white-space:pre-wrap">' + esc(r.text) + '</p></details>';
+  return h + '<div class="acts"><a class="ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="' + esc(genie(r)) + '">Talk it through with Genie</a></div>';
+}
+function show(box, r) { box.innerHTML = feedback(r); if (innerWidth < 920) box.scrollIntoView({ behavior: 'smooth', block: 'start' }); reload(); }
+const EMPTY = { prompt: '<h2>Your coach\'s notes</h2><p class="note">They show up here: whether your thesis really answers the prompt, which parts you missed, and what to fix first.</p>', paragraph: '<h2>Your coach\'s notes</h2><p class="note">You\'ll see what job each sentence does, so you can spot evidence with no explanation.</p>', essay: '<h2>Before you write</h2><ul class="plain"><li class="row"><b>10 minutes: plan.</b> Crack the prompt, then pick 3 or 4 points with a real example for each.</li><li class="row"><b>55 minutes: write.</b> Every paragraph answers the prompt. One of them takes on the other side.</li><li class="row"><b>10 minutes: check.</b> Read only your first sentences. Do they answer the prompt on their own?</li></ul>' };
+for (const k in EMPTY) $('t-' + k).querySelector('.out').innerHTML = EMPTY[k];
+
+// ---------------------------------------------------------------- the three writing forms
+const gPics = photoSlot($('gForm'), 'paragraph'), ePics = photoSlot($('eForm'), 'essay');
+$('pForm').addEventListener('submit', e => { e.preventDefault(); run(e.target, 'Checking your plan against the prompt…', async () => {
+  const r = await api('/egp/check', { kind: 'prompt', prompt: thePrompt(), command: $('pCommand').value, terms: $('pTerms').value, other: $('pOther').value, thesis: $('pThesis').value });
+  if (!$('gThesis').value) { $('gThesis').value = D.gThesis = $('pThesis').value; keep(); }
+  show($('t-prompt').querySelector('.out'), r);
+}); });
+$('gForm').addEventListener('submit', e => { e.preventDefault(); run(e.target, 'Reading your paragraph…', async () => {
+  const r = await api('/egp/check', { kind: 'paragraph', prompt: thePrompt(), thesis: $('gThesis').value, text: $('gText').value, images: sendPics('paragraph') });
+  S.pics.paragraph = []; gPics(); show($('t-paragraph').querySelector('.out'), r);
+}); });
+$('eForm').addEventListener('submit', e => { e.preventDefault(); run(e.target, 'Marking your essay. This can take a minute…', async () => {
+  const r = await api('/egp/check', { kind: 'essay', prompt: thePrompt(), text: $('eText').value, images: sendPics('essay'), minutes: Math.round(spent() / 60000) });
+  pause(); S.pics.essay = []; ePics(); show($('t-essay').querySelector('.out'), r);
+}); });
+// The clock keeps running if the page reloads; pausing keeps the time used.
+const FULL = 75 * 60000;
+const spent = () => (D.eUsed || 0) + (D.eRun ? Date.now() - D.eRun : 0);
+const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function pause() { D.eUsed = spent(); D.eRun = 0; keep(); tick(); }
+function tick() {
+  $('eClock').textContent = spent() >= FULL ? 'Time is up' : mmss(FULL - spent()); $('eTimer').textContent = D.eRun ? 'Pause' : spent() ? 'Keep going' : 'Start the clock';
+  if (S.p2Start) { const l = 50 * 60000 - (Date.now() - S.p2Start); $('p2Clock').textContent = l <= 0 ? 'Time is up' : mmss(l); }
+}
+$('eTimer').addEventListener('click', () => { if (D.eRun) pause(); else { D.eRun = Date.now(); keep(); tick(); $('eText').focus(); } });
+$('eNew').addEventListener('click', e => {
+  const b = e.target;
+  if ($('eText').value.trim() && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Clear this draft?'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'Start a new essay'; }, 4000); return; }
+  b.dataset.sure = ''; b.textContent = 'Start a new essay'; $('eText').value = D.eText = ''; D.eUsed = 0; D.eRun = 0; keep(); counts(); tick(); $('t-essay').querySelector('.out').innerHTML = EMPTY.essay;
+});
+setInterval(tick, 1000);
+
+// ---------------------------------------------------------------- Paper 2
+function paintSets() {
+  const done = id => S.v.work.find(w => w.kind === 'p2' && w.prompt.includes(id));
+  $('p2List').innerHTML = '<h2>Paper 2: Comprehension</h2><p class="note">The exam has Section A and Section B, worth 25 marks each, in 1 hour 45 minutes. Each set here is one section, so give yourself 50 minutes.</p><ul class="plain" style="margin-top:12px">' + S.v.sets.map(s => { const d = done(s.title); return '<li><button type="button" class="row openrow" data-set="' + esc(s.id) + '"><span><b>Section ' + s.section + ': ' + esc(s.title) + '</b><br>' + esc(s.about) + '</span><span>' + (d ? d.score + '/' + d.out_of : 'Not done yet') + '</span></button></li>'; }).join('') + '</ul>'
+    + '<form id="newSet"><label class="f">Want a fresh one? Pick a topic if you like<input id="nsTopic" maxlength="80" placeholder="Soccer, space, music…"></label><div class="acts"><button class="cta" type="submit" data-s="B">Write me a Section B set</button><button class="ghost" type="button" id="nsA">Write me a Section A set</button></div><p class="busy" hidden></p><p class="err" role="alert"></p></form>';
+  $('p2List').querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', async () => { b.disabled = true; try { openSet((await api('/egp/set?id=' + encodeURIComponent(b.dataset.set))).set); } catch (e) { err($('newSet'), e.message); } b.disabled = false; }));
+  const make = s => run($('newSet'), 'Writing a new text and questions. This takes about a minute…', async () => { const r = await api('/egp/p2/new', { section: s, topic: $('nsTopic').value }); openSet(r.set); reload(); });
+  $('newSet').addEventListener('submit', e => { e.preventDefault(); make('B'); }); $('nsA').addEventListener('click', () => make('A'));
+}
+function openSet(s) {
+  S.set = s; S.p2Start = Date.now(); $('p2List').hidden = true; $('p2Out').hidden = true; $('p2Work').hidden = false; err($('p2Form'), '');
+  $('p2Title').textContent = s.title; $('p2Text').innerHTML = s.text.map((p, i) => '<p><small>' + (i + 1) + '</small> ' + esc(p) + '</p>').join(''); $('p2Text').scrollTop = 0;
+  const saved = (D.p2 && D.p2.id === s.id && D.p2.a) || {};
+  $('p2Qs').innerHTML = s.questions.map(q => '<label class="f">' + q.n + '. ' + esc(q.q) + '<small>' + q.marks + ' mark' + (q.marks === 1 ? '' : 's') + (q.limit ? ' · <span data-c="' + q.n + '">0</span> of ' + q.limit + ' words' : '') + '</small>' + (q.kind === 'find' ? '<input data-n="' + q.n + '" maxlength="60" spellcheck="false" autocomplete="off">' : '<textarea data-n="' + q.n + '" rows="' + (q.kind === 'long' ? 6 : 2) + '" maxlength="2500" spellcheck="false"></textarea>') + '</label>').join('');
+  $('p2Qs').querySelectorAll('[data-n]').forEach(t => {
+    const c = $('p2Qs').querySelector('[data-c="' + t.dataset.n + '"]'), q = s.questions.find(x => String(x.n) === t.dataset.n);
+    const n = () => { if (c) { const w = t.value.trim() ? t.value.trim().split(/\s+/).length : 0; c.textContent = w; c.style.color = w > q.limit ? 'var(--bad)' : ''; } };
+    t.value = saved[t.dataset.n] || ''; n();
+    t.addEventListener('input', () => { n(); D.p2 = { id: s.id, a: answers() }; keep(); });
+  });
+  tick(); scrollTo(0, 0);
+}
+const answers = () => Object.fromEntries([...$('p2Qs').querySelectorAll('[data-n]')].map(t => [t.dataset.n, t.value]));
+function closeSet() { S.set = null; S.p2Start = 0; $('p2Work').hidden = true; $('p2Out').hidden = true; $('p2List').hidden = false; }
+$('p2Back').addEventListener('click', closeSet);
+$('p2Form').addEventListener('submit', e => { e.preventDefault(); run(e.target, 'Marking your answers…', async () => {
+  const r = await api('/egp/p2/check', { set: S.set.id, answers: answers(), minutes: Math.round((Date.now() - S.p2Start) / 60000) });
+  D.p2 = null; keep(); S.p2Start = 0; $('p2Work').hidden = true; $('p2Out').hidden = false; $('p2Out').innerHTML = feedback(r);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'cta'; b.textContent = 'All sets'; b.addEventListener('click', closeSet); $('p2Out').querySelector('.acts').prepend(b); scrollTo(0, 0); reload();
+}); });
+
+// ---------------------------------------------------------------- Example Bank
+function paintBank() {
+  const F = S.v.fingers, sel = $('xFinger'), was = sel.value;
+  sel.innerHTML = Object.entries(F).map(([k, n]) => '<option value="' + k + '">' + esc(n) + '</option>').join(''); if (was) sel.value = was;
+  $('hand').innerHTML = Object.entries(F).map(([k, n]) => { const l = S.v.examples.filter(e => e.finger === k); return '<div class="box"><h3>' + esc(n) + '</h3><p class="note">' + l.length + ' of 3</p><ul class="plain">' + l.map(e => '<li class="row">' + (S.v.saves ? '<button class="x" type="button" data-x="' + esc(e.id) + '" aria-label="Remove this example">×</button>' : '') + esc(e.text) + (e.proves ? '<p>Proves: ' + esc(e.proves) + '</p>' : '') + (e.check ? '<details><summary>Coach\'s notes</summary>' + (e.check.ask ? '<p class="ask">' + esc(e.check.ask) + '</p>' : '') + (e.check.check ? '<p>Check first: ' + esc(e.check.check) + '</p>' : '') + (e.check.fits.length ? '<p>Good for: ' + esc(e.check.fits.join('; ')) + '</p>' : '') + (e.check.finger_note ? '<p>' + esc(e.check.finger_note) + '</p>' : '') + '</details>' : '') + '</li>').join('') + '</ul></div>'; }).join('');
+  $('hand').querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', async () => { b.disabled = true; try { await api('/egp/example/delete', { id: b.dataset.x }); await reload(); } catch (e) { b.disabled = false; err($('xForm'), e.message); } }));
+}
+$('xForm').addEventListener('submit', e => { e.preventDefault(); run(e.target, 'Checking your example…', async () => {
+  await api('/egp/example', { finger: $('xFinger').value, text: $('xText').value, proves: $('xProves').value });
+  $('xText').value = $('xProves').value = D.xText = D.xProves = ''; keep(); await reload();
+  const d = $('hand').querySelectorAll('.box')[$('xFinger').selectedIndex].querySelector('details'); if (d) d.open = true;
+}); });
+
+// ---------------------------------------------------------------- teacher's notes, Today, My work
+$('focusAdd').addEventListener('click', () => $('focusFile').click());
+$('focusFile').addEventListener('change', async e => {
+  const files = [...e.target.files].slice(0, 4); e.target.value = ''; if (!files.length) return;
+  $('focusErr').textContent = ''; $('focusBusy').textContent = 'Reading your teacher\'s notes…'; $('focusBusy').hidden = false; $('focusAdd').disabled = true;
+  try { const im = []; for (const f of files) { const p = await shrink(f); im.push({ media_type: p.media_type, data: p.data }); } await api('/egp/focus', { images: im }); await reload(); } catch (x) { $('focusErr').textContent = x.message; }
+  $('focusBusy').hidden = true; $('focusAdd').disabled = false;
+});
+const left = n => (n < 0 ? 'Done' : n === 0 ? 'Today' : n + (n === 1 ? ' day' : ' days'));
+const nice = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+function paintToday() {
+  const v = S.v, n = v.next;
+  $('count').innerHTML = [['p1', 'Paper 1'], ['p2', 'Paper 2']].map(([k, t]) => '<div><b>' + left(v.exams[k].days) + '</b><small>' + t + ' · ' + nice(v.exams[k].date) + '</small></div>').join('');
+  $('nextBox').innerHTML = '<div><h2>' + esc(n.title) + '</h2><p class="note">' + esc(n.why) + ' About ' + n.minutes + ' minutes.</p></div><button class="cta" type="button">Start</button>';
+  $('nextBox').querySelector('button').addEventListener('click', () => go(n.tab));
+  const any = Object.keys(v.levels).length;
+  $('skNote').textContent = any ? 'Based on your latest work. 3 is solid and 5 is exam-ready.' : 'These fill in after your first check.';
+  $('skills').innerHTML = Object.entries(v.skills).map(([k, name]) => { const l = v.levels[k]; return '<div class="sk"><span>' + esc(name) + '</span><span class="bar"><i style="width:' + (l ? l.level * 20 : 0) + '%"></i></span><small>' + (l ? l.level + ' of 5' : 'No score') + '</small></div>'; }).join('');
+  const f = v.focus;
+  $('focus').innerHTML = f ? '<p class="note">' + esc(f.summary) + '</p>' + list(f.notes.map(x => '<b>“' + esc(x.teacher) + '”</b><p>' + esc(x.means) + '</p>')) + sec('Keep doing this', list(f.strengths.map(esc))) : '<p class="note">Add photos of essays your teacher has marked. The coach reads the comments and looks for those things first.</p>';
+}
+function paintWork() {
+  const w = S.v.work;
+  $('workList').innerHTML = w.length ? w.map(r => '<li><button type="button" class="row openrow" data-w="' + esc(r.id) + '"><span><b>' + KIND[r.kind] + '</b><br>' + esc(r.prompt) + '</span><span>' + (r.score != null ? (r.kind === 'essay' ? 'about ' : '') + r.score + '/' + r.out_of + '<br>' : '') + nice(r.day) + '</span></button></li>').join('') : '<li class="note">Everything you finish is kept here, so you can see how you improve.</li>';
+  if (!$('workOut').innerHTML) $('workOut').innerHTML = '<p class="note">Open a piece of work to see it with the coach\'s notes.</p>';
+  $('workList').querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', async () => { try { $('workOut').innerHTML = feedback((await api('/egp/attempt?id=' + b.dataset.w)).attempt, true); if (innerWidth < 920) $('workOut').scrollIntoView({ block: 'start' }); } catch (e) { $('workOut').innerHTML = '<p class="err">' + esc(e.message) + '</p>'; } }));
+}
+async function reload() {
+  const first = !S.v;
+  try {
+    const v = await api('/egp');
+    if (!v.available) throw new Error('EGP Coach needs a student sign-in. Open Tutr and sign in first.');
+    S.v = v; $('pageErr').textContent = '';
+    $('parentNote').hidden = v.saves; $('parentNote').textContent = 'You are signed in as a parent. You can see your child\'s work and try everything. Only marked-work photos and new Paper 2 sets you add are kept for your child.';
+    if (first) paintPicks();
+    paintToday(); paintSets(); paintBank(); paintWork();
+  } catch (e) { $('pageErr').textContent = e.message; if (first) $('nextBox').innerHTML = '<p class="note">Your coach could not load.</p>'; }
+}
+counts(); tick(); go((location.hash || '').slice(1) || 'today'); reload();
+})();
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

@@ -34,6 +34,7 @@ import * as G from './guests.js';     // Guest passes: single-claim invite links
 import * as ACT from './activity.js';  // Parent Center: last sign-in, session lengths, one report card per session (D1 binding MDB)
 import * as H from './health.js';     // Weekly Health + Power + profile frames/crown/badges (D1 binding MDB)
 import * as HO from './hideout.js';
+import * as EG from './egp.js';     // EGP Coach: AICE English General Paper essays, Paper 2 sets, example bank (D1 binding MDB)
 import * as T from './tests.js';     // My Tests: test calendar, study plan from photos, test-prep tutoring, parent view (D1 binding MDB)   // The Hideout: life skills + Earned Break (D1 binding MDB). No XP/Power/Health.
 import * as M from './mastery.js';     // Mistake-to-Mastery: mistake log + Skill Rematch (D1 binding MDB)     // Curated K-12 library (OpenStax, ScienceQA, GSM8K, FineWeb-Edu), standards tree, live Wikipedia summaries // Dictionary + big encyclopedia (D1 binding KB, R2 binding ENC), loaded by scripts/ingest_knowledge.py
 
@@ -1103,6 +1104,9 @@ async function routeChat(request, env) {
       const up = l ? T.upcomingBlock(l.tests, today) : '';
       if (up) system.push({ type: 'text', text: up });
     }
+    // High school only: what the EGP Coach knows, so the tutor coaches that class the same way.
+    const eg = K12.studentGrade(env) >= EG.MIN_GRADE ? await EG.tutorBlock(env.MDB, sid, today).catch(() => '') : '';
+    if (eg) system.push({ type: 'text', text: eg });
   }
   // Learn It: ground the explanation in the K-12 library at his level. The best two passages for his latest question go in as
   // notes (data, not instructions); the tutor teaches in its own words and can still use look_up for more.
@@ -1915,6 +1919,7 @@ async function buildReport(env, endDay) {
   // The Hideout (life skills, just for fun): kept apart from the school numbers above.
   if (env.MDB) L.push(...(await HO.reportLines(env.MDB, M.studentId(env), f.week).catch(() => [])));
   if (env.MDB) L.push(...(await T.reportLines(env.MDB, M.studentId(env), floridaDay()).catch(() => [])));
+  if (env.MDB && K12.studentGrade(env) >= EG.MIN_GRADE) L.push(...(await EG.reportLines(env.MDB, M.studentId(env), floridaDay()).catch(() => [])));
   if (f.clicked.length) L.push('', '## What clicked for him', ...f.clicked.map(x => '- ' + x));
   L.push('', '## Dinner-table questions', ...prompts.map(x => '- ' + x));
   if (f.summaries.length) L.push('', '## Session notes', ...f.summaries.map(x => '- ' + x));
@@ -2018,6 +2023,7 @@ async function dispatch(request, env, path, ip, cors, session) {
   else if (path === '/me' && request.method === 'GET') out = { role: session ? (session.r === 'p' ? 'parent' : session.r === 'g' ? 'guest' : 'student') : null, profile: env.PROFILE ? PF.publicView(env.PROFILE) : null };
   else if (path.startsWith('/hideout/')) out = await routeHideout(request, env, path);
   else if (path === '/tests' || path.startsWith('/tests/')) out = await routeTests(request, env, path);
+  else if (path === '/egp' || path.startsWith('/egp/')) out = await routeEgp(request, env, path);
   else if (path === '/parent/tests' || path === '/parent/tests/image') { await checkParent(request, env, ip); out = await routeParentTests(request, env, path); }
   else if (path === '/parent/hideout' && (request.method === 'GET' || request.method === 'POST')) { await checkParent(request, env, ip); if (!env.MDB) throw new Fail(400, 'PARENT: the Hideout needs the MDB D1 binding.'); out = await HO.parentRoute(env.MDB, request.method, request.method === 'POST' ? (await readJson(request)) || {} : null, env.KV ? PF.active(await PF.load(env)) : [{ id: 'main', name: 'Student' }]); }
   else if (path === '/profile/card' && request.method === 'GET') out = env.MDB ? await H.card(env.MDB, M.studentId(env), floridaDay()) : { available: false };
@@ -2184,6 +2190,23 @@ async function routeTests(request, env, path) {
   }
   return testsAction(env, sid, path, (await readJson(request)) || {}, by);
 }
+// ---------------------------------------------------------------- EGP Coach (relay/egp.js)
+// A parent on the student app sees the picked child's work and can try everything; only the child's own work is saved.
+async function routeEgp(request, env, path) {
+  if (env.GUEST || !env.MDB) return { available: false };
+  if (K12.studentGrade(env) < EG.MIN_GRADE) throw new Fail(403, 'EGP Coach is for high school (9th grade and up).');
+  const post = request.method === 'POST';
+  if (!post && request.method !== 'GET') throw new Fail(404, 'Not found.');
+  return EG.route(env, {
+    method: request.method, path, query: new URL(request.url).searchParams, body: post ? (await readJson(request)) || {} : null,
+    sid: M.studentId(env), today: floridaDay(), saves: !(env.SESSION && env.SESSION.r === 'p'),
+    deps: {
+      callClaude, countMessage, track, cleanImages: T.cleanImages, gradeName: gradeName(K12.studentGrade(env)),
+      notifySafety: async e => { if (e.SESSION && e.SESSION.r === 'p') return; await track(e, { k: 'safety' }); await notifyParent(e, 'safety', 'Safety flag: please talk to him today', 'Something he wrote in EGP Coach sounded like he might be hurt, unsafe or very sad. It may only be an essay topic, but please ask him gently how he is doing.'); },
+    },
+  });
+}
+
 // Parent: every child's tests with everything entered and everything done to study (plus photos on demand), and adding
 // or changing a child's test from the Parent Center (POST {action: save|images|plan|delete|image/delete|result, kid, ...}).
 async function routeParentTests(request, env, path) {
@@ -2291,7 +2314,7 @@ export default {
     } catch (e) {
       if (e instanceof AU.AuthError) return json(Object.assign({ error: e.message }, e.extra), e.status, cors);
       // Guest answers carry a fixed code the app acts on (guest_expired locks the screen); parent form mistakes carry the words.
-      if (e instanceof HO.HideoutError || e instanceof T.TestsError) return json({ error: e.message, code: e.code }, e.status, cors);
+      if (e instanceof HO.HideoutError || e instanceof T.TestsError || e instanceof EG.EgpError) return json({ error: e.message, code: e.code }, e.status, cors);
       if (e instanceof G.GuestError) return json(Object.assign(/^(guest_|invite_)/.test(e.code) ? { error: e.code, message: e.message } : { error: e.message, code: e.code }, e.extra), e.status, cors);
       if (e && e.guest) return json({ error: e instanceof Fail ? e.message : 'Tutr hit a problem. Try again in a minute.' }, e instanceof Fail ? e.status : 500, cors);
       if (e instanceof Fail) {
