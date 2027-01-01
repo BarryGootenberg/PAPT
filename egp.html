@@ -72,6 +72,12 @@ ul.plain{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:co
 @keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.busy::before{animation-duration:2.4s}}
 details summary{cursor:pointer;font-weight:600;min-height:32px}
 .legal{margin:10px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.grunk{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:16px;align-items:center;margin:10px 0 4px}.grunk img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid color-mix(in srgb,#ffb35c 55%,transparent);box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
+.say{position:relative;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--accent2) 14%,var(--panel2));border:1px solid color-mix(in srgb,var(--accent2) 45%,transparent);font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.say::before{content:"";position:absolute;inset-inline-start:-7px;top:calc(50% - 6px);width:12px;height:12px;transform:rotate(45deg);background:inherit;border-left:1px solid color-mix(in srgb,var(--accent2) 45%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent2) 45%,transparent)}
+.pips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-weight:700}.pips span{min-width:34px;padding:3px 10px;border-radius:99px;text-align:center;border:1px solid var(--line)}.pips .z{border-color:var(--good);color:var(--good)}
+@media (max-width:460px){.grunk{grid-template-columns:132px minmax(0,1fr);gap:14px}.say{font-size:16px}}
+@media (prefers-reduced-motion:no-preference){.grunk.happy img,.grunk.party img{animation:hop .5s ease-out 2}@keyframes hop{50%{transform:translateY(-10px)}}}
 </style>
 </head>
 <body>
@@ -100,7 +106,13 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
       <label class="f">Which words matter most, and what do they mean here?<textarea id="pTerms" rows="3" maxlength="800"></textarea></label>
       <label class="f">What would someone who disagrees with you say?<textarea id="pOther" rows="2" maxlength="600"></textarea></label>
       <label class="f">Your thesis<small>One sentence that answers the prompt and shows your reasons.</small><textarea id="pThesis" rows="3" maxlength="600"></textarea></label>
-      <div class="acts"><button class="cta" type="submit">Check my plan</button></div><p class="busy" hidden></p><p class="err" role="alert"></p></form>
+      <div class="acts"><button class="cta" type="submit">Check my plan</button><button class="ghost" type="button" data-grunk="pThesis">Try my thesis on Grunk</button></div><p class="busy" hidden></p><p class="err" role="alert"></p></form>
+    <div class="box out" aria-live="polite"></div></div></section>
+
+  <section id="t-cave" role="tabpanel" hidden><div class="grid">
+    <form class="box" id="cForm"><h2>Caveman Check</h2><p class="note">This is Grunk. He's friendly, he's curious, and he has no idea what you're talking about. Keep adding what's missing until he runs out of questions.</p>
+      <label class="f">What do you want to explain?<small>One sentence or one paragraph. Your thesis is a great start.</small><textarea id="cText" rows="7" maxlength="2500" spellcheck="false"></textarea></label>
+      <div class="acts"><button class="cta" type="submit" id="cGo">Show Grunk</button><button class="ghost" type="button" id="cNew" hidden>Explain something new</button></div><p class="busy" hidden></p><p class="err" role="alert"></p></form>
     <div class="box out" aria-live="polite"></div></div></section>
 
   <section id="t-paragraph" role="tabpanel" hidden><div class="grid">
@@ -109,7 +121,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
       <label class="f">Your thesis (optional)<input id="gThesis" maxlength="400"></label>
       <label class="f">Your paragraph<textarea id="gText" maxlength="5000" spellcheck="false"></textarea></label>
       <div class="meta"><span><b id="gWords">0</b> words</span><span class="photoSlot"></span></div>
-      <div class="acts"><button class="cta" type="submit">Coach my paragraph</button></div><p class="busy" hidden></p><p class="err" role="alert"></p></form>
+      <div class="acts"><button class="cta" type="submit">Coach my paragraph</button><button class="ghost" type="button" data-grunk="gText">Try it on Grunk first</button></div><p class="busy" hidden></p><p class="err" role="alert"></p></form>
     <div class="box out" aria-live="polite"></div></div></section>
 
   <section id="t-essay" role="tabpanel" hidden><div class="grid wide">
@@ -141,8 +153,8 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const words = t => (String(t || '').match(/[\p{L}\p{N}][\p{L}\p{N}'’.,%-]*/gu) || []).length;
-const TABS = [['today', 'Today'], ['prompt', 'Crack the Prompt'], ['paragraph', 'Paragraph'], ['essay', 'Essay'], ['p2', 'Paper 2'], ['bank', 'Example Bank'], ['work', 'My work']];
-const KIND = { prompt: 'Crack the Prompt', paragraph: 'Paragraph', essay: 'Essay', p2: 'Paper 2 set' };
+const TABS = [['today', 'Today'], ['prompt', 'Crack the Prompt'], ['cave', 'Caveman Check'], ['paragraph', 'Paragraph'], ['essay', 'Essay'], ['p2', 'Paper 2'], ['bank', 'Example Bank'], ['work', 'My work']];
+const KIND = { cave: 'Caveman Check', prompt: 'Crack the Prompt', paragraph: 'Paragraph', essay: 'Essay', p2: 'Paper 2 set' };
 const S = { v: null, set: null, pics: { paragraph: [], essay: [] }, p2Start: 0 };
 
 // ---------------------------------------------------------------- relay
@@ -161,7 +173,7 @@ async function api(path, body) {
 const KEY = 'tutr-egp-v1:' + ((window.PAPT_PROFILE && PAPT_PROFILE.id) || 'me');
 let D = {}; try { D = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { D = {}; }
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { /* full or private: the page still works */ } };
-for (const id of ['pCommand', 'pTerms', 'pOther', 'pThesis', 'gThesis', 'gText', 'eText', 'xText', 'xProves']) {
+for (const id of ['pCommand', 'pTerms', 'pOther', 'pThesis', 'gThesis', 'gText', 'eText', 'cText', 'xText', 'xProves']) {
   $(id).value = D[id] || '';
   $(id).addEventListener('input', () => { D[id] = $(id).value; keep(); counts(); });
 }
@@ -238,6 +250,7 @@ const list = a => (a.length ? '<ul class="plain">' + a.map(x => '<li class="row"
 function genie(r) { const f = (r.fb.fixes || [])[0]; return 'index.html?ask=' + encodeURIComponent(('Can you coach me on my EGP ' + (r.kind === 'p2' ? 'Paper 2 practice' : r.kind === 'prompt' ? 'essay plan' : r.kind) + '? ' + (r.prompt ? 'Prompt: ' + r.prompt + ' ' : '') + (f ? 'I need to fix this: ' + f.problem : r.fb.habit ? 'I need to work on this: ' + r.fb.habit : '')).slice(0, 590)); }
 function feedback(r, full) {
   const f = r.fb; let h = '';
+  if (r.kind === 'cave') return caveView(r, full);
   if (r.kind === 'essay') {
     h += '<h2>Your essay</h2><div class="big"><b>' + f.low + '–' + f.high + '</b><span>out of 30, practice estimate</span></div><p class="note">' + r.words + ' words' + (r.words < 600 ? ', which is under the 600 to 700 advised' : r.words > 750 ? ', which is over the 600 to 700 advised' : '') + '. Information level ' + f.levels.info + ', analysis level ' + f.levels.analysis + ', writing level ' + f.levels.writing + ' (each out of 5).</p>'
       + '<p class="row" style="margin-top:10px"><span class="tag ' + f.on_question + '">' + ANS[f.on_question] + '</span>' + esc(f.on_question_why) + '</p>' + sec('Your thesis', '<p class="row">' + (f.thesis_found ? '<q>' + esc(f.thesis_found) + '</q>' : 'No clear thesis was found. A reader should be able to point to one sentence that answers the prompt.') + '</p>');
@@ -259,6 +272,47 @@ function feedback(r, full) {
 function show(box, r) { box.innerHTML = feedback(r); if (innerWidth < 920) box.scrollIntoView({ behavior: 'smooth', block: 'start' }); reload(); }
 const EMPTY = { prompt: '<h2>Your coach\'s notes</h2><p class="note">They show up here: whether your thesis really answers the prompt, which parts you missed, and what to fix first.</p>', paragraph: '<h2>Your coach\'s notes</h2><p class="note">You\'ll see what job each sentence does, so you can spot evidence with no explanation.</p>', essay: '<h2>Before you write</h2><ul class="plain"><li class="row"><b>10 minutes: plan.</b> Crack the prompt, then pick 3 or 4 points with a real example for each.</li><li class="row"><b>55 minutes: write.</b> Every paragraph answers the prompt. One of them takes on the other side.</li><li class="row"><b>10 minutes: check.</b> Read only your first sentences. Do they answer the prompt on their own?</li></ul>' };
 for (const k in EMPTY) $('t-' + k).querySelector('.out').innerHTML = EMPTY[k];
+
+// ---------------------------------------------------------------- Caveman Check: Grunk, our own caveman
+const FACE = { confused: 'Grunk scratching his head at a rock, a chick on his hair', think: 'Grunk staring hard at a stone tablet', happy: 'Grunk cheering with both fists up', party: 'Grunk dancing outside his cave' };
+const grunk = mood => '<img src="art/grunk-' + mood + '.webp" alt="' + FACE[mood] + '" width="720" height="900">';
+for (const m in FACE) new Image().src = 'art/grunk-' + m + '.webp';      // ready before he needs them
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const WIN = ['Grunk understand EVERYTHING. Grunk tell whole tribe. Tribe want your autograph.', 'Oh! OH! Grunk get it! Grunk feel so smart. Grunk go teach mammoth.', 'No more questions. Grunk paint your words on cave wall. Very big wall.', 'Grunk brain warm. Is this what school feel like? Grunk like school.'];
+const WAIT = ['Grunk reading. He started with the paper upside down…', 'Grunk sniffing your sentence…', 'Grunk counting the words on his toes…', 'Grunk asking a rock for a second opinion…'];
+const gapTip = { who: 'name the exact person, group or thing', when: 'say when and where', means: 'explain the idea in everyday words', know: 'give the proof', so: 'say why it matters to your point' };
+const bubble = (mood, t) => '<div class="grunk ' + mood + '">' + grunk(mood) + '<p class="say" style="margin:0">' + esc(t) + '</p></div>';
+function caveIntro() {
+  const g = S.v && S.v.grunk;
+  return bubble('confused', 'Grunk ready. Explain Grunk anything. Grunk know fire, rock, and one song.') + sec('How it works', '<p class="row">You write: <q>My team got robbed.</q></p><p class="row" style="margin-top:8px"><b>Grunk:</b> Robbed?! Which team? Thief take rocks? Grunk get club!</p><p class="row" style="margin-top:8px">You fix it: <q>The referee cancelled a fair goal in the last minute, so my soccer team lost a game it should have won.</q></p><p class="row" style="margin-top:8px"><b>Grunk:</b> Ohhh. Bad referee. Grunk put club away.</p>')
+    + '<p class="note" style="margin-top:12px">You already knew all of that. The trick is putting it on the page.</p>' + (g && g.checks > 1 ? sec('You and Grunk so far', '<p class="row">He fully understood ' + g.cleared + ' of your last ' + g.checks + '.' + (g.top ? ' What he asks you most: <b>' + esc(S.v.gaps[g.top]) + '</b>. Next time, ' + gapTip[g.top] + ' before he can ask.' : '') + '</p>') : '');
+}
+function caveView(r, full) {
+  const f = r.fb, n = f.questions.length, name = k => (S.v && S.v.gaps[k]) || k;
+  let h = '<h2>' + (f.clear ? 'Grunk gets it!' : n === 1 ? 'Grunk has 1 question' : 'Grunk has ' + n + ' questions') + '</h2>' + bubble(f.clear ? (f.rounds.length === 1 ? 'party' : 'happy') : 'confused', f.clear ? (r.win = r.win || pick(WIN)) : f.thinks || 'Grunk confused.');
+  if (f.rounds.length > 1 || f.clear) h += '<div class="pips">Questions left: ' + f.rounds.map(x => '<span class="' + (x ? '' : 'z') + '">' + x + '</span>').join(' → ') + '</div>';
+  if (f.clear) h += '<p class="row" style="margin-top:12px">A reader who knows nothing just followed your point' + (f.rounds.length > 1 ? ', and you got there by adding what was in your head' : ' on the first try') + '. That\'s exactly what an examiner needs.</p>';
+  h += sec('Now Grunk knows', list(f.fixed.map(esc)));
+  h += sec('He still wants to know', list(f.questions.map(q => '<b>' + esc(name(q.gap)) + '</b>' + (q.quote ? '<p><q>' + esc(q.quote) + '</q></p>' : '') + (q.grunk ? '<p>Grunk: ' + esc(q.grunk) + '</p>' : '') + '<p class="ask">' + esc(q.plain) + '</p>')));
+  h += sec('Already clear', list(f.strengths.map(esc)));
+  if (!f.clear && !full) h += '<p class="note" style="margin-top:12px">You know these answers. Add them to your text, then show Grunk again.</p>';
+  if (r.saved === false) h += '<p class="note" style="margin-top:12px">Parent try-out: this was not saved to your child\'s work.</p>';
+  if (full && r.text) h += sec('What you wrote', '<p class="row">' + esc(r.text) + '</p>');
+  return h;
+}
+let caveLast = null;
+const cOut = () => $('t-cave').querySelector('.out');
+function caveButtons() { const on = Boolean(D.cId || caveLast); $('cGo').textContent = on && !D.cDone ? 'Show Grunk again' : 'Show Grunk'; $('cNew').hidden = !on; }
+function caveReset(text) { D.cId = null; D.cDone = false; caveLast = null; $('cText').value = D.cText = text || ''; keep(); err($('cForm'), ''); cOut().innerHTML = caveIntro(); caveButtons(); }
+$('cNew').addEventListener('click', () => { caveReset(''); $('cText').focus(); });
+$('cForm').addEventListener('submit', e => { e.preventDefault(); const wait = pick(WAIT); run(e.target, wait, async () => {
+  const again = !D.cDone, was = cOut().innerHTML;
+  cOut().innerHTML = '<h2>Grunk is reading</h2>' + bubble('think', wait);
+  if (innerWidth < 920) cOut().scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const r = await api('/egp/cave', { text: $('cText').value, id: again ? D.cId : null, last: again && caveLast ? { questions: caveLast.questions, rounds: caveLast.rounds } : null }).catch(x => { cOut().innerHTML = was; if (innerWidth < 920) $('cForm').scrollIntoView({ block: 'start' }); throw x; });
+  D.cId = r.id; D.cDone = r.fb.clear; caveLast = r.fb; keep(); caveButtons(); show(cOut(), r);
+}); });
+document.querySelectorAll('[data-grunk]').forEach(b => b.addEventListener('click', () => { const t = $(b.dataset.grunk).value.trim(); if (!t) { err(b.closest('form'), 'Write it first, then Grunk can read it.'); return; } caveReset(t); go('cave'); }));
 
 // ---------------------------------------------------------------- the three writing forms
 const gPics = photoSlot($('gForm'), 'paragraph'), ePics = photoSlot($('eForm'), 'essay');
@@ -370,7 +424,7 @@ async function reload() {
     if (!v.available) throw new Error('EGP Coach needs a student sign-in. Open Tutr and sign in first.');
     S.v = v; $('pageErr').textContent = '';
     $('parentNote').hidden = v.saves; $('parentNote').textContent = 'You are signed in as a parent. You can see your child\'s work and try everything. Only marked-work photos and new Paper 2 sets you add are kept for your child.';
-    if (first) paintPicks();
+    if (first) { paintPicks(); cOut().innerHTML = caveIntro(); caveButtons(); }
     paintToday(); paintSets(); paintBank(); paintWork();
   } catch (e) { $('pageErr').textContent = e.message; if (first) $('nextBox').innerHTML = '<p class="note">Your coach could not load.</p>'; }
 }

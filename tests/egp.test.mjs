@@ -100,6 +100,29 @@ await call('/chat', { token: teen, body: { messages: [{ role: 'user', content: '
 ok(JSON.stringify(sent[sent.length - 1].system).includes('AICE ENGLISH GENERAL PAPER'), 'Genie knows about EGP for him');
 await call('/chat', { token: young, body: { messages: [{ role: 'user', content: 'hi' }] } });
 ok(!JSON.stringify(sent[sent.length - 1].system).includes('AICE ENGLISH GENERAL PAPER'), 'and not for his brother');
+// Caveman Check
+const q3 = ['who', 'know', 'so'].map(gap => ({ gap, quote: 'they', grunk: 'Who they?', plain: 'Who are they?' }));
+const attempts = () => sq.prepare("SELECT COUNT(*) n FROM egp_attempts WHERE kind = 'cave'").get().n;
+ANSWER.save_caveman_check = { grunk_thinks: 'Rock good?', questions: q3.concat(q3), fixed: ['x'], strength: 'clear' };
+r = await call('/egp/cave', { token: teen, body: { text: 'They should fix it because it is bad.' } });
+const cid = r.body.id;
+ok(r.status === 200 && r.body.fb.questions.length === 4 && !r.body.fb.clear && r.body.fb.fixed.length === 0, 'Grunk: at most 4 questions the first time');
+ok(/every joke is on Grunk/.test(sent[sent.length - 1].system) && /never write his work/i.test(sent[sent.length - 1].system), 'the joke is never on the student, and Grunk never writes it for him');
+ANSWER.save_caveman_check = { grunk_thinks: 'Hm', questions: q3.slice(0, 1), fixed: ['Ohh, city council!'], strength: 'clear' };
+r = await call('/egp/cave', { token: teen, body: { id: cid, text: 'The city council should fix the old bridge because it is unsafe.' } });
+ok(r.body.id === cid && attempts() === 1 && r.body.fb.rounds.join() === '4,1' && /In the last round Grunk asked/.test(JSON.stringify(sent[sent.length - 1].messages)), 'a rewrite continues the same check and remembers the questions');
+ANSWER.save_caveman_check = { grunk_thinks: 'Hm', questions: q3, fixed: [], strength: 'clear' };
+r = await call('/egp/cave', { token: teen, body: { id: cid, text: 'The city council should fix the old bridge because it is unsafe.' } });
+ok(r.body.fb.questions.length === 1, 'the finish line never moves: never more questions than the round before');
+ANSWER.save_caveman_check = { grunk_thinks: 'Yes', questions: [], fixed: ['ok'], strength: 'clear' };
+r = await call('/egp/cave', { token: teen, body: { id: cid, text: 'The city council should close the bridge, which an inspector called unsafe in May.' } });
+ok(r.body.fb.clear && r.body.fb.rounds.slice(-1)[0] === 0, 'no questions left: Grunk gets it');
+r = await call('/egp', { token: teen });
+ok(r.body.grunk.cleared === 1 && r.body.grunk.top && r.body.gaps[r.body.grunk.top], 'the app learns which gap he leaves most');
+ok((await call('/egp/cave', { token: teen, body: { text: 'word '.repeat(300) } })).status === 400 && (await call('/egp/cave', { token: teen, body: { text: 'hi' } })).status === 400, 'one sentence to one paragraph at a time');
+ANSWER.save_caveman_check = { grunk_thinks: 'Hm', questions: q3, fixed: [], strength: 'clear' };
+r = await call('/egp/cave', { secret: 'dad', profile: 'kteen', body: { text: 'They should fix it because it is bad.', last: { questions: q3.slice(0, 2), rounds: [2] } } });
+ok(r.body.saved === false && r.body.fb.rounds.join() === '2,2' && attempts() === 1, 'a parent can play with Grunk and nothing is saved');
 safety = true; await call('/egp/check', { token: teen, body: { kind: 'prompt', prompt: PROMPT, thesis: 'Tourism is mostly good because of jobs.' } });
 const evs = sq.prepare("SELECT events FROM kid_sessions WHERE profile_id = 'kteen'").all().map(x => x.events).join();
 ok(/"k":"safety"/.test(evs) && /"k":"egp"/.test(evs), 'work and a safety flag reach the session report');
@@ -110,8 +133,9 @@ globalThis.fetch = realFetch;
 
 // ---- what comes next
 const row = (kind, d, skills = {}) => ({ kind, day: d, skills }), T = '2027-02-01';
-ok(E.nextStep([row('prompt', T), row('prompt', T), row('prompt', T)], {}, null, T, 0).tab === 'paragraph', 'after three prompts: a paragraph');
-const all = [row('p2', T), row('essay', T), row('paragraph', T), row('prompt', T), row('prompt', T), row('prompt', T)];
+ok(E.nextStep([row('prompt', T)], {}, null, T, 0).tab === 'cave', 'after the first prompt he meets Grunk');
+ok(E.nextStep([row('cave', T), row('prompt', T), row('prompt', T), row('prompt', T)], {}, null, T, 0).tab === 'paragraph', 'after three prompts: a paragraph');
+const all = [row('cave', T), row('p2', T), row('essay', T), row('paragraph', T), row('prompt', T), row('prompt', T), row('prompt', T)];
 ok(E.nextStep(all, { judge: { level: 1.5 }, prompt: { level: 4 } }, null, T, 20).skill === 'judge', 'then the weakest skill');
 ok(E.nextStep(all, {}, null, '2027-02-09', 20).tab === 'essay' && E.nextStep(all, {}, null, '2027-04-29', 20).tab === 'p2', 'a full essay every week; only Paper 2 once Paper 1 is done');
 
@@ -119,3 +143,4 @@ ok(E.nextStep(all, {}, null, '2027-02-09', 20).tab === 'essay' && E.nextStep(all
 const h = read('egp.html'), home = read('index.html'), sw = read('sw.js');
 ok(home.includes('id="egpTool" hidden') && home.includes("$('egpTool').hidden = !(p.grade >= 9)") && sw.includes("'egp.html'"), 'the tile shows only for 9th grade and up; the page opens offline');
 ok(['x.quote', 'x.problem', 'x.ask', 'q.answer', 'r.text', 'e.text', 'f.thesis_found', 'e.message'].every(v => h.includes('esc(' + v + ')')) && h.includes('practice estimate'), 'writing and feedback are escaped; marks are called estimates');
+for (const m of ['confused', 'think', 'happy', 'party']) ok(readFileSync('art/grunk-' + m + '.webp').length > 20000 && sw.includes("'art/grunk-" + m + ".webp'"), 'Grunk art: ' + m + ' is in the app and the offline copy');

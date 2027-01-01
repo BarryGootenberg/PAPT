@@ -187,7 +187,7 @@ export function reportCard(row, kid) {
     L.push('- **Skill Rematch** — ' + won.length + ' of ' + rm.length + ' answered right' + (won.length ? ' (won back: ' + [...new Set(won.map(x => x.skill).filter(Boolean))].slice(0, 4).join(', ') + ')' : ''));
   }
   for (const e of ev.filter(x => x.k === 'atlas')) L.push('- **Atlas quiz' + (e.topic ? ': ' + e.topic : '') + '** — ' + (e.score || 0) + ' of ' + (e.total || 0) + ' right');
-  const EGP = { prompt: 'Crack the Prompt', paragraph: 'paragraph', essay: 'essay', p2: 'Paper 2 set' };
+  const EGP = { prompt: 'Crack the Prompt', paragraph: 'paragraph', essay: 'essay', p2: 'Paper 2 set', cave: 'Caveman Check' };
   for (const e of ev.filter(x => x.k === 'egp')) L.push('- **EGP Coach · ' + (EGP[e.what] || 'practice') + '**' + (e.topic ? ': ' + e.topic : '') + (e.score != null && e.of ? ' — ' + (e.what === 'essay' ? 'practice estimate about ' : '') + e.score + '/' + e.of : '') + (e.min ? ' (' + e.min + ' min)' : ''));
   if (!ev.length && !row.chats) L.push('- Looked around the app (Encyclopedia, Atlas, Prayers, My Profile and similar). No questions answered.');
   L.push('');
